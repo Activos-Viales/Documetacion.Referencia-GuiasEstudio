@@ -1,4 +1,4 @@
-# Finales de línea del repo de guías (fase 1137, etapa 0; PLAN §5.4, ART T-N6.3.2).
+# Finales de línea del repo de guías (etapa 0; PLAN §5.4, ART T-N6.3.2).
 # Regla general: Git detecta el texto, lo guarda con LF y lo entrega con el final
 # de línea nativo de cada sistema (CRLF en Windows, LF en Linux y macOS).
 * text=auto
@@ -27,6 +27,9 @@
 *.ps1       text eol=crlf
 *.sh        text eol=lf
 
+# Archivos sin extensión que se copian a contenedores Linux: LF siempre.
+Dockerfile  text eol=lf
+
 # Binarios: sin conversión ni diff de texto.
 *.png       binary
 *.jpg       binary
@@ -38,3 +41,15 @@
 *.zip       binary
 *.dll       binary
 *.exe       binary
+
+# Fuentes de MAUI (guía 7), imágenes web y datos de mapas y GIS (complemento de mapas).
+*.ttf       binary
+*.otf       binary
+*.woff      binary
+*.woff2     binary
+*.webp      binary
+*.qgz       binary
+*.gpkg      binary
+*.mbtiles   binary
+*.sqlite    binary
+*.db        binary

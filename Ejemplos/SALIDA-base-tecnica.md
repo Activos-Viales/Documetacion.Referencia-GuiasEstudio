@@ -7,7 +7,9 @@
   - La solución se lista («No projects found in the solution.») y compila con 0 errores; el aviso «Unable to find a project to restore!» es el esperado en una solución sin proyectos.
   - Las 22 versiones fijadas existen: ninguna da NU1101 ni NU1102, y las 22 quedan en la caché.
   - El restore de la sonda falla con **NU1605**: `bunit` 2.15.2 pide `Microsoft.AspNetCore.Components.WebAssembly` 10.0.13 o más, y la guía 7 fija 10.0.11. Afecta sólo a un proyecto que referencie los dos paquetes. Queda como pregunta abierta para el piloto (comentario en `Directory.Packages.props`).
-- **Lo que se omitió:** las tres líneas del lanzador del turno (el pedido, el cierre y su código de salida), que nombran infraestructura propia y no van a un repo público.
+- **Lo que se omitió:** las líneas del lanzador, ajenas a la verificación.
+- **Cambio posterior a la corrida:** `global.json` pasó de `rollForward: latestFeature` a `latestPatch`, para que todos compilen con la misma banda de SDK (10.0.4xx). La salida de abajo muestra el `global.json` con el que se corrió. En la imagen hay un solo SDK, 10.0.403 (lo muestra `dotnet --list-sdks`), y las dos políticas eligen ese mismo; la diferencia aparece en una máquina con dos bandas y se verifica en el piloto.
+- **Cómo se reproduce:** al final, el guion literal y la orden que lo corre.
 
 ## Salida completa
 
@@ -138,4 +140,48 @@ Paquetes: 22
 ### Fin
 
 restore rc=1
+```
+
+## Cómo se reproduce
+
+Desde la raíz de un clon, con Docker y la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, se guarda el guion de abajo en un archivo fuera del clon (por ejemplo `/tmp/verificar.sh`) y se corre:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  -v "$PWD":/src:ro -w /tmp mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  bash -lc "$(cat /tmp/verificar.sh)"
+```
+
+El repo entra sólo para lectura y se copia a `/tmp/rg`. Con `HOME=/tmp`, la caché de NuGet queda en `/tmp/.nuget/packages`: la tabla «En la cache» marca «si» cuando existe la carpeta `<id en minúsculas>/<versión>` del paquete después del restore.
+
+El guion, literal:
+
+```bash
+set -u
+paso(){ echo; echo "### $1"; echo; }
+fin(){ echo "[rc=$1]"; }
+paso "Copia de /src a /tmp/rg"
+cp -a /src /tmp/rg && cd /tmp/rg && ls -A; fin $?
+paso "dotnet --version (desde /tmp/rg, respeta global.json)"
+cat global.json; dotnet --version; fin $?
+dotnet --list-sdks
+paso "dotnet sln Ejemplos/Ejemplos.sln list"
+dotnet sln Ejemplos/Ejemplos.sln list; fin $?
+paso "dotnet build Ejemplos/Ejemplos.sln"
+dotnet build Ejemplos/Ejemplos.sln -nologo; fin $?
+paso "Sonda: classlib en /tmp/sonda con cada paquete de Directory.Packages.props, sin version"
+mkdir -p /tmp/sonda && cp /tmp/rg/Directory.Packages.props /tmp/rg/global.json /tmp/sonda/ && cd /tmp/sonda
+dotnet new classlib -n Sonda -o /tmp/sonda --framework net10.0; fin $?
+PAQ=$(grep -o "PackageVersion Include=\"[^\"]*\" Version=\"[^\"]*\"" Directory.Packages.props | sed -E "s/PackageVersion Include=\"([^\"]*)\" Version=\"([^\"]*)\"/\1 \2/")
+echo "Paquetes: $(echo "$PAQ" | wc -l)"
+REFS=$(echo "$PAQ" | awk "{printf \"    <PackageReference Include=\\\"%s\\\" />\\n\", \$1}")
+{ echo "<Project Sdk=\"Microsoft.NET.Sdk\">"; echo "  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>"; echo "  <ItemGroup>"; echo "$REFS"; echo "  </ItemGroup>"; echo "</Project>"; } > Sonda.csproj
+cat Sonda.csproj
+paso "dotnet restore de la sonda"
+dotnet restore Sonda.csproj; RCR=$?; fin $RCR
+paso "Existencia de cada version fijada en la cache de NuGet"
+echo "| Paquete | Version | En la cache |"; echo "| --- | --- | --- |"
+echo "$PAQ" | while read -r id v; do d=/tmp/.nuget/packages/$(echo "$id" | tr A-Z a-z)/$v; if [ -f "$d/$(echo "$id" | tr A-Z a-z).nuspec" ] || [ -d "$d" ]; then e=si; else e=NO; fi; echo "| $id | $v | $e |"; done
+paso "Fin"
+echo "restore rc=$RCR"
 ```
