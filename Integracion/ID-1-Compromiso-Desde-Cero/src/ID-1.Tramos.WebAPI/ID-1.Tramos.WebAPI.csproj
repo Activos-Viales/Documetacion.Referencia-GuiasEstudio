@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    La WebAPI de ID-1 en I3. De EJ-N4.20: el controlador del tramo (alta, consulta, lista, modificación y baja) y la
+    configuración. Propio de ID-1: Program.cs, que registra los casos de uso de las dos porciones, y el controlador del
+    bacheo, que es el de EJ-N4.11 (alta y consulta) más la modificación (HC-6).
+  -->
+  <PropertyGroup>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.WebAPI/</A>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(A)Controllers/TramosController.cs" Link="EJ-N4.20/Controllers/TramosController.cs" />
+    <Content Include="$(A)appsettings.json;$(A)appsettings.Development.json" Link="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ID-1.Tramos.Application\ID-1.Tramos.Application.csproj" />
+    <ProjectReference Include="..\ID-1.Tramos.Infrastructure\ID-1.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\ID-1.Tramos.Contracts\ID-1.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+  <!-- Design lo pide dotnet ef en el proyecto de inicio, como en EJ-N4.20. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

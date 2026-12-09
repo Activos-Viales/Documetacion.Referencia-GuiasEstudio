@@ -1,23 +1,26 @@
 <Solution>
-  <!-- La solución de ID-1. Desde I2 junta los proyectos del ABM de tramos (EJ-N4.20) por su ruta en el repositorio, sin copiarlos. -->
+  <!-- La solución de ID-1. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
+       sin copiarlos: el tramo de EJ-N4.20 y el bacheo de EJ-N4.11 (ver Directory.Build.props y cada .csproj). -->
   <Folder Name="/src/">
+    <Project Path="src/ID-1.Tramos.Domain/ID-1.Tramos.Domain.csproj" />
+    <Project Path="src/ID-1.Tramos.Application/ID-1.Tramos.Application.csproj" />
+    <Project Path="src/ID-1.Tramos.Infrastructure/ID-1.Tramos.Infrastructure.csproj" />
+    <Project Path="src/ID-1.Tramos.Contracts/ID-1.Tramos.Contracts.csproj" />
+    <Project Path="src/ID-1.Tramos.WebAPI/ID-1.Tramos.WebAPI.csproj" />
+    <Project Path="src/ID-1.Tramos.Panel/ID-1.Tramos.Panel.csproj" />
+    <!-- La biblioteca de componentes del ABM, tal cual, por su ruta (como en I2). -->
     <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Application/EJ-N4.20.Tramos.Application.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/EJ-N4.20.Tramos.Contracts.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Domain/EJ-N4.20.Tramos.Domain.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Infrastructure/EJ-N4.20.Tramos.Infrastructure.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/EJ-N4.20.Tramos.Panel.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.WebAPI/EJ-N4.20.Tramos.WebAPI.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Application.Tests/EJ-N4.20.Tramos.Application.Tests.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Domain.Tests/EJ-N4.20.Tramos.Domain.Tests.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj" />
-    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.WebAPI.Tests/EJ-N4.20.Tramos.WebAPI.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Domain.Tests/ID-1.Tramos.Domain.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Application.Tests/ID-1.Tramos.Application.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Infrastructure.Tests/ID-1.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.WebAPI.Tests/ID-1.Tramos.WebAPI.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Panel.Tests/ID-1.Tramos.Panel.Tests.csproj" />
   </Folder>
   <!-- Lo que no es .NET entra como archivo de la solución. -->
   <Folder Name="/sistema/">
+    <File Path="Directory.Build.props" />
     <File Path="compose.yaml" />
     <File Path=".env.example" />
     <File Path="imagenes/api/Dockerfile" />
@@ -29,6 +32,6 @@
     <File Path="pruebas/integracion.yaml" />
     <File Path="pruebas/integracion.sh" />
     <File Path="pruebas/probar.sh" />
-    <File Path="SALIDA-I2.md" />
+    <File Path="SALIDA-I3.md" />
   </Folder>
 </Solution>

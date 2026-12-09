@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Contracts de ID-1 en I3: los contratos del tramo (EJ-N4.20) y los del alta y la consulta del bacheo (EJ-N4.11),
+    desde su carpeta. Propio de ID-1: el cuerpo de la corrección del área (HC-6).
+  -->
+  <PropertyGroup>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.Contracts/</A>
+    <B>$(EJ411)src/EJ-N4.11.Tramos.Contracts/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(B)AltaDeBacheoRequest.cs;$(B)BacheoResponse.cs" Link="EJ-N4.11/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Contracts</RootNamespace>
+    <AssemblyName>Tramos.Contracts</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+@page "/bacheos/{Id:guid}"
+
+<PageTitle>Bacheo · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="bacheos">Bacheos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Detalle</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Bacheo <em>en su tramo</em></h1>
+        <p>Corregir el área o marcarlo reparado. Las reglas las decide el servidor.</p>
+    </div>
+</div>
+
+@* La página es estática, como el alta de EJ-N4.11; sólo la modificación es interactiva (necesita el circuito). *@
+<ModificacionDelBacheo @rendermode="InteractiveServer" Id="Id" />
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+}

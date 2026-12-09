@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Las pruebas de Infrastructure de ID-1 en I3: las de EJ-N4.20, por su ruta (el modelo sin base, el seguimiento, la
+    consulta y la página contra PostgreSQL). Las de «Base» corren con el sistema arriba (pruebas/integracion.sh).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure.Tests</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <A>$(EJ420)tests/EJ-N4.20.Tramos.Infrastructure.Tests/</A>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**" Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ID-1.Tramos.Infrastructure\ID-1.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

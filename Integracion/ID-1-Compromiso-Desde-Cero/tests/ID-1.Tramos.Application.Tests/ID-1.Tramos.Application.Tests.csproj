@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Las pruebas de Application de ID-1 en I3 (pruebas unitarias, sin base): las de EJ-N4.20 y el alta del bacheo de
+    EJ-N4.11, por su ruta; propias, las de la modificación del bacheo (HC-6) y los dos repositorios falsos.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Application.Tests</RootNamespace>
+    <AssemblyName>Tramos.Application.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <A>$(EJ420)tests/EJ-N4.20.Tramos.Application.Tests/</A>
+    <B>$(EJ411)tests/EJ-N4.11.Tramos.Application.Tests/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Los casos de uso del tramo (EJ-N4.20) y el alta del bacheo (EJ-N4.11). Los dos repositorios falsos son propios:
+         implementan los puertos que juntan las dos porciones. -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)FakeTramoRepository.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(B)AltaDeBacheoHandlerTests.cs" Link="EJ-N4.11/AltaDeBacheoHandlerTests.cs" />
+  </ItemGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ID-1.Tramos.Application\ID-1.Tramos.Application.csproj" />
+  </ItemGroup>
+
+</Project>

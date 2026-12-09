@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Infrastructure de ID-1 en I3. De EJ-N4.20: el contexto, las configuraciones, las migraciones (las mismas que
+    EJ-N4.11: las dos parten de EJ-N3.16), la unidad de trabajo y las consultas del tramo. De EJ-N4.11: el registro de
+    los servicios (que ya suma los del bacheo) y la consulta del bacheo.
+    Propio de ID-1: los dos repositorios, porque implementan los puertos que juntan las dos porciones.
+  -->
+  <PropertyGroup>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.Infrastructure/</A>
+    <B>$(EJ411)src/EJ-N4.11.Tramos.Infrastructure/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(A)**/*.cs"
+             Exclude="$(A)bin/**;$(A)obj/**;$(A)DependencyInjection.cs;$(A)Persistence/Repositories/TramoRepository.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(B)DependencyInjection.cs;$(B)Persistence/Consultas/ConsultaDeBacheos.cs"
+             Link="EJ-N4.11/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ID-1.Tramos.Application\ID-1.Tramos.Application.csproj" />
+  </ItemGroup>
+
+  <!-- Los mismos paquetes que EJ-N4.20; las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,150 @@
+@using System.ComponentModel.DataAnnotations
+@inject ModificacionDeBacheos Api
+
+@* La modificación de un bacheo (HC-6). Muestra el bacheo como lo publica la API y ofrece las dos acciones de la
+   historia: corregir el área y marcarlo reparado. No repite las reglas: el formulario sólo anticipa que el área no
+   falte, y lo que el servidor rechaza se muestra al lado del campo que nombra («dato»), o arriba si no nombra ninguno.
+   Después de cada cambio vuelve a leer el bacheo: el acuse sale de lo que devolvió el servidor. *@
+
+<div class="section-label">
+    <h2>Datos</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+<div class="contenido">
+    <div role="status">
+        @if (acuse is not null)
+        {
+            <p class="msg-state msg-state--ok" data-acuse>@acuse</p>
+        }
+    </div>
+    <div role="alert">
+        @if (general is not null)
+        {
+            <p class="msg-state msg-state--error" data-aviso>@general</p>
+        }
+    </div>
+
+    @if (sinRespuesta)
+    {
+        <p class="msg-state msg-state--error">No se pudo leer el bacheo: el servidor no respondió. <a href="bacheos">Volver a la lista</a></p>
+    }
+    else if (bacheo is null)
+    {
+        <p class="msg-state">No hay un bacheo con ese identificador. <a href="bacheos">Volver a la lista</a></p>
+    }
+    else
+    {
+        <div class="panel">
+            <div class="panel__body">
+                <div class="field"><div class="field__label">Tramo</div><div class="field__value">@bacheo.Tramo</div></div>
+                <div class="field"><div class="field__label">Progresiva</div><div class="field__value">@Formato.Km(bacheo.ProgresivaKm)</div></div>
+                <div class="field"><div class="field__label">Área</div><div class="field__value" data-area>@Formato.M2(bacheo.AreaM2)</div></div>
+                <div class="field"><div class="field__label">Estado</div><div class="field__value" data-estado>@bacheo.Estado</div></div>
+            </div>
+        </div>
+
+        <div class="acciones-del-bacheo">
+            <EditForm EditContext="contexto" OnValidSubmit="CorregirAsync" class="form panel">
+                <DataAnnotationsValidator />
+                <div class="form__row">
+                    <label class="form__label" for="area">Área corregida (m²)</label>
+                    <InputNumber id="area" class="form__input" @bind-Value="formulario.AreaM2" />
+                    <span class="form__hint">Mayor que cero, con hasta dos decimales.</span>
+                    <ValidationMessage For="() => formulario.AreaM2" />
+                </div>
+                <div class="form__actions">
+                    <button type="submit" class="btn btn--primario" data-accion="corregir" disabled="@enCurso">Corregir el área</button>
+                </div>
+            </EditForm>
+
+            <div class="form panel">
+                <p class="form__hint">Marcar reparado cambia el estado a Reparado. Un bacheo reparado no se marca otra vez.</p>
+                <div class="form__actions">
+                    <button type="button" class="btn btn--secundario" data-accion="reparado" disabled="@enCurso" @onclick="MarcarReparadoAsync">Marcar reparado</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    /// <summary>Lo que la persona escribe. El [Required] es lo único que el formulario decide.</summary>
+    public sealed class Formulario
+    {
+        [Required(ErrorMessage = "Escriba el área, en m².")]
+        public decimal? AreaM2 { get; set; }
+    }
+
+    private readonly Formulario formulario = new();
+    private EditContext contexto = null!;
+    private ValidationMessageStore delServidor = null!;
+    private BacheoResponse? bacheo;
+    private bool sinRespuesta;
+    private string? acuse;
+    private string? general;
+    private bool enCurso;
+
+    protected override void OnInitialized()
+    {
+        contexto = new EditContext(formulario);
+        delServidor = new ValidationMessageStore(contexto);
+        contexto.OnFieldChanged += (_, e) =>
+        {
+            delServidor.Clear(e.FieldIdentifier);
+            contexto.NotifyValidationStateChanged();
+        };
+    }
+
+    protected override async Task OnParametersSetAsync() => await LeerAsync();
+
+    private async Task LeerAsync() => (sinRespuesta, bacheo) = await Api.ObtenerAsync(Id);
+
+    private async Task CorregirAsync()
+    {
+        var resultado = await EnviarAsync(() => Api.CorregirAreaAsync(Id, new CorreccionDeAreaRequest(formulario.AreaM2)));
+        if (resultado && bacheo is not null)
+            acuse = $"Área corregida: {Formato.M2(bacheo.AreaM2)}.";
+    }
+
+    private async Task MarcarReparadoAsync()
+    {
+        var resultado = await EnviarAsync(() => Api.MarcarReparadoAsync(Id));
+        if (resultado && bacheo is not null)
+            acuse = $"Bacheo marcado {bacheo.Estado.ToLowerInvariant()}.";
+    }
+
+    /// <summary>Envía, y si el servidor dijo que sí, vuelve a leer el bacheo. Devuelve true sólo con el sí del servidor.</summary>
+    private async Task<bool> EnviarAsync(Func<Task<ResultadoDelEnvio>> enviar)
+    {
+        delServidor.Clear();
+        acuse = null;
+        general = null;
+        enCurso = true;
+        var resultado = await enviar();
+        enCurso = false;
+
+        switch (resultado)
+        {
+            case ResultadoDelEnvio.Hecho:
+                await LeerAsync();
+                return true;
+
+            case ResultadoDelEnvio.Rechazado { Rechazo: var rechazo }:
+                // El área va a su campo; lo demás (el estado, o una regla sin dato) va arriba.
+                if (rechazo.PorCampo.TryGetValue(nameof(Formulario.AreaM2), out var mensajes))
+                    delServidor.Add(contexto.Field(nameof(Formulario.AreaM2)), mensajes);
+                else
+                    general = rechazo.Mensaje;
+                contexto.NotifyValidationStateChanged();
+                return false;
+
+            default:
+                general = "No se pudo guardar: el servidor no respondió. Pruebe de nuevo.";
+                return false;
+        }
+    }
+}

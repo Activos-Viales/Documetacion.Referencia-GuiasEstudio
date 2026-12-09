@@ -7,4 +7,6 @@ SET ROLE tramos_duenio;
 \i /esquema/esquema.sql
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO tramos_app;
 GRANT INSERT, UPDATE ON "Tramos" TO tramos_app;
+-- Desde I3, la porción B: la API da de alta bacheos (HC-5) y los modifica (HC-6). Tampoco los borra.
+GRANT INSERT, UPDATE ON "Bacheos" TO tramos_app;
 SQL

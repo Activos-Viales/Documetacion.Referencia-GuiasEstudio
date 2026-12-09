@@ -1,12 +1,13 @@
-# ID-1 · Incremento I2, la porción A: el tramo con su superficie, de la base al panel, con un solo comando.
+# ID-1 · Incremento I3, la porción B: el bacheo sobre el tramo de I2, de la base al panel, con un solo comando.
 # Se levanta desde esta carpeta, con las claves en un archivo FUERA del repositorio (copia de .env.example):
 #   docker compose --env-file ../../../viales.env build
 #   docker compose --env-file ../../../viales.env up -d --wait
 #   bash pruebas/probar.sh 8080 8081 ../../../viales.env
 #
-# En I2 la API y el panel son los de EJ-N4.20 (el ABM de tramos): la API da de alta, modifica y consulta tramos en
-# PostgreSQL con PostGIS, y el panel lee y escribe llamando a la API por HTTP; sólo referencia Contracts.
-# La base nace con sus dos cuentas, el esquema de las migraciones y el conjunto de datos de ejemplo.
+# En I3 la API y el panel son los proyectos de ID-1 (src/), que compilan por su ruta el ABM del tramo de EJ-N4.20 y
+# el alta del bacheo de EJ-N4.11, más la modificación del bacheo (HC-6). La API da de alta, modifica y consulta
+# tramos y bacheos en PostgreSQL con PostGIS; el panel lee y escribe llamando a la API por HTTP y sólo referencia
+# Contracts. La base nace con sus dos cuentas, el esquema de las migraciones y el conjunto de datos de ejemplo.
 
 # El nombre del proyecto: prefijo de los contenedores (guias-id1-db-1…), de la red y del volumen (guias-id1_datos).
 name: guias-id1
@@ -25,9 +26,10 @@ services:
       # Lo que la imagen corre una sola vez, cuando el volumen está vacío, en orden alfabético. Se monta cada archivo,
       # no la carpeta: montar la carpeta entera taparía el 10_postgis.sh de la imagen.
       - ./db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro   # las dos cuentas
-      - ./db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro   # el esquema, como la dueña, y los permisos
+      - ./db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro   # el esquema, como la dueña, y los permisos de la API
       - ./db/esquema.sql:/esquema/esquema.sql:ro                           # el script de las migraciones
-      # El conjunto de datos de ejemplo (ILUSTRATIVO), el mismo que siembra EJ-N4.20, por su ruta y sin copiarlo.
+      # El conjunto de datos de ejemplo (ILUSTRATIVO), el mismo que siembra EJ-N4.20, por su ruta y sin copiarlo:
+      # el del caso (con el bacheo del km 3,25 de RN99990020) más 21 tramos de RN9998.
       - ../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/sembrar.sql:/docker-entrypoint-initdb.d/50-datos.sql:ro
     healthcheck:
       # «Lista», no «corriendo»: por TCP (-h 127.0.0.1) sólo contesta el servidor definitivo. Mientras corren los

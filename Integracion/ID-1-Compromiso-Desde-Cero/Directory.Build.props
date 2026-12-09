@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Desde I3, ID-1 tiene proyectos propios (src/ y tests/), pero casi no tiene código propio: cada proyecto compila los
+    archivos de los ejemplos de la guía 1 por su ruta en el repositorio, sin copiarlos (Compile, Content y Link).
+    Sólo viven aquí los archivos que juntan dos ejemplos (el tramo de EJ-N4.20 y el bacheo de EJ-N4.11) y lo que
+    ningún ejemplo tiene todavía (la modificación del bacheo, HC-6). Cada uno dice de dónde sale.
+    Estas propiedades nombran las carpetas de los ejemplos una sola vez.
+  -->
+  <PropertyGroup>
+    <RaizDelRepo>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</RaizDelRepo>
+    <!-- La porción A: el ABM del tramo (HC-1 a HC-4), el paso de la cadena que usa ID-1 desde I2. -->
+    <EJ420>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/</EJ420>
+    <!-- La porción B: el alta del bacheo (HC-5), con el catálogo de EJ-N2.9 y las reglas de EJ-N2.14. -->
+    <EJ411>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/</EJ411>
+  </PropertyGroup>
+</Project>

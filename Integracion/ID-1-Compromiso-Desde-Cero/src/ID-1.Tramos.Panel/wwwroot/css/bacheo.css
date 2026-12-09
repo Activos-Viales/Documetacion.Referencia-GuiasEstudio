@@ -1,0 +1,13 @@
+/* bacheo.css · los bloques del formulario del bacheo (EJ-N4.11, panel.css, «Formularios y acuses») que la hoja de
+   EJ-N4.20 no tiene. Los demás bloques de ese apartado (.contenido, .btn--secundario, .msg-state--ok y --error,
+   .form__label y .form__input) ya están, iguales, en la hoja de EJ-N4.20. Sólo usa tokens. */
+.form { display: grid; gap: 18px; padding: 20px; max-width: 560px; }
+.form__row { display: grid; gap: 4px; }
+.form__input:focus-visible { outline: 2px solid var(--primario); outline-offset: 1px; }
+.form__input.invalid { border-color: var(--danger); }   /* la clase la pone Blazor cuando el campo tiene un mensaje */
+.form__hint { font-size: .8rem; color: var(--ink-soft); }
+.validation-message { font-size: .85rem; color: var(--danger); font-weight: 600; }   /* la pone <ValidationMessage> */
+.form__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* La modificación del bacheo (HC-6): las dos acciones del detalle, una al lado de la otra cuando entran. */
+.acciones-del-bacheo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }

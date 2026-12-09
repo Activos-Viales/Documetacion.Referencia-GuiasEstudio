@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    El panel de ID-1 en I3: el panel de EJ-N4.20 (el ABM de tramos) más las pantallas del bacheo de EJ-N4.11 (la lista
+    y el alta), compilados desde su carpeta, sin copiarlos. Los .razor, la hoja de estilos y los guiones también se
+    toman por su ruta: Link les da el lugar que tendrían en este proyecto, y de ese lugar salen su espacio de nombres
+    y su dirección en wwwroot.
+    Propio de ID-1: Program.cs y los _Imports y App.razor, que juntan las dos porciones; la hoja bacheo.css, con los
+    bloques del formulario que EJ-N4.11 suma a su panel.css; la lista de bacheos con su enlace al detalle; y el detalle
+    con la modificación (HC-6).
+  -->
+  <PropertyGroup>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.Panel/</A>
+    <B>$(EJ411)src/EJ-N4.11.Tramos.Panel/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- De EJ-N4.20: el código C# del panel (el cliente de tramos, el rechazo, los datos y el mapa de navegación). -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)Program.cs"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- De EJ-N4.20: los componentes, menos los tres que ID-1 junta (App, _Imports) o reemplaza (la lista de bacheos). -->
+    <Content Include="$(A)Components/**/*.razor;$(A)Components/**/*.razor.css"
+             Exclude="$(A)Components/App.razor;$(A)Components/_Imports.razor;$(A)Components/Pages/ListaDeBacheos.razor"
+             Link="Components/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- El módulo JS del aviso de reconexión va como un archivo más de wwwroot, en la misma dirección que tendría al lado
+         de su componente (Components/Layout/ReconnectModal.razor.js, la que pide ReconnectModal.razor). Al lado del
+         componente no se puede: el SDK busca el componente de un .razor.js por su ruta dentro del proyecto, y un
+         componente tomado con Link no la tiene (error BLAZOR106). Por eso, también, JSModulesEnabled en false. -->
+    <Content Include="$(A)Components/Layout/ReconnectModal.razor.js" Link="wwwroot/Components/Layout/ReconnectModal.razor.js" />
+    <!-- De EJ-N4.20: la hoja, los tokens, la marca y el guion del tema, y la configuración. -->
+    <Content Include="$(A)wwwroot/**" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(A)appsettings.json;$(A)appsettings.Development.json" Link="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+
+    <!-- De EJ-N4.11: el cliente del bacheo, el alta y su formulario. -->
+    <Compile Include="$(B)Api/ClienteDeBacheos.cs" Link="Api/ClienteDeBacheos.cs" />
+    <Content Include="$(B)Components/Pages/AltaDeBacheo.razor" Link="Components/Pages/AltaDeBacheo.razor" />
+    <Content Include="$(B)Components/Formularios/FormularioDeBacheo.razor" Link="Components/Formularios/FormularioDeBacheo.razor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ID-1.Tramos.Contracts\ID-1.Tramos.Contracts.csproj" />
+    <!-- La biblioteca de componentes (Dialog y Wizard) del ABM de EJ-N4.20, por su ruta, como en I2. -->
+    <ProjectReference Include="$(EJ420)src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel</RootNamespace>
+    <AssemblyName>Tramos.Panel</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- Sin módulos JS «al lado del componente»: el único que hay va en wwwroot (ver arriba). -->
+    <JSModulesEnabled>false</JSModulesEnabled>
+  </PropertyGroup>
+
+</Project>
