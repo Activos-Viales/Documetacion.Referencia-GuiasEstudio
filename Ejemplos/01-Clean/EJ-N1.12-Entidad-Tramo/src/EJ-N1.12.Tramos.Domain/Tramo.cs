@@ -27,6 +27,15 @@ public class Tramo
 
     public bool EstaIncompleto => Codigo is null;
 
+    /// <summary>
+    /// La progresiva más grande que admite el diccionario de datos v1: precisión 9,3, es decir, hasta
+    /// 999.999,999 km. La columna de la base tiene la misma precisión.
+    /// </summary>
+    public const decimal ProgresivaMaximaKm = 999_999.999m;
+
+    /// <summary>Los decimales de una progresiva: tres, que en kilómetros son un metro (diccionario de datos v1).</summary>
+    public const int DecimalesDeLaProgresiva = 3;
+
     // Constructor privado: la única forma de crear un tramo es Crear, que hace cumplir las reglas.
     private Tramo() { }
 
@@ -44,6 +53,8 @@ public class Tramo
             throw new DomainException("La superficie del tramo es obligatoria: pavimentada o no pavimentada.");
         if (progresivaOrigenKm < 0)
             throw new DomainException("La progresiva de origen no puede ser negativa.");
+        RevisarPrecision(progresivaOrigenKm, "de origen");
+        RevisarPrecision(progresivaDestinoKm, "de destino");
         if (progresivaDestinoKm <= progresivaOrigenKm)
             throw new DomainException("La progresiva de destino tiene que ser mayor que la de origen.");
 
@@ -55,5 +66,17 @@ public class Tramo
             ProgresivaOrigenKm = progresivaOrigenKm,
             ProgresivaDestinoKm = progresivaDestinoKm,
         };
+    }
+
+    /// <summary>
+    /// La precisión 9,3 del diccionario. Sin esta regla, la base guarda 12.3456 como 12.346 sin avisar,
+    /// y rechaza 1000000 con un error que la API devuelve como 500.
+    /// </summary>
+    private static void RevisarPrecision(decimal progresivaKm, string cual)
+    {
+        if (progresivaKm > ProgresivaMaximaKm)
+            throw new DomainException($"La progresiva {cual} no puede pasar de 999999.999 km.");
+        if (decimal.Round(progresivaKm, DecimalesDeLaProgresiva) != progresivaKm)
+            throw new DomainException($"La progresiva {cual} admite hasta tres decimales: un metro.");
     }
 }

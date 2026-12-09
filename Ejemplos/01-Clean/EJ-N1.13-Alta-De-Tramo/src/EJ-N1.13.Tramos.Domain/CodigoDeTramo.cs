@@ -3,7 +3,7 @@ namespace Tramos.Domain;
 /// <summary>
 /// El código de un tramo: la ruta (prefijo de dos letras y cuatro dígitos) y cuatro dígitos de
 /// orden, diez caracteres en total. Por ejemplo, RN99990020 es el tramo 0020 de la ruta RN9999.
-/// Formato ILUSTRATIVO hasta el diccionario v1 del caso.
+/// Es el formato del diccionario de datos v1 del caso de estudio.
 /// Es un objeto de valor: no tiene identidad propia, y dos códigos con el mismo texto son iguales.
 /// </summary>
 public sealed record CodigoDeTramo

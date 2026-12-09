@@ -4,7 +4,7 @@
 
 **Temas.** T-N3.1.2 (endpoint con controladores) y T-N3.1.3 (validación, códigos y ProblemDetails), del capítulo de U-N3.1. La consulta por Id devuelve **la entidad tal cual**, a propósito: es el punto de partida de T-N3.1.5, que lo corrige en EJ-N3.16.
 
-**Es EJ-N2.14 más la API.** Esta carpeta es la solución completa en este paso: una copia de EJ-N2.14 (zona, ruta, tramo, el alta y el bacheo) que trae también lo que EJ-N2.7 sumó en su segunda parte, y a la que se suma la API:
+**Es EJ-N2.14 más la API.** Esta carpeta es la solución completa en este paso: una copia de EJ-N2.14 (zona, ruta, tramo, el alta, el bacheo y el panel) que trae también lo que EJ-N2.7 sumó en su segunda parte, y a la que se suma la API:
 
 | Se suma | Dónde |
 | --- | --- |
@@ -15,9 +15,11 @@
 | `Program.cs`: `AddControllers`, `AddProblemDetails`, el caso de uso, `UseExceptionHandler`, `UseStatusCodePages` y `MapControllers` | `src/EJ-N3.3.Tramos.WebAPI/` |
 | las pruebas de la API, con base: un pedido por código de respuesta | `tests/EJ-N3.3.Tramos.WebAPI.Tests/Api/` |
 
+**Por qué junta dos carpetas.** EJ-N2.14 copió EJ-N2.7 antes de su segunda parte, así que no tiene el proveedor ni la migración `Inicial`: este paso une EJ-N2.14 con esa segunda parte y suma la migración `Bacheos` para la tabla que EJ-N2.14 agregó.
+
 Lo demás no cambia. El caso de uso del alta es el de EJ-N1.13: pregunta si la ruta existe y si el código ya está, y confirma una sola vez con `IUnidadDeTrabajo`.
 
-**Códigos (medidos en `SALIDA.md`).** 201 con `Location` (alta); 200 (consulta); 400 (falta un dato, superficie fuera del catálogo, JSON roto); 422 (código repetido, ruta que no existe, código mal formado, progresivas al revés); 404 (Id inexistente); 405 (verbo que no existe).
+**Códigos (medidos en `SALIDA.md`).** 201 con `Location` (alta); 200 (consulta); 400 (falta la superficie o una progresiva, superficie fuera del catálogo, JSON roto); 422 (código repetido, ruta que no existe, código vacío o ausente, código mal formado, progresivas al revés, progresiva fuera de rango o con más de tres decimales); 404 (Id inexistente); 405 (verbo que no existe). El código no lleva `[Required]` en el contrato: el diccionario de datos pone esa regla en el caso de uso, que responde 422.
 
 **Datos.** Los del conjunto de ejemplo del caso de estudio (zonas 1 y 2; rutas `RN9999`, `RN9998` y `RH0001`; tramos `RN99990020` y `RN99990030`), que cada prueba de la API siembra en su base, y el tramo `RN99990040` que da de alta. ILUSTRATIVOS.
 

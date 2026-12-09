@@ -72,4 +72,28 @@ public class AltaDeTramoHandlerTests
         Assert.That(_repository.Guardados, Is.Empty);
         Assert.That(_unidadDeTrabajo.Confirmaciones, Is.Zero);
     }
+
+    [Test]
+    public void El_alta_con_una_progresiva_fuera_de_rango_se_rechaza_y_no_guarda_nada()
+    {
+        // 1000000 no entra en la precisión 9,3 del diccionario: la base no lo guardaría.
+        var error = Assert.ThrowsAsync<DomainException>(
+            () => _handler.Handle(new AltaDeTramoCommand("RN99990040", Superficie.Pavimentada, 0m, 1_000_000m)));
+
+        Assert.That(error!.Message, Does.Contain("no puede pasar de 999999.999 km"));
+        Assert.That(_repository.Guardados, Is.Empty);
+        Assert.That(_unidadDeTrabajo.Confirmaciones, Is.Zero);
+    }
+
+    [Test]
+    public void El_alta_con_mas_de_tres_decimales_se_rechaza_y_no_guarda_nada()
+    {
+        // 12.3456 tiene un decimal de más: la base lo redondearía a 12.346 sin avisar.
+        var error = Assert.ThrowsAsync<DomainException>(
+            () => _handler.Handle(new AltaDeTramoCommand("RN99990040", Superficie.Pavimentada, 0m, 12.3456m)));
+
+        Assert.That(error!.Message, Does.Contain("hasta tres decimales"));
+        Assert.That(_repository.Guardados, Is.Empty);
+        Assert.That(_unidadDeTrabajo.Confirmaciones, Is.Zero);
+    }
 }

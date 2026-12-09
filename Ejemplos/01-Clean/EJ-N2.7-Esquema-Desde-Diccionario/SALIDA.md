@@ -1,10 +1,10 @@
 # EJ-N2.7 · Salida
 
-Dos partes. La primera (pasos 1 a 7): el modelo y su configuración, sin base, corrida antes de sumar la segunda; describe la carpeta en el paso de U-N2.1. La segunda (pasos 8 a 19): el proveedor de PostgreSQL, la primera migración, la actualización sobre una base vacía y la salida de la lectura sin seguimiento, corrida sobre la carpeta completa.
+Dos partes. La primera (pasos 1 a 7): el modelo y su configuración, sin base, corrida sobre la carpeta sin lo que suma la segunda; describe la carpeta en el paso de U-N2.1. La segunda (pasos 8 a 19): el proveedor de PostgreSQL, la primera migración, la actualización sobre una base vacía y la salida de la lectura sin seguimiento, corrida sobre la carpeta completa.
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 02:02:03 a 02:02:34 (hora de Argentina; 05:02:03 a 05:02:34 UTC).
+- **Fecha:** 2026-12-09, de 03:27:16 a 03:27:37 (hora de Argentina; 06:27:16 a 06:27:37 UTC, como la muestra el contenedor).
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. `dotnet --version` da 10.0.403, el que fija `global.json`. Paquetes de `Directory.Packages.props`, en la raíz del repo: `Microsoft.EntityFrameworkCore` 10.0.12; en las pruebas, NUnit 4.3.2, `Microsoft.NET.Test.Sdk` 17.14.0, `NUnit3TestAdapter` 5.0.0 y `Microsoft.AspNetCore.Mvc.Testing` 10.0.11.
 - **Cómo se abre el contenedor** (desde la raíz del repo; las órdenes de abajo se escriben adentro):
 
@@ -14,6 +14,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-D
   mcr.microsoft.com/dotnet/sdk:10.0.403 bash
 ```
 
+- **La carpeta de esta parte** es la de hoy sin lo que suma la segunda: sin `DependencyInjection.cs` ni `Persistence/Migrations/` en Infrastructure, sin Npgsql ni `Relational` en su `.csproj`, sin la restricción `CK_Tramos_Superficie` en `TramoConfiguration.cs`, sin `Ruta.CambiarNombre` (ni sus dos pruebas), sin `ConBase/` ni `Migracion/` en las pruebas de Infrastructure, y con la WebAPI sin `Design` ni la llamada a `AddInfrastructure`. Es el estado del que copia EJ-N2.14. Con la carpeta completa, los pasos 3 y 4 dan otra cosa: los paquetes de la segunda parte y sus pruebas.
 - **Red:** sólo para el restore de NuGet. **Base:** ninguna.
 - **La falla provocada** cambia un archivo: el `diff` muestra la línea que se sumó, y la orden siguiente lo deshace.
 
@@ -21,13 +22,13 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-D
 
 | Paso | Qué | rc | Resultado |
 | --- | --- | --- | --- |
-| 1 | `dotnet build` del proyecto Domain, solo, y `sha256sum` de `Tramos.Domain.dll` | 0 | 0 avisos, 0 errores; huella `aa24b3e4…196bb3d` |
+| 1 | `dotnet build` del proyecto Domain, solo, y `sha256sum` de `Tramos.Domain.dll` | 0 | 0 avisos, 0 errores; huella `8350c99d…b0649e6` |
 | 2 | `dotnet build` de la solución entera, con EF Core en Infrastructure | 0 | 0 avisos, 0 errores. Para Domain, `Skipping target "CoreCompile"`; la huella es la misma (`sha256sum -c`: OK) |
 | 3 | `dotnet list … package` y `reference` | 0 | Domain no tiene paquetes. Infrastructure referencia sólo Application, y su único paquete directo es EF Core 10.0.12, sin proveedor |
-| 4 | `dotnet test` | 0 | 43 pruebas en verde: 24 en Domain, 6 en Application, 11 en Infrastructure y 2 en WebAPI |
+| 4 | `dotnet test` | 0 | 54 pruebas en verde: 33 en Domain, 8 en Application, 11 en Infrastructure y 2 en WebAPI |
 | 5 | `dotnet test` de Infrastructure, con la salida de cada prueba | 0 | 11 de 11. El modelo de zona, ruta y tramo como lo describe EF, y el error del contexto sin proveedor |
 | 6 | **Falla provocada:** `[Microsoft.EntityFrameworkCore.Index(nameof(Codigo), IsUnique = true)]` sobre `Tramo`, y `dotnet build` de Domain | **1** | `error CS0234: The type or namespace name 'EntityFrameworkCore' does not exist in the namespace 'Microsoft'`. Se repone el archivo |
-| 7 | Estado final, `dotnet test` | 0 | las 43 pruebas en verde |
+| 7 | Estado final, `dotnet test` | 0 | las 54 pruebas en verde |
 
 ## Lo que sirve a quien escribe
 
@@ -41,29 +42,30 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-D
 
 ## Salida completa
 
-Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos.
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera y la última línea son la hora de inicio y de fin.
 
 ```text
+2026-12-09T06:27:16+00:00
+
 ### 1. El Domain, compilado solo, y su huella
 $ dotnet --version
 10.0.403
 [rc=0]
 
 $ dotnet build src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj
-An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj (in 51 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj (in 64 ms).
   EJ-N2.7.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.28
+Time Elapsed 00:00:00.93
 [rc=0]
 
 $ sha256sum src/EJ-N2.7.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
-aa24b3e4f339ab7228076651052a6be6eb19687df0e51d10a87402cac196bb3d  src/EJ-N2.7.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+8350c99d8fefc2e51bc7c52de820b43156fe12bf455a0d09a73c6cb34b0649e6  src/EJ-N2.7.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
 [rc=0]
 
 ### 2. La solución entera, con EF Core en Infrastructure: el Domain no se vuelve a compilar
@@ -71,26 +73,28 @@ $ dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx -m:1 -v n > /tmp/build.log
 [rc=0]
 
 $ grep -n 'CoreCompile:\|Skipping target "CoreCompile"\|Done Building Project.*(default targets)' /tmp/build.log
-377:CoreCompile:
-378:Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
-383:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj" (default targets).
-386:CoreCompile:
-410:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/EJ-N2.7.Tramos.Application.csproj" (default targets).
-419:CoreCompile:
-438:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/EJ-N2.7.Tramos.Contracts.csproj" (default targets).
-447:CoreCompile:
-473:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj" (default targets).
-487:CoreCompile:
-530:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/EJ-N2.7.Tramos.WebAPI.csproj" (default targets).
-539:CoreCompile:
-720:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/EJ-N2.7.Tramos.Application.Tests.csproj" (default targets).
-729:CoreCompile:
-908:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/EJ-N2.7.Tramos.Domain.Tests.csproj" (default targets).
-917:CoreCompile:
-1110:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj" (default targets).
-1119:CoreCompile:
-1638:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/EJ-N2.7.Tramos.WebAPI.Tests.csproj" (default targets).
-1639:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/EJ-N2.7-Esquema-Desde-Diccionario.slnx" (default targets).
+160:CoreCompile:
+161:Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+166:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj" (default targets).
+169:CoreCompile:
+193:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/EJ-N2.7.Tramos.Application.csproj" (default targets).
+202:CoreCompile:
+221:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/EJ-N2.7.Tramos.Contracts.csproj" (default targets).
+230:CoreCompile:
+256:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj" (default targets).
+270:CoreCompile:
+319:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Panel/EJ-N2.7.Tramos.Panel.csproj" (default targets).
+333:CoreCompile:
+376:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/EJ-N2.7.Tramos.WebAPI.csproj" (default targets).
+385:CoreCompile:
+566:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/EJ-N2.7.Tramos.Application.Tests.csproj" (default targets).
+575:CoreCompile:
+754:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/EJ-N2.7.Tramos.Domain.Tests.csproj" (default targets).
+763:CoreCompile:
+956:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj" (default targets).
+965:CoreCompile:
+1484:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/EJ-N2.7.Tramos.WebAPI.Tests.csproj" (default targets).
+1485:Done Building Project "/repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/EJ-N2.7-Esquema-Desde-Diccionario.slnx" (default targets).
 [rc=0]
 
 $ tail -n 5 /tmp/build.log
@@ -98,7 +102,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:08.75
+Time Elapsed 00:00:05.17
 [rc=0]
 
 $ sha256sum -c /tmp/huella-antes
@@ -133,20 +137,20 @@ Project 'EJ-N2.7.Tramos.Infrastructure' has the following package references
 $ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --no-build
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 20 ms - Tramos.Domain.Tests.dll (net10.0)
 
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 27 ms - Tramos.Application.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 39 ms - Tramos.Domain.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
-Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 100 ms - Tramos.Application.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 193 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 192 ms - Tramos.Infrastructure.Tests.dll (net10.0)
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 358 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 502 ms - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 
 ### 5. El modelo, sin proveedor y sin base: las pruebas de Infrastructure, con su salida
@@ -194,7 +198,7 @@ No database provider has been configured for this DbContext. A provider can be c
 
   Passed Cada_entidad_tiene_su_clave [6 ms]
   Passed El_codigo_del_tramo_es_unico_admite_nulo_y_se_guarda_como_texto_de_10 [2 ms]
-  Passed El_modelo_completo_como_lo_describe_EF [6 ms]
+  Passed El_modelo_completo_como_lo_describe_EF [8 ms]
   Standard Output Messages:
  Model: 
    EntityType: Ruta
@@ -232,10 +236,10 @@ No database provider has been configured for this DbContext. A provider can be c
 
   Passed El_nombre_de_la_zona_es_obligatorio_y_unico [< 1 ms]
   Passed El_numero_de_zona_y_el_codigo_de_ruta_no_los_genera_la_base [< 1 ms]
-  Passed El_tramo_pertenece_a_una_ruta_por_una_propiedad_que_la_clase_no_tiene [1 ms]
+  Passed El_tramo_pertenece_a_una_ruta_por_una_propiedad_que_la_clase_no_tiene [< 1 ms]
   Passed La_ruta_pertenece_a_una_zona_y_la_zona_es_obligatoria [< 1 ms]
-  Passed Salen_tres_entidades_del_diccionario [1 ms]
-  Passed Sin_proveedor_el_contexto_no_arma_su_modelo [36 ms]
+  Passed Salen_tres_entidades_del_diccionario [< 1 ms]
+  Passed Sin_proveedor_el_contexto_no_arma_su_modelo [39 ms]
   Standard Output Messages:
  No database provider has been configured for this DbContext. A provider can be configured by overriding the 'DbContext.OnConfiguring' method or by using 'AddDbContext' on the application service provider. If 'AddDbContext' is used, then also ensure that your DbContext type accepts a DbContextOptions<TContext> object in its constructor and passes it to the base constructor for DbContext.
 
@@ -253,7 +257,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 11
      Passed: 11
- Total time: 0.7597 Seconds
+ Total time: 0.5482 Seconds
 [rc=0]
 
 ### 6. Falla provocada: el mapeo escrito dentro de la entidad (un atributo de EF Core en Tramo)
@@ -279,7 +283,7 @@ Build FAILED.
     0 Warning(s)
     1 Error(s)
 
-Time Elapsed 00:00:01.02
+Time Elapsed 00:00:00.69
 [rc=1]
 
 $ cp /tmp/Tramo.cs src/EJ-N2.7.Tramos.Domain/Tramo.cs
@@ -294,33 +298,34 @@ $ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 25 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 20 ms - Tramos.Domain.Tests.dll (net10.0)
   EJ-N2.7.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
   EJ-N2.7.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N2.7.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
   EJ-N2.7.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
-  EJ-N2.7.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
   EJ-N2.7.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
-Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-
-Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 269 ms - Tramos.Infrastructure.Tests.dll (net10.0)
   EJ-N2.7.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 288 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 289 ms - Tramos.WebAPI.Tests.dll (net10.0)
+  EJ-N2.7.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 27 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 59 ms - Tramos.Application.Tests.dll (net10.0)
+Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 75 ms - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
 
+2026-12-09T06:27:37+00:00
 ```
 
 ## Segunda parte · Qué se corrió
 
-- **Fecha:** 2026-12-09, de 02:37:28 a 02:38:23 (hora de Argentina; 05:37:28 a 05:38:23 UTC, como la muestra el contenedor).
+- **Fecha:** 2026-12-09, de 03:27:37 a 03:28:23 (hora de Argentina; 06:27:37 a 06:28:23 UTC, como la muestra el contenedor).
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`; `dotnet --version` da 10.0.403. La base, `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (PostgreSQL 18 con PostGIS 3.7).
 - **Paquetes,** de `Directory.Packages.props`, en la raíz del repo: en Infrastructure, `Microsoft.EntityFrameworkCore` 10.0.12, `Microsoft.EntityFrameworkCore.Relational` 10.0.12 y `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; en la WebAPI, `Microsoft.EntityFrameworkCore.Design` 10.0.12. La herramienta `dotnet-ef` 10.0.12, del manifiesto `.config/dotnet-tools.json` de la raíz.
 - **La migración** se generó antes, con la misma imagen y sin base, con esta orden; los tres archivos se copiaron a `src/EJ-N2.7.Tramos.Infrastructure/Persistence/Migrations/` sin editarlos:
@@ -352,7 +357,7 @@ docker stop ej-n2-7-pg
 - **Las dos bases:** `tramos` es la de la aplicación y de `dotnet ef` (variable `ConnectionStrings__Tramos`); `tramos_pruebas`, la de las pruebas (variable `ConnectionStrings__TramosPruebas`), que cada prueba borra y vuelve a crear. El usuario y la clave son los del contenedor de prueba, ILUSTRATIVOS.
 - **Red:** el SDK usa la red del contenedor de la base, y sale a internet sólo para el restore de NuGet y de la herramienta. **Volúmenes:** ninguno.
 - **Las fallas provocadas** no cambian ningún archivo: dos son pruebas que esperan el error de la base, y la tercera corre las pruebas con base sin la variable.
-- **En las líneas `$`** no se ven las comillas de la orden: `--filter "Category!=Base"` sale como `--filter Category!=Base`. Al escribirla, van.
+- **En las líneas `$`** se ven las órdenes tal como se escriben, con sus comillas.
 
 ## Segunda parte · Resultado, paso por paso
 
@@ -360,7 +365,7 @@ docker stop ej-n2-7-pg
 | --- | --- | --- | --- |
 | 8 | `dotnet build` de la solución | 0 | 0 avisos, 0 errores |
 | 9 | `dotnet list … package` y `grep UseNpgsql` | 0 | Domain y Application, sin paquetes. Infrastructure: EF Core 10.0.12, Relational 10.0.12 y Npgsql 10.0.3. WebAPI: sólo Design; por Infrastructure le llegan EF Core y Relational en 10.0.12. `UseNpgsql`, en una sola línea de código: `DependencyInjection.cs:22` |
-| 10 | `dotnet test --filter "Category!=Base"` | 0 | 49 en verde, sin base: 27 en Domain, 6 en Application, 14 en Infrastructure y 2 en WebAPI |
+| 10 | `dotnet test --filter "Category!=Base"` | 0 | 60 en verde, sin base: 36 en Domain, 8 en Application, 14 en Infrastructure y 2 en WebAPI |
 | 11 | `dotnet tool restore` y `dotnet ef dbcontext info` | 0 | `Provider name: Npgsql.EntityFrameworkCore.PostgreSQL`, `Database name: tramos` |
 | 12 | `dotnet ef migrations script` | 0 | el SQL de `Inicial`, para leer antes de aplicar |
 | 13 | `dotnet ef migrations list` | 0 | la base no existe (error de conexión en el registro); `Inicial (Pending)` |
@@ -369,7 +374,7 @@ docker stop ej-n2-7-pg
 | 16 | `dotnet ef migrations has-pending-model-changes` | 0 | `No changes have been made to the model since the last migration.` |
 | 17 | `dotnet test` de Infrastructure, `--filter "Category=Base"`, con la salida de cada prueba | 0 | 7 de 7 contra PostgreSQL, con dos fallas provocadas: sin migrar, **42P01**; superficie 9, **23514** |
 | 18 | **Falla provocada:** las mismas 7, sin la variable de la conexión | 0 | las 7 quedan ignoradas (`Skipped`), no fallan |
-| 19 | Estado final, `dotnet test` | 0 | 56 en verde: 27, 6, 21 y 2 |
+| 19 | Estado final, `dotnet test` | 0 | 67 en verde: 36, 8, 21 y 2 |
 
 ## Segunda parte · Lo que sirve a quien escribe
 
@@ -398,7 +403,7 @@ docker stop ej-n2-7-pg
 Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera línea es la hora de inicio, y la segunda, la espera de la base. La salida de cada prueba con base aparece dos veces: mientras corre y en `Standard Output Messages`. Los identificadores (Guid) cambian en cada corrida.
 
 ```text
-2026-12-09T05:37:28+00:00
+2026-12-09T06:27:37+00:00
 base lista a los 0 s
 
 ### 8. La solución entera, con el proveedor en Infrastructure: compila
@@ -407,23 +412,24 @@ $ dotnet --version
 [rc=0]
 
 $ dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx
-An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/EJ-N2.7.Tramos.Domain.Tests.csproj (in 6.02 sec).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/EJ-N2.7.Tramos.Application.Tests.csproj (in 2 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/EJ-N2.7.Tramos.WebAPI.Tests.csproj (in 6.11 sec).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj (in 4 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj (in 5 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj (in 2 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/EJ-N2.7.Tramos.Contracts.csproj (in 1 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/EJ-N2.7.Tramos.Application.csproj (in 2 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/EJ-N2.7.Tramos.WebAPI.csproj (in 3.79 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj (in 1.78 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/EJ-N2.7.Tramos.WebAPI.Tests.csproj (in 1.78 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/EJ-N2.7.Tramos.Domain.Tests.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/EJ-N2.7.Tramos.Application.Tests.csproj (in 4 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Panel/EJ-N2.7.Tramos.Panel.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj (in 3 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/EJ-N2.7.Tramos.Contracts.csproj (in 0.6 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/EJ-N2.7.Tramos.Application.csproj (in 0.8 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/EJ-N2.7.Tramos.WebAPI.csproj (in 4.4 sec).
   EJ-N2.7.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N2.7.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N2.7.Tramos.Panel -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Panel/bin/Debug/net10.0/Tramos.Panel.dll
   EJ-N2.7.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
-  EJ-N2.7.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
-  EJ-N2.7.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
   EJ-N2.7.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
+  EJ-N2.7.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N2.7.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
   EJ-N2.7.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
   EJ-N2.7.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
   EJ-N2.7.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
@@ -432,9 +438,8 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:16.89
+Time Elapsed 00:00:08.96
 [rc=0]
-
 
 ### 9. Qué cambió con el proveedor: paquetes por proyecto y la única línea que nombra el motor
 $ dotnet list src/EJ-N2.7.Tramos.Domain/EJ-N2.7.Tramos.Domain.csproj package
@@ -488,33 +493,29 @@ src/EJ-N2.7.Tramos.Infrastructure/DependencyInjection.cs:20:        // organismo
 src/EJ-N2.7.Tramos.Infrastructure/DependencyInjection.cs:22:        services.AddDbContext<TramosDbContext>(opciones => opciones.UseNpgsql(
 [rc=0]
 
-
 ### 10. Las pruebas que no piden base
-$ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --no-build --filter Category!=Base
+$ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --no-build --filter "Category!=Base"
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 44 ms - Tramos.Application.Tests.dll (net10.0)
-Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 23 ms - Tramos.Application.Tests.dll (net10.0)
 
-Passed!  - Failed:     0, Passed:    27, Skipped:     0, Total:    27, Duration: 22 ms - Tramos.Domain.Tests.dll (net10.0)
+Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 49 ms - Tramos.Domain.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 416 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 471 ms - Tramos.WebAPI.Tests.dll (net10.0)
 
 Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
 
-
 ### 11. La herramienta local y el contexto que ve desde el proyecto de inicio
 $ dotnet tool restore
 Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
-
-A newer version of tool 'dotnet-ef' is available (version '11.0.1'). Consider updating your manifest file.
 
 Restore was successful.
 [rc=0]
@@ -526,7 +527,6 @@ Database name: tramos
 Data source: tcp://localhost:5432
 Options: None
 [rc=0]
-
 
 ### 12. Leer antes de aplicar: el SQL de la migración Inicial
 $ dotnet ef migrations script --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
@@ -579,7 +579,6 @@ COMMIT;
 
 [rc=0]
 
-
 ### 13. La base todavía no existe: la migración está pendiente
 $ dotnet ef migrations list --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
 fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]
@@ -588,20 +587,19 @@ An error occurred using the connection to database 'tramos' on server 'tcp://loc
 20261209052518_Inicial (Pending)
 [rc=0]
 
-
 ### 14. Actualización local: dotnet ef database update crea la base vacía y le aplica Inicial
 $ dotnet ef database update --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
 fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]
       An error occurred using the connection to database 'tramos' on server 'tcp://localhost:5432'.
 An error occurred using the connection to database 'tramos' on server 'tcp://localhost:5432'.
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (36ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (77ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
       CREATE DATABASE tramos;
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
       SELECT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
       CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
           "MigrationId" character varying(150) NOT NULL,
           "ProductVersion" character varying(32) NOT NULL,
@@ -671,13 +669,12 @@ Done.
 
 $ dotnet ef migrations list --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
       SELECT "MigrationId", "ProductVersion"
       FROM "__EFMigrationsHistory"
       ORDER BY "MigrationId";
 20261209052518_Inicial
 [rc=0]
-
 
 ### 15. Una segunda actualización no aplica nada
 $ dotnet ef database update --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
@@ -713,15 +710,13 @@ No migrations were applied. The database is already up to date.
 Done.
 [rc=0]
 
-
 ### 16. Ningún cambio del modelo quedó sin migrar
 $ dotnet ef migrations has-pending-model-changes --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI --no-build
 No changes have been made to the model since the last migration.
 [rc=0]
 
-
 ### 17. Las pruebas con base: la base sin migrar, la migración, el alta, la lectura sin seguimiento y la restricción (con la salida de cada prueba)
-$ dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter Category=Base --logger console;verbosity=detailed
+$ dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter "Category=Base" --logger "console;verbosity=detailed"
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
@@ -741,26 +736,6 @@ SQL> UPDATE "Rutas" SET "Nombre" = @p0
      @p0 = 'Ruta del puerto nuevo'
 SaveChangesAsync devolvió 1
 
-SQL> SELECT EXISTS (
-         SELECT 1
-         FROM "Rutas" AS r
-         WHERE r."Codigo" = @codigoDeRuta)
-     @codigoDeRuta = 'RN9999'
-SQL> SELECT EXISTS (
-         SELECT 1
-         FROM "Tramos" AS t
-         WHERE t."Codigo" = @codigo)
-     @codigo = 'RN99990030'
-SQL> INSERT INTO "Tramos" ("Id", "Codigo", "ProgresivaDestinoKm", "ProgresivaOrigenKm", "RutaCodigo", "Superficie")
-     VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
-     @p0 = ab5c4dd5-7dce-40ad-8e5e-822552b58177
-     @p1 = 'RN99990030'
-     @p2 = 20
-     @p3 = 12.5
-     @p4 = 'RN9999'
-     @p5 = 2
-Tramo RN99990030, estado después del alta: Unchanged; RutaCodigo = RN9999
-
   Passed Contraste_leida_con_seguimiento_el_mismo_cambio_sale_en_un_UPDATE [1 s]
   Standard Output Messages:
  SQL> SELECT r."Codigo", r."Nombre", r."ZonaId"
@@ -777,7 +752,27 @@ Tramo RN99990030, estado después del alta: Unchanged; RutaCodigo = RN9999
  SaveChangesAsync devolvió 1
 
 
-  Passed El_alta_con_el_caso_de_uso_pregunta_por_la_ruta_y_por_el_codigo_y_confirma_un_INSERT [195 ms]
+SQL> SELECT EXISTS (
+         SELECT 1
+         FROM "Rutas" AS r
+         WHERE r."Codigo" = @codigoDeRuta)
+     @codigoDeRuta = 'RN9999'
+SQL> SELECT EXISTS (
+         SELECT 1
+         FROM "Tramos" AS t
+         WHERE t."Codigo" = @codigo)
+     @codigo = 'RN99990030'
+SQL> INSERT INTO "Tramos" ("Id", "Codigo", "ProgresivaDestinoKm", "ProgresivaOrigenKm", "RutaCodigo", "Superficie")
+     VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+     @p0 = 4a971494-5082-4d86-a396-d69514c1eccd
+     @p1 = 'RN99990030'
+     @p2 = 20
+     @p3 = 12.5
+     @p4 = 'RN9999'
+     @p5 = 2
+Tramo RN99990030, estado después del alta: Unchanged; RutaCodigo = RN9999
+
+  Passed El_alta_con_el_caso_de_uso_pregunta_por_la_ruta_y_por_el_codigo_y_confirma_un_INSERT [1 s]
   Standard Output Messages:
  SQL> SELECT EXISTS (
           SELECT 1
@@ -791,7 +786,7 @@ Tramo RN99990030, estado después del alta: Unchanged; RutaCodigo = RN9999
       @codigo = 'RN99990030'
  SQL> INSERT INTO "Tramos" ("Id", "Codigo", "ProgresivaDestinoKm", "ProgresivaOrigenKm", "RutaCodigo", "Superficie")
       VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
-      @p0 = ab5c4dd5-7dce-40ad-8e5e-822552b58177
+      @p0 = 4a971494-5082-4d86-a396-d69514c1eccd
       @p1 = 'RN99990030'
       @p2 = 20
       @p3 = 12.5
@@ -843,7 +838,7 @@ La base respondió SqlState 42P01: relation "Zonas" does not exist
 
 SQL (falló)> INSERT INTO "Tramos" ("Id", "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "RutaCodigo")
      VALUES (@p0, @p1, @p2, 20, 25, 'RN9999')
-     @p0 = 7db1487b-4bd3-4ad3-9998-02906734ef63
+     @p0 = cd0ffa47-537d-4e29-b843-52f6afd3dcb9
      @p1 = 'RN99990040'
      @p2 = 9
 Superficie 9: SqlState 23514, restricción CK_Tramos_Superficie: new row for relation "Tramos" violates check constraint "CK_Tramos_Superficie"
@@ -943,7 +938,7 @@ SQL> SELECT "MigrationId", "ProductVersion"
 Aplicadas: 20261209052518_Inicial
 
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed El_alta_con_una_ruta_que_no_existe_se_rechaza_sin_escribir [104 ms]
+  Passed El_alta_con_una_ruta_que_no_existe_se_rechaza_sin_escribir [343 ms]
   Standard Output Messages:
  SQL> SELECT EXISTS (
           SELECT 1
@@ -955,7 +950,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
       FROM "Tramos" AS t
 
 
-  Passed Falla_las_rutas_leidas_sin_seguimiento_no_se_guardan_si_cambian [73 ms]
+  Passed Falla_las_rutas_leidas_sin_seguimiento_no_se_guardan_si_cambian [325 ms]
   Standard Output Messages:
  SQL> SELECT r."Codigo", r."Nombre", r."ZonaId"
       FROM "Rutas" AS r
@@ -979,7 +974,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
  En la base, RN9998 sigue «Ruta del puerto»
 
 
-  Passed Falla_sin_migrar_la_base_vacia_no_tiene_tablas_y_el_primer_INSERT_da_42P01 [41 ms]
+  Passed Falla_sin_migrar_la_base_vacia_no_tiene_tablas_y_el_primer_INSERT_da_42P01 [115 ms]
   Standard Output Messages:
  SQL (falló)> SELECT "MigrationId", "ProductVersion"
       FROM "__EFMigrationsHistory"
@@ -993,18 +988,18 @@ NUnit Adapter 5.0.0.0: Test execution complete
  La base respondió SqlState 42P01: relation "Zonas" does not exist
 
 
-  Passed Falla_una_superficie_fuera_del_catalogo_escrita_por_SQL_la_rechaza_la_base_con_23514 [55 ms]
+  Passed Falla_una_superficie_fuera_del_catalogo_escrita_por_SQL_la_rechaza_la_base_con_23514 [130 ms]
   Standard Output Messages:
  SQL (falló)> INSERT INTO "Tramos" ("Id", "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "RutaCodigo")
       VALUES (@p0, @p1, @p2, 20, 25, 'RN9999')
-      @p0 = 7db1487b-4bd3-4ad3-9998-02906734ef63
+      @p0 = cd0ffa47-537d-4e29-b843-52f6afd3dcb9
       @p1 = 'RN99990040'
       @p2 = 9
  Superficie 9: SqlState 23514, restricción CK_Tramos_Superficie: new row for relation "Tramos" violates check constraint "CK_Tramos_Superficie"
  Superficie 2: entró (1 fila)
 
 
-  Passed Migrar_crea_la_base_le_aplica_Inicial_y_una_segunda_vez_no_aplica_nada [62 ms]
+  Passed Migrar_crea_la_base_le_aplica_Inicial_y_una_segunda_vez_no_aplica_nada [147 ms]
   Standard Output Messages:
  Primera vez:
  SQL> CREATE DATABASE tramos_pruebas;
@@ -1104,45 +1099,43 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 7
      Passed: 7
- Total time: 2.0831 Seconds
+ Total time: 4.2319 Seconds
 [rc=0]
 
-
 ### 18. Falla provocada: las pruebas con base, sin la variable de la conexión
-$ env -u ConnectionStrings__TramosPruebas dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter Category=Base
+$ env -u ConnectionStrings__TramosPruebas dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter "Category=Base"
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
   Skipped Contraste_leida_con_seguimiento_el_mismo_cambio_sale_en_un_UPDATE [12 ms]
-  Skipped El_alta_con_el_caso_de_uso_pregunta_por_la_ruta_y_por_el_codigo_y_confirma_un_INSERT [12 ms]
-  Skipped El_alta_con_una_ruta_que_no_existe_se_rechaza_sin_escribir [12 ms]
-  Skipped Falla_las_rutas_leidas_sin_seguimiento_no_se_guardan_si_cambian [12 ms]
-  Skipped Falla_sin_migrar_la_base_vacia_no_tiene_tablas_y_el_primer_INSERT_da_42P01 [12 ms]
-  Skipped Falla_una_superficie_fuera_del_catalogo_escrita_por_SQL_la_rechaza_la_base_con_23514 [12 ms]
-  Skipped Migrar_crea_la_base_le_aplica_Inicial_y_una_segunda_vez_no_aplica_nada [12 ms]
+  Skipped El_alta_con_el_caso_de_uso_pregunta_por_la_ruta_y_por_el_codigo_y_confirma_un_INSERT [13 ms]
+  Skipped El_alta_con_una_ruta_que_no_existe_se_rechaza_sin_escribir [13 ms]
+  Skipped Falla_las_rutas_leidas_sin_seguimiento_no_se_guardan_si_cambian [13 ms]
+  Skipped Falla_sin_migrar_la_base_vacia_no_tiene_tablas_y_el_primer_INSERT_da_42P01 [13 ms]
+  Skipped Falla_una_superficie_fuera_del_catalogo_escrita_por_SQL_la_rechaza_la_base_con_23514 [13 ms]
+  Skipped Migrar_crea_la_base_le_aplica_Inicial_y_una_segunda_vez_no_aplica_nada [13 ms]
 
-Skipped! - Failed:     0, Passed:     0, Skipped:     7, Total:     7, Duration: 12 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+Skipped! - Failed:     0, Passed:     0, Skipped:     7, Total:     7, Duration: 13 ms - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
-
 
 ### 19. Estado final: todas las pruebas, con base
 $ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --no-build
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
-A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    27, Skipped:     0, Total:    27, Duration: 37 ms - Tramos.Domain.Tests.dll (net10.0)
-
-Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 26 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 35 ms - Tramos.Application.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 32 ms - Tramos.Domain.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/tests/EJ-N2.7.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 382 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 404 ms - Tramos.WebAPI.Tests.dll (net10.0)
 
-Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 3 s - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
 
-2026-12-09T05:38:23+00:00
+2026-12-09T06:28:23+00:00
 ```

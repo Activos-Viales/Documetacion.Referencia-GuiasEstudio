@@ -5,8 +5,8 @@ namespace Tramos.WebAPI.Tests.Api;
 
 /// <summary>
 /// El alta (POST /api/tramos) y la consulta (GET /api/tramos/{id}) con cada código de respuesta: los criterios de
-/// HC-2 del caso y los del contrato. El controlador no tiene reglas: los 422 salen del dominio y del caso de uso, y
-/// los 400 del contrato de entrada, antes de llegar a la acción.
+/// HC-2 del caso, los del diccionario de datos y los del contrato. El controlador no tiene reglas: los 422 salen del
+/// dominio y del caso de uso, y los 400 del contrato de entrada, antes de llegar a la acción.
 /// </summary>
 [Category("Base")]
 [NonParallelizable]
@@ -70,6 +70,53 @@ public class AltaYConsultaTests : ApiConBase
 
         Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity));
         Assert.That(await TramosConCodigoAsync("RN99990040"), Is.Zero);
+    }
+
+    [Test]
+    public async Task Una_progresiva_fuera_de_rango_422_lo_rechaza_el_dominio_sin_escribir()
+    {
+        // Sin la regla del dominio, la base rechaza 1000000 (precisión 9,3) y la API responde 500.
+        var (estado, _, cuerpo) = await PedirAsync(HttpMethod.Post, "/api/tramos",
+            """{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":1000000}""");
+
+        Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity));
+        Assert.That(cuerpo, Does.Contain("no puede pasar de 999999.999 km"));
+        Assert.That(await TramosConCodigoAsync("RN99990040"), Is.Zero);
+    }
+
+    [Test]
+    public async Task Mas_de_tres_decimales_422_lo_rechaza_el_dominio_sin_escribir()
+    {
+        // Sin la regla del dominio, la base guarda 12.3456 como 12.346 sin avisar.
+        var (estado, _, cuerpo) = await PedirAsync(HttpMethod.Post, "/api/tramos",
+            """{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":12.3456}""");
+
+        Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity));
+        Assert.That(cuerpo, Does.Contain("hasta tres decimales"));
+        Assert.That(await TramosConCodigoAsync("RN99990040"), Is.Zero);
+    }
+
+    [TestCase("""{"codigo":"","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}""")]
+    [TestCase("""{"superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}""")]
+    public async Task Sin_codigo_422_lo_rechaza_el_caso_de_uso(string pedido)
+    {
+        var (estado, _, cuerpo) = await PedirAsync(HttpMethod.Post, "/api/tramos", pedido);
+
+        Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity));
+        Assert.That(cuerpo, Does.Contain("El código de tramo es obligatorio."));
+    }
+
+    [TestCase("rn9999")]
+    [TestCase("%20RN9999%20")]
+    public async Task La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios(string ruta)
+    {
+        // El diccionario de datos: los códigos se pasan a mayúsculas, en el alta y en la consulta.
+        var (estado, _, json) = await PedirAsync(HttpMethod.Get, $"/api/tramos?ruta={ruta}");
+
+        Assert.That(estado, Is.EqualTo(HttpStatusCode.OK));
+        using var documento = JsonDocument.Parse(json);
+        var codigos = documento.RootElement.EnumerateArray().Select(t => t.GetProperty("codigo").GetString());
+        Assert.That(codigos, Is.EqualTo(new[] { "RN99990020", "RN99990030" }));
     }
 
     [Test]

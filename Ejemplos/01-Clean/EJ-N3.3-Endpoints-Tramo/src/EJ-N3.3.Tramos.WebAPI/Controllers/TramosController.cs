@@ -28,9 +28,10 @@ public class TramosController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Alta(AltaDeTramoRequest request, CancellationToken ct)
     {
-        // Traducir el contrato al Command. Los ! son seguros: [ApiController] ya rechazó el pedido si faltaba algo.
+        // Traducir el contrato al Command. Los ! son seguros: [ApiController] ya rechazó el pedido si faltaba la
+        // superficie o una progresiva. El código puede faltar: el caso de uso lo exige y responde 422.
         var command = new AltaDeTramoCommand(
-            request.Codigo!,
+            request.Codigo ?? "",
             Enum.Parse<Superficie>(request.Superficie!),
             request.ProgresivaOrigenKm!.Value,
             request.ProgresivaDestinoKm!.Value);

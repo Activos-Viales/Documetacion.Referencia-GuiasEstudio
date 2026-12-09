@@ -14,9 +14,14 @@ public class ConsultaDeTramos : IConsultaDeTramos
 
     public ConsultaDeTramos(TramosDbContext context) => _context = context;
 
-    public async Task<IReadOnlyList<TramoDto>> DeLaRutaAsync(string ruta, CancellationToken ct = default) =>
-        await _context.Tramos
-            .Where(t => EF.Property<string?>(t, TramoConfiguration.RutaCodigo) == ruta)
+    public async Task<IReadOnlyList<TramoDto>> DeLaRutaAsync(string ruta, CancellationToken ct = default)
+    {
+        // El diccionario de datos: los códigos se guardan sin espacios y en mayúsculas, así que se buscan igual.
+        // Sin esta línea, «rn9999» da una lista vacía aunque el alta lo haya aceptado y guardado como RN9999.
+        var codigo = ruta.Trim().ToUpperInvariant();
+
+        return await _context.Tramos
+            .Where(t => EF.Property<string?>(t, TramoConfiguration.RutaCodigo) == codigo)
             .OrderBy(t => t.ProgresivaOrigenKm)
             .Select(t => new TramoDto(
                 t.Id,
@@ -25,4 +30,5 @@ public class ConsultaDeTramos : IConsultaDeTramos
                 t.ProgresivaOrigenKm,
                 t.ProgresivaDestinoKm))
             .ToListAsync(ct);
+    }
 }

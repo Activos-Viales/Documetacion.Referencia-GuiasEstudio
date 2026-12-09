@@ -2,7 +2,7 @@ namespace Tramos.Domain;
 
 /// <summary>
 /// El tipo de superficie del tramo. Es el dato del tramo que cambia el cálculo (contexto C4).
-/// Valores ILUSTRATIVOS hasta el diccionario v1 del caso.
+/// Son los valores del catálogo v1 del caso de estudio (ILUSTRATIVOS: el organismo todavía no dio los suyos).
 /// </summary>
 public enum Superficie
 {

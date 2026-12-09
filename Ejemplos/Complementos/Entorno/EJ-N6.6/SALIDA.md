@@ -1,7 +1,3 @@
-Método: corrida en contenedores, cada uno con su turno de cómputo
-Fecha-hora: 2026-12-09T00:08:33-03:00 a 00:09:56-03:00
-Quién: ejecutor de U-N6.2 (fase 1143)
-
 # EJ-N6.6 · PostGIS en un contenedor con volumen nombrado — salida
 
 ## Índice
@@ -12,7 +8,7 @@ Quién: ejecutor de U-N6.2 (fase 1143)
 4. Lo que sirve a la escritura
 5. Salida completa
 6. Cómo se reproduce
-7. Corridas de cierre: la plantilla del anexo de U-N6.2 y el montaje en `/var/lib/postgresql/data`
+7. Corridas adicionales: la plantilla del anexo de U-N6.2 y el montaje en `/var/lib/postgresql/data`
 
 ## 1. Qué se corrió
 
@@ -20,12 +16,12 @@ Quién: ejecutor de U-N6.2 (fase 1143)
 - **Imagen:** `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (`RepoDigests` de `docker image inspect` y la línea `Digest:` del `docker run` que la bajó). Creada el 2026-12-07T16:54:38Z. Trae PostgreSQL 18.7 (`PG_VERSION=18.7-1.pgdg13+5`) y PostGIS 3.7.0 (`POSTGIS_VERSION=3.7.0+dfsg-2.pgdg13+1`).
 - **Motor:** Docker Engine 29.10.1 y Docker Compose v5.8.1 (`docker version`, `docker compose version`). Compose no se usa en este ejemplo.
 - **Volumen nombrado:** `guias-ej-n6-6`, creado con `docker volume create` y borrado al final con `docker volume rm`.
-- **Contenedores:** cuatro, A a D, cada uno con `docker run --rm` (Docker lo borra al terminar), `--network none`, 2 CPU y 4 GB, y esta carpeta montada en `/ej` sólo para lectura. Cada uno con su turno: 889 (A), 890 (B), 891 (C) y 893 (D), los cuatro «terminado» con salida 0. Duración total: 83 s, con la bajada de la imagen.
+- **Contenedores:** cuatro, A a D, cada uno con `docker run --rm` (Docker lo borra al terminar), `--network none`, 2 CPU y 4 GB, y esta carpeta montada en `/ej` sólo para lectura. Los cuatro terminaron con salida 0. Duración total: 83 s, con la bajada de la imagen.
 - **`--user` no se usó:** la imagen arranca como root y su arranque baja a `postgres` (uid 999) por su cuenta, como muestra la línea «usuario del proceso postgres» de cada paso. Correrla con otro usuario no se probó.
 - **Contraseña:** `correr.sh` la genera al azar en cada corrida y `docker run` la toma del entorno con `-e POSTGRES_PASSWORD`, sin valor: no queda en ningún archivo ni en la línea de órdenes.
 - **Datos:** un tramo sintético, `RN-0001-A`, asfalto, una línea de dos puntos en EPSG:4326. ILUSTRATIVO: no es una ruta real. La tabla `tramo` es la mínima para el ejemplo, no el esquema del caso (ése lo arma la guía 1, U-N2.2 a U-N2.4).
 - **`global.json` y `Directory.Packages.props` de la raíz:** no aplican; el ejemplo no tiene código .NET.
-- **Repo:** rama `construccion/base-tecnica`, commit `79d501f`, con esta carpeta sin commitear.
+- **Repo:** commit `79d501f`, con esta carpeta sin commitear.
 
 ## 2. Resultado, paso por paso
 
@@ -65,7 +61,7 @@ rc de psql: 3
 
 ## 5. Salida completa
 
-La salida de `correr.sh`, sin cortes. Lo único cambiado son las líneas del lanzador con turno: dicen el número de turno y se quitó el resto. Las líneas de la bajada de la imagen salen sólo en la primera corrida de un equipo que no la tiene. El orden entre un `NOTICE` y la línea `CREATE EXTENSION` cambia entre corridas porque salen por canales distintos.
+La salida de `correr.sh`, sin cortes. Las líneas de la bajada de la imagen salen sólo en la primera corrida de un equipo que no la tiene. El orden entre un `NOTICE` y la línea `CREATE EXTENSION` cambia entre corridas porque salen por canales distintos.
 
 ```text
 ### 0 · el motor
@@ -76,7 +72,6 @@ Docker Compose version v5.8.1
 guias-ej-n6-6
 
 ### 2 · contenedor A: crea la base en el volumen y guarda un tramo
-turno 889: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 Unable to find image 'postgis/postgis:18-3.7' locally
 18-3.7: Pulling from postgis/postgis
 40748add9f4f: Pulling fs layer
@@ -158,7 +153,6 @@ INSERT 0 1
 
 rc de psql: 0
 == fin del paso crear (postgres apagado)
-turno 889 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### 3 · el contenedor A ya no existe; el volumen sí
@@ -167,7 +161,6 @@ DRIVER    VOLUME NAME
 local     guias-ej-n6-6
 
 ### 4 · contenedor B, nuevo, con el mismo volumen (sin contraseña ni base: ya existen)
-turno 890: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 == paso leer · contenedor f9d4d18c26e1 · 2026-12-09T03:09:20Z
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: sí (PG_VERSION 18)
@@ -185,11 +178,9 @@ usuario del proceso postgres: postgres (uid 999)
 
 rc de psql: 0
 == fin del paso leer (postgres apagado)
-turno 890 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### 5 · contraste: contenedor C, sin volumen nombrado, guarda el mismo tramo
-turno 891: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 == paso crear · contenedor 4b2b198f6bbd · 2026-12-09T03:09:24Z
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
@@ -218,11 +209,9 @@ INSERT 0 1
 
 rc de psql: 0
 == fin del paso crear (postgres apagado)
-turno 891 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### 6 · contraste: contenedor D, sin volumen nombrado, busca el tramo (falla provocada)
-turno 893: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 == paso leer · contenedor c2d9edb1075d · 2026-12-09T03:09:49Z
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
@@ -244,7 +233,6 @@ rc de psql: 3
 	       round(ST_Length(geom::geography)) AS metros
 	FROM tramo;
 == fin del paso leer (postgres apagado)
-turno 893 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### 7 · la imagen usada
@@ -272,27 +260,26 @@ bash Ejemplos/Complementos/Entorno/EJ-N6.6/correr.sh
 
 El guion crea el volumen `guias-ej-n6-6`, corre los cuatro contenedores y borra el volumen al final. Si se corta antes, el volumen queda: se borra con `docker volume rm guias-ej-n6-6`.
 
-## 7. Corridas de cierre: la plantilla del anexo de U-N6.2 y el montaje en `/var/lib/postgresql/data`
+## 7. Corridas adicionales: la plantilla del anexo de U-N6.2 y el montaje en `/var/lib/postgresql/data`
 
-Las corrió la presidencia al cerrar la fase 1143, el 2026-12-09 entre las 00:37 y las 00:56 (-03:00), con la misma imagen y el mismo motor de §1. Cada contenedor, con su turno (2 CPU y 4 GB, salvo el 905: 1 CPU y 1 GB). Los volúmenes, con prefijo `guias-`, se borraron al terminar. Las líneas del lanzador con turno van abreviadas, como en §5. No se agregaron archivos a esta carpeta: las órdenes son las que se muestran.
+Se corrieron el 2026-12-09 entre las 00:37 y las 00:56 (-03:00), con la misma imagen y el mismo motor de §1. Cada contenedor, con 2 CPU y 4 GB, salvo el del contraste de §7.1 (1 CPU y 1 GB). Los volúmenes, con prefijo `guias-`, se borraron al terminar. No se agregaron archivos a esta carpeta: las órdenes son las que se muestran.
 
 ### 7.1 La plantilla del anexo: `--env-file .env` y `-p 127.0.0.1:5432:5432`
 
 El `.env` es la copia de `.env.example` de EJ-N6.3 (`POSTGRES_USER=viales`, `POSTGRES_DB=viales`) con una clave generada al azar para la corrida; la clave no aparece en ninguna salida. Diferencias con la plantilla, y por qué:
-- **Sin `-d`:** el turno de cómputo sigue al `docker run`; con `-d`, la orden termina enseguida y el contenedor quedaría corriendo sin turno. El contenedor corre en primer plano y el lanzador le suma `--rm`, `--cpus` y `--memory`. Las demás opciones son las de la plantilla.
+- **Sin `-d`:** el contenedor corre en primer plano, con `--rm`, `--cpus` y `--memory` sumados; con `-d`, la orden termina enseguida y el contenedor queda corriendo. Las demás opciones son las de la plantilla.
 - **Nombres con prefijo:** `guias-viales-base` y `guias-viales-datos`, en vez de `viales-base` y `viales-datos`.
-- **El cliente:** se conectó desde dentro del contenedor (`docker exec`) por su dirección de red, no por el socket local: así entra por la regla `host all all all scram-sha-256` y pide la clave. Desde el anfitrión se comprobó que el puerto publicado abre (`/dev/tcp/127.0.0.1/5432`); un `psql` del anfitrión por ese puerto no se corrió (su turno quedó en cola y se canceló: turno 908).
+- **El cliente:** se conectó desde dentro del contenedor (`docker exec`) por su dirección de red, no por el socket local: así entra por la regla `host all all all scram-sha-256` y pide la clave. Desde el anfitrión se comprobó que el puerto publicado abre (`/dev/tcp/127.0.0.1/5432`); un `psql` del anfitrión por ese puerto no se corrió.
 
-Resultado: la base arranca con la clave del `.env`, publica 5432 sólo en `127.0.0.1`, acepta la clave del `.env` y rechaza otra; `docker rm -f` borra el contenedor (que sale con 137; por eso su turno cierra «cancelado») y el volumen queda.
+Resultado: la base arranca con la clave del `.env`, publica 5432 sólo en `127.0.0.1`, acepta la clave del `.env` y rechaza otra; `docker rm -f` borra el contenedor (que sale con 137) y el volumen queda.
 
-La base (turno 907):
+La base:
 
 ```text
 $ docker volume create guias-viales-datos
 guias-viales-datos
 [rc=0]
-$ docker run --name guias-viales-base -p 127.0.0.1:5432:5432 --env-file .env -v guias-viales-datos:/var/lib/postgresql postgis/postgis:18-3.7   # sin -d: el turno sigue al contenedor
-turno 907: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
+$ docker run --name guias-viales-base -p 127.0.0.1:5432:5432 --env-file .env -v guias-viales-datos:/var/lib/postgresql postgis/postgis:18-3.7   # sin -d: corre en primer plano
 The files belonging to this database system will be owned by user "postgres".
 This user must also own the server process.
 
@@ -365,7 +352,6 @@ PostgreSQL init process complete; ready for start up.
 2026-12-09 03:48:56.435 UTC [136] FATAL:  role "root" does not exist
 2026-12-09 03:48:56.673 UTC [153] FATAL:  password authentication failed for user "viales"
 2026-12-09 03:48:56.673 UTC [153] DETAIL:  Connection matched file "/var/lib/postgresql/18/docker/pg_hba.conf" line 128: "host all all all scram-sha-256"
-turno 907 cerrado (cancelado) [línea del lanzador]
 [rc=137]
 ```
 
@@ -405,10 +391,9 @@ $ docker volume rm guias-viales-datos
 guias-viales-datos
 ```
 
-Contraste: `-e POSTGRES_PASSWORD` sin la variable en la terminal (`env -u POSTGRES_PASSWORD`, y el contenedor con `--network none -e POSTGRES_PASSWORD postgis/postgis:18-3.7`; turno 905). La imagen no arranca:
+Contraste: `-e POSTGRES_PASSWORD` sin la variable en la terminal (`env -u POSTGRES_PASSWORD`, y el contenedor con `--network none -e POSTGRES_PASSWORD postgis/postgis:18-3.7`). La imagen no arranca:
 
 ```text
-turno 905: activo (perfil prioritario, 1 CPU, 1 GB) [línea del lanzador, abreviada]
 Error: Database is uninitialized and superuser password is not specified.
        You must specify POSTGRES_PASSWORD to a non-empty value for the
        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
@@ -418,7 +403,6 @@ Error: Database is uninitialized and superuser password is not specified.
 
        See PostgreSQL documentation about "trust":
        https://www.postgresql.org/docs/current/auth-trust.html
-turno 905 cerrado (cancelado) [línea del lanzador]
 [rc=1]
 ```
 
@@ -426,14 +410,13 @@ turno 905 cerrado (cancelado) [línea del lanzador]
 
 Resultado: la imagen no arranca. Su arranque encuentra un montaje en `/var/lib/postgresql/data`, aunque esté vacío, y sale con 1; el mensaje completo es el de la corrida G. En E y F, `paso.sh` lo muestra desde adentro: `psql` no encuentra el servidor (rc 2) y el registro termina con ese mensaje (`paso.sh` muestra sus 5 últimas líneas). Ninguna base se creó, así que F no tiene nada que leer.
 
-Contenedores E y F con `paso.sh`, como A y B pero con `-v guias-ej-n6-6-data:/var/lib/postgresql/data` (turnos 910 y 913). Se omitió la sección que mostraba la ruta del volumen en el anfitrión:
+Contenedores E y F con `paso.sh`, como A y B pero con `-v guias-ej-n6-6-data:/var/lib/postgresql/data`. Se omitió la sección que mostraba la ruta del volumen en el anfitrión:
 
 ```text
 ### H3-1 · crear el volumen nombrado
 guias-ej-n6-6-data
 
 ### H3-2 · contenedor E: el volumen montado en /var/lib/postgresql/data (la carpeta de la 17 y anteriores)
-turno 910: en_cola (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 == paso crear · contenedor 2831f79d2fd7 · 2026-12-09T03:51:17Z
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
@@ -451,11 +434,9 @@ rc de psql: 2
        discussion around this process, and suggestions for how to do so.
 /ej/paso.sh: line 31: kill: (9) - No such process
 == fin del paso crear (postgres apagado)
-turno 910 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### H3-3 · contenedor F, nuevo, con el mismo volumen en /var/lib/postgresql/data
-turno 913: en_cola (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 == paso leer · contenedor 9154fb208d7d · 2026-12-09T03:53:54Z
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
@@ -473,20 +454,18 @@ rc de psql: 2
        discussion around this process, and suggestions for how to do so.
 /ej/paso.sh: line 31: kill: (9) - No such process
 == fin del paso leer (postgres apagado)
-turno 913 cerrado (terminado) [línea del lanzador]
 rc del contenedor: 0
 
 ### H3-5 · limpieza
 guias-ej-n6-6-data
 ```
 
-Contenedor G: el arranque de la imagen, sin `paso.sh` (turno 914):
+Contenedor G: el arranque de la imagen, sin `paso.sh`:
 
 ```text
 $ docker volume create guias-ej-n6-6-data
 guias-ej-n6-6-data
 $ docker run --rm --network none -v guias-ej-n6-6-data:/var/lib/postgresql/data -e POSTGRES_PASSWORD -e POSTGRES_DB=viales postgis/postgis:18-3.7
-turno 914: activo (perfil prioritario, 2 CPU, 4 GB) [línea del lanzador, abreviada]
 Error: in 18+, these Docker images are configured to store database data in a
        format which is compatible with "pg_ctlcluster" (specifically, using
        major-version-specific directory names).  This better reflects how
@@ -508,7 +487,6 @@ Error: in 18+, these Docker images are configured to store database data in a
 
        See https://github.com/docker-library/postgres/issues/37 for a (long)
        discussion around this process, and suggestions for how to do so.
-turno 914 cerrado (cancelado) [línea del lanzador]
 [rc=1]
 $ docker volume rm guias-ej-n6-6-data
 guias-ej-n6-6-data

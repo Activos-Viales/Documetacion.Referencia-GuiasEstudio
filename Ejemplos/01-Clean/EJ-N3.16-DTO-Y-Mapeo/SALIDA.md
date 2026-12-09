@@ -4,7 +4,7 @@ La API del tramo con su contrato de salida, sobre la carpeta completa: EJ-N3.3 m
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 02:59:29 a 03:00:16 (hora de Argentina; 05:59:29 a 06:00:16 UTC, como la muestra el contenedor).
+- **Fecha:** 2026-12-09, de 03:29:53 a 03:30:57 (hora de Argentina; 06:29:53 a 06:30:57 UTC, como la muestra el contenedor).
 - **Imágenes, paquetes, herramienta y contenedores:** los mismos de EJ-N3.3 (ver su `SALIDA.md`): `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`. El SDK se abre en esta carpeta:
 
 ```bash
@@ -24,7 +24,7 @@ docker run --rm -it --network container:ej-n3-3-pg -v "$PWD":/repo \
 | Paso | Qué | rc | Resultado |
 | --- | --- | --- | --- |
 | 1 | `dotnet build` de la solución | 0 | 0 avisos, 0 errores |
-| 2 | `dotnet test --filter "Category!=Base"` | 0 | 63 en verde, sin base: 36 en Domain, 8 en Application, 17 en Infrastructure y 2 en WebAPI |
+| 2 | `dotnet test --filter "Category!=Base"` | 0 | 74 en verde, sin base: 45 en Domain, 10 en Application, 17 en Infrastructure y 2 en WebAPI |
 | 3 | `dotnet ef migrations has-pending-model-changes` | 0 | ningún cambio sin migrar |
 | 4 | la compuerta del contrato, con base | 0 | 4 de 4. Por Id, **200** con 5 campos: `id`, `codigo` y `superficie` como texto (`"Pavimentada"`), y las dos progresivas como número. `?ruta=RN9999`: `RN99990020` y `RN99990030`, en orden de progresiva. `?ruta=RH0001`: `[]`. Sin `ruta`: **400**, `errors.ruta` |
 | 5 | las dos lecturas, con su SQL | 0 | por Id: las **6** columnas de la tabla, `RutaCodigo` incluida, y el contexto sigue 1 entidad. La lista: **5** columnas, sin `RutaCodigo` en el `SELECT`, y el contexto no sigue ninguna |
@@ -32,7 +32,8 @@ docker run --rm -it --network container:ej-n3-3-pg -v "$PWD":/repo \
 | 7 | **Falla provocada:** por Id se devuelve la entidad, como en EJ-N3.3 | **1** | 1 de 4 en rojo: `Missing (2): < "codigo: String", "superficie: String" >`, `Extra (4): < "codigo: Object", "estaIncompleto: False", "longitudKm: Number", "superficie: Number" >` |
 | 8 | **Falla provocada:** además, un campo nuevo en `Tramo` (`CostoInternoPorKm`) | **1** | en rojo, y el campo nuevo aparece: `Extra (5): < "codigo: Object", "costoInternoPorKm: Number", … >` |
 | 9 | el mismo campo nuevo, con el controlador del contrato otra vez | 0 | en verde: la respuesta tiene los mismos 5 campos y el campo nuevo no llega |
-| 10 | Estado final, `dotnet test` | 0 | 95 en verde: 36, 8, 34 y 17 |
+| 10 | el alta y la consulta con los datos del diccionario, con base | 0 | 6 de 6: **422** por `1000000` («no puede pasar de 999999.999 km»), por `12.3456` («hasta tres decimales») y por el código vacío o ausente («El código de tramo es obligatorio.»); `?ruta=rn9999` y `?ruta=%20RN9999%20`, **200** con `RN99990020` y `RN99990030` |
+| 11 | Estado final, `dotnet test` | 0 | 112 en verde: 45, 10, 34 y 23 |
 
 ## Lo que sirve a quien escribe
 
@@ -42,17 +43,18 @@ docker run --rm -it --network container:ej-n3-3-pg -v "$PWD":/repo \
 - **La compuerta compara el nombre y el tipo JSON de cada campo.** El paso 6 es la falla que sólo ve el tipo: el modelo de lectura tiene los mismos nombres que el contrato, pero su superficie es el enum, que sale como número. Una prueba que comparara sólo los nombres la dejaría pasar.
 - **El paso 7 es EJ-N3.3:** con la entidad, la prueba marca los dos campos que sobran (`longitudKm` y `estaIncompleto`) y los dos que cambian de forma (`codigo` pasa a objeto, `superficie` a número). `estaIncompleto: False` es el tipo JSON de un booleano en `false`.
 - **«¿Qué llega al cliente si agrego una columna a la tabla?»** (guía de T-N3.1.5): con la entidad, llega (paso 8); con el contrato, no (paso 9). El campo nuevo de la falla es una propiedad calculada, sin columna: EF Core no la mapea y no hace falta otra migración.
+- **La ruta de la consulta se normaliza como la guarda el alta** (paso 10): sin espacios y en mayúsculas, como dice el diccionario de datos para los códigos. Antes, `?ruta=rn9999` daba `[]` aunque el tramo existiera (lo midió una sonda sobre esta carpeta). La línea está en `ConsultaDeTramos`, el adaptador de la consulta.
 - **Lo que la compuerta no ve:** un campo con el mismo nombre y el mismo tipo JSON y otro significado (por ejemplo, metros donde decía kilómetros), o un cambio de valores dentro de un texto. Para eso hace falta el contrato publicado (U-N3.2, EJ-N3.6) o un ejemplo de respuesta completo.
 - **El generador (variante opcional) no se construyó.** `Riok.Mapperly` 4.3.1 está en el `Directory.Packages.props` de la raíz y queda sin usar.
 - Las pruebas de la API levantan el programa dentro del proceso con `WebApplicationFactory` (`Microsoft.AspNetCore.Mvc.Testing` 10.0.11): es la herramienta de U-N5.3 (guía 2).
-- Ruido que no es del ejemplo: `An issue was encountered verifying workloads` (el SDK de la imagen). La salida de cada prueba aparece dos veces: mientras corre y en `Standard Output Messages`. Los identificadores (Guid) y los `traceId` cambian en cada corrida.
+- Ruido que no es del ejemplo: a veces, `An issue was encountered verifying workloads` (el SDK de la imagen; en esta corrida no apareció). La salida de cada prueba aparece dos veces: mientras corre y en `Standard Output Messages`. Los identificadores (Guid) y los `traceId` cambian en cada corrida.
 
 ## Salida completa
 
-Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera línea es la hora de inicio, y la segunda, la espera de la base.
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera línea es la hora de inicio, y la segunda, la espera de la base; la última, la hora de fin.
 
 ```text
-2026-12-09T05:59:29+00:00
+2026-12-09T06:29:53+00:00
 base lista a los 0 s
 
 ### 1. La solución, con el modelo de lectura, la consulta proyectada y el contrato de salida: compila
@@ -62,30 +64,32 @@ $ dotnet --version
 
 $ dotnet build EJ-N3.16-DTO-Y-Mapeo.slnx
   Determining projects to restore...
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/EJ-N3.16.Tramos.Infrastructure.Tests.csproj (in 225 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Domain.Tests/EJ-N3.16.Tramos.Domain.Tests.csproj (in 225 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/EJ-N3.16.Tramos.Application.Tests.csproj (in 4 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj (in 59 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj (in 1 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj (in 0.7 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj (in 0.5 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj (in 74 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/EJ-N3.16.Tramos.Application.csproj (in 0.7 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/EJ-N3.16.Tramos.Infrastructure.Tests.csproj (in 241 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj (in 241 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/EJ-N3.16.Tramos.Application.Tests.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Domain.Tests/EJ-N3.16.Tramos.Domain.Tests.csproj (in 3 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Panel/EJ-N3.16.Tramos.Panel.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj (in 0.9 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/EJ-N3.16.Tramos.Application.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj (in 37 ms).
   EJ-N3.16.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N3.16.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
   EJ-N3.16.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
   EJ-N3.16.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
   EJ-N3.16.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
   EJ-N3.16.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
-  EJ-N3.16.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
+  EJ-N3.16.Tramos.Panel -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Panel/bin/Debug/net10.0/Tramos.Panel.dll
   EJ-N3.16.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
   EJ-N3.16.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+  EJ-N3.16.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.91
+Time Elapsed 00:00:03.15
 [rc=0]
 
 ### 2. Las pruebas que no piden base
@@ -95,15 +99,15 @@ Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.
 A total of 1 test files matched the specified pattern.
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 78 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 33 ms - Tramos.Application.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
 
-A total of 1 test files matched the specified pattern.
-Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 97 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 54 ms - Tramos.Domain.Tests.dll (net10.0)
 Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 508 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 590 ms - Tramos.WebAPI.Tests.dll (net10.0)
 
 Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
@@ -124,24 +128,24 @@ Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-
 > POST /api/tramos
 > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 < 201 Created
-< Location: http://localhost/api/tramos/f190f9f4-aa99-449f-8660-db96ea4043bd
+< Location: http://localhost/api/tramos/59b307d7-8d02-4669-b44d-c76033591357
 
-> GET /api/tramos/f190f9f4-aa99-449f-8660-db96ea4043bd
+> GET /api/tramos/59b307d7-8d02-4669-b44d-c76033591357
 < 200 OK
 < Content-Type: application/json; charset=utf-8
-< {"id":"f190f9f4-aa99-449f-8660-db96ea4043bd","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+< {"id":"59b307d7-8d02-4669-b44d-c76033591357","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
 
 
 > GET /api/tramos?ruta=RN9999
 < 200 OK
 < Content-Type: application/json; charset=utf-8
-< [{"id":"1a421c78-93e2-4f5f-83a1-1c08467b8019","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"d3f0a135-64bd-4ccd-aff4-bc91cad29a7d","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+< [{"id":"1ba19d16-875e-4002-9445-2df06564e07b","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"eacbc758-661c-499c-8851-870eecf24193","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
 
 
 > GET /api/tramos
 < 400 Bad Request
 < Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ruta":["The ruta field is required."]},"traceId":"00-5f8ce6e931666ccaf9c17c4492f41128-85ac5a667f4b63f0-00"}
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ruta":["The ruta field is required."]},"traceId":"00-45e118817a9f571f1b16693a5664c0fa-4e235fd823cee630-00"}
 
 
 > GET /api/tramos?ruta=RH0001
@@ -156,34 +160,34 @@ NUnit Adapter 5.0.0.0: Test execution complete
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 201 Created
- < Location: http://localhost/api/tramos/f190f9f4-aa99-449f-8660-db96ea4043bd
+ < Location: http://localhost/api/tramos/59b307d7-8d02-4669-b44d-c76033591357
  
- > GET /api/tramos/f190f9f4-aa99-449f-8660-db96ea4043bd
+ > GET /api/tramos/59b307d7-8d02-4669-b44d-c76033591357
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < {"id":"f190f9f4-aa99-449f-8660-db96ea4043bd","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+ < {"id":"59b307d7-8d02-4669-b44d-c76033591357","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
  
 
 
-  Passed Los_tramos_de_una_ruta_publican_solo_los_campos_decididos_con_su_tipo [114 ms]
+  Passed Los_tramos_de_una_ruta_publican_solo_los_campos_decididos_con_su_tipo [163 ms]
   Standard Output Messages:
  > GET /api/tramos?ruta=RN9999
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < [{"id":"1a421c78-93e2-4f5f-83a1-1c08467b8019","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"d3f0a135-64bd-4ccd-aff4-bc91cad29a7d","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+ < [{"id":"1ba19d16-875e-4002-9445-2df06564e07b","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"eacbc758-661c-499c-8851-870eecf24193","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
  
 
 
-  Passed Sin_la_ruta_400 [77 ms]
+  Passed Sin_la_ruta_400 [169 ms]
   Standard Output Messages:
  > GET /api/tramos
  < 400 Bad Request
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ruta":["The ruta field is required."]},"traceId":"00-5f8ce6e931666ccaf9c17c4492f41128-85ac5a667f4b63f0-00"}
+ < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ruta":["The ruta field is required."]},"traceId":"00-45e118817a9f571f1b16693a5664c0fa-4e235fd823cee630-00"}
  
 
 
-  Passed Una_ruta_sin_tramos_da_una_lista_vacia [53 ms]
+  Passed Una_ruta_sin_tramos_da_una_lista_vacia [150 ms]
   Standard Output Messages:
  > GET /api/tramos?ruta=RH0001
  < 200 OK
@@ -196,7 +200,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 4
      Passed: 4
- Total time: 2.1596 Seconds
+ Total time: 3.1225 Seconds
 [rc=0]
 
 ### 5. Las dos lecturas y su SQL: por Id carga la entidad; la lista de la ruta proyecta
@@ -209,22 +213,22 @@ Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-
    NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
 SQL> SELECT t."Id", t."Codigo", t."Superficie", t."ProgresivaOrigenKm", t."ProgresivaDestinoKm"
      FROM "Tramos" AS t
-     WHERE t."RutaCodigo" = @ruta
+     WHERE t."RutaCodigo" = @codigo
      ORDER BY t."ProgresivaOrigenKm"
-     @ruta = 'RN9999'
-  TramoDto { Id = 2ac197e2-e07c-4bd9-913e-4a25467b64f3, Codigo = RN99990020, Superficie = Pavimentada, ProgresivaOrigenKm = 0.000, ProgresivaDestinoKm = 12.500 }
-  TramoDto { Id = 44df51b2-98c7-4f74-96f9-bff78899920e, Codigo = RN99990030, Superficie = NoPavimentada, ProgresivaOrigenKm = 12.500, ProgresivaDestinoKm = 20.000 }
+     @codigo = 'RN9999'
+  TramoDto { Id = 7ac42efa-b5bc-485c-aba7-75f47867dded, Codigo = RN99990020, Superficie = Pavimentada, ProgresivaOrigenKm = 0.000, ProgresivaDestinoKm = 12.500 }
+  TramoDto { Id = fb58a42d-87e3-4e0f-9ebe-714dba581f8f, Codigo = RN99990030, Superficie = NoPavimentada, ProgresivaOrigenKm = 12.500, ProgresivaDestinoKm = 20.000 }
 Entidades que sigue el contexto: 0
 
-  Passed La_lista_de_una_ruta_proyecta_solo_las_columnas_del_modelo_de_lectura_y_no_sigue_nada [1 s]
+  Passed La_lista_de_una_ruta_proyecta_solo_las_columnas_del_modelo_de_lectura_y_no_sigue_nada [3 s]
   Standard Output Messages:
  SQL> SELECT t."Id", t."Codigo", t."Superficie", t."ProgresivaOrigenKm", t."ProgresivaDestinoKm"
       FROM "Tramos" AS t
-      WHERE t."RutaCodigo" = @ruta
+      WHERE t."RutaCodigo" = @codigo
       ORDER BY t."ProgresivaOrigenKm"
-      @ruta = 'RN9999'
-   TramoDto { Id = 2ac197e2-e07c-4bd9-913e-4a25467b64f3, Codigo = RN99990020, Superficie = Pavimentada, ProgresivaOrigenKm = 0.000, ProgresivaDestinoKm = 12.500 }
-   TramoDto { Id = 44df51b2-98c7-4f74-96f9-bff78899920e, Codigo = RN99990030, Superficie = NoPavimentada, ProgresivaOrigenKm = 12.500, ProgresivaDestinoKm = 20.000 }
+      @codigo = 'RN9999'
+   TramoDto { Id = 7ac42efa-b5bc-485c-aba7-75f47867dded, Codigo = RN99990020, Superficie = Pavimentada, ProgresivaOrigenKm = 0.000, ProgresivaDestinoKm = 12.500 }
+   TramoDto { Id = fb58a42d-87e3-4e0f-9ebe-714dba581f8f, Codigo = RN99990030, Superficie = NoPavimentada, ProgresivaOrigenKm = 12.500, ProgresivaDestinoKm = 20.000 }
  Entidades que sigue el contexto: 0
 
 
@@ -232,17 +236,17 @@ SQL> SELECT t."Id", t."Codigo", t."ProgresivaDestinoKm", t."ProgresivaOrigenKm",
      FROM "Tramos" AS t
      WHERE t."Id" = @id
      LIMIT 1
-     @id = d9ddbf56-669c-4506-b7e1-6ce4ec0713c9
+     @id = 0f1c4580-d843-4194-8aa0-e897482addf5
 Entidades que sigue el contexto: 1
 
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Por_id_se_carga_la_entidad_con_todas_sus_columnas_y_el_contexto_la_sigue [141 ms]
+  Passed Por_id_se_carga_la_entidad_con_todas_sus_columnas_y_el_contexto_la_sigue [248 ms]
   Standard Output Messages:
  SQL> SELECT t."Id", t."Codigo", t."ProgresivaDestinoKm", t."ProgresivaOrigenKm", t."RutaCodigo", t."Superficie"
       FROM "Tramos" AS t
       WHERE t."Id" = @id
       LIMIT 1
-      @id = d9ddbf56-669c-4506-b7e1-6ce4ec0713c9
+      @id = 0f1c4580-d843-4194-8aa0-e897482addf5
  Entidades que sigue el contexto: 1
 
 
@@ -250,7 +254,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 2
      Passed: 2
- Total time: 1.9054 Seconds
+ Total time: 4.8570 Seconds
 [rc=0]
 
 ### 6. Falla provocada: la consulta por Id devuelve el modelo de lectura sin traducirlo al contrato. Los nombres son los mismos; el tipo de la superficie, no
@@ -267,8 +271,8 @@ $ diff /tmp/TramosController.cs src/EJ-N3.16.Tramos.WebAPI/Controllers/TramosCon
 $ dotnet test tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~ContratoDelTramo"
   Determining projects to restore...
   All projects are up-to-date for restore.
-  EJ-N3.16.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N3.16.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N3.16.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N3.16.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
   EJ-N3.16.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
   EJ-N3.16.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
@@ -301,17 +305,17 @@ A total of 1 test files matched the specified pattern.
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 201 Created
- < Location: http://localhost/api/tramos/a558de89-a789-4592-b35d-b64cf862ebd8
+ < Location: http://localhost/api/tramos/f6c1a3d0-546a-4273-97d1-124f1a2e18e7
  
- > GET /api/tramos/a558de89-a789-4592-b35d-b64cf862ebd8
+ > GET /api/tramos/f6c1a3d0-546a-4273-97d1-124f1a2e18e7
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < {"id":"a558de89-a789-4592-b35d-b64cf862ebd8","codigo":"RN99990040","superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+ < {"id":"f6c1a3d0-546a-4273-97d1-124f1a2e18e7","codigo":"RN99990040","superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
  
 
 
 
-Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 2 s - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=1]
 
 $ cp /tmp/TramosController.cs src/EJ-N3.16.Tramos.WebAPI/Controllers/TramosController.cs
@@ -367,17 +371,17 @@ A total of 1 test files matched the specified pattern.
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 201 Created
- < Location: http://localhost/api/tramos/beae08ab-592d-4764-89cc-380363694890
+ < Location: http://localhost/api/tramos/573f34ff-c35b-4111-b125-c6c2baeae645
  
- > GET /api/tramos/beae08ab-592d-4764-89cc-380363694890
+ > GET /api/tramos/573f34ff-c35b-4111-b125-c6c2baeae645
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < {"id":"beae08ab-592d-4764-89cc-380363694890","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"estaIncompleto":false}
+ < {"id":"573f34ff-c35b-4111-b125-c6c2baeae645","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"estaIncompleto":false}
  
 
 
 
-Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 2 s - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=1]
 
 ### 8. Falla provocada: además, un campo nuevo en la entidad (un costo interno), con la consulta que devuelve la entidad
@@ -426,12 +430,12 @@ A total of 1 test files matched the specified pattern.
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 201 Created
- < Location: http://localhost/api/tramos/723b4cbc-3357-4125-911b-77ee574930b1
+ < Location: http://localhost/api/tramos/433176dd-31f5-441a-a988-cc6b97a24826
  
- > GET /api/tramos/723b4cbc-3357-4125-911b-77ee574930b1
+ > GET /api/tramos/433176dd-31f5-441a-a988-cc6b97a24826
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < {"id":"723b4cbc-3357-4125-911b-77ee574930b1","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"costoInternoPorKm":1250000,"estaIncompleto":false}
+ < {"id":"433176dd-31f5-441a-a988-cc6b97a24826","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"costoInternoPorKm":1250000,"estaIncompleto":false}
  
 
 
@@ -461,12 +465,12 @@ Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-
 > POST /api/tramos
 > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 < 201 Created
-< Location: http://localhost/api/tramos/9c0fc038-452c-40a4-9243-4d477bdfbbed
+< Location: http://localhost/api/tramos/1ac582d4-964b-4402-909d-9706934b5485
 
-> GET /api/tramos/9c0fc038-452c-40a4-9243-4d477bdfbbed
+> GET /api/tramos/1ac582d4-964b-4402-909d-9706934b5485
 < 200 OK
 < Content-Type: application/json; charset=utf-8
-< {"id":"9c0fc038-452c-40a4-9243-4d477bdfbbed","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+< {"id":"1ac582d4-964b-4402-909d-9706934b5485","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
 
 
 NUnit Adapter 5.0.0.0: Test execution complete
@@ -475,12 +479,12 @@ NUnit Adapter 5.0.0.0: Test execution complete
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 201 Created
- < Location: http://localhost/api/tramos/9c0fc038-452c-40a4-9243-4d477bdfbbed
+ < Location: http://localhost/api/tramos/1ac582d4-964b-4402-909d-9706934b5485
  
- > GET /api/tramos/9c0fc038-452c-40a4-9243-4d477bdfbbed
+ > GET /api/tramos/1ac582d4-964b-4402-909d-9706934b5485
  < 200 OK
  < Content-Type: application/json; charset=utf-8
- < {"id":"9c0fc038-452c-40a4-9243-4d477bdfbbed","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+ < {"id":"1ac582d4-964b-4402-909d-9706934b5485","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
  
 
 
@@ -488,42 +492,164 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 1
      Passed: 1
- Total time: 1.7857 Seconds
+ Total time: 2.1303 Seconds
 [rc=0]
 
 $ cp /tmp/Tramo.cs src/EJ-N3.16.Tramos.Domain/Tramo.cs
 [rc=0]
 
-### 10. Estado final: todas las pruebas, con base
+### 10. El alta y la consulta con los datos del diccionario: 422 por la progresiva fuera de rango, los decimales de más y el código que falta; la ruta en minúsculas o con espacios da los mismos tramos
+$ dotnet test tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~fuera_de_rango|FullyQualifiedName~decimales|FullyQualifiedName~Sin_codigo|FullyQualifiedName~La_ruta_de_la_consulta" --logger "console;verbosity=detailed"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  EJ-N3.16.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
+  EJ-N3.16.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N3.16.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N3.16.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N3.16.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
+  EJ-N3.16.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 6 of 6 NUnit test cases using Current Discovery mode, Non-Explicit run
+> GET /api/tramos?ruta=rn9999
+< 200 OK
+< Content-Type: application/json; charset=utf-8
+< [{"id":"7bfa2312-63a0-4e14-a112-c83c07c6045a","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"e99a276b-76ee-4306-befe-ce581cd1d46e","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+
+
+> GET /api/tramos?ruta=%20RN9999%20
+< 200 OK
+< Content-Type: application/json; charset=utf-8
+< [{"id":"061e908f-52d2-4ebc-8cae-348ff8c4285c","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"dba3ad23-529f-4d50-b3c4-169ad3b7b1f5","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+
+
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":12.3456}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","traceId":"00-efc704d9c1ae9a0ff6804f680bc9c598-4dcaf18e39154942-00"}
+
+
+> POST /api/tramos
+> {"codigo":"","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","traceId":"00-d5c33ac092887b6d4bdf0820a71d91a9-50463a2dd3c5dfc4-00"}
+
+
+> POST /api/tramos
+> {"superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","traceId":"00-0937bd5134aff9477c8dd6d04831fa78-d37e9d01688ecf4b-00"}
+
+
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":1000000}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino no puede pasar de 999999.999 km.","traceId":"00-33677fb1a3a50db2a2d3c8c66ae47ade-fdcc36c5e10a391a-00"}
+
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios("rn9999") [1 s]
+  Standard Output Messages:
+ > GET /api/tramos?ruta=rn9999
+ < 200 OK
+ < Content-Type: application/json; charset=utf-8
+ < [{"id":"7bfa2312-63a0-4e14-a112-c83c07c6045a","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"e99a276b-76ee-4306-befe-ce581cd1d46e","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+ 
+
+
+  Passed La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios("%20RN9999%20") [307 ms]
+  Standard Output Messages:
+ > GET /api/tramos?ruta=%20RN9999%20
+ < 200 OK
+ < Content-Type: application/json; charset=utf-8
+ < [{"id":"061e908f-52d2-4ebc-8cae-348ff8c4285c","codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":12.500},{"id":"dba3ad23-529f-4d50-b3c4-169ad3b7b1f5","codigo":"RN99990030","superficie":"NoPavimentada","progresivaOrigenKm":12.500,"progresivaDestinoKm":20.000}]
+ 
+
+
+  Passed Mas_de_tres_decimales_422_lo_rechaza_el_dominio_sin_escribir [205 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":12.3456}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","traceId":"00-efc704d9c1ae9a0ff6804f680bc9c598-4dcaf18e39154942-00"}
+ 
+
+
+  Passed Sin_codigo_422_lo_rechaza_el_caso_de_uso("{\"codigo\":\"\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [127 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","traceId":"00-d5c33ac092887b6d4bdf0820a71d91a9-50463a2dd3c5dfc4-00"}
+ 
+
+
+  Passed Sin_codigo_422_lo_rechaza_el_caso_de_uso("{\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [135 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","traceId":"00-0937bd5134aff9477c8dd6d04831fa78-d37e9d01688ecf4b-00"}
+ 
+
+
+  Passed Una_progresiva_fuera_de_rango_422_lo_rechaza_el_dominio_sin_escribir [158 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":1000000}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino no puede pasar de 999999.999 km.","traceId":"00-33677fb1a3a50db2a2d3c8c66ae47ade-fdcc36c5e10a391a-00"}
+ 
+
+
+
+Test Run Successful.
+Total tests: 6
+     Passed: 6
+ Total time: 2.9609 Seconds
+[rc=0]
+
+### 11. Estado final: todas las pruebas, con base
 $ dotnet test EJ-N3.16-DTO-Y-Mapeo.slnx
   Determining projects to restore...
   All projects are up-to-date for restore.
   EJ-N3.16.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
-  EJ-N3.16.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
-  EJ-N3.16.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
-Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-
-Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 34 ms - Tramos.Application.Tests.dll (net10.0)
   EJ-N3.16.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
-  EJ-N3.16.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 91 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 34 ms - Tramos.Domain.Tests.dll (net10.0)
+  EJ-N3.16.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
   EJ-N3.16.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
+  EJ-N3.16.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
   EJ-N3.16.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
   EJ-N3.16.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
-Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-
-Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
   EJ-N3.16.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 2 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    23, Skipped:     0, Total:    23, Duration: 6 s - Tramos.WebAPI.Tests.dll (net10.0)
+  EJ-N3.16.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 22 ms - Tramos.Application.Tests.dll (net10.0)
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 5 s - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
 
-2026-12-09T06:00:16+00:00
+2026-12-09T06:30:57+00:00
 ```

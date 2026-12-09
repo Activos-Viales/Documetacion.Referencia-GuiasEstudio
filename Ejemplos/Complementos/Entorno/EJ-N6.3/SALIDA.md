@@ -11,11 +11,10 @@
 
 ## 1. Qué se corrió
 
-- **Fecha:** 2026-12-09, de 00:34:47 a 00:35:05 (-03:00). Es la segunda corrida: la de 00:10:52 (turno 895) se rehízo al corregir el parche, que decía «12 paquetes» donde la lista da 13.
+- **Fecha:** 2026-12-09, de 00:34:47 a 00:35:05 (-03:00).
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`, con `--rm`, `--user` del usuario local y `-e HOME=/tmp`. Trae `git version 2.43.0`.
 - **SDK:** `dotnet --version` da `10.0.403`, con el `global.json` de la raíz del repo de guías. Runtime que trae: `Microsoft.NETCore.App 10.0.14`.
-- **Repo de guías:** montado sólo para lectura, en el commit `79d501f` (rama `construccion/base-tecnica`). El repositorio del caso se armó en `/tmp/caso-ej-n6-3`, dentro del contenedor, y se borró con él.
-- **Turnos:** 902, la corrida de la sección 4 (2 CPU, 4 GB, cerrado «terminado»); 892, la sonda de licencias de la sección 5 (igual imagen; cerrado «terminado»). Antes, 895 (la primera corrida, reemplazada) y 901 (una prueba con la salida de errores aparte, descartada).
+- **Repo de guías:** montado sólo para lectura, en el commit `79d501f`. El repositorio del caso se armó en `/tmp/caso-ej-n6-3`, dentro del contenedor, y se borró con él.
 
 ## 2. Resultado, paso por paso
 
@@ -35,7 +34,7 @@
 
 ## 4. Salida completa de la corrida
 
-Se omitieron sólo las dos líneas del lanzador del turno. Las líneas `$` son el eco que imprime el guion (`corre` y `como`, con `$*`), y ese eco no conserva las comillas de los argumentos: las órdenes exactas, con sus comillas, están en `demostrar.sh` (por ejemplo, `--format='%h %an  %s'` en L74). La salida se deja como salió.
+Las líneas `$` son el eco que imprime el guion (`corre` y `como`, con `$*`), y ese eco no conserva las comillas de los argumentos: las órdenes exactas, con sus comillas, están en `demostrar.sh` (por ejemplo, `--format='%h %an  %s'` en L74). La salida se deja como salió.
 
 ```text
 

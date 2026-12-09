@@ -60,4 +60,4 @@ dotnet ef database update --project src/EJ-N2.7.Tramos.Infrastructure --startup-
 dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx
 ```
 
-**Resultado esperado.** Sin base, 49 pruebas en verde: 27 en `Domain`, 6 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 56: las 7 de la categoría `Base` se suman a `Infrastructure`. Sin la variable de las pruebas, esas 7 quedan ignoradas, no fallan. Las órdenes, el SQL de la migración y la salida de cada prueba están en `SALIDA.md`.
+**Resultado esperado.** Sin base, 60 pruebas en verde: 36 en `Domain`, 8 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 67: las 7 de la categoría `Base` se suman a `Infrastructure`. Sin la variable de las pruebas, esas 7 quedan ignoradas, no fallan. Las órdenes, el SQL de la migración y la salida de cada prueba están en `SALIDA.md`.

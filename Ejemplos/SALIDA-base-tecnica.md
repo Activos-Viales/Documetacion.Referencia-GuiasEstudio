@@ -6,9 +6,9 @@
   - `dotnet --version` da `10.0.403`.
   - La solución se lista («No projects found in the solution.») y compila con 0 errores; el aviso «Unable to find a project to restore!» es el esperado en una solución sin proyectos.
   - Las 22 versiones fijadas existen: ninguna da NU1101 ni NU1102, y las 22 quedan en la caché.
-  - El restore de la sonda falla con **NU1605**: `bunit` 2.15.2 pide `Microsoft.AspNetCore.Components.WebAssembly` 10.0.13 o más, y la guía 7 fija 10.0.11. Afecta sólo a un proyecto que referencie los dos paquetes. Queda como pregunta abierta para el piloto (comentario en `Directory.Packages.props`).
-- **Lo que se omitió:** las líneas del lanzador, ajenas a la verificación.
-- **Cambio posterior a la corrida:** `global.json` pasó de `rollForward: latestFeature` a `latestPatch`, para que todos compilen con la misma banda de SDK (10.0.4xx). La salida de abajo muestra el `global.json` con el que se corrió. En la imagen hay un solo SDK, 10.0.403 (lo muestra `dotnet --list-sdks`), y las dos políticas eligen ese mismo; la diferencia aparece en una máquina con dos bandas y se verifica en el piloto.
+  - El restore de la sonda falla con **NU1605**: `bunit` 2.15.2 pide `Microsoft.AspNetCore.Components.WebAssembly` 10.0.13 o más, y la guía 7 fija 10.0.11. Afecta sólo a un proyecto que referencie los dos paquetes. Queda sin resolver (comentario en `Directory.Packages.props`).
+- **Lo que se omitió:** dos líneas ajenas a la verificación, que no imprimió el guion.
+- **Cambio posterior a la corrida:** `global.json` pasó de `rollForward: latestFeature` a `latestPatch`, para que todos compilen con la misma banda de SDK (10.0.4xx). La salida de abajo muestra el `global.json` con el que se corrió. En la imagen hay un solo SDK, 10.0.403 (lo muestra `dotnet --list-sdks`), y las dos políticas eligen ese mismo; la diferencia aparece en una máquina con dos bandas, y eso no se midió (SIN VERIFICAR).
 - **Cómo se reproduce:** al final, el guion literal y la orden que lo corre.
 
 ## Salida completa

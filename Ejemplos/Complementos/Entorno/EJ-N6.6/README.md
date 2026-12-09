@@ -38,4 +38,4 @@ El guion crea el volumen `guias-ej-n6-6` y lo borra al final. Si se corta antes,
 
 ## Resultado
 
-En `SALIDA.md`, en esta misma carpeta: §2 y §3 para los pasos y la falla provocada, §5 para la salida completa. La §7 suma dos corridas del cierre de la fase: la plantilla del anexo de U-N6.2 (una base que queda corriendo, con `--env-file .env` y `-p 127.0.0.1:5432:5432`) y el volumen montado en `/var/lib/postgresql/data`, donde la imagen 18 no arranca.
+En `SALIDA.md`, en esta misma carpeta: §2 y §3 para los pasos y la falla provocada, §5 para la salida completa. La §7 suma dos corridas más: la plantilla del anexo de U-N6.2 (una base que queda corriendo, con `--env-file .env` y `-p 127.0.0.1:5432:5432`) y el volumen montado en `/var/lib/postgresql/data`, donde la imagen 18 no arranca.

@@ -38,4 +38,4 @@ dotnet test tests/EJ-N2.14.Tramos.Infrastructure.Tests/EJ-N2.14.Tramos.Infrastru
 
 Cómo levantar la base y el SDK en contenedores está en `SALIDA.md`.
 
-**Resultado esperado.** Sin base, 55 pruebas en verde: 33 en `Domain`, 6 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 63: las 8 de `Seguimiento/SeguimientoConBaseTests.cs` se suman a las de `Infrastructure`. Los estados, el SQL y las fallas están en `SALIDA.md`.
+**Resultado esperado.** Sin base, 66 pruebas en verde: 42 en `Domain`, 8 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 74: las 8 de `Seguimiento/SeguimientoConBaseTests.cs` se suman a las de `Infrastructure`. Los estados, el SQL y las fallas están en `SALIDA.md`.

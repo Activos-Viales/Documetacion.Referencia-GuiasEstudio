@@ -4,6 +4,7 @@
     <Project Path="src/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj" />
     <Project Path="src/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj" />
     <Project Path="src/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj" />
+    <Project Path="src/EJ-N3.16.Tramos.Panel/EJ-N3.16.Tramos.Panel.csproj" />
     <Project Path="src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj" />
   </Folder>
   <Folder Name="/tests/">

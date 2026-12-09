@@ -10,13 +10,13 @@
 | --- | --- |
 | `AltaDeTramoCommand` y `AltaDeTramoHandler` | `src/EJ-N1.13.Tramos.Application/AltaDeTramo/` |
 | los puertos `IConsultaDeRutas` e `IUnidadDeTrabajo` | `src/EJ-N1.13.Tramos.Application/` |
-| `FakeTramoRepository`, `FakeConsultaDeRutas`, `FakeUnidadDeTrabajo` y cinco pruebas del alta | `tests/EJ-N1.13.Tramos.Application.Tests/` |
+| `FakeTramoRepository`, `FakeConsultaDeRutas`, `FakeUnidadDeTrabajo` y siete pruebas del alta | `tests/EJ-N1.13.Tramos.Application.Tests/` |
 
 Lo demás no cambia.
 
 **Quién confirma.** El repositorio prepara el alta y no la confirma; el handler confirma una sola vez, al final, cuando todas las reglas pasaron. Si una regla rechaza el alta, no se guarda ni se confirma nada.
 
-**Datos.** Los de la historia del alta del caso de estudio: las rutas `RN9999`, `RN9998` y `RH0001` existen; el alta de `RN99990040`, pavimentado, del km 20 al 31,5, se acepta; otra vez el mismo código, o un código de la ruta `RN1234`, que no existe, se rechaza. ILUSTRATIVOS.
+**Datos.** Los de la historia del alta del caso de estudio: las rutas `RN9999`, `RN9998` y `RH0001` existen; el alta de `RN99990040`, pavimentado, del km 20 al 31,5, se acepta; otra vez el mismo código, o un código de la ruta `RN1234`, que no existe, se rechaza. También se rechazan, sin guardar ni confirmar, el alta sin código y las progresivas que el diccionario no admite (`1000000`, fuera de rango; `12.3456`, con un decimal de más): esas dos reglas son de `Tramo.Crear`. ILUSTRATIVOS.
 
 **Precondiciones.** El SDK de `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y red para el primer restore. Paquetes: los de `Directory.Packages.props`, en la raíz del repo.
 
@@ -26,4 +26,4 @@ Lo demás no cambia.
 dotnet test EJ-N1.13-Alta-De-Tramo.slnx
 ```
 
-**Resultado esperado.** Todas las pruebas en verde: 6 en `Application` (las cinco del alta y la de la capa) y las de las otras capas. Cómo se vio el rojo (qué se quitó del handler y qué dijo la prueba) está en `SALIDA.md`.
+**Resultado esperado.** Todas las pruebas en verde: 8 en `Application` (las siete del alta y la de la capa) y las de las otras capas. Cómo se vio el rojo (qué se quitó del handler y qué dijo la prueba) está en `SALIDA.md`.

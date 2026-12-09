@@ -20,7 +20,7 @@ Lo demás no cambia: el alta, las migraciones y el esquema son los de EJ-N3.3.
 
 **El contrato.** `TramoResponse` tiene los cinco campos que pide la historia HC-3 del caso: el identificador, el código, la superficie como palabra del catálogo y las dos progresivas. En el JSON: `id`, `codigo` y `superficie` son texto; `progresivaOrigenKm` y `progresivaDestinoKm`, número. La longitud, el estado de incompleto y la ruta del tramo no salen, aunque la entidad o la tabla los tengan.
 
-**Endpoints.** `POST /api/tramos` (el alta, como en EJ-N3.3); `GET /api/tramos/{id}` (200 con `TramoResponse`, o 404); `GET /api/tramos?ruta=RN9999` (200 con la lista, ordenada por progresiva de origen; `[]` si la ruta no tiene tramos; 400 sin `ruta`).
+**Endpoints.** `POST /api/tramos` (el alta, como en EJ-N3.3); `GET /api/tramos/{id}` (200 con `TramoResponse`, o 404); `GET /api/tramos?ruta=RN9999` (200 con la lista, ordenada por progresiva de origen; `[]` si la ruta no tiene tramos; 400 sin `ruta`). La ruta se busca sin espacios y en mayúsculas, como la guarda el alta (diccionario de datos v1): `?ruta=rn9999` da los mismos tramos. La normalización está en la consulta, `ConsultaDeTramos`.
 
 **Datos.** Los del conjunto de ejemplo del caso de estudio, que cada prueba con base siembra en su base, y el tramo `RN99990040` que da de alta. ILUSTRATIVOS.
 
@@ -39,7 +39,7 @@ dotnet test EJ-N3.16-DTO-Y-Mapeo.slnx                                           
 
 Cómo levantar la base y el SDK en contenedores está en `SALIDA.md` de EJ-N3.3.
 
-**Resultado esperado.** La compuerta en verde con el contrato; en rojo con el modelo de lectura sin traducir (la superficie sale como número), con la entidad y con un campo nuevo en la entidad. Todo, con la salida, en `SALIDA.md`.
+**Resultado esperado.** La compuerta en verde con el contrato; en rojo con el modelo de lectura sin traducir (la superficie sale como número), con la entidad y con un campo nuevo en la entidad. Las pruebas del alta dan los mismos códigos que en EJ-N3.3, con los 422 del diccionario (progresiva fuera de rango, decimales de más, código vacío o ausente). Todo, con la salida, en `SALIDA.md`.
 
 **Decisiones de este ejemplo.**
 1. **El modelo de lectura vive en Application y el contrato en Contracts.** La consulta por Id carga la entidad con el repositorio y la copia a mano (`TramoDto.From`); la lista proyecta en la consulta. El controlador traduce `TramoDto` a `TramoResponse`: la superficie pasa de enum a palabra.

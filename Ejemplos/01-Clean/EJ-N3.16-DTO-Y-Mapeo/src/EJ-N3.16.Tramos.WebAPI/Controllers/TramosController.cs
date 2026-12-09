@@ -62,8 +62,9 @@ public class TramosController : ControllerBase
     }
 
     // Entrada: del contrato al Command. Quien llama decide estos cuatro datos; el Id lo pone el sistema.
+    // El código puede faltar: el caso de uso lo exige y responde 422.
     private static AltaDeTramoCommand ACommand(AltaDeTramoRequest request) => new(
-        request.Codigo!,
+        request.Codigo ?? "",
         Enum.Parse<Superficie>(request.Superficie!),
         request.ProgresivaOrigenKm!.Value,
         request.ProgresivaDestinoKm!.Value);
