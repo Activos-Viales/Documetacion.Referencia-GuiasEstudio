@@ -1,0 +1,11 @@
+# El contexto es la raíz del repositorio. Docker lee este archivo porque se llama como el Dockerfile
+# más «.dockerignore» y está a su lado.
+# Lista de permitidos: primero se excluye todo, y después se deja entrar sólo lo que la compilación usa.
+# Así no entran el .env, las claves, .git ni los otros ejemplos, aunque alguien los agregue al repo.
+*
+!global.json
+!Directory.Packages.props
+!Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/
+# Lo compilado en la máquina de quien construye no entra: se compila adentro.
+**/bin/
+**/obj/

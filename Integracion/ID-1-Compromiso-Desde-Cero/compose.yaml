@@ -1,0 +1,66 @@
+# ID-1 · El sistema del caso desde cero: la base, la API y el panel con un solo comando.
+# Se levanta desde esta carpeta, con las claves en un archivo FUERA del repositorio (copia de .env.example):
+#   docker compose --env-file ../../../viales.env build
+#   docker compose --env-file ../../../viales.env up -d --wait
+# La guía de instalación está en INSTALACION.md.
+
+# El nombre del proyecto: prefijo de los contenedores (guias-id1-db-1…), de la red y del volumen (guias-id1_datos).
+name: guias-id1
+
+services:
+  db:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest (U-N6.2, U-N6.3)
+    environment:
+      POSTGRES_DB: tramos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
+      TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+    volumes:
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data (EJ-N6.6).
+      - datos:/var/lib/postgresql
+      # Lo que la imagen corre una sola vez, cuando el volumen está vacío, en orden alfabético.
+      # Se montan de a uno: montar la carpeta entera taparía el 10_postgis.sh que trae la imagen.
+      - ./db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro
+      - ./db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro
+      - ./db/esquema.sql:/esquema/esquema.sql:ro
+      # Las zonas y las rutas del conjunto de datos de ejemplo, por su ruta en el repositorio, sin copiarlas.
+      - ../../Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/datos.sql:/docker-entrypoint-initdb.d/50-datos.sql:ro
+    healthcheck:
+      # «Lista», no «corriendo»: por TCP (-h 127.0.0.1) sólo contesta el servidor definitivo. Mientras corren los
+      # guiones de inicio, la imagen usa un servidor temporal que escucha sólo por el socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tramos_app", "-d", "tramos"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    restart: unless-stopped
+    # Sin «ports»: la base no se publica en el equipo; la API la alcanza por la red del proyecto, con el nombre «db».
+
+  api:
+    build:
+      context: ../..                        # la raíz del repositorio (EJ-N6.10)
+      dockerfile: Ejemplos/Complementos/Entorno/EJ-N6.10/api/Dockerfile
+    image: tramos-api:0.1.0
+    environment:
+      # La clave llega por variable al correr; no está en la imagen ni en el repositorio (T-N6.4.2).
+      ConnectionStrings__Tramos: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+    depends_on:
+      db:
+        condition: service_healthy          # espera a que la base esté lista, no sólo corriendo (T-N6.5.2)
+    ports:
+      - "127.0.0.1:${API_PUERTO:-8080}:8080"
+    restart: unless-stopped
+
+  panel:
+    build:
+      context: ../..
+      dockerfile: Ejemplos/Complementos/Entorno/EJ-N6.10/panel/Dockerfile
+    image: tramos-panel:0.1.0
+    # Sin depends_on: en este paso de la cadena (EJ-N3.16) el panel todavía no llama a la API ni a la base.
+    ports:
+      - "127.0.0.1:${PANEL_PUERTO:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  datos:

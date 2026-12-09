@@ -1,0 +1,8 @@
+# Falla provocada de T-N6.5.2: la API sólo espera a que el contenedor de la base esté corriendo, no listo.
+# Se suma al compose.yaml, que queda igual:
+#   docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/sin-espera.yaml up -d
+services:
+  api:
+    depends_on:
+      db:
+        condition: service_started
