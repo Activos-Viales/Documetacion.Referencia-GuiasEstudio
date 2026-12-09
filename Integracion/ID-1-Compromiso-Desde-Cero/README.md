@@ -201,3 +201,105 @@ docker compose --env-file ../../../viales.env down -v     # -v borra también el
 **La carpeta en esta etapa.** Las secciones de arriba, desde «Qué demuestra» hasta «Lo que esta parte no muestra», describen la carpeta como la dejó EJ-N6.11, el ejemplo de U-N6.5 de la guía de Entorno. En la etiqueta `id1-i1`, I1 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `pruebas/compilar.sh`, `pruebas/probar.sh` y `SALIDA.md`. No usa `db/30-esquema.sh`, `db/esquema.sql`, `db/generar-esquema.sh` ni `pruebas/sin-espera.yaml`, que preparan y prueban un esquema que esta etapa todavía no tiene. Tampoco cambian `INSTALACION.md` ni `THIRD-PARTY-NOTICES.md`.
 
 **Lo que I1 no muestra.** Las cuatro diferencias de arriba, y que el sistema levante en otra computadora: la corrida fue en el mismo equipo donde se construyeron las imágenes.
+
+### I2 · La porción A: el tramo con su superficie
+
+**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I2.md` de esta carpeta. La de I1 sigue siendo `SALIDA.md`. **Etiqueta de git:** `id1-i2`. Las imágenes de esta etapa llevan la etiqueta `i2` (`ETIQUETA_ID1=i2` en `.env.example`): `tramos-api:i2` y `tramos-panel:i2`.
+
+**Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+- la entidad `Tramo` lleva sus reglas adentro, y el alta y la modificación son casos de uso de `Application`; las dos cosas se prueban sin base;
+- la base nace una sola vez, con el volumen vacío: sus dos cuentas, el esquema de las migraciones y el conjunto de datos de ejemplo;
+- la API da de alta, modifica y consulta tramos en PostgreSQL con PostGIS, y rechaza sin guardar nada lo que el diccionario no admite;
+- las pruebas de integración corren contra el servidor PostGIS del sistema levantado;
+- el panel lee de la API por HTTP: con la API detenida no lee, y cuando la API vuelve, lee otra vez;
+- la cuenta de la API puede dar de alta y modificar tramos, y no puede borrarlos.
+
+El código es el de EJ-N4.20, el ABM de tramos de la guía 1, tomado por su ruta: `ID-1-Compromiso-Desde-Cero.slnx` lista sus siete proyectos (las cinco capas, la biblioteca de componentes y el panel) y sus cinco proyectos de pruebas, y no copia ninguno. EJ-N4.20 es el último paso de la cadena del tramo: EJ-N3.16, más el panel de EJ-N4.19, más el ABM. Sus migraciones son las de EJ-N3.16 (`Inicial` y `Bacheos`), así que `db/esquema.sql` sirve sin cambios.
+
+Las imágenes se construyen con los Dockerfile de `imagenes/`, que son de esta carpeta. Los de EJ-N6.10, que usó I1, no sirven para este paso: su lista de permitidos (`Dockerfile.dockerignore`) deja entrar sólo EJ-N1.11 y EJ-N3.16, y el del panel no copia la biblioteca de componentes que referencia el panel de EJ-N4.20. Los de `imagenes/` tienen la misma forma: dos etapas, una lista de permitidos y la imagen final sólo con el runtime. Los datos son el `sembrar.sql` de EJ-N4.20, montado por su ruta: 2 zonas, 3 rutas, los 2 tramos del caso, 21 tramos de `RN9998` para que la lista tenga tres páginas y un bacheo. Todo es ILUSTRATIVO.
+
+La teoría está en cada tema: la entidad y sus reglas, en U-N1.4; el caso de uso, en U-N1.5; el modelo desde el diccionario, el proveedor y las migraciones, en U-N2.1 a U-N2.3; el endpoint, sus códigos y el contrato de salida, en U-N3.1; la pantalla, en U-N4.1 a U-N4.3; la prueba unitaria de una regla, en U-N5.2, y la prueba de la API en proceso, en U-N5.3.
+
+**El orden: modelo y base, API, pantalla.** El Plan de Trabajo de la práctica profesional supervisada (PPS) pone un hito dentro de esta etapa: el tramo integrado en el modelo y la base, todavía «sin pantalla». Es un punto de paso, no el final de I2. La etapa termina con la pantalla, y la regla es que cada caso de uso se expone y se prueba en la API antes de construir su pantalla. La cadena de la guía 1 sigue ese orden: el modelo y la base en EJ-N2.7, la API en EJ-N3.3 y EJ-N3.16, y la pantalla en EJ-N4.20. La corrida también: primero los pedidos a la API (secciones 1 a 5 de `probar.sh`) y después la pantalla (6 y 7).
+
+**Lo que esta etapa todavía no tiene.** La salida lo declara porque no lo prueba (`SALIDA-I2.md`, sección 3):
+- **la consulta de zonas y rutas por la API.** Los datos están en la base, pero la API no publica esa consulta: `GET /api/rutas` responde 404. El panel tiene una pantalla de zonas, pero sus datos están escritos en el propio panel y llevan la marca «datos de ejemplo». Esa pantalla no cuenta para HC-1, porque no pasa por la API;
+- **el ingreso:** ni la API ni el panel piden una cuenta, así que no hay niveles, ni 401, ni 403. Llega con los niveles 1 y 2, en I4;
+- **la fecha y el autor** de cada escritura, que también son de I4;
+- **la API documentada:** la API no publica un documento OpenAPI. Ese contrato lo enseña EJ-N3.6, en U-N3.2;
+- **la baja:** EJ-N4.20 trae `DELETE /api/tramos/{id}` y su botón en el panel, pero en este sistema la cuenta de la API no puede borrar (paso 7). Qué responde la API a esa baja no se corrió: SIN VERIFICAR. La baja del caso es lógica y llega en I6.
+
+**Qué junta.** Los ejemplos van por su carpeta. La columna «En `id1-i2`» dice si la pieza es parte del código de la etiqueta o si se lee en esta etapa. Las seis primeras son los pasos de la cadena que llega a EJ-N4.20: cada uno es una copia del anterior que crece, y su código sigue en el de la etiqueta.
+
+| Pieza | Qué es | Dónde | En `id1-i2` | La enseña |
+| --- | --- | --- | --- | --- |
+| EJ-N1.12 | La entidad `Tramo` con sus reglas adentro, y el código del tramo como objeto de valor | [`EJ-N1.12-Entidad-Tramo/`](../../Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/) | En la cadena: `Tramo`, `CodigoDeTramo` y `Superficie` siguen en el `Domain` de la etiqueta | U-N1.4 (T-N1.4.1 a T-N1.4.4) |
+| EJ-N1.13 | El alta como caso de uso, que pregunta por puertos si la ruta existe y si el código está libre, probado sin base | [`EJ-N1.13-Alta-De-Tramo/`](../../Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/) | En la cadena: `AltaDeTramo`, en `Application` | U-N1.5 (T-N1.5.1 a T-N1.5.3) |
+| EJ-N2.7 | Zona, ruta y tramo desde el diccionario: primero el modelo, sin base; después el proveedor de PostgreSQL y la primera migración | [`EJ-N2.7-Esquema-Desde-Diccionario/`](../../Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/) | En la cadena: la configuración de las entidades y la migración `Inicial` | U-N2.1; U-N2.2 (T-N2.2.1); U-N2.3 (T-N2.3.1) |
+| EJ-N2.14 | El bacheo sobre un tramo, y los estados del seguimiento de cambios | [`EJ-N2.14-Seguimiento-Y-Relaciones/`](../../Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/) | En la cadena: el bacheo y la migración `Bacheos`. En esta etapa el bacheo no tiene API: es de I3 | U-N2.7 |
+| EJ-N3.3 | La API del tramo con un controlador: 201, 400 y 422 con ProblemDetails | [`EJ-N3.3-Endpoints-Tramo/`](../../Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/) | En la cadena: `TramosController` | U-N3.1 (T-N3.1.2, T-N3.1.3) |
+| EJ-N3.16 | El contrato propio de la API: entra un pedido, sale una respuesta, y nadie de afuera ve la entidad | [`EJ-N3.16-DTO-Y-Mapeo/`](../../Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/) | En la cadena: es la base de EJ-N4.20, y sus migraciones generan `db/esquema.sql` | U-N3.1 (T-N3.1.5) |
+| EJ-N4.20 | El ABM de tramos en el panel, sobre la API: la lista con la página cortada en la base, el alta, la modificación y la baja | [`EJ-N4.20-ABM-Tramos/`](../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/) | Es el código de la etiqueta | U-N4.3 (T-N4.3.1 a T-N4.3.5) |
+| EJ-N2.8 | La superficie como migración aditiva, sobre una base que ya tiene datos | [`EJ-N2.8-Migracion-Aditiva/`](../../Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/) | Se lee: es una rama aparte de la cadena | U-N2.3 (T-N2.3.1, T-N2.3.2) |
+| EJ-N2.13 | Contraejemplo: crear la base con `EnsureCreated` y después migrar da `42P07` | [`EJ-N2.13-EnsureCreated-Y-Migrar/`](../../Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar/) | Se lee. Aquí la base nace sólo por el script de las migraciones | U-N2.3 (T-N2.3.3) |
+| EJ-N4.10 | El flujo del alta en el panel, con sus estados y sus mensajes de error | [`EJ-N4.10-Flujo-Alta-Tramo/`](../../Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/) | Se lee: EJ-N4.20 retoma el alta dentro del ABM | U-N4.2 (T-N4.2.1 a T-N4.2.3) |
+| EJ-N5.7 | La prueba unitaria de una sola regla del tramo, vista en rojo con la regla rota | [`EJ-N5.7-Tramo-Incompleto/`](../../Ejemplos/02-Pruebas/EJ-N5.7-Tramo-Incompleto/) | Se lee. Corre aparte, sobre el `Domain` de EJ-N3.16 | U-N5.2 (T-N5.2.1) |
+| PdC-2 | El panel pasa por la API: qué ensamblados lleva el panel, qué pasa con la API detenida y quién decide el «sin permiso» | [`PdC-2-El-Panel-Pasa-Por-La-API/`](../Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/) | Su paso 2 usa el panel de EJ-N4.20, el de esta etapa, y le habla a la API por loopback. El «sin permiso» lo prueba sobre otros ejemplos de la guía 1, porque esta etapa no tiene ingreso | U-N4.1; U-N3.1 |
+
+Las demás unidades de I2 se estudian en esta etapa y no suman una pieza propia. U-N4.1, lo básico de Blazor, ya está en el panel de EJ-N4.20, y sus ejemplos son los del capítulo. U-N3.2, el contrato OpenAPI, se lee con EJ-N3.6, que no es parte de la cadena (ver arriba). U-N5.3 en su parte del alta, 201 y 400: las pruebas de `WebAPI` de EJ-N4.20 levantan la API en el mismo proceso, sin red, y miran esas respuestas. En esta etapa corren en el paso 8, contra el PostGIS del sistema.
+
+**Cómo se comprueba.** Las órdenes son las de la `SALIDA-I2.md`, sección 5. Primero, desde la raíz del clon, compilar y correr las pruebas que no piden base ni API, dentro del contenedor del SDK y con el repositorio de sólo lectura:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh
+```
+
+Después, desde esta carpeta, el sistema. Las claves van en `../../../viales.env`, una copia de `.env.example` completada fuera del clon. Si el usuario del equipo no es `1000:1000`, en ese archivo va también `UID_GID`, con el valor de `$(id -u):$(id -g)`: con ese usuario corren las pruebas de integración.
+
+```bash
+docker compose --env-file ../../../viales.env build --no-cache
+docker compose --env-file ../../../viales.env up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
+docker compose --env-file ../../../viales.env down -v     # -v borra también el volumen: la próxima vez, desde cero
+```
+
+`probar.sh` escribe en la base: da de alta `RN99990040` y cambia `RN99990030`. Para repetirlo, `down -v` y otra vez `up`. Las pruebas de integración entran con la cuenta de administración, porque cada una crea y borra su propia base de pruebas en el mismo servidor; la base `tramos` del sistema no se toca. Como en I1, `up --wait` informa `Healthy` para la API y el panel, que no tienen `healthcheck`: por eso `probar.sh` espera a que la API conteste antes de probar.
+
+**El terminado, punto por punto.** El terminado de esta etapa son los puntos 1 a 4 de la definición de terminado del Plan, en su Anexo B, sobre el alta, la modificación y la consulta del tramo. «Cumple» quiere decir que la salida lo muestra; «No está» quiere decir que esta etapa no lo tiene y lo declara. El punto 1 pide que la historia «Cumple sus criterios de aceptación». Esta tabla toma cada criterio de HC-1 a HC-4, con los datos del conjunto de ejemplo, y dice qué paso de la salida lo muestra.
+
+| Historia | Criterio | En I2 | Dónde se ve (paso 7, salvo que se diga otro) |
+| --- | --- | --- | --- |
+| HC-1 | Las rutas de la zona 1 son `RN9999` y `RN9998`, y no `RH0001` | En parte: el dato sí, la consulta por la API no | Con la cuenta de la API, la base devuelve `RN9998` y `RN9999`. `GET /api/rutas` → 404: la API no publica la consulta |
+| HC-1 | Crear, cambiar o borrar una zona o una ruta se rechaza, porque la operación no existe | Cumple para el alta de una zona. Cambiar y borrar no se probaron | `POST /api/zonas` → 404, y siguen 2 zonas. La matriz del caso dice «No existe (405)» y aclara que 405 vale si la dirección existe para leer, y 404 si ni siquiera existe. En esta etapa no hay ninguna dirección de zonas ni de rutas, así que, por esa misma regla, la respuesta es 404 |
+| HC-2 | `RN99990040`, pavimentado, de 20 a 31,5 km, queda registrado y se puede consultar | Cumple | 201 con `Location`, y la consulta por esa ubicación lo trae |
+| HC-2 | El código repetido se rechaza diciendo que ya existe | Cumple | 422, «Ya existe un tramo con el código RN99990040.» |
+| HC-2 | `RX12` se rechaza diciendo el formato esperado | Cumple | 422, con el formato: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden |
+| HC-2 | Un destino igual o menor que el origen se rechaza | Cumple | En el alta, destino igual al origen → 422. El destino menor se ve en la modificación (HC-4) |
+| HC-2 | Sin un dato, o con una superficie fuera del catálogo, se rechaza sin guardar nada | Cumple | Sin superficie → 400; `Ripio` → 400. Había 23 tramos antes y hay 24 después: sólo entró el alta buena |
+| HC-2 | Una ruta que no existe se rechaza como una regla más del alta | Cumple | `RN12340010` → 422, «La ruta RN1234 no existe.», como el código repetido |
+| HC-3 | `RN99990020` muestra su identificador, su código, la superficie como palabra y las dos progresivas, y nada más | Cumple | 200, con esos cinco campos |
+| HC-3 | Un identificador que no existe da «no encontrado» | Cumple | 404 |
+| HC-3 | Los tramos de `RN9999` son `RN99990020` y `RN99990030` | Cumple | Los dos, más el `RN99990040` del alta, y ninguno de `RN9998` |
+| HC-4 | `RN99990030` pasa a pavimentada y la consulta muestra la superficie nueva | Cumple | 204, y la consulta dice `Pavimentada`. El panel muestra lo mismo en el detalle (paso 7, sección 6) |
+| HC-4 | Un destino menor que el origen se rechaza y el tramo queda como estaba | Cumple | 422, y la consulta sigue mostrando pavimentada, de 12,5 a 20 km |
+
+Los cuatro puntos, y las condiciones que el caso suma:
+
+| Lo que se pide | En I2 | Dónde se ve |
+| --- | --- | --- |
+| Punto 1: «Cumple sus criterios de aceptación, lo que se demuestra ante un compañero» | Cumple en HC-2, HC-3 y HC-4; en parte en HC-1 (la tabla de arriba). Demostrarlo ante un compañero es un acto del equipo, y ninguna salida lo muestra | `probar.sh`: 34 comprobaciones bien, 0 mal |
+| Punto 2: «Su regla de negocio está implementada en la capa de aplicación, con pruebas unitarias» | Cumple. Las reglas que son del tramo mismo (formato del código, progresivas, superficie) viven en `Domain`, como fija el diccionario. Las que preguntan por otros datos (la ruta existe, el código no se repite) viven en `Application` | Paso 1: 138 pruebas en verde, sin base ni API: `Domain` 50, `Application` 15, `Infrastructure` 17, el panel 54 y `WebAPI` 2 |
+| Punto 3: «Está expuesta en la interfaz de programación y, si es una escritura, tiene una prueba de integración contra PostgreSQL + PostGIS que pasa; recién entonces se construye su pantalla» | Cumple para el alta, la modificación y la consulta del tramo | Expuesta: paso 7, secciones 2 a 4. Integración: paso 8, 53 en verde contra el PostGIS del sistema (`Infrastructure` 22 y `WebAPI` 31). El orden, API y después pantalla: ver «El orden», arriba |
+| Punto 4: «Fue revisada por un compañero […] e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero» | Levanta desde cero: cumple, en el mismo equipo donde se construyeron las imágenes. La revisión y la integración son actos del equipo | Antes, 0 contenedores y 0 volúmenes (paso 3); imágenes con `--no-cache` (paso 4); `up -d --wait` crea la red y el volumen (paso 5); `down -v` deja 0 y 0 (paso 12). El estado integrado de esta etapa es la etiqueta `id1-i2` |
+| La parte de la porción A en el compromiso: «carga inicial mínima de catálogos, zonas, rutas y tramos» | Cumple para zonas, rutas y tramos | Paso 6: la imagen corrió `50-datos.sql` una sola vez, con 2 zonas, 3 rutas, 2 + 21 tramos y 1 bacheo. El catálogo de superficie no se siembra: sus dos valores están fijos en el código y en una restricción de la base, que llega con EJ-N3.3 |
+| La base preparada desde lo versionado | Cumple | Paso 6: `20-cuentas.sh` crea los 2 roles y `30-esquema.sh` aplica el script de las migraciones como la dueña, más los 2 `GRANT` de la cuenta de la API |
+| El panel usa la API por HTTP, como cualquier cliente | Cumple | Paso 1: el panel referencia sólo `Contracts` y la biblioteca de componentes. Paso 7, secciones 6 y 7: la lista y el detalle salen de la API; con la API detenida, «No se pudo leer el tramo: el servidor no respondió.», y cuando vuelve, lee otra vez. En el sistema, el panel llama a la API por el nombre del servicio (`http://api:8080/`), dentro de la red de Compose. La misma prueba por loopback está en PdC-2 |
+| Las referencias entre capas siguen la regla, con la prueba en verde | Cumple para las capas | Las pruebas de referencias de `Domain`, `Application` e `Infrastructure` están entre las 138 del paso 1. Ninguna prueba vigila todavía las referencias del panel en esta etapa. La de PdC-4 corrió sobre `id1-i1`, y en I2 el panel suma la biblioteca de componentes |
+| Además: la cuenta de la API no puede más de lo que necesita | Cumple | Paso 7, sección 5: `tramos_app` tiene `INSERT` y `UPDATE` sobre `Tramos`, y no `DELETE` |
+| Además: las claves fuera del repositorio y de las imágenes | Cumple | Paso 10: cada una de las tres claves aparece 0 veces en la configuración y el historial de `tramos-api:i2` y `tramos-panel:i2` |
+
+**La carpeta en esta etapa.** En la etiqueta `id1-i2`, I2 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `db/30-esquema.sh`, `db/esquema.sql`, `imagenes/api/` e `imagenes/panel/`, `pruebas/compilar.sh`, `pruebas/probar.sh`, `pruebas/integracion.yaml`, `pruebas/integracion.sh` y `SALIDA-I2.md`. No usa `db/generar-esquema.sh`, porque el esquema no cambió desde EJ-N3.16, ni `pruebas/sin-espera.yaml`, la falla provocada del arranque ordenado, que esta corrida no repitió. La parte de arriba de este archivo, desde «Qué demuestra» hasta «Lo que esta parte no muestra», describe la carpeta como la dejó EJ-N6.11. Las tres diferencias con I2 son estas: aquel código es el de EJ-N3.16, que en I2 es el de EJ-N4.20; aquellas imágenes salen de los Dockerfile de EJ-N6.10, que en I2 son los de `imagenes/`; y aquellos datos son el `sql/datos.sql` de EJ-N2.12, que en I2 es el `sembrar.sql` de EJ-N4.20. `INSTALACION.md` y `THIRD-PARTY-NOTICES.md` no cambian en esta etapa.
+
+**Lo que I2 no muestra.** Las cinco diferencias de arriba. Tampoco muestra las escrituras hechas desde la pantalla contra esta API: `curl` ve el HTML que manda el panel, pero no maneja sus formularios. El alta y la modificación desde el panel están probadas en las 54 pruebas del panel, contra una API falsa (paso 1), y contra la API de verdad en la salida de EJ-N4.20, no en esta. No se abrió ningún navegador. Y el sistema no se levantó en otra computadora: eso es de I5.

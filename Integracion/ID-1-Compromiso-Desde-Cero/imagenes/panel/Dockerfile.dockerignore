@@ -1,0 +1,9 @@
+# Igual que el de la API: el contexto es la raíz del repositorio y sólo entra lo que el panel usa.
+*
+!global.json
+!Directory.Packages.props
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/
+**/bin/
+**/obj/
