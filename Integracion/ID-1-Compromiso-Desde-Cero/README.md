@@ -68,3 +68,136 @@ Las zonas 1 y 2 y las rutas `RN9999`, `RN9998` y `RH0001` del conjunto de ejempl
 - Que el panel lea de la API: en este paso de la cadena todavía no la llama, y por eso no depende de ella.
 - La «otra computadora»: la corrida es en el mismo equipo donde se construyeron las imágenes.
 - La geometría de los tramos (EJ-N2.10) y las cuentas de técnico y de consulta (EJ-N2.12).
+
+## Los incrementos
+
+ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una y qué unidades de las guías reúne está en la sección 5 del marco de referencia <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos -->; aquí va, por incremento, lo que se ve en el código o en los documentos y cómo se comprueba. La teoría está en cada tema, que se nombra por su id.
+
+### I0 · Del problema a la lista, sin código
+
+**Estado:** compuesto el 2026-12-09, sin código propio. **Etiqueta de git:** ninguna. I0 no agrega archivos a esta carpeta: reúne documentos y ejemplos que ya están en el repositorio, cada uno con su `SALIDA.md`. La primera etiqueta de ID-1 es `id1-i1`, la del esqueleto.
+
+**Qué demuestra.** Que antes de escribir una línea de la aplicación el equipo sabe qué construir, en qué orden y con qué criterio de terminado. Es el escenario E7, «Del problema a las tareas del equipo» (marco, sección 2). I0 no es una porción vertical, que atraviesa todas las capas: es su preparación. Por eso no se levanta nada y no hay una `SALIDA.md` de I0. Lo que se comprueba es que cada pieza exista y que su propia salida diga lo que esta sección afirma.
+
+**Qué junta.** Las cuatro primeras piezas son del caso de estudio dado (versión 0.2.0), que se lee como un documento: I0 no cierra ninguna historia, las escribe <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-etapas -->. Los ejemplos van por su carpeta.
+
+| Pieza | Qué es | Dónde | La enseña |
+| --- | --- | --- | --- |
+| Historias HC-1 a HC-9 | Quién pide, qué y para qué, con sus criterios «dado, cuando, entonces» | Caso de estudio, sección 3 | U-N7.3 (T-N7.3.3, T-N7.3.4) |
+| Diccionario de datos v1 | Zona, ruta, tramo y bacheo: tipo, formato, regla y dónde la valida el código | Caso de estudio, sección 4 | U-N2.1 (T-N2.1.4) |
+| Catálogo v1 | Los tipos de activo, con el bacheo primero, y los valores de superficie y de estado | Caso de estudio, sección 5 | Ninguna guía: es un dato del organismo |
+| Matriz nivel × operación | Qué puede cada nivel, con la respuesta HTTP de cada celda | Caso de estudio, sección 6 | U-N3.4 (T-N3.4.3) |
+| EJ-N7.6 | El descenso de la guía 3 en quince pasos, del problema al compromiso validado, sobre E1 → E2 | [`EJ-N7.6-Descenso-Vial/`](../../Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/) | T-N7.2.1 a T-N7.2.3, T-N7.3.1, T-N7.5.3 |
+| EJ-N7.8 | El Product Backlog del caso: compromiso, Bloques 1 a 3 y horizonte, con los tres incrementos del Plan | [`EJ-N7.8-Backlog-Priorizado/`](../../Ejemplos/03-Tradicional/EJ-N7.8-Backlog-Priorizado/) | T-N7.5.1 a T-N7.5.3 |
+| EJ-N7.10 | El plan por horas de la porción B, con los cuatro Encuentros, las dependencias y los riesgos | [`EJ-N7.10-Gantt-Encuentros/`](../../Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/) | T-N7.7.1 a T-N7.7.3 |
+| EJ-N1.15 | El ADR «capas como proyectos», con la alternativa descartada por una corrida | [`EJ-N1.15-ADR-Capas/`](../../Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/) | T-N1.7.2 |
+| EJ-N9.1 | Qué pieza muestra el tramo en un mapa, cuál lo gestiona y dónde va cada una en las capas | [`EJ-N9.1-Piezas/`](../../Ejemplos/Complementos/Mapas/EJ-N9.1-Piezas/) | T-N9.1.1 a T-N9.1.3 |
+| EJ-N9.2 | El largo del tramo en grados y en metros: lo que el diccionario tendrá que decidir cuando el tramo tenga geometría | [`EJ-N9.2-Largo-En-Metros/`](../../Ejemplos/Complementos/Mapas/EJ-N9.2-Largo-En-Metros/) | T-N9.2.1 a T-N9.2.3 |
+| EJ-N6.1 (existente) | Una funcionalidad nueva por GitHub flow, con tres personas que rotan autor, revisor y verificador | Escenario 01 de la guía práctica de GitHub flow del repositorio público Lab-Documentos, revisión `19fa5b9` (`Guides/GitFlow/Git-Flow-Guides/GitHubFlow-Practice-Guide/Guia-Practica-GitHubFlow.md`) | T-N6.1.2 |
+
+Las unidades de I0 que no tienen pieza en la tabla se leen en esta etapa, y sus ejemplos no entran en la composición: U-N1.0 (C#), desde el inicio; U-N7.1, U-N7.4 y lo esencial de U-N7.6; U-N1.1 a U-N1.4 en lo conceptual, y T-N1.7.1. De U-N6.1, que también va desde el inicio, I0 toma EJ-N6.1.
+
+**El terminado, punto por punto.** El de I0 son las entregas de las tareas 1 a 4 del Plan de Trabajo de la práctica profesional supervisada (PPS), en su Anexo E, «Entregables», y el punto 6 de su definición de terminado, en el Anexo B: «Su documentación y el registro de avance están actualizados». Para cada entrega, la tabla dice qué pieza de I0 sirve de modelo y qué muestra su salida. Este repositorio da modelos, no las entregas: esas las escribe el equipo con el organismo. Donde ninguna pieza de I0 sirve de modelo, la fila lo dice.
+
+| Tarea | Entrega | Modelo en I0 | Qué muestra su salida |
+| --- | --- | --- | --- |
+| 1 | Minuta de arranque, guion y registro de entrevistas | Ninguno | — |
+| 1 | Proceso actual, con el trabajo con la geometría y la consulta rápida | Ninguno | — |
+| 1 | Glosario | El glosario del caso (marco, sección 9) | Sin salida: es un documento dado |
+| 2 | Modelo de dominio | Las entidades zona, ruta, tramo y bacheo del diccionario; no se da un diagrama | Sin salida: es un documento dado |
+| 2 | Informe de fuentes de datos | Ninguno | — |
+| 2 | Catálogo v1 | Caso de estudio, sección 5 | Sin salida propia. Sus formatos son los que valida el código de la guía 1 y quedan congelados en la versión 1 (caso de estudio, sección 9) |
+| 2 | Historias con criterios de aceptación | Caso de estudio, sección 3 | En EJ-N7.6, HC-1 a HC-8 se citan con el mismo título que en el caso: 1 de 1 cada una (verificación 5). En EJ-N7.8, HC-1 a HC-9 aparecen una vez cada una en la lista |
+| 3 | Arquitectura con registros de decisión | EJ-N1.15; EJ-N9.1 para las piezas del mapa | EJ-N1.15: la alternativa compila y sus 2 pruebas pasan (paso 2); la segunda falla provocada también pasa, y nadie la ve (paso 4); la misma falla con una capa por proyecto no compila, `error CS0234` (paso 5). Por eso se descarta. EJ-N9.1: las ocho búsquedas dan lo que dice su tabla |
+| 3 | Diccionario de datos v1 | Caso de estudio, sección 4; EJ-N9.2 para lo que falta de la geometría | EJ-N9.2: el mismo tramo mide 0,0539 en grados y 5.095,457 m en EPSG:5348, y 12.500 m por progresivas; las fallas F1 a F3 se rechazan y las pruebas quedan «todas en verde» |
+| 3 | Convenciones | Ninguno | — |
+| 3 | Informe preliminar del estudio de factibilidad | Ninguno. EJ-N7.10 lo ubica en el plan, para el Encuentro 2 (32 h) | — |
+| 4 | Lista priorizada | EJ-N7.8 | 37 ítems: 9 de compromiso, 8 del Bloque 1, 8 del Bloque 2, 7 del Bloque 3 y 5 de horizonte; «orden: bien» y «dependencias: bien», con código de salida 0 |
+| 4 | Plan de incrementos con orden de integración | EJ-N7.8 («Qué demuestra cada incremento») y EJ-N7.10 | EJ-N7.10: Encuentros a las 16, 32, 51 y 60 h; el bacheo, de 39 a 45 h, después del hito del tramo de la porción A (39 h); las barras suman 60 h (fila 5) |
+| 4 | Riesgos | EJ-N7.10, sección 5 | Ningún riesgo ni dependencia dibujado como tarea (fila 4) |
+| 4 | Métricas | Ninguno | — |
+| 4 | Matriz de permisos | Caso de estudio, sección 6 | Sin salida en I0: la guía 2 prueba cada celda en U-N5.3, en I4 |
+| Punto 6 | Documentación y registro de avance al día | EJ-N7.10, sección 6 (un seguimiento a las 41 h, ILUSTRATIVO); EJ-N6.1, para integrar cada aporte por una rama corta revisada | EJ-N7.10: los hitos sin duración y el eje en horas acumuladas (filas 2 y 3). EJ-N6.1 no tiene salida propia: la guía da los pasos y no trae una salida capturada |
+
+**Lo que I0 no muestra.** Nada se ejecuta contra la aplicación del caso: la primera corrida de ID-1 es la del esqueleto, en I1. Tampoco las entregas que no tienen modelo en I0 (seis filas de la tabla): el repositorio no las reemplaza.
+
+### I1 · El esqueleto de punta a punta
+
+**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA.md` de esta carpeta. **Etiqueta de git:** `id1-i1`. Las imágenes de esta etapa llevan la etiqueta `i1` (`ETIQUETA_ID1=i1` en `.env.example`): `tramos-api:i1` y `tramos-panel:i1`.
+
+**Qué demuestra.** Que el esqueleto de la guía 1 ya corre como un sistema, antes de que exista la primera entidad:
+- las capas, cada una en su proyecto, compilan, y las pruebas que vigilan sus referencias pasan;
+- el panel es otra aplicación, que referencia sólo `Contracts`;
+- la base PostGIS corre en su contenedor, con un volumen nombrado y dos cuentas: la dueña de la base y la de la aplicación, que no puede crear tablas;
+- las claves de esas cuentas llegan de un archivo fuera del clon y no quedan en el repositorio ni en las imágenes;
+- un solo comando de Compose levanta la base, la API y el panel desde cero, y otro los baja sin dejar contenedores ni volumen.
+
+El código es el de EJ-N1.11, tomado por su ruta: `ID-1-Compromiso-Desde-Cero.slnx` lista sus seis proyectos y sus cuatro proyectos de pruebas, y no copia ninguno. Las imágenes se construyen con los Dockerfile de EJ-N6.10, que reciben por argumento qué paso de la cadena compilar (`EJ` y `PREFIJO`, en `compose.yaml`). La teoría está en cada tema: la regla de dependencia, en T-N1.2.1 y T-N1.6.1; la imagen y el volumen de PostGIS, en T-N6.2.2 y T-N6.2.3; los secretos fuera del repositorio, en U-N3.5.
+
+**Lo que esta etapa todavía no tiene.** Son cuatro diferencias con el esqueleto que pide el Plan (ver el terminado, abajo), y la salida las declara porque no las prueba (`SALIDA.md`, sección 3):
+- no hay entidad de ejemplo ni tablas: la base tiene sólo sus cuentas y PostGIS;
+- la API no usa la base: no recibe la cadena de conexión y no espera a la base;
+- no hay ingreso: ni la API ni el panel piden una cuenta;
+- el panel no llama a la API: su página es la de la plantilla de Blazor.
+
+La entidad, la API que usa la base y el panel que lee de la API llegan con el tramo, en I2. El ingreso llega en un incremento siguiente, y la sección de ese incremento lo dice.
+
+**Qué junta.** Los ejemplos van por su carpeta. La columna «En `id1-i1`» dice si la pieza es parte del código de la etiqueta o si se lee en esta etapa.
+
+| Pieza | Qué es | Dónde | En `id1-i1` | La enseña |
+| --- | --- | --- | --- | --- |
+| EJ-N1.11 | El esqueleto: cinco proyectos de capa, un proyecto de pruebas por capa y el panel, que comparte con la API sólo `Contracts` | [`EJ-N1.11-Esqueleto/`](../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/) | Es el código de la etiqueta | T-N1.2.1; U-N1.1; U-N1.6 (T-N1.6.1) |
+| EJ-N1.14 | Los ciclos de vida del contenedor de dependencias y la dependencia cautiva | [`EJ-N1.14-Ciclos-De-Vida/`](../../Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida/) | Se lee: el esqueleto todavía no registra servicios | U-N1.3 (T-N1.3.3) |
+| EJ-N3.9 | El ingreso al panel con la cookie de la plataforma: sin cookie, 401; con ella, 200 | [`EJ-N3.9-Ingreso-Panel/`](../../Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/) | Se lee: es la diferencia del ingreso | U-N3.3 (T-N3.3.1 a T-N3.3.3) |
+| EJ-N3.14 | Los secretos fuera del repositorio: Secret Manager en desarrollo, variables de entorno en el contenedor, y una API que no arranca sin su cadena de conexión | [`EJ-N3.14-Secretos-Fuera-Del-Repo/`](../../Ejemplos/01-Clean/EJ-N3.14-Secretos-Fuera-Del-Repo/) | Se lee. La misma regla se ve aquí con las claves de la base, que llegan con `--env-file` | U-N3.5 (T-N3.5.1 a T-N3.5.3) |
+| EJ-N6.3 | El repositorio desde el primer commit: licencia, autores, avisos de terceros, `.env` ignorado y una rama corta integrada | [`EJ-N6.3/`](../../Ejemplos/Complementos/Entorno/EJ-N6.3/) | La plantilla `.env.example`, sin valores, y el `.gitignore` que deja afuera la copia con claves siguen ese ejemplo | U-N6.1 (T-N6.1.1, T-N6.1.3, T-N6.1.4) |
+| EJ-N6.6 | PostGIS en un contenedor con volumen nombrado: el dato sobrevive al contenedor, y sin el volumen se pierde | [`EJ-N6.6/`](../../Ejemplos/Complementos/Entorno/EJ-N6.6/) | El volumen `datos` se monta en `/var/lib/postgresql`, la carpeta que ese ejemplo midió en la imagen `postgis/postgis:18-3.7` | U-N6.2 (T-N6.2.2, T-N6.2.3) |
+| EJ-N6.10 | Las imágenes de la API y del panel en dos etapas: el SDK compila y la imagen final lleva sólo el runtime | [`EJ-N6.10/`](../../Ejemplos/Complementos/Entorno/EJ-N6.10/) | Sus Dockerfile construyen las dos imágenes de la etapa | U-N6.4 (T-N6.4.1), que se estudia en I4 |
+| EJ-N1.8 (existente) | Contraste: las capas como carpetas de un solo proyecto, vigiladas por una prueba | Repositorio público Lab-E2E.WebBlazor, commit `1f02f40`: `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` | Se lee; no se corre | U-N1.6 |
+| EJ-N5.14 (existente) | La prueba de arquitectura de ese laboratorio: dos referencias prohibidas que compilan sin avisos y dejan la prueba en rojo | [`EJ-N5.14-Prueba-De-Arquitectura/`](../../Ejemplos/02-Pruebas/EJ-N5.14-Prueba-De-Arquitectura/) | Se lee; no se corre | T-N5.7.3 |
+| PdC-4 | Dirección de dependencias: las pruebas de las capas y la del panel en verde, y una referencia prohibida vista en rojo | `Integracion/Pruebas-De-Concepto/` | Estado: A CONSTRUIR, sobre `id1-i1` | U-N1.6; T-N5.7.3 |
+| PdC-2 | El panel pasa por la API | `Integracion/Pruebas-De-Concepto/` | Estado: A CONSTRUIR. No corre sobre `id1-i1`, porque el panel del esqueleto no llama a la API | U-N4.1; U-N3.1 |
+
+Las demás unidades de I1 se estudian en esta etapa y entran al código de ID-1 con la primera entidad: U-N1.5, U-N5.2, U-N4.1 y U-N3.1, sobre la entidad de ejemplo, y U-N5.1, porque las cinco pruebas del esqueleto miran referencias y no una regla. T-N1.7.3, la ficha de un paquete, se aplica cuando la solución suma el primero que no es de la plataforma. U-N6.3, el entorno fijado, ya se ve: el `global.json` y el `Directory.Packages.props` de la raíz fijan el SDK y las versiones con que compila la solución, y las tres imágenes de base (el SDK, el runtime de ASP.NET Core y PostGIS) van con etiqueta fija.
+
+**Cómo se comprueba.** Las órdenes son las de la `SALIDA.md`, sección 5. Primero, desde la raíz del clon, compilar y correr las pruebas dentro del contenedor del SDK, con el repositorio de sólo lectura:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh
+```
+
+Después, desde esta carpeta, el sistema, con las claves en `../../../viales.env`, que es una copia de `.env.example` completada fuera del clon:
+
+```bash
+docker compose --env-file ../../../viales.env build --no-cache
+docker compose --env-file ../../../viales.env up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+docker compose --env-file ../../../viales.env down -v     # -v borra también el volumen: la próxima vez, desde cero
+```
+
+`up --wait` informa `Healthy` también para la API y el panel, pero esos servicios no tienen `healthcheck`: el único estado probado es el de la base. Por eso `probar.sh` espera hasta 30 segundos a que `/capas` conteste antes de probar.
+
+**El terminado, punto por punto.** El Plan de Trabajo de la práctica profesional supervisada (PPS) fija dos referencias para esta etapa. La primera es el esqueleto completo de la tarea 5, que detalla el Anexo D.4, «Previsiones de ajuste»: «El esqueleto debe tener, al terminar, […]». Cada fila de la tabla cita una de sus partes. La segunda son los puntos 2, 4 y 5 de la definición de terminado, en el Anexo B. A eso el caso suma dos condiciones sobre las capas: que sus referencias sigan la regla de dependencia, con la prueba en verde, y que el panel use la API por HTTP, como cualquier cliente, sin llamar a sus capas dentro del mismo proceso. «Cumple» quiere decir que la salida lo muestra; «No está» quiere decir que esta etapa no lo tiene y lo declara.
+
+| Lo que se pide | En I1 | Dónde se ve |
+| --- | --- | --- |
+| «la solución con las capas de la arquitectura y sus proyectos de prueba» | Cumple | Paso 1: `Build succeeded`, 0 avisos y 0 errores, con los seis proyectos y los cuatro de pruebas |
+| «el sistema completo —base, interfaz de programación y panel— que se levanta con contenedores desde cero» | Cumple, en el mismo equipo donde se construyeron las imágenes | Antes de empezar, 0 contenedores y 0 volúmenes (paso 2). `up -d --wait` crea la red y el volumen y levanta los tres servicios, con la base `healthy` (paso 4). `down -v` vuelve a dejar 0 y 0 (paso 9). Desde otra computadora es la prueba de I5 |
+| «con la preparación de la base versionada» | En parte | Lo versionado en esta etapa son las cuentas (`db/20-cuentas.sh`). El registro de la base muestra que la imagen corrió `10_postgis.sh` y `20-cuentas.sh` una sola vez, con el volumen vacío (paso 6). No hay esquema que preparar: todavía no hay tablas |
+| «el ingreso con usuarios iniciales de los niveles 1 y 2» | No está | Diferencia declarada (sección 3 de la salida) |
+| «con las cuentas de la aplicación separadas de los datos del negocio» | No está: sin ingreso no hay cuentas de usuarios | La corrida muestra otra separación, la de la base: la base es de `tramos_duenio`, y `tramos_app` no puede crear tablas, `permission denied for schema public` (paso 5) |
+| «una entidad sencilla implementada de punta a punta, con su interfaz, su pantalla y su prueba de integración contra la base real» | No está | En ID-1 la primera entidad es el tramo, en I2 |
+| «el registro de fecha y autor funcionando para esa entidad por la vía de la aplicación» | No está | Sin entidad no hay escrituras. El autor tomado de la identidad es de I4 (marco, sección 5) |
+| «la interfaz de programación documentada» | No está | La API del esqueleto tiene un solo punto, `GET /capas`, y no publica un documento OpenAPI. El contrato documentado lo enseña EJ-N3.6 |
+| «integración continua que ejecute las pruebas», «si el organismo o la facultad proveen el servicio» | Condicional; no está en esta etapa | Las pruebas corren con `pruebas/compilar.sh`, dentro del contenedor del SDK. La integración continua condicionada es opcional en el caso (marco, sección 5, fila X) |
+| Punto 2: «Su regla de negocio está implementada en la capa de aplicación, con pruebas unitarias» | No aplica: el esqueleto no tiene regla | Las 5 pruebas en verde del paso 1 miran las referencias de cada capa y la superficie de la API, no una regla |
+| Punto 4: «Fue revisada por un compañero […] e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero» | Levanta desde cero: cumple (la segunda fila). La revisión y la integración son actos del equipo, y ninguna salida las muestra | El estado integrado de esta etapa es la etiqueta `id1-i1` |
+| Punto 5: «Toda escritura que produce queda con fecha y autor» | No aplica: esta etapa no escribe nada | Se comprueba desde I4, cuando hay escrituras y una identidad |
+| Las referencias entre capas siguen la regla, con la prueba en verde | Cumple para las capas | Paso 1: 5 pruebas en verde (Domain 1, Application 1, Infrastructure 1, WebAPI 2). El panel referencia sólo `Contracts`: lo muestra `dotnet list … reference`, pero ninguna prueba lo vigila todavía. Esa prueba, y una referencia prohibida vista en rojo, son de PdC-4. Lo que impide el compilador y lo que sólo ve la prueba, con sus fallas provocadas, está en la salida de EJ-N1.11, pasos 5 a 7 |
+| El panel usa la API por HTTP | No está | El panel no tiene cliente HTTP (sección 3 de la salida). Llega en I2, y lo prueba PdC-2 |
+| Además: las claves fuera del repositorio y de las imágenes | Cumple | Paso 7: las variables de las dos imágenes y del contenedor de la API no traen ninguna clave, y cada una de las tres aparece 0 veces en el historial de las imágenes. `tramos_app` entra con la suya, que está sólo en el entorno del servicio, y ve PostGIS 3.7.0 (paso 5) |
+
+**La carpeta en esta etapa.** Las secciones de arriba, desde «Qué demuestra» hasta «Lo que esta parte no muestra», describen la carpeta como la dejó EJ-N6.11, el ejemplo de U-N6.5 de la guía de Entorno. En la etiqueta `id1-i1`, I1 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `pruebas/compilar.sh`, `pruebas/probar.sh` y `SALIDA.md`. No usa `db/30-esquema.sh`, `db/esquema.sql`, `db/generar-esquema.sh` ni `pruebas/sin-espera.yaml`, que preparan y prueban un esquema que esta etapa todavía no tiene. Tampoco cambian `INSTALACION.md` ni `THIRD-PARTY-NOTICES.md`.
+
+**Lo que I1 no muestra.** Las cuatro diferencias de arriba, y que el sistema levante en otra computadora: la corrida fue en el mismo equipo donde se construyeron las imágenes.

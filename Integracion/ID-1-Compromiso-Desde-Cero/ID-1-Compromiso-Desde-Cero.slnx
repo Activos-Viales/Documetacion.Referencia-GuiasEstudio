@@ -1,0 +1,26 @@
+<Solution>
+  <!-- La solución de ID-1. En I1 junta los proyectos del esqueleto (EJ-N1.11) por su ruta en el repositorio, sin copiarlos. -->
+  <Folder Name="/src/">
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Panel/EJ-N1.11.Tramos.Panel.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.WebAPI/EJ-N1.11.Tramos.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Application.Tests/EJ-N1.11.Tramos.Application.Tests.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Domain.Tests/EJ-N1.11.Tramos.Domain.Tests.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Infrastructure.Tests/EJ-N1.11.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.WebAPI.Tests/EJ-N1.11.Tramos.WebAPI.Tests.csproj" />
+  </Folder>
+  <!-- Lo que no es .NET entra como archivo de la solución. -->
+  <Folder Name="/sistema/">
+    <File Path="compose.yaml" />
+    <File Path=".env.example" />
+    <File Path="db/20-cuentas.sh" />
+    <File Path="pruebas/compilar.sh" />
+    <File Path="pruebas/probar.sh" />
+    <File Path="SALIDA.md" />
+  </Folder>
+</Solution>
