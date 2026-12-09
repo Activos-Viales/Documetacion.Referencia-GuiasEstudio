@@ -42,14 +42,18 @@ docker stop ej-n3-6-pg   # al terminar
 | 8 | **Falla provocada:** `TramoResponse.ProgresivaOrigenKm` pasa a llamarse `OrigenKm`, y el contrato no cambia | **1** | la comparación en rojo, con el campo nombrado: sólo en el generado, `TramoResponse.origenKm: number`; sólo en el contrato, `TramoResponse.progresivaOrigenKm: number` |
 | 9 | **Falla provocada:** sin la política por omisión | **1** | el documento sigue declarando `Bearer` y el 401, pero `POST /api/tramos` sin token responde **400**: el pedido llegó a la validación del controlador |
 | 10 | Estado final, `dotnet test`, con base | 0 | 119 en verde: 10, 45, 34 y 30 |
+| 11 | **Falla provocada:** el controlador sin ningún `ProducesResponseType` | 0 | el documento lista **[200, 401]** en las tres operaciones: el alta pierde el 201, el 400 y el 422 y gana un 200 sin cuerpo; las consultas, el 400 y el 404. Se van los esquemas `ProblemDetails` y `ValidationProblemDetails`. La prueba del paso 3 sigue en verde: no compara los códigos |
+| 12 | un `null` en un dato obligatorio del alta, con token y sin base (prueba de comprobación, no queda) | 0 | `"superficie": null` y `"progresivaOrigenKm": null`: **400** `application/problem+json`. La superficie trae dos errores, `"The Superficie field is required."` y `"…does not equal any of the values specified in AllowedValuesAttribute."`; la progresiva, `"The ProgresivaOrigenKm field is required."` |
+| 13 | la firma con el `required` de cada modelo (variante de `Firma.cs`, no queda) | **1** | 3 líneas nuevas en los dos (`superficie`, `progresivaOrigenKm` y `progresivaDestinoKm` del alta); sólo en el generado, 6: `AltaDeTramoRequest.codigo` y los cinco campos de `TramoResponse`; sólo en el contrato, 2, del bacheo. La comparación queda en rojo |
+| 14 | `AddJwtBearer` sin `ClockSkew = TimeSpan.Zero` (tolerancia por omisión) | 0 | el token vencido hace 5 minutos sigue en **401** `invalid_token` («The token expired at …»), con la tolerancia por omisión |
 
 ## Lo que sirve a quien escribe
 
-- **Qué agrega cada pieza, medido.** `AddOpenApi` y `MapOpenApi` dan el documento con las rutas, los parámetros y los modelos. El 200 sale del tipo que devuelve la acción. El 201, el 400, el 404 y el 422 salen de los `ProducesResponseType`: sin ellos, el generador no los ve. El esquema `Bearer` y, en cada operación, el requisito y el 401, salen de los transformers.
+- **Qué agrega cada pieza, medido.** `AddOpenApi` y `MapOpenApi` dan el documento con las rutas, los parámetros y los modelos. El 201, el 400, el 404 y el 422 salen de los `ProducesResponseType`: sin ellos (paso 11), el generador pone en cada operación un 200 y el 401 del transformer, y nada más. En las dos consultas, ese 200 trae el tipo que devuelve la acción (`ActionResult<…>`); en el alta, que devuelve `IActionResult`, es un 200 sin cuerpo, aunque la acción responde 201. Sin los atributos tampoco aparecen los esquemas `ProblemDetails` y `ValidationProblemDetails`. El esquema `Bearer` y, en cada operación, el requisito y el 401, salen de los transformers.
 - **El documento es 3.1.1** y se publica en `/openapi/v1.json`. Scalar está en `/scalar/v1`. Los dos, sólo en desarrollo y sin token (`AllowAnonymous`).
 - **La comparación marca dos clases de diferencia** (paso 4):
   - Lo que el contrato pide y el código todavía no tiene: el bacheo de HC-5 y el 403 de los niveles. Es el desarrollo con SDD: el contrato va delante.
-  - Lo que el generado describe distinto: el pedido usa `string?` y `decimal?` para que `[Required]` responda 400 si falta el dato, y el generado los declara «admite null». Un null igual da 400. Es un caso en que el documento generado no alcanza como contrato.
+  - Lo que el generado describe distinto: el pedido usa `string?` y `decimal?` para que `[Required]` responda 400 si falta el dato, y el generado los declara «admite null». Un null igual da 400 (paso 12: `"superficie": null` y `"progresivaOrigenKm": null`). Es un caso en que el documento generado no alcanza como contrato.
 - **Los números: el contrato mandó y cambió el código.** Por omisión, ASP.NET Core acepta `"12.5"` (texto) donde va un número, y el generado lo declaraba: `"type": ["number", "string"]`, con un `pattern`. Lo midió una corrida de prueba de esta misma carpeta, antes de fijar `JsonNumberHandling.Strict`. Con `Strict` (paso 3), el generado dice `number`, como el contrato. Que la API ahora rechace un número escrito como texto no se probó con un pedido: SIN VERIFICAR.
 - **Lo que la comparación no ve:**
   - El cuerpo del 401. El documento lo declara sin cuerpo y la API manda un `ProblemDetails` (paso 5: `application/problem+json`, `"status":401`).
@@ -1625,4 +1629,400 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 5 s - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 2026-12-09T09:58:19+00:00
+```
+
+## Corridas que se sumaron después (2026-12-09, de 11:15:56 a 11:16:35, hora de Argentina)
+
+Sobre la misma carpeta, sin base (ninguna de estas pruebas la abre), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores). Cada cambio se deshace con `cp` o `rm` al terminar su paso. Las salidas de `dotnet test` van sin los `Stack Trace` ni la copia de cada salida en `Standard Output Messages`, y sin las líneas de compilación.
+
+### 11. Falla provocada: el controlador sin `ProducesResponseType`. Cada operación queda con un 200 y el 401
+
+```text
+$ cp src/EJ-N3.6.Tramos.WebAPI/Controllers/TramosController.cs /tmp/TramosController.cs
+[rc=0]
+
+$ sed -i '/\[ProducesResponseType/d' src/EJ-N3.6.Tramos.WebAPI/Controllers/TramosController.cs
+[rc=0]
+
+$ diff /tmp/TramosController.cs src/EJ-N3.6.Tramos.WebAPI/Controllers/TramosController.cs
+33,35d32
+<     [ProducesResponseType(StatusCodes.Status201Created)]
+<     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
+<     [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity, "application/problem+json")]
+56,57d52
+<     [ProducesResponseType<TramoResponse>(StatusCodes.Status200OK)]
+<     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
+66,67d60
+<     [ProducesResponseType<IReadOnlyList<TramoResponse>>(StatusCodes.Status200OK)]
+<     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
+[rc=1]
+
+$ dotnet test tests/EJ-N3.6.Tramos.WebAPI.Tests/EJ-N3.6.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~El_documento_se_publica" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.6.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+> GET /openapi/v1.json (sin token)
+< 200 OK; application/json; charset=utf-8
+openapi: 3.1.1
+POST  /api/tramos          [200, 401]
+GET   /api/tramos          [200, 401]
+GET   /api/tramos/{id}     [200, 401]
+
+(el documento completo, resumido debajo)
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed El_documento_se_publica_sin_credencial_y_lista_cada_operacion_con_sus_codigos [579 ms]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 2.4489 Seconds
+[rc=0]
+
+$ cp /tmp/TramosController.cs src/EJ-N3.6.Tramos.WebAPI/Controllers/TramosController.cs
+[rc=0]
+```
+
+Las respuestas de cada operación, tomadas del documento completo de esta corrida (el resto del documento es igual al del paso 3, salvo que faltan los esquemas `ProblemDetails` y `ValidationProblemDetails`; comparado con un script):
+
+```json
+{
+  "POST /api/tramos": {
+    "200": {
+      "description": "OK"
+    },
+    "401": {
+      "description": "Sin identificar: falta el token o no es válido."
+    }
+  },
+  "GET /api/tramos": {
+    "200": {
+      "description": "OK",
+      "content": {
+        "text/plain": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TramoResponse"
+            }
+          }
+        },
+        "application/json": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TramoResponse"
+            }
+          }
+        },
+        "text/json": {
+          "schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TramoResponse"
+            }
+          }
+        }
+      }
+    },
+    "401": {
+      "description": "Sin identificar: falta el token o no es válido."
+    }
+  },
+  "GET /api/tramos/{id}": {
+    "200": {
+      "description": "OK",
+      "content": {
+        "text/plain": {
+          "schema": {
+            "$ref": "#/components/schemas/TramoResponse"
+          }
+        },
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/TramoResponse"
+          }
+        },
+        "text/json": {
+          "schema": {
+            "$ref": "#/components/schemas/TramoResponse"
+          }
+        }
+      }
+    },
+    "401": {
+      "description": "Sin identificar: falta el token o no es válido."
+    }
+  }
+}
+```
+
+El alta devuelve `IActionResult`, así que el generador no sabe qué responde y pone un 200 sin cuerpo; las consultas devuelven `ActionResult<…>`, y su 200 trae el tipo. La prueba del paso 3 queda en verde porque imprime los códigos y no los compara; la que los compara es la del paso 4, con la firma, y en esta corrida no se corrió sin los atributos.
+
+### 12. Un null en un dato obligatorio del alta: 400 (prueba de comprobación)
+
+La prueba se escribió para esta corrida (en `/s/`, la carpeta de la corrida, fuera del repo) y se borró al terminar; no queda en el ejemplo:
+
+```csharp
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text;
+
+namespace Tramos.WebAPI.Tests.Contrato;
+
+/// <summary>Corrida de comprobación (no queda en el ejemplo): un null en un dato obligatorio del alta.</summary>
+public class PedidoConNullTests
+{
+    [TestCase("""{"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}""")]
+    [TestCase("""{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":null,"progresivaDestinoKm":31.5}""")]
+    public async Task Un_null_en_un_dato_obligatorio_da_400(string json)
+    {
+        using var fabrica = ApiSinBase.Crear();
+        using var cliente = fabrica.CreateClient();
+        cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", TokenDePrueba.Crear());
+        var respuesta = await cliente.PostAsync("/api/tramos", new StringContent(json, Encoding.UTF8, "application/json"));
+        TestContext.Out.WriteLine("> POST /api/tramos (con token)");
+        TestContext.Out.WriteLine($"> {json}");
+        TestContext.Out.WriteLine($"< {(int)respuesta.StatusCode} {respuesta.ReasonPhrase}; {respuesta.Content.Headers.ContentType}");
+        TestContext.Out.WriteLine($"< {await respuesta.Content.ReadAsStringAsync()}");
+        Assert.That(respuesta.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+    }
+}
+```
+
+```text
+$ cp /s/PedidoConNullTests.cs tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/PedidoConNullTests.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N3.6.Tramos.WebAPI.Tests/EJ-N3.6.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~PedidoConNull" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.6.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/src/EJ-N3.6.Tramos.WebAPI
+> POST /api/tramos (con token)
+> {"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request; application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field is required.","The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-e9e0a8281b5c6e8068ac5d2020ee3848-d8a9a255290f3be2-00"}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/src/EJ-N3.6.Tramos.WebAPI
+> POST /api/tramos (con token)
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":null,"progresivaDestinoKm":31.5}
+< 400 Bad Request; application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaOrigenKm":["The ProgresivaOrigenKm field is required."]},"traceId":"00-1c4b2e406a1648a1b5fca90b73afd637-08bd1bf18e304965-00"}
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Un_null_en_un_dato_obligatorio_da_400("{\"codigo\":\"RN99990040\",\"superficie\":null,\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [689 ms]
+  Passed Un_null_en_un_dato_obligatorio_da_400("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":null,\"progresivaDestinoKm\":31.5}") [114 ms]
+Test Run Successful.
+Total tests: 2
+     Passed: 2
+ Total time: 1.8604 Seconds
+[rc=0]
+
+$ rm tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/PedidoConNullTests.cs
+[rc=0]
+```
+
+### 13. La firma con el `required`: la comparación queda en rojo y nombra las diferencias
+
+Una variante de `Firma.cs` (en `/s/`, fuera del repo; el `diff` muestra las líneas que suma) que suma una línea por cada campo obligatorio de los modelos del caso. Se repuso al terminar:
+
+```text
+$ cp tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/Firma.cs /tmp/Firma.cs
+[rc=0]
+
+$ cp /s/Firma.required.cs tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/Firma.cs
+[rc=0]
+
+$ diff /tmp/Firma.cs tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/Firma.cs
+49a50,54
+>         foreach (var nombre in delCaso)
+>             if (esquemas.GetProperty(nombre).TryGetProperty("required", out var obligatorios))
+>                 foreach (var campo in obligatorios.EnumerateArray())
+>                     lineas.Add($"{nombre}.{campo.GetString()}: obligatorio");
+>
+[rc=1]
+
+$ dotnet test tests/EJ-N3.6.Tramos.WebAPI.Tests/EJ-N3.6.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~coincide_con_el_contrato" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.6.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+Firma del contrato escrito: 58 líneas; del documento generado: 38; en las dos: 29.
+
+En las dos:
+  = AltaDeTramoRequest.codigo: null|string
+  = AltaDeTramoRequest.progresivaDestinoKm: obligatorio
+  = AltaDeTramoRequest.progresivaOrigenKm: obligatorio
+  = AltaDeTramoRequest.superficie: obligatorio
+  = GET /api/tramos
+  = GET /api/tramos · 200: array<TramoResponse>
+  = GET /api/tramos · 400: ValidationProblemDetails
+  = GET /api/tramos · 401: sin cuerpo
+  = GET /api/tramos · parámetro ruta en query: string
+  = GET /api/tramos · seguridad Bearer
+  = GET /api/tramos/{id}
+  = GET /api/tramos/{id} · 200: TramoResponse
+  = GET /api/tramos/{id} · 401: sin cuerpo
+  = GET /api/tramos/{id} · 404: ProblemDetails
+  = GET /api/tramos/{id} · parámetro id en path: string
+  = GET /api/tramos/{id} · seguridad Bearer
+  = POST /api/tramos
+  = POST /api/tramos · 201: sin cuerpo
+  = POST /api/tramos · 400: ValidationProblemDetails
+  = POST /api/tramos · 401: sin cuerpo
+  = POST /api/tramos · 422: ProblemDetails
+  = POST /api/tramos · pedido: AltaDeTramoRequest
+  = POST /api/tramos · seguridad Bearer
+  = TramoResponse.codigo: null|string
+  = TramoResponse.id: string
+  = TramoResponse.progresivaDestinoKm: number
+  = TramoResponse.progresivaOrigenKm: number
+  = TramoResponse.superficie: string
+  = esquema de seguridad Bearer: http bearer
+Sólo en el contrato escrito (29):
+  - AltaDeBacheoRequest.areaM2: number
+  - AltaDeBacheoRequest.areaM2: obligatorio
+  - AltaDeBacheoRequest.progresivaKm: number
+  - AltaDeBacheoRequest.progresivaKm: obligatorio
+  - AltaDeTramoRequest.progresivaDestinoKm: number
+  - AltaDeTramoRequest.progresivaOrigenKm: number
+  - AltaDeTramoRequest.superficie: string
+  - BacheoResponse.areaM2: number
+  - BacheoResponse.estado: string
+  - BacheoResponse.id: string
+  - BacheoResponse.progresivaKm: number
+  - BacheoResponse.tramoId: string
+  - GET /api/bacheos/{id}
+  - GET /api/bacheos/{id} · 200: BacheoResponse
+  - GET /api/bacheos/{id} · 401: sin cuerpo
+  - GET /api/bacheos/{id} · 404: ProblemDetails
+  - GET /api/bacheos/{id} · parámetro id en path: string
+  - GET /api/bacheos/{id} · seguridad Bearer
+  - POST /api/tramos · 403: sin cuerpo
+  - POST /api/tramos/{tramoId}/bacheos
+  - POST /api/tramos/{tramoId}/bacheos · 201: sin cuerpo
+  - POST /api/tramos/{tramoId}/bacheos · 400: ValidationProblemDetails
+  - POST /api/tramos/{tramoId}/bacheos · 401: sin cuerpo
+  - POST /api/tramos/{tramoId}/bacheos · 403: sin cuerpo
+  - POST /api/tramos/{tramoId}/bacheos · 404: ProblemDetails
+  - POST /api/tramos/{tramoId}/bacheos · 422: ProblemDetails
+  - POST /api/tramos/{tramoId}/bacheos · parámetro tramoId en path: string
+  - POST /api/tramos/{tramoId}/bacheos · pedido: AltaDeBacheoRequest
+  - POST /api/tramos/{tramoId}/bacheos · seguridad Bearer
+Sólo en el documento generado (9):
+  + AltaDeTramoRequest.codigo: obligatorio
+  + AltaDeTramoRequest.progresivaDestinoKm: null|number
+  + AltaDeTramoRequest.progresivaOrigenKm: null|number
+  + AltaDeTramoRequest.superficie: null|string
+  + TramoResponse.codigo: obligatorio
+  + TramoResponse.id: obligatorio
+  + TramoResponse.progresivaDestinoKm: obligatorio
+  + TramoResponse.progresivaOrigenKm: obligatorio
+  + TramoResponse.superficie: obligatorio
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Failed El_documento_generado_coincide_con_el_contrato_escrito_primero_salvo_lo_que_no_tiene_codigo [407 ms]
+  Error Message:
+   Multiple failures or warnings in test:
+  1)   El código publica algo que el contrato no dice.
+Assert.That(soloEnElCodigo, Is.EquivalentTo(DiferenciasSabidas.Select(d => d.Generado)))
+  Expected: equivalent to < "AltaDeTramoRequest.superficie: null|string", "AltaDeTramoRequest.progresivaOrigenKm: null|number", "AltaDeTramoRequest.progresivaDestinoKm: null|number" >
+  But was:  < "AltaDeTramoRequest.codigo: obligatorio", "AltaDeTramoRequest.progresivaDestinoKm: null|number", "AltaDeTramoRequest.progresivaOrigenKm: null|number", "AltaDeTramoRequest.superficie: null|string", "TramoResponse.codigo: obligatorio", "TramoResponse.id: obligatorio", "TramoResponse.progresivaDestinoKm: obligatorio", "TramoResponse.progresivaOrigenKm: obligatorio", "TramoResponse.superficie: obligatorio" >
+  Extra (6): < "AltaDeTramoRequest.codigo: obligatorio", "TramoResponse.codigo: obligatorio", "TramoResponse.id: obligatorio", "TramoResponse.progresivaDestinoKm: obligatorio", "TramoResponse.progresivaOrigenKm: obligatorio", "TramoResponse.superficie: obligatorio" >
+
+  2)   El contrato dice algo que el código no cumple.
+Assert.That(soloEnElContrato, Is.EquivalentTo(PendienteDeCodigo.Concat(DiferenciasSabidas.Select(d => d.Contrato))))
+  Expected: equivalent to < "GET /api/bacheos/{id}", "GET /api/bacheos/{id} · 200: BacheoResponse", "GET /api/bacheos/{id} · 401: sin cuerpo", "GET /api/bacheos/{id} · 404: ProblemDetails", "GET /api/bacheos/{id} · parámetro id en path: string", "GET /api/bacheos/{id} · seguridad Bearer", "POST /api/tramos/{tramoId}/bacheos", "POST /api/tramos/{tramoId}/bacheos · 201: sin cuerpo", "POST /api/tramos/{tramoId}/bacheos · 400: ValidationProblemDetails", "POST /api/tramos/{tramoId}/bacheos · 401: sin cuerpo"... >
+  But was:  < "AltaDeBacheoRequest.areaM2: number", "AltaDeBacheoRequest.areaM2: obligatorio", "AltaDeBacheoRequest.progresivaKm: number", "AltaDeBacheoRequest.progresivaKm: obligatorio", "AltaDeTramoRequest.progresivaDestinoKm: number", "AltaDeTramoRequest.progresivaOrigenKm: number", "AltaDeTramoRequest.superficie: string", "BacheoResponse.areaM2: number", "BacheoResponse.estado: string", "BacheoResponse.id: string"... >
+  Extra (2): < "AltaDeBacheoRequest.areaM2: obligatorio", "AltaDeBacheoRequest.progresivaKm: obligatorio" >
+
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 2.0507 Seconds
+[rc=1]
+
+$ cp /tmp/Firma.cs tests/EJ-N3.6.Tramos.WebAPI.Tests/Contrato/Firma.cs
+[rc=0]
+```
+
+### 14. Sin `ClockSkew = TimeSpan.Zero`: el token vencido hace 5 minutos sigue en 401
+
+```text
+$ cp src/EJ-N3.6.Tramos.WebAPI/Program.cs /tmp/Program.cs
+[rc=0]
+
+$ sed -i '/ClockSkew = TimeSpan.Zero,/d' src/EJ-N3.6.Tramos.WebAPI/Program.cs
+[rc=0]
+
+$ diff /tmp/Program.cs src/EJ-N3.6.Tramos.WebAPI/Program.cs
+52d51
+<             ClockSkew = TimeSpan.Zero,
+[rc=1]
+
+$ dotnet test tests/EJ-N3.6.Tramos.WebAPI.Tests/EJ-N3.6.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~Un_token_vencido" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.6.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/tests/EJ-N3.6.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+> GET /api/tramos?ruta=RN9999 (token vencido)
+< 401 Unauthorized; WWW-Authenticate: Bearer error="invalid_token", error_description="The token expired at '12/09/2026 14:11:25'"
+> GET /api/tramos?ruta=RN9999 (token de otra clave)
+< 401 Unauthorized; WWW-Authenticate: Bearer error="invalid_token", error_description="The signature key was not found"
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Un_token_vencido_o_firmado_con_otra_clave_tambien_401 [156 ms]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 1.1761 Seconds
+[rc=0]
+
+$ cp /tmp/Program.cs src/EJ-N3.6.Tramos.WebAPI/Program.cs
+[rc=0]
+```
+
+El token de prueba vence 5 minutos antes de crearse, y la tolerancia por omisión es de 5 minutos: el pedido llega apenas después de ese borde y el token ya no vale. Un token vencido hace menos de 5 minutos no se probó.
+
+### 15. Estado final: todo repuesto, las pruebas sin base
+
+```text
+$ dotnet test EJ-N3.6-Contrato-OpenAPI.slnx --filter "Category!=Base" 2>&1 | grep -E '^(Passed|Failed)!'
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 45 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 50 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 737 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
 ```

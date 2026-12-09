@@ -37,6 +37,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.13-Bibliote
 | 14 | Estado final | 0 | compila; 9 en verde |
 | 15 | `--primario` como marca no textual (corrida aparte) | 1 | tema oscuro: **2,49:1** sobre `--bg` y **2,23:1** sobre `--surface`, debajo de 3:1; tema claro: 6,54:1 y 7,33:1 |
 | 16 | el área en un navegador (corrida aparte) | 0 | con `step="0.1"`, `1.85` queda inválido (`stepMismatch`), pero la página lo acepta y lo guarda: «… 1.85 m²» |
+| 17 | el paso 3 del asistente con el catálogo del caso: `Pavimentada` y `NoPavimentada` | 0 | compila sin avisos; 9 en verde; el paso 5 da lo mismo que antes en las dos aplicaciones (**200**, «Paso 1 de 3»). Las opciones del paso 3 no están en ese HTML: el asistente arranca en el paso 1 y sólo dibuja el paso activo |
 
 ## Lo que sirve a quien escribe
 
@@ -343,3 +344,80 @@ Tras «Guardar el bacheo» con 1.85: «Bacheo listo para enviar: RN99990020, km 
 ```
 
 El navegador marca `1.85` como inválido con `step="0.1"` y lo acepta con `step="0.01"`. Pero el campo no está dentro de un `<form>` que valide: la marca no frena nada, y la página guarda `1.85`.
+
+## La superficie con el catálogo del caso (2026-12-09, de 11:16:42 a 11:16:52, hora de Argentina)
+
+El paso 3 del asistente del panel (`AltaDeTramo.razor`) ofrecía «Ripio» y «Tierra», que no están en el catálogo de superficie del caso (`Pavimentada` y `NoPavimentada`, el catálogo v1). Ahora ofrece los dos valores del catálogo, como las otras páginas del alta de la cadena (EJ-N4.10, EJ-N4.12 y EJ-N4.14):
+
+```diff
+-                <option value="Ripio">Ripio</option>
+-                <option value="Tierra">Tierra</option>
++                <option value="NoPavimentada">No pavimentada</option>
+```
+
+Con la misma imagen y las mismas órdenes de «Qué se corrió», se compiló, se corrieron las pruebas y se repitió el paso 5. La expresión de `grep` del paso 5 suma `<option…>` para mostrar que esas opciones no aparecen en la página recién abierta:
+
+### 17. Compila, las pruebas siguen en verde y el paso 5 da lo mismo
+
+```text
+$ dotnet --version
+10.0.403
+[rc=0]
+
+$ dotnet build EJ-N4.13-Biblioteca-Razor.slnx 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.20
+[rc=0]
+
+$ timeout 300 dotnet test EJ-N4.13-Biblioteca-Razor.slnx --no-build 2>&1 | tail -n 1
+Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 378 ms - Componentes.Tests.dll (net10.0)
+[rc=0]
+
+$ grep -n '<option' src/EJ-N4.13.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+29:                <option value="Pavimentada">Pavimentada</option>
+30:                <option value="NoPavimentada">No pavimentada</option>
+[rc=0]
+
+(responde a los 1 s)
+
+(responde a los 0 s)
+
+### 5.
+$ curl -s -o /tmp/p.html -w 'HTTP %{http_code}\n' http://127.0.0.1:5081/tramos/nuevo
+HTTP 200
+[rc=0]
+
+$ grep -oE '<html[^>]*>|<link rel="stylesheet" href="[^"]*"|<section class="wizard"[^>]*>|<li class="wizard__paso[^>]*>|Paso [0-9] de [0-9]|<button[^>]*data-accion="[a-z]+"[^>]*>|<option[^>]*>[^<]*' /tmp/p.html
+<html lang="en">
+<link rel="stylesheet" href="_content/Componentes/componentes.ejz6uf1ce3.css"
+<link rel="stylesheet" href="app.z4z4fil66m.css"
+<link rel="stylesheet" href="Tramos.Panel.8edhk0g38b.styles.css"
+<section class="wizard" aria-labelledby="asistente-titulo" b-67zqie3w61>
+<li class="wizard__paso is-active" aria-current="step" b-67zqie3w61>
+<li class="wizard__paso " b-67zqie3w61>
+<li class="wizard__paso " b-67zqie3w61>
+Paso 1 de 3
+<button type="button" class="btn btn--secundario" data-accion="anterior" disabled b-67zqie3w61>
+<button type="button" class="btn btn--primario" data-accion="siguiente" b-67zqie3w61>
+[rc=0]
+
+$ curl -s -o /tmp/c.html -w 'HTTP %{http_code}\n' http://127.0.0.1:5082/
+HTTP 200
+[rc=0]
+
+$ grep -oE '<html[^>]*>|<link rel="stylesheet" href="[^"]*"|<section class="wizard"[^>]*>|<li class="wizard__paso[^>]*>|Paso [0-9] de [0-9]|<button[^>]*data-accion="[a-z]+"[^>]*>|<option[^>]*>[^<]*' /tmp/c.html
+<html lang="es" data-theme="dark">
+<link rel="stylesheet" href="_content/Componentes/componentes.ejz6uf1ce3.css"
+<link rel="stylesheet" href="app.z4z4fil66m.css"
+<link rel="stylesheet" href="Tramos.Captura.erfxj629ks.styles.css"
+<section class="wizard" aria-labelledby="asistente-titulo" b-67zqie3w61>
+<li class="wizard__paso is-active" aria-current="step" b-67zqie3w61>
+<li class="wizard__paso " b-67zqie3w61>
+<li class="wizard__paso " b-67zqie3w61>
+Paso 1 de 3
+<button type="button" class="btn btn--secundario" data-accion="anterior" disabled b-67zqie3w61>
+<button type="button" class="btn btn--primario" data-accion="siguiente" b-67zqie3w61>
+[rc=0]
+```

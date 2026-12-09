@@ -34,6 +34,7 @@ docker run --rm -it --network container:ej-n3-3-pg -v "$PWD":/repo \
 | 9 | el mismo campo nuevo, con el controlador del contrato otra vez | 0 | en verde: la respuesta tiene los mismos 5 campos y el campo nuevo no llega |
 | 10 | el alta y la consulta con los datos del diccionario, con base | 0 | 6 de 6: **422** por `1000000` («no puede pasar de 999999.999 km»), por `12.3456` («hasta tres decimales») y por el código vacío o ausente («El código de tramo es obligatorio.»); `?ruta=rn9999` y `?ruta=%20RN9999%20`, **200** con `RN99990020` y `RN99990030` |
 | 11 | Estado final, `dotnet test` | 0 | 112 en verde: 45, 10, 34 y 23 |
+| 12 | **Falla provocada:** la consulta por ruta sin pasarla a mayúsculas ni quitarle los espacios | **1** | los 2 casos de `La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios` en rojo: `?ruta=rn9999` y `?ruta=%20RN9999%20` dan **200** con `[]`, aunque la base tiene `RN99990020` y `RN99990030`. Repuesta la línea, 2 de 2 en verde |
 
 ## Lo que sirve a quien escribe
 
@@ -653,3 +654,76 @@ Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration:
 
 2026-12-09T06:30:57+00:00
 ```
+
+## Corridas que se sumaron después (2026-12-09, de 11:15:37 a 11:15:56, hora de Argentina)
+
+Sobre la misma carpeta, con las mismas imágenes y los contenedores de «Qué se corrió» (en esta corrida la base se llamó `tramos-pg`). La salida de `dotnet test` va sin los `Stack Trace` ni la copia de cada salida en `Standard Output Messages`, y sin las líneas de compilación.
+
+### 12. Falla provocada: la consulta busca la ruta tal como llega. `rn9999` y ` RN9999 ` dan una lista vacía
+
+```text
+$ dotnet --version
+10.0.403
+[rc=0]
+
+$ dotnet build EJ-N3.16-DTO-Y-Mapeo.slnx 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.52
+[rc=0]
+
+$ cp src/EJ-N3.16.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs /tmp/ConsultaDeTramos.cs
+[rc=0]
+
+$ sed -i 's/var codigo = ruta.Trim().ToUpperInvariant();/var codigo = ruta;/' src/EJ-N3.16.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+[rc=0]
+
+$ diff /tmp/ConsultaDeTramos.cs src/EJ-N3.16.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+21c21
+<         var codigo = ruta.Trim().ToUpperInvariant();
+---
+>         var codigo = ruta;
+[rc=1]
+
+$ dotnet test tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~La_ruta_de_la_consulta" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.16.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/tests/EJ-N3.16.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+> GET /api/tramos?ruta=rn9999
+< 200 OK
+< Content-Type: application/json; charset=utf-8
+< []
+
+  Failed La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios("rn9999") [2 s]
+  Error Message:
+     Assert.That(codigos, Is.EqualTo(new[] { "RN99990020", "RN99990030" }))
+  Expected is <System.String[2]>, actual is <System.Linq.Enumerable+IEnumerableSelectIterator`2[System.Text.Json.JsonElement,System.String]>
+  Values differ at index [0]
+  Missing:  < "RN99990020", ... >
+NUnit Adapter 5.0.0.0: Test execution complete
+  Failed La_ruta_de_la_consulta_se_busca_en_mayusculas_y_sin_espacios("%20RN9999%20") [130 ms]
+  Error Message:
+     Assert.That(codigos, Is.EqualTo(new[] { "RN99990020", "RN99990030" }))
+  Expected is <System.String[2]>, actual is <System.Linq.Enumerable+IEnumerableSelectIterator`2[System.Text.Json.JsonElement,System.String]>
+  Values differ at index [0]
+  Missing:  < "RN99990020", ... >
+Test Run Failed.
+Total tests: 2
+     Failed: 2
+ Total time: 4.5528 Seconds
+[rc=1]
+
+$ cp /tmp/ConsultaDeTramos.cs src/EJ-N3.16.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~La_ruta_de_la_consulta" 2>&1 | tail -n 2
+
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+[rc=0]
+```
+
+La base compara el texto tal cual: el alta guardó `RN9999`, y la consulta sin la línea busca `rn9999` o ` RN9999 `. No hay error ni aviso: la respuesta es un 200 con una lista vacía.

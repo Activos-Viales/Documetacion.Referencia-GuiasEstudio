@@ -52,6 +52,8 @@ docker stop ej-n3-3-pg
 | 8 | **Falla provocada:** el caso de uso sin la pregunta por la ruta | **1** | la ruta que no existe da **500** en lugar de 422, con un ProblemDetails sin detalle. Con la API levantada a mano, el registro muestra el `INSERT` y la respuesta de la base: **23503**, `FK_Tramos_Rutas_RutaCodigo` |
 | 9 | **Falla provocada:** las pruebas con base, sin la variable | 0 | las 15 quedan ignoradas (`Skipped`), no fallan |
 | 10 | Estado final, `dotnet test` | 0 | 102 en verde: 45, 8, 32 y 17 |
+| 11 | el alta sana por `curl`, con la API levantada a mano | 0 | **201** con `Location` y sin cuerpo; la consulta de esa dirección, **200** con el tramo. En el registro, el `INSERT` en `Tramos`. Antes, la base `tramos` migrada otra vez y una zona y una ruta cargadas con `psql` |
+| 12 | **Falla provocada:** `[Required]` en el código del contrato | **1** | los 2 casos de `Sin_codigo_422_lo_rechaza_el_caso_de_uso` en rojo: **400** con `"errors":{"Codigo":["The Codigo field is required."]}` en lugar de **422**; el pedido no llega al caso de uso. Repuesto el archivo, 2 de 2 en verde |
 
 ## Lo que sirve a quien escribe
 
@@ -1263,3 +1265,148 @@ Passed!  - Failed:     0, Passed:    32, Skipped:     0, Total:    32, Duration:
 
 2026-12-09T06:29:53+00:00
 ```
+
+## Corridas que se sumaron después (2026-12-09, de 11:14:20 a 11:15:37, hora de Argentina)
+
+Sobre la misma carpeta, con las mismas imágenes y las órdenes de «Cómo se abren los contenedores» (en esta corrida la base se llamó `tramos-pg`). El SDK da `10.0.403`; `dotnet build`, 0 avisos y 0 errores. Las salidas de `dotnet test` van sin los `Stack Trace` ni la copia de cada salida en `Standard Output Messages`, y sin las líneas de compilación.
+
+### 11. El alta sana por `curl`: 201 con `Location`, y la consulta de esa dirección da 200
+
+La base de la aplicación se creó y migró otra vez (como en el paso 5):
+
+```text
+$ dotnet ef database update --project src/EJ-N3.3.Tramos.Infrastructure --startup-project src/EJ-N3.3.Tramos.WebAPI --no-build 2>&1 | grep -E 'Applying migration|Done|rror' 
+      An error occurred using the connection to database 'tramos' on server 'tcp://localhost:5432'.
+An error occurred using the connection to database 'tramos' on server 'tcp://localhost:5432'.
+      Applying migration '20261209052518_Inicial'.
+Applying migration '20261209052518_Inicial'.
+      Applying migration '20261209054648_Bacheos'.
+Applying migration '20261209054648_Bacheos'.
+Done.
+[rc=0]
+```
+
+El alta pide que la ruta exista, y `tramos` nace vacía: se cargan una zona y una ruta desde el contenedor de la base, en el host (los mismos datos que siembran las pruebas, ILUSTRATIVOS):
+
+```text
+$ docker exec tramos-pg psql -U postgres -d tramos -c "INSERT INTO \"Zonas\" (\"Id\", \"Nombre\") VALUES (1, 'Zona Norte'); INSERT INTO \"Rutas\" (\"Codigo\", \"Nombre\", \"ZonaId\") VALUES ('RN9999', 'Ruta de ejemplo', 1);"
+INSERT 0 1
+INSERT 0 1
+[rc=0]
+```
+
+La API levantada a mano, en segundo plano, y los pedidos desde el contenedor del SDK. La tercera orden muestra que en este paso la API todavía no tiene la lista por ruta (llega en EJ-N3.16): para `GET /api/tramos` sólo existe el `POST`. Del registro de la API se muestran el arranque y el `INSERT`:
+
+```text
+$ ( cd src/EJ-N3.3.Tramos.WebAPI/bin/Debug/net10.0 && dotnet Tramos.WebAPI.dll --urls http://127.0.0.1:5080 > /tmp/api.log 2>&1 ) &
+[rc=0]
+
+(responde a los 0 s)
+
+$ curl -s -i -X POST http://127.0.0.1:5080/api/tramos -H 'Content-Type: application/json' -d '{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}' | tee /tmp/alta.txt | grep -v -i '^date:'
+HTTP/1.1 201 Created
+Content-Length: 0
+Server: Kestrel
+Location: http://127.0.0.1:5080/api/tramos/b66c6cb6-0380-4d93-95b7-fad8b2f6fde8
+
+[rc=0]
+
+$ curl -s -i http://127.0.0.1:5080/api/tramos/b66c6cb6-0380-4d93-95b7-fad8b2f6fde8 | grep -v -i '^date:'
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"id":"b66c6cb6-0380-4d93-95b7-fad8b2f6fde8","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"estaIncompleto":false}
+[rc=0]
+
+$ curl -s -i 'http://127.0.0.1:5080/api/tramos?ruta=RN9999' | grep -v -i '^date:'
+HTTP/1.1 405 Method Not Allowed
+Content-Type: application/problem+json
+Server: Kestrel
+Allow: POST
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.6","title":"Method Not Allowed","status":405,"traceId":"00-099aa7b922581332657c741882a1e59e-0ca60439e19b8fc3-00"}
+[rc=0]
+
+$ kill %1   # la API se detiene
+[rc=0]
+
+$ grep -v '^ *at ' /tmp/api.log | grep -E -A3 'INSERT|Now listening|fail' | head -n 40
+      Now listening on: http://127.0.0.1:5080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+--
+      INSERT INTO "Tramos" ("Id", "Codigo", "ProgresivaDestinoKm", "ProgresivaOrigenKm", "RutaCodigo", "Superficie")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+[rc=0]
+```
+
+### 12. Falla provocada: el código con `[Required]` en el contrato. El código vacío y el que falta dan 400, no 422
+
+```text
+$ cp src/EJ-N3.3.Tramos.Contracts/AltaDeTramoRequest.cs /tmp/AltaDeTramoRequest.cs
+[rc=0]
+
+$ sed -i 's/^    string? Codigo,/    [Required] string? Codigo,/' src/EJ-N3.3.Tramos.Contracts/AltaDeTramoRequest.cs
+[rc=0]
+
+$ diff /tmp/AltaDeTramoRequest.cs src/EJ-N3.3.Tramos.Contracts/AltaDeTramoRequest.cs
+15c15
+<     string? Codigo,
+---
+>     [Required] string? Codigo,
+[rc=1]
+
+$ dotnet test tests/EJ-N3.3.Tramos.WebAPI.Tests/EJ-N3.3.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~Sin_codigo" --logger "console;verbosity=detailed" 2>&1 | grep -v -E '^  (Determining|All projects|EJ-N3.3.Tramos)'
+Test run for /repo/Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/tests/EJ-N3.3.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/tests/EJ-N3.3.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/tests/EJ-N3.3.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+> POST /api/tramos
+> {"codigo":"","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Codigo":["The Codigo field is required."]},"traceId":"00-d45c572b74fbb1a084ddd4c49eac6b4c-b150173e63cd7cfc-00"}
+
+> POST /api/tramos
+> {"superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Codigo":["The Codigo field is required."]},"traceId":"00-dc4d71c447a2d0960b2535585cffe222-a2428d1113925004-00"}
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Failed Sin_codigo_422_lo_rechaza_el_caso_de_uso("{\"codigo\":\"\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [1 s]
+  Error Message:
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity))
+  Expected: UnprocessableEntity
+  But was:  BadRequest
+
+  Failed Sin_codigo_422_lo_rechaza_el_caso_de_uso("{\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [124 ms]
+  Error Message:
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.UnprocessableEntity))
+  Expected: UnprocessableEntity
+  But was:  BadRequest
+
+Test Run Failed.
+Total tests: 2
+     Failed: 2
+ Total time: 3.1296 Seconds
+[rc=1]
+
+$ cp /tmp/AltaDeTramoRequest.cs src/EJ-N3.3.Tramos.Contracts/AltaDeTramoRequest.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N3.3.Tramos.WebAPI.Tests/EJ-N3.3.Tramos.WebAPI.Tests.csproj --filter "FullyQualifiedName~Sin_codigo" 2>&1 | tail -n 2
+
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+[rc=0]
+```
+
+Con el atributo, el código vacío (`""`) y el que falta los rechaza la validación del contrato, en inglés y con `errors` por campo, antes de la acción: el mensaje del caso de uso («El código de tramo es obligatorio.») ya no sale. `[Required]` rechaza también la cadena vacía.

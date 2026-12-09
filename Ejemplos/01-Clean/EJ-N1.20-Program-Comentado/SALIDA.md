@@ -4,7 +4,7 @@ El `Program.cs` de la API del tramo, comentado línea por línea, sobre la carpe
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor).
+- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor). Los pasos 2 y 7 se volvieron a correr en la fase 1324, el 2026-12-09 de 11:16:35 a 11:16:42 (14:16:35 a 14:16:42 UTC), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores): el 2, después de corregir los comentarios de `Program.cs`; el 7, para mostrar la orden que quita la variable (`unset ConnectionStrings__Tramos`).
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; `dotnet --version` da 10.0.403) y `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`). Digests leídos con `docker image inspect`.
 - **Paquetes y herramienta:** los de EJ-N3.16, de `Directory.Packages.props` en la raíz del repo, y `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json`. Nada nuevo.
 - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben adentro del segundo):
@@ -115,6 +115,8 @@ Time Elapsed 00:00:21.18
 
 
 ### 2. El código es el de EJ-N3.16: sin los comentarios, los dos Program.cs son iguales
+(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:35, hora de Argentina, después de corregir los comentarios de `Program.cs`.)
+
 $ diff <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' ../EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/Program.cs) <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' src/EJ-N1.20.Tramos.WebAPI/Program.cs)
 [rc=0]
 
@@ -357,10 +359,17 @@ info: Microsoft.Hosting.Lifetime[0]
 
 
 ### 7. Sin la cadena de conexión: arranca, y el error sale con el primer pedido que usa la base
+(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:36, hora de Argentina, con la orden que quita la variable. El registro va sin las líneas de la pila, las que empiezan con `at`.)
+
+$ unset ConnectionStrings__Tramos
+[rc=0]
+
 $ printenv ConnectionStrings__Tramos
 [rc=1]
 
 $ ( cd src/EJ-N1.20.Tramos.WebAPI/bin/Debug/net10.0 && dotnet Tramos.WebAPI.dll --environment Development --urls http://localhost:5071 > /tmp/api.log 2>&1 ) &
+[rc=0]
+
 (responde a los 1 s)
 
 $ curl -s -i http://localhost:5071/capas | grep -v -i '^date:'
@@ -381,12 +390,13 @@ Expires: -1
 Pragma: no-cache
 Transfer-Encoding: chunked
 
-{"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error occurred while processing your request.","status":500,"traceId":"00-3b9f38f6b6610f9345da2ae888c7f2db-99b41d3f2afb037e-00"}
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.6.1","title":"An error occurred while processing your request.","status":500,"traceId":"00-6a854316fa8fd7c6d04df79ec8ec2394-5105e2a148ca8181-00"}
 [rc=0]
 
 $ kill %1   # la API se detiene
+[rc=0]
 
-$ cat /tmp/api.log
+$ grep -v '^ *at ' /tmp/api.log
 warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:5071'.
 info: Microsoft.Hosting.Lifetime[14]
@@ -400,30 +410,7 @@ info: Microsoft.Hosting.Lifetime[0]
 fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]
       An unhandled exception has occurred while executing the request.
       System.InvalidOperationException: Falta la cadena de conexión «Tramos» (variable de entorno ConnectionStrings__Tramos).
-         at Tramos.Infrastructure.DependencyInjection.<>c__DisplayClass0_0.<AddInfrastructure>b__0(DbContextOptionsBuilder opciones) in /repo/Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/src/EJ-N1.20.Tramos.Infrastructure/DependencyInjection.cs:line 23
-         at Microsoft.Extensions.DependencyInjection.EntityFrameworkServiceCollectionExtensions.<>c__DisplayClass1_0`2.<AddDbContext>b__0(IServiceProvider _, DbContextOptionsBuilder b)
-         at Microsoft.EntityFrameworkCore.Infrastructure.Internal.DbContextOptionsConfiguration`1.Configure(IServiceProvider serviceProvider, DbContextOptionsBuilder optionsBuilder)
-         at Microsoft.Extensions.DependencyInjection.EntityFrameworkServiceCollectionExtensions.CreateDbContextOptions[TContext](IServiceProvider applicationServiceProvider)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType)
-         at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.<>c__DisplayClass2_0.<RealizeService>b__0(ServiceProviderEngineScope scope)
-         at lambda_method11(Closure, IServiceProvider, Object[])
-         at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
-         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
-         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
       --- End of stack trace from previous location ---
-         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
-         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
-         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
-         at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
-         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
-info: Microsoft.Hosting.Lifetime[0]
-      Application is shutting down...
 [rc=0]
 
 
