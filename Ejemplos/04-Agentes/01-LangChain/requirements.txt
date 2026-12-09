@@ -1,0 +1,4 @@
+# EJ-N11.10 · versiones fijas (temario §5.4.1, «Versiones»; PyPI, 2026-12-08)
+langchain==1.5.2
+langgraph==1.2.25
+langchain-ollama==1.2.0
