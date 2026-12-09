@@ -1,0 +1,18 @@
+M01	src/EJ-N1.11.Tramos.Domain/Tramos/CodigoDeRuta.cs	s#(valor ?? string.Empty).Trim().ToUpperInvariant()#(valor ?? string.Empty)#	CA-1.3: el código no se normaliza
+M02	src/EJ-N1.11.Tramos.Domain/Tramos/CodigoDeTramo.cs	s#"^(RN|RH|RI)\[0-9\]{8}\$"#"^(RN|RH|RI).{8}$"#	CA-2.2: el formato acepta cualquier carácter
+M03	src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs	s#if (valor < 0)#if (valor < -1000)#	CA-2.4: se acepta una progresiva negativa
+M04	src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs	s#progresivaFinal <= progresivaInicial#progresivaFinal < progresivaInicial#	CA-2.5: final igual a la inicial se acepta
+M05	src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs	s#valor % 0.001m != 0#valor % 0.0001m != 0#	CA-2.6: se aceptan cuatro decimales
+M06	src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs	s#valor > ProgresivaMaxima)#valor > ProgresivaMaxima + 1)#	CA-2.13: se acepta pasar el máximo
+M07	src/EJ-N1.11.Tramos.Application/Tramos/ValidadorDeFormaDelAlta.cs	s#string.IsNullOrWhiteSpace(pedido.Codigo)#pedido.Codigo is null#	CA-2.1: código vacío o en blanco no es falta de forma
+M08	src/EJ-N1.11.Tramos.Application/Tramos/ValidadorDeFormaDelAlta.cs	s#StringComparer.Ordinal)#StringComparer.OrdinalIgnoreCase)#	CA-2.3: la superficie acepta mayúsculas distintas
+M09	src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs	s#RequireAuthorization(AutenticacionDeTramos.PuedeCargar)#RequireAuthorization(AutenticacionDeTramos.PuedeConsultar)#	CA-1.4: el usuario de consulta puede dar de alta
+M10	src/EJ-N1.11.Tramos.Infrastructure/Persistencia/RegistroDeEscrituraInterceptor.cs	s#RegistroDeEscritura.AutorAlta).CurrentValue = autor;#RegistroDeEscritura.AutorAlta).CurrentValue = "otro";#	CA-1.2: el autor no es el usuario del pedido
+M11	src/EJ-N1.11.Tramos.Application/Tramos/DarDeAltaTramo.cs	s#motivos.Add(RutaInexistente(codigo.Ruta));#{ }#	CA-2.9: no se mira si la ruta existe
+M12	src/EJ-N1.11.Tramos.Application/Tramos/DarDeAltaTramo.cs	s#motivos.Add(CodigoExistente(codigo));#{ }#	CA-2.8: no se consulta si el código ya existe
+M13	src/EJ-N1.11.Tramos.Infrastructure/Persistencia/RepositorioDeTramos.cs	s#SqlState: PostgresErrorCodes.UniqueViolation,#SqlState: PostgresErrorCodes.ForeignKeyViolation,#	CA-2.10: el duplicado simultáneo no se traduce
+M14	src/EJ-N1.11.Tramos.Infrastructure/Persistencia/RepositorioDeTramos.cs	s#.OrderBy(t => t.ProgresivaInicial)#.OrderByDescending(t => t.ProgresivaInicial)#	CA-3.3: la ruta sale en orden inverso
+M15	src/EJ-N1.11.Tramos.Application/Tramos/ConsultarTramos.cs	s#            : null;#            : throw new ArgumentException("formato");#	CA-3.8: un código de formato inválido rompe la consulta
+M16	src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs	35,36s#PuedeConsultar#PuedeCargar#	CA-3.9: el usuario de consulta no puede consultar por código
+M17	src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs	35,36s#.RequireAuthorization(AutenticacionDeTramos.PuedeConsultar)#.AllowAnonymous()#	CA-3.10: se consulta por código sin usuario identificado
+M18	src/EJ-N1.11.Tramos.Infrastructure/Persistencia/RepositorioDeTramos.cs	s#t => t.Codigo == codigo#t => t.Codigo != codigo#	CA-3.7: la búsqueda por código no encuentra el tramo

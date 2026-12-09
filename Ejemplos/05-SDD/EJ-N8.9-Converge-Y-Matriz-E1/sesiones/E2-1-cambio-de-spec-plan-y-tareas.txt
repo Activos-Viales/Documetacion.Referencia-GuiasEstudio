@@ -1,0 +1,131 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-haiku-5-5,claude-opus-5-5; Claude Code 2.1.310; vueltas del agente 46; duración 196 s; permiso acceptEdits
+[herramienta Bash] ls -R specs .specify 2>/dev/null | head -50; ls; cat CLAUDE.md 2>/dev/null | head -50
+  [resultado] .specify: ⏎ feature.json ⏎ init-options.json ⏎ integration.json ⏎ integrations ⏎ memory ⏎ scripts ⏎ templates ⏎ workflows ⏎  ⏎ .specify/integrations: ⏎ claude.manifest.json ⏎ speckit.manifest.json ⏎  ⏎ .specify/memory: ⏎ constitution.md ⏎  ⏎ .specify/scripts: ⏎ bash ⏎  ⏎ .specify/scripts/bash: ⏎ che…
+[herramienta Bash] ls -la specs/001-alta-tramo specs/001-alta-tramo/*/ ; git log --stat -3 | head -60
+  [resultado] specs/001-alta-tramo: ⏎ total 140 ⏎ drwxrwxr-x 4 usuario usuario  4096 dic  9 17:02 . ⏎ drwxrwxr-x 3 usuario usuario  4096 dic  9 15:41 .. ⏎ drwxrwxr-x 2 usuario usuario  4096 dic  9 16:02 checklists ⏎ drwxrwxr-x 2 usuario usuario  4096 dic  9 16:13 contracts ⏎ -rw-rw-r-- 1 usuario usuario…
+[herramienta Read] specs/001-alta-tramo/spec.md
+  [resultado] 1	# Feature Specification: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature Branch**: `001-alta-tramo` ⏎ 4	 ⏎ 5	**Created**: 2026-12-09 ⏎ 6	 ⏎ 7	**Status**: Draft ⏎ 8	 ⏎ 9	**Input**: User description: "Como persona de carga, quiero dar de alta un tramo de una ruta con su código, su superficie y sus progresi…
+[herramienta Read] specs/001-alta-tramo/plan.md
+  [resultado] 1	# Implementation Plan: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Branch**: `001-alta-tramo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	**Input**: Feature specification from `specs/001-alta-tramo/spec.md` ⏎ 6	 ⏎ 7	**Note**: plan generado sin interfaz interactiva. Las decisiones que no fi…
+[herramienta Read] specs/001-alta-tramo/tasks.md
+  [resultado] 1	--- ⏎ 2	 ⏎ 3	description: "Lista de tareas de la funcionalidad 001-alta-tramo" ⏎ 4	--- ⏎ 5	 ⏎ 6	# Tasks: Alta de tramo de ruta ⏎ 7	 ⏎ 8	**Input**: Documentos de diseño en `specs/001-alta-tramo/` ⏎ 9	 ⏎ 10	**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), ⏎ 11	[…
+[herramienta Read] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] 1	# Contrato esperado de la API para 001-alta-tramo. ⏎ 2	# Es la referencia de diseño: el documento real lo genera Microsoft.AspNetCore.OpenApi en ⏎ 3	# /openapi/v1.json y debe coincidir con éste en rutas, tipos y respuestas (constitución IV). ⏎ 4	# Los datos de ejemplo son ILUSTRATIVOS. ⏎ 5	openapi…
+[herramienta Read] specs/001-alta-tramo/data-model.md
+  [resultado] 1	# Data Model: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | **Fecha**: 2026-12-09 | **Decisiones**: [research.md](research.md) ⏎ 4	 ⏎ 5	Los datos de ejemplo son ILUSTRATIVOS. ⏎ 6	 ⏎ 7	## Domain (`Tramos.Domain`, sólo `System.*`) ⏎ 8	 ⏎ 9	### `Superficie` (enum) ⏎ 10	 ⏎ 11	| Valor …
+[herramienta Read] specs/001-alta-tramo/quickstart.md
+  [resultado] 1	# Quickstart: validar el alta de tramo ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | Contrato: [contracts/openapi.yaml](contracts/openapi.yaml) | ⏎ 4	Modelo: [data-model.md](data-model.md) ⏎ 5	 ⏎ 6	Guía para comprobar de punta a punta que la funcionalidad anda. Los datos son ILUSTRATIVOS. ⏎ 7	Los coman…
+[herramienta Grep] c[oó]digo.{0,40}consult|consult.{0,40}c[oó]digo|^## R-|^### R-
+  [resultado] specs/001-alta-tramo/quickstart.md:87:| 9 | `GET /tramos/{id}` con `CONSULTA` | 200 con `id`, `codigo`, `superficie`, `progresivaInicial`, `progresivaFinal` y nada más | CA-3.1, CA-3.5 | ⏎ specs/001-alta-tramo/spec.md:26:[Omitted long matching line] ⏎ specs/001-alta-tramo/research.md:22:## R-01. Bas…
+[herramienta Bash] cat src/EJ-N1.11.Tramos.Domain/Tramos/CodigoDeTramo.cs src/EJ-N1.11.Tramos.Application/Tramos/ConsultarTramos.cs src/EJ-N1.11.Tramos.Application/Tramos/IRepositorioDeTramos.cs; grep -n "Map\|Get" src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs; sed -n 225,245p specs/001-alta-tramo/research.md; sed -n 1,21p specs/001-alta-tramo/research.md; ls tests/*/Tramos; grep -n "CA_3\|public async Task\|…
+  [resultado] using System.Diagnostics.CodeAnalysis; ⏎ using System.Text.RegularExpressions; ⏎  ⏎ namespace Tramos.Domain; ⏎  ⏎ /// <summary> ⏎ /// Código de un tramo: 10 caracteres, los 6 primeros son el código de su ruta y los 4 últimos, dígitos de orden ⏎ /// (FR-002, FR-004). Se guarda normalizado: recortado …
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Bash] grep -n "FR-0\(19\|20\|21\)\*\*" -A5 specs/001-alta-tramo/spec.md
+  [resultado] 249:- **FR-021**: El sistema DEBE permitir consultar un tramo por su código. Antes de buscarlo, el ⏎ 250-  código se normaliza como en el alta (FR-002: se quitan los espacios del principio y del final y ⏎ 251-  se pasa a mayúsculas). Si no hay ningún tramo con ese código, o el código no tiene el for…
+[agente] Queda bien junto a FR-011 y FR-012, que son las otras consultas. Sigo con el plan y lo que lo acompaña.
+[herramienta Bash] sed -n 300,330p specs/001-alta-tramo/research.md; grep -n "ObtenerAsync\|ConsultarAsync" -A12 src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs | head -40
+  [resultado] ## R-22. La prueba que falla bloquea la integración (FR-016) ⏎  ⏎ - **Decisión**: la integración continua queda **fuera de esta funcionalidad**. El bloqueo sale de ⏎   dos cosas que ya existen: `dotnet test EJ-N1.11-Esqueleto.slnx` termina con error si alguna ⏎   prueba falla (incluidas las de integ…
+[herramienta Bash] tail -5 specs/001-alta-tramo/research.md
+  [resultado] ## R-23. Mapeo entre capas ⏎  ⏎ - **Decisión**: mapeo a mano (un método por dirección) entre `Tramo` y `TramoRespuesta`. ⏎ - **Razón**: son cinco campos; Riok.Mapperly (fijado) no ahorra código acá.
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully.
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado ERROR] <tool_use_error>String to replace not found in file. ⏎ String:     └── Tramos/TramosEndpoints.cs             # POST /tramos, GET /tramos/{id}, GET /rutas/{c}/tramos ⏎ (note: Edit also tried swapping \uXXXX escapes and their characters; neither form matched, so the mismatch is likely elsewhere in old…
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] The file specs/001-alta-tramo/contracts/openapi.yaml has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/quickstart.md
+  [resultado] The file specs/001-alta-tramo/quickstart.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Plan, contrato, modelo de datos, research y quickstart listos. Ahora agrego la fase 8 al final de `tasks.md`, con las pruebas primero.
+[herramienta Bash] cat >> specs/001-alta-tramo/tasks.md <<'EOF' ⏎  ⏎ --- ⏎  ⏎ ## Phase 8: Consulta de un tramo por su código (cambio de intención, desde E2) ⏎  ⏎ **Purpose**: FR-021 y CA-3.7 a CA-3.10. El pedido viene del alta de un bacheo (E2), donde la ⏎ persona de carga nombra el tramo por su código. Diseño en `research.md` → R-24: `GET ⏎ /tramos/codigo/{codigo}`, normalizado y validado con `CodigoDeTramo.TryCrea…
+  [resultado]  specs/001-alta-tramo/contracts/openapi.yaml | 25 +++++++++++++++ ⏎  specs/001-alta-tramo/data-model.md          | 11 ++++++- ⏎  specs/001-alta-tramo/plan.md                | 35 +++++++++++++++------ ⏎  specs/001-alta-tramo/quickstart.md          |  3 ++ ⏎  specs/001-alta-tramo/research.md          …
+[herramienta Bash] git diff --numstat specs/001-alta-tramo/tasks.md; grep -n "CA-3.6\|identificador y\|por ruta\|tres puntos\|cuatro puntos\|R-23" specs/001-alta-tramo/{spec,plan,data-model,quickstart}.md specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado ERROR] Brace expansion
+[herramienta Bash] cd specs/001-alta-tramo && git diff --numstat tasks.md; grep -n "CA-3.6\|identificador y\|por ruta\|tres puntos\|cuatro puntos\|R-23" spec.md plan.md data-model.md quickstart.md contracts/openapi.yaml
+  [resultado ERROR] This command changes directory before running a version-control command, which can pick up untrusted hooks or repository configuration from the target directory. Approve only if you trust it.
+[herramienta Grep] CA-3\.6|identificador y|tres puntos|cuatro puntos|R-23\)
+  [resultado] specs/001-alta-tramo/tasks.md:15:repite: cada criterio de aceptación `CA-1.1` a `CA-3.6` tiene al menos una tarea de prueba. Las ⏎ specs/001-alta-tramo/tasks.md:123:- [X] T039 [US1] Crear `POST /tramos` (política `PuedeCargar`) en `src/EJ-N1.11.Tramos.WebAPI/Tramos/TramosEndpoints.cs` y el mapeo a m…
+[herramienta Bash] git -C . diff --numstat specs/001-alta-tramo/tasks.md
+  [resultado ERROR] This command requires approval
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Agregué la consulta de un tramo por su código a spec, plan, documentos de diseño y tareas. No escribí código, no corrí `dotnet` ni `docker` y no hice commit. Agregué a `tasks.md` sólo con `>>` al final, así que las tareas que ya estaban y sus marcas quedaron como estaban.
+
+## Archivos cambiados (todos en `specs/001-alta-tramo/`)
+
+- **`spec.md`**:
+  - **Clarificaciones**: una entrada nueva, «Cambio de intención 2026-12-09», con lo acordado. La respuesta de la segunda vuelta («un tramo por su identificador y los tramos de una ruta») quedó marcada como ampliada, no anulada.
+  - **Historia 3**: la historia y su prueba independiente ahora incluyen la consulta por código.
+  - **Casos límite**: los datos se normalizan; un código sin tramo y uno con formato inválido responden 404. El 422 por formato del código es sólo del alta.
+  - **FR-013 y SC-001**: ahora abarcan de `CA-1.1` a `CA-3.10`.
+  - **Supuestos**: la consulta por código viene de E2, y el alta del bacheo sigue fuera de alcance.
+- **`plan.md`**: nota del cambio, el resumen y el alcance (cinco puntos en total contando el de desarrollo, 28 criterios), la estructura de carpetas, seis filas nuevas en la tabla de cobertura y la nueva verificación de la constitución.
+- **`research.md`**: decisión nueva **R-24**. La ruta es `GET /tramos/codigo/{codigo}`. El código se normaliza y se valida con `CodigoDeTramo.TryCrear`. Un formato inválido devuelve 404 sin consultar la base. Usa el índice `ux_tramos_codigo`, así que no hace falta migración. Es sólo API, sin pantalla.
+- **`contracts/openapi.yaml`**: el punto `/tramos/codigo/{codigo}`, operación `ConsultarTramoPorCodigo`, con respuestas 200, 401 y 404.
+- **`data-model.md`**: la consulta `ConsultarTramoPorCodigo` y la operación `ObtenerPorCodigoAsync(CodigoDeTramo)` en el repositorio de tramos. Aclara que no hay migración.
+- **`quickstart.md`**: escenarios 13 a 15.
+- **`tasks.md`**: fase 8 al final, con las pruebas primero.
+
+## Identificadores nuevos
+
+- **Requisito:** FR-021
+- **Criterios de aceptación:**
+  - **CA-3.7** [U][I]: con el código escrito de las dos formas, devuelve los cinco datos.
+  - **CA-3.8** [U][I]: 404 si no hay tramo con ese código y también si el formato es inválido.
+  - **CA-3.9** [I]: el usuario de consulta y el de carga reciben 200.
+  - **CA-3.10** [I]: sin usuario identificado, 401.
+- **Decisión de diseño:** R-24
+- **Tareas:**
+  - T082–T084: pruebas.
+  - T085–T088: implementación.
+  - T089: corrida de las pruebas.
+  - T090: trazabilidad.
+  - T091: escenarios del quickstart.
+- **Operación OpenAPI:** `ConsultarTramoPorCodigo`
+
+## Lo que no toqué
+
+- **Encabezado y textos de fases anteriores en `tasks.md`**: siguen diciendo «`CA-1.1` a `CA-3.6`» y «cuatro puntos» (línea 15, objetivo de la fase 5, T077 y T078). No los cambié para no tocar lo que ya estaba. La fase 8 aclara que completa la cobertura hasta CA-3.10.
+- **`checklists/api.md`**: es un registro de la revisión anterior y no lo cambié.

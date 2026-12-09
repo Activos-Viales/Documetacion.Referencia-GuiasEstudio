@@ -1,0 +1,48 @@
+# Sistema completo para desarrollo y demostración (constitución IX, R-18).
+# Usuario, clave y clave de firma de este archivo son SÓLO DE DESARROLLO.
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    environment:
+      POSTGRES_USER: tramos      # sólo desarrollo
+      POSTGRES_PASSWORD: tramos  # sólo desarrollo
+      POSTGRES_DB: tramos
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos-tramos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tramos -d tramos"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: src/EJ-N1.11.Tramos.WebAPI/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Tramos: "Host=db;Port=5432;Database=tramos;Username=tramos;Password=tramos"
+      Autenticacion__ClaveDeFirma: "SOLO-DESARROLLO-clave-de-firma-de-tramos-no-usar-en-produccion"
+      # El único lugar que activa las migraciones al arrancar (R-17).
+      BaseDeDatos__AplicarMigraciones: "true"
+
+  panel:
+    build:
+      context: .
+      dockerfile: src/EJ-N1.11.Tramos.Panel/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "8081:8080"
+    environment:
+      Api__UrlBase: "http://api:8080/"
+
+volumes:
+  datos-tramos:

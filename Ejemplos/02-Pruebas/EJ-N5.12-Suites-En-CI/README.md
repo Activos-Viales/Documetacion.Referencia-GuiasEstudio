@@ -1,6 +1,6 @@
 # EJ-N5.12 · Qué suites corre la CI y cómo se separan
 
-Ejemplo de la guía 2, capítulo U-N5.8 (T-N5.8.1 y T-N5.8.2). Estado: A CONSTRUIR, construido y corrido en el equipo el 2026-12-09 en su parte de CI: un verde, un rojo provocado y una corrida de sólo unitarias. La corrida en GitHub se captura con la publicación del repositorio. La parte de la matriz (criterio de la spec → prueba), A CONSTRUIR: se completa en la guía 5.
+Ejemplo de la guía 2, capítulo U-N5.8 (T-N5.8.1 y T-N5.8.2). Estado: A CONSTRUIR, construido y corrido en el equipo el 2026-12-09 en su parte de CI: un verde, un rojo provocado y una corrida de sólo unitarias. La corrida en GitHub se captura con la publicación del repositorio. La parte de la matriz (criterio de la spec → prueba) está corrida en la guía 5, el 2026-12-09, sobre el alta de tramo: ver «La matriz criterio → prueba», abajo.
 
 ## Qué demuestra
 
@@ -68,8 +68,18 @@ En una rama, en `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Doma
 
 La salida real, en `SALIDA.md`.
 
+## La matriz criterio → prueba
+
+Es la parte de verificación de la spec (T-N5.8.1: «¿qué criterio de la spec no tiene prueba?»; T-N5.8.2: «¿esta prueba se vio en rojo?»). Se construyó en la guía 5, con el alta de tramo hecha con Spec Kit, y vive allí: `Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/` (U-N8.4). La tabla entera está en su `SALIDA.md`, sección 10.
+
+- **Las filas** son los 28 criterios de aceptación de la spec (`CA-1.1` a `CA-3.10`), cada uno con la clase de prueba que pide: unitaria, de integración o las dos.
+- **Las pruebas** salen de la corrida de `dotnet test` (sus archivos `.trx`): cada prueba lleva en el nombre el criterio que cubre (`CA_2_4_…`).
+- **Resultado:** ninguna fila vacía, y cada criterio tiene las clases de prueba que pide. 118 pruebas, 118 en verde.
+- **Vista en rojo:** una prueba con el nombre correcto llena la fila aunque no proteja nada. Por eso, 18 cambios de una línea en el código rompen un criterio cada uno, y se mira qué prueba queda en rojo. 21 de los 28 criterios se vieron en rojo así. Uno de los cambios (la consulta del código repetido en el caso de uso) no lo encontró ninguna prueba de su criterio: lo encontró otra.
+
+Las órdenes, los 18 cambios y lo que dio cada uno, en `EJ-N8.9-Converge-Y-Matriz-E1/SALIDA.md` y en su carpeta `matriz/`.
+
 ## Lo que queda para después
 
 - **La suite E2E.** Cuando el repositorio tenga pruebas de navegador con `[Category("E2E")]` (EJ-N5.11, U-N5.5), su proyecto se suma a la solución de las suites y el filtro de este paso la deja afuera. Hoy la solución no tiene ninguna prueba E2E: que el filtro la deje afuera es lo que dice la línea, sin corrida que lo muestre.
 - **En GitHub.** El `ci.yml` de EJ-N6.15 corre `ci.sh` sin variables. Para que corra estas suites, su paso tiene que pasarle la misma variable (`env:` con `COMPOSE_FILE: compose.yaml:../EJ-N5.12-Suites-En-CI/compose.suites.yaml`). SIN VERIFICAR: no se corrió en GitHub; se captura con la publicación del repositorio.
-- **La matriz** criterio de la spec → prueba: A CONSTRUIR, se completa en la guía 5 (U-N8.4).

@@ -1,0 +1,155 @@
+<Project>
+  <!--
+    Versiones fijas de los paquetes NuGet de todos los ejemplos.
+    Fuente: el temario 2.1, «Versiones» de §3.1 (la regla) y de §5.1.3, §5.2.1, §5.4.1, §5.6.1 y §5.7.1.
+    Regla (temario §3.1): se fija la versión de referencia, la que usan los laboratorios y las guías de
+    referencia; la vigente entra sólo con una corrida que la pruebe. Sin referencia, la vigente con su fecha,
+    hasta que una corrida la confirme.
+    Cada proyecto referencia el paquete sin versión: <PackageReference Include="NUnit" />.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- Guía 1, persistencia: temario §5.1.3, «Versiones», medido en NuGet el 2026-12-08.
+       EF Core 10.0.12 con Npgsql 10.0.3. Npgsql 10.0.3 es la excepción declarada de §3.1 (la 10.0.4 pide
+       EF Core 10.0.15 o más). EJ-N2.15 corre las 13 filas del anexo con esta combinación y con la vigente
+       (10.0.16 con 10.0.4), y compara las dos (su SALIDA.md, pasos 7 y 8). -->
+  <ItemGroup Label="Guia 1 - EF Core y PostgreSQL (temario 5.1.3, 2026-12-08)">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3" />
+  </ItemGroup>
+
+  <!-- Guía 1, EF Core relacional: la misma versión que EF Core. Npgsql 10.0.3 pide Relational 10.0.4 o más, y NuGet
+       toma el mínimo: sin esta fila, Relational queda en 10.0.4 con EF Core en 10.0.12. Quien la necesite la referencia
+       directo (Infrastructure). Fuente: nuget.org, https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.12
+       (publicada el 2026-09-08; consultada el 2026-12-09). -->
+  <ItemGroup Label="Guia 1 - EF Core relacional (temario 5.1.3, nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.12" />
+  </ItemGroup>
+
+  <!-- Guía 1, mapeo opcional: temario §5.1.3, «Versiones» (vigente 4.3.1, Apache-2.0, sin referencia; 2026-12-08).
+       La herramienta dotnet-ef 10.0.12 (misma tabla) no es un PackageVersion: va como herramienta local, una sola vez,
+       en .config/dotnet-tools.json de la raíz (https://www.nuget.org/packages/dotnet-ef/10.0.12, publicada el
+       2026-09-08; consultada el 2026-12-09). «dotnet tool restore» la encuentra desde cualquier carpeta del repo. -->
+  <ItemGroup Label="Guia 1 - mapeo (temario 5.1.3, 2026-12-08)">
+    <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
+  </ItemGroup>
+
+  <!-- Guía 1, geometría (EJ-N2.10): NetTopologySuite directo, en el Domain, para la línea del tramo. Sin versión de
+       referencia: la estable vigente en nuget.org, 2.6.0, publicada el 2025-03-12 (consultada el 2026-12-09,
+       https://www.nuget.org/packages/NetTopologySuite/2.6.0). Es también la mínima que pide Npgsql.NetTopologySuite
+       10.0.3 («NetTopologySuite >= 2.6.0»), que llega con Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite. -->
+  <ItemGroup Label="Guia 1 - geometria (nuget.org 2026-12-09)">
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+  </ItemGroup>
+
+  <!-- Guía 2, pruebas: temario §5.2.1, «Versiones de las herramientas», 2026-12-08. Versión de referencia
+       del laboratorio. Testcontainers.PostgreSql no está en el laboratorio: vigente 4.17.0, con su fecha.
+       NUnit 5.0.0 y Mvc.Testing 11.0.0 son saltos de versión mayor: entran sólo con una corrida que los pruebe. -->
+  <ItemGroup Label="Guia 2 - pruebas (temario 5.2.1, 2026-12-08)">
+    <PackageVersion Include="Microsoft.Playwright.NUnit" Version="1.62.0" />
+    <PackageVersion Include="NUnit" Version="4.3.2" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.11" />
+    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+  </ItemGroup>
+
+  <!-- Guía 2, ejecución de pruebas con NUnit: los dos paquetes que «dotnet test» necesita. Versión de referencia: la
+       del laboratorio de pruebas. Fuente: nuget.org, consultada el 2026-12-09:
+       - https://www.nuget.org/packages/Microsoft.NET.Test.Sdk/17.14.0 (publicada el 2025-05-20; la vigente es 18.13.0);
+       - https://www.nuget.org/packages/NUnit3TestAdapter/5.0.0 (publicada el 2025-02-07; la vigente es 6.4.0).
+       Las vigentes son saltos de versión mayor: entran sólo con una corrida que las pruebe (temario §3.1). -->
+  <ItemGroup Label="Guia 2 - ejecucion de pruebas (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
+  </ItemGroup>
+
+  <!-- Guías 4 y 6, capa de IA: temario §5.4.1 y §5.6.1, «Versiones», 2026-12-08.
+       Versión de referencia de los ejemplos que ya corrieron; las vigentes entran sólo con una corrida
+       que las pruebe. -->
+  <ItemGroup Label="Guias 4 y 6 - capa de IA (temario 5.4.1 y 5.6.1, 2026-12-08)">
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.11.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation" Version="10.11.0" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.26.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.3.0" />
+    <PackageVersion Include="OllamaSharp" Version="5.5.0" />
+    <PackageVersion Include="OpenTelemetry" Version="1.20.1" />
+    <PackageVersion Include="Microsoft.SemanticKernel" Version="1.81.0" />
+  </ItemGroup>
+
+  <!-- Guía 6, SDK oficial de Claude en C#: temario §5.6.1. Sin versión de referencia (SIN VERIFICAR);
+       13.18.0 es la candidata vigente en nuget.org el 2026-12-08. Entra sólo con una corrida que la pruebe. -->
+  <ItemGroup Label="Guia 6 - Anthropic, candidata (temario 5.6.1, 2026-12-08)">
+    <PackageVersion Include="Anthropic" Version="13.18.0" />
+  </ItemGroup>
+
+  <!-- Guía 7, móvil: temario §5.7.1, «Versiones»: la que fija UICascaron en e63fe48 (2026-12-08).
+       EF Core Sqlite: la guía 7 fija 10.0.11; el laboratorio de la guía 1 usa 10.0.12 (§5.1.3, columna
+       «De referencia»). Sin medir todavía: SIN VERIFICAR.
+       Medido en Ejemplos/SALIDA-base-tecnica.md (2026-12-08): bunit 2.15.2 (guía 2) pide
+       Microsoft.AspNetCore.Components.WebAssembly 10.0.13 o más, y un proyecto que referencie bunit y
+       WebAssembly 10.0.11 falla con NU1605. Sin resolver todavía.
+       Un solo archivo da una sola versión por paquete. Efectos, sin medir todavía:
+       - un ejemplo de la guía 1 que use Sqlite toma la 10.0.11 de aquí, no la 10.0.12 del laboratorio, y
+         arrastra EF Core 10.0.11 de forma transitiva si no referencia Microsoft.EntityFrameworkCore directo;
+       - la guía 2 recibe WebAssembly 10.0.13 de forma transitiva, por bunit (versión que el temario no nombra).
+       Opciones: un Directory.Packages.props anidado en Ejemplos/07-Movil/ (que importe éste) o VersionOverride
+       en los proyectos de la guía 7. SIN VERIFICAR. -->
+  <ItemGroup Label="Guia 7 - movil (temario 5.7.1, 2026-12-08)">
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.20" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.11" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+
+  <!--
+    Fuera de NuGet (no son PackageVersion; se fijan en la carpeta de su ejemplo):
+    - Node 22.23.5 (costura del mapa, guía 1, §5.1.5) y Node 26.14.0 (ejemplos de la guía 4, §5.4.1):
+      conviven, cada una en la carpeta de sus ejemplos.
+    - Python 3.13.18 y langchain-ollama 1.2.0 (§5.4.1); servidor Ollama local 0.40.11 (§5.4.1 y §5.6.1).
+    Versión: SIN VERIFICAR (temario §3.1: se fijan con fuente oficial y fecha):
+    QGIS, Docker Engine y Compose, GitHub Actions.
+    Scalar.AspNetCore y NetTopologySuite ya entraron (grupos «contrato OpenAPI» y «geometria», 2026-12-09).
+  -->
+
+  <!-- Guía 1, el contrato de la API (EJ-N3.6): el documento OpenAPI nativo, su interfaz Scalar y el esquema Bearer.
+       Sin versión de referencia en el temario: la estable vigente en nuget.org de la línea 10.0 (la 11.0 es otro
+       framework), consultada el 2026-12-09:
+       - https://www.nuget.org/packages/Microsoft.AspNetCore.OpenApi/10.0.16 (publicada el 2026-12-08; la plantilla
+         webapi del SDK 10.0.403 trae la 10.0.14). Arrastra Microsoft.OpenApi 2.x;
+       - https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.JwtBearer/10.0.16 (publicada el 2026-12-08);
+       - https://www.nuget.org/packages/Scalar.AspNetCore/3.4.4 (publicada el 2026-12-08; tiene net10.0).
+       Restore y build de EJ-N3.6 con las tres, sin NU1605 ni NU1608 (su SALIDA.md, paso 1). -->
+  <ItemGroup Label="Guia 1 - contrato OpenAPI (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.4.4" />
+  </ItemGroup>
+
+  <!-- Guía 1, inyección de dependencias: IServiceCollection, para el Add… de cada capa (AddApplication, AddInfrastructure)
+       cuando la capa no trae EF Core. La misma versión que EF Core 10.0.12, que la arrastra (EF Core → Logging →
+       DependencyInjection → Abstractions, todas 10.0.12): con otra, la capa que suma EF Core subiría o chocaría.
+       Fuente: nuget.org, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12
+       (publicada el 2026-09-08; consultada el 2026-12-09; la vigente es 11.0.1, del 2026-12-08, salto de versión mayor,
+       y la última de la línea 10.0 es 10.0.16). -->
+  <ItemGroup Label="Guia 1 - inyeccion de dependencias (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+  </ItemGroup>
+
+  <!-- Guía 1, identidad (EJ-N3.9 y los ejemplos que crecen de él): el almacén de cuentas de ASP.NET Core Identity sobre
+       EF Core. La cookie de sesión, el anillo de claves (Data Protection) y SignInManager vienen con el framework
+       (Microsoft.AspNetCore.App): no son paquetes. Fuente: nuget.org, consultada el 2026-12-09:
+       - la vigente de la línea 10.0 es https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16
+         (publicada el 2026-12-08), pero su .nuspec pide Microsoft.EntityFrameworkCore.Relational 10.0.16, y esta raíz
+         fija EF Core 10.0.12;
+       - se toma https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.12 (publicada el
+         2026-09-08), cuyo .nuspec pide Relational 10.0.12 y Microsoft.Extensions.Identity.Stores 10.0.12: la misma
+         versión que EF Core. Si EF Core sube, ésta sube con él, sólo con una corrida que lo pruebe. -->
+  <ItemGroup Label="Guia 1 - identidad (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,204 @@
+# Contrato esperado de la API para 001-alta-tramo.
+# Es la referencia de diseño: el documento real lo genera Microsoft.AspNetCore.OpenApi en
+# /openapi/v1.json y debe coincidir con éste en rutas, tipos y respuestas (constitución IV).
+# Los datos de ejemplo son ILUSTRATIVOS.
+openapi: 3.1.1
+info:
+  title: Tramos.WebAPI
+  version: v1
+security:
+  - Bearer: []
+paths:
+  /tramos:
+    post:
+      operationId: DarDeAltaTramo
+      summary: Da de alta un tramo de una ruta (sólo rol carga).
+      description: |
+        Validación en dos pasos (FR-008): primero la forma del pedido (400 con todos los motivos de
+        forma); si la forma está bien, las reglas del alta (422 con todos los motivos de reglas).
+        La fecha y el autor del alta los asigna el servidor; si el pedido los trae, se ignoran.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AltaDeTramoPedido' }
+            example:
+              codigo: RN99990040
+              superficie: Pavimentada
+              progresivaInicial: 12.350
+              progresivaFinal: 18.900
+      responses:
+        '201':
+          description: Alta aceptada.
+          headers:
+            Location:
+              description: /tramos/{id} del tramo creado.
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TramoRespuesta' }
+        '400':
+          description: >
+            Pedido mal formado: falta el código (o queda vacío tras recortarlo), falta la superficie
+            o no es exactamente Pavimentada / NoPavimentada, falta una progresiva, o el cuerpo no es
+            JSON válido. No se evalúan las reglas ni se guarda nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El pedido está mal formado.
+                status: 400
+                errors:
+                  codigo: [El código es obligatorio.]
+                  superficie: ['La superficie es obligatoria y debe ser una de: Pavimentada, NoPavimentada.']
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+        '422':
+          description: >
+            Una o más reglas del alta no se cumplen (formato del código, código repetido, ruta
+            inexistente, progresivas). Se informan todas juntas. No se guarda nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El tramo no cumple las reglas del alta.
+                status: 422
+                errors:
+                  codigo: [Ya existe un tramo con el código RN99990040.]
+                  progresivaInicial: [Las progresivas no pueden ser negativas.]
+  /tramos/{id}:
+    get:
+      operationId: ConsultarTramo
+      summary: Consulta un tramo por su identificador (roles carga y consulta).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: El tramo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TramoRespuesta' }
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '404':
+          description: No existe un tramo con ese identificador.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/ProblemDetails' }
+  /rutas/{codigoRuta}/tramos:
+    get:
+      operationId: ConsultarTramosDeRuta
+      summary: Lista los tramos de una ruta por progresiva de origen ascendente (roles carga y consulta).
+      description: >
+        El código de ruta se recorta y se pasa a mayúsculas. Una ruta sin tramos, o que no existe,
+        devuelve una lista vacía.
+      parameters:
+        - name: codigoRuta
+          in: path
+          required: true
+          schema: { type: string }
+          example: RN9999
+      responses:
+        '200':
+          description: Los tramos de la ruta, ordenados por progresivaInicial ascendente.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/TramoRespuesta' }
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+  /desarrollo/tokens:
+    post:
+      operationId: EmitirTokenDeDesarrollo
+      summary: Emite un token de prueba. SÓLO existe en el entorno Development.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TokenDeDesarrolloPedido' }
+            example: { usuario: ana.carga, rol: carga }
+      responses:
+        '200':
+          description: Token firmado con la clave de desarrollo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenDeDesarrolloRespuesta' }
+        '400':
+          description: Rol distinto de carga o consulta, o usuario vacío o de más de 200 caracteres.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT HS256. Claim `sub`: identificador de la persona (autor del alta).
+        Claim `role`: `carga` o `consulta`.
+  responses:
+    NoIdentificado:
+      description: No identificado (falta el token o no es válido).
+    SinPermiso:
+      description: Sin permiso (el token no tiene el rol carga).
+  schemas:
+    AltaDeTramoPedido:
+      type: object
+      properties:
+        codigo:
+          type: [string, 'null']
+          description: 10 caracteres, RN|RH|RI + 8 dígitos. Se recorta y se pasa a mayúsculas.
+        superficie:
+          type: [string, 'null']
+          enum: [Pavimentada, NoPavimentada, null]
+          description: Palabra exacta del catálogo; no se normaliza.
+        progresivaInicial:
+          type: [number, 'null']
+          description: Kilómetros, hasta 3 decimales, >= 0 y <= 999999.999.
+        progresivaFinal:
+          type: [number, 'null']
+          description: Kilómetros, hasta 3 decimales, <= 999999.999 y mayor que progresivaInicial.
+    TramoRespuesta:
+      type: object
+      required: [id, codigo, superficie, progresivaInicial, progresivaFinal]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        codigo: { type: string, example: RN99990040 }
+        superficie: { type: string, enum: [Pavimentada, NoPavimentada] }
+        progresivaInicial: { type: number, example: 12.350 }
+        progresivaFinal: { type: number, example: 18.900 }
+    TokenDeDesarrolloPedido:
+      type: object
+      required: [usuario, rol]
+      properties:
+        usuario: { type: string, minLength: 1, maxLength: 200 }
+        rol: { type: string, enum: [carga, consulta] }
+    TokenDeDesarrolloRespuesta:
+      type: object
+      required: [token]
+      properties:
+        token: { type: string }
+    ProblemDetails:
+      type: object
+      properties:
+        type: { type: [string, 'null'] }
+        title: { type: [string, 'null'] }
+        status: { type: [integer, 'null'] }
+        detail: { type: [string, 'null'] }
+        instance: { type: [string, 'null'] }
+    HttpValidationProblemDetails:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetails'
+        - type: object
+          properties:
+            errors:
+              type: object
+              description: Campo (codigo, superficie, progresivaInicial, progresivaFinal) → mensajes.
+              additionalProperties:
+                type: array
+                items: { type: string }

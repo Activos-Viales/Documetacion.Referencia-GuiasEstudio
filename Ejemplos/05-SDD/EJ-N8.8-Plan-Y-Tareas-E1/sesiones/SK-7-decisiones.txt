@@ -1,0 +1,158 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-haiku-5-5,claude-opus-5-5; Claude Code 2.1.310; vueltas del agente 49; duración 365 s; permiso acceptEdits
+[herramienta Bash] ls -R specs .specify 2>/dev/null | head -50 && wc -l specs/001-alta-tramo/*.md specs/001-alta-tramo/contracts/* && ls <archivo temporal del agente> 2>/dev/null
+  [resultado ERROR] This Bash command contains multiple operations. The following part requires approval: head -50 && wc -l specs/001-alta-tramo/*.md specs/001-alta-tramo/contracts/* && ls <archivo temporal del agente>
+[herramienta Glob] specs/**/*
+  [resultado] specs/001-alta-tramo/checklists/requirements.md ⏎ specs/001-alta-tramo/spec.md ⏎ specs/001-alta-tramo/research.md ⏎ specs/001-alta-tramo/data-model.md ⏎ specs/001-alta-tramo/contracts/openapi.yaml ⏎ specs/001-alta-tramo/quickstart.md ⏎ specs/001-alta-tramo/plan.md ⏎ specs/001-alta-tramo/checklists/a…
+[herramienta Read] specs/001-alta-tramo/spec.md
+  [resultado] 1	# Feature Specification: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature Branch**: `001-alta-tramo` ⏎ 4	 ⏎ 5	**Created**: 2026-12-09 ⏎ 6	 ⏎ 7	**Status**: Draft ⏎ 8	 ⏎ 9	**Input**: User description: "Como persona de carga, quiero dar de alta un tramo de una ruta con su código, su superficie y sus progresi…
+[herramienta Read] specs/001-alta-tramo/plan.md
+  [resultado] 1	# Implementation Plan: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Branch**: `001-alta-tramo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	**Input**: Feature specification from `specs/001-alta-tramo/spec.md` ⏎ 6	 ⏎ 7	**Note**: plan generado sin interfaz interactiva. Las decisiones que no fi…
+[herramienta Read] specs/001-alta-tramo/tasks.md
+  [resultado] 1	--- ⏎ 2	 ⏎ 3	description: "Lista de tareas de la funcionalidad 001-alta-tramo" ⏎ 4	--- ⏎ 5	 ⏎ 6	# Tasks: Alta de tramo de ruta ⏎ 7	 ⏎ 8	**Input**: Documentos de diseño en `specs/001-alta-tramo/` ⏎ 9	 ⏎ 10	**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), ⏎ 11	[…
+[herramienta Read] specs/001-alta-tramo/research.md
+  [resultado] 1	# Research: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | **Fecha**: 2026-12-09 | **Plan**: [plan.md](plan.md) ⏎ 4	 ⏎ 5	Sin interfaz interactiva: donde la spec, la constitución o el pedido no fijan una decisión, se ⏎ 6	toma **la más simple que cumple la constitución** y se anota a…
+[herramienta Read] specs/001-alta-tramo/data-model.md
+  [resultado] 1	# Data Model: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | **Fecha**: 2026-12-09 | **Decisiones**: [research.md](research.md) ⏎ 4	 ⏎ 5	Los datos de ejemplo son ILUSTRATIVOS. ⏎ 6	 ⏎ 7	## Domain (`Tramos.Domain`, sólo `System.*`) ⏎ 8	 ⏎ 9	### `Superficie` (enum) ⏎ 10	 ⏎ 11	| Valor …
+[herramienta Read] specs/001-alta-tramo/quickstart.md
+  [resultado] 1	# Quickstart: validar el alta de tramo ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | Contrato: [contracts/openapi.yaml](contracts/openapi.yaml) | ⏎ 4	Modelo: [data-model.md](data-model.md) ⏎ 5	 ⏎ 6	Guía para comprobar de punta a punta que la funcionalidad anda. Los datos son ILUSTRATIVOS. ⏎ 7	Los coman…
+[herramienta Read] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] 1	# Contrato esperado de la API para 001-alta-tramo. ⏎ 2	# Es la referencia de diseño: el documento real lo genera Microsoft.AspNetCore.OpenApi en ⏎ 3	# /openapi/v1.json y debe coincidir con éste en rutas, tipos y respuestas (constitución IV). ⏎ 4	# Los datos de ejemplo son ILUSTRATIVOS. ⏎ 5	openapi…
+[herramienta Grep] \b(I[1-7]|U2|C1|C2)\b
+  [resultado] No matches found
+[herramienta Bash] git ls-files | grep -v '^\.specify/templates\|^\.claude/' 
+  [resultado] .gitignore ⏎ .specify/.gitignore ⏎ .specify/init-options.json ⏎ .specify/integration.json ⏎ .specify/integrations/claude.manifest.json ⏎ .specify/integrations/speckit.manifest.json ⏎ .specify/memory/.constitution-template.json ⏎ .specify/memory/constitution.md ⏎ .specify/scripts/bash/check-prerequis…
+[agente] Leí los siete archivos; ahora reviso el código de pruebas existente y la constitución para identificar I4, I5 e I7 sin el informe.
+[herramienta Bash] cat tests/EJ-N1.11.Tramos.WebAPI.Tests/SuperficieTests.cs tests/EJ-N1.11.Tramos.Infrastructure.Tests/ReferenciasDeInfrastructureTests.cs src/EJ-N1.11.Tramos.WebAPI/Program.cs src/EJ-N1.11.Tramos.WebAPI/appsettings.Development.json; cat specs/001-alta-tramo/checklists/api.md
+  [resultado] using System.Net.Http.Json; ⏎ using Microsoft.AspNetCore.Mvc.Testing; ⏎  ⏎ namespace Tramos.WebAPI.Tests; ⏎  ⏎ /// <summary> ⏎ /// La superficie: lo que ve quien llama a la API. La API corre dentro del proceso de la prueba, sin puerto. ⏎ /// </summary> ⏎ public class SuperficieTests ⏎ { ⏎     [Test]…
+[herramienta Grep] no se integra|terminado|CI|integración continua|GitHub
+  [resultado] 12-  VIII. Requisitos como historias «dado, cuando, entonces» ⏎ 13-  IX. Empaquetado en contenedores ⏎ 14:- Secciones agregadas: «Pila y capas del esqueleto», «Flujo de trabajo y definición de terminado», ⏎ 15-  «Gobierno». ⏎ 16-- Secciones quitadas: ninguna. ⏎ -- ⏎ 151-en el plan de la funcionalida…
+[herramienta Read] .specify/memory/constitution.md
+  [resultado] 20	 ⏎ 21	# Constitución del Sistema de Activos Viales ⏎ 22	 ⏎ 23	Sistema de activos viales del organismo. Los datos del caso son ILUSTRATIVOS: sirven para ⏎ 24	ejercitar las reglas y no representan activos, personas ni registros reales. ⏎ 25	 ⏎ 26	## Core Principles ⏎ 27	 ⏎ 28	### I. Código abierto …
+[agente] Sin el informe, I1, I2, I3 y U2 se pueden ubicar por su descripción; I4, I5 e I7 no traen contenido en tus decisiones, así que los dejo para el final. Empiezo por la spec.
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/spec.md
+  [resultado] The file specs/001-alta-tramo/spec.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Ahora el plan.
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/plan.md
+  [resultado] The file specs/001-alta-tramo/plan.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Research.
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/research.md
+  [resultado] The file specs/001-alta-tramo/research.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Data model, contrato y quickstart.
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/data-model.md
+  [resultado] The file specs/001-alta-tramo/data-model.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] The file specs/001-alta-tramo/contracts/openapi.yaml has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] The file specs/001-alta-tramo/contracts/openapi.yaml has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/contracts/openapi.yaml
+  [resultado] The file specs/001-alta-tramo/contracts/openapi.yaml has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/quickstart.md
+  [resultado] The file specs/001-alta-tramo/quickstart.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Edit] specs/001-alta-tramo/quickstart.md
+  [resultado] The file specs/001-alta-tramo/quickstart.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[agente] Ahora tasks.md: quito la tarea de CI, muevo la pantalla del alta al final de US2 y renumero; lo reescribo completo.
+[herramienta Bash] python3 - <<'EOF' ⏎ import re ⏎ p='specs/001-alta-tramo/tasks.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ lines=s.split('\n') ⏎ def L(n): return lines[n-1] ⏎ # Map old->new id for renumbering ⏎ m={} ⏎ for o in range(1,44): m[o]=o ⏎ for o in range(49,67): m[o]=o-5 ⏎ for o in range(68,78): m[o]=o-1 ⏎ m[78]=77; m[80]=78; m[81]=79; m[82]=80 ⏎ # panel tasks old 44-48 -> 62-66 (44->62,45->63,46->64,47->65…
+  [resultado ERROR] This command requires approval
+[herramienta Write] specs/001-alta-tramo/tasks.md
+  [resultado] The file specs/001-alta-tramo/tasks.md has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Grep] GitHub|pruebas\.yml|numeric\(12|23 criterios|CA-2\.12 en verde|AplicarMigraciones: true
+  [resultado] specs/001-alta-tramo/research.md:307:- **Razón**: un flujo de GitHub Actions corre en un servicio que no es de código abierto, en ⏎ specs/001-alta-tramo/research.md:309:- **Alternativas**: GitHub Actions `.github/workflows/pruebas.yml` (descartado por el principio
+[herramienta Bash] git status --short && git diff --stat
+  [resultado]  M specs/001-alta-tramo/contracts/openapi.yaml ⏎  M specs/001-alta-tramo/data-model.md ⏎  M specs/001-alta-tramo/plan.md ⏎  M specs/001-alta-tramo/quickstart.md ⏎  M specs/001-alta-tramo/research.md ⏎  M specs/001-alta-tramo/spec.md ⏎  M specs/001-alta-tramo/tasks.md ⏎  specs/001-alta-tramo/contract…
+[agente] Apliqué las decisiones 1 a 5 en los siete archivos, empezando por la spec. **La 6 (I4, I5 e I7) no la apliqué:** tu nota pide corregirlos «como dice el informe» y yo no tengo el informe. Además no me alcanza con adivinar, porque podría tocar algo que dejaste a propósito como está (I6, U1…). No toqué la constitución ni el código, y no hice commit.
+
+## Qué cambió en cada archivo
+
+**spec.md**
+- **FR-016:** dice que `dotnet test` termina con error si una prueba falla y que el cambio no se integra por la revisión de la definición de terminado («un cambio que no cumple alguna no se integra»). La integración continua queda fuera de esta funcionalidad.
+- **FR-006:** el máximo de las progresivas es 999999,999 km (decimal 9,3) y un valor mayor da 422.
+- **Nuevo CA-2.13 [U]** en la historia 2: una progresiva final de 1000000,000 se rechaza con 422 indicando el máximo.
+- Un caso de borde nuevo: 999999,999 se acepta y un valor mayor se rechaza.
+- En los supuestos: la integración continua se suma a lo que queda fuera de alcance, y se agrega el máximo de las progresivas.
+
+**plan.md**
+- Saqué GitHub Actions de los componentes, `.github/workflows/pruebas.yml` del árbol de archivos, la fase 5 de CI y las «acciones de GitHub» de los pendientes.
+- En la verificación de la constitución, el principio VI ahora explica el bloqueo como en FR-016, y el IX dice que las migraciones se activan sólo con la variable de `compose.yaml`.
+- En las fases de entrega, la pantalla del alta va al final de la historia 2 (C2).
+- **I1:** en el árbol, `BaseDePruebas.cs` pasa a `Persistencia/` y `FabricaDeLaApi.cs` a `Tramos/`, cada una en un espacio de nombres hijo. Agregué un párrafo con el motivo: en el raíz, su `Assert.Fail` haría fallar `ReferenciasDe*Tests`, `SuperficieTests` y `CatalogoDeSuperficiesTests`, que no usan la base.
+- Pasé de 23 a 24 criterios y agregué la fila de CA-2.13 a la tabla de cobertura.
+
+**research.md**
+- **R-01:** las `[SetUpFixture]` van en un espacio de nombres hijo (I1).
+- **R-06:** la columna pasa a `numeric(9,3)` y el máximo es una regla del Domain (422). Quité el párrafo «Límite conocido».
+- **R-11:** el usuario del token de desarrollo es obligatorio y tiene 200 caracteres como máximo (I3).
+- **R-17:** sólo `BaseDeDatos__AplicarMigraciones=true` de `compose.yaml` activa la migración al arrancar; ningún `appsettings*.json` la define (I2).
+- **R-22:** reescrita. No hay CI; el bloqueo viene de `dotnet test` y de la revisión. GitHub Actions queda como alternativa descartada por el principio I.
+
+**data-model.md**
+- `ProgresivaInicial` y `ProgresivaFinal` llevan `<= 999999.999`.
+- Nuevo motivo «Las progresivas no pueden superar 999999,999 km.» (CA-2.13).
+- Las columnas de las progresivas pasan a `numeric(9,3)`.
+- `TokenDeDesarrolloPedido.usuario` es obligatorio y de 200 caracteres como máximo.
+
+**contracts/openapi.yaml**
+- La descripción de las progresivas incluye el máximo. No lo puse como `maximum` en el esquema porque eso lo convertiría en un 400 del contrato, y según tu decisión es un 422.
+- `usuario` del token lleva `minLength: 1` y `maxLength: 200`, y la descripción del 400 lo menciona.
+
+**quickstart.md**
+- El paso 1 explica que la API migra porque `compose.yaml` se lo indica, y que fuera de compose no migra.
+- La comprobación negativa agrega que las demás pruebas siguen en verde y que `dotnet test` termina con error (FR-016).
+
+**tasks.md** (renumerado, ahora T001–T080)
+- **C1:** eliminé la antigua T079 (`pruebas.yml`) y saqué la CI del propósito de la fase 6 y de la estrategia. T079, que corre la suite completa, ahora verifica que `dotnet test` termina con error.
+- **C2:** las tareas del panel de US1 (antes T044–T048) y la antigua T067 (mostrar los motivos) se juntaron en T062–T066, al final de US2. Esperan a T061, que corre CA_1 y CA_2 en verde. Actualicé las dependencias: las pantallas de US3 esperan a T062 y T064.
+- **I1:** T021 y T022 ubican las fijaciones en `Tramos.Infrastructure.Tests.Persistencia` y `Tramos.WebAPI.Tests.Tramos`, con la convención anotada en el encabezado.
+- **I2:** T019 deja la migración apagada por defecto, T020 ya no define `AplicarMigraciones`, T022 ya no lo pone en `false` y T041 dice que `compose.yaml` es el único lugar que lo activa.
+- **I3:** T017 rechaza con 400 un usuario vacío o de más de 200 caracteres.
+- **U2:** T045 suma `CA_2_13_...` y T053 menciona el máximo.
+- Actualicé todas las referencias cruzadas entre tareas, los ejemplos de paralelo y las notas (24 criterios). De paso corregí una referencia que ya estaba corrida en la antigua T032: decía «T069» y apuntaba a la tarea de pruebas en vez de la que suma `ObtenerAsync`.
+
+## I4, I5 e I7: candidatos que vi, sin aplicar
+Son inconsistencias que encontré al leer los archivos; no sé si coinciden con las del informe:
+- El plan dice «tres pantallas del panel», pero lista cuatro (Ingresar, NuevoTramo, Tramo, TramosDeRuta).
+- `ContratoOpenApiTests` (T077) es la única prueba sin `[Category]`.
+- La tabla de cobertura del plan ubica CA-2.8 a CA-2.12 en `AltaTests`, pero las tareas los ponen en `RechazoDelAltaTests`. Hoy eso queda para T078.
+
+Si me pasás el texto de I4, I5 e I7 (o me confirmás estos tres), los aplico en otra vuelta.

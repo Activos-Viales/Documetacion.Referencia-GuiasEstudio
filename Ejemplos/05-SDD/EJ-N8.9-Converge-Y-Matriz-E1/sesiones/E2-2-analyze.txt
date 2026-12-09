@@ -1,0 +1,125 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-opus-5-5; Claude Code 2.1.310; vueltas del agente 16; duración 108 s; permiso acceptEdits
+[herramienta Bash] ls .specify/extensions.yml 2>&1; .specify/scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks
+  [resultado] ls: no se puede acceder a '.specify/extensions.yml': No existe el fichero o el directorio ⏎ {"FEATURE_DIR":"specs/001-alta-tramo","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickstart.md","tasks.md"]}
+[herramienta Bash] ls -R specs/001-alta-tramo; wc -l specs/001-alta-tramo/*.md .specify/memory/constitution.md; git show --stat HEAD | head -30
+  [resultado] specs/001-alta-tramo: ⏎ checklists ⏎ contracts ⏎ data-model.md ⏎ plan.md ⏎ quickstart.md ⏎ research.md ⏎ spec.md ⏎ tasks.md ⏎  ⏎ specs/001-alta-tramo/checklists: ⏎ api.md ⏎ requirements.md ⏎  ⏎ specs/001-alta-tramo/contracts: ⏎ openapi.yaml ⏎    184 specs/001-alta-tramo/data-model.md ⏎    300 specs/…
+[agente] Files are moderate; I'll read them fully.
+[herramienta Read] specs/001-alta-tramo/spec.md
+  [resultado] 1	# Feature Specification: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature Branch**: `001-alta-tramo` ⏎ 4	 ⏎ 5	**Created**: 2026-12-09 ⏎ 6	 ⏎ 7	**Status**: Draft ⏎ 8	 ⏎ 9	**Input**: User description: "Como persona de carga, quiero dar de alta un tramo de una ruta con su código, su superficie y sus progresi…
+[herramienta Read] specs/001-alta-tramo/tasks.md
+  [resultado] 1	--- ⏎ 2	 ⏎ 3	description: "Lista de tareas de la funcionalidad 001-alta-tramo" ⏎ 4	--- ⏎ 5	 ⏎ 6	# Tasks: Alta de tramo de ruta ⏎ 7	 ⏎ 8	**Input**: Documentos de diseño en `specs/001-alta-tramo/` ⏎ 9	 ⏎ 10	**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), ⏎ 11	[…
+[herramienta Read] specs/001-alta-tramo/plan.md
+  [resultado] 1	# Implementation Plan: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Branch**: `001-alta-tramo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	**Input**: Feature specification from `specs/001-alta-tramo/spec.md` ⏎ 6	 ⏎ 7	**Note**: plan generado sin interfaz interactiva. Las decisiones que no fi…
+[herramienta Read] specs/001-alta-tramo/data-model.md
+  [resultado] 1	# Data Model: Alta de tramo de ruta ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | **Fecha**: 2026-12-09 | **Decisiones**: [research.md](research.md) ⏎ 4	 ⏎ 5	Los datos de ejemplo son ILUSTRATIVOS. ⏎ 6	 ⏎ 7	## Domain (`Tramos.Domain`, sólo `System.*`) ⏎ 8	 ⏎ 9	### `Superficie` (enum) ⏎ 10	 ⏎ 11	| Valor …
+[herramienta Read] .specify/memory/constitution.md
+  [resultado] 1	<!-- ⏎ 2	Informe de impacto de sincronización (borrador para revisión; se quita antes del commit) ⏎ 3	- Versión: (plantilla sin completar) → 1.0.0 ⏎ 4	- Principios: los cinco marcadores de la plantilla se reemplazan por nueve principios: ⏎ 5	  I. Código abierto sin excepciones ⏎ 6	  II. C# sobre .…
+[herramienta Bash] sed -n '/R-24/,$p' specs/001-alta-tramo/research.md | head -40; echo ----; grep -n -A25 'codigo/{codigo}' specs/001-alta-tramo/contracts/openapi.yaml; echo ----; grep -n -i -B2 -A6 'escenario 1[3-5]\|^### 1[3-5]\|13\.\|14\.\|15\.' specs/001-alta-tramo/quickstart.md | head -60
+  [resultado ERROR] This Bash command contains multiple operations. The following part requires approval: sed -n '/R-24/,$p' specs/001-alta-tramo/research.md
+[herramienta Grep] R-24
+  [resultado] 318:## R-24. Consulta de un tramo por su código (cambio de intención, FR-021) ⏎ 319- ⏎ 320-- **Decisión**: `GET /tramos/codigo/{codigo}` (operación `ConsultarTramoPorCodigo`, política ⏎ 321-  `PuedeConsultar`). `ConsultarTramos.ObtenerPorCodigoAsync(string?)` normaliza y valida con ⏎ 322-  `CodigoDe…
+[herramienta Grep] codigo/\{codigo\}
+  [resultado] 90:  /tramos/codigo/{codigo}: ⏎ 91-    get: ⏎ 92-      operationId: ConsultarTramoPorCodigo ⏎ 93-      summary: Consulta un tramo por su código (roles carga y consulta). ⏎ 94-      description: > ⏎ 95-        El código se recorta y se pasa a mayúsculas, como en el alta (FR-021): rn99990020 encuentra…
+[herramienta Read] specs/001-alta-tramo/quickstart.md
+  [resultado] 1	# Quickstart: validar el alta de tramo ⏎ 2	 ⏎ 3	**Feature**: `001-alta-tramo` | Contrato: [contracts/openapi.yaml](contracts/openapi.yaml) | ⏎ 4	Modelo: [data-model.md](data-model.md) ⏎ 5	 ⏎ 6	Guía para comprobar de punta a punta que la funcionalidad anda. Los datos son ILUSTRATIVOS. ⏎ 7	Los coman…
+[herramienta Grep] TryCrear|public static .*Crear|ObtenerAsync|ListarDeRutaAsync|class ConsultarTramos|MapGet|Produces|ProblemDetails|No existe un tramo
+  [resultado] src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs:31:    public static CreacionDeTramo Crear(string codigo, Superficie superficie, decimal progresivaInicial, decimal progresivaFinal) ⏎ src/EJ-N1.11.Tramos.Domain/Tramos/Tramo.cs:35:        CodigoDeTramo.TryCrear(codigo, out var codigoDeTramo, out var motivo…
+[herramienta Read] src/EJ-N1.11.Tramos.Domain/Tramos/CodigoDeTramo.cs
+  [resultado] 1	using System.Diagnostics.CodeAnalysis; ⏎ 2	using System.Text.RegularExpressions; ⏎ 3	 ⏎ 4	namespace Tramos.Domain; ⏎ 5	 ⏎ 6	/// <summary> ⏎ 7	/// Código de un tramo: 10 caracteres, los 6 primeros son el código de su ruta y los 4 últimos, dígitos de orden ⏎ 8	/// (FR-002, FR-004). Se guarda normali…
+[herramienta Grep] "/|Path|Responses|\[TestCase|TestCaseSource|ConsultarTramo
+  [resultado] 22:        using var json = JsonDocument.Parse(await cliente.GetStringAsync("/openapi/v1.json")); ⏎ 26:    [TestCase("/tramos", "post", "DarDeAltaTramo", new[] { "201", "400", "401", "403", "422" })] ⏎ 27:    [TestCase("/tramos/{id}", "get", "ConsultarTramo", new[] { "200", "401", "404" })] ⏎ 28:   …
+[herramienta Grep] void CA_\d+_\d+|Task CA_\d+_\d+
+  [resultado] tests/EJ-N1.11.Tramos.Infrastructure.Tests/Persistencia/UnicidadDelCodigoTests.cs:18:Task CA_2_10 ⏎ tests/EJ-N1.11.Tramos.Domain.Tests/Tramos/CodigoDeTramoTests.cs:7:void CA_1_3 ⏎ tests/EJ-N1.11.Tramos.Domain.Tests/Tramos/CodigoDeTramoTests.cs:23:void CA_2_2 ⏎ tests/EJ-N1.11.Tramos.Domain.Tests/Tram…
+[agente] ## Informe de análisis de la especificación: `001-alta-tramo`, después del cambio de intención
+
+El cambio de la fase 8 (consultar un tramo por su código) está bien encajado en la spec, el plan, `data-model.md`, el contrato, el quickstart y `tasks.md`. **No hay problemas críticos ni de severidad alta.** Lo que encontré son textos de `tasks.md` y del plan que no se actualizaron al sumar CA-3.7 a CA-3.10, y algunos detalles menores. No escribí ningún archivo ni hice commit. No existe `.specify/extensions.yml`, así que no había hooks para correr.
+
+| ID | Categoría | Severidad | Dónde | Resumen | Recomendación |
+|----|-----------|-----------|-------|---------|---------------|
+| I1 | Inconsistencia | MEDIUM | tasks.md:L14-15 frente a spec.md:L262 (FR-013) y L296 (SC-001) | La cabecera **Tests** todavía dice «cada criterio `CA-1.1` a `CA-3.6` tiene al menos una tarea de prueba». Desde el cambio, el rango es `CA-1.1` a `CA-3.10`. | Cambiar el rango a `CA-3.10` y citar T082 y T083. |
+| I2 | Inconsistencia | MEDIUM | tasks.md:L310 frente a plan.md:L69 | Las **Notes** dicen «24 criterios de aceptación». Son 28: 5 de US1, 13 de US2 y 10 de US3. El plan ya dice 28. | Cambiar a 28. |
+| I3 | Inconsistencia | LOW | data-model.md:L106-109 frente a tasks.md:L344 (T082) y L351 (T086) | `data-model.md` describe la operación como `ConsultarTramoPorCodigo(string codigo)`, que no admite nulo. El método es `ObtenerPorCodigoAsync(string?)`, y T082 prueba `null`. | Escribir `string? codigo` en `data-model.md`. |
+| I4 | Inconsistencia | LOW | plan.md:L136-L190 y L183-189 | El árbol de pruebas del plan no nombra `ConsultarTramosTests` (Application.Tests), que es donde van las pruebas unitarias de CA-3.7 y CA-3.8. Tampoco nombra `RechazoDelAltaTests`. | Agregarlas al árbol. |
+| I5 | Inconsistencia | LOW | tasks.md:L25 y T022 frente a plan.md:L267-273 | `tasks.md` todavía pone la fijación de WebAPI.Tests en el espacio de nombres `Tramos.WebAPI.Tests.Tramos`. El plan registra que se cambió a `Tramos.WebAPI.Tests.Integracion`. Viene de antes del cambio, pero T083 toca esa zona. | Actualizar la convención en `tasks.md`. |
+| C1 | Cobertura | LOW | plan.md:L259 (CA-3.8, I) y quickstart.md:L92 frente a spec.md:L164 | La spec da dos ejemplos de código inválido, `RX12` y `RN9999002`. La fila de integración del plan y el escenario 14 del quickstart sólo usan `RX12`. T083 sí prueba los dos. | Sumar `RN9999002` a la fila del plan (T090 ya revisa esa tabla). |
+| U1 | Falta de especificación | LOW | tasks.md:L353 (T088) frente a contracts/openapi.yaml:L110-114 | T088 fija el título del 404 («No existe un tramo con ese código.»), pero ni el contrato ni `data-model.md` lo registran. Ese mismo título también responde a un código con formato inválido. | Registrar el título en `data-model.md` → Consultas, o aceptarlo como detalle de implementación. |
+| D1 | Duplicación | LOW | spec.md:L153-156 frente a L167-170 | CA-3.5 y CA-3.6 hablan de consultar «un tramo existente». Se pueden leer como si ya incluyeran la consulta por código, que es lo que cubren CA-3.9 y CA-3.10. | Acotar CA-3.5 a «por identificador» para que no se superpongan. |
+| S1 | Estilo | LOW | spec.md:L249 | FR-021 está numerado entre FR-012 y FR-019. | Aceptable, porque mantiene juntos los requisitos de consulta. A lo sumo, aclarar que la numeración no es correlativa. |
+
+### Cobertura de requisitos
+
+| Requisito | ¿Tiene tarea? | Tareas | Notas |
+|-----------|---------------|--------|-------|
+| FR-001 | Sí | T026, T028, T030, T034, T039 | |
+| FR-002 | Sí | T024, T029, T044, T046, T052, T054 | |
+| FR-003 | Sí | T035, T051, T056, T058 | |
+| FR-004 | Sí | T029, T050, T051, T055–T057 | |
+| FR-005 | Sí | T033, T043, T046, T054, T060 | |
+| FR-006 | Sí | T045, T053 | |
+| FR-007 | Sí (no se controla) | — | Decisión explícita; no lleva código |
+| FR-008 | Sí | T048, T051, T056, T059 | |
+| FR-009 | Sí | T049, T051, T058 | |
+| FR-010 | Sí | T012, T027, T028 | |
+| FR-011 | Sí | T067, T068, T070, T072 | |
+| FR-012 | Sí | T067, T068, T071, T072 | |
+| FR-013 | Sí | T078, T079, **T090** | T090 traza CA-3.7 a CA-3.10 |
+| FR-014 | Sí | T024, T026, T044–T046, **T082** | |
+| FR-015 | Sí | T021, T022, T027, T028, T049–T051, T068, **T083** | |
+| FR-016 | Sí | T079, **T089** | |
+| FR-017 | Sí | T015, T028, T039 | |
+| FR-018 | Sí | T051, T059 | |
+| FR-019 | Sí | T038, T068, T072, **T083**, **T088** | |
+| FR-020 | Sí | T015, T068, T072, **T083** | |
+| **FR-021** | **Sí (pendiente)** | **T082–T091** | Fase 8 completa |
+| SC-001 | Sí | T079, T089, T090 | |
+| SC-002 | Sí (demostración) | T066, T080 | Usabilidad; sólo se demuestra en el panel |
+| SC-003 | Sí | T068, T083 | Los tramos se cargan con POST y después se consultan |
+| SC-004 | Sí | T049–T051 | |
+| SC-005 | Sí | T059, T064 | |
+
+### Cobertura de campos con restricciones (`data-model.md`)
+
+| Campo | Dónde se define | Tareas | Notas |
+|-------|-----------------|--------|-------|
+| `Superficie` (enum) | L9-16 | T005, T033, T060 | Coincide |
+| `CodigoDeRuta.Valor` | L22 | T008, T070 | Coincide (usa `[0-9]`, R-05) |
+| `CodigoDeTramo.Valor` y `CodigoDeTramo.Ruta` | L34-39 | T029, T052 | T086 los reutiliza con `TryCrear` sin repetir la regla |
+| `Tramo.Id`, `.Codigo`, `.Ruta`, `.Superficie` | L47-50 | T030, T053 | Coincide |
+| `Tramo.ProgresivaInicial` y `Tramo.ProgresivaFinal` | L51-52 | T030, T053 | El máximo `999999.999` coincide |
+| `PedidoDeAlta.*` (4 campos) | L80-89 | T031, T033, T054 | Coincide |
+| `tramos.*` (8 columnas) y `rutas.codigo` | L131-146 | T011, T012, T035 | Coincide. T087 lee con `ux_tramos_codigo` sin migración nueva, como dice L149-150 |
+| `AltaDeTramoPedido.*` y `TramoRespuesta.*` | L172-173 | T038, T060, T072, **T088** | Coincide (sólo los cinco datos) |
+| `CatalogoDeSuperficies.Valores` | L174 | T043 | Coincide |
+| `TokenDeDesarrolloPedido.usuario` y `.rol`, `TokenDeDesarrolloRespuesta.token` | L175-176 | T010, T017 | Coincide: el máximo de 200 caracteres es el de `autor_alta` |
+
+No hay citas sin resolver ni tareas que contradigan una restricción.
+
+### Constitución
+
+No hay conflictos:
+- **III**: T086 reutiliza `CodigoDeTramo.TryCrear`, que ya existe en `src/EJ-N1.11.Tramos.Domain/Tramos/CodigoDeTramo.cs:30`, y T088 deja que la API sólo convierta un resultado nulo en 404.
+- **IV**: el orden es pruebas → Application → Infrastructure → API, el punto se declara en OpenAPI (T084, T088) y no hay pantalla nueva.
+- **VI**: la consulta tiene prueba de integración contra PostGIS (T083).
+- **Definición de terminado**: T090 actualiza la documentación y T091 hace la demostración.
+
+### Tareas sin requisito
+
+Ninguna. T081 (convergencia) cumple la constitución III.
+
+### Métricas
+
+- Requisitos: 26 (21 FR y 5 SC)
+- Tareas: 91, de las cuales 12 están pendientes: T066, T080 y T082–T091
+- Cobertura: 100 % (26 de 26)
+- Ambigüedades: 1 (U1)
+- Duplicaciones: 1 (D1)
+- Críticos: 0 (además, 0 de severidad alta)
+
+### Próximos pasos
+
+- Podés pasar a `/speckit-implement` para la fase 8 sin bloqueos.
+- Antes de cerrar, conviene editar `tasks.md` para corregir I1 e I2. Son textos que T090 no corrige y que contradicen a FR-013.
+- I3, I4, C1 y U1 se pueden juntar en una edición a mano de `data-model.md` y `plan.md`. C1 y la tabla de cobertura también caen dentro de T090.
+- D1, si querés hacerlo, se resuelve con un ajuste de redacción en `/speckit-specify`.
+
+Como no podés contestar en vivo, no apliqué nada. Si en una próxima corrida me pedís las ediciones para los 4 primeros hallazgos (I1, I2, I3 y C1), te las propongo como pares de texto «antes» y «después», listos para aplicar.

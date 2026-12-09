@@ -1,0 +1,38 @@
+@page "/tramos/{Id:guid}"
+@inject ClienteDeTramos Cliente
+
+<PageTitle>Tramo</PageTitle>
+
+<h1>Tramo</h1>
+
+@if (respuesta is null)
+{
+    <p>Cargando…</p>
+}
+else if (respuesta is { Exito: true, Valor: { } tramo })
+{
+    <dl>
+        <dt>Identificador</dt><dd>@tramo.Id</dd>
+        <dt>Código</dt><dd>@tramo.Codigo</dd>
+        <dt>Superficie</dt><dd>@tramo.Superficie</dd>
+        <dt>Progresiva inicial</dt><dd>@tramo.ProgresivaInicial km</dd>
+        <dt>Progresiva final</dt><dd>@tramo.ProgresivaFinal km</dd>
+    </dl>
+}
+else
+{
+    <p role="alert" class="validation-message">@respuesta.Aviso</p>
+}
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private RespuestaDeLaApi<TramoRespuesta>? respuesta;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        respuesta = null;
+        respuesta = await Cliente.ObtenerAsync(Id);
+    }
+}

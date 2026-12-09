@@ -1,0 +1,36 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-opus-5-5; Claude Code 2.1.310; vueltas del agente 7; duración 85 s; permiso acceptEdits
+[herramienta Bash] ls .specify; cat .specify/extensions.yml 2>&1; .specify/scripts/bash/check-prerequisites.sh --json --template checklist-template
+  [resultado] feature.json ⏎ init-options.json ⏎ integration.json ⏎ integrations ⏎ memory ⏎ scripts ⏎ templates ⏎ workflows ⏎ cat: .specify/extensions.yml: No existe el fichero o el directorio ⏎ {"FEATURE_DIR":"specs/001-alta-tramo","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickstart.md"],"TE…
+[herramienta Bash] cat .specify/memory/constitution.md; F=specs/001-alta-tramo; ls -R $F; cat $F/spec.md; cat $F/plan.md; cat $F/contracts/*
+  [resultado ERROR] A variable in this command can't be checked before it runs
+[herramienta Bash] cat .specify/memory/constitution.md; ls -R specs/001-alta-tramo; cat specs/001-alta-tramo/spec.md
+  [resultado] <persisted-output> ⏎ Output too large (30.1KB). Full output saved to: <archivo temporal del agente> ⏎  ⏎ Preview (fir…
+[herramienta Read] <archivo temporal del agente>
+  [resultado] 1	<!-- ⏎ 2	Informe de impacto de sincronización (borrador para revisión; se quita antes del commit) ⏎ 3	- Versión: (plantilla sin completar) → 1.0.0 ⏎ 4	- Principios: los cinco marcadores de la plantilla se reemplazan por nueve principios: ⏎ 5	  I. Código abierto sin excepciones ⏎ 6	  II. C# sobre .…
+[herramienta Bash] cd specs/001-alta-tramo && cat plan.md contracts/openapi.yaml; ls checklists
+  [resultado] # Implementation Plan: Alta de tramo de ruta ⏎  ⏎ **Branch**: `001-alta-tramo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎  ⏎ **Input**: Feature specification from `specs/001-alta-tramo/spec.md` ⏎  ⏎ **Note**: plan generado sin interfaz interactiva. Las decisiones que no fijaban la spec,…
+[agente] Ya leí la spec, el plan y el contrato OpenAPI. Ahora escribo la lista de control de la API.
+[herramienta Write] specs/001-alta-tramo/checklists/api.md
+  [resultado] File created successfully at: specs/001-alta-tramo/checklists/api.md (file state is current in your context — no need to Read it back)
+[agente] Creé una lista de control nueva en `specs/001-alta-tramo/checklists/api.md`, con 35 ítems y todos sin marcar. Los ítems evalúan cómo está escrita la spec, no el código. Todos remiten a una sección de la spec o llevan una marca como `[Gap]`, `[Ambiguity]` o `[Conflict]`.
+
+**Cómo quedó armada**
+- **Temas, como pediste:** códigos de respuesta (CHK001–008), motivos de rechazo (CHK009–016), en qué orden se evalúan los rechazos (CHK017–018), permisos (CHK019–023), datos y orden de la consulta (CHK024–026) y pruebas que pide la spec (CHK027–035).
+- **Profundidad:** estándar.
+- **Para quién y cuándo:** para vos, como autor, antes de `/speckit-tasks`.
+
+**Lo que elegí yo, por lo más simple**
+- No te hice preguntas y tomé los valores por defecto.
+- Nombre del archivo: `api.md`.
+- Dejé fuera el panel como pantalla, la meta de usabilidad (SC-002), la infraestructura y el punto `/desarrollo/tokens`. El panel aparece una sola vez, en CHK022, porque los casos de borde de la spec lo mencionan al hablar de permisos.
+- Usé el plan y el contrato OpenAPI sólo para encontrar decisiones que hoy están ahí y no en la spec. La nota final del archivo lo aclara.
+
+**Lo que conviene mirar primero**
+- **CHK027:** CA-2.1 a CA-2.7 piden un código 400 o 422, pero están marcados sólo como prueba unitaria, que no pasa por la API. Ninguna prueba exigida comprueba ese código para cada motivo; sólo CA-2.12 lo hace.
+- **CHK001 y CHK034:** la spec no dice que las progresivas sean obligatorias, y ningún criterio cubre el 400 por progresiva faltante ni por JSON inválido.
+- **CHK005:** cuando la ruta consultada no existe, el contrato devuelve una lista vacía; la spec sólo cubre la ruta que existe y no tiene tramos.
+- **CHK017:** la spec no dice qué va primero, el 401/403 o el 400/422. Por ejemplo, un usuario de consulta que manda un pedido mal formado: ¿recibe 403 o 400?
+- **CHK003:** ningún requisito dice que la respuesta 201 le devuelva el identificador a quien da de alta, y la consulta depende de ese identificador.
+- **CHK031:** la spec pide «un único comando», pero el plan necesita la base levantada antes de correr las pruebas.
+
+No hay archivo `.specify/extensions.yml`, así que no hubo hooks que correr.
