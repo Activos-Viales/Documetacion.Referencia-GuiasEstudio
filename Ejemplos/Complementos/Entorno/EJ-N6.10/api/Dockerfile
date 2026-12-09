@@ -7,21 +7,23 @@
 # Etiqueta de parche fija: la del global.json de la raíz (10.0.403). Nunca «latest» ni «10.0», que se mueven.
 FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
 ARG EJ=Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src
+# El prefijo de los proyectos del paso de la cadena que se construye; ID-1 pasa EJ y PREFIJO de su incremento.
+ARG PREFIJO=EJ-N3.16
 WORKDIR /src
 
 # Primero lo que decide las versiones y los proyectos: si sólo cambia el código, esta capa
 # y la del restore se reusan del caché y no se vuelven a bajar los paquetes.
 COPY global.json Directory.Packages.props ./
-COPY ${EJ}/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj                 ${EJ}/EJ-N3.16.Tramos.Domain/
-COPY ${EJ}/EJ-N3.16.Tramos.Application/EJ-N3.16.Tramos.Application.csproj       ${EJ}/EJ-N3.16.Tramos.Application/
-COPY ${EJ}/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj ${EJ}/EJ-N3.16.Tramos.Infrastructure/
-COPY ${EJ}/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj           ${EJ}/EJ-N3.16.Tramos.Contracts/
-COPY ${EJ}/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj                 ${EJ}/EJ-N3.16.Tramos.WebAPI/
-RUN dotnet restore ${EJ}/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj
+COPY ${EJ}/${PREFIJO}.Tramos.Domain/${PREFIJO}.Tramos.Domain.csproj                 ${EJ}/${PREFIJO}.Tramos.Domain/
+COPY ${EJ}/${PREFIJO}.Tramos.Application/${PREFIJO}.Tramos.Application.csproj       ${EJ}/${PREFIJO}.Tramos.Application/
+COPY ${EJ}/${PREFIJO}.Tramos.Infrastructure/${PREFIJO}.Tramos.Infrastructure.csproj ${EJ}/${PREFIJO}.Tramos.Infrastructure/
+COPY ${EJ}/${PREFIJO}.Tramos.Contracts/${PREFIJO}.Tramos.Contracts.csproj           ${EJ}/${PREFIJO}.Tramos.Contracts/
+COPY ${EJ}/${PREFIJO}.Tramos.WebAPI/${PREFIJO}.Tramos.WebAPI.csproj                 ${EJ}/${PREFIJO}.Tramos.WebAPI/
+RUN dotnet restore ${EJ}/${PREFIJO}.Tramos.WebAPI/${PREFIJO}.Tramos.WebAPI.csproj
 
 # Después, el código.
 COPY ${EJ}/ ${EJ}/
-RUN dotnet publish ${EJ}/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj -c Release -o /app --no-restore
+RUN dotnet publish ${EJ}/${PREFIJO}.Tramos.WebAPI/${PREFIJO}.Tramos.WebAPI.csproj -c Release -o /app --no-restore
 
 # Etapa 2, la imagen final: sólo el runtime de ASP.NET Core y lo publicado. Sin SDK y sin código fuente.
 # aspnet:10.0.14 es el runtime que trae el SDK 10.0.403.
