@@ -1,0 +1,233 @@
+[
+{
+"id": "r001",
+"texto": "Dos maneras de planificar el mismo proyecto",
+"cuerpo": 56,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "El mismo alcance y la misma arquitectura: cambia el camino, no el resultado.",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Tradicional (Scrum)",
+"cuerpo": 40,
+"contenedor": [
+478,
+196,
+691,
+66.8
+]
+},
+{
+"id": "r004",
+"texto": "SDD (Spec Kit)",
+"cuerpo": 40,
+"contenedor": [
+1175,
+196,
+691,
+66.8
+]
+},
+{
+"id": "r005",
+"texto": "Arranca de",
+"cuerpo": 40,
+"contenedor": [
+48,
+270.8,
+424,
+66.8
+]
+},
+{
+"id": "r006",
+"texto": "El problema y la visión",
+"cuerpo": 40,
+"contenedor": [
+478,
+270.8,
+691,
+66.8
+]
+},
+{
+"id": "r007",
+"texto": "Una funcionalidad",
+"cuerpo": 40,
+"contenedor": [
+1175,
+270.8,
+691,
+66.8
+]
+},
+{
+"id": "r008",
+"texto": "Se baja a",
+"cuerpo": 40,
+"contenedor": [
+48,
+345.6,
+424,
+66.8
+]
+},
+{
+"id": "r009",
+"texto": "Épica, historia y tarea",
+"cuerpo": 40,
+"contenedor": [
+478,
+345.6,
+691,
+66.8
+]
+},
+{
+"id": "r010",
+"texto": "Spec, plan y tareas",
+"cuerpo": 40,
+"contenedor": [
+1175,
+345.6,
+691,
+66.8
+]
+},
+{
+"id": "r011",
+"texto": "Lo hace",
+"cuerpo": 40,
+"contenedor": [
+48,
+420.4,
+424,
+66.8
+]
+},
+{
+"id": "r012",
+"texto": "El equipo, por tareas",
+"cuerpo": 40,
+"contenedor": [
+478,
+420.4,
+691,
+66.8
+]
+},
+{
+"id": "r013",
+"texto": "Cada uno con su agente",
+"cuerpo": 40,
+"contenedor": [
+1175,
+420.4,
+691,
+66.8
+]
+},
+{
+"id": "r014",
+"texto": "En Jira",
+"cuerpo": 40,
+"contenedor": [
+48,
+495.2,
+424,
+66.8
+]
+},
+{
+"id": "r015",
+"texto": "Lo completan los planes",
+"cuerpo": 40,
+"contenedor": [
+478,
+495.2,
+691,
+66.8
+]
+},
+{
+"id": "r016",
+"texto": "Lo completan los planes",
+"cuerpo": 40,
+"contenedor": [
+1175,
+495.2,
+691,
+66.8
+]
+},
+{
+"id": "r017",
+"texto": "Sprints",
+"cuerpo": 40,
+"contenedor": [
+48,
+570.0,
+424,
+66.8
+]
+},
+{
+"id": "r018",
+"texto": "Lo completan los planes",
+"cuerpo": 40,
+"contenedor": [
+478,
+570.0,
+691,
+66.8
+]
+},
+{
+"id": "r019",
+"texto": "Lo completan los planes",
+"cuerpo": 40,
+"contenedor": [
+1175,
+570.0,
+691,
+66.8
+]
+},
+{
+"id": "r020",
+"texto": "Igual en los dos: el esqueleto, el entorno, el contrato de la API, la definición de",
+"cuerpo": 40,
+"contenedor": [
+48,
+900,
+1818,
+122.0
+]
+},
+{
+"id": "r021",
+"texto": "terminado y los datos inventados.",
+"cuerpo": 40,
+"contenedor": [
+48,
+900,
+1818,
+122.0
+]
+}
+]

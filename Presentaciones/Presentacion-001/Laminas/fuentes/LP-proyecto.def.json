@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "id": "LP-proyecto",
+  "archivo": "31-El-proyecto.png",
+  "que_es": "El proyecto de la práctica según su plan de trabajo: qué se construye, el compromiso de 60 h, las porciones, los encuentros y la definición de terminado"
+ },
+ "bloques": [
+  {
+   "nombre": "cabecera",
+   "tipo": "columna",
+   "x": 48,
+   "y": 36,
+   "w": 1824,
+   "sep": 8,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "El proyecto: el módulo de red vial e inventario",
+     "cuerpo": 56,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Para un organismo vial: un sistema web propio · tres practicantes, 60 h cada uno",
+     "cuerpo": 40,
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "regla"
+    }
+   ]
+  },
+  {
+   "nombre": "compromiso",
+   "tipo": "columna",
+   "x": 48,
+   "y": 196,
+   "w": 900,
+   "sep": 14,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Lo que tiene que andar a las 60 h",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "lista",
+     "cuerpo": 40,
+     "sep": 6,
+     "items": [
+      "Zonas, rutas y tramos (sin mapa)",
+      "Bacheo con su catálogo",
+      "Consulta y carga, con permisos",
+      "Fecha y autor en cada escritura",
+      "API y panel en contenedores",
+      "Pruebas contra la base real",
+      "Documentación, traspaso y defensa"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "terminado",
+   "tipo": "caja",
+   "x": 48,
+   "y": 660,
+   "w": 900,
+   "relleno": "nota",
+   "pad": 16,
+   "hasta": 1044,
+   "contenido": [
+    {
+     "tipo": "texto",
+     "texto": "Una historia está terminada cuando:",
+     "cuerpo": 40,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "se demostró, tiene pruebas, anda contra la base real, está integrada, deja fecha y autor, y está documentada.",
+     "cuerpo": 40
+    }
+   ]
+  },
+  {
+   "nombre": "porciones",
+   "tipo": "columna",
+   "x": 1000,
+   "y": 196,
+   "w": 872,
+   "sep": 12,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Una porción por practicante",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "tabla",
+     "anchos": [
+      100,
+      772
+     ],
+     "pad": 8,
+     "sep": 6,
+     "cuerpo": 40,
+     "filas": [
+      {
+       "celdas": [
+        "A",
+        "Red, mapa y respaldo\nreferente de contenedores"
+       ]
+      },
+      {
+       "celdas": [
+        "B",
+        "Inventario: el bacheo\nreferente de pruebas"
+       ]
+      },
+      {
+       "celdas": [
+        "C",
+        "Acceso y trazabilidad\nreferente de datos y seguridad"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "encuentros",
+   "tipo": "columna",
+   "x": 1000,
+   "y": 650,
+   "w": 872,
+   "sep": 12,
+   "hasta": 1044,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Los encuentros, por horas",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "descenso",
+     "ancho_rotulo": 150,
+     "sep": 16,
+     "cuerpo": 40,
+     "paradas": [
+      {
+       "rotulo": "16 h",
+       "texto": "El catálogo, validado"
+      },
+      {
+       "rotulo": "32 h",
+       "texto": "Diseño y plan"
+      },
+      {
+       "rotulo": "51 h",
+       "texto": "El compromiso, validado"
+      },
+      {
+       "rotulo": "60 h",
+       "texto": "Demostración y defensa"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

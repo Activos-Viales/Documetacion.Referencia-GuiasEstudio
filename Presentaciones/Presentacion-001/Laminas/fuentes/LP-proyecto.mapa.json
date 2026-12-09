@@ -1,0 +1,442 @@
+[
+{
+"id": "r001",
+"texto": "El proyecto: el módulo de red vial e inventario",
+"cuerpo": 56,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "Para un organismo vial: un sistema web propio · tres practicantes, 60 h cada uno",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Lo que tiene que andar a las 60 h",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r004",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r005",
+"texto": "Zonas, rutas y tramos (sin mapa)",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r006",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r007",
+"texto": "Bacheo con su catálogo",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r008",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r009",
+"texto": "Consulta y carga, con permisos",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r010",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r011",
+"texto": "Fecha y autor en cada escritura",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r012",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r013",
+"texto": "API y panel en contenedores",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r014",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r015",
+"texto": "Pruebas contra la base real",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r016",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r017",
+"texto": "Documentación, traspaso y defensa",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r018",
+"texto": "Una historia está terminada cuando:",
+"cuerpo": 40,
+"contenedor": [
+48,
+660,
+900,
+236.0
+]
+},
+{
+"id": "r019",
+"texto": "se demostró, tiene pruebas, anda contra",
+"cuerpo": 40,
+"contenedor": [
+48,
+660,
+900,
+236.0
+]
+},
+{
+"id": "r020",
+"texto": "la base real, está integrada, deja fecha y",
+"cuerpo": 40,
+"contenedor": [
+48,
+660,
+900,
+236.0
+]
+},
+{
+"id": "r021",
+"texto": "autor, y está documentada.",
+"cuerpo": 40,
+"contenedor": [
+48,
+660,
+900,
+236.0
+]
+},
+{
+"id": "r022",
+"texto": "Una porción por practicante",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r023",
+"texto": "A",
+"cuerpo": 40,
+"contenedor": [
+1000,
+259.48,
+94,
+110.0
+]
+},
+{
+"id": "r024",
+"texto": "Red, mapa y respaldo",
+"cuerpo": 40,
+"contenedor": [
+1100,
+259.48,
+766,
+110.0
+]
+},
+{
+"id": "r025",
+"texto": "referente de contenedores",
+"cuerpo": 40,
+"contenedor": [
+1100,
+259.48,
+766,
+110.0
+]
+},
+{
+"id": "r026",
+"texto": "B",
+"cuerpo": 40,
+"contenedor": [
+1000,
+375.48,
+94,
+110.0
+]
+},
+{
+"id": "r027",
+"texto": "Inventario: el bacheo",
+"cuerpo": 40,
+"contenedor": [
+1100,
+375.48,
+766,
+110.0
+]
+},
+{
+"id": "r028",
+"texto": "referente de pruebas",
+"cuerpo": 40,
+"contenedor": [
+1100,
+375.48,
+766,
+110.0
+]
+},
+{
+"id": "r029",
+"texto": "C",
+"cuerpo": 40,
+"contenedor": [
+1000,
+491.48,
+94,
+110.0
+]
+},
+{
+"id": "r030",
+"texto": "Acceso y trazabilidad",
+"cuerpo": 40,
+"contenedor": [
+1100,
+491.48,
+766,
+110.0
+]
+},
+{
+"id": "r031",
+"texto": "referente de datos y seguridad",
+"cuerpo": 40,
+"contenedor": [
+1100,
+491.48,
+766,
+110.0
+]
+},
+{
+"id": "r032",
+"texto": "Los encuentros, por horas",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r033",
+"texto": "16 h",
+"cuerpo": 40,
+"contenedor": [
+1000,
+713.48,
+150,
+66.8
+]
+},
+{
+"id": "r034",
+"texto": "El catálogo, validado",
+"cuerpo": 40,
+"contenedor": [
+1174,
+713.48,
+698,
+66.8
+]
+},
+{
+"id": "r035",
+"texto": "32 h",
+"cuerpo": 40,
+"contenedor": [
+1000,
+796.28,
+150,
+66.8
+]
+},
+{
+"id": "r036",
+"texto": "Diseño y plan",
+"cuerpo": 40,
+"contenedor": [
+1174,
+796.28,
+698,
+66.8
+]
+},
+{
+"id": "r037",
+"texto": "51 h",
+"cuerpo": 40,
+"contenedor": [
+1000,
+879.08,
+150,
+66.8
+]
+},
+{
+"id": "r038",
+"texto": "El compromiso, validado",
+"cuerpo": 40,
+"contenedor": [
+1174,
+879.08,
+698,
+66.8
+]
+},
+{
+"id": "r039",
+"texto": "60 h",
+"cuerpo": 40,
+"contenedor": [
+1000,
+961.88,
+150,
+66.8
+]
+},
+{
+"id": "r040",
+"texto": "Demostración y defensa",
+"cuerpo": 40,
+"contenedor": [
+1174,
+961.88,
+698,
+66.8
+]
+}
+]

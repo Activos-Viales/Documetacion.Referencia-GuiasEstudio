@@ -1,0 +1,38 @@
+{
+ "meta": {"id": "LP-rutas", "archivo": "05-Rutas-de-lectura.png",
+  "que_es": "Las rutas de lectura del conjunto y la ruta de la práctica, por tareas del plan de trabajo"},
+ "bloques": [
+  {"nombre": "cabecera", "tipo": "columna", "x": 48, "y": 36, "w": 1824, "sep": 8, "bloques": [
+   {"tipo": "texto", "texto": "Qué lee cada uno, y en qué orden", "cuerpo": 60, "peso": "b"},
+   {"tipo": "texto", "texto": "Son guías de consulta: se lee lo que pide la tarea, no todo de corrido.", "cuerpo": 40, "color": "gris-texto"},
+   {"tipo": "regla"}
+  ]},
+  {"nombre": "rutas", "tipo": "columna", "x": 48, "y": 200, "w": 930, "sep": 16, "bloques": [
+   {"tipo": "texto", "texto": "Las rutas de lectura", "cuerpo": 44, "peso": "b"},
+   {"tipo": "tabla", "anchos": [140, 790], "pad": 8, "sep": 8, "cuerpo": 40, "filas": [
+    {"celdas": ["RL-1", "Si empezás: el caso, 1, 2 y 3"]},
+    {"celdas": ["RL-2", "De tradicional a SDD: 1, 2, 4 y 5"]},
+    {"celdas": ["RL-3", "IA en la app: 1, 2, 4 y 6"]},
+    {"celdas": ["RL-4", "La práctica: la de su plan →"]},
+    {"celdas": ["RL-5", "Un tema suelto: por pregunta"]},
+    {"celdas": ["RL-6", "App móvil: 1, 2, Entorno, Mapas y 7"]}
+   ]}
+  ]},
+  {"nombre": "nota", "tipo": "caja", "x": 48, "y": 790, "w": 930, "relleno": "nota", "pad": 16, "hasta": 1044, "contenido": [
+   {"tipo": "texto", "texto": "Con SDD: antes, las guías 4 y 5.", "cuerpo": 40, "peso": "b"},
+   {"tipo": "texto", "texto": "El plan de la práctica no nombra las guías 4, 5 y 6; la 7 es opcional.", "cuerpo": 40}
+  ]},
+  {"nombre": "ruta de la práctica", "tipo": "columna", "x": 1030, "y": 200, "w": 842, "sep": 16, "bloques": [
+   {"tipo": "texto", "texto": "RL-4, por tareas y horas del plan", "cuerpo": 44, "peso": "b"},
+   {"tipo": "descenso", "ancho_rotulo": 200, "sep": 22, "cuerpo": 40, "paradas": [
+    {"rotulo": "Base", "texto": "C# y Git"},
+    {"rotulo": "T1–T2", "texto": "Guía 3 y Mapas · 16 h"},
+    {"rotulo": "T3", "texto": "Guía 1: Clean y .NET · 32 h"},
+    {"rotulo": "T4", "texto": "Scrum y pruebas"},
+    {"rotulo": "T5", "texto": "Entorno y esqueleto · 36 h"},
+    {"rotulo": "T6–T8", "texto": "Datos, API y panel · 51 h"},
+    {"rotulo": "T9–T10", "texto": "Instalación y manual · 60 h"}
+   ]}
+  ]}
+ ]
+}

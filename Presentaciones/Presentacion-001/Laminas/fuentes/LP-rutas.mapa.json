@@ -1,0 +1,365 @@
+[
+{
+"id": "r001",
+"texto": "Qué lee cada uno, y en qué orden",
+"cuerpo": 60,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "Son guías de consulta: se lee lo que pide la tarea, no todo de corrido.",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Las rutas de lectura",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r004",
+"texto": "RL-1",
+"cuerpo": 40,
+"contenedor": [
+48,
+267.48,
+134,
+62.8
+]
+},
+{
+"id": "r005",
+"texto": "Si empezás: el caso, 1, 2 y 3",
+"cuerpo": 40,
+"contenedor": [
+188,
+267.48,
+784,
+62.8
+]
+},
+{
+"id": "r006",
+"texto": "RL-2",
+"cuerpo": 40,
+"contenedor": [
+48,
+338.28000000000003,
+134,
+62.8
+]
+},
+{
+"id": "r007",
+"texto": "De tradicional a SDD: 1, 2, 4 y 5",
+"cuerpo": 40,
+"contenedor": [
+188,
+338.28000000000003,
+784,
+62.8
+]
+},
+{
+"id": "r008",
+"texto": "RL-3",
+"cuerpo": 40,
+"contenedor": [
+48,
+409.08000000000004,
+134,
+62.8
+]
+},
+{
+"id": "r009",
+"texto": "IA en la app: 1, 2, 4 y 6",
+"cuerpo": 40,
+"contenedor": [
+188,
+409.08000000000004,
+784,
+62.8
+]
+},
+{
+"id": "r010",
+"texto": "RL-4",
+"cuerpo": 40,
+"contenedor": [
+48,
+479.88,
+134,
+62.8
+]
+},
+{
+"id": "r011",
+"texto": "La práctica: la de su plan →",
+"cuerpo": 40,
+"contenedor": [
+188,
+479.88,
+784,
+62.8
+]
+},
+{
+"id": "r012",
+"texto": "RL-5",
+"cuerpo": 40,
+"contenedor": [
+48,
+550.6800000000001,
+134,
+62.8
+]
+},
+{
+"id": "r013",
+"texto": "Un tema suelto: por pregunta",
+"cuerpo": 40,
+"contenedor": [
+188,
+550.6800000000001,
+784,
+62.8
+]
+},
+{
+"id": "r014",
+"texto": "RL-6",
+"cuerpo": 40,
+"contenedor": [
+48,
+621.48,
+134,
+62.8
+]
+},
+{
+"id": "r015",
+"texto": "App móvil: 1, 2, Entorno, Mapas y 7",
+"cuerpo": 40,
+"contenedor": [
+188,
+621.48,
+784,
+62.8
+]
+},
+{
+"id": "r016",
+"texto": "Con SDD: antes, las guías 4 y 5.",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+188.8
+]
+},
+{
+"id": "r017",
+"texto": "El plan de la práctica no nombra las guías",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+188.8
+]
+},
+{
+"id": "r018",
+"texto": "4, 5 y 6; la 7 es opcional.",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+188.8
+]
+},
+{
+"id": "r019",
+"texto": "RL-4, por tareas y horas del plan",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r020",
+"texto": "Base",
+"cuerpo": 40,
+"contenedor": [
+1030,
+267.48,
+200,
+66.8
+]
+},
+{
+"id": "r021",
+"texto": "C# y Git",
+"cuerpo": 40,
+"contenedor": [
+1254,
+267.48,
+618,
+66.8
+]
+},
+{
+"id": "r022",
+"texto": "T1–T2",
+"cuerpo": 40,
+"contenedor": [
+1030,
+356.28000000000003,
+200,
+66.8
+]
+},
+{
+"id": "r023",
+"texto": "Guía 3 y Mapas · 16 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+356.28000000000003,
+618,
+66.8
+]
+},
+{
+"id": "r024",
+"texto": "T3",
+"cuerpo": 40,
+"contenedor": [
+1030,
+445.08000000000004,
+200,
+66.8
+]
+},
+{
+"id": "r025",
+"texto": "Guía 1: Clean y .NET · 32 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+445.08000000000004,
+618,
+66.8
+]
+},
+{
+"id": "r026",
+"texto": "T4",
+"cuerpo": 40,
+"contenedor": [
+1030,
+533.88,
+200,
+66.8
+]
+},
+{
+"id": "r027",
+"texto": "Scrum y pruebas",
+"cuerpo": 40,
+"contenedor": [
+1254,
+533.88,
+618,
+66.8
+]
+},
+{
+"id": "r028",
+"texto": "T5",
+"cuerpo": 40,
+"contenedor": [
+1030,
+622.6800000000001,
+200,
+66.8
+]
+},
+{
+"id": "r029",
+"texto": "Entorno y esqueleto · 36 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+622.6800000000001,
+618,
+66.8
+]
+},
+{
+"id": "r030",
+"texto": "T6–T8",
+"cuerpo": 40,
+"contenedor": [
+1030,
+711.48,
+200,
+66.8
+]
+},
+{
+"id": "r031",
+"texto": "Datos, API y panel · 51 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+711.48,
+618,
+66.8
+]
+},
+{
+"id": "r032",
+"texto": "T9–T10",
+"cuerpo": 40,
+"contenedor": [
+1030,
+800.28,
+200,
+66.8
+]
+},
+{
+"id": "r033",
+"texto": "Instalación y manual · 60 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+800.28,
+618,
+66.8
+]
+}
+]

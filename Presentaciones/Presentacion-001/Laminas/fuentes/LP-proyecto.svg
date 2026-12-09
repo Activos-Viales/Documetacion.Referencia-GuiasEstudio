@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text id="r001" x="48.0" y="88.1" font-family="DejaVu Sans" font-size="56" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El proyecto: el módulo de red vial e inventario</text>
+<text id="r002" x="48.0" y="146.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Para un organismo vial: un sistema web propio · tres practicantes, 60 h cada uno</text>
+<line x1="48.0" y1="166.3" x2="1872.0" y2="166.3" stroke="#9A9A9A" stroke-width="3"/>
+<text id="r003" x="48.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Lo que tiene que andar a las 60 h</text>
+<text id="r004" x="48.0" y="298.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r005" x="88.0" y="298.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Zonas, rutas y tramos (sin mapa)</text>
+<text id="r006" x="48.0" y="351.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r007" x="88.0" y="351.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Bacheo con su catálogo</text>
+<text id="r008" x="48.0" y="404.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r009" x="88.0" y="404.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Consulta y carga, con permisos</text>
+<text id="r010" x="48.0" y="457.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r011" x="88.0" y="457.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Fecha y autor en cada escritura</text>
+<text id="r012" x="48.0" y="509.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r013" x="88.0" y="509.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">API y panel en contenedores</text>
+<text id="r014" x="48.0" y="562.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r015" x="88.0" y="562.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Pruebas contra la base real</text>
+<text id="r016" x="48.0" y="615.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r017" x="88.0" y="615.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Documentación, traspaso y defensa</text>
+<rect x="48.0" y="660.0" width="900.0" height="236.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r018" x="64.0" y="713.2" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Una historia está terminada cuando:</text>
+<text id="r019" x="64.0" y="776.0" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">se demostró, tiene pruebas, anda contra</text>
+<text id="r020" x="64.0" y="823.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">la base real, está integrada, deja fecha y</text>
+<text id="r021" x="64.0" y="870.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">autor, y está documentada.</text>
+<text id="r022" x="1000.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Una porción por practicante</text>
+<rect x="1000.0" y="259.5" width="94.0" height="110.0" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r023" x="1008.0" y="304.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">A</text>
+<rect x="1100.0" y="259.5" width="766.0" height="110.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r024" x="1108.0" y="304.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Red, mapa y respaldo</text>
+<text id="r025" x="1108.0" y="351.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">referente de contenedores</text>
+<rect x="1000.0" y="375.5" width="94.0" height="110.0" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r026" x="1008.0" y="420.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">B</text>
+<rect x="1100.0" y="375.5" width="766.0" height="110.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r027" x="1108.0" y="420.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Inventario: el bacheo</text>
+<text id="r028" x="1108.0" y="467.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">referente de pruebas</text>
+<rect x="1000.0" y="491.5" width="94.0" height="110.0" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r029" x="1008.0" y="536.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">C</text>
+<rect x="1100.0" y="491.5" width="766.0" height="110.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r030" x="1108.0" y="536.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Acceso y trazabilidad</text>
+<text id="r031" x="1108.0" y="583.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">referente de datos y seguridad</text>
+<text id="r032" x="1000.0" y="690.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Los encuentros, por horas</text>
+<rect x="1000.0" y="713.5" width="150.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r033" x="1010.0" y="760.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">16 h</text>
+<text id="r034" x="1174.0" y="760.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El catálogo, validado</text>
+<rect x="1000.0" y="796.3" width="150.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r035" x="1010.0" y="843.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">32 h</text>
+<text id="r036" x="1174.0" y="843.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Diseño y plan</text>
+<rect x="1000.0" y="879.1" width="150.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r037" x="1010.0" y="926.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">51 h</text>
+<text id="r038" x="1174.0" y="926.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El compromiso, validado</text>
+<rect x="1000.0" y="961.9" width="150.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r039" x="1010.0" y="1009.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">60 h</text>
+<text id="r040" x="1174.0" y="1009.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Demostración y defensa</text>
+<line x1="1075.0" y1="780.3" x2="1075.0" y2="794.3" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>
+<line x1="1075.0" y1="863.1" x2="1075.0" y2="877.1" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>
+<line x1="1075.0" y1="945.9" x2="1075.0" y2="959.9" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>
+</svg>
