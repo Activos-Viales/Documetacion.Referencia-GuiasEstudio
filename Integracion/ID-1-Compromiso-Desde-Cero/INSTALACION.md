@@ -2,6 +2,8 @@
 
 Para quien instala el sistema desde el repositorio, sin los practicantes al lado. Al terminar quedan corriendo, en un equipo con Linux, tres servicios: la base de datos (PostgreSQL con PostGIS), la API y el panel.
 
+**Estado que describe:** EJ-N6.11, la carpeta como quedó en el commit `95c5fdd`. Después del paso 1, `git switch --detach 95c5fdd` deja el repositorio en ese estado. Los incrementos de ID-1 se levantan con las órdenes de su sección en `README.md`.
+
 Esta guía no es la guía de usuario (cómo se usa el panel) ni el manual técnico (cómo está hecho el sistema).
 
 ## Índice

@@ -8,7 +8,7 @@
 4. [Salida completa](#4-salida-completa)
 5. [Cómo se reproduce](#5-cómo-se-reproduce)
 
-La salida de I1, el esqueleto, es `SALIDA.md`, en esta carpeta y en la etiqueta `id1-i1`.
+La salida de I1, el esqueleto, es `SALIDA-I1.md` en esta carpeta, y `SALIDA.md` en la etiqueta `id1-i1`.
 
 ## 1. Qué se corrió
 

@@ -1,73 +1,49 @@
 # ID-1 · El compromiso desde cero: la base, la API y el panel con un solo comando
 
-**Estado:** primera parte construida y corrida el 2026-12-09 (EJ-N6.11: `compose.yaml`, arranque ordenado y guía de instalación). A CONSTRUIR: la identidad (I4) y «desde cero en otra máquina» (I5), que suman a esta carpeta sin reescribirla.
+**Qué es.** La integración del caso de estudio: una sola aplicación, la del compromiso, que crece por incrementos, de I0 a I7, y en cada uno junta lo que enseñan las guías. Cada incremento con código queda en una etiqueta de git y tiene su salida. La carpeta, tal como está en la rama, es la del último incremento construido.
 
-**Temas.** T-N6.5.1 (`compose.yaml`), T-N6.5.2 (arranque ordenado) y T-N6.5.4 (guía de instalación), del capítulo U-N6.5 del complemento de Entorno. T-N6.5.3 (respaldo y restauración) usa este sistema en EJ-N6.12 (`Ejemplos/Complementos/Entorno/EJ-N6.12/`).
+**Estado:** I0, I1 e I2, construidos y corridos el 2026-12-09. A CONSTRUIR: los incrementos siguientes, entre ellos la identidad (I4) y «desde cero en otra computadora» (I5), que suman a esta carpeta sin reescribirla.
 
-## Qué demuestra
+## Los estados de la carpeta
 
-- Que con el repositorio y un archivo de claves, `docker compose up` levanta tres servicios: `db` (PostGIS), `api` y `panel`.
-- Que la base nace con sus cuentas, su esquema y las zonas y rutas de ejemplo, porque la imagen corre los guiones de `db/` la primera vez, cuando el volumen está vacío.
-- Que la API no arranca hasta que la base está **lista**, no sólo **corriendo**: `depends_on` con `condition: service_healthy` y un `healthcheck` con `pg_isready` por TCP.
-- **Falla provocada:** con `pruebas/sin-espera.yaml`, la API espera sólo a que el contenedor de la base esté corriendo, y sus primeras respuestas son errores.
-- Que las claves no están en el repositorio ni en las imágenes: llegan de un archivo fuera del clon, con `--env-file`.
+Antes de I1, esta carpeta fue EJ-N6.11, el ejemplo de U-N6.5 de la guía de Entorno: la base, la API y el panel de EJ-N3.16 con Compose. EJ-N6.12 usa ese estado. Cada estado tiene su código, sus imágenes, sus datos y su salida:
+
+| Estado | Dónde queda | Código | Imágenes | Datos | Salida |
+| --- | --- | --- | --- | --- | --- |
+| EJ-N6.11, antes de I1 | El commit `95c5fdd` | EJ-N3.16 | Los Dockerfile de EJ-N6.10 | El `sql/datos.sql` de EJ-N2.12 | `SALIDA.md` |
+| I1 · El esqueleto | La etiqueta `id1-i1` | EJ-N1.11 | Los Dockerfile de EJ-N6.10, con `EJ` y `PREFIJO` | Ninguno: la base tiene sólo sus cuentas | `SALIDA-I1.md` |
+| I2 · La porción A | La etiqueta `id1-i2` | EJ-N4.20 | Los de `imagenes/` | El `sembrar.sql` de EJ-N4.20 | `SALIDA-I2.md` |
+
+I0 no tiene estado propio, porque no agrega archivos (ver su sección). En las etiquetas `id1-i1` e `id1-i2`, la salida de I1 se llama `SALIDA.md`, y la de EJ-N6.11 no está: se lee en `95c5fdd` o en la rama.
+
+Las órdenes de cada estado se corren con la carpeta en ese estado. Desde la raíz del clon, con los cambios propios guardados antes:
+
+```bash
+git switch --detach id1-i1     # o id1-i2, o 95c5fdd para EJ-N6.11
+# … las órdenes de la sección de ese estado …
+git switch -                   # de vuelta a la rama
+```
 
 ## Qué hay en la carpeta
 
-| Ruta | Qué es |
-| --- | --- |
-| `compose.yaml` | Los tres servicios, el volumen nombrado `datos` y el arranque ordenado |
-| `.env.example` | La plantilla de las variables, sin claves. Su copia con claves va fuera del repositorio |
-| `.gitignore` | Por si alguien deja la copia con claves en esta carpeta: no entra |
-| `db/20-cuentas.sh` | Las cuentas `tramos_duenio` y `tramos_app`, con las claves del entorno del servicio |
-| `db/30-esquema.sh` | El esquema, aplicado como la dueña, y los permisos de la API |
-| `db/esquema.sql` | El script idempotente de las migraciones de EJ-N3.16, generado con `dotnet ef` y sin editar |
-| `db/generar-esquema.sh` | Lo que vuelve a generar `db/esquema.sql`, dentro del contenedor del SDK |
-| `pruebas/probar.sh` | Las pruebas del sistema levantado: la API contra la base, y el panel |
-| `pruebas/sin-espera.yaml` | La falla provocada de T-N6.5.2 |
-| `INSTALACION.md` | La guía de instalación: lo que lee quien instala sin los practicantes al lado |
-| `THIRD-PARTY-NOTICES.md` | Los avisos de terceros de lo que este sistema usa y entrega |
-| `SALIDA.md` | La salida de la corrida |
-
-**Lo que se toma de otros ejemplos, por su ruta y sin copiarlo:**
-- las imágenes de la API y del panel se construyen con los Dockerfile de EJ-N6.10, desde la raíz del repositorio, sobre el código de EJ-N3.16;
-- las zonas y las rutas son el `sql/datos.sql` de EJ-N2.12, montado tal cual.
-
-## Cómo se corre
-
-Los pasos completos, con lo que hay que tener antes, están en `INSTALACION.md`. En corto, desde esta carpeta:
-
-```bash
-cp .env.example ../../../viales.env      # fuera del clon; completar las tres claves
-docker compose --env-file ../../../viales.env build
-docker compose --env-file ../../../viales.env up -d --wait
-bash pruebas/probar.sh 8080 8081
-docker compose --env-file ../../../viales.env down          # apaga; el volumen y los datos quedan
-```
-
-## El esquema
-
-`db/esquema.sql` sale de las migraciones de EJ-N3.16 (`Inicial` y `Bacheos`). Se vuelve a generar, desde la raíz del repositorio, con el SDK del `global.json` y la herramienta `dotnet-ef` del manifiesto:
-
-```bash
-docker run --rm -v "$PWD":/repo:ro -v "$PWD/Integracion/ID-1-Compromiso-Desde-Cero/db":/salida \
-  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
-  -e "ConnectionStrings__Tramos=Host=localhost;Database=tramos;Username=tramos_duenio" \
-  mcr.microsoft.com/dotnet/sdk:10.0.403 bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/db/generar-esquema.sh
-```
-
-`dotnet ef` escribe el script sin conectarse a la base. La cadena de conexión va igual, sin clave, porque `AddInfrastructure` la exige al armar el contexto (`DependencyInjection.cs` de EJ-N3.16). El script es idempotente: cada migración se aplica sólo si no figura en `__EFMigrationsHistory`.
-
-## Datos
-
-Las zonas 1 y 2 y las rutas `RN9999`, `RN9998` y `RH0001` del conjunto de ejemplo del caso de estudio, y los tramos `RN99990040` y `RN99990050`, que dan de alta las pruebas. Todos ILUSTRATIVOS, como las cuentas.
-
-## Lo que esta parte no muestra
-
-- La identidad: la API y el panel de EJ-N3.16 no piden ingreso.
-- Que el panel lea de la API: en este paso de la cadena todavía no la llama, y por eso no depende de ella.
-- La «otra computadora»: la corrida es en el mismo equipo donde se construyeron las imágenes.
-- La geometría de los tramos (EJ-N2.10) y las cuentas de técnico y de consulta (EJ-N2.12).
+| Ruta | Qué es | La usa |
+| --- | --- | --- |
+| `compose.yaml` | Los servicios, el volumen nombrado y el arranque ordenado. Cambia en cada estado | Todos |
+| `.env.example` | La plantilla de las variables, sin claves. Su copia con claves va fuera del repositorio | Todos |
+| `.gitignore` | Por si alguien deja la copia con claves en esta carpeta: no entra | Todos |
+| `ID-1-Compromiso-Desde-Cero.slnx` | La solución: los proyectos del paso de la cadena, por su ruta | I1, I2 |
+| `db/20-cuentas.sh` | Las cuentas `tramos_duenio` y `tramos_app`, con las claves del entorno del servicio | Todos |
+| `db/30-esquema.sh` | El esquema, aplicado como la dueña, y los permisos de la API | EJ-N6.11, I2 |
+| `db/esquema.sql` | El script idempotente de las migraciones de EJ-N3.16, generado con `dotnet ef` y sin editar | EJ-N6.11, I2 |
+| `db/generar-esquema.sh` | Lo que vuelve a generar `db/esquema.sql`, dentro del contenedor del SDK | EJ-N6.11 |
+| `imagenes/api/`, `imagenes/panel/` | Los Dockerfile de la API y del panel de EJ-N4.20, con su lista de permitidos | I2 |
+| `pruebas/compilar.sh` | Compila la solución y corre las pruebas que no piden base ni API | I1, I2 |
+| `pruebas/probar.sh` | Las pruebas del sistema levantado. Cambia en cada estado | Todos |
+| `pruebas/sin-espera.yaml` | La falla provocada del arranque ordenado (T-N6.5.2) | EJ-N6.11 |
+| `pruebas/integracion.yaml`, `pruebas/integracion.sh` | Las pruebas de integración contra el PostGIS del sistema levantado | I2 |
+| `INSTALACION.md` | La guía de instalación: lo que lee quien instala sin los practicantes al lado | EJ-N6.11 |
+| `THIRD-PARTY-NOTICES.md` | Los avisos de terceros de lo que este sistema usa y entrega | Todos; no cambia |
+| `SALIDA.md`, `SALIDA-I1.md`, `SALIDA-I2.md` | Las salidas de EJ-N6.11, de I1 y de I2 | Cada estado, la suya |
 
 ## Los incrementos
 
@@ -121,9 +97,63 @@ Las unidades de I0 que no tienen pieza en la tabla se leen en esta etapa, y sus 
 
 **Lo que I0 no muestra.** Nada se ejecuta contra la aplicación del caso: la primera corrida de ID-1 es la del esqueleto, en I1. Tampoco las entregas que no tienen modelo en I0 (seis filas de la tabla): el repositorio no las reemplaza.
 
+### Antes de I1 · EJ-N6.11, el sistema con Compose
+
+**Estado:** construido y corrido el 2026-12-09, en el commit `95c5fdd`; la salida es la `SALIDA.md` de esta carpeta. **Etiqueta de git:** ninguna, porque es anterior al primer incremento. Las órdenes de esta sección se corren con la carpeta en ese commit (ver «Los estados de la carpeta», arriba).
+
+**Temas.** T-N6.5.1 (`compose.yaml`), T-N6.5.2 (arranque ordenado) y T-N6.5.4 (guía de instalación), del capítulo U-N6.5 del complemento de Entorno. T-N6.5.3 (respaldo y restauración) usa este sistema en EJ-N6.12 (`Ejemplos/Complementos/Entorno/EJ-N6.12/`).
+
+#### Qué demuestra
+
+- Que con el repositorio y un archivo de claves, `docker compose up` levanta tres servicios: `db` (PostGIS), `api` y `panel`.
+- Que la base nace con sus cuentas, su esquema y las zonas y rutas de ejemplo, porque la imagen corre los guiones de `db/` la primera vez, cuando el volumen está vacío.
+- Que la API no arranca hasta que la base está **lista**, no sólo **corriendo**: `depends_on` con `condition: service_healthy` y un `healthcheck` con `pg_isready` por TCP.
+- **Falla provocada:** con `pruebas/sin-espera.yaml`, la API espera sólo a que el contenedor de la base esté corriendo, y sus primeras respuestas son errores.
+- Que las claves no están en el repositorio ni en las imágenes: llegan de un archivo fuera del clon, con `--env-file`.
+
+**Lo que se toma de otros ejemplos, por su ruta y sin copiarlo:**
+- las imágenes de la API y del panel se construyen con los Dockerfile de EJ-N6.10, desde la raíz del repositorio, sobre el código de EJ-N3.16;
+- las zonas y las rutas son el `sql/datos.sql` de EJ-N2.12, montado tal cual.
+
+#### Cómo se corre
+
+Los pasos completos, con lo que hay que tener antes, están en `INSTALACION.md`. En corto, desde esta carpeta:
+
+```bash
+cp .env.example ../../../viales.env      # fuera del clon; completar las tres claves
+docker compose --env-file ../../../viales.env build
+docker compose --env-file ../../../viales.env up -d --wait
+bash pruebas/probar.sh 8080 8081
+docker compose --env-file ../../../viales.env down          # apaga; el volumen y los datos quedan
+```
+
+#### El esquema
+
+`db/esquema.sql` sale de las migraciones de EJ-N3.16 (`Inicial` y `Bacheos`). Se vuelve a generar, desde la raíz del repositorio, con el SDK del `global.json` y la herramienta `dotnet-ef` del manifiesto:
+
+```bash
+docker run --rm -v "$PWD":/repo:ro -v "$PWD/Integracion/ID-1-Compromiso-Desde-Cero/db":/salida \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  -e "ConnectionStrings__Tramos=Host=localhost;Database=tramos;Username=tramos_duenio" \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/db/generar-esquema.sh
+```
+
+`dotnet ef` escribe el script sin conectarse a la base. La cadena de conexión va igual, sin clave, porque `AddInfrastructure` la exige al armar el contexto (`DependencyInjection.cs` de EJ-N3.16). El script es idempotente: cada migración se aplica sólo si no figura en `__EFMigrationsHistory`.
+
+#### Datos
+
+Las zonas 1 y 2 y las rutas `RN9999`, `RN9998` y `RH0001` del conjunto de ejemplo del caso de estudio, y los tramos `RN99990040` y `RN99990050`, que dan de alta las pruebas. Todos ILUSTRATIVOS, como las cuentas.
+
+#### Lo que esta parte no muestra
+
+- La identidad: la API y el panel de EJ-N3.16 no piden ingreso.
+- Que el panel lea de la API: en este paso de la cadena todavía no la llama, y por eso no depende de ella.
+- La «otra computadora»: la corrida es en el mismo equipo donde se construyeron las imágenes.
+- La geometría de los tramos (EJ-N2.10) y las cuentas de técnico y de consulta (EJ-N2.12).
+
 ### I1 · El esqueleto de punta a punta
 
-**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA.md` de esta carpeta. **Etiqueta de git:** `id1-i1`. Las imágenes de esta etapa llevan la etiqueta `i1` (`ETIQUETA_ID1=i1` en `.env.example`): `tramos-api:i1` y `tramos-panel:i1`.
+**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I1.md` de esta carpeta, que en la etiqueta se llama `SALIDA.md`. **Etiqueta de git:** `id1-i1`. Las imágenes de esta etapa llevan la etiqueta `i1` (`ETIQUETA_ID1=i1` en `.env.example`): `tramos-api:i1` y `tramos-panel:i1`.
 
 **Qué demuestra.** Que el esqueleto de la guía 1 ya corre como un sistema, antes de que exista la primera entidad:
 - las capas, cada una en su proyecto, compilan, y las pruebas que vigilan sus referencias pasan;
@@ -134,7 +164,7 @@ Las unidades de I0 que no tienen pieza en la tabla se leen en esta etapa, y sus 
 
 El código es el de EJ-N1.11, tomado por su ruta: `ID-1-Compromiso-Desde-Cero.slnx` lista sus seis proyectos y sus cuatro proyectos de pruebas, y no copia ninguno. Las imágenes se construyen con los Dockerfile de EJ-N6.10, que reciben por argumento qué paso de la cadena compilar (`EJ` y `PREFIJO`, en `compose.yaml`). La teoría está en cada tema: la regla de dependencia, en T-N1.2.1 y T-N1.6.1; la imagen y el volumen de PostGIS, en T-N6.2.2 y T-N6.2.3; los secretos fuera del repositorio, en U-N3.5.
 
-**Lo que esta etapa todavía no tiene.** Son cuatro diferencias con el esqueleto que pide el Plan (ver el terminado, abajo), y la salida las declara porque no las prueba (`SALIDA.md`, sección 3):
+**Lo que esta etapa todavía no tiene.** Son cuatro diferencias con el esqueleto que pide el Plan (ver el terminado, abajo), y la salida las declara porque no las prueba (`SALIDA-I1.md`, sección 3):
 - no hay entidad de ejemplo ni tablas: la base tiene sólo sus cuentas y PostGIS;
 - la API no usa la base: no recibe la cadena de conexión y no espera a la base;
 - no hay ingreso: ni la API ni el panel piden una cuenta;
@@ -155,14 +185,15 @@ La entidad, la API que usa la base y el panel que lee de la API llegan con el tr
 | EJ-N6.10 | Las imágenes de la API y del panel en dos etapas: el SDK compila y la imagen final lleva sólo el runtime | [`EJ-N6.10/`](../../Ejemplos/Complementos/Entorno/EJ-N6.10/) | Sus Dockerfile construyen las dos imágenes de la etapa | U-N6.4 (T-N6.4.1), que se estudia en I4 |
 | EJ-N1.8 (existente) | Contraste: las capas como carpetas de un solo proyecto, vigiladas por una prueba | Repositorio público Lab-E2E.WebBlazor, commit `1f02f40`: `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` | Se lee; no se corre | U-N1.6 |
 | EJ-N5.14 (existente) | La prueba de arquitectura de ese laboratorio: dos referencias prohibidas que compilan sin avisos y dejan la prueba en rojo | [`EJ-N5.14-Prueba-De-Arquitectura/`](../../Ejemplos/02-Pruebas/EJ-N5.14-Prueba-De-Arquitectura/) | Se lee; no se corre | T-N5.7.3 |
-| PdC-4 | Dirección de dependencias: las pruebas de las capas y la del panel en verde, y una referencia prohibida vista en rojo | `Integracion/Pruebas-De-Concepto/` | Estado: A CONSTRUIR, sobre `id1-i1` | U-N1.6; T-N5.7.3 |
-| PdC-2 | El panel pasa por la API | `Integracion/Pruebas-De-Concepto/` | Estado: A CONSTRUIR. No corre sobre `id1-i1`, porque el panel del esqueleto no llama a la API | U-N4.1; U-N3.1 |
+| PdC-4 | Dirección de dependencias: las pruebas de las capas y la del panel en verde, y tres referencias prohibidas que compilan, cada una vista en rojo | [`PdC-4-Direccion-De-Dependencias/`](../Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/) | Corre sobre EJ-N1.11, el código de la etiqueta, y suma la prueba del panel: 7 de 7 en verde con el esqueleto tal cual, rojo con cada referencia prohibida y otra vez 7 de 7 al quitarlas (su `SALIDA.md`, sección 2) | U-N1.6; T-N5.7.3 |
+| PdC-2 | El panel pasa por la API | [`PdC-2-El-Panel-Pasa-Por-La-API/`](../Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/) | Su parte 1 corre sobre EJ-N1.11: en su `bin/`, el panel lleva sólo `Tramos.Contracts.dll` y `Tramos.Panel.dll`, no tiene cliente HTTP, y sin ninguna API corriendo `GET /` responde 200 (su `SALIDA.md`, paso 1). Lo que pasa por la API se prueba en I2 | U-N4.1; U-N3.1 |
 
 Las demás unidades de I1 se estudian en esta etapa y entran al código de ID-1 con la primera entidad: U-N1.5, U-N5.2, U-N4.1 y U-N3.1, sobre la entidad de ejemplo, y U-N5.1, porque las cinco pruebas del esqueleto miran referencias y no una regla. T-N1.7.3, la ficha de un paquete, se aplica cuando la solución suma el primero que no es de la plataforma. U-N6.3, el entorno fijado, ya se ve: el `global.json` y el `Directory.Packages.props` de la raíz fijan el SDK y las versiones con que compila la solución, y las tres imágenes de base (el SDK, el runtime de ASP.NET Core y PostGIS) van con etiqueta fija.
 
-**Cómo se comprueba.** Las órdenes son las de la `SALIDA.md`, sección 5. Primero, desde la raíz del clon, compilar y correr las pruebas dentro del contenedor del SDK, con el repositorio de sólo lectura:
+**Cómo se comprueba.** Las órdenes son las de la `SALIDA-I1.md`, sección 5. Primero, desde la raíz del clon, pararse en la etiqueta, y compilar y correr las pruebas dentro del contenedor del SDK, con el repositorio de sólo lectura:
 
 ```bash
+git switch --detach id1-i1      # la carpeta como quedó en I1
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro mcr.microsoft.com/dotnet/sdk:10.0.403 \
   bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh
 ```
@@ -174,6 +205,7 @@ docker compose --env-file ../../../viales.env build --no-cache
 docker compose --env-file ../../../viales.env up -d --wait
 bash pruebas/probar.sh 8080 8081 ../../../viales.env
 docker compose --env-file ../../../viales.env down -v     # -v borra también el volumen: la próxima vez, desde cero
+git switch -                                              # de vuelta a la rama
 ```
 
 `up --wait` informa `Healthy` también para la API y el panel, pero esos servicios no tienen `healthcheck`: el único estado probado es el de la base. Por eso `probar.sh` espera hasta 30 segundos a que `/capas` conteste antes de probar.
@@ -194,17 +226,17 @@ docker compose --env-file ../../../viales.env down -v     # -v borra también el
 | Punto 2: «Su regla de negocio está implementada en la capa de aplicación, con pruebas unitarias» | No aplica: el esqueleto no tiene regla | Las 5 pruebas en verde del paso 1 miran las referencias de cada capa y la superficie de la API, no una regla |
 | Punto 4: «Fue revisada por un compañero […] e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero» | Levanta desde cero: cumple (la segunda fila). La revisión y la integración son actos del equipo, y ninguna salida las muestra | El estado integrado de esta etapa es la etiqueta `id1-i1` |
 | Punto 5: «Toda escritura que produce queda con fecha y autor» | No aplica: esta etapa no escribe nada | Se comprueba desde I4, cuando hay escrituras y una identidad |
-| Las referencias entre capas siguen la regla, con la prueba en verde | Cumple para las capas | Paso 1: 5 pruebas en verde (Domain 1, Application 1, Infrastructure 1, WebAPI 2). El panel referencia sólo `Contracts`: lo muestra `dotnet list … reference`, pero ninguna prueba lo vigila todavía. Esa prueba, y una referencia prohibida vista en rojo, son de PdC-4. Lo que impide el compilador y lo que sólo ve la prueba, con sus fallas provocadas, está en la salida de EJ-N1.11, pasos 5 a 7 |
-| El panel usa la API por HTTP | No está | El panel no tiene cliente HTTP (sección 3 de la salida). Llega en I2, y lo prueba PdC-2 |
+| Las referencias entre capas siguen la regla, con la prueba en verde | Cumple, para las capas y para el panel | Las capas: paso 1, 5 pruebas en verde (Domain 1, Application 1, Infrastructure 1, WebAPI 2). El panel: PdC-4, sobre el mismo código, suma sus dos pruebas y las ve fallar. Con el esqueleto tal cual, 7 de 7 en verde; con cada una de las tres referencias prohibidas, al menos una en rojo, aunque todas compilan; al quitarlas, 7 de 7 otra vez (pasos 1 a 5 de su salida). Lo que impide el compilador y lo que sólo ve la prueba, con sus fallas provocadas, está en la salida de EJ-N1.11, pasos 5 a 7 |
+| El panel usa la API por HTTP | No está | El panel no tiene cliente HTTP (sección 3 de la salida). La parte 1 de PdC-2 lo confirma: sin ninguna API corriendo, el panel responde `GET /` con 200. Llega en I2, y lo prueba la parte 2 de PdC-2 |
 | Además: las claves fuera del repositorio y de las imágenes | Cumple | Paso 7: las variables de las dos imágenes y del contenedor de la API no traen ninguna clave, y cada una de las tres aparece 0 veces en el historial de las imágenes. `tramos_app` entra con la suya, que está sólo en el entorno del servicio, y ve PostGIS 3.7.0 (paso 5) |
 
-**La carpeta en esta etapa.** Las secciones de arriba, desde «Qué demuestra» hasta «Lo que esta parte no muestra», describen la carpeta como la dejó EJ-N6.11, el ejemplo de U-N6.5 de la guía de Entorno. En la etiqueta `id1-i1`, I1 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `pruebas/compilar.sh`, `pruebas/probar.sh` y `SALIDA.md`. No usa `db/30-esquema.sh`, `db/esquema.sql`, `db/generar-esquema.sh` ni `pruebas/sin-espera.yaml`, que preparan y prueban un esquema que esta etapa todavía no tiene. Tampoco cambian `INSTALACION.md` ni `THIRD-PARTY-NOTICES.md`.
+**La carpeta en esta etapa.** La sección «Antes de I1» describe la carpeta como la dejó EJ-N6.11, el ejemplo de U-N6.5 de la guía de Entorno. En la etiqueta `id1-i1`, I1 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `pruebas/compilar.sh`, `pruebas/probar.sh` y su salida, que en la etiqueta se llama `SALIDA.md` y en la rama, `SALIDA-I1.md`. No usa `db/30-esquema.sh`, `db/esquema.sql`, `db/generar-esquema.sh` ni `pruebas/sin-espera.yaml`, que preparan y prueban un esquema que esta etapa todavía no tiene. Tampoco cambian `INSTALACION.md` ni `THIRD-PARTY-NOTICES.md`.
 
 **Lo que I1 no muestra.** Las cuatro diferencias de arriba, y que el sistema levante en otra computadora: la corrida fue en el mismo equipo donde se construyeron las imágenes.
 
 ### I2 · La porción A: el tramo con su superficie
 
-**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I2.md` de esta carpeta. La de I1 sigue siendo `SALIDA.md`. **Etiqueta de git:** `id1-i2`. Las imágenes de esta etapa llevan la etiqueta `i2` (`ETIQUETA_ID1=i2` en `.env.example`): `tramos-api:i2` y `tramos-panel:i2`.
+**Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I2.md` de esta carpeta. La de I1 es `SALIDA-I1.md`, y la de EJ-N6.11, `SALIDA.md`. **Etiqueta de git:** `id1-i2`. Las imágenes de esta etapa llevan la etiqueta `i2` (`ETIQUETA_ID1=i2` en `.env.example`): `tramos-api:i2` y `tramos-panel:i2`.
 
 **Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
 - la entidad `Tramo` lleva sus reglas adentro, y el alta y la modificación son casos de uso de `Application`; las dos cosas se prueban sin base;
@@ -248,9 +280,10 @@ La teoría está en cada tema: la entidad y sus reglas, en U-N1.4; el caso de us
 
 Las demás unidades de I2 se estudian en esta etapa y no suman una pieza propia. U-N4.1, lo básico de Blazor, ya está en el panel de EJ-N4.20, y sus ejemplos son los del capítulo. U-N3.2, el contrato OpenAPI, se lee con EJ-N3.6, que no es parte de la cadena (ver arriba). U-N5.3 en su parte del alta, 201 y 400: las pruebas de `WebAPI` de EJ-N4.20 levantan la API en el mismo proceso, sin red, y miran esas respuestas. En esta etapa corren en el paso 8, contra el PostGIS del sistema.
 
-**Cómo se comprueba.** Las órdenes son las de la `SALIDA-I2.md`, sección 5. Primero, desde la raíz del clon, compilar y correr las pruebas que no piden base ni API, dentro del contenedor del SDK y con el repositorio de sólo lectura:
+**Cómo se comprueba.** Las órdenes son las de la `SALIDA-I2.md`, sección 5. Primero, desde la raíz del clon, pararse en la etiqueta, y compilar y correr las pruebas que no piden base ni API, dentro del contenedor del SDK y con el repositorio de sólo lectura:
 
 ```bash
+git switch --detach id1-i2      # la carpeta como quedó en I2
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro mcr.microsoft.com/dotnet/sdk:10.0.403 \
   bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh
 ```
@@ -263,6 +296,7 @@ docker compose --env-file ../../../viales.env up -d --wait
 bash pruebas/probar.sh 8080 8081 ../../../viales.env
 docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
 docker compose --env-file ../../../viales.env down -v     # -v borra también el volumen: la próxima vez, desde cero
+git switch -                                              # de vuelta a la rama
 ```
 
 `probar.sh` escribe en la base: da de alta `RN99990040` y cambia `RN99990030`. Para repetirlo, `down -v` y otra vez `up`. Las pruebas de integración entran con la cuenta de administración, porque cada una crea y borra su propia base de pruebas en el mismo servidor; la base `tramos` del sistema no se toca. Como en I1, `up --wait` informa `Healthy` para la API y el panel, que no tienen `healthcheck`: por eso `probar.sh` espera a que la API conteste antes de probar.
@@ -295,11 +329,11 @@ Los cuatro puntos, y las condiciones que el caso suma:
 | Punto 4: «Fue revisada por un compañero […] e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero» | Levanta desde cero: cumple, en el mismo equipo donde se construyeron las imágenes. La revisión y la integración son actos del equipo | Antes, 0 contenedores y 0 volúmenes (paso 3); imágenes con `--no-cache` (paso 4); `up -d --wait` crea la red y el volumen (paso 5); `down -v` deja 0 y 0 (paso 12). El estado integrado de esta etapa es la etiqueta `id1-i2` |
 | La parte de la porción A en el compromiso: «carga inicial mínima de catálogos, zonas, rutas y tramos» | Cumple para zonas, rutas y tramos | Paso 6: la imagen corrió `50-datos.sql` una sola vez, con 2 zonas, 3 rutas, 2 + 21 tramos y 1 bacheo. El catálogo de superficie no se siembra: sus dos valores están fijos en el código y en una restricción de la base, que llega con EJ-N3.3 |
 | La base preparada desde lo versionado | Cumple | Paso 6: `20-cuentas.sh` crea los 2 roles y `30-esquema.sh` aplica el script de las migraciones como la dueña, más los 2 `GRANT` de la cuenta de la API |
-| El panel usa la API por HTTP, como cualquier cliente | Cumple | Paso 1: el panel referencia sólo `Contracts` y la biblioteca de componentes. Paso 7, secciones 6 y 7: la lista y el detalle salen de la API; con la API detenida, «No se pudo leer el tramo: el servidor no respondió.», y cuando vuelve, lee otra vez. En el sistema, el panel llama a la API por el nombre del servicio (`http://api:8080/`), dentro de la red de Compose. La misma prueba por loopback está en PdC-2 |
+| El panel usa la API por HTTP, como cualquier cliente | Cumple | Paso 1: el panel referencia sólo `Contracts` y la biblioteca de componentes. Paso 7, secciones 6 y 7: la lista y el detalle salen de la API; con la API detenida, «No se pudo leer el tramo: el servidor no respondió.», y cuando vuelve, lee otra vez. En el sistema, el panel llama a la API por el nombre del servicio (`http://api:8080/`), dentro de la red de Compose: cada contenedor tiene su propio loopback, y `localhost` dentro del panel sería el panel mismo. Lo que pide el caso es que la llamada sea por HTTP, no una dirección en particular. La misma prueba por loopback, con todo en un mismo contenedor, está en PdC-2 |
 | Las referencias entre capas siguen la regla, con la prueba en verde | Cumple para las capas | Las pruebas de referencias de `Domain`, `Application` e `Infrastructure` están entre las 138 del paso 1. Ninguna prueba vigila todavía las referencias del panel en esta etapa. La de PdC-4 corrió sobre `id1-i1`, y en I2 el panel suma la biblioteca de componentes |
 | Además: la cuenta de la API no puede más de lo que necesita | Cumple | Paso 7, sección 5: `tramos_app` tiene `INSERT` y `UPDATE` sobre `Tramos`, y no `DELETE` |
 | Además: las claves fuera del repositorio y de las imágenes | Cumple | Paso 10: cada una de las tres claves aparece 0 veces en la configuración y el historial de `tramos-api:i2` y `tramos-panel:i2` |
 
-**La carpeta en esta etapa.** En la etiqueta `id1-i2`, I2 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `db/30-esquema.sh`, `db/esquema.sql`, `imagenes/api/` e `imagenes/panel/`, `pruebas/compilar.sh`, `pruebas/probar.sh`, `pruebas/integracion.yaml`, `pruebas/integracion.sh` y `SALIDA-I2.md`. No usa `db/generar-esquema.sh`, porque el esquema no cambió desde EJ-N3.16, ni `pruebas/sin-espera.yaml`, la falla provocada del arranque ordenado, que esta corrida no repitió. La parte de arriba de este archivo, desde «Qué demuestra» hasta «Lo que esta parte no muestra», describe la carpeta como la dejó EJ-N6.11. Las tres diferencias con I2 son estas: aquel código es el de EJ-N3.16, que en I2 es el de EJ-N4.20; aquellas imágenes salen de los Dockerfile de EJ-N6.10, que en I2 son los de `imagenes/`; y aquellos datos son el `sql/datos.sql` de EJ-N2.12, que en I2 es el `sembrar.sql` de EJ-N4.20. `INSTALACION.md` y `THIRD-PARTY-NOTICES.md` no cambian en esta etapa.
+**La carpeta en esta etapa.** En la etiqueta `id1-i2`, I2 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `db/30-esquema.sh`, `db/esquema.sql`, `imagenes/api/` e `imagenes/panel/`, `pruebas/compilar.sh`, `pruebas/probar.sh`, `pruebas/integracion.yaml`, `pruebas/integracion.sh` y `SALIDA-I2.md`. No usa `db/generar-esquema.sh`, porque el esquema no cambió desde EJ-N3.16, ni `pruebas/sin-espera.yaml`, la falla provocada del arranque ordenado, que esta corrida no repitió. La sección «Antes de I1» describe la carpeta como la dejó EJ-N6.11. Las tres diferencias con I2 son estas: aquel código es el de EJ-N3.16, que en I2 es el de EJ-N4.20; aquellas imágenes salen de los Dockerfile de EJ-N6.10, que en I2 son los de `imagenes/`; y aquellos datos son el `sql/datos.sql` de EJ-N2.12, que en I2 es el `sembrar.sql` de EJ-N4.20. `INSTALACION.md` y `THIRD-PARTY-NOTICES.md` no cambian en esta etapa.
 
 **Lo que I2 no muestra.** Las cinco diferencias de arriba. Tampoco muestra las escrituras hechas desde la pantalla contra esta API: `curl` ve el HTML que manda el panel, pero no maneja sus formularios. El alta y la modificación desde el panel están probadas en las 54 pruebas del panel, contra una API falsa (paso 1), y contra la API de verdad en la salida de EJ-N4.20, no en esta. No se abrió ningún navegador. Y el sistema no se levantó en otra computadora: eso es de I5.

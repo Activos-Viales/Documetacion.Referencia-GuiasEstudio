@@ -1,0 +1,45 @@
+# PdC-2 · El panel pasa por la API. La base y el contenedor del SDK, en la misma red: dentro del SDK, «localhost» es
+# el mismo equipo para la base, la API y el panel, así que el panel llama a la API por loopback (127.0.0.1).
+# Desde esta carpeta, con las claves en un archivo FUERA del repositorio (POSTGRES_PASSWORD y UID_GID):
+#   docker compose --env-file ../../../../pdc2.env up -d --wait db
+#   docker compose --env-file ../../../../pdc2.env run --rm pruebas
+#   docker compose --env-file ../../../../pdc2.env down -v
+# El repositorio entra de sólo lectura: probar.sh copia a /tmp lo que usa y compila ahí.
+
+name: guias-pdc2
+
+services:
+  db:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+    volumes:
+      - datos:/var/lib/postgresql          # con PostgreSQL 18, nunca en /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    # Sin «ports»: nada se publica en el equipo.
+
+  pruebas:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    network_mode: service:db               # la red de la base: localhost:5432 es la base
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "${UID_GID:-1000:1000}"
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+    volumes:
+      - ../../..:/repo:ro                  # la raíz del repositorio, de sólo lectura
+    working_dir: /repo
+    command: ["bash", "/repo/Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/pruebas/probar.sh"]
+
+volumes:
+  datos:

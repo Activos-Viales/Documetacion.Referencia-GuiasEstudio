@@ -6,6 +6,7 @@
 !global.json
 !Directory.Packages.props
 !Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/
+!Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/
 # Lo compilado en la máquina de quien construye no entra: se compila adentro.
 **/bin/
 **/obj/
