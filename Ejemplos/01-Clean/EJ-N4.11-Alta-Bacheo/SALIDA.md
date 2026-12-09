@@ -23,6 +23,7 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 - **Dónde:** sobre una copia del repo dentro del contenedor; el repo se montó en sólo lectura y de ahí salen los `cp` que deshacen cada falla provocada. El último paso compara la copia con el original: quedaron iguales.
 - **Las bases:** `tramos` es la de la aplicación (la API que usa el panel); las pruebas con base usan `tramos_pruebas` y `tramos_pruebas_api`, que cada prueba borra, migra y siembra.
 - **Loopback:** la API escucha en `http://127.0.0.1:5080` y el panel en `http://127.0.0.1:5081`, los dos dentro del mismo contenedor. Las pruebas de la categoría `Api` dibujan el formulario con bUnit y lo hacen hablar con esa API de verdad.
+- **Segunda corrida (paso 14):** 2026-12-09, de 10:20:15 a 10:21:33 (13:20:15 a 13:21:33 UTC), con las mismas imágenes; la de PostGIS es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (PostgreSQL 18.7). Cambió el formulario (el aviso después de limpiar el almacén y la región viva del aviso general, siempre dibujada) y la lista (la región viva del acuse); las pruebas del formulario y de la lista se ajustaron y se sumó una. Los pasos 1 a 13 son de la primera corrida, con el código de antes: sus diffs y números de línea son los de entonces. Las 3 pruebas de la categoría `Api` (paso 8) no se volvieron a correr: sólo cambió en ellas el selector del aviso (`[data-aviso]`).
 - **Sin navegador:** lo que se ve es el HTML que manda el panel (`curl`) y el que dibuja bUnit.
 
 ## Resultado, paso por paso
@@ -42,6 +43,7 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 | 11 | **Falla provocada 1:** el dominio sin las dos reglas de precisión del área | **1** | la API responde **201** con un área de 1.234 y **500** con 100000; las otras 5 pruebas siguen en verde |
 | 12 | **Falla provocada 2:** el rechazo con dato mostrado como mensaje general | **1** | fallan las dos pruebas del rechazo: ningún mensaje queda al lado de su campo |
 | 13 | Estado final, sin la categoría `Api` | 0 | 178 en verde (52, 17, 34, 30 y 45); la copia, igual al original |
+| 14 | **Segunda corrida:** el aviso a la pantalla y las regiones vivas, con una prueba nueva y tres fallas provocadas | 0 | 179 en verde sin la categoría `Api` (52, 17, 34, 30 y 46); la prueba nueva pasa también sin el aviso (A y B); con el formulario y la lista de antes fallan 4 de las 11 (C) |
 
 ## Lo que sirve a quien escribe
 
@@ -52,6 +54,9 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 - **El acuse sale de la lista del servidor** (paso 10): `/bacheos?nuevo=<id>` muestra «Bacheo guardado en el tramo RN99990020, progresiva 3,25 km.» porque ese Id está en la lista que devolvió la API; con un Id que no está (paso 4, `ListaDeBacheosTests`), no hay acuse.
 - **La API de mentira de las pruebas sin servidor responde en la misma dirección** (`127.0.0.1:5080`): el registro del panel en el paso 4 muestra esa dirección, pero el manejador es el de la prueba.
 - **Una espera en las pruebas de bUnit con NUnit 4.** `WaitForAssertion` deja la prueba en rojo aunque el último intento pase, porque NUnit 4 anota cada `Assert.That` fallido aunque se lo atrape. Las pruebas esperan con `WaitForState` y afirman después (`Espera.cs`). Las corridas anteriores a este cambio no están en esta salida.
+
+- **El aviso después de limpiar el almacén no se ve en esta prueba** (paso 14, A y B): Microsoft pide llamar a `NotifyValidationStateChanged` después de limpiar, y el formulario ahora lo hace; pero la prueba nueva (el 422 al lado de la progresiva, y se cambia la progresiva) pasa igual sin esa línea, y aun sin `DataAnnotationsValidator`: el mensaje se va de la pantalla. La prueba no distingue el formulario con la línea del formulario sin ella. Por qué se vuelve a dibujar sin el aviso no se midió (SIN VERIFICAR).
+- **La región viva está antes del aviso** (paso 14): el contenedor con `role="alert"` está en el formulario desde el principio, vacío, y el de `role="status"` en la lista, vacío cuando no hay acuse. Con los archivos de antes (C), las pruebas que lo miran fallan.
 
 ## Salida completa
 
@@ -680,3 +685,127 @@ Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration:
 $ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo .
 [rc=0]
 ```
+
+### 14. Segunda corrida: el aviso a la pantalla y las regiones vivas
+
+Sobre una copia de la carpeta (el repo montado en sólo lectura). Del registro del anfitrión de pruebas se quitaron las líneas repetidas (las llaves de protección de datos, el arranque, las trazas de la API caída y las de `HttpClient`). La salida detallada del primer `dotnet test` va recortada a sus últimas 80 líneas: las 11 pruebas son las 7 del formulario (con la nueva) y las 4 de la lista. En C, el filtro deja ver qué pruebas fallan, no sus mensajes.
+
+````text
+2026-12-09T13:20:15+00:00
+### EJ-N4.11. El aviso a la pantalla y las regiones vivas
+$ dotnet build EJ-N4.11-Alta-Bacheo.slnx 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:20.23
+[rc=0]
+
+$ dotnet test tests/EJ-N4.11.Tramos.Panel.Tests/EJ-N4.11.Tramos.Panel.Tests.csproj --no-build --filter 'Category!=Api&(FullyQualifiedName~FormularioDeBacheoTests|FullyQualifiedName~ListaDeBacheosTests)' --logger "console;verbosity=detailed" 2>&1 | grep -vE '^\s*$|Microsoft.Hosting|Content root|Hosting environment|info: |warn: ' | tail -n 80
+GET /bacheos?nuevo=0b1c2d3e-0000-4000-8000-000000000325
+  el panel pidió: GET /api/bacheos
+  No se pudo leer la lista: el servidor no respondió. Reintentar
+GET /bacheos
+  el panel pidió: GET /api/bacheos
+  Todavía no hay bacheos cargados. Registre el primero con «Nuevo bacheo».
+  Passed Con_un_id_que_no_esta_no_hay_acuse [260 ms]
+ GET /bacheos?nuevo=00000000-0000-0000-0000-000000000000
+   el panel pidió: GET /api/bacheos
+   TramoProgresivaÁreaEstado                 RN99990020                             3,25 km                             1,80 m²                             Detectado
+  Passed Si_la_API_no_responde_lo_dice_y_no_muestra_una_lista_vacia [205 ms]
+ GET /bacheos?nuevo=0b1c2d3e-0000-4000-8000-000000000325
+   el panel pidió: GET /api/bacheos
+   No se pudo leer la lista: el servidor no respondió. Reintentar
+  Passed Sin_bacheos_el_vacio_dice_que_todavia_no_hay [109 ms]
+ GET /bacheos
+   el panel pidió: GET /api/bacheos
+   Todavía no hay bacheos cargados. Registre el primero con «Nuevo bacheo».
+Test Run Successful.
+Total tests: 11
+     Passed: 11
+ Total time: 2.9638 Seconds
+[rc=0]
+
+#### Falla provocada A: sin la línea del aviso (el validador de anotaciones sigue)
+$ diff -u /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor
+--- /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor	2026-12-09 13:02:16.066356049 +0000
++++ src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor	2026-12-09 13:20:39.833588519 +0000
+@@ -74,7 +74,6 @@
+         contexto.OnFieldChanged += (_, e) =>
+         {
+             delServidor.Clear(e.FieldIdentifier);
+-            contexto.NotifyValidationStateChanged();
+         };
+     }
+ 
+[rc=1]
+
+$ dotnet test tests/EJ-N4.11.Tramos.Panel.Tests/EJ-N4.11.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~El_mensaje_del_servidor_se_borra' --logger "console;verbosity=detailed" 2>&1 | grep -E 'después|Passed|Failed|Total|Expected|But was|Assert' | tail -n 20
+después del 422: El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.
+después de cambiar la progresiva: []
+  Passed El_mensaje_del_servidor_se_borra_cuando_se_cambia_su_campo [604 ms]
+ después del 422: El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.
+ después de cambiar la progresiva: []
+Total tests: 1
+     Passed: 1
+ Total time: 1.4998 Seconds
+[rc=0]
+
+#### Falla provocada B: sin la línea del aviso y sin DataAnnotationsValidator
+$ diff -u /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor
+--- /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor	2026-12-09 13:02:16.066356049 +0000
++++ src/EJ-N4.11.Tramos.Panel/Components/Formularios/FormularioDeBacheo.razor	2026-12-09 13:20:45.105796320 +0000
+@@ -6,7 +6,6 @@
+    del otro lado de la API, y lo que responde se muestra al lado del campo que nombra. *@
+ <EditForm EditContext="contexto" OnValidSubmit="GuardarAsync" class="form panel">
+     @* El formulario sólo anticipa que no falte nada. Las reglas del bacheo las decide el centro, del otro lado de la API. *@
+-    <DataAnnotationsValidator />
+ 
+     <div class="form__row">
+         <label class="form__label" for="tramo">Tramo</label>
+@@ -74,7 +73,6 @@
+         contexto.OnFieldChanged += (_, e) =>
+         {
+             delServidor.Clear(e.FieldIdentifier);
+-            contexto.NotifyValidationStateChanged();
+         };
+     }
+ 
+[rc=1]
+
+$ dotnet test tests/EJ-N4.11.Tramos.Panel.Tests/EJ-N4.11.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~El_mensaje_del_servidor_se_borra' --logger "console;verbosity=detailed" 2>&1 | grep -E 'después|Passed|Failed|Total|Expected|But was|Assert' | tail -n 20
+después del 422: El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.
+después de cambiar la progresiva: []
+  Passed El_mensaje_del_servidor_se_borra_cuando_se_cambia_su_campo [697 ms]
+ después del 422: El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.
+ después de cambiar la progresiva: []
+Total tests: 1
+     Passed: 1
+ Total time: 1.5589 Seconds
+[rc=0]
+
+#### Falla provocada C: el formulario y la lista como estaban antes (HEAD), con las pruebas nuevas
+$ dotnet test tests/EJ-N4.11.Tramos.Panel.Tests/EJ-N4.11.Tramos.Panel.Tests.csproj --filter 'Category!=Api&(FullyQualifiedName~FormularioDeBacheoTests|FullyQualifiedName~ListaDeBacheosTests)' 2>&1 | grep -E '^\s+(Failed|Passed) |región viva|Expected|But was|Total|Failed!|Passed!' | tail -n 30
+  Failed Si_la_API_no_responde_no_hay_acuse_y_lo_escrito_queda [10 s]
+  Expected: property Count equal to 1
+  But was:  0
+  Failed Un_422_del_centro_va_al_campo_que_nombra_y_lo_escrito_queda [12 ms]
+  Failed Con_el_id_que_esta_en_la_lista_hay_acuse [411 ms]
+  Failed Con_un_id_que_no_esta_no_hay_acuse [116 ms]
+Failed!  - Failed:     4, Passed:     7, Skipped:     0, Total:    11, Duration: 11 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+#### Estado final, sin la categoría Api
+$ dotnet test EJ-N4.11-Alta-Bacheo.slnx --filter 'Category!=Api' 2>&1 | grep -E 'Passed!|Failed!|error' | tail -n 10
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 48 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 66 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 7 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 9 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    46, Skipped:     0, Total:    46, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+$ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo . && echo iguales
+iguales
+[rc=0]
+
+2026-12-09T13:21:33+00:00
+````

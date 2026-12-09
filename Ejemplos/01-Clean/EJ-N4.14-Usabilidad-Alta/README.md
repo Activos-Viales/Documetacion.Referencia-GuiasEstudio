@@ -18,7 +18,7 @@
 
 | Clase | Qué comprueba |
 | --- | --- |
-| `Panel.Tests/Accesibilidad/AccesibilidadDelAltaTests` | Sin API. A11Y-ALTA-1: ningún manejador del puntero fuera de un control nativo, ningún `tabindex` negativo y cada campo con su etiqueta, en el formulario vacío, después de un rechazo, después del alta y en la barra con el menú abierto; el fondo que cierra el menú tiene su equivalente de teclado. A11Y-ALTA-2: cada 422 y el 400 dejan su campo con `aria-invalid="true"` y un `aria-describedby` que lleva al texto del error; al corregir, la marca se va |
+| `Panel.Tests/Accesibilidad/AccesibilidadDelAltaTests` | Sin API. A11Y-ALTA-1: ningún manejador del puntero fuera de un control nativo, ningún control con `tabindex` negativo y cada campo con su etiqueta, en el formulario vacío, después de un rechazo, después del alta y en la barra con el menú abierto; el fondo que cierra el menú tiene su equivalente de teclado. A11Y-ALTA-2: cada 422 y el 400 dejan su campo con `aria-invalid="true"` (y ningún otro), un `aria-describedby` que lleva al texto del error y el aviso con `role="alert"`; al corregir, la marca se va |
 | `Panel.Tests/Accesibilidad/AccesibilidadContraLaApiTests` | A11Y-ALTA-2 con la API corriendo aparte (`Api__TramosPruebas`): la ruta que no existe, la progresiva fuera del diccionario, el destino igual al origen y la superficie que falta. Sólo rechazos: no escriben nada. Categoría `Base` |
 
 **Cómo se corre** (desde esta carpeta). Sin base ni API:

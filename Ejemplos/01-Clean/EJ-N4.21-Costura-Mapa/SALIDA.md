@@ -1,6 +1,6 @@
 # EJ-N4.21 · Salida
 
-La costura del mapa: un proyecto TypeScript (`mapa-tramo/`) que emite el bundle con Leaflet (`dist/mapa.js`) y la capa de interop (`dist/main.js`); una biblioteca Razor (`Tramos.Mapa`) que es su único generador y los sirve en `_content/Tramos.Mapa/`; el componente `MapaTramo`, y los dos anfitriones: el HTML, con un doble de la referencia .NET, y el panel Blazor. Todo lo de abajo salió de una corrida; lo que no se pudo correr está en el último apartado, SIN VERIFICAR.
+La costura del mapa: un proyecto TypeScript (`mapa-tramo/`) que emite el bundle con Leaflet (`dist/mapa.js`) y la capa de interop (`dist/main.js`); una biblioteca Razor (`Tramos.Mapa`) que es su único generador y los sirve en `_content/Tramos.Mapa/`; el componente `MapaTramo`, y los dos anfitriones: el HTML, con un doble de la referencia .NET, y el panel Blazor. Todo lo de abajo salió de una corrida. El apartado 11 es una segunda corrida: el fixture con un tramo sin código y el viaje en un navegador. Lo que no se pudo correr está en el apartado 10, SIN VERIFICAR.
 
 ## Qué se corrió
 
@@ -87,6 +87,8 @@ dist/mapa.js:export {
 ```
 
 ## 2. La batería: `npm test`
+
+Esta es la batería con el fixture de un solo tramo. Con el tramo sin código que se sumó después, la prueba 4 cuenta dos líneas y la batería vuelve a dar 7 de 7 (apartado 11).
 
 Corre con `node --test`, sin navegador y sin .NET. Las pruebas 4 a 7 usan el núcleo del mapa (`tramos.ts`) con un doble del dibujo, porque Leaflet necesita un navegador; las 1 a 3 prueban el **artefacto** `dist/main.js`: la batería lo copia a una carpeta temporal junto a un `mapa.js` doble y le pasa un doble de la referencia .NET. La segunda prueba deja en `build/llamada-hacia-dotnet.json` lo que `main.js` le mandaría a .NET; la prueba del viaje (apartado 6) lo despacha a la biblioteca. La línea «El acuse no llegó a .NET» es la tercera prueba: el doble rechaza la llamada y `main.js` la atrapa y la deja en la consola.
 
@@ -272,6 +274,8 @@ $ dotnet build src/EJ-N4.21.Tramos.Mapa -nologo -v:d | grep -E 'target "(Constru
 ```
 
 ## 6. Las pruebas .NET: el lado .NET de la costura
+
+Con un solo tramo en el fixture. Con el tramo sin código, la vista que sale de C# lleva `"codigo":null` y sigue siendo igual a la del fixture; las seis pasan (apartado 11).
 
 `NavegadorDePrueba` hereda del `JSRuntime` real de .NET: las llamadas de C# a JavaScript pasan por la misma serialización que en el panel (la referencia .NET viaja como `{"__dotNetObject":1}`, el elemento como `{"__internalId":…}`) y la vuelta entra por el mismo despachador (`DotNetDispatcher`). Lo que falta es el JavaScript: el doble anota cada llamada (las líneas `JS ←`) y contesta. Las seis pruebas: el import va después del primer render y una sola vez; la vista que sale de .NET es, campo por campo, la del fixture que consume la batería; **el viaje**: la llamada que `main.js` hizo en la batería (`TramoActivado` con el acuse) llega al `EventCallback`; un acuse con otra versión del contrato no llega; al descartar, se destruye el mapa, se libera el módulo y JavaScript ya no puede llamar a la referencia; con el circuito cerrado, descartar no rompe. La salida detallada imprime cada mensaje dos veces (al correr y por prueba): va completa.
 
@@ -807,7 +811,7 @@ Dónde quedó cada falla, según los tres instrumentos que se corrieron:
 
 | Falla | Batería (`npm test`) | Anfitrión HTML | Pruebas .NET / panel | Dónde está |
 | --- | --- | --- | --- | --- |
-| F1, callback distinto | pasa | no corrido (navegador) | la del viaje falla: «does not contain a public invokable method with [JSInvokableAttribute("AlActivarTramo")]» | la costura: el literal de un lado |
+| F1, callback distinto | pasa | no corrido; por el código del doble (`anfitrion.js`), que anota cualquier nombre de método, ahí no se vería | la del viaje falla: «does not contain a public invokable method with [JSInvokableAttribute("AlActivarTramo")]» | la costura: el literal de un lado |
 | F2, artefacto sin target | pasa | — | pruebas verdes; publicado desde limpio: 404 en `_content/Tramos.Mapa/js/main.js` | el registro de estáticos de la biblioteca |
 | F3, import en `OnInitializedAsync` | pasa | — | panel: 500 en el prerender, `InvalidOperationException` | el ciclo de vida del componente |
 | F4, Node distinto | `npm ci` no arranca: `EBADENGINE` | — | — | la cadena de construcción |
@@ -815,6 +819,264 @@ Dónde quedó cada falla, según los tres instrumentos que se corrieron:
 
 ## 10. SIN VERIFICAR
 
-- **El clic en el navegador.** Ninguna de las dos imágenes trae navegador. No se vio a Leaflet dibujar la línea ni el viaje completo (clic → `main.js` → circuito SignalR → `EventCallback` → `#acuse` y `#viaje` en la página), ni el anfitrión HTML abierto. Lo que sí corrió: cada mitad por separado (apartados 2 y 6), con la llamada de una mitad despachada en la otra.
+- **El clic en el navegador:** ya corrió (apartado 11). Queda sin ver en un navegador la falla F1: el rechazo de .NET y el aviso «El acuse no llegó a .NET» en la consola, que mide la batería con un doble.
 - **Un solo comando con Node y el SDK juntos.** `dotnet build` con Node instalado debería correr `npm ci` y `npm run build` desde un clon limpio; acá se corrió cada parte en su contenedor (apartados 1 y 5). El target que llama a npm sólo se vio cortarse sin Node (apartado 4).
 - **El fin de soporte de Node 22:** no se midió.
+- **Otros navegadores:** el viaje corrió en Chromium; Firefox y WebKit, que trae la misma imagen, no.
+
+## 11. El tramo sin código y el viaje en un navegador
+
+Una segunda corrida, el 2026-12-09 de 10:22 a 10:38 (hora de Argentina; 13:22:37 a 13:37:49 UTC, como la muestran los contenedores).
+
+**Qué cambió en el ejemplo antes de correr.** El fixture suma un segundo tramo, ILUSTRATIVO, que llegó sin código (`"codigo": null`), con su propia línea. La misma vista está en C#, en `ProyectoDelBundle.VistaDelFixture()` (las pruebas .NET) y en la página `/mapa` del panel. La prueba 4 de la batería cuenta ahora dos líneas. Y `navegador/viaje.cjs` es el guion del viaje: abre los dos anfitriones en Chromium, toca cada línea donde el navegador la dibujó y lee lo que llegó del otro lado. También mira los mensajes del circuito (el WebSocket de Blazor) que llevan la referencia al elemento o la llamada a .NET.
+
+**Cómo se abren los contenedores** (desde la raíz del repo). Primero Node, después el SDK, que deja el panel escuchando, y el navegador en la red del panel, así que ve el panel y el anfitrión HTML en `localhost`:
+
+```bash
+# Node: la batería (Node v22.23.5, como arriba)
+docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/mapa-tramo \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a sh
+
+# .NET: las pruebas y, al final, el panel en primer plano (http://localhost:5261)
+docker run --rm -it --name ej-n4-21-panel -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
+
+# El navegador: la imagen oficial de Playwright, con Chromium, Firefox y WebKit, y Node v24.18.1
+docker run --rm -it --network container:ej-n4-21-panel --cpus 2 \
+  -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp mcr.microsoft.com/playwright:v1.62.1-noble bash
+```
+
+La imagen de Playwright trae los navegadores pero no el paquete de npm: `playwright-core` 1.62.1, la versión de la imagen, se instala en `/tmp/pw`, fuera del ejemplo, y el guion lo encuentra con `NODE_PATH`. El anfitrión HTML lo sirve `servir.mjs` con el Node de esa imagen: no tiene dependencias. Al terminar, el panel se paró con `docker stop` (`SIGTERM`).
+
+**Resultado.**
+
+| Qué | Resultado |
+| --- | --- |
+| La batería, con dos tramos | 7 de 7 |
+| Las pruebas .NET | 6 de 6. La vista que sale de C# trae el segundo tramo con `"codigo":null`, igual al fixture |
+| El anfitrión HTML en Chromium 151 | Leaflet dibuja las dos líneas. Tocarlas deja en la página las dos llamadas que recibiría .NET: `TramoActivado` con `"codigo":"RN99990040"` y con `"codigo":null` (`capturas/1-anfitrion-html.png`) |
+| El panel en Chromium 151 | Antes del circuito, la página prerenderizada dice «Todavía no tocaste ningún tramo.». Con el circuito arriba, Leaflet monta sobre el `div.mapa-tramo` y dibuja las dos líneas. El primer clic deja «Llegó el acuse: tocaste el tramo RN99990040.»; el segundo, «Llegó el acuse: tocaste el tramo (sin código).», y `#viaje` muestra la vista y el acuse con `"codigo": null` (`capturas/2-panel-mapa.png`) |
+| Lo que viaja por el circuito | De .NET al navegador, `montar` y `render` llevan el elemento como `{"__internalId":"…"}` y la referencia como `{"__dotNetObject":2}`. Del navegador a .NET, `BeginInvokeDotNetFromJS` con `TramoActivado` y el acuse. Es la forma que imita el doble de las pruebas .NET (apartado 6) |
+| La consola del navegador | Sólo las dos líneas de Blazor al conectar el WebSocket; ningún «El acuse no llegó a .NET» ni ningún error |
+
+Los mensajes del circuito son binarios (el protocolo de Blazor Server sobre SignalR): el guion muestra el tramo de texto que rodea al nombre buscado y cambia por `·` los bytes que no son texto.
+
+**La salida, tal cual.** Cada orden empieza con `$` y termina con `[rc=…]`; la primera y la última línea de cada contenedor son su hora de inicio y de fin (la batería, de 13:22:37 a 13:22:41 UTC; la imagen de Node no imprime la zona). En el contenedor del SDK, la orden que levanta el panel no lleva `[rc=…]`: quedó en primer plano hasta el `docker stop`.
+
+```text
+2026-12-09T13:22:37
+$ node --version && npm --version
+v22.23.5
+10.9.9
+[rc=0]
+
+$ npm ci --no-fund --no-audit 2>&1 | tail -n 3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[rc=0]
+
+$ npm run build 2>&1 | tail -n 8
+
+  dist/main.js  408b 
+
+⚡ Done in 1ms
+
+  dist/leaflet.css  12.7kb
+
+⚡ Done in 3ms
+[rc=0]
+
+$ npm test 2>&1 | grep -E "^# (Subtest|tests|pass|fail)|^not ok|^ok"
+# Subtest: dist/main.js no lleva el bundle adentro: importa ./mapa.js una vez y no nombra a Leaflet
+ok 1 - dist/main.js no lleva el bundle adentro: importa ./mapa.js una vez y no nombra a Leaflet
+# Subtest: al tocar el tramo, main.js llama a .NET con un método y el acuse
+ok 2 - al tocar el tramo, main.js llama a .NET con un método y el acuse
+# Subtest: si .NET rechaza la llamada, main.js la atrapa: no queda una promesa rechazada suelta
+ok 3 - si .NET rechaza la llamada, main.js la atrapa: no queda una promesa rechazada suelta
+# Subtest: la vista del fixture, al tocar su tramo, da el acuse del fixture
+ok 4 - la vista del fixture, al tocar su tramo, da el acuse del fixture
+# Subtest: un tramo que la vista no trae da un acuse con codigo null
+ok 5 - un tramo que la vista no trae da un acuse con codigo null
+# Subtest: una vista con otra versión del contrato no se dibuja
+ok 6 - una vista con otra versión del contrato no se dibuja
+# Subtest: montar y destruir 100 veces no deja lienzos vivos; montar dos veces deja uno
+ok 7 - montar y destruir 100 veces no deja lienzos vivos; montar dos veces deja uno
+# tests 7
+# pass 7
+# fail 0
+[rc=0]
+
+$ cat build/llamada-hacia-dotnet.json; echo
+{
+  "metodo": "TramoActivado",
+  "argsJson": "[{\"tipo\":\"tramo-activado\",\"version\":1,\"id\":\"6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31\",\"codigo\":\"RN99990040\",\"momento\":\"2026-12-09T13:22:41.302Z\"}]"
+}
+
+[rc=0]
+
+2026-12-09T13:22:41
+```
+
+```text
+2026-12-09T13:31:05+00:00
+$ dotnet --version
+10.0.403
+[rc=0]
+
+$ dotnet build EJ-N4.21-Costura-Mapa.slnx -nologo 2>&1 | tail -n 5
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.32
+[rc=0]
+
+$ dotnet test EJ-N4.21-Costura-Mapa.slnx --no-build --logger "console;verbosity=normal" 2>&1 | grep -E "^\s+(Passed|Failed) |vista enviada|EventCallback recibió|^(Passed|Failed)!"
+  EventCallback recibió: AcuseDeActivacion { Tipo = tramo-activado, Version = 1, Id = 6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31, Codigo = RN99990040, Momento = 2026-12-09T13:22:41.302Z }
+  vista enviada: {"tramos":[{"id":"6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31","codigo":"RN99990040","puntos":[{"latitud":-38.9516,"longitud":-68.0591},{"latitud":-38.9475,"longitud":-68.042},{"latitud":-38.9433,"longitud":-68.0287}]},{"id":"b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07","codigo":null,"puntos":[{"latitud":-38.9601,"longitud":-68.0552},{"latitud":-38.9574,"longitud":-68.0405},{"latitud":-38.9549,"longitud":-68.0302}]}],"version":1}
+  Passed Al_descartar_destruye_el_mapa_libera_el_modulo_y_suelta_la_referencia [365 ms]
+  Passed Con_el_circuito_cerrado_descartar_no_rompe_y_suelta_la_referencia [10 ms]
+  Passed El_viaje_lo_que_main_js_manda_llega_al_EventCallback [45 ms]
+  Passed Importa_main_js_de_la_biblioteca_despues_del_primer_render_y_una_sola_vez [7 ms]
+  Passed La_vista_que_sale_de_NET_es_la_del_fixture [3 ms]
+  Passed Un_acuse_con_otra_version_del_contrato_no_llega [11 ms]
+[rc=0]
+
+2026-12-09T13:31:22+00:00
+$ dotnet run --project src/EJ-N4.21.Tramos.Panel --no-build --launch-profile http
+Using launch settings from src/EJ-N4.21.Tramos.Panel/Properties/launchSettings.json...
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {b0f91a6c-2640-4c32-8f5d-041a27c14be5} may be persisted to storage in unencrypted form.
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:5261'.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5261
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /repo/Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/src/EJ-N4.21.Tramos.Panel
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+```
+
+```text
+2026-12-09T13:37:38+00:00
+$ node --version
+v24.18.1
+[rc=0]
+
+$ ls /ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+ffmpeg-1011
+firefox-1538
+webkit-2336
+[rc=0]
+
+$ npm install --prefix /tmp/pw --no-save --no-fund --no-audit playwright-core@1.62.1 2>&1 | tail -n 2
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[rc=0]
+
+$ cd mapa-tramo && (node anfitrion-html/servir.mjs > /tmp/anfitrion.log 2>&1 &) && sleep 1 && cat /tmp/anfitrion.log
+Anfitrión HTML en http://localhost:8080/anfitrion-html/
+[rc=0]
+
+$ NODE_PATH=/tmp/pw/node_modules node navegador/viaje.cjs
+Chromium 151.0.7922.34
+== El anfitrión HTML: http://localhost:8080/anfitrion-html/
+  la página respondió 200
+  Leaflet dibujó 2 líneas en #mapa
+  clic en la línea 1, en (502, 195): el medio del trazo
+  clic en la línea 2, en (515, 343): el medio del trazo
+  lo que anotó el doble de la referencia .NET (#recibido):
+    TramoActivado [{"tipo":"tramo-activado","version":1,"id":"6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31","codigo":"RN99990040","momento":"2026-12-09T13:37:44.495Z"}]
+    TramoActivado [{"tipo":"tramo-activado","version":1,"id":"b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07","codigo":null,"momento":"2026-12-09T13:37:44.531Z"}]
+  captura: capturas/1-anfitrion-html.png
+== El panel (Blazor, Interactive Server): http://localhost:5261/mapa
+  la página respondió 200
+  antes del circuito, #acuse dice: «Todavía no tocaste ningún tramo.»
+  [consola del navegador, panel] info: [2026-12-09T13:37:45.242Z] Information: Normalizing '_blazor' to 'http://localhost:5261/_blazor'.
+  [consola del navegador, panel] info: [2026-12-09T13:37:45.412Z] Information: WebSocket connected to ws://localhost:5261/_blazor?id=lLG0pLRGvs7KgRmB9WeIAQ.
+  Leaflet dibujó 2 líneas; el contenedor quedó con class="mapa-tramo leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+  clic en la línea 1, en (502, 218): el medio del trazo
+  #acuse: «Llegó el acuse: tocaste el tramo RN99990040.»
+  clic en la línea 2, en (515, 366): el medio del trazo
+  #acuse: «Llegó el acuse: tocaste el tramo (sin código).»
+  #viaje, después del segundo clic:
+    {
+      "vista": {
+        "tramos": [
+          {
+            "id": "6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31",
+            "codigo": "RN99990040",
+            "puntos": [
+              {
+                "latitud": -38.9516,
+                "longitud": -68.0591
+              },
+              {
+                "latitud": -38.9475,
+                "longitud": -68.042
+              },
+              {
+                "latitud": -38.9433,
+                "longitud": -68.0287
+              }
+            ]
+          },
+          {
+            "id": "b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07",
+            "codigo": null,
+            "puntos": [
+              {
+                "latitud": -38.9601,
+                "longitud": -68.0552
+              },
+              {
+                "latitud": -38.9574,
+                "longitud": -68.0405
+              },
+              {
+                "latitud": -38.9549,
+                "longitud": -68.0302
+              }
+            ]
+          }
+        ],
+        "version": 1
+      },
+      "acuse": {
+        "tipo": "tramo-activado",
+        "version": 1,
+        "id": "b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07",
+        "codigo": null,
+        "momento": "2026-12-09T13:37:45.873Z"
+      }
+    }
+  los mensajes del circuito que llevan la referencia al elemento o la llamada a .NET:
+    servidor → navegador [__internalId] …r·····JS.BeginInvokeJS···montar·N[{"__internalId":"b30c8fad-2ada-4697-9590-2177337c7fc6"},{"__dotNetObject":2}]····…
+    servidor → navegador [__internalId] …·······JS.BeginInvokeJS···render···[{"__internalId":"b30c8fad-2ada-4697-9590-2177337c7fc6"},{"tramos":[{"id":"6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31","codigo":"RN99990040","puntos":[{"latitud":-38.9516,"longitud":-68.0591},{"latitud":-38.9475,"longitud":-68.042},{"latitud":-38.9433,"longitud":-68.02…
+    navegador → servidor [TramoActivado] …·······BeginInvokeDotNetFromJS··1··TramoActivado··[{"tipo":"tramo-activado","version":1,"id":"6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31","codigo":"RN99990040","momento":"2026-12-09T13:37:45.849Z"}]…
+    navegador → servidor [TramoActivado] …·······BeginInvokeDotNetFromJS··2··TramoActivado··[{"tipo":"tramo-activado","version":1,"id":"b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07","codigo":null,"momento":"2026-12-09T13:37:45.873Z"}]…
+  captura: capturas/2-panel-mapa.png
+[rc=0]
+
+$ ls -l capturas/
+total 120
+-rw-r--r-- 1 ubuntu ubuntu 42393 Dec  9 13:37 1-anfitrion-html.png
+-rw-r--r-- 1 ubuntu ubuntu 75412 Dec  9 13:37 2-panel-mapa.png
+[rc=0]
+
+2026-12-09T13:37:49+00:00
+```

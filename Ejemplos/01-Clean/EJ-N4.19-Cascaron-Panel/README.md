@@ -1,7 +1,7 @@
 # EJ-N4.19 · El cascarón del panel con su hoja mínima
 
 **Qué demuestra.** Lo que queda a la vista en todas las pantallas del panel y cómo se llega a cada sección, sin que una pantalla escriba CSS:
-- una **barra superior** con la marca, un menú horizontal que abre por clic y por foco (nunca sólo al pasar el mouse) y el menú de usuario, con un usuario de ejemplo, el conmutador de tema y el lugar del cierre de sesión;
+- una **barra superior** con la marca, un menú horizontal que abre con su botón (clic, toque, Enter o espacio), nunca por foco ni al pasar el mouse, y cierra con Escape y cuando el foco sale de la lista y el menú de usuario, con un usuario de ejemplo, el conmutador de tema y el lugar del cierre de sesión;
 - un **menú lateral** de dos niveles (grupo y sección), anclado desde 992 px de ancho y cajón debajo, con el ítem activo calculado por la ruta: en `/tramos/12` queda marcado «Tramos»;
 - el **patrón de página**: cuatro zonas dentro de `<main class="wrap">`, en orden (miga, cabecera con título y acciones, rótulo de sección y contenido);
 - una **hoja mínima propia**: los colores sólo en dos archivos de tokens (`css/tokens.css` y `css/marca.css`), el tema oscuro como un atributo `data-theme="dark"` en `<html>`, nombres BEM y estados `is-*` (`css/panel.css`); todo se sirve desde el panel, sin CDN.
@@ -33,8 +33,8 @@
 | Clase | Qué comprueba |
 | --- | --- |
 | `CascaronTests` | El panel corre dentro de la prueba y se le piden las páginas: cada sección trae barra, menú y página; el ítem activo sale de la ruta (también `/tramos/12`) y lleva `aria-current="page"`; el grupo del ítem activo llega abierto; la página tiene sus cuatro zonas en orden; `tema.js` va antes que las hojas, nada viene de otro sitio y el servidor manda el tema claro |
-| `NavegacionTests` | La barra y el menú dibujados con bUnit, sin navegador: el cajón abre y cierra; al navegar se cierra y se abre el grupo de la sección; los grupos son un acordeón; el menú horizontal abre por foco y por clic y cierra con Escape; el menú de usuario abre y cierra; el botón de tema llama a `tema.alternar` y cambia su rótulo; el cierre de sesión está deshabilitado |
-| `HojaTests` | Sobre los archivos: ningún componente escribe `<style>` ni `style=`; no hay colores literales fuera de los tokens; cada clase que usa un componente está en una hoja |
+| `NavegacionTests` | La barra y el menú dibujados con bUnit, sin navegador: el cajón abre y cierra; al navegar se cierra y se abre el grupo de la sección; los grupos son un acordeón; el menú horizontal abre por clic y no por foco, cierra con Escape y cuando el foco sale de la lista; el menú de usuario abre y cierra; el botón de tema llama a `tema.alternar` y cambia su rótulo; el cierre de sesión está deshabilitado |
+| `HojaTests` | Sobre los archivos: ningún componente escribe `<style>` ni `style=`; no hay colores literales fuera de los tokens (hexadecimal, `rgb`/`hsl` o con nombre, también en las hojas aisladas `*.razor.css`, salvo la del modal de la plantilla); cada clase que usa un componente está en una hoja; el foco visible está en la hoja y ninguna regla lo anula con `outline: none` u `outline: 0` |
 
 **Cómo se corre** (desde esta carpeta):
 
@@ -49,4 +49,4 @@ Y abrir `http://127.0.0.1:5081/` en un navegador.
 
 **Resultado esperado.** Las pruebas en verde (las de base quedan ignoradas sin su variable, como en EJ-N3.16), y en `/tramos/12` un solo enlace del menú con `is-active`: «Tramos». Las fallas provocadas, con su salida, están en `SALIDA.md`.
 
-**Lo que no se comprobó en un navegador** (SIN VERIFICAR): el cambio a cajón a 991 px y el anclado a 992 px (son reglas de `panel.css`, no se midieron en pantalla); que el tema elegido sobreviva a recargar y a la navegación mejorada (`tema.js`); el foco visible al recorrer con Tab. Las pruebas miran el HTML que manda el servidor y el que dibuja bUnit, y comprueban que se llama al JavaScript del tema, pero no lo corren.
+**En un navegador** (Chromium, Playwright; `SALIDA.md`, «En un navegador», y `capturas/`): el anclado a 992 px y el cajón a 991 px; el menú horizontal oculto a 1024 px; el tema guardado, que sobrevive a recargar y a la navegación mejorada; el menú horizontal con el teclado; el foco visible. La misma corrida mostró que el botón del cajón se ve también con el menú anclado (a 1280 y a 992 px): la regla `.icon-btn` de `panel.css` anula a `.topbar__menu { display: none; }`. El parpadeo del tema no se filmó.

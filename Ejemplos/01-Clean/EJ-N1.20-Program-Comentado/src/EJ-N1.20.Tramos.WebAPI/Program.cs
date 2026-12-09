@@ -31,10 +31,10 @@ var builder = WebApplication.CreateBuilder(args);
 // que pide el contexto: 500 y, en el registro, «Falta la cadena de conexión «Tramos»» (medido, paso 7).
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Tramos"));
 
-// Registra lo que necesitan los controladores: encontrar las clases con [ApiController], leer el cuerpo JSON y
-// validarlo (un dato que falta da 400 antes de llegar a la acción; lo prueba Falta_un_dato_400…, paso 4). No dice
-// qué direcciones atienden: eso lo hace app.MapControllers(), en la segunda mitad. Con Spring sería parecido a que
-// el framework busque los @RestController.
+// Registra lo que necesitan los controladores (las clases que derivan de ControllerBase): encontrarlos, leer el
+// cuerpo JSON y validarlo; el 400 cuando falta un dato lo dispara el atributo [ApiController], antes de la acción
+// (lo prueba Falta_un_dato_400…, paso 4). No dice qué direcciones atienden: eso lo hace app.MapControllers(), en la
+// segunda mitad. Con Spring sería parecido a que el framework busque los @RestController.
 builder.Services.AddControllers();
 
 // Registra el servicio que escribe los errores con la forma ProblemDetails: JSON con type, title, status
@@ -46,11 +46,11 @@ builder.Services.AddProblemDetails();
 // El caso de uso del alta. AddScoped: una instancia por pedido, la misma para todos los que la pidan en ese pedido.
 // La pide TramosController en su constructor; nadie escribe «new AltaDeTramoHandler(...)»: lo arma el contenedor
 // con lo que AddInfrastructure registró.
-// Si se borra, compila y arranca, y todo /api/tramos responde 500, también la consulta: el contenedor no puede armar
-// TramosController, que pide el caso de uso en su constructor. El registro dice «Unable to resolve service for type
+// Si se borra, compila y arranca, y toda acción de TramosController responde 500, también la consulta: el contenedor
+// no puede armarlo, porque pide el caso de uso en su constructor. El registro dice «Unable to resolve service for type
 // 'Tramos.Application.AltaDeTramo.AltaDeTramoHandler' while attempting to activate
 // 'Tramos.WebAPI.Controllers.TramosController'», y 20 de las 23 pruebas de la API quedan en rojo (medido, paso 8).
-// El error no sale al arrancar sino con el primer pedido.
+// El error sale con el primer pedido, no al arrancar. Un verbo que no existe sigue en 405: no llega al controlador.
 // Su lugar importa: después de builder.Build() la lista de servicios ya no se puede cambiar, y la aplicación no
 // arranca: «The service collection cannot be modified because it is read-only» (medido, paso 9).
 builder.Services.AddScoped<AltaDeTramoHandler>();

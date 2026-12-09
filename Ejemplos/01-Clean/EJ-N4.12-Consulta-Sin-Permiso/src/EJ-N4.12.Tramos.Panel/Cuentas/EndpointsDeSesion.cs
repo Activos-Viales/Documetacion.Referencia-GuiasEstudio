@@ -27,8 +27,13 @@ public static class EndpointsDeSesion
                 || !respuesta.Headers.TryGetValues("Set-Cookie", out var cookies))
                 return Results.Redirect($"/ingreso?estado=rechazado&ReturnUrl={Uri.EscapeDataString(DestinoLocal(returnUrl))}");
 
+            // La API la arma en un pedido HTTP (loopback), y por eso sin Secure. Si el navegador llegó por HTTPS, el
+            // panel se lo pone: así la cookie no viaja nunca por HTTP.
             foreach (var cookie in cookies)
-                http.Response.Headers.Append("Set-Cookie", cookie);
+                http.Response.Headers.Append("Set-Cookie",
+                    http.Request.IsHttps && !cookie.Contains("; secure", StringComparison.OrdinalIgnoreCase)
+                        ? cookie + "; secure"
+                        : cookie);
             return Results.Redirect(DestinoLocal(returnUrl));
         }).AllowAnonymous();
 

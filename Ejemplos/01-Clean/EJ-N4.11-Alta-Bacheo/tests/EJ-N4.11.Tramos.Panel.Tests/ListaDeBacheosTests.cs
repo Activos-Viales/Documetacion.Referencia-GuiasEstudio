@@ -32,7 +32,7 @@ public class ListaDeBacheosTests
     {
         var doc = await Pedir(ApiFalsa.Responde((_, _) => ApiFalsa.Json(HttpStatusCode.OK, UnBacheo)), $"/bacheos?nuevo={Id}");
 
-        Assert.That(doc.QuerySelector("[role=status]")!.TextContent.Trim(),
+        Assert.That(doc.QuerySelector("[data-acuse]")!.TextContent.Trim(),
             Is.EqualTo("Bacheo guardado en el tramo RN99990020, progresiva 3,25 km."));
         Assert.That(doc.QuerySelectorAll("table.dtable tbody tr"), Has.Length.EqualTo(1));
     }
@@ -43,7 +43,8 @@ public class ListaDeBacheosTests
         var doc = await Pedir(ApiFalsa.Responde((_, _) => ApiFalsa.Json(HttpStatusCode.OK, UnBacheo)),
             $"/bacheos?nuevo={Guid.Empty}");
 
-        Assert.That(doc.QuerySelector("[role=status]"), Is.Null);
+        Assert.That(doc.QuerySelector("[data-acuse]"), Is.Null);
+        Assert.That(doc.QuerySelector(".contenido > [role=status]")!.TextContent.Trim(), Is.Empty, "la región viva está, vacía");
     }
 
     [Test]
@@ -60,6 +61,6 @@ public class ListaDeBacheosTests
         var doc = await Pedir(ApiFalsa.Caida(), $"/bacheos?nuevo={Id}");
 
         Assert.That(doc.QuerySelector("[role=alert]")!.TextContent, Does.Contain("el servidor no respondió"));
-        Assert.That(doc.QuerySelector("[role=status]"), Is.Null, "sin lista, sin acuse");
+        Assert.That(doc.QuerySelector("[data-acuse]"), Is.Null, "sin lista, sin acuse");
     }
 }

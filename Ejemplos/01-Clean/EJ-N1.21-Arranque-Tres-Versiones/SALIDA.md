@@ -2,7 +2,7 @@
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 06:10:19 a 06:10:44 (hora de Argentina; 09:10:19 a 09:10:44 UTC, como la muestra el contenedor).
+- **Fecha:** 2026-12-09, de 09:59:58 a 10:00:23 (hora de Argentina; 12:59:58 a 13:00:23 UTC, como la muestra el contenedor).
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. `dotnet --version` da 10.0.403, el que fija `global.json`; el runtime de ASP.NET Core es el 10.0.14.
 - **Cómo se abre el contenedor** (desde la raíz del repo; las órdenes de abajo se escriben adentro):
 
@@ -39,7 +39,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque
 Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. Las líneas entre paréntesis las escribe el guion que esperó a que la app respondiera. La primera y la última línea son la hora de inicio y de fin.
 
 ```text
-2026-12-09T09:10:19+00:00
+2026-12-09T12:59:58+00:00
 
 ### 0. Herramientas
 $ dotnet --version
@@ -56,12 +56,12 @@ curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.
 $ dotnet build EJ-N1.21-Arranque-Tres-Versiones.slnx
 An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.WebAPI/EJ-N1.21.V3.Tramos.WebAPI.csproj (in 93 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Domain/EJ-N1.21.V3.Tramos.Domain.csproj (in 3 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Application/EJ-N1.21.V3.Tramos.Application.csproj (in 1.96 sec).
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Infrastructure/EJ-N1.21.V3.Tramos.Infrastructure.csproj (in 2.08 sec).
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V1.AMano/EJ-N1.21.V1.AMano.csproj (in 1 ms).
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V2.RegistrosSueltos/EJ-N1.21.V2.RegistrosSueltos.csproj (in 2 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V2.RegistrosSueltos/EJ-N1.21.V2.RegistrosSueltos.csproj (in 104 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V1.AMano/EJ-N1.21.V1.AMano.csproj (in 5 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.WebAPI/EJ-N1.21.V3.Tramos.WebAPI.csproj (in 35 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Application/EJ-N1.21.V3.Tramos.Application.csproj (in 1.85 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Infrastructure/EJ-N1.21.V3.Tramos.Infrastructure.csproj (in 1.67 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Domain/EJ-N1.21.V3.Tramos.Domain.csproj (in 2 ms).
   EJ-N1.21.V2.RegistrosSueltos -> /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V2.RegistrosSueltos/bin/Debug/net10.0/ArranqueRegistrosSueltos.dll
   EJ-N1.21.V1.AMano -> /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V1.AMano/bin/Debug/net10.0/ArranqueAMano.dll
   EJ-N1.21.V3.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/src/EJ-N1.21.V3.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
@@ -73,7 +73,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:07.87
+Time Elapsed 00:00:07.36
 [rc=0]
 
 ### 2. Versión 1: src/EJ-N1.21.V1.AMano
@@ -83,8 +83,8 @@ $ ./pedidos.sh | tee /tmp/v1.txt
 GET /tramos  -> [] [200]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} [201]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"error":"El código RN99990040 ya existe."} [422]
-POST /tramos {"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
-POST /tramos {"codigo":"rn99990050","superficie":"Ripio","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
+POST /tramos {"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
+POST /tramos {"codigo":"rn99990050","superficie":"NoPavimentada","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
 GET /tramos  -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
@@ -110,8 +110,8 @@ $ ./pedidos.sh | tee /tmp/v2.txt
 GET /tramos  -> [] [200]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} [201]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"error":"El código RN99990040 ya existe."} [422]
-POST /tramos {"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
-POST /tramos {"codigo":"rn99990050","superficie":"Ripio","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
+POST /tramos {"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
+POST /tramos {"codigo":"rn99990050","superficie":"NoPavimentada","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
 GET /tramos  -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
@@ -137,8 +137,8 @@ $ ./pedidos.sh | tee /tmp/v3.txt
 GET /tramos  -> [] [200]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} [201]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"error":"El código RN99990040 ya existe."} [422]
-POST /tramos {"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
-POST /tramos {"codigo":"rn99990050","superficie":"Ripio","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
+POST /tramos {"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5} -> {"error":"La ruta RN1234 no existe."} [422]
+POST /tramos {"codigo":"rn99990050","superficie":"NoPavimentada","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
 GET /tramos  -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
@@ -170,9 +170,9 @@ $ ./pedidos.sh
 GET /tramos  -> [] [200]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} [201]
 POST /tramos {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5} -> {"error":"El código RN99990040 ya existe."} [422]
-POST /tramos {"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5} -> {"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5} [201]
-POST /tramos {"codigo":"rn99990050","superficie":"Ripio","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
-GET /tramos  -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5},{"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5}] [200]
+POST /tramos {"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5} -> {"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5} [201]
+POST /tramos {"codigo":"rn99990050","superficie":"NoPavimentada","desde":31.5,"hasta":31.5} -> {"error":"La progresiva de destino tiene que ser mayor que la de origen."} [422]
+GET /tramos  -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5},{"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
 --- registro de la app (/tmp/app.log) ---
@@ -190,5 +190,5 @@ info: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
 --- fin del registro ---
 
-2026-12-09T09:10:44+00:00
+2026-12-09T13:00:23+00:00
 ```

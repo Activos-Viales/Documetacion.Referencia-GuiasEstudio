@@ -25,7 +25,7 @@ dotnet test EJ-N1.15-Alternativa-Carpetas.slnx
 **Las fallas que se provocan** (`SALIDA.md`, pasos 3 a 5). Se agrega `Domain/TramoQueSeGuarda.cs`, que nombra un tipo de `Infrastructure`:
 1. en una propiedad: compila, y la prueba de arquitectura falla;
 2. dentro de un método: compila, y la prueba pasa, porque no mira el cuerpo de los métodos;
-3. la misma falla en una copia de EJ-N1.11, con una capa por proyecto: no compila (`CS0234`).
+3. una falla equivalente en una copia de EJ-N1.11, con una capa por proyecto: no compila (`CS0234`).
 
 Después de cada falla se borra el archivo: el estado final es el de la carpeta.
 

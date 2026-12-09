@@ -23,7 +23,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.15-ADR-Capa
 | 2 | `dotnet test --no-build` | 0 | 2 pruebas en verde: el alta y la de arquitectura |
 | 3 | **Falla provocada 1:** una propiedad del dominio de tipo `Infrastructure.RepositorioDeTramosEnMemoria` | build **0**, prueba **1** | compila sin avisos; la prueba de arquitectura falla: `But was: < "TramoQueSeGuarda -> Tramos.Carpetas.Infrastructure.RepositorioDeTramosEnMemoria", … >` (cuatro veces) |
 | 4 | **Falla provocada 2:** el dominio crea un `RepositorioDeTramosEnMemoria` dentro de un método | build **0**, prueba **0** | compila sin avisos y las 2 pruebas pasan: la regla está rota y nadie lo ve |
-| 5 | **Contraste:** la misma falla, dentro de un método del dominio, en una copia de EJ-N1.11 (una capa por proyecto) | **1** | `error CS0234: The type or namespace name 'Infrastructure' does not exist in the namespace 'Tramos'` |
+| 5 | **Contraste:** una falla equivalente, dentro de un método del dominio, en una copia de EJ-N1.11 (una capa por proyecto) | **1** | `error CS0234: The type or namespace name 'Infrastructure' does not exist in the namespace 'Tramos'` |
 | 6 | Estado final: `Domain/` sólo con `Tramo.cs`, y `dotnet test` | 0 | las 2 pruebas en verde |
 
 ## Lo que sirve a quien escribe
@@ -31,7 +31,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.15-ADR-Capa
 - **Con carpetas, el compilador no ve la regla** (pasos 3 y 4): las dos fallas compilan con 0 avisos y 0 errores. Es lo que dice la guía de arquitectura de Lab-Documentos, §8.2, ahora con una corrida del caso.
 - **La prueba ve sólo lo que mira** (paso 3 contra paso 4). Esta prueba lee las firmas por reflexión: encuentra el tipo prohibido en la propiedad y no lo encuentra dentro del cuerpo de un método. Una prueba que leyera el código compilado de los métodos lo vería; ésa no se construyó ni se corrió acá.
 - **Por qué la falla 1 aparece cuatro veces:** la propiedad automática deja cuatro lugares con el tipo, y la prueba los cuenta a todos. Según la reflexión de .NET serían el campo oculto que la guarda, la propiedad, el valor que devuelve su `get` y el parámetro de su `set`. Ese desglose no se imprimió en la corrida: va SIN VERIFICAR.
-- **Con proyectos, la misma falla no compila** (paso 5): `Domain` no referencia `Infrastructure`, así que el tipo no existe para el compilador. Es el mismo `CS0234` del paso 5 de `EJ-N1.11-Esqueleto/SALIDA.md`, ahora con la falla dentro de un método.
+- **Con proyectos, una falla equivalente no compila** (paso 5): `Domain` no referencia `Infrastructure`, así que el tipo no existe para el compilador. Es el mismo `CS0234` del paso 5 de `EJ-N1.11-Esqueleto/SALIDA.md`, ahora con la falla dentro de un método.
 - **El límite del lado de los proyectos** no está en esta corrida: una referencia prohibida que no forma ciclo (`Domain → Contracts`) compila. Está en `EJ-N1.11-Esqueleto/SALIDA.md`, paso 7, y el ADR lo cita.
 - **Aviso del SDK:** el primer build imprimió «An issue was encountered verifying workloads»; no afecta el build.
 
@@ -151,7 +151,7 @@ Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration:
 $ rm src/EJ-N1.15.Tramos.Carpetas/Domain/TramoQueSeGuarda.cs
 [rc=0]
 
-### 5. Contraste: la misma falla 2 en una copia de EJ-N1.11, con una capa por proyecto
+### 5. Contraste: una falla equivalente a la 2 en una copia de EJ-N1.11, con una capa por proyecto
 $ cp -r ../../EJ-N1.11-Esqueleto /tmp/EJ-N1.11-copia && rm -rf /tmp/EJ-N1.11-copia/src/*/bin /tmp/EJ-N1.11-copia/src/*/obj
 [rc=0]
 

@@ -125,6 +125,7 @@ public class AbmDeTramosTests
         Assert.That(cut.Find("#alta-origen").GetAttribute("value"), Is.EqualTo("31.5"));
         Assert.That(cut.FindAll("[data-modal=alta]"), Has.Count.EqualTo(1), "el modal sigue abierto");
         Assert.That(cut.FindAll("[data-acuse]"), Is.Empty, "sin acuse");
+        Assert.That(cut.Find(".contenido > [role=status]").TextContent.Trim(), Is.Empty, "la región viva está, vacía");
         Assert.That(cut.FindAll("[role=alert]"), Is.Empty, "no es un error genérico");
     }
 

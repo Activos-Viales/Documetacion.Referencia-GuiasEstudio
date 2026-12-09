@@ -6,6 +6,6 @@ p(){ printf '%s %s %s -> ' "$1" "$2" "${3:-}"; curl -s -X "$1" "$B$2" -H 'Conten
 p GET /tramos
 p POST /tramos '{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5}'
 p POST /tramos '{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5}'
-p POST /tramos '{"codigo":"RN12340010","superficie":"Ripio","desde":0,"hasta":5}'
-p POST /tramos '{"codigo":"rn99990050","superficie":"Ripio","desde":31.5,"hasta":31.5}'
+p POST /tramos '{"codigo":"RN12340010","superficie":"NoPavimentada","desde":0,"hasta":5}'
+p POST /tramos '{"codigo":"rn99990050","superficie":"NoPavimentada","desde":31.5,"hasta":31.5}'
 p GET /tramos

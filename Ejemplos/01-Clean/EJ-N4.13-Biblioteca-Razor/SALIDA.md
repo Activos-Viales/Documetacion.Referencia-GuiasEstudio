@@ -35,6 +35,8 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.13-Bibliote
 | 12 | **Falla 3:** la biblioteca referencia `Contracts` | build **0**, test **1** | compila sin avisos; `La_biblioteca_no_referencia_ningun_proyecto` en rojo: `But was: < "..\EJ-N4.13.Tramos.Contracts\EJ-N4.13.Tramos.Contracts.csproj" >`; 8 en verde |
 | 13 | **Falla 4:** el panel sin `AddAdditionalAssemblies` | build 0 | compila; `/componentes` da **404** aunque `Routes.razor` conserva `AdditionalAssemblies` |
 | 14 | Estado final | 0 | compila; 9 en verde |
+| 15 | `--primario` como marca no textual (corrida aparte) | 1 | tema oscuro: **2,49:1** sobre `--bg` y **2,23:1** sobre `--surface`, debajo de 3:1; tema claro: 6,54:1 y 7,33:1 |
+| 16 | el área en un navegador (corrida aparte) | 0 | con `step="0.1"`, `1.85` queda inválido (`stepMismatch`), pero la página lo acepta y lo guarda: «… 1.85 m²» |
 
 ## Lo que sirve a quien escribe
 
@@ -304,3 +306,40 @@ Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration:
 [rc=0]
 2026-12-09T10:02:14+00:00
 ```
+
+## Corridas que se sumaron después (2026-12-09, de 10:04 a 10:25, hora de Argentina)
+
+Sobre la misma carpeta, sin cambios en el código, con la misma imagen del SDK (`dotnet --version` da 10.0.403).
+
+### 15. El contraste de `--primario` contra el fondo y la superficie, en los dos temas
+
+`--primario` no es un color de texto: es el contorno de foco (`.btn:focus-visible`) y la marca del paso activo del asistente. Para lo que no es texto, WCAG 2.2 (criterio 1.4.11) pide 3:1 contra el color vecino. `contraste.cs` compara siempre con 4,5:1 y sale con 1 si un par no llega; la relación que imprime es la que se compara con 3:1.
+
+```text
+$ dotnet run ../EJ-N4.7-Tokens-CSS/contraste.cs -- src/EJ-N4.13.Componentes/wwwroot/componentes.css 'html[data-theme="dark"]' --primario:--bg --primario:--surface
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+componentes.css, html[data-theme="dark"]
+  --primario #1D5C7A sobre --bg #0D1715: 2.49:1, NO pasa 4,5:1 (no apto para texto)
+  --primario #1D5C7A sobre --surface #16221F: 2.23:1, NO pasa 4,5:1 (no apto para texto)
+[rc=1]
+$ dotnet run ../EJ-N4.7-Tokens-CSS/contraste.cs -- src/EJ-N4.13.Componentes/wwwroot/componentes.css :root --primario:--bg --primario:--surface
+componentes.css, :root
+  --primario #1D5C7A sobre --bg #EEF3F1: 6.54:1, pasa 4,5:1
+  --primario #1D5C7A sobre --surface #FFFFFF: 7.33:1, pasa 4,5:1
+[rc=0]
+```
+
+En el tema oscuro, los dos pares quedan debajo de 3:1: el contorno de foco y la marca del paso activo no llegan al piso de lo no textual.
+
+### 16. El campo del área en un navegador
+
+La captura (`src/EJ-N4.13.Tramos.Captura`) levantada como en el paso 4, en el puerto 5082, y abierta en Chromium 151.0.7922.34, el de la imagen `mcr.microsoft.com/playwright:v1.62.1-noble`, manejado con Playwright 1.62.1. El recorrido: en `/`, tramo `RN99990020`, «Siguiente», progresiva `3.25`, «Siguiente»; en el paso 3, el área. Para cada valor se leyó `validity` del `<input id="area" type="number" step="0.1">`, lo mismo que da `$0.validity` en la consola de las herramientas del navegador (F12) con el campo elegido. Después, con `1.85`, «Guardar el bacheo».
+
+```text
+step="0.1" con 1.85: {"step":"0.1","value":"1.85","stepMismatch":true,"valid":false,"mensaje":"Please enter a valid value. The two nearest valid values are 1.8 and 1.9."}
+step="0.1" con 1.8:  {"step":"0.1","value":"1.8","stepMismatch":false,"valid":true,"mensaje":""}
+step="0.01" con 1.85 (un input suelto, fuera de la página): {"step":"0.01","value":"1.85","stepMismatch":false,"valid":true}
+Tras «Guardar el bacheo» con 1.85: «Bacheo listo para enviar: RN99990020, km 3.25, 1.85 m². Este ejemplo no llama a la API.»
+```
+
+El navegador marca `1.85` como inválido con `step="0.1"` y lo acepta con `step="0.01"`. Pero el campo no está dentro de un `<form>` que valide: la marca no frena nada, y la página guarda `1.85`.

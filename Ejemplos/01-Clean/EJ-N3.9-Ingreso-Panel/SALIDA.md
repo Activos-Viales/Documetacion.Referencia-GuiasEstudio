@@ -47,6 +47,8 @@ docker stop ej-n3-9-pg   # al terminar
 | 7.7 | **falla provocada:** el panel con otro directorio de claves | 0 | con la misma cookie, 302 a `/ingreso`: el panel no la puede descifrar |
 | 7.8 | la salida y la cookie copiada antes | 0 | `POST /cuenta/salida`, 302 a `/ingreso?estado=salida` con la cookie vencida; el panel vuelve a mandar a ingresar; **la copia de la cookie sigue valiendo en la API: 200** |
 | 7.9 | el registro de la API | — | «Se creó la primera cuenta, «admin».»; en `/tmp/claves`, un archivo de clave |
+| 8 | aparte: una página interactiva llama a la API desde un botón, con el circuito abierto | — | con WebSocket, 200 y `admin`, y sigue en 200 después de borrar las cookies del navegador (la cookie es la de la apertura del circuito); **sin WebSocket, `HttpContext` es `null` y la API responde 401** |
+| 9 | el ingreso con el panel en HTTPS y en HTTP | 0 | por HTTPS, `Set-Cookie: …; httponly; secure`; por HTTP, como en 7.4; en los dos, la API reconoce a `admin` |
 
 ## Lo que sirve a quien escribe
 
@@ -444,3 +446,111 @@ $ ls /tmp/claves
 key-cbd29cc1-0d37-4969-9f0b-0dbb30baf63f.xml
 2026-12-09T10:49:42+00:00
 ```
+
+## 8. Aparte: el reenvío desde el circuito de Blazor
+
+**Qué se quiso ver.** El paso 7.5 mide el reenvío de la cookie en una página que se dibuja en el servidor, dentro del pedido del navegador. Aquí se mide desde el evento de un componente interactivo, con el circuito ya abierto. La página de prueba no queda en el ejemplo: se copió la carpeta, se le sumó este archivo y se corrió la copia.
+
+- **Fecha:** 2026-12-09, de 13:03:33 a 13:03:58 UTC.
+- **Imágenes:** las de arriba para la base, la API y el panel; el navegador, `mcr.microsoft.com/playwright:v1.62.1-noble` (Chromium 151.0.7922.34), en la misma red, manejado con el núcleo de Playwright que trae el paquete `Microsoft.Playwright` 1.62.0 de `Directory.Packages.props`.
+- **El guion del navegador:** ingresa por `/ingreso` con la cuenta del primer arranque, abre `/sonda-circuito`, espera que el circuito esté abierto y aprieta el botón. Lo hace tres veces: (1) con WebSocket, el transporte por omisión; (1b) en el mismo circuito, después de borrar las cookies del navegador; (2) en un navegador nuevo sin WebSocket (`window.WebSocket = undefined` antes de cargar la página), para que SignalR use otro transporte.
+
+**`src/EJ-N3.9.Tramos.Panel/Components/Pages/SondaCircuito.razor`** (sólo en la copia):
+
+```razor
+@page "/sonda-circuito"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@inject IHttpClientFactory Clientes
+@inject IHttpContextAccessor Contexto
+
+<p id="estado">@(listo ? "circuito-abierto" : "")</p>
+<button id="llamar" @onclick="Llamar">Llamar a la API</button>
+<p id="resultado">@resultado</p>
+<p id="contexto">@contexto</p>
+
+@code {
+    private bool listo;
+    private string resultado = "";
+    private string contexto = "";
+
+    protected override void OnAfterRender(bool primera)
+    {
+        if (primera) { listo = true; StateHasChanged(); }
+    }
+
+    private async Task Llamar()
+    {
+        var http = Contexto.HttpContext;
+        contexto = http is null
+            ? "HttpContext: null"
+            : $"HttpContext: {http.Request.Method} {http.Request.Path}; WebSockets={http.WebSockets.IsWebSocketRequest}; cookie de sesión presente={http.Request.Cookies.ContainsKey(Sesion.Cookie)}";
+        try
+        {
+            var api = Clientes.CreateClient(ApiDeTramos.Nombre);
+            using var respuesta = await api.GetAsync("api/cuentas/sesion");
+            resultado = respuesta.IsSuccessStatusCode
+                ? $"{(int)respuesta.StatusCode} {(await respuesta.Content.ReadFromJsonAsync<SesionResponse>())?.Usuario}"
+                : $"{(int)respuesta.StatusCode}";
+        }
+        catch (Exception e)
+        {
+            resultado = $"excepción: {e.GetType().Name}: {e.Message}";
+        }
+    }
+}
+```
+
+**Lo que imprimió el navegador**, tal cual:
+
+```text
+navegador: 151.0.7922.34
+1. circuito por WebSocket, con la sesión
+  resultado de la API: 200 admin
+  HttpContext: GET /_blazor; WebSockets=True; cookie de sesión presente=True
+  conexiones WebSocket abiertas: websocket /_blazor
+1b. mismo circuito, después de borrar las cookies del navegador
+  resultado de la API: 200 admin
+  HttpContext: GET /_blazor; WebSockets=True; cookie de sesión presente=True
+2. circuito sin WebSocket (window.WebSocket = undefined), con la sesión
+  resultado de la API: 401
+  HttpContext: null
+  pedidos a /_blazor: GET /_blazor/initializers, POST /_blazor/negotiate, GET /_blazor, POST /_blazor
+```
+
+**Qué dice.** Con WebSocket, el manejador ve el pedido que abrió el circuito (`GET /_blazor`) y la API reconoce a la persona; pero la cookie es la de ese momento: borrada en el navegador, la API sigue respondiendo 200. Sin WebSocket no hay `HttpContext` y la API responde 401. Por eso el panel llama a la API sólo desde páginas sin `@rendermode` y desde endpoints, como dice el comentario de `ReenvioDeLaSesion`.
+
+## 9. El ingreso con el panel en HTTPS: la cookie con `Secure`
+
+**Qué se quiso ver.** La API arma la cookie en un pedido HTTP por *loopback*, y su `Secure` depende de ese pedido: el `Set-Cookie` del paso 7.4 sale sin `Secure`. El panel ahora se lo pone cuando el navegador llegó por HTTPS (`Cuentas/EndpointsDeSesion.cs`). Antes de ese cambio, con el panel en HTTPS, el ingreso daba `set-cookie: .Tramos.Sesion=…; path=/; samesite=lax; httponly`, sin `Secure`, y el 401 de la API sin cookie no traía `WWW-Authenticate`, como en el paso 7.1.
+
+- **Fecha:** 2026-12-09, de 13:14:51 a 13:14:56 UTC; la carpeta del ejemplo, tal cual, con la API y el panel en el mismo contenedor, como en el paso 7.
+- **HTTPS:** el certificado de desarrollo (`dotnet dev-certs https`), sin confiarlo; `curl -k`. El panel, primero con `--urls https://localhost:7256` y después con `--urls http://localhost:5256`.
+- **Antes**, en la misma corrida y con la misma carpeta: compilación y pruebas con base de EJ-N3.9, 171 en verde (10, 45, 34, 47 y 35).
+
+```text
+### El panel por HTTPS
+$ curl -sk -c sesion.txt https://localhost:7256/ingreso?ReturnUrl=%2F
+token del formulario: 155 caracteres
+$ curl -sk -i -b sesion.txt -c sesion.txt -d "__RequestVerificationToken=<token>&usuario=admin&clave=<la del primer arranque>&returnUrl=/" https://localhost:7256/cuenta/ingreso
+HTTP/2 302 
+location: /
+set-cookie: .Tramos.Sesion=<tapado>; path=/; samesite=lax; httponly; secure
+[rc=0]
+$ curl -sk -i -b sesion.txt https://localhost:7256/
+HTTP/2 200 
+<p id="sesion-en-la-api">La API te reconoce como &#xAB;admin&#xBB;.</p></div></div>
+
+### El panel por HTTP
+$ curl -sk -c sesion.txt http://localhost:5256/ingreso?ReturnUrl=%2F
+token del formulario: 155 caracteres
+$ curl -sk -i -b sesion.txt -c sesion.txt -d "__RequestVerificationToken=<token>&usuario=admin&clave=<la del primer arranque>&returnUrl=/" http://localhost:5256/cuenta/ingreso
+HTTP/1.1 302 Found
+Location: /
+Set-Cookie: .Tramos.Sesion=<tapado>; path=/; samesite=lax; httponly
+[rc=0]
+$ curl -sk -i -b sesion.txt http://localhost:5256/
+HTTP/1.1 200 OK
+<p id="sesion-en-la-api">La API te reconoce como &#xAB;admin&#xBB;.</p></div></div>
+```
+
+**Qué dice.** Por HTTPS la cookie llega con `Secure`, y el panel sigue reenviándola a la API; por HTTP no cambia nada respecto del paso 7.4. Detrás de un proxy que termina el TLS, el panel ve HTTP: ahí `Secure` depende de que reciba el esquema original (SIN VERIFICAR en este ejemplo).

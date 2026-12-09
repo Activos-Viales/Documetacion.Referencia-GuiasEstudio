@@ -50,6 +50,8 @@ public class FlujoDelAltaTests
 
         Assert.That(Estado(cut), Is.EqualTo("Vacio"));
         Assert.That(Aviso(cut), Is.Null);
+        Assert.That(cut.FindAll("[role=alert]"), Has.Count.EqualTo(1),
+            "la región del aviso ya está, vacía, antes de que haya algo que anunciar");
         Assert.That(cut.Find("button[type=submit]").HasAttribute("disabled"), Is.False);
         Assert.That(cut.FindAll(".validation-message"), Is.Empty);
         Assert.That(manejador.Pedidos, Is.Empty, "abrir la pantalla no llama a la API");
@@ -104,14 +106,14 @@ public class FlujoDelAltaTests
         Assert.That(cut.FindAll("form"), Is.Empty, "el formulario se va: la acción siguiente es cargar otro");
     }
 
-    [TestCase("Codigo", "codigo", "La ruta RN1234 no existe.")]
-    [TestCase("Codigo", "codigo", "Ya existe un tramo con el código RN99990040.")]
-    [TestCase("ProgresivaOrigenKm", "origen", "La progresiva de origen no puede pasar de 999999.999 km.")]
-    [TestCase("ProgresivaDestinoKm", "destino", "La progresiva de destino tiene que ser mayor que la de origen.")]
-    public void Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(string campo, string id, string regla)
+    [TestCase("Codigo", "codigo", "RN12340010", "La ruta RN1234 no existe.")]
+    [TestCase("Codigo", "codigo", "RN99990040", "Ya existe un tramo con el código RN99990040.")]
+    [TestCase("ProgresivaOrigenKm", "origen", "RN99990040", "La progresiva de origen no puede pasar de 999999.999 km.")]
+    [TestCase("ProgresivaDestinoKm", "destino", "RN99990040", "La progresiva de destino tiene que ser mayor que la de origen.")]
+    public void Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(string campo, string id, string codigo, string regla)
     {
         var cut = Dibujar(ManejadorFalso.Problema(422, regla, new() { [campo] = [regla] }));
-        Cargar(cut, "RN12340010", "Pavimentada", "20", "31.5");
+        Cargar(cut, codigo, "Pavimentada", "20", "31.5");
 
         Guardar(cut);
         Esperar(cut);
@@ -122,7 +124,7 @@ public class FlujoDelAltaTests
         Assert.That(cut.FindAll(".validation-message"), Has.Count.EqualTo(1), "sólo ese campo");
         Assert.That(cut.Find($"#{id}").ClassList, Does.Contain("invalid"));
         Assert.That(cut.Find("[role=alert]").TextContent.Trim(), Is.EqualTo(TextosDelAlta.ResumenDeEntrada));
-        Assert.That(cut.Find("#codigo").GetAttribute("value"), Is.EqualTo("RN12340010"), "lo tipeado, intacto");
+        Assert.That(cut.Find("#codigo").GetAttribute("value"), Is.EqualTo(codigo), "lo tipeado, intacto");
         Assert.That(cut.Find("#destino").GetAttribute("value"), Is.EqualTo("31.5"));
         Assert.That(cut.Find("button[type=submit]").HasAttribute("disabled"), Is.False, "se corrige y se vuelve a guardar");
     }

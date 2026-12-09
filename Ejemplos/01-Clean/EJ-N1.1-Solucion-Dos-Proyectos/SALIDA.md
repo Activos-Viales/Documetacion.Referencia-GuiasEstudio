@@ -10,6 +10,7 @@ El ejemplo no guarda código en esta carpeta: se arma desde cero, dentro del con
 - **Dos corridas:**
   - **Corrida 1**, 2026-12-08, de 21:01:06 a 21:02:14 (hora de Argentina): los pasos 1.2 a 1.11. La falla provocada no apareció, porque la orden de quitar la referencia llevaba la ruta de la carpeta (ver «La trampa»).
   - **Corrida 2**, 2026-12-09, de 05:43:29 a 05:43:42 (hora de Argentina; 08:43:29 a 08:43:42 UTC, como la muestra el contenedor en la primera y la última línea): los mismos pasos, más la falla provocada con la ruta del `.csproj`. **Es la que sigue la guía.**
+  - **Corrida 3**, 2026-12-09, a las 10:09:19 (hora de Argentina; 13:09:19 UTC): un `global.json` que pide un SDK que la imagen no tiene. Es aparte: no arma la solución ni usa el repo.
 - **Cómo se corre** (desde la raíz del repo, con el guion de la corrida 2 guardado como `ej-n1-1.sh`; el repo se monta sólo para leer, y del repo se usa sólo `global.json`):
 
 ```bash
@@ -26,7 +27,7 @@ docker run --rm -v "$PWD":/src:ro -w /tmp \
 
 | Paso | Orden | rc | Resultado |
 | --- | --- | --- | --- |
-| 1.2 | `dotnet --version` | 0 | `10.0.403` |
+| 1.2 | `dotnet --version` | 0 | `10.0.403`. El título del paso en la salida dice «respeta global.json», pero con un solo SDK en la imagen eso no se distingue: la misma orden da lo mismo sin el archivo. Lo que pasa cuando el archivo pide un SDK que no está, en la corrida 3 |
 | 1.3 | `dotnet new sln -n Viales` | 0 | crea `Viales.slnx` (con el SDK 10, `.slnx`, no `.sln`; se ve en la corrida 1) |
 | 1.4 | `dotnet new classlib -n Viales.Dominio -o src/Viales.Dominio --framework net10.0` | 0 | biblioteca creada y restaurada |
 | 1.5 | `dotnet new console -n Viales.Consola -o src/Viales.Consola --framework net10.0` | 0 | consola creada y restaurada |
@@ -41,6 +42,7 @@ docker run --rm -v "$PWD":/src:ro -w /tmp \
 
 - **La falla es la regla misma:** sin la referencia en el `.csproj`, el espacio de nombres `Viales` no existe para el compilador, aunque el proyecto esté en la misma solución y el `using` esté escrito. `(1,7)` es la línea y la columna; la pista está al final del mensaje: *assembly reference*.
 - **La trampa:** `dotnet add … reference` acepta la carpeta, pero `dotnet remove … reference` con la carpeta responde «could not be found», **sale con 0** y no toca el `.csproj`: el build siguiente compila y la falla no aparece. Pasó en las dos corridas con el SDK 10.0.403, y antes con el SDK 10.0.400, en el laboratorio público `hdcm-dev/Lab-Documentos` (`Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L05-quitar-con-carpeta.txt`, revisión `203ebd7`). Para quitar una referencia se usa la ruta del `.csproj`, y se lee el mensaje, no sólo el código de salida.
+- **Si `global.json` pide un SDK que no está, `dotnet` no arranca** (corrida 3): ni `dotnet --version` ni `dotnet new` corren, salen con 155 y dicen «A compatible .NET SDK was not found.», con la versión pedida, la ruta del archivo y los SDK instalados. Con `latestPatch`, un parche anterior no sirve: el archivo pide 10.0.404 y la imagen tiene 10.0.403. En una carpeta sin `global.json`, la misma imagen da `10.0.403`.
 - **El separador decimal:** en el contenedor la corrida escribe `12.5`; en una computadora configurada en español puede verse `12,5`.
 
 ## Salida completa (corrida 2)
@@ -565,4 +567,124 @@ corre dotnet build src/Viales.Consola
 paso "1.11 Vuelta atras: se repone la referencia y compila de nuevo"
 corre dotnet add src/Viales.Consola reference src/Viales.Dominio
 corre dotnet build src/Viales.Consola
+```
+
+## Salida completa (corrida 3): un global.json que pide un SDK ausente
+
+Sin cortes. Se corre sin montar el repo, con el guion de abajo guardado como `sdk-ausente.sh`:
+
+```bash
+docker run --rm -w /tmp \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  bash -c "$(cat sdk-ausente.sh)"
+```
+
+El guion junta la salida de error con la normal (`exec 2>&1`). `dotnet` escribe el aviso por la de error y la lista de SDK por la normal; por eso `10.0.403 [/usr/share/dotnet/sdk]` aparece al final de cada aviso, separado de «Installed SDKs:».
+
+```text
+2026-12-09T13:09:19+00:00
+
+### 3.1 Un global.json que pide un SDK que no está: 10.0.404, con latestPatch
+
+$ cat global.json
+{
+  "sdk": {
+    "version": "10.0.404",
+    "rollForward": "latestPatch",
+    "allowPrerelease": false
+  }
+}
+[rc=0]
+$ dotnet --list-sdks
+10.0.403 [/usr/share/dotnet/sdk]
+[rc=0]
+
+### 3.2 dotnet --version en esa carpeta
+
+$ dotnet --version
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application '--version' does not exist or is not a managed .dll or .exe.
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 10.0.404
+global.json file: /tmp/ausente/global.json
+
+Installed SDKs:
+
+Install the [10.0.404] .NET SDK or update [/tmp/ausente/global.json] to match an installed SDK.
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+10.0.403 [/usr/share/dotnet/sdk]
+[rc=155]
+
+### 3.3 dotnet new console en esa carpeta
+
+$ dotnet new console -n Prueba -o Prueba --framework net10.0
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'new' does not exist or is not a managed .dll or .exe.
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 10.0.404
+global.json file: /tmp/ausente/global.json
+
+Installed SDKs:
+
+Install the [10.0.404] .NET SDK or update [/tmp/ausente/global.json] to match an installed SDK.
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+10.0.403 [/usr/share/dotnet/sdk]
+[rc=155]
+
+### 3.4 La misma orden en una carpeta sin global.json
+
+$ dotnet --version
+10.0.403
+[rc=0]
+
+2026-12-09T13:09:19+00:00
+```
+
+### El guion de la corrida 3 (`sdk-ausente.sh`)
+
+```bash
+set -u
+paso(){ echo; echo "### $1"; echo; }
+fin(){ echo "[rc=$1]"; }
+corre(){ echo "\$ $*"; "$@"; r=$?; fin $r; return $r; }
+exec 2>&1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+date -Is
+
+paso "3.1 Un global.json que pide un SDK que no está: 10.0.404, con latestPatch"
+mkdir -p /tmp/ausente && cd /tmp/ausente
+cat > global.json <<'EOF'
+{
+  "sdk": {
+    "version": "10.0.404",
+    "rollForward": "latestPatch",
+    "allowPrerelease": false
+  }
+}
+EOF
+corre cat global.json
+corre dotnet --list-sdks
+
+paso "3.2 dotnet --version en esa carpeta"
+corre dotnet --version
+
+paso "3.3 dotnet new console en esa carpeta"
+corre dotnet new console -n Prueba -o Prueba --framework net10.0
+
+paso "3.4 La misma orden en una carpeta sin global.json"
+mkdir -p /tmp/sin && cd /tmp/sin
+corre dotnet --version
+
+echo; date -Is
 ```

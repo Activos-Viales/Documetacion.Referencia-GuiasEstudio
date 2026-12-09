@@ -30,6 +30,7 @@ curl -s http://127.0.0.1:5090/encuesta    # y /encuesta/3, /encuesta/2
 | 3 | `/encuesta` | 0 | **200**. «Paso 1 de 3»; el paso 1 con `aria-current="step"`, los pasos 2 y 3 pendientes; sólo se dibuja el contenido del paso 1 (`data-testid="paso-1"`); «Anterior» sale `disabled` y «Siguiente» habilitado |
 | 4 | `/encuesta/3`, sin haber pasado por el 1 | 0 | **200**, y muestra el **paso 1**, no el 3: la página no deja saltar pasos por la dirección |
 | 5 | `/encuesta/2` | 0 | **200**, también el **paso 1** |
+| 6 | el puerto publicado, desde el host (corrida aparte) | 0 / 56 | escuchando en `0.0.0.0:5090`: **200**; escuchando sólo en `127.0.0.1:5091`, aunque esté publicado: **sin respuesta** (`HTTP 000`, rc 56) |
 
 ## Lo que sirve a quien escribe
 
@@ -101,3 +102,43 @@ data-testid="paso-1"
 
 2026-12-09T09:56:31+00:00
 ```
+
+## Corrida que se sumó después (2026-12-09, 10:04 a 10:07, hora de Argentina)
+
+### 6. Verla desde fuera del contenedor: el puerto publicado y la dirección de escucha
+
+La misma revisión y la misma imagen (`dotnet --version` da 10.0.403), con el contenedor abierto publicando dos puertos. Adentro, la aplicación corre dos veces, cada una desde su propia copia de la carpeta (cada una crea su base SQLite): una escucha en todas las interfaces, la otra sólo en la interfaz interna del contenedor.
+
+```bash
+docker run --rm -it -p 5090:5090 -p 5091:5091 -v "$PWD":/lab -w /lab/src/MovilidadUrbana.Web \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
+# dentro del contenedor, ya compilado (paso 1):
+ASPNETCORE_ENVIRONMENT=Development dotnet bin/Debug/net10.0/MovilidadUrbana.Web.dll --urls http://0.0.0.0:5090 &
+# y, desde una copia de la carpeta:
+ASPNETCORE_ENVIRONMENT=Development dotnet bin/Debug/net10.0/MovilidadUrbana.Web.dll --urls http://127.0.0.1:5091 &
+```
+
+Adentro del contenedor responden las dos:
+
+```text
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:5090/encuesta
+HTTP 200
+[rc=0]
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:5091/encuesta
+HTTP 200
+[rc=0]
+```
+
+Desde el host, en otra terminal (lo mismo que pide un navegador del host):
+
+```text
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:5090/encuesta
+HTTP 200
+[rc=0]
+$ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:5091/encuesta
+HTTP 000
+[rc=56]
+```
+
+Hacen falta las dos cosas: publicar el puerto y escuchar en todas las interfaces. Con `127.0.0.1`, el pedido que llega por el puerto publicado no encuentra a nadie escuchando, y la conexión se corta (rc 56 de `curl`: falla al recibir).

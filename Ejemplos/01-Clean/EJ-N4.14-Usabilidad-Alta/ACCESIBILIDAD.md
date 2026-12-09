@@ -9,7 +9,7 @@ Fuente: WCAG 2.2, Recomendación del W3C (https://www.w3.org/TR/WCAG22/), y sus 
 - **Criterio:** WCAG 2.2, 2.1.1 Keyboard (nivel A): «All functionality of the content is operable through a keyboard interface».
 - **Qué se comprueba:**
   1. Ningún elemento de la pantalla de alta ni de la barra y el menú tiene un manejador del puntero (`@onclick` y parecidos) si no es un control nativo (`button`, `input`, `select`, `textarea`, `form`) o un enlace con `href`. Un `div` con `@onclick` no recibe el foco ni responde a Enter: el teclado no llega (la falla F54 de WCAG: «using only pointing-device-specific event handlers»).
-  2. Ningún elemento lleva `tabindex` negativo.
+  2. Ningún control lleva `tabindex` negativo: ni un control nativo, ni un enlace con `href`, ni un elemento con un manejador del puntero. El destino de un foco programático (un aviso al que el código lleva el foco) puede llevar `tabindex="-1"`: no es un control y no sale del recorrido de `Tab` nada que el teclado tenga que usar.
   3. Cada campo del formulario tiene su etiqueta (`label for`), y «Guardar» es el botón de envío del formulario.
   4. Las excepciones se escriben con su equivalente de teclado, y el equivalente tiene su prueba. Hay una: el fondo oscuro que cierra el menú lateral con un clic; con teclado, lo cierra el mismo botón que lo abrió.
 - **Pruebas:** `tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/AccesibilidadDelAltaTests.cs`, las que empiezan con `A11Y_ALTA_1`, y `El_fondo_que_cierra_el_menu_tiene_su_equivalente_de_teclado`. Miran el formulario vacío, después de un rechazo, después del alta y la barra con el menú abierto.

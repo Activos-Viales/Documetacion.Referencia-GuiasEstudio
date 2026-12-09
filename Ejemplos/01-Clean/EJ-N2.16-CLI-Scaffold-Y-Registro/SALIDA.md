@@ -1,11 +1,11 @@
 # EJ-N2.16 · Salida
 
-Una sola corrida, sobre la carpeta completa (pasos 1 a 13): la herramienta local, dos fallas por el proyecto equivocado, una migración vacía generada y quitada, la base creada con la CLI, el *scaffold* de esa base y su comparación con el modelo, la falla de regenerar sobre lo editado y el registro del SQL del alta.
+Una corrida sobre la carpeta completa (pasos 1 a 13), y otra que repite el filtro del paso 12 (paso 14, del 2026-12-09, 10:03 a 10:11, hora de Argentina): la herramienta local, dos fallas por el proyecto equivocado, una migración vacía generada y quitada, la base creada con la CLI, el *scaffold* de esa base y su comparación con el modelo, la falla de regenerar sobre lo editado y el registro del SQL del alta.
 
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 06:51:09 a 06:58:04 (hora de Argentina; 09:51:09 a 09:58:04 UTC, como la muestra el contenedor). De 06:51 a 06:57 el SDK esperó la base; los pasos 1 a 4 no la necesitan.
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. La base, `postgis/postgis:18-3.7`; su registro de arranque dice `PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5)`. El digest de la imagen no se leyó en esta corrida: SIN VERIFICAR que sea el que registró EJ-N2.7 (`sha256:d15ce495…3f21269`).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. La base, `postgis/postgis:18-3.7`; su registro de arranque dice `PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5)`. Digest de la base: `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído en el mismo equipo con `docker image inspect --format "{{index .RepoDigests 0}}" postgis/postgis:18-3.7`; la etiqueta apuntaba a esa imagen desde antes de la corrida (su última asignación es anterior); es el mismo que registró EJ-N2.7.
 - **Paquetes,** de `Directory.Packages.props`, en la raíz del repo: los de EJ-N2.7 (en Infrastructure, `Microsoft.EntityFrameworkCore` 10.0.12, `Microsoft.EntityFrameworkCore.Relational` 10.0.12 y `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; en la WebAPI, `Microsoft.EntityFrameworkCore.Design` 10.0.12; en las pruebas, NUnit 4.3.2, `Microsoft.NET.Test.Sdk` 17.14.0 y `NUnit3TestAdapter` 5.0.0). Ninguno nuevo. La herramienta `dotnet-ef` 10.0.12, del manifiesto `.config/dotnet-tools.json` de la raíz.
 - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben adentro del segundo):
 
@@ -47,10 +47,13 @@ docker stop ej-n2-16-pg
 | 9 | El modelo del proyecto, para comparar | 0 | `TramoConfiguration.cs` y las propiedades públicas de `Tramo` |
 | 10 | **Falla provocada:** una línea a mano en `Tramo.cs` del *scaffold*, una parte propia en `Tramo.Propio.cs`, y regenerar | **1**, 0 | Sin `--force`: `The following file(s) already exist…` y no escribe. Con `--force`: la línea a mano desaparece (`grep -c` da 0, rc 1); `Tramo.Propio.cs` queda igual |
 | 11 | `dotnet test` sin base (`Category!=Base`) | 0 | 62 en verde: 36 en Domain, 8 en Application, 16 en Infrastructure y 2 en WebAPI |
-| 12 | `dotnet test` de Infrastructure con la salida de cada prueba | 0 | 26 en verde. El filtro `FullyQualifiedName~Registro` no achicó la corrida: corrieron las 26 pruebas de Infrastructure (la causa, SIN VERIFICAR). Las cinco de `Registro/` están al final del paso |
+| 12 | `dotnet test` de Infrastructure con la salida de cada prueba | 0 | 26 en verde. El filtro `FullyQualifiedName~Registro` no achicó la corrida: corrieron las 26 pruebas de Infrastructure (la causa, en el paso 14). Las cinco de `Registro/` están al final del paso |
 | 13 | Estado final, `dotnet test` con base | 0 | 72 en verde: 36, 8, 26 y 2 |
+| 14 | El filtro del paso 12, otra vez: con la carpeta y con el `.csproj` (con base), y con otros filtros (sin base) | 0 | `FullyQualifiedName~Registro` corre las 26 también con la ruta al `.csproj`. Achican a las 5 de `Registro/`: `FullyQualifiedName~Tests.Registro.` y `Name~Registro`; `FullyQualifiedName~RegistroDelAlta` deja 3. `ClassName~Registro` y `Namespace=…` no encuentran ninguna |
 
 **Medido después de la corrida** (con `diff`, fuera del contenedor): `migrations remove` (paso 6) no dejó la instantánea igual que antes. Revirtió el modelo desde la migración anterior y escribió tres líneas de otra forma, equivalentes: `b.ToTable("Rutas", (string)null);` en lugar de `b.ToTable("Rutas");`, lo mismo con `Zonas`, y `b.ToTable("Tramos", null, t =>` en lugar de `b.ToTable("Tramos", t =>`. Las pruebas de los pasos 11 a 13 corrieron con esa instantánea (`El_modelo_no_tiene_cambios_sin_migrar` en verde). En la carpeta se repuso la instantánea de EJ-N2.7, sin cambios.
+
+**El filtro** (paso 14): `FullyQualifiedName~Registro` elige las 26 pruebas, con la carpeta o con el `.csproj`, mientras que `FullyQualifiedName~Tests.Registro.`, con el punto del espacio de nombres, elige las 5 de `Registro/`. Que la palabra suelta coincida con la ruta del ensamblado (la carpeta del ejemplo termina en `-Y-Registro`) se deduce y no se probó: SIN VERIFICAR.
 
 ## Lo que sirve a quien escribe
 
@@ -1211,4 +1214,76 @@ Passed!  - Failed:     0, Passed:    26, Skipped:     0, Total:    26, Duration:
 [rc=0]
 
 2026-12-09T09:58:04+00:00
+```
+
+### 14. El filtro del paso 12, otra vez
+
+Con base, la misma orden del paso 12 con la carpeta y con la ruta al `.csproj` (de la salida, sólo el descubrimiento y el resumen):
+
+```text
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests --no-build --filter "FullyQualifiedName~Registro" 2>&1 | grep -E "discovered|Total tests|Passed:|Passed!|Failed!"
+Passed!  - Failed:     0, Passed:    26, Skipped:     0, Total:    26, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~Registro" --logger "console;verbosity=detailed"
+   NUnit3TestExecutor discovered 26 of 26 NUnit test cases using Current Discovery mode, Non-Explicit run
+Total tests: 26
+     Passed: 26
+[rc=0]
+```
+
+Sin base (sin `ConnectionStrings__TramosPruebas`: las que piden base quedan ignoradas), con otros filtros:
+
+```text
+2026-12-09T13:10:31Z
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~Registro" 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+Passed!  - Failed:     0, Passed:    16, Skipped:    10, Total:    26, Duration: 695 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~Tests.Registro." 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+Passed!  - Failed:     0, Passed:     2, Skipped:     3, Total:     5, Duration: 558 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~RegistroDelAlta" 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+Skipped! - Failed:     0, Passed:     0, Skipped:     3, Total:     3, Duration: 21 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "ClassName~Registro" 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+No test matches the given testcase filter `ClassName~Registro` in /repo/Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/tests/EJ-N2.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "Namespace=Tramos.Infrastructure.Tests.Registro" 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+No test matches the given testcase filter `Namespace=Tramos.Infrastructure.Tests.Registro` in /repo/Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/tests/EJ-N2.16.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "Name~Registro" 2>&1 | grep -E "Passed!|Failed!|No test matches|Skipped!"
+Passed!  - Failed:     0, Passed:     2, Skipped:     3, Total:     5, Duration: 517 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --list-tests 2>&1 | grep -c '^    '
+26
+[rc=0]
+$ dotnet test tests/EJ-N2.16.Tramos.Infrastructure.Tests/EJ-N2.16.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~Registro" --logger "console;verbosity=normal" 2>&1 | grep -E '^\s+(Passed|Skipped|Failed) ' | sed -E 's/ \[.*//' | sort | uniq -c | sort -rn | head -40
+      1   Skipped Migrar_crea_la_base_le_aplica_Inicial_y_una_segunda_vez_no_aplica_nada
+      1   Skipped LogTo_muestra_el_SQL_del_alta_sin_los_valores
+      1   Skipped LogTo_con_EnableSensitiveDataLogging_muestra_tambien_los_valores
+      1   Skipped Falla_una_superficie_fuera_del_catalogo_escrita_por_SQL_la_rechaza_la_base_con_23514
+      1   Skipped Falla_sin_migrar_la_base_vacia_no_tiene_tablas_y_el_primer_INSERT_da_42P01
+      1   Skipped Falla_las_rutas_leidas_sin_seguimiento_no_se_guardan_si_cambian
+      1   Skipped El_registro_de_la_aplicacion_recibe_el_mismo_SQL_sin_LogTo
+      1   Skipped El_alta_con_una_ruta_que_no_existe_se_rechaza_sin_escribir
+      1   Skipped El_alta_con_el_caso_de_uso_pregunta_por_la_ruta_y_por_el_codigo_y_confirma_un_INSERT
+      1   Skipped Contraste_leida_con_seguimiento_el_mismo_cambio_sale_en_un_UPDATE
+      1   Passed Zona_ruta_y_tramo_estan_en_Domain_y_Domain_no_referencia_EF_Core
+      1   Passed Sin_proveedor_el_contexto_no_arma_su_modelo
+      1   Passed Sin_datos_sensibles_el_error_nombra_la_clave_pero_no_su_valor
+      1   Passed Salen_tres_entidades_del_diccionario
+      1   Passed La_unica_migracion_es_Inicial
+      1   Passed La_ruta_pertenece_a_una_zona_y_la_zona_es_obligatoria
+      1   Passed Infrastructure_solo_depende_de_Application_y_Domain
+      1   Passed El_tramo_pertenece_a_una_ruta_por_una_propiedad_que_la_clase_no_tiene
+      1   Passed El_numero_de_zona_y_el_codigo_de_ruta_no_los_genera_la_base
+      1   Passed El_nombre_de_la_zona_es_obligatorio_y_unico
+      1   Passed El_modelo_no_tiene_cambios_sin_migrar
+      1   Passed El_modelo_completo_como_lo_describe_EF
+      1   Passed El_codigo_del_tramo_es_unico_admite_nulo_y_se_guarda_como_texto_de_10
+      1   Passed Con_el_proveedor_cada_entidad_tiene_su_tabla_y_el_tramo_su_restriccion_de_catalogo
+      1   Passed Con_datos_sensibles_el_error_muestra_el_valor_que_choco
+      1   Passed Cada_entidad_tiene_su_clave
+[rc=0]
+2026-12-09T13:10:43Z
 ```

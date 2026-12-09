@@ -410,6 +410,31 @@ public class TrazabilidadTests
             Linea($"  causa: {interna.GetType().Name}: {interna.Message}");
     }
 
+    [Test]
+    public async Task Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior()
+    {
+        var id = await AltaDesdeLaAplicacionAsync("ana.carga", "RN99990020");
+        var alta = await TrazaAsync(id);
+        Linea($"Después del alta:            {alta}");
+
+        // Otra persona corrige la superficie con ExecuteUpdate: un UPDATE directo, sin cargar el tramo ni SaveChanges.
+        _sql.Limpiar();
+        await using (var db = DeLaAplicacion("beto.carga"))
+        {
+            var filas = await db.Tramos.Where(t => t.Id == id)
+                .ExecuteUpdateAsync(s => s.SetProperty(t => t.Superficie, Superficie.NoPavimentada));
+            Linea($"ExecuteUpdate devolvió {filas}");
+        }
+        var despues = await TrazaAsync(id);
+        Linea($"Después de ExecuteUpdate:    {despues}");
+
+        Assert.That(_sql.Comandos.Last(), Does.StartWith("UPDATE \"Tramos\""));
+        // El interceptor no corrió: la fila sigue firmada por quien la modificó antes, aunque el cambio sea de otro.
+        Assert.That(despues.AutorDeLaModificacion, Is.EqualTo("ana.carga"));
+        // La fecha sí cambia: la pone el disparador de la base, que no depende de EF Core.
+        Assert.That(despues.FechaDeModificacion, Is.GreaterThan(alta.FechaDeModificacion));
+    }
+
     // --- Ayudas ---
 
     private async Task<Guid> AltaDesdeLaAplicacionAsync(

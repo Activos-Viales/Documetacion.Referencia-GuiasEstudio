@@ -7,7 +7,7 @@ La prueba con un usuario de carga (`USABILIDAD/Guion.md`) **no se condujo**: no 
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 08:12:20 a 08:14:15 (hora de Argentina; 11:12:20 a 11:14:15 UTC, como la muestra el contenedor). La base quedó lista a las 08:11:57.
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403, el que fija `global.json`) y `postgis/postgis:18-3.7`, con su volumen en `/var/lib/postgresql`. El digest de la imagen de PostGIS no se midió (SIN VERIFICAR).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403, el que fija `global.json`) y `postgis/postgis:18-3.7`, con su volumen en `/var/lib/postgresql`. El digest de la imagen de PostGIS es `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (imagen creada el 2026-12-07T16:54:38Z): se leyó después, con `docker image inspect --format '{{index .RepoDigests 0}}' postgis/postgis:18-3.7`, sobre la misma imagen local.
 - **Cómo:** como en EJ-N4.10. Dos contenedores en la misma red: la base escucha en `127.0.0.1:5432` y el SDK se une a su red (`--network container:<base>`), así que la base, la API (`127.0.0.1:5071`) y el panel (`127.0.0.1:5081`) se hablan por loopback, sin publicar puertos. La base deja la hora en que quedó lista en `/senal/listo` (paso 4). Dentro del SDK, el repo está montado en sólo lectura en `/rg`, y las órdenes corren sobre una copia (`/tmp/w`, con `global.json`, `Directory.Packages.props` y `.config` de la raíz); el último paso compara la copia con el original.
 - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben dentro del SDK, desde la carpeta del ejemplo):
 
@@ -458,4 +458,167 @@ la copia quedó igual al original
 [rc=0]
 
 2026-12-09T11:14:15+00:00
+````
+
+## Segunda corrida · la comprobación de teclado acotada y la prueba del 400 completa
+
+### Qué se corrió
+
+- **Fecha:** 2026-12-09, de 10:30:36 a 10:31:26 (hora de Argentina; 13:30:36 a 13:31:26 UTC, como la muestra el contenedor).
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. Sin base y sin API: sólo el proyecto de pruebas del panel.
+- **Qué cambió en el ejemplo antes de correr:**
+  - `Requisitos.cs`: el `tabindex` negativo cuenta sólo en un control (un control nativo, un enlace con `href` o un elemento con un manejador del puntero). El destino de un foco programático, como un aviso al que se lleva el foco, puede llevar `tabindex="-1"`. El comentario de `DelPuntero` distingue el botón (Enter o Espacio) del enlace (Enter).
+  - `ACCESIBILIDAD.md`, punto 2 de A11Y-ALTA-1: «Ningún control lleva `tabindex` negativo».
+  - `AccesibilidadDelAltaTests.cs`: la prueba del 400 suma las dos condiciones que ya tenían las del 422: ningún otro campo marcado y el aviso con `role="alert"`.
+- **Cómo:** como la primera corrida: el repo montado en sólo lectura en `/rg` y las órdenes sobre una copia en `/tmp/w`. Los pasos 9.2 a 9.4 cambian un archivo de la copia y lo reponen; el último compara la copia con el original.
+
+### Resultado, paso por paso
+
+| Paso | Qué | Resultado |
+| --- | --- | --- |
+| 9.1 | Accesibilidad sin API, con la comprobación acotada | 10 en verde. El 400 deja marcada sólo la superficie y muestra el aviso «No se guardó el tramo: revisá los datos marcados y volvé a guardar.» |
+| 9.2 | **Falla 2** otra vez: «Cargar otro tramo» con `tabindex="-1"` | 1 de 3 falla, con el mismo mensaje: `<button.btn>: tabindex="-1" lo saca del orden del teclado`. La comprobación acotada la sigue viendo: es un `button` |
+| 9.3 | El aviso con `role="alert"` y `tabindex="-1"` (el destino de un foco programático) | 3 de 3 en verde: el aviso no es un control |
+| 9.4 | El mismo aviso con la comprobación de antes | 1 de 3 falla: `<div.alerta>: tabindex="-1" lo saca del orden del teclado`. Es el falso positivo que la versión acotada saca |
+| 9.5 | Estado final | 61 del panel en verde, sin base; la copia, igual al original |
+
+### Salida completa
+
+Como la de arriba: cada orden empieza con `$` y termina con `[rc=…]`, y la primera y la última línea son la hora de inicio y de fin. En 9.1, el registro detallado imprime dos veces lo que escribe cada prueba.
+
+````text
+2026-12-09T13:30:36+00:00
+### 9.0 El SDK
+$ dotnet --version
+10.0.403
+[rc=0]
+
+### 9.1 La comprobación acotada y la prueba del 400 con sus dos aserciones
+$ grep -n 'nativo || eventos.Length' tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/Requisitos.cs
+55:            if ((nativo || eventos.Length > 0) && tabindex is not null && int.TryParse(tabindex, out var t) && t < 0)
+[rc=0]
+
+$ dotnet build tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj -nologo 2>&1 | grep -E 'Warn|Error' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+
+$ dotnet test tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj --no-build --filter 'FullyQualifiedName~Accesibilidad&Category!=Base' --logger 'console;verbosity=detailed' 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File|^\s+at |^\s+--- En|^\s+--- End|^Stack Trace|^\s*Stack Trace|^NUnit Adapter|^Running selected|NUnit3TestExecutor" | grep -E '400 en|aviso \(role|^\s+(Passed|Failed) |^(Passed|Failed)!|Total tests|Passed:|Failed:'
+400 en Superficie: #superficie aria-invalid="true" -> «Elegí la superficie: pavimentada o no pavimentada.»
+  aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed A11Y_ALTA_1_con_un_error_y_despues_del_exito_tambien [438 ms]
+  Passed A11Y_ALTA_1_el_formulario_vacio_se_usa_solo_con_teclado [7 ms]
+  Passed A11Y_ALTA_1_la_barra_y_el_menu_lateral_se_usan_con_teclado [29 ms]
+  Passed A11Y_ALTA_2_al_corregir_el_campo_deja_de_estar_marcado [15 ms]
+  Passed A11Y_ALTA_2_un_400_por_la_superficie_identifica_la_lista_con_el_texto_del_panel [14 ms]
+ 400 en Superficie: #superficie aria-invalid="true" -> «Elegí la superficie: pavimentada o no pavimentada.»
+   aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed A11Y_ALTA_2_un_422_identifica_el_campo_y_describe_el_error_en_texto("Codigo","codigo","La ruta RN1234 no existe.") [8 ms]
+   aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed A11Y_ALTA_2_un_422_identifica_el_campo_y_describe_el_error_en_texto("Codigo","codigo","Ya existe un tramo con el código RN99990040.") [6 ms]
+   aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed A11Y_ALTA_2_un_422_identifica_el_campo_y_describe_el_error_en_texto("ProgresivaOrigenKm","origen","La progresiva de origen no puede pasar de 999999.999 km.") [6 ms]
+   aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed A11Y_ALTA_2_un_422_identifica_el_campo_y_describe_el_error_en_texto("ProgresivaDestinoKm","destino","La progresiva de destino tiene que ser mayor que la de origen.") [5 ms]
+   aviso (role=alert): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
+  Passed El_fondo_que_cierra_el_menu_tiene_su_equivalente_de_teclado [6 ms]
+Total tests: 10
+     Passed: 10
+[rc=0]
+
+### 9.2 La falla provocada 2, con la comprobación acotada: «Cargar otro tramo» con tabindex="-1"
+$ cp src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor /tmp/AltaDeTramo.razor
+[rc=0]
+
+$ sed -i 's/<button type="button" class="btn btn--primario" @onclick="CargarOtro">/<button type="button" class="btn btn--primario" tabindex="-1" @onclick="CargarOtro">/' src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+[rc=0]
+
+$ diff /tmp/AltaDeTramo.razor src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+42c42
+<             <button type="button" class="btn btn--primario" @onclick="CargarOtro">Cargar otro tramo</button>
+---
+>             <button type="button" class="btn btn--primario" tabindex="-1" @onclick="CargarOtro">Cargar otro tramo</button>
+[rc=1]
+
+$ dotnet build tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj -nologo 2>&1 | grep -E 'Warn|Error' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+
+$ dotnet test tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj --no-build --filter 'FullyQualifiedName~A11Y_ALTA_1' 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File|^\s+at |^\s+--- En|^\s+--- End|^Stack Trace|^\s*Stack Trace|^NUnit Adapter|^Running selected|NUnit3TestExecutor" | grep -E 'tabindex|^\s+(Passed|Failed) |^(Passed|Failed)!'
+  Failed A11Y_ALTA_1_con_un_error_y_despues_del_exito_tambien [538 ms]
+  But was:  < "<button.btn>: tabindex="-1" lo saca del orden del teclado" >
+Failed!  - Failed:     1, Passed:     2, Skipped:     0, Total:     3, Duration: 572 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+$ cp /tmp/AltaDeTramo.razor src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+[rc=0]
+
+### 9.3 El destino de un foco programático: el aviso con role="alert" y tabindex="-1"
+$ sed -i 's/ role="alert">/ role="alert" tabindex="-1">/' src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+[rc=0]
+
+$ diff /tmp/AltaDeTramo.razor src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+50c50
+<             <div class="@(estado == EstadoDelAlta.Indisponible ? "alerta alerta--aviso" : "alerta alerta--error")" role="alert">
+---
+>             <div class="@(estado == EstadoDelAlta.Indisponible ? "alerta alerta--aviso" : "alerta alerta--error")" role="alert" tabindex="-1">
+[rc=1]
+
+$ dotnet build tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj -nologo 2>&1 | grep -E 'Warn|Error' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+
+$ dotnet test tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj --no-build --filter 'FullyQualifiedName~A11Y_ALTA_1' 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File|^\s+at |^\s+--- En|^\s+--- End|^Stack Trace|^\s*Stack Trace|^NUnit Adapter|^Running selected|NUnit3TestExecutor" | grep -E 'tabindex|^\s+(Passed|Failed) |^(Passed|Failed)!'
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 459 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+### 9.4 El mismo aviso con la comprobación de antes (tabindex negativo en cualquier elemento)
+$ cp tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/Requisitos.cs /tmp/Requisitos.cs
+[rc=0]
+
+$ sed -i 's/if ((nativo || eventos.Length > 0) \&\& tabindex is not null/if (tabindex is not null/' tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/Requisitos.cs
+[rc=0]
+
+$ diff /tmp/Requisitos.cs tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/Requisitos.cs
+55c55
+<             if ((nativo || eventos.Length > 0) && tabindex is not null && int.TryParse(tabindex, out var t) && t < 0)
+---
+>             if (tabindex is not null && int.TryParse(tabindex, out var t) && t < 0)
+[rc=1]
+
+$ dotnet build tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj -nologo 2>&1 | grep -E 'Warn|Error' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+
+$ dotnet test tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj --no-build --filter 'FullyQualifiedName~A11Y_ALTA_1' 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File|^\s+at |^\s+--- En|^\s+--- End|^Stack Trace|^\s*Stack Trace|^NUnit Adapter|^Running selected|NUnit3TestExecutor" | grep -E 'tabindex|^\s+(Passed|Failed) |^(Passed|Failed)!'
+  Failed A11Y_ALTA_1_con_un_error_y_despues_del_exito_tambien [501 ms]
+  But was:  < "<div.alerta>: tabindex="-1" lo saca del orden del teclado" >
+Failed!  - Failed:     1, Passed:     2, Skipped:     0, Total:     3, Duration: 534 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+$ cp /tmp/Requisitos.cs tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/Requisitos.cs && cp /tmp/AltaDeTramo.razor src/EJ-N4.14.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+[rc=0]
+
+### 9.5 Estado final: las pruebas del panel sin base, y la copia igual al original
+$ dotnet build tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj -nologo 2>&1 | grep -E 'Warn|Error' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+
+$ dotnet test tests/EJ-N4.14.Tramos.Panel.Tests/EJ-N4.14.Tramos.Panel.Tests.csproj --no-build --filter 'Category!=Base' 2>&1 | grep -E '^(Passed|Failed)!'
+Passed!  - Failed:     0, Passed:    61, Skipped:     0, Total:    61, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+$ diff -r -x bin -x obj /rg/Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta /tmp/w/Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta && echo iguales
+iguales
+[rc=0]
+
+2026-12-09T13:31:26+00:00
 ````

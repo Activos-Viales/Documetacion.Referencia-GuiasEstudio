@@ -33,14 +33,15 @@ internal static class Pantalla
         return campo?.QuerySelector(".validation-message")?.TextContent.Trim();
     }
 
+    /// <summary>El texto del aviso, o null si no hay. La región del aviso está siempre: vacía, no cuenta.</summary>
     public static string? Aviso(IRenderedComponent<AltaDeTramo> cut) =>
-        cut.FindAll("[role=alert], [role=status]").FirstOrDefault()?.TextContent.Trim();
+        cut.FindAll("[role=alert], [role=status]").Select(a => a.TextContent.Trim()).FirstOrDefault(t => t.Length > 0);
 
     /// <summary>Lo que se ve, en pocas líneas, para la salida de la prueba.</summary>
     public static void Imprimir(IRenderedComponent<AltaDeTramo> cut)
     {
         TestContext.Out.WriteLine($"  estado: {Estado(cut)}");
-        var aviso = cut.FindAll("[role=alert], [role=status]").FirstOrDefault();
+        var aviso = cut.FindAll("[role=alert], [role=status]").FirstOrDefault(a => a.TextContent.Trim().Length > 0);
         if (aviso is not null)
             TestContext.Out.WriteLine($"  aviso ({aviso.ClassName}): {aviso.TextContent.Trim()}");
         foreach (var campo in cut.FindAll(".form__field"))

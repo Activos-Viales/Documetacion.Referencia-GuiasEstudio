@@ -26,10 +26,10 @@
 </div>
 
 <div class="contenido">
-    @if (acuse is not null)
-    {
-        <p class="msg-state msg-state--ok" role="status" data-acuse>@acuse</p>
-    }
+    @* La región viva del acuse está siempre, vacía hasta el sí: así el lector de pantalla ya la conoce cuando cambia. *@
+    <div role="status">
+        @if (acuse is not null) { <p class="msg-state msg-state--ok" data-acuse>@acuse</p> }
+    </div>
     @if (errorDeBaja is not null)
     {
         <p class="msg-state msg-state--error" role="alert">@errorDeBaja</p>

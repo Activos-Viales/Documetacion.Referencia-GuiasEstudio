@@ -26,9 +26,14 @@
 **Cómo se corre** (desde la raíz del repo; las órdenes completas, con la base, están en `SALIDA.md`):
 
 ```bash
+# la base, con los datos en memoria: se borran al pararla
 docker run -d --rm --name ej-n1-17-pg -e POSTGRES_PASSWORD=guias \
   --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
 
+# esperar a que la base acepte conexiones: puede tardar (150 s en una corrida, 2 s en otra)
+until docker exec ej-n1-17-pg pg_isready -h localhost -U postgres -q; do sleep 2; done
+
+# el SDK, en la misma red que la base: la ve en localhost:5432
 docker run --rm -it --network container:ej-n1-17-pg -v "$PWD":/repo \
   -w /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico \
   --user "$(id -u):$(id -g)" -e HOME=/tmp \

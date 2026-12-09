@@ -8,7 +8,7 @@ namespace Contraste.Application;
 /// El alta de un bacheo que, en el mismo acto, completa su tramo (le pone el código): dos escrituras en dos
 /// tablas, primero el INSERT del bacheo y después el UPDATE del tramo. Cuatro formas de hacerla con el DAO.
 ///
-/// La tensión de la transacción propagada se ve en las usings de este archivo: el servicio, que es de la capa de
+/// La tensión de la transacción propagada se ve en las directivas using de este archivo: el servicio, que es de la capa de
 /// aplicación, abre la transacción, y para abrirla necesita una NpgsqlConnection, que es de Infrastructure.
 /// </summary>
 public class AltasConDao(NpgsqlDataSource fuente, TramoDao tramos, BacheoDao bacheos)

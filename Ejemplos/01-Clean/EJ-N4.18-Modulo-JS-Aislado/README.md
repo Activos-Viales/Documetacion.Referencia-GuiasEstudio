@@ -29,7 +29,7 @@ dotnet test EJ-N4.18-Modulo-JS-Aislado.slnx --no-build --logger "console;verbosi
 dotnet run --project src/EJ-N4.18.Tramos.Panel --launch-profile http   # http://localhost:5256/ultimo-tramo
 ```
 
-Con el panel levantado, en un navegador: abrir `http://localhost:5256/ultimo-tramo`, escribir un código (por ejemplo `RN99990040`), tocar «Recordar» y recargar la página: el código sigue ahí. En las herramientas del navegador (F12), la pestaña «Red» muestra que `ultimo-tramo.js` se pide después de que la página carga, y «Almacenamiento» muestra la clave `tramos.ultimo`. Este recorrido en el navegador no se capturó: SIN VERIFICAR (`SALIDA.md`, paso 5).
+Con el panel levantado, en un navegador: abrir `http://localhost:5256/ultimo-tramo`, escribir un código (por ejemplo `RN99990040`), tocar «Recordar» y recargar la página: el código sigue ahí. En las herramientas del navegador (F12), la pestaña «Red» muestra que `ultimo-tramo.js` se pide después de que la página carga, y «Almacenamiento» muestra la clave `tramos.ultimo`. Este recorrido se capturó en Chromium (`SALIDA.md`, paso 5).
 
 **Resultado esperado.** Todo, con la salida, en `SALIDA.md`: la compilación, las cuatro pruebas, la página prerenderizada que el servidor devuelve (sin el módulo), el módulo servido con sus tres `export` y la falla provocada: el import movido a `OnInitializedAsync` rompe el prerender.
 

@@ -17,7 +17,7 @@ Lo demás no cambia: el dominio, el alta, la lectura, el contrato, las migracion
 | Paso | Cambio | Qué pasa |
 | --- | --- | --- |
 | 7 | sin la variable `ConnectionStrings__Tramos` | arranca; `GET /capas` responde 200; el alta, 500, y el registro dice «Falta la cadena de conexión «Tramos»» |
-| 8 | sin `AddScoped<AltaDeTramoHandler>()` | compila y arranca; todo `/api/tramos` responde 500, también la consulta; 20 de 23 pruebas de la API en rojo |
+| 8 | sin `AddScoped<AltaDeTramoHandler>()` | compila y arranca; toda acción de `TramosController` responde 500, también la consulta, y un verbo que no existe sigue en 405; 20 de 23 pruebas de la API en rojo |
 | 9 | ese registro, después de `builder.Build()` | no arranca: «The service collection cannot be modified because it is read-only» |
 | 10 | sin `AddProblemDetails()` | no arranca: `UseExceptionHandler()` no tiene con qué responder |
 | 11 | sin `UseStatusCodePages()` | el 404 de una dirección que no existe y el 405 salen sin cuerpo; el 404 de un tramo que no existe, no cambia |

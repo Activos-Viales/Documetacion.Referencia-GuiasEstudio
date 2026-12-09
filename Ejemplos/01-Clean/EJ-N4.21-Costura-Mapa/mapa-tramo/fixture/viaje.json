@@ -9,6 +9,15 @@
           { "latitud": -38.9475, "longitud": -68.042 },
           { "latitud": -38.9433, "longitud": -68.0287 }
         ]
+      },
+      {
+        "id": "b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07",
+        "codigo": null,
+        "puntos": [
+          { "latitud": -38.9601, "longitud": -68.0552 },
+          { "latitud": -38.9574, "longitud": -68.0405 },
+          { "latitud": -38.9549, "longitud": -68.0302 }
+        ]
       }
     ],
     "version": 1

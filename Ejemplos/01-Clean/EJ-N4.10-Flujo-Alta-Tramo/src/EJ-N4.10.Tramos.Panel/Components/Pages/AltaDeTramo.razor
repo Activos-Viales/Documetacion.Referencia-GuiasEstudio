@@ -45,16 +45,17 @@
     }
     else
     {
-        @if (Aviso is { } aviso)
-        {
-            <div class="@(estado == EstadoDelAlta.Indisponible ? "alerta alerta--aviso" : "alerta alerta--error")" role="alert">
+        @* La región viva está siempre, vacía cuando no hay aviso: así existe antes de que cambie su contenido. *@
+        <div class="@ClaseDelAviso" role="alert" aria-atomic="true">
+            @if (Aviso is { } aviso)
+            {
                 <p>@aviso</p>
                 @foreach (var otro in otrosErrores)
                 {
                     <p>@otro</p>
                 }
-            </div>
-        }
+            }
+        </div>
 
         <EditForm EditContext="contexto" OnSubmit="GuardarAsync" class="form">
             <div class="form__field">
@@ -110,8 +111,13 @@
         modelo = new FormularioDeAlta();
         contexto = new EditContext(modelo);
         mensajes = new ValidationMessageStore(contexto);
-        // Cuando la persona cambia un campo marcado, el mensaje de ese campo se va: ya no describe lo que hay.
-        contexto.OnFieldChanged += (_, e) => mensajes.Clear(e.FieldIdentifier);
+        // Cuando la persona cambia un campo marcado, el mensaje de ese campo se va: ya no describe lo que hay. Después
+        // se avisa del cambio, para que los mensajes se vuelvan a dibujar.
+        contexto.OnFieldChanged += (_, e) =>
+        {
+            mensajes.Clear(e.FieldIdentifier);
+            contexto.NotifyValidationStateChanged();
+        };
     }
 
     private async Task GuardarAsync()
@@ -186,4 +192,8 @@
         EstadoDelAlta.ErrorInesperado => TextosDelAlta.Inesperado(resultado?.CodigoHttp),
         _ => null,
     };
+
+    // Sin aviso, la región no lleva clase: no se ve, pero está.
+    private string? ClaseDelAviso => Aviso is null ? null
+        : estado == EstadoDelAlta.Indisponible ? "alerta alerta--aviso" : "alerta alerta--error";
 }

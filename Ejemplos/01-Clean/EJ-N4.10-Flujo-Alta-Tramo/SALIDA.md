@@ -4,14 +4,14 @@ El alta de un tramo desde el panel, rama por rama: sin API (con un manejador fal
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 07:49:43 a 07:51:07 (hora de Argentina; 10:49:43 a 10:51:07 UTC, como la muestra el contenedor).
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403, el que fija `global.json`) y `postgis/postgis:18-3.7`, con su volumen en `/var/lib/postgresql`. El digest de la imagen de PostGIS no se midió (SIN VERIFICAR).
-- **Cómo:** dos contenedores en la misma red. La base escucha en `127.0.0.1:5432` y el SDK se une a su red (`--network container:<base>`), así que la base, la API (`127.0.0.1:5071`) y el panel (`127.0.0.1:5081`) se hablan por loopback, sin publicar puertos. La base deja la hora en que quedó lista en `/senal/listo` (paso 5). Dentro del SDK, el repo está montado en sólo lectura en `/rg`, y las órdenes corren sobre una copia (`/tmp/w`, con `global.json`, `Directory.Packages.props` y `.config` de la raíz); el último paso compara la copia con el original.
+- **Fecha:** 2026-12-09, de 10:32:51 a 10:35:47 (hora de Argentina; 13:32:51 a 13:35:47 UTC, como la muestra el contenedor). Reemplaza la corrida de las 07:49, después de tres cambios: la región del aviso está siempre en la página, vacía cuando no hay aviso; el manejador de `OnFieldChanged` llama a `NotifyValidationStateChanged`; y en la prueba de los cuatro 422 sin API, el código tipeado es el que nombra el mensaje.
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403, el que fija `global.json`) y `postgis/postgis:18-3.7`, con `/var/lib/postgresql` en memoria (`--tmpfs`). Los digest, leídos con `docker image inspect` el 2026-12-09: `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` y `mcr.microsoft.com/dotnet/sdk@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`. Una corrida anterior del mismo día, con la base en un volumen, se descartó: en el paso 13, con el equipo muy cargado, un `DROP DATABASE` de las pruebas se canceló a los 30 s esperando al disco, la base quedó inválida y las pruebas con base fallaron al conectarse. Los pasos 1 a 12 habían dado lo mismo que aquí.
+- **Cómo:** dos contenedores en la misma red. La base escucha en `127.0.0.1:5432` y el SDK se une a su red (`--network container:<base>`), así que la base, la API (`127.0.0.1:5071`) y el panel (`127.0.0.1:5081`) se hablan por loopback, sin publicar puertos. El SDK espera a que la base acepte conexiones en el puerto 5432 y anota la hora (paso 5). Dentro del SDK, el repo está montado en sólo lectura en `/rg`, y las órdenes corren sobre una copia (`/tmp/w`, con `global.json`, `Directory.Packages.props` y `.config` de la raíz); el último paso compara la copia con el original.
 - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben dentro del SDK, desde la carpeta del ejemplo):
 
 ```bash
 docker run --rm --name tramos-pg -e POSTGRES_PASSWORD=guias \
-  -v tramos-pg:/var/lib/postgresql postgis/postgis:18-3.7
+  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
 docker run --rm -it --network container:tramos-pg -v "$PWD":/rg:ro \
   --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
   mcr.microsoft.com/dotnet/sdk:10.0.403 bash
@@ -35,7 +35,7 @@ export BASE="Host=127.0.0.1;Port=5432;Username=postgres;Password=guias"
 | 7 | La API, `RechazoPorCampoTests` | 10 en verde: cada 422 y cada 400 nombran su campo en `errors` |
 | 8 | La API aparte, y un 422 con `curl` | `{"errors":{"Codigo":["La ruta RN1234 no existe."]}}`, además de `title`, `detail` y `status` |
 | 9 | La pantalla contra la API, `AltaContraLaApiTests` | 7 en verde |
-| 10 | El panel corre | `/tramos` lleva a `tramos/nuevo`; `/tramos/nuevo` da 200 con `data-estado="Vacio"`, los cuatro campos y «Guardar» |
+| 10 | El panel corre | `/tramos` lleva a `tramos/nuevo`; `/tramos/nuevo` da 200 con `data-estado="Vacio"`, la región del aviso vacía (`<div role="alert" aria-atomic="true"></div>`), los cuatro campos y «Guardar» |
 | 11 | **Falla 1:** se borra `case HttpStatusCode.UnprocessableEntity:` | 4 de 4 fallan sin API y 1 de 1 contra la API: el 422 cae en `ErrorInesperado` («respuesta 422») y ningún campo queda marcado |
 | 12 | **Falla 2:** se borra la guarda de `Enviando` | falla: dos `POST` en vez de uno, aunque el botón está deshabilitado |
 | 13 | Estado final, con base y con la API | 180 en verde (58 del panel, 34 de infraestructura, 45 de dominio, 10 de aplicación, 33 de la API); la copia, igual al original |
@@ -54,7 +54,7 @@ export BASE="Host=127.0.0.1;Port=5432;Username=postgres;Password=guias"
 Lo que imprimió cada orden, tal cual. Cada orden empieza con `$` y termina con `[rc=…]`; los `###` separan los pasos. La primera línea es la hora de inicio, y la última, la de fin. Las órdenes que arrancan la API y el panel en segundo plano (pasos 8, 10 y 13) no se imprimen: son las de `README.md`, con `--no-build`.
 
 ````text
-2026-12-09T10:49:43+00:00
+2026-12-09T13:32:51+00:00
 ### 0. El SDK
 $ dotnet --version
 10.0.403
@@ -66,7 +66,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:15.38
+Time Elapsed 00:01:55.01
 [rc=0]
 
 ### 2. El panel sigue nombrando sólo Contracts
@@ -78,11 +78,11 @@ Project reference(s)
 
 ### 3. Las pruebas sin base
 $ dotnet test EJ-N4.10-Flujo-Alta-Tramo.slnx --no-build --filter "Category!=Base" 2>&1 | grep -E "^(Passed|Failed)!"
-Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 78 ms - Tramos.Application.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 95 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 25 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 583 ms - Tramos.Domain.Tests.dll (net10.0)
 Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
 Passed!  - Failed:     0, Passed:    51, Skipped:     0, Total:    51, Duration: 2 s - Tramos.Panel.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 541 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 230 ms - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 
 ### 4. El flujo del alta, estado por estado, sin API (con lo que ve la persona en cada prueba)
@@ -173,7 +173,7 @@ después del 422 (Codigo):
   destino = «31.5»
   botón: «Guardar»
   pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Al_cambiar_el_campo_marcado_su_mensaje_se_va [437 ms]
+  Passed Al_cambiar_el_campo_marcado_su_mensaje_se_va [348 ms]
   Standard Output Messages:
  después de corregir el código:
    estado: ErrorDeEntrada
@@ -184,7 +184,7 @@ después del 422 (Codigo):
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Cargar_otro_vuelve_al_formulario_vacio [21 ms]
+  Passed Cargar_otro_vuelve_al_formulario_vacio [22 ms]
   Standard Output Messages:
  después de «Cargar otro tramo»:
    estado: Vacio
@@ -195,7 +195,7 @@ después del 422 (Codigo):
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
    pedido: GET /api/tramos/6f1c2b8e-0000-4000-8000-000000000040
-  Passed Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido [25 ms]
+  Passed Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido [16 ms]
   Standard Output Messages:
  mientras la API no contesta:
    estado: Enviando
@@ -210,7 +210,7 @@ después del 422 (Codigo):
    aviso (alerta alerta--exito): Tramo RN99990040 guardado.
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
    pedido: GET /api/tramos/6f1c2b8e-0000-4000-8000-000000000040
-  Passed Exito_201_dice_Tramo_guardado_y_muestra_el_tramo_que_publica_la_API [12 ms]
+  Passed Exito_201_dice_Tramo_guardado_y_muestra_el_tramo_que_publica_la_API [15 ms]
   Standard Output Messages:
  después del 201:
    estado: Exito
@@ -218,7 +218,7 @@ después del 422 (Codigo):
    pedido: POST /api/tramos {"codigo":"rn99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
    pedido: GET /api/tramos/6f1c2b8e-0000-4000-8000-000000000040
    datos: RN99990040 | Pavimentada | 20 km | 31,5 km
-  Passed Sin_permiso_dice_quien_lo_da(Forbidden) [12 ms]
+  Passed Sin_permiso_dice_quien_lo_da(Forbidden) [5 ms]
   Standard Output Messages:
  después del 403:
    estado: SinPermiso
@@ -229,7 +229,7 @@ después del 422 (Codigo):
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Sin_permiso_dice_quien_lo_da(Unauthorized) [5 ms]
+  Passed Sin_permiso_dice_quien_lo_da(Unauthorized) [8 ms]
   Standard Output Messages:
  después del 401:
    estado: SinPermiso
@@ -240,7 +240,7 @@ después del 422 (Codigo):
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Sin_respuesta_indisponible_lo_cargado_queda_y_se_puede_volver_a_guardar [7 ms]
+  Passed Sin_respuesta_indisponible_lo_cargado_queda_y_se_puede_volver_a_guardar [6 ms]
   Standard Output Messages:
  sin respuesta de la API:
    estado: Indisponible
@@ -262,7 +262,7 @@ después del 422 (Codigo):
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","La ruta RN1234 no existe.") [5 ms]
+  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","RN12340010","La ruta RN1234 no existe.") [5 ms]
   Standard Output Messages:
  después del 422 (Codigo):
    estado: ErrorDeEntrada
@@ -276,30 +276,30 @@ después del 422 (Codigo):
 después del 422 (Codigo):
   estado: ErrorDeEntrada
   aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-  codigo = «RN12340010» [marcado] -> Ya existe un tramo con el código RN99990040.
+  codigo = «RN99990040» [marcado] -> Ya existe un tramo con el código RN99990040.
   superficie = «Pavimentada»
   origen = «20»
   destino = «31.5»
   botón: «Guardar»
-  pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 después del 422 (ProgresivaOrigenKm):
   estado: ErrorDeEntrada
   aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-  codigo = «RN12340010»
+  codigo = «RN99990040»
   superficie = «Pavimentada»
   origen = «20» [marcado] -> La progresiva de origen no puede pasar de 999999.999 km.
   destino = «31.5»
   botón: «Guardar»
-  pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 después del 422 (ProgresivaDestinoKm):
   estado: ErrorDeEntrada
   aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-  codigo = «RN12340010»
+  codigo = «RN99990040»
   superficie = «Pavimentada»
   origen = «20»
   destino = «31.5» [marcado] -> La progresiva de destino tiene que ser mayor que la de origen.
   botón: «Guardar»
-  pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 después del 503:
   estado: Indisponible
   aviso (alerta alerta--aviso): No se pudo guardar: el servicio de tramos no responde. Lo que cargaste sigue en el formulario; probá guardar de nuevo en unos minutos.
@@ -326,40 +326,40 @@ al abrir:
   destino = «»
   botón: «Guardar»
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","Ya existe un tramo con el código RN99990040.") [4 ms]
+  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","RN99990040","Ya existe un tramo con el código RN99990040.") [11 ms]
   Standard Output Messages:
  después del 422 (Codigo):
    estado: ErrorDeEntrada
    aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-   codigo = «RN12340010» [marcado] -> Ya existe un tramo con el código RN99990040.
+   codigo = «RN99990040» [marcado] -> Ya existe un tramo con el código RN99990040.
    superficie = «Pavimentada»
    origen = «20»
    destino = «31.5»
    botón: «Guardar»
-   pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaOrigenKm","origen","La progresiva de origen no puede pasar de 999999.999 km.") [21 ms]
+   pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaOrigenKm","origen","RN99990040","La progresiva de origen no puede pasar de 999999.999 km.") [5 ms]
   Standard Output Messages:
  después del 422 (ProgresivaOrigenKm):
    estado: ErrorDeEntrada
    aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-   codigo = «RN12340010»
+   codigo = «RN99990040»
    superficie = «Pavimentada»
    origen = «20» [marcado] -> La progresiva de origen no puede pasar de 999999.999 km.
    destino = «31.5»
    botón: «Guardar»
-   pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaDestinoKm","destino","La progresiva de destino tiene que ser mayor que la de origen.") [5 ms]
+   pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  Passed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaDestinoKm","destino","RN99990040","La progresiva de destino tiene que ser mayor que la de origen.") [4 ms]
   Standard Output Messages:
  después del 422 (ProgresivaDestinoKm):
    estado: ErrorDeEntrada
    aviso (alerta alerta--error): No se guardó el tramo: revisá los datos marcados y volvé a guardar.
-   codigo = «RN12340010»
+   codigo = «RN99990040»
    superficie = «Pavimentada»
    origen = «20»
    destino = «31.5» [marcado] -> La progresiva de destino tiene que ser mayor que la de origen.
    botón: «Guardar»
-   pedido: POST /api/tramos {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Un_5xx_es_indisponible_o_inesperado(ServiceUnavailable,"Indisponible") [12 ms]
+   pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+  Passed Un_5xx_es_indisponible_o_inesperado(ServiceUnavailable,"Indisponible") [5 ms]
   Standard Output Messages:
  después del 503:
    estado: Indisponible
@@ -370,7 +370,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Un_5xx_es_indisponible_o_inesperado(InternalServerError,"ErrorInesperado") [7 ms]
+  Passed Un_5xx_es_indisponible_o_inesperado(InternalServerError,"ErrorInesperado") [5 ms]
   Standard Output Messages:
  después del 500:
    estado: ErrorInesperado
@@ -381,7 +381,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    destino = «31.5»
    botón: «Guardar»
    pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-  Passed Vacio_el_formulario_sin_avisos_y_Guardar_habilitado [3 ms]
+  Passed Vacio_el_formulario_sin_avisos_y_Guardar_habilitado [1 ms]
   Standard Output Messages:
  al abrir:
    estado: Vacio
@@ -393,12 +393,12 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 15
      Passed: 15
- Total time: 1.2466 Seconds
+ Total time: 0.9780 Seconds
 [rc=0]
 
 ### 5. La base: PostgreSQL con PostGIS, en otro contenedor que comparte la red (127.0.0.1:5432)
-$ cat /senal/listo
-2026-12-09T10:49:40+00:00
+$ until (echo > /dev/tcp/127.0.0.1/5432) 2>/dev/null; do sleep 1; done; date -u +%Y-%m-%dT%H:%M:%S+00:00
+2026-12-09T13:34:55+00:00
 [rc=0]
 
 ### 6. La semilla: la base de la API, migrada y con el conjunto de ejemplo del caso
@@ -417,127 +417,127 @@ Running selected tests in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tes
 > {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
 < 422 Unprocessable Entity
 < Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-c66f85b06d52fb9ebc257cb1803f5e85-e9471d47ab3a0251-00"}
-> POST /api/tramos
-> {"codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99990020.","errors":{"Codigo":["Ya existe un tramo con el código RN99990020."]},"traceId":"00-147da2ad98a498993cd4b2b6d0bc53e9-f911ef85a960746a-00"}
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-531d0ff6ce0f32ba2ff2af4fa9867cfd-f6a29e4fffbc2ced-00"}
   Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN12340010\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [1 s]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN12340010","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-c66f85b06d52fb9ebc257cb1803f5e85-e9471d47ab3a0251-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990020\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [935 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-531d0ff6ce0f32ba2ff2af4fa9867cfd-f6a29e4fffbc2ced-00"}
+> POST /api/tramos
+> {"codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99990020.","errors":{"Codigo":["Ya existe un tramo con el código RN99990020."]},"traceId":"00-68058c25fc82beb5a70386467e1a31c7-c67b9d6e7a60ff29-00"}
+> POST /api/tramos
+> {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","errors":{"Codigo":["El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020)."]},"traceId":"00-193471191bf695b635423fd85052979b-baf6cfe3fb38075e-00"}
+> POST /api/tramos
+> {"superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","errors":{"Codigo":["El código de tramo es obligatorio."]},"traceId":"00-6e28dcdf7e80705384dd96c0b6872c4f-c034bb91285311b2-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":-0.5,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede ser negativa.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede ser negativa."]},"traceId":"00-9fbdde24568078e820b1cc8a344128ea-f9c8332b95f4826a-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":1000000,"progresivaDestinoKm":1000001}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede pasar de 999999.999 km.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede pasar de 999999.999 km."]},"traceId":"00-23057dcc17620824c717f216c1a8f5fe-e4c6db4cf66e3a62-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":12.3456}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","errors":{"ProgresivaDestinoKm":["La progresiva de destino admite hasta tres decimales: un metro."]},"traceId":"00-bb2ea1b4ce9f63a001353c8adee6539f-4f321f2af8cbf0f5-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":20}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino tiene que ser mayor que la de origen.","errors":{"ProgresivaDestinoKm":["La progresiva de destino tiene que ser mayor que la de origen."]},"traceId":"00-90d3146b07eaeb064743d30c30de511c-65820342d1161ced-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field is required.","The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-9cd0c1348ecc26015284c54c0e14146e-b7e10f75f44f5350-00"}
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-8ff8190ec0f374d8c0ce1ccfb0475e46-787cd7a095afde59-00"}
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990020\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [164 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990020","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99990020.","errors":{"Codigo":["Ya existe un tramo con el código RN99990020."]},"traceId":"00-147da2ad98a498993cd4b2b6d0bc53e9-f911ef85a960746a-00"}
-> POST /api/tramos
-> {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","errors":{"Codigo":["El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020)."]},"traceId":"00-87a3b6c2f171c27d1f18f5190a293ceb-f25202a8a47d831a-00"}
-> POST /api/tramos
-> {"superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","errors":{"Codigo":["El código de tramo es obligatorio."]},"traceId":"00-4c548871bc449ecb1dfc558696e2684d-1182fe7c4dc9ea59-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":-0.5,"progresivaDestinoKm":5}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede ser negativa.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede ser negativa."]},"traceId":"00-b3fb7f4503629c2dabbc2584f5a26408-54549f39fe237df2-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":1000000,"progresivaDestinoKm":1000001}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede pasar de 999999.999 km.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede pasar de 999999.999 km."]},"traceId":"00-8fa27d6c14b738ecdbdc1d8754b912c3-75a1ba9b8059819d-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":12.3456}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","errors":{"ProgresivaDestinoKm":["La progresiva de destino admite hasta tres decimales: un metro."]},"traceId":"00-4de7bfcb926799b25f1268e3a8088481-68c386ab791a4a08-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":20}
-< 422 Unprocessable Entity
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino tiene que ser mayor que la de origen.","errors":{"ProgresivaDestinoKm":["La progresiva de destino tiene que ser mayor que la de origen."]},"traceId":"00-886015a17dba454723724ffa005677b2-b447f89acd386637-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
-< 400 Bad Request
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field is required.","The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-531a7b2400df130306717c3cf114f0ed-71be3970f40954f8-00"}
-> POST /api/tramos
-> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
-< 400 Bad Request
-< Content-Type: application/problem+json; charset=utf-8
-< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-f01b8eafb2eac38e1575d134601487b4-f454d6d5bf967655-00"}
-NUnit Adapter 5.0.0.0: Test execution complete
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RX12\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [225 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99990020.","errors":{"Codigo":["Ya existe un tramo con el código RN99990020."]},"traceId":"00-68058c25fc82beb5a70386467e1a31c7-c67b9d6e7a60ff29-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RX12\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [60 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","errors":{"Codigo":["El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020)."]},"traceId":"00-87a3b6c2f171c27d1f18f5190a293ceb-f25202a8a47d831a-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [217 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","errors":{"Codigo":["El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020)."]},"traceId":"00-193471191bf695b635423fd85052979b-baf6cfe3fb38075e-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}",422,"Codigo") [44 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","errors":{"Codigo":["El código de tramo es obligatorio."]},"traceId":"00-4c548871bc449ecb1dfc558696e2684d-1182fe7c4dc9ea59-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":-0.5,\"progresivaDestinoKm\":5}",422,"ProgresivaOrigenKm") [183 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo es obligatorio.","errors":{"Codigo":["El código de tramo es obligatorio."]},"traceId":"00-6e28dcdf7e80705384dd96c0b6872c4f-c034bb91285311b2-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":-0.5,\"progresivaDestinoKm\":5}",422,"ProgresivaOrigenKm") [50 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":-0.5,"progresivaDestinoKm":5}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede ser negativa.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede ser negativa."]},"traceId":"00-b3fb7f4503629c2dabbc2584f5a26408-54549f39fe237df2-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":1000000,\"progresivaDestinoKm\":1000001}",422,"ProgresivaOrigenKm") [124 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede ser negativa.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede ser negativa."]},"traceId":"00-9fbdde24568078e820b1cc8a344128ea-f9c8332b95f4826a-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":1000000,\"progresivaDestinoKm\":1000001}",422,"ProgresivaOrigenKm") [53 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":1000000,"progresivaDestinoKm":1000001}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede pasar de 999999.999 km.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede pasar de 999999.999 km."]},"traceId":"00-8fa27d6c14b738ecdbdc1d8754b912c3-75a1ba9b8059819d-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":12.3456}",422,"ProgresivaDestinoKm") [123 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de origen no puede pasar de 999999.999 km.","errors":{"ProgresivaOrigenKm":["La progresiva de origen no puede pasar de 999999.999 km."]},"traceId":"00-23057dcc17620824c717f216c1a8f5fe-e4c6db4cf66e3a62-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":12.3456}",422,"ProgresivaDestinoKm") [46 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":12.3456}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","errors":{"ProgresivaDestinoKm":["La progresiva de destino admite hasta tres decimales: un metro."]},"traceId":"00-4de7bfcb926799b25f1268e3a8088481-68c386ab791a4a08-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":20}",422,"ProgresivaDestinoKm") [150 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino admite hasta tres decimales: un metro.","errors":{"ProgresivaDestinoKm":["La progresiva de destino admite hasta tres decimales: un metro."]},"traceId":"00-bb2ea1b4ce9f63a001353c8adee6539f-4f321f2af8cbf0f5-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":20}",422,"ProgresivaDestinoKm") [61 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":20}
  < 422 Unprocessable Entity
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino tiene que ser mayor que la de origen.","errors":{"ProgresivaDestinoKm":["La progresiva de destino tiene que ser mayor que la de origen."]},"traceId":"00-886015a17dba454723724ffa005677b2-b447f89acd386637-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":null,\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}",400,"Superficie") [165 ms]
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La progresiva de destino tiene que ser mayor que la de origen.","errors":{"ProgresivaDestinoKm":["La progresiva de destino tiene que ser mayor que la de origen."]},"traceId":"00-90d3146b07eaeb064743d30c30de511c-65820342d1161ced-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":null,\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}",400,"Superficie") [92 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":null,"progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
  < 400 Bad Request
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field is required.","The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-531a7b2400df130306717c3cf114f0ed-71be3970f40954f8-00"}
-  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}",400,"ProgresivaDestinoKm") [193 ms]
+ < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field is required.","The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-9cd0c1348ecc26015284c54c0e14146e-b7e10f75f44f5350-00"}
+  Passed El_rechazo_nombra_el_campo_en_errors("{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}",400,"ProgresivaDestinoKm") [63 ms]
   Standard Output Messages:
  > POST /api/tramos
  > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
  < 400 Bad Request
  < Content-Type: application/problem+json; charset=utf-8
- < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-f01b8eafb2eac38e1575d134601487b4-f454d6d5bf967655-00"}
+ < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-8ff8190ec0f374d8c0ce1ccfb0475e46-787cd7a095afde59-00"}
 Test Run Successful.
 Total tests: 10
      Passed: 10
- Total time: 4.5528 Seconds
+ Total time: 2.3937 Seconds
 [rc=0]
 
 ### 8. La API corre aparte, en 127.0.0.1:5071, sobre la base sembrada
@@ -547,11 +547,11 @@ $ curl -s http://127.0.0.1:5071/capas
 $ curl -s -i -X POST http://127.0.0.1:5071/api/tramos -H "Content-Type: application/json" -d "{\"codigo\":\"RN12340010\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":0,\"progresivaDestinoKm\":5}"
 HTTP/1.1 422 Unprocessable Entity
 Content-Type: application/problem+json; charset=utf-8
-Date: Wed, 09 Dec 2026 10:50:20 GMT
+Date: Wed, 09 Dec 2026 13:35:02 GMT
 Server: Kestrel
 Transfer-Encoding: chunked
 
-{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-23a02bf363d20290b45793acf56e39fa-cbbc967a631f9eeb-00"}[rc=0]
+{"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"La ruta RN1234 no existe.","errors":{"Codigo":["La ruta RN1234 no existe."]},"traceId":"00-af4a1ade295b1eac70ee72c9e8f50633-9628a8a141981e47-00"}[rc=0]
 
 ### 9. La pantalla de alta contra la API, por loopback
 $ Api__TramosPruebas=http://127.0.0.1:5071/ dotnet test tests/EJ-N4.10.Tramos.Panel.Tests/EJ-N4.10.Tramos.Panel.Tests.csproj --no-build --filter "FullyQualifiedName~AltaContraLaApi" --logger "console;verbosity=detailed" 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File"
@@ -611,12 +611,12 @@ alta de «RN99990050», «», de «31.5» a «40»:
   destino = «40»
   botón: «Guardar»
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Alta_valida_la_API_la_guarda_y_la_pantalla_muestra_lo_que_publico [661 ms]
+  Passed Alta_valida_la_API_la_guarda_y_la_pantalla_muestra_lo_que_publico [593 ms]
   Standard Output Messages:
  alta de «RN99990040», «Pavimentada», de «20» a «31.5»:
    estado: Exito
    aviso (alerta alerta--exito): Tramo RN99990040 guardado.
-  Passed El_mismo_codigo_otra_vez_el_mensaje_va_debajo_del_codigo [42 ms]
+  Passed El_mismo_codigo_otra_vez_el_mensaje_va_debajo_del_codigo [40 ms]
   Standard Output Messages:
  alta de «RN99990040», «Pavimentada», de «20» a «31.5»:
    estado: ErrorDeEntrada
@@ -626,7 +626,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    origen = «20»
    destino = «31.5»
    botón: «Guardar»
-  Passed Una_ruta_que_no_existe_el_mensaje_va_debajo_del_codigo [20 ms]
+  Passed Una_ruta_que_no_existe_el_mensaje_va_debajo_del_codigo [22 ms]
   Standard Output Messages:
  alta de «RN12340010», «Pavimentada», de «0» a «5»:
    estado: ErrorDeEntrada
@@ -636,7 +636,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    origen = «0»
    destino = «5»
    botón: «Guardar»
-  Passed Un_codigo_con_otro_formato_el_mensaje_dice_el_formato_esperado [27 ms]
+  Passed Un_codigo_con_otro_formato_el_mensaje_dice_el_formato_esperado [12 ms]
   Standard Output Messages:
  alta de «RX12», «Pavimentada», de «0» a «5»:
    estado: ErrorDeEntrada
@@ -646,7 +646,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    origen = «0»
    destino = «5»
    botón: «Guardar»
-  Passed Destino_igual_al_origen_el_mensaje_va_debajo_del_destino [13 ms]
+  Passed Destino_igual_al_origen_el_mensaje_va_debajo_del_destino [17 ms]
   Standard Output Messages:
  alta de «RN99990050», «NoPavimentada», de «31.5» a «31.5»:
    estado: ErrorDeEntrada
@@ -656,7 +656,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    origen = «31.5»
    destino = «31.5» [marcado] -> La progresiva de destino tiene que ser mayor que la de origen.
    botón: «Guardar»
-  Passed Una_progresiva_fuera_del_diccionario_el_mensaje_va_debajo_del_origen [19 ms]
+  Passed Una_progresiva_fuera_del_diccionario_el_mensaje_va_debajo_del_origen [13 ms]
   Standard Output Messages:
  alta de «RN99990050», «NoPavimentada», de «1000000» a «1000001»:
    estado: ErrorDeEntrada
@@ -666,7 +666,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
    origen = «1000000» [marcado] -> La progresiva de origen no puede pasar de 999999.999 km.
    destino = «1000001»
    botón: «Guardar»
-  Passed Sin_superficie_la_API_responde_400_y_el_panel_pone_su_texto [12 ms]
+  Passed Sin_superficie_la_API_responde_400_y_el_panel_pone_su_texto [20 ms]
   Standard Output Messages:
  alta de «RN99990050», «», de «31.5» a «40»:
    estado: ErrorDeEntrada
@@ -679,17 +679,18 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 7
      Passed: 7
- Total time: 1.3185 Seconds
+ Total time: 1.2641 Seconds
 [rc=0]
 
-### 10. El panel corre, en 127.0.0.1:5081: /tramos lleva a /tramos/nuevo, que llega con el formulario vacío
+### 10. El panel corre, en 127.0.0.1:5081: /tramos lleva a /tramos/nuevo, que llega con el formulario vacío y la región del aviso ya puesta
 $ curl -s http://127.0.0.1:5081/tramos | grep -o "<a class=\"btn btn--primario\"[^>]*>[^<]*</a>"
 <a class="btn btn--primario" href="tramos/nuevo">Nuevo tramo</a>
 [rc=0]
 
-$ curl -s -o /tmp/nuevo.html -w "%{http_code}\n" http://127.0.0.1:5081/tramos/nuevo; grep -o "data-estado=\"[A-Za-z]*\"\|<label[^>]*>[^<]*</label>\|<button type=\"submit\"[^>]*>\|<option value=\"[^\"]*\">[^<]*</option>" /tmp/nuevo.html
+$ curl -s -o /tmp/nuevo.html -w "%{http_code}\n" http://127.0.0.1:5081/tramos/nuevo; grep -o "data-estado=\"[A-Za-z]*\"\|<div[^>]*role=\"alert\"[^>]*></div>\|<label[^>]*>[^<]*</label>\|<button type=\"submit\"[^>]*>\|<option value=\"[^\"]*\">[^<]*</option>" /tmp/nuevo.html
 200
 data-estado="Vacio"
+<div role="alert" aria-atomic="true"></div>
 <label class="form__label" for="codigo">Código</label>
 <label class="form__label" for="superficie">Superficie</label>
 <option value="Pavimentada">Pavimentada</option>
@@ -718,7 +719,7 @@ NUnit Adapter 5.0.0.0: Test execution started
 Running selected tests in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/bin/Debug/net10.0/Tramos.Panel.Tests.dll
    NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run
 NUnit Adapter 5.0.0.0: Test execution complete
-  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","La ruta RN1234 no existe.") [441 ms]
+  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","RN12340010","La ruta RN1234 no existe.") [359 ms]
   Error Message:
      Assert.That(Estado(cut), Is.EqualTo("ErrorDeEntrada"))
   Expected string length 14 but was 15. Strings differ at index 5.
@@ -726,8 +727,8 @@ NUnit Adapter 5.0.0.0: Test execution complete
   But was:  "ErrorInesperado"
   ----------------^
   Stack Trace:
-1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 118
-  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","Ya existe un tramo con el código RN99990040.") [9 ms]
+1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String codigo, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 120
+  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("Codigo","codigo","RN99990040","Ya existe un tramo con el código RN99990040.") [18 ms]
   Error Message:
      Assert.That(Estado(cut), Is.EqualTo("ErrorDeEntrada"))
   Expected string length 14 but was 15. Strings differ at index 5.
@@ -735,8 +736,8 @@ NUnit Adapter 5.0.0.0: Test execution complete
   But was:  "ErrorInesperado"
   ----------------^
   Stack Trace:
-1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 118
-  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaOrigenKm","origen","La progresiva de origen no puede pasar de 999999.999 km.") [5 ms]
+1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String codigo, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 120
+  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaOrigenKm","origen","RN99990040","La progresiva de origen no puede pasar de 999999.999 km.") [7 ms]
   Error Message:
      Assert.That(Estado(cut), Is.EqualTo("ErrorDeEntrada"))
   Expected string length 14 but was 15. Strings differ at index 5.
@@ -744,8 +745,8 @@ NUnit Adapter 5.0.0.0: Test execution complete
   But was:  "ErrorInesperado"
   ----------------^
   Stack Trace:
-1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 118
-  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaDestinoKm","destino","La progresiva de destino tiene que ser mayor que la de origen.") [5 ms]
+1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String codigo, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 120
+  Failed Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda("ProgresivaDestinoKm","destino","RN99990040","La progresiva de destino tiene que ser mayor que la de origen.") [12 ms]
   Error Message:
      Assert.That(Estado(cut), Is.EqualTo("ErrorDeEntrada"))
   Expected string length 14 but was 15. Strings differ at index 5.
@@ -753,11 +754,11 @@ NUnit Adapter 5.0.0.0: Test execution complete
   But was:  "ErrorInesperado"
   ----------------^
   Stack Trace:
-1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 118
+1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Un_422_va_debajo_del_campo_que_nombra_y_lo_cargado_queda(String campo, String id, String codigo, String regla) in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 120
 Test Run Failed.
 Total tests: 4
      Failed: 4
- Total time: 1.0750 Seconds
+ Total time: 0.8561 Seconds
 [rc=0]
 
 $ Api__TramosPruebas=http://127.0.0.1:5071/ dotnet test tests/EJ-N4.10.Tramos.Panel.Tests/EJ-N4.10.Tramos.Panel.Tests.csproj --no-build --filter "FullyQualifiedName~Una_ruta_que_no_existe" --logger "console;verbosity=detailed" 2>&1 | grep -vE "^\s*$|^Test run for|^VSTest|^A total of|^Results File|^\s+at |^\s+--- End"
@@ -795,7 +796,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Failed.
 Total tests: 1
      Failed: 1
- Total time: 0.9077 Seconds
+ Total time: 0.8899 Seconds
 [rc=0]
 
 $ cp /tmp/ClienteDeTramos.cs src/EJ-N4.10.Tramos.Panel/Alta/ClienteDeTramos.cs
@@ -806,7 +807,7 @@ $ sed -i "/if (estado == EstadoDelAlta.Enviando) return;/d" src/EJ-N4.10.Tramos.
 [rc=0]
 
 $ diff /tmp/AltaDeTramo.razor src/EJ-N4.10.Tramos.Panel/Components/Pages/AltaDeTramo.razor
-119d118
+125d124
 <         if (estado == EstadoDelAlta.Enviando) return;   // un segundo clic no manda un segundo pedido
 [rc=1]
 
@@ -829,14 +830,14 @@ mientras la API no contesta:
   pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
   pedido: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
 NUnit Adapter 5.0.0.0: Test execution complete
-  Failed Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido [413 ms]
+  Failed Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido [373 ms]
   Error Message:
      un solo POST
 Assert.That(manejador.Pedidos, Has.Count.EqualTo(1))
   Expected: property Count equal to 1
   But was:  2
   Stack Trace:
-1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido() in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 75
+1)    at Tramos.Panel.Tests.Alta.FlujoDelAltaTests.Enviando_Guardar_deshabilitado_y_un_segundo_envio_no_manda_otro_pedido() in /tmp/w/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Panel.Tests/Alta/FlujoDelAltaTests.cs:line 77
   Standard Output Messages:
  mientras la API no contesta:
    estado: Enviando
@@ -850,7 +851,7 @@ Assert.That(manejador.Pedidos, Has.Count.EqualTo(1))
 Test Run Failed.
 Total tests: 1
      Failed: 1
- Total time: 1.0377 Seconds
+ Total time: 0.9058 Seconds
 [rc=0]
 
 $ cp /tmp/AltaDeTramo.razor src/EJ-N4.10.Tramos.Panel/Components/Pages/AltaDeTramo.razor
@@ -863,16 +864,16 @@ Sembrado: 2 zonas, 3 rutas y 2 tramos.
 [rc=0]
 
 $ ConnectionStrings__TramosPruebas="$BASE;Database=pruebas" Api__TramosPruebas=http://127.0.0.1:5071/ dotnet test EJ-N4.10-Flujo-Alta-Tramo.slnx 2>&1 | grep -E "^(Passed|Failed|Skipped)!|^\s+Failed |error"
-Passed!  - Failed:     0, Passed:    58, Skipped:     0, Total:    58, Duration: 3 s - Tramos.Panel.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 8 s - Tramos.Infrastructure.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 44 ms - Tramos.Domain.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 28 ms - Tramos.Application.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 7 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 70 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 21 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    58, Skipped:     0, Total:    58, Duration: 2 s - Tramos.Panel.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 3 s - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 
 $ diff -r -x bin -x obj /rg/Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo . && echo "la copia quedó igual al original"
 la copia quedó igual al original
 [rc=0]
 
-2026-12-09T10:51:07+00:00
+2026-12-09T13:35:47+00:00
 ````

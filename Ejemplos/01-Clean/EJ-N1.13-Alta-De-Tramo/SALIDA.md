@@ -2,7 +2,7 @@
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 03:27:01 a 03:27:16 (hora de Argentina; 06:27:01 a 06:27:16 UTC, como la muestra el contenedor).
+- **Fecha:** 2026-12-09, de 03:27:01 a 03:27:16 (hora de Argentina; 06:27:01 a 06:27:16 UTC, como la muestra el contenedor). Los pasos 3 y 4 se volvieron a correr de 10:18:31 a 10:18:44 (13:18:31 a 13:18:44 UTC), para mostrar la copia previa del handler.
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. `dotnet --version` da 10.0.403, el que fija `global.json`.
 - **Cómo se abre el contenedor** (desde la raíz del repo; las órdenes de abajo se escriben adentro):
 
@@ -34,7 +34,7 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-
 
 ## Salida completa
 
-Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera y la última línea son la hora de inicio y de fin.
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera línea es la hora de inicio. Los pasos 3 y 4 de esta corrida se reemplazaron por los de la segunda, que va abajo con su hora de inicio y de fin.
 
 ```text
 2026-12-09T06:27:01+00:00
@@ -90,7 +90,17 @@ Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration:
 Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 328 ms - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 
+```
+
+**Pasos 3 y 4, corridos otra vez** el 2026-12-09, de 10:18:31 a 10:18:44 (hora de Argentina; 13:18:31 a 13:18:44 UTC), con la misma imagen y sobre el estado que dejan los pasos 1 y 2. La corrida anterior no mostraba la copia del handler que se guarda antes de cambiarlo; ésta la muestra (la primera orden del paso 3). Primera y última línea: la hora de inicio y de fin.
+
+```text
+2026-12-09T13:18:31+00:00
+
 ### 3. Falla provocada: el handler sin la regla del código repetido
+$ cp src/EJ-N1.13.Tramos.Application/AltaDeTramo/AltaDeTramoHandler.cs /tmp/AltaDeTramoHandler.cs
+[rc=0]
+
 $ sed -i '/Regla del alta: dos tramos no comparten código/,+3d' src/EJ-N1.13.Tramos.Application/AltaDeTramo/AltaDeTramoHandler.cs
 [rc=0]
 
@@ -143,7 +153,7 @@ $ dotnet test tests/EJ-N1.13.Tramos.Application.Tests/EJ-N1.13.Tramos.Applicatio
   EJ-N1.13.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
-  Failed El_alta_con_un_codigo_que_ya_existe_se_rechaza_y_no_guarda_nada [22 ms]
+  Failed El_alta_con_un_codigo_que_ya_existe_se_rechaza_y_no_guarda_nada [73 ms]
   Error Message:
      Assert.That(caughtException, expression)
   Expected: <Tramos.Domain.DomainException>
@@ -165,7 +175,7 @@ A total of 1 test files matched the specified pattern.
 
 
 
-Failed!  - Failed:     1, Passed:     7, Skipped:     0, Total:     8, Duration: 43 ms - Tramos.Application.Tests.dll (net10.0)
+Failed!  - Failed:     1, Passed:     7, Skipped:     0, Total:     8, Duration: 94 ms - Tramos.Application.Tests.dll (net10.0)
 [rc=1]
 
 $ cp /tmp/AltaDeTramoHandler.cs src/EJ-N1.13.Tramos.Application/AltaDeTramo/AltaDeTramoHandler.cs
@@ -176,31 +186,31 @@ $ dotnet test EJ-N1.13-Alta-De-Tramo.slnx
   Determining projects to restore...
   All projects are up-to-date for restore.
   EJ-N1.13.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
-  EJ-N1.13.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
-Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-
-Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 17 ms - Tramos.Domain.Tests.dll (net10.0)
   EJ-N1.13.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
-  EJ-N1.13.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N1.13.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
-  EJ-N1.13.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
-Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
-A total of 1 test files matched the specified pattern.
-
-Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 57 ms - Tramos.Application.Tests.dll (net10.0)
   EJ-N1.13.Tramos.Infrastructure.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 3 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 5 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+  EJ-N1.13.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 23 ms - Tramos.Domain.Tests.dll (net10.0)
+  EJ-N1.13.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
+  EJ-N1.13.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 19 ms - Tramos.Application.Tests.dll (net10.0)
   EJ-N1.13.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
   EJ-N1.13.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
 Test run for /repo/Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/tests/EJ-N1.13.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 257 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 294 ms - Tramos.WebAPI.Tests.dll (net10.0)
 [rc=0]
 
-2026-12-09T06:27:16+00:00
+2026-12-09T13:18:44+00:00
 ```

@@ -160,8 +160,12 @@ public class AccesibilidadDelAltaTests
 
         var raiz = cut.Find("div.alta");
         var faltas = Requisitos.ErrorIdentificadoYDescrito(raiz, "superficie", TextosDelAlta.FaltaElDato("Superficie"), out var leido);
+        faltas.AddRange(Requisitos.SoloLosCamposConError(raiz, "superficie"));
         TestContext.Out.WriteLine($"400 en Superficie: #superficie aria-invalid=\"{cut.Find("#superficie").GetAttribute("aria-invalid")}\" -> «{leido}»");
+        TestContext.Out.WriteLine($"  aviso (role=alert): {cut.Find("[role=alert]").TextContent.Trim()}");
+
         Assert.That(faltas, Is.Empty);
+        Assert.That(cut.Find("[role=alert]").TextContent.Trim(), Is.EqualTo(TextosDelAlta.ResumenDeEntrada));
     }
 
     [Test]

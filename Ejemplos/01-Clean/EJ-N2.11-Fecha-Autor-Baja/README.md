@@ -27,7 +27,7 @@ Esta carpeta es la solución completa en el paso de U-N2.5: una copia de EJ-N2.7
 - La baja: `HasQueryFilter(t => !t.DadoDeBaja)`; `IgnoreQueryFilters()` la apaga en una consulta. La pregunta del alta por el código la apaga: un tramo dado de baja sigue ocupando su código.
 - Ninguna de las dos vías borra: los roles no tienen `DELETE` (la cuenta de la aplicación recibe 42501).
 
-**Un límite.** La base no valida el formato del código del tramo. Si QGIS guarda uno mal formado, el conversor de `Codigo` lo vuelve a validar al leer y la consulta de la aplicación falla entera (lo muestra la última prueba).
+**Un límite.** La base no valida el formato del código del tramo. Si QGIS guarda uno mal formado, el conversor de `Codigo` lo vuelve a validar al leer y la consulta de la aplicación falla entera (lo muestra la prueba `Limite_un_codigo_mal_formado…`). Otro: `ExecuteUpdate` no pasa por el interceptor, así que una corrección hecha así queda firmada por el autor anterior, sin error (`Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior`, `SALIDA.md`, paso 13).
 
 **Lo que queda para después.** El autor que da la identidad del usuario autenticado, y la prueba de que un autor que llega en el cuerpo del pedido no cuenta, son de U-N3.6 (EJ-N3.15): esa prueba de autor se suma a este ejemplo cuando exista la identidad. Las cuentas con contraseña las crea quien administra la base; aquí las crea la preparación de las pruebas, con nombres y clave ILUSTRATIVOS.
 
@@ -44,4 +44,4 @@ dotnet ef database update --project src/EJ-N2.11.Tramos.Infrastructure --startup
 dotnet test EJ-N2.11-Fecha-Autor-Baja.slnx
 ```
 
-**Resultado esperado.** Sin base, 65 pruebas en verde: 40 en `Domain`, 8 en `Application`, 15 en `Infrastructure` y 2 en `WebAPI`. Con base, 84: se suman las 19 de la categoría `Base` (7 heredadas de EJ-N2.7 y 12 de la trazabilidad). Sin la variable de las pruebas, esas 19 quedan ignoradas, no fallan. Las órdenes, el SQL de la migración y la salida de cada prueba están en `SALIDA.md`.
+**Resultado esperado.** Sin base, 65 pruebas en verde: 40 en `Domain`, 8 en `Application`, 15 en `Infrastructure` y 2 en `WebAPI`. Con base, 85: se suman las 20 de la categoría `Base` (7 heredadas de EJ-N2.7 y 13 de la trazabilidad). Sin la variable de las pruebas, esas 20 quedan ignoradas, no fallan. Las órdenes, el SQL de la migración y la salida de cada prueba están en `SALIDA.md`.

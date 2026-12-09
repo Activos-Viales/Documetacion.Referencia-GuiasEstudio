@@ -46,7 +46,8 @@ namespace Tramos.Infrastructure.Persistence.Migrations
             // 1. Los dos roles de las vías que escriben, sin login: las cuentas de cada persona o programa se suman a
             //    uno de ellos (las crea quien administra la base). Los roles son del servidor, no de esta base: si ya
             //    existen, no se crean otra vez.
-            // 2. Los permisos: las dos vías leen, dan de alta y modifican tramos y bacheos; ninguna borra.
+            // 2. Los permisos: las dos vías leen zonas y rutas, y dan de alta y modifican tramos; los bacheos, sólo la
+            //    aplicación (el técnico, desde QGIS, carga tramos y nada más). Ninguna borra.
             // 3. El disparador de la trazabilidad: la fecha la pone la base, siempre; el alta no se reescribe; el autor
             //    lo trae la aplicación (de la persona de la sesión), y cualquier otra cuenta firma con su propio nombre.
             // 4. Sin el valor por defecto '' que EF Core les dio a los autores (arriba): sirve para que los tramos que ya
@@ -66,7 +67,8 @@ namespace Tramos.Infrastructure.Persistence.Migrations
                 END $$;
 
                 GRANT SELECT ON "Zonas", "Rutas" TO tramos_aplicacion, tramos_qgis;
-                GRANT SELECT, INSERT, UPDATE ON "Tramos", "Bacheos" TO tramos_aplicacion, tramos_qgis;
+                GRANT SELECT, INSERT, UPDATE ON "Tramos" TO tramos_aplicacion, tramos_qgis;
+                GRANT SELECT, INSERT, UPDATE ON "Bacheos" TO tramos_aplicacion;
 
                 CREATE FUNCTION tramos_trazabilidad() RETURNS trigger LANGUAGE plpgsql AS $$
                 BEGIN

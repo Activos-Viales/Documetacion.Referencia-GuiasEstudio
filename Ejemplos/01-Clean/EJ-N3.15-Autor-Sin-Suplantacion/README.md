@@ -49,4 +49,4 @@ dotnet ef migrations script Bacheos Trazabilidad --context TramosDbContext \
 
 **Resultado esperado.** Todo en verde: sin base, 130 pruebas (67 ignoradas, las de base); con base, 197. Dos fallas provocadas: si la API acepta un autor del cuerpo, el alta de una cuenta de carga queda firmada por otra persona, aun por una que no puede dar de alta, con un 201 y sin ningún aviso, y sólo las pruebas del autor lo detectan; si la API no registra de dónde sale el autor, el alta responde 500 y no escribe. Todo, con la salida, en `SALIDA.md`.
 
-**Lo que queda para después.** La prueba de autor de EJ-N2.11, con el autor de la identidad, se suma a ese ejemplo. Ver con sesión la fecha y el autor de la última modificación pide una operación de modificación del tramo, y el autor del bacheo, el endpoint del bacheo: esta cadena todavía no los tiene.
+**Lo que queda para después.** La prueba de autor con identidad es la de este ejemplo (paso 6 de `SALIDA.md`). Ver con sesión la fecha y el autor de la última modificación pide una operación de modificación del tramo, y el autor del bacheo, el endpoint del bacheo: esta cadena todavía no los tiene.

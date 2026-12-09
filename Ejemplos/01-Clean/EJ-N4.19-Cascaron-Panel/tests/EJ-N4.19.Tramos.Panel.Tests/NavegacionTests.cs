@@ -7,7 +7,7 @@ using Tramos.Panel.Components.Layout;
 namespace Tramos.Panel.Tests;
 
 /// <summary>
-/// La barra y el menú, dibujados sin navegador (bUnit). Se hace clic, se da foco y se navega,
+/// La barra y el menú, dibujados sin navegador (bUnit). Se hace clic, se mueve el foco y se navega,
 /// y se mira el HTML que resulta. El JavaScript del tema no corre aquí: se comprueba que se lo llama.
 /// </summary>
 public class NavegacionTests
@@ -80,25 +80,43 @@ public class NavegacionTests
     }
 
     [Test]
-    public void El_menu_horizontal_abre_por_foco_y_por_clic()
+    public void El_menu_horizontal_abre_por_clic_y_no_por_foco()
     {
         var cut = Dibujar();
         Assert.That(Oculto(cut, "#menu-secciones"), Is.True);
 
-        cut.Find(".horizontal-nav__trigger").Focus();          // llegar con Tab
-        Assert.That(Oculto(cut, "#menu-secciones"), Is.False, "abre por foco");
+        cut.Find(".horizontal-nav__item").FocusIn(new FocusEventArgs());   // llegar con Tab
+        Assert.That(Oculto(cut, "#menu-secciones"), Is.True, "el foco solo no lo abre");
 
-        cut.Find(".horizontal-nav__trigger").Click();          // el clic del mismo gesto no lo cierra
-        Assert.That(Oculto(cut, "#menu-secciones"), Is.False, "el clic que sigue al foco no lo cierra");
+        cut.Find(".horizontal-nav__trigger").Click();          // clic, toque, Enter o espacio
+        Assert.That(Oculto(cut, "#menu-secciones"), Is.False, "abre por clic");
+        Assert.That(cut.Find(".horizontal-nav__trigger").GetAttribute("aria-expanded"), Is.EqualTo("true"));
 
         cut.Find(".horizontal-nav__trigger").Click();
         Assert.That(Oculto(cut, "#menu-secciones"), Is.True, "otro clic lo cierra");
 
         cut.Find(".horizontal-nav__trigger").Click();
-        Assert.That(Oculto(cut, "#menu-secciones"), Is.False, "abre por clic");
-
         cut.Find(".horizontal-nav__item").KeyDown(new KeyboardEventArgs { Key = "Escape" });
         Assert.That(Oculto(cut, "#menu-secciones"), Is.True, "Escape lo cierra");
+    }
+
+    [Test]
+    public async Task El_menu_horizontal_cierra_cuando_el_foco_sale_de_la_lista()
+    {
+        var cut = Dibujar();
+        cut.Find(".horizontal-nav__trigger").Click();
+
+        // Tab del botón al primer enlace: el foco sale de uno y entra en otro de la misma lista.
+        // Los dos eventos suben hasta la lista, que es la que los escucha.
+        var salida = cut.Find(".horizontal-nav__item").FocusOutAsync(new FocusEventArgs());
+        cut.Find(".horizontal-nav__item").FocusIn(new FocusEventArgs());
+        await salida;
+        Assert.That(Oculto(cut, "#menu-secciones"), Is.False, "el foco sigue en la lista: queda abierta");
+
+        // Tab desde el último enlace hacia afuera: el foco sale y no vuelve a entrar.
+        await cut.Find(".horizontal-nav__item").FocusOutAsync(new FocusEventArgs());
+        cut.WaitForAssertion(() => Assert.That(Oculto(cut, "#menu-secciones"), Is.True, "el foco salió: se cierra"));
+        Assert.That(cut.Find(".horizontal-nav__trigger").GetAttribute("aria-expanded"), Is.EqualTo("false"));
     }
 
     [Test]

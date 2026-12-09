@@ -25,7 +25,7 @@ docker stop ej-n2-15-pg
 
 - **Red:** el SDK usa la red del contenedor de la base, y sale a internet sólo para el restore. **Volúmenes:** ninguno. Una base por fila (`anexo_fila01` a `anexo_fila13`) y una por cada falla.
 - **Las órdenes del paso 6 y del paso 7 cambian archivos** del ejemplo, y el mismo paso los repone: la migración de la falla se borra, y `Directory.Packages.props` vuelve a su copia.
-- **En las líneas `$`** no se ven las comillas de la orden: `--logger "console;verbosity=normal"` sale como `--logger console;verbosity=normal`. Al escribirla, van.
+- **En las líneas `$`** no se ven las comillas de la orden: `--logger "console;verbosity=normal"` sale como `--logger console;verbosity=normal`. Al escribirla, van. **En los pasos 4 y 7 tampoco se ve la redirección:** las 13 filas fueron a `/tmp/anexo-a.txt` (paso 4, que después muestra el archivo) y a `/tmp/anexo-b.txt` (paso 7, por eso `-- filas` sale vacío), los dos archivos que compara el paso 8. La tercera corrida (pasos 13 a 16) repite los tres pasos con la redirección a la vista y da lo mismo: el archivo de la referencia es igual, línea por línea, a lo que muestra el paso 4, y el `diff` es el del paso 8.
 
 ## Resultado, paso por paso
 
@@ -36,7 +36,7 @@ docker stop ej-n2-15-pg
 | 3 | `dotnet test` y `dotnet ef dbcontext list` | 0 | 13 de 13: cada fila tiene una migración, `…_Inicial`, y su modelo no cambió desde entonces. La herramienta encuentra los 13 contextos y los 2 de la falla |
 | 4 | Las 13 filas contra la base: script, `MigrateAsync`, el catálogo de la base y la comprobación | 0 | las 13 migran y corren |
 | 5 | **Falla provocada** de T-N2.7.4: TPT y TPC con un objeto de valor | 0 | ver abajo |
-| 6 | `dotnet ef migrations add` del contexto de la falla | 0 | **no falla**: la herramienta genera la migración |
+| 6 | `dotnet ef migrations add` del contexto de la falla (TPT) | 0 | **no falla**: la herramienta genera la migración. Con TPC y con el registro de EF Core, en la segunda corrida (pasos 10 a 12) |
 | 7 | La combinación vigente: build, pruebas, las 13 filas y la falla | 0 | 0 avisos; 13 de 13; el mismo resultado |
 | 8 | `diff` de las 13 filas entre las dos combinaciones, sin la primera línea (las versiones) | 1 | sólo cambian las 13 líneas del historial de migraciones: `'10.0.12'` → `'10.0.16'` |
 
@@ -56,11 +56,11 @@ docker stop ej-n2-15-pg
 | 8 Clave compuesta | `PK_Valores` sobre las dos columnas: el mismo código en dos catálogos se guarda; repetido en el mismo, 23505 |
 | 9 Índice único | `IX_Tramos_Codigo` único: el código repetido, 23505 |
 | 10 Conversión | `"Estado" character varying(20)`; la base guarda `Reparado`, y el filtro de la consulta compara con el texto |
-| 11 Geometría | Extensión `postgis 3.7.0` (la crea la migración); `Linea` `geometry(LineString,4326)`, `Referencia` `geometry` (sin tipo: acepta un polígono). **Una línea con SRID 0 se guardó** en la columna de 4326; con qué SRID quedó no se leyó |
+| 11 Geometría | Extensión `postgis 3.7.0` (la crea la migración); `Linea` `geometry(LineString,4326)`, `Referencia` `geometry` (sin tipo: acepta un polígono). **Una línea con SRID 0 se guardó** en la columna de 4326, y quedó con SRID 4326: la base le puso el de la columna (`ST_SRID`, tercera corrida, paso 18) |
 | 12 Filtro global | Sólo la columna `DadoDeBaja`. Con el filtro, 1 bacheo; con `IgnoreQueryFilters`, 2; leyendo la tabla directo (como QGIS), 2 |
 | 13 Proyección | Nada en la base. La entidad entera trae `CostoInternoPorKm`; la proyección pide sólo `Codigo` y la resta de las progresivas, y no sigue ninguna entidad |
 
-**La falla de T-N2.7.4.** Con EF Core 10, una jerarquía con TPT o TPC y la progresiva como objeto de valor (`ComplexProperty`) **no se rechaza al configurarla**: el modelo se arma, `GenerateCreateScript` y `EnsureCreated` crean el esquema y `dotnet ef migrations add` genera la migración (paso 6), todo sin error ni aviso. Lo que falla es después:
+**La falla de T-N2.7.4.** Con EF Core 10, una jerarquía con TPT o TPC y la progresiva como objeto de valor (`ComplexProperty`) **no se rechaza al configurarla**: el modelo se arma, `GenerateCreateScript` y `EnsureCreated` crean el esquema y `dotnet ef migrations add` genera la migración, con TPT (paso 6) y con TPC (paso 10), sin error. Con el registro de EF Core encendido (`LogTo`), tampoco hay ninguna advertencia, ni en `Warning` ni en `Debug` (pasos 11 y 12). Lo que falla es después:
 - **TPT:** las columnas `Progresiva_*` quedan en `Elementos` y el alta guarda las 6 filas, pero la consulta no se traduce: `InvalidOperationException: Sequence contains more than one element`.
 - **TPC:** el esquema **no tiene las columnas de la progresiva** en ninguna tabla, y el alta guarda 3 filas **perdiendo la progresiva sin avisar**; la consulta falla con `NullReferenceException`.
 
@@ -1507,4 +1507,329 @@ Time Elapsed 00:00:01.34
 [rc=0]
 
 2026-12-09T05:15:35+00:00
+```
+
+## Segunda corrida · `migrations add` con TPC y el registro de EF Core
+
+### Qué se corrió
+
+- **Fecha:** 2026-12-09, de 10:17:08 a 10:17:40 (hora de Argentina; 13:17:08 a 13:17:40 UTC, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`, en la red de la base de arriba (`--network container:…`); la base no se usa. Paquetes: la combinación de referencia (EF Core 10.0.12 con Npgsql 10.0.3).
+- **Qué cambia en el ejemplo:** el paso 10 genera la migración y la borra. El paso 11 le suma a `FilaContext.cs` el registro de EF Core, `.LogTo(Console.WriteLine, LogLevel.Warning)`, en la misma línea de `UseNpgsql` (el `diff` lo muestra), y el paso 12 lo pasa a `LogLevel.Debug`; al final se repone el archivo con su copia y se vuelve a compilar.
+
+### Resultado, paso por paso
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 9 | `dotnet tool restore` y `dotnet build` | 0 | 0 avisos, 0 errores |
+| 10 | `dotnet ef migrations add` del contexto TPC, sin registro | 0 | **no falla**: `Done.` y los tres archivos. La migración crea `Alcantarilla`, `Bacheo` y `SenalVertical`, y **ninguna línea nombra `Progresiva`** |
+| 11 | El mismo pedido con `LogTo` en `Warning`, con TPC y con TPT | 0 | `Done.` en los dos, **sin ninguna advertencia** |
+| 12 | El mismo pedido con `LogTo` en `Debug`, con TPC | 0 | El registro entero son cinco líneas: el inicio y el cierre del contexto, y `Done.` Nada sobre la progresiva ni sobre el tipo complejo |
+
+### Lo que sirve a quien escribe
+
+- **La herramienta no avisa, con TPT ni con TPC.** La migración de TPC se genera sin las columnas de la progresiva, igual que el esquema del paso 5.
+- **EF Core tampoco avisa en su registro.** Que el registro estaba encendido lo prueba el paso 12: en `Debug` aparece el inicio del contexto, con la versión de EF Core y del proveedor.
+- **Lo que no muestra:** el registro de la consulta que falla (pasos 5 y 7), que se corrió sin `LogTo`.
+
+### Salida completa
+
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera y la última línea son la hora de inicio y de fin. El nombre de la migración cambia en cada corrida.
+
+```text
+2026-12-09T13:17:08+00:00
+### 9. La herramienta y la compilación
+$ dotnet --version
+10.0.403
+[rc=0]
+$ dotnet tool restore
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
+
+A newer version of tool 'dotnet-ef' is available (version '11.0.1'). Consider updating your manifest file.
+
+Restore was successful.
+[rc=0]
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/EJ-N2.15.Anexo.Mapeos.Tests.csproj (in 6.02 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 6.25 sec).
+  EJ-N2.15.Anexo.Mapeos -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  EJ-N2.15.Anexo.Mapeos.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.70
+[rc=0]
+### 10. migrations add con TPC, sin registro: lo que ve quien pide la migración
+$ dotnet ef migrations add Falla --context FallaTpcConObjetoDeValorContext --output-dir Migraciones/Falla --project src/EJ-N2.15.Anexo.Mapeos --no-build
+Done. To undo this action, use 'ef migrations remove'
+[rc=0]
+$ ls src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+20261209131724_Falla.Designer.cs
+20261209131724_Falla.cs
+FallaTpcConObjetoDeValorContextModelSnapshot.cs
+[rc=0]
+$ grep -c Progresiva src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla/*_Falla.cs
+0
+[rc=1]
+$ grep -n -E 'name: "(Alcantarilla|Bacheo|SenalVertical|Inspecciones)"' src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla/*_Falla.cs
+15:                name: "Alcantarilla",
+28:                name: "Bacheo",
+54:                name: "SenalVertical",
+76:                name: "Alcantarilla");
+79:                name: "Bacheo");
+85:                name: "SenalVertical");
+[rc=0]
+$ rm -rf src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+[rc=0]
+### 11. El registro de EF Core con LogTo, en el nivel Warning: se suma una línea y después se repone
+$ sed -i 's/=> optionsBuilder.UseNpgsql(Conexion.Para(BaseDeDatos), ConfigurarNpgsql);/=> optionsBuilder.UseNpgsql(Conexion.Para(BaseDeDatos), ConfigurarNpgsql).LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Warning);/' src/EJ-N2.15.Anexo.Mapeos/FilaContext.cs && diff /tmp/FilaContext.cs.bak src/EJ-N2.15.Anexo.Mapeos/FilaContext.cs
+19c19
+<         => optionsBuilder.UseNpgsql(Conexion.Para(BaseDeDatos), ConfigurarNpgsql);
+---
+>         => optionsBuilder.UseNpgsql(Conexion.Para(BaseDeDatos), ConfigurarNpgsql).LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Warning);
+[rc=1]
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -v q -nologo | tail -4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.60
+[rc=0]
+$ dotnet ef migrations add Falla --context FallaTpcConObjetoDeValorContext --output-dir Migraciones/Falla --project src/EJ-N2.15.Anexo.Mapeos --no-build
+Done. To undo this action, use 'ef migrations remove'
+[rc=0]
+$ rm -rf src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+[rc=0]
+$ dotnet ef migrations add Falla --context FallaTptConObjetoDeValorContext --output-dir Migraciones/Falla --project src/EJ-N2.15.Anexo.Mapeos --no-build
+Done. To undo this action, use 'ef migrations remove'
+[rc=0]
+$ rm -rf src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+[rc=0]
+### 12. El mismo registro en el nivel Debug, con TPC: cuántas líneas y cuáles nombran la progresiva
+$ sed -i 's/LogLevel.Warning/LogLevel.Debug/' src/EJ-N2.15.Anexo.Mapeos/FilaContext.cs && grep -n LogTo src/EJ-N2.15.Anexo.Mapeos/FilaContext.cs
+19:        => optionsBuilder.UseNpgsql(Conexion.Para(BaseDeDatos), ConfigurarNpgsql).LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Debug);
+[rc=0]
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -v q -nologo | tail -4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.13
+[rc=0]
+$ dotnet ef migrations add Falla --context FallaTpcConObjetoDeValorContext --output-dir Migraciones/Falla --project src/EJ-N2.15.Anexo.Mapeos --no-build > /tmp/registro-debug.txt 2>&1; echo "rc de migrations add: $?"; wc -l < /tmp/registro-debug.txt; cat /tmp/registro-debug.txt
+rc de migrations add: 0
+5
+dbug: 12/09/2026 13:17:38.554 CoreEventId.ContextInitialized[10403] (Microsoft.EntityFrameworkCore.Infrastructure) 
+      Entity Framework Core 10.0.12 initialized 'FallaTpcConObjetoDeValorContext' using provider 'Npgsql.EntityFrameworkCore.PostgreSQL:10.0.3+5e912bf071068a44e5abbdab497b313ba99d3ee1' with options: None
+dbug: 12/09/2026 13:17:39.010 CoreEventId.ContextDisposed[10407] (Microsoft.EntityFrameworkCore.Infrastructure) 
+      'FallaTpcConObjetoDeValorContext' disposed.
+Done. To undo this action, use 'ef migrations remove'
+[rc=0]
+$ rm -rf src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+[rc=0]
+$ cp /tmp/FilaContext.cs.bak src/EJ-N2.15.Anexo.Mapeos/FilaContext.cs && dotnet build EJ-N2.15-Anexo-Mapeos.slnx -v q -nologo | tail -4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.75
+[rc=0]
+2026-12-09T13:17:40+00:00
+```
+
+## Tercera corrida · las redirecciones de los pasos 4, 7 y 8 a la vista, y el SRID de la fila 11
+
+### Qué se corrió
+
+- **Fecha:** 2026-12-09, de 10:39:04 a 10:40:15 (hora de Argentina; 13:39:04 a 13:40:15 UTC, como la muestran los contenedores).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, la misma de la primera corrida.
+- **Cómo:** la base como arriba (`--tmpfs`, sin puertos publicados). El SDK, en su red, con el repo montado en sólo lectura en `/rg` y las órdenes sobre una copia en `/tmp/w` (con `global.json`, `Directory.Packages.props` y `.config` de la raíz): así el cambio de versiones del paso 15 toca la copia y no el `Directory.Packages.props` del repo. Para leer el SRID, `psql` desde la imagen de PostGIS, en la misma red:
+
+```bash
+docker run --rm --network container:ej-n2-15-pg -e PGPASSWORD=guias postgis/postgis:18-3.7 \
+  psql -h 127.0.0.1 -U postgres -d anexo_fila11 -c '…'
+```
+
+### Resultado, paso por paso
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 13 | `dotnet build` en la copia | 0 | 0 avisos, 0 errores |
+| 14 | Las 13 filas con la combinación de referencia, a `/tmp/anexo-a.txt` | 0 | 13 filas; el archivo es igual, línea por línea, a lo que muestra el paso 4 (comparado fuera del contenedor, sin las líneas en blanco) |
+| 15 | La combinación vigente en la copia, las 13 filas a `/tmp/anexo-b.txt`, y la copia repuesta | 0 | 13 filas con EF Core 10.0.16 y Npgsql 10.0.4; la copia vuelve a ser igual a la del repo (`cmp`) |
+| 16 | `diff` de los dos archivos sin la primera línea | 1 | el del paso 8: sólo las 13 líneas del historial de migraciones, `'10.0.12'` → `'10.0.16'` |
+| 17 | La fila 11 otra vez, con la referencia | 0 | la misma comprobación del paso 4; deja la base `anexo_fila11` |
+| 18 | `ST_SRID` de las tres líneas de la fila 11 | 0 | **las tres en 4326**, también `RN99990030`, la que se guardó con SRID 0; la columna declara 4326 (`Find_SRID`) |
+
+### Lo que sirve a quien escribe
+
+- **Una geometría con SRID 0 no queda en 0 en una columna con SRID declarado:** la base la guarda con el de la columna. La fila 11 no ve el error de quien se olvida del SRID: lo ve sólo si lo lee en la base.
+- **Lo que no muestra:** una geometría con otro SRID distinto de 0 en la misma columna.
+
+### Salida completa
+
+Como la de arriba: cada orden empieza con `$` y termina con `[rc=…]`; los `###` separan los pasos, y la primera y la última línea de cada contenedor son su hora de inicio y de fin. Primero el SDK (pasos 13 a 17) y después `psql` (paso 18).
+
+```text
+2026-12-09T13:39:04+00:00
+### 13. La compilación, en la copia
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:26.60
+[rc=0]
+
+### 14. Las 13 filas con la combinación de referencia, a un archivo
+$ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas > /tmp/anexo-a.txt; echo "rc del programa: $?"; head -n 1 /tmp/anexo-a.txt; grep -c "^### Fila" /tmp/anexo-a.txt
+rc del programa: 0
+EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
+13
+[rc=0]
+
+### 15. La combinación vigente: se cambian las versiones en la copia, las 13 filas a otro archivo, y se reponen
+$ cp /tmp/w/Directory.Packages.props /tmp/Directory.Packages.props
+[rc=0]
+
+$ sed -i -e 's/"Microsoft.EntityFrameworkCore" Version="10.0.12"/"Microsoft.EntityFrameworkCore" Version="10.0.16"/' -e 's/"Microsoft.EntityFrameworkCore.Design" Version="10.0.12"/"Microsoft.EntityFrameworkCore.Design" Version="10.0.16"/' -e 's/"Microsoft.EntityFrameworkCore.Relational" Version="10.0.12"/"Microsoft.EntityFrameworkCore.Relational" Version="10.0.16"/' -e 's/"Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3"/"Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4"/' -e 's/"Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3"/"Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4"/' /tmp/w/Directory.Packages.props
+[rc=0]
+
+$ diff /tmp/Directory.Packages.props /tmp/w/Directory.Packages.props
+19,22c19,22
+<     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
+<     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" />
+<     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+<     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3" />
+---
+>     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+>     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+>     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+>     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4" />
+30c30
+<     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.12" />
+---
+>     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+[rc=1]
+
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.73
+[rc=0]
+
+$ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas > /tmp/anexo-b.txt; echo "rc del programa: $?"; head -n 1 /tmp/anexo-b.txt; grep -c "^### Fila" /tmp/anexo-b.txt
+rc del programa: 0
+EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
+13
+[rc=0]
+
+$ cp /tmp/Directory.Packages.props /tmp/w/Directory.Packages.props && cmp /rg/Directory.Packages.props /tmp/w/Directory.Packages.props && echo repuesto
+repuesto
+[rc=0]
+
+### 16. Las diferencias entre los dos archivos, sin la primera línea (las versiones)
+$ head -n 1 /tmp/anexo-a.txt /tmp/anexo-b.txt
+==> /tmp/anexo-a.txt <==
+EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
+
+==> /tmp/anexo-b.txt <==
+EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
+[rc=0]
+
+$ diff <(tail -n +2 /tmp/anexo-a.txt) <(tail -n +2 /tmp/anexo-b.txt)
+29c29
+<    VALUES ('20261209033651_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033651_Inicial', '10.0.16');
+88c88
+<    VALUES ('20261209033653_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033653_Inicial', '10.0.16');
+151c151
+<    VALUES ('20261209033656_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033656_Inicial', '10.0.16');
+203c203
+<    VALUES ('20261209033659_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033659_Inicial', '10.0.16');
+259c259
+<    VALUES ('20261209033702_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033702_Inicial', '10.0.16');
+354c354
+<    VALUES ('20261209033704_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033704_Inicial', '10.0.16');
+475c475
+<    VALUES ('20261209033707_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033707_Inicial', '10.0.16');
+564c564
+<    VALUES ('20261209033709_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033709_Inicial', '10.0.16');
+603c603
+<    VALUES ('20261209033712_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033712_Inicial', '10.0.16');
+639c639
+<    VALUES ('20261209033714_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033714_Inicial', '10.0.16');
+681c681
+<    VALUES ('20261209033717_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033717_Inicial', '10.0.16');
+722c722
+<    VALUES ('20261209033720_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033720_Inicial', '10.0.16');
+767c767
+<    VALUES ('20261209033723_Inicial', '10.0.12');
+---
+>    VALUES ('20261209033723_Inicial', '10.0.16');
+[rc=1]
+
+### 17. La fila 11 otra vez, con la combinación de referencia: deja la base anexo_fila11 para leerle el SRID
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | tail -n 3
+    0 Error(s)
+
+Time Elapsed 00:00:04.19
+[rc=0]
+
+$ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas 11 | sed -n "1p;/^-- Comprobación/,\$p"
+EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
+-- Comprobación:
+   leído: RN99990020, LINESTRING (-60.7 -31.6, -60.65 -31.58) (SRID 4326); referencia POINT (-60.68 -31.59)
+   ¿La base acepta una línea sin SRID (0) en la columna declarada con 4326?
+   guardado: 1 filas
+   ¿Y un polígono en la columna sin tipo declarado?
+   guardado: 1 filas
+[rc=0]
+
+2026-12-09T13:39:53+00:00
+2026-12-09T13:40:15+00:00
+### 18. El SRID con que quedó cada línea de la fila 11, leído en la base
+$ psql -h 127.0.0.1 -U postgres -d anexo_fila11 -c 'SELECT "Codigo", ST_SRID("Linea") AS srid_linea, ST_AsText("Linea") AS linea, GeometryType("Referencia") AS referencia FROM "Tramos" ORDER BY "Codigo";'
+   Codigo   | srid_linea |                 linea                 | referencia 
+------------+------------+---------------------------------------+------------
+ RN99990020 |       4326 | LINESTRING(-60.7 -31.6,-60.65 -31.58) | POINT
+ RN99990030 |       4326 | LINESTRING(-60.7 -31.6,-60.65 -31.58) | 
+ RN99990040 |       4326 | LINESTRING(-60.7 -31.6,-60.65 -31.58) | POLYGON
+(3 rows)
+
+[rc=0]
+
+$ psql -h 127.0.0.1 -U postgres -d anexo_fila11 -c "SELECT Find_SRID('public', 'Tramos', 'Linea') AS srid_de_la_columna;"
+ srid_de_la_columna 
+--------------------
+               4326
+(1 row)
+
+[rc=0]
+
+2026-12-09T13:40:15+00:00
 ```

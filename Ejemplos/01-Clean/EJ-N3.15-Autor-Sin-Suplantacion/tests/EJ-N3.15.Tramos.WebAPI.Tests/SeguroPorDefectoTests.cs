@@ -52,7 +52,7 @@ public class SeguroPorDefectoTests
             .Select(e => (
                 Ruta: $"{string.Join(",", e.Metadata.GetMetadata<IHttpMethodMetadata>()?.HttpMethods ?? ["*"])} /{e.RoutePattern.RawText!.TrimStart('/')}",
                 Publico: e.Metadata.GetMetadata<IAllowAnonymous>() is not null,
-                Politicas: e.Metadata.GetOrderedMetadata<IAuthorizeData>().Select(a => a.Policy ?? "(por omisión)").ToList()))
+                Politicas: e.Metadata.GetOrderedMetadata<IAuthorizeData>().Select(a => a.Policy ?? "(por defecto)").ToList()))
             .OrderBy(e => e.Ruta, StringComparer.Ordinal)
             .ToList();
 

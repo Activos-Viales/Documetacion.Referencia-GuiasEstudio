@@ -10,7 +10,7 @@ public class Tramo
 
     /// <summary>
     /// Puede faltar. Un tramo cargado desde QGIS sin código existe igual y queda «incompleto»
-    /// hasta que alguien lo completa: por eso el código no es un invariante del tramo.
+    /// hasta que alguien lo completa: por eso el código no es una invariante del tramo.
     /// Que el alta desde la aplicación lo exija es una regla del caso de uso (EJ-N1.13).
     /// </summary>
     public CodigoDeTramo? Codigo { get; private set; }

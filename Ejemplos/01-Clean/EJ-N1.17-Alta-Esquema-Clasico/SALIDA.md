@@ -637,3 +637,29 @@ Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration:
 
 2026-12-09T09:56:43+00:00
 ```
+
+## La secuencia de la guía, con la espera de `pg_isready`
+
+Una segunda corrida, el mismo día, de 10:21:52 a 10:29:34 (hora de Argentina; 13:21:52 a 13:29:34 UTC), con las órdenes en el orden que da la guía (U-N1.9) y el `README.md`: primero la base, después la espera, después el SDK con `dotnet test`. Dos diferencias, que no tocan lo que se comprueba: la base corrió en primer plano, en otra terminal, en lugar de `-d`; y el SDK, sin `-it`, porque no había terminal. Las imágenes y sus digest, los de arriba.
+
+| Orden | rc | Resultado |
+| --- | --- | --- |
+| `docker run … --name ej-n1-17-pg … postgis/postgis:18-3.7` | — | la base arrancó a las 13:21:52 UTC; su registro dice «listening on IPv4 address "0.0.0.0", port 5432» a las 13:21:53.813 |
+| `until docker exec ej-n1-17-pg pg_isready -h localhost -U postgres -q; do sleep 2; done` | 0 | la primera respuesta ya fue «lista», a los 2 s: esta vez la base no tardó. La de 150 s es la corrida de arriba |
+| `docker run … --network container:ej-n1-17-pg … dotnet test EJ-N1.17-Alta-Esquema-Clasico.slnx` | 0 | restore, build y las 8 pruebas en verde contra la base |
+| `docker stop ej-n1-17-pg` | 0 | la base se apaga y, con `--rm`, se borra |
+
+La salida de `dotnet test`, sin cortes:
+
+```text
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/src/EJ-N1.17.AltaDeTramo/EJ-N1.17.AltaDeTramo.csproj (in 7.22 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/tests/EJ-N1.17.AltaDeTramo.Tests/EJ-N1.17.AltaDeTramo.Tests.csproj (in 12.3 sec).
+  EJ-N1.17.AltaDeTramo -> /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/src/EJ-N1.17.AltaDeTramo/bin/Debug/net10.0/AltaDeTramo.dll
+  EJ-N1.17.AltaDeTramo.Tests -> /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/tests/EJ-N1.17.AltaDeTramo.Tests/bin/Debug/net10.0/AltaDeTramo.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/tests/EJ-N1.17.AltaDeTramo.Tests/bin/Debug/net10.0/AltaDeTramo.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 2 s - AltaDeTramo.Tests.dll (net10.0)
+```

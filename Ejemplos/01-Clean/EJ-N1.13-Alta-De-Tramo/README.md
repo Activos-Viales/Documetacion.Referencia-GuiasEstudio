@@ -27,3 +27,5 @@ dotnet test EJ-N1.13-Alta-De-Tramo.slnx
 ```
 
 **Resultado esperado.** Todas las pruebas en verde: 8 en `Application` (las siete del alta y la de la capa) y las de las otras capas. Cómo se vio el rojo (qué se quitó del handler y qué dijo la prueba) está en `SALIDA.md`.
+
+**Los ejercicios de C# de la guía 1** (T-N1.0.2) se escriben sobre una copia de este ejemplo. Su corrida, con la falla provocada, el `enum` mal escrito y el método al que enlaza `Contains`, está en `SALIDA-Ejercicios-CSharp.md`.

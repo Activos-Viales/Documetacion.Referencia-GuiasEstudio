@@ -4,8 +4,8 @@ El catálogo v1 y la red de ejemplo, sembrados dentro de una migración: lo que 
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 07:01:19 a 07:05:07 (hora de Argentina; 10:01:19 a 10:05:07 UTC, como la muestran los contenedores). Los pasos 1 a 9 y el 12, de 10:01:19 a 10:02:02 UTC; los pasos 10 y 11, en un segundo contenedor del SDK sobre la misma base, de 10:04:19 a 10:04:53 UTC; los pasos 13 y 14, con `psql`, a las 10:05:07 UTC.
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`; `dotnet --version` da 10.0.403, el que fija `global.json`. La base y `psql`, `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7). El digest de la imagen no se midió en esta corrida: SIN VERIFICAR.
+- **Fecha:** 2026-12-09, de 07:01:19 a 07:05:07 (hora de Argentina; 10:01:19 a 10:05:07 UTC, como la muestran los contenedores). Los pasos 1 a 9 y el 12, de 10:01:19 a 10:02:02 UTC; los pasos 10 y 11, en un segundo contenedor del SDK sobre la misma base, de 10:04:19 a 10:04:53 UTC; los pasos 13 y 14, con `psql`, a las 10:05:07 UTC. El paso 15, en otra corrida del SDK, sin base, a las 10:02:19 (13:02:19 UTC).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`; `dotnet --version` da 10.0.403, el que fija `global.json`. La base y `psql`, `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7). Digest de la base: `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído en el mismo equipo con `docker image inspect --format "{{index .RepoDigests 0}}" postgis/postgis:18-3.7`; la etiqueta apuntaba a esa imagen desde antes de la corrida (su última asignación es anterior).
 - **Paquetes,** de `Directory.Packages.props`, en la raíz del repo: en Infrastructure, `Microsoft.EntityFrameworkCore` 10.0.12, `Microsoft.EntityFrameworkCore.Relational` 10.0.12 y `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; en la WebAPI, `Microsoft.EntityFrameworkCore.Design` 10.0.12. La herramienta `dotnet-ef` 10.0.12, del manifiesto `.config/dotnet-tools.json` de la raíz.
 - **Las dos migraciones nuevas** se generaron antes, con la misma imagen y sin base, y se copiaron a `src/EJ-N2.9.Tramos.Infrastructure/Persistence/Migrations/` sin editarlas. Primero `Bacheos`, con la carpeta que sólo sumaba el bacheo (sin `Catalogos/`, `Semilla/` ni las dos claves foráneas al catálogo); después `CatalogoYSemilla`, con la carpeta completa. Antes de cada una, `dotnet build` (sin el restore, `dotnet ef` responde «Unable to retrieve project metadata»):
 
@@ -66,12 +66,13 @@ docker stop ej-n2-9-pg
 | 12 | Todo, con base: 81 pruebas en verde (26 en `Infrastructure`) |
 | 13 | El script con `psql`, dos veces, sobre una base nueva: los mismos conteos (2, 2, 6, 2, 3, 2 y 3 migraciones); la segunda, sólo un `NOTICE` |
 | 14 | Lo que quedó en `tramos` y en `tramos_pruebas` después de la falla: el bacheo sigue en estado 1, el catálogo sin cambios y tres migraciones en el historial |
+| 15 | Cambiar el nombre del valor 2 (`Reparado` por `Bacheado`, el miembro del `enum`, en una copia): un solo `UpdateData` sobre la columna `Nombre` de `EstadosDeBacheo`, con el mismo aviso «may result in the loss of data»; el `Down` vuelve a `Reparado` |
 
 ## Lo que sirve a quien escribe
 
 - **Repetible por el historial, no por el SQL:** los `INSERT` de la semilla no llevan `ON CONFLICT`; lo que impide duplicar es que la migración no se vuelve a aplicar (pasos 7, 9 y 13).
 - **El catálogo cerrado lo hace cumplir la base:** clave foránea (23503) para el estado; para la superficie ya estaba la restricción de `Inicial` (23514), que queda.
-- **Cambiar el código de un valor no es renombrarlo:** EF lo trata como borrar una fila e insertar otra; las filas que lo usan no se actualizan, y la clave foránea frena la migración (paso 10). Cambiar el nombre o la descripción es un `UpdateData` (paso 11).
+- **Cambiar el código de un valor no es renombrarlo:** EF lo trata como borrar una fila e insertar otra; las filas que lo usan no se actualizan, y la clave foránea frena la migración (paso 10). Cambiar la descripción es un `UpdateData` (paso 11), y cambiar el nombre, que aquí es renombrar el miembro del `enum`, también: uno solo, sobre `Nombre` (paso 15).
 - **La semilla choca con los datos de prueba:** las pruebas heredadas de EJ-N2.7 dejaron de cargar zonas y rutas, y el alta usa `RN99980010`, porque `RN99990030` ya lo trae la semilla.
 - **Mensajes literales** de la base: `insert or update on table "Bacheos" violates foreign key constraint "FK_Bacheos_EstadosDeBacheo_Estado"`; `update or delete on table "EstadosDeBacheo" violates RESTRICT setting of foreign key constraint "FK_Bacheos_EstadosDeBacheo_Estado" on table "Bacheos"`. El detalle de la fila sale «redacted» porque la cadena no lleva `Include Error Detail`.
 
@@ -1491,4 +1492,73 @@ $ psql -h localhost -U postgres -d tramos_pruebas -c "SELECT \"Estado\", count(*
 (3 rows)
 
 $ rm idempotente.sql
+```
+
+### 15. Contraste: cambiar el nombre de un valor (renombrar el miembro del `enum`)
+
+```text
+2026-12-09T13:02:19Z
+$ mkdir ../EJ-N2.9-renombre && tar -c --exclude=bin --exclude=obj . | tar -x -C ../EJ-N2.9-renombre && cd ../EJ-N2.9-renombre
+[rc=0]
+$ sed -i -E 's/^(\s+)Reparado = 2,/\1Bacheado = 2,/; s/EstadoDeBacheo\.Reparado\b/EstadoDeBacheo.Bacheado/g' src/EJ-N2.9.Tramos.Domain/EstadoDeBacheo.cs src/EJ-N2.9.Tramos.Domain/Bacheo.cs src/EJ-N2.9.Tramos.Infrastructure/Persistence/Catalogos/CatalogoConfiguration.cs tests/EJ-N2.9.Tramos.Domain.Tests/BacheoTests.cs
+[rc=0]
+$ diff -r ../EJ-N2.9-Catalogo-Y-Semilla/src src; diff ../EJ-N2.9-Catalogo-Y-Semilla/tests/EJ-N2.9.Tramos.Domain.Tests/BacheoTests.cs tests/EJ-N2.9.Tramos.Domain.Tests/BacheoTests.cs
+diff -r ../EJ-N2.9-Catalogo-Y-Semilla/src/EJ-N2.9.Tramos.Domain/Bacheo.cs src/EJ-N2.9.Tramos.Domain/Bacheo.cs
+59c59
+<         if (Estado == EstadoDeBacheo.Reparado)
+---
+>         if (Estado == EstadoDeBacheo.Bacheado)
+61c61
+<         Estado = EstadoDeBacheo.Reparado;
+---
+>         Estado = EstadoDeBacheo.Bacheado;
+diff -r ../EJ-N2.9-Catalogo-Y-Semilla/src/EJ-N2.9.Tramos.Domain/EstadoDeBacheo.cs src/EJ-N2.9.Tramos.Domain/EstadoDeBacheo.cs
+11c11
+<     Reparado = 2,
+---
+>     Bacheado = 2,
+diff -r ../EJ-N2.9-Catalogo-Y-Semilla/src/EJ-N2.9.Tramos.Infrastructure/Persistence/Catalogos/CatalogoConfiguration.cs src/EJ-N2.9.Tramos.Infrastructure/Persistence/Catalogos/CatalogoConfiguration.cs
+57c57
+<                 EstadoDeBacheo.Reparado => "Registrado como reparado",
+---
+>                 EstadoDeBacheo.Bacheado => "Registrado como reparado",
+66c66
+<         Assert.That(bacheo.Estado, Is.EqualTo(EstadoDeBacheo.Reparado));
+---
+>         Assert.That(bacheo.Estado, Is.EqualTo(EstadoDeBacheo.Bacheado));
+[rc=1]
+$ dotnet build EJ-N2.9-Catalogo-Y-Semilla.slnx 2>&1 | tail -n 3
+    0 Error(s)
+
+Time Elapsed 00:00:17.56
+[rc=0]
+$ dotnet ef migrations add CambioDeNombre --project src/EJ-N2.9.Tramos.Infrastructure --startup-project src/EJ-N2.9.Tramos.WebAPI --output-dir Persistence/Migrations 2>&1 | tail -n 3
+Build succeeded.
+An operation was scaffolded that may result in the loss of data. Please review the migration for accuracy.
+Done. To undo this action, use 'ef migrations remove'
+[rc=0]
+$ sed -n "/protected override void Up/,/^        }/p" src/EJ-N2.9.Tramos.Infrastructure/Persistence/Migrations/*_CambioDeNombre.cs
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.UpdateData(
+                table: "EstadosDeBacheo",
+                keyColumn: "Codigo",
+                keyValue: 2,
+                column: "Nombre",
+                value: "Bacheado");
+        }
+[rc=0]
+$ sed -n "/protected override void Down/,/^        }/p" src/EJ-N2.9.Tramos.Infrastructure/Persistence/Migrations/*_CambioDeNombre.cs
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.UpdateData(
+                table: "EstadosDeBacheo",
+                keyColumn: "Codigo",
+                keyValue: 2,
+                column: "Nombre",
+                value: "Reparado");
+        }
+[rc=0]
+$ cd /repo/Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla && rm -rf ../EJ-N2.9-renombre
+[rc=0]
 ```

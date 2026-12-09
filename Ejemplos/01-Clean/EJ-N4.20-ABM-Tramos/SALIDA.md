@@ -23,6 +23,7 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 - **Dónde:** sobre una copia del repo dentro del contenedor; el repo se montó en sólo lectura y de ahí salen los `cp` que deshacen cada falla provocada. El último paso compara la copia con el original: quedaron iguales.
 - **Las bases:** `tramos` es la de la aplicación; las pruebas con base usan `tramos_pruebas` y `tramos_pruebas_api`, que cada prueba borra, migra y siembra.
 - **Loopback:** la API en `http://127.0.0.1:5080` y el panel en `http://127.0.0.1:5081`, en el mismo contenedor. Las pruebas de la categoría `Api` dibujan el ABM con bUnit contra esa API. Escriben en la base (dan de alta `RN99990040`, cambian la superficie de `RN99990030` y dan de baja `RN99980210`), y las páginas del paso 10 se pidieron después: por eso muestran esos cambios.
+- **Segunda corrida (paso 15):** 2026-12-09, de 10:21:33 a 10:22:23 (13:21:33 a 13:22:23 UTC), con las mismas imágenes; la de PostGIS es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (PostgreSQL 18.7). Cambió `AbmDeTramos.razor` (la región viva del acuse, en las mismas cuatro líneas: no se corre ningún número de línea) y una prueba del panel suma una afirmación. Los pasos 1 a 14 son de la primera corrida. Las 5 pruebas de la categoría `Api` no se volvieron a correr: miran el acuse por `[data-acuse]`, que no cambió.
 - **Sin navegador:** lo que se ve es el HTML que manda el panel (`curl`) y el que dibuja bUnit. El modal y el menú «⋮» se ven en bUnit; en `curl`, el menú está en el HTML con `hidden`.
 
 ## Resultado, paso por paso
@@ -43,6 +44,7 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 | 12 | **Falla provocada 2:** cambiar el orden sin volver a la página 1 | **1** | el enlace del orden lleva a `page=3`; fallan las dos pruebas que lo miran |
 | 13 | **Falla provocada 3:** el filtro escrito en LINQ sobre el objeto de valor | **1** | EF Core no lo traduce: `InvalidOperationException`; fallan las 3 pruebas que filtran |
 | 14 | Estado final, sin la categoría `Api` | 0 | 191 en verde (50, 15, 39, 33 y 54); la copia, igual al original |
+| 15 | **Segunda corrida:** la región viva del acuse, siempre dibujada | 0 | 191 en verde sin la categoría `Api` (50, 15, 39, 54 y 33); con el ABM de antes falla 1 de las 54 del panel |
 
 ## Lo que sirve a quien escribe
 
@@ -56,6 +58,8 @@ docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
 - **La fila** (paso 4): las acciones, en orden, son `a:ver`, `button:editar`, `button:mas` y, dentro del menú (oculto hasta abrirlo), `button:baja`. Ver es un enlace (lleva a `/tramos/{id}`); lo que cambia estado es un botón.
 - **El verbo que falta:** la prueba heredada del 405 usaba `DELETE`; con la baja, `DELETE` existe (para un Id que no existe responde 404, medido en una corrida anterior que no está en esta salida). La prueba usa ahora `PATCH` (405).
 - **En curso:** «Dando de alta…», deshabilitado y con `aria-busy="true"`, y «Cancelar» también deshabilitado (paso 4).
+
+- **La región viva del acuse está antes del sí** (paso 15): el contenedor con `role="status"` está en la página desde el principio, vacío; el acuse (`data-acuse`) aparece adentro. Con el ABM de antes, la prueba del 422 del alta falla porque no lo encuentra.
 
 ## Salida completa
 
@@ -817,3 +821,77 @@ Passed!  - Failed:     0, Passed:    54, Skipped:     0, Total:    54, Duration:
 $ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos .
 [rc=0]
 ```
+
+### 15. Segunda corrida: la región viva del acuse
+
+Sobre una copia de la carpeta (el repo montado en sólo lectura), con el registro del anfitrión de pruebas sin las líneas repetidas. En la falla provocada, el `diff` compara la copia (con el archivo de antes) contra el actual.
+
+````text
+2026-12-09T13:21:33+00:00
+### EJ-N4.20. La región viva del acuse
+$ dotnet build EJ-N4.20-ABM-Tramos.slnx 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.21
+[rc=0]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter 'FullyQualifiedName~Un_422_del_alta_queda_en_el_modal' --logger "console;verbosity=detailed" 2>&1 | grep -vE '^\s*$|Microsoft.Hosting|Content root|Hosting environment|info: |warn: ' | tail -n 60
+  el panel pidió: GET /api/tramos/pagina?page=1&size=10&orden=codigo
+  el panel pidió: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":31.5,"progresivaDestinoKm":20}
+  <div class="form__row"><label class="form__label" for="alta-destino">Progresiva de destino (km)</label>
+                        <input class="form__input" id="alta-destino" type="number" step="0.001" aria-invalid="true" aria-describedby="alta-destino-error" value="20" blazor:onchange="67">
+                        <p class="form__error" id="alta-destino-error">La progresiva de destino tiene que ser mayor que la de origen.</p></div>
+  Passed Un_422_del_alta_queda_en_el_modal_al_lado_de_su_campo_y_sin_acuse [392 ms]
+   el panel pidió: GET /api/tramos/pagina?page=1&size=10&orden=codigo
+   el panel pidió: POST /api/tramos {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":31.5,"progresivaDestinoKm":20}
+   <div class="form__row"><label class="form__label" for="alta-destino">Progresiva de destino (km)</label>
+                         <input class="form__input" id="alta-destino" type="number" step="0.001" aria-invalid="true" aria-describedby="alta-destino-error" value="20" blazor:onchange="67">
+                         <p class="form__error" id="alta-destino-error">La progresiva de destino tiene que ser mayor que la de origen.</p></div>
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 0.9645 Seconds
+[rc=0]
+
+#### Falla provocada: el ABM como estaba antes (HEAD)
+$ diff -u src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor /rg/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+--- src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor	2026-12-09 13:21:43.088081656 +0000
++++ /rg/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor	2026-12-09 13:02:16.066356049 +0000
+@@ -26,10 +26,10 @@
+ </div>
+ 
+ <div class="contenido">
+-    @if (acuse is not null)
+-    {
+-        <p class="msg-state msg-state--ok" role="status" data-acuse>@acuse</p>
+-    }
++    @* La región viva del acuse está siempre, vacía hasta el sí: así el lector de pantalla ya la conoce cuando cambia. *@
++    <div role="status">
++        @if (acuse is not null) { <p class="msg-state msg-state--ok" data-acuse>@acuse</p> }
++    </div>
+     @if (errorDeBaja is not null)
+     {
+         <p class="msg-state msg-state--error" role="alert">@errorDeBaja</p>
+[rc=1]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'Category!=Api' 2>&1 | grep -E '^\s+(Failed|Passed) |región viva|Expected|But was|Total|Failed!|Passed!' | tail -n 30
+  Failed Un_422_del_alta_queda_en_el_modal_al_lado_de_su_campo_y_sin_acuse [19 ms]
+Failed!  - Failed:     1, Passed:    53, Skipped:     0, Total:    54, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+#### Estado final, sin la categoría Api
+$ dotnet test EJ-N4.20-ABM-Tramos.slnx --filter 'Category!=Api' 2>&1 | grep -E 'Passed!|Failed!|error' | tail -n 10
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 22 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    15, Skipped:     0, Total:    15, Duration: 113 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    39, Skipped:     0, Total:    39, Duration: 10 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    54, Skipped:     0, Total:    54, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 14 s - Tramos.WebAPI.Tests.dll (net10.0)
+[rc=0]
+
+$ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos . && echo iguales
+iguales
+[rc=0]
+
+2026-12-09T13:22:23+00:00
+````

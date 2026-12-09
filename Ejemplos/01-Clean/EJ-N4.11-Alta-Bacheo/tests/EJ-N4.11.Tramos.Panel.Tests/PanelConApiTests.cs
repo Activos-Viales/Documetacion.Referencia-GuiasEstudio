@@ -55,7 +55,7 @@ public class PanelConApiTests
         TestContext.Out.WriteLine($"Mensaje al lado de la progresiva: {mensaje}");
 
         Assert.That(mensaje, Does.StartWith("El bacheo tiene que estar dentro del tramo"));
-        Assert.That(cut.FindAll("[role=alert]"), Is.Empty);
+        Assert.That(cut.FindAll("[data-aviso]"), Is.Empty);
     }
 
     [Test]

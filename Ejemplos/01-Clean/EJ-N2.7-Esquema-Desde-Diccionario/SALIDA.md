@@ -1,6 +1,6 @@
 # EJ-N2.7 · Salida
 
-Dos partes. La primera (pasos 1 a 7): el modelo y su configuración, sin base, corrida sobre la carpeta sin lo que suma la segunda; describe la carpeta en el paso de U-N2.1. La segunda (pasos 8 a 19): el proveedor de PostgreSQL, la primera migración, la actualización sobre una base vacía y la salida de la lectura sin seguimiento, corrida sobre la carpeta completa.
+Tres partes. La primera (pasos 1 a 7): el modelo y su configuración, sin base, corrida sobre la carpeta sin lo que suma la segunda; describe la carpeta en el paso de U-N2.1. La segunda (pasos 8 a 19): el proveedor de PostgreSQL, la primera migración, la actualización sobre una base vacía y la salida de la lectura sin seguimiento, corrida sobre la carpeta completa. La tercera (pasos 20 a 22): dos sondas, `Relational` sin la referencia directa y un código mal formado escrito por SQL.
 
 ## Qué se corrió
 
@@ -1138,4 +1138,174 @@ Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration:
 [rc=0]
 
 2026-12-09T06:28:23+00:00
+```
+
+## Tercera parte · Qué se corrió
+
+Dos sondas sobre la carpeta completa, que no cambian nada del ejemplo: la primera quita una línea de un `.csproj` y la repone en el mismo paso; la segunda es un programa de un solo archivo que vive fuera del repo, en `/tmp`.
+
+- **Fecha:** 2026-12-09, de 10:17:40 a 10:18:10 (hora de Argentina; 13:17:40 a 13:18:10 UTC, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; la base, `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`.
+- **Los contenedores** son los de la segunda parte, con las mismas órdenes y las mismas dos variables de conexión.
+- **Paso 21:** se borra de Infrastructure la línea `<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />`, se compila, se miran las versiones y se corren las pruebas; después se repone el archivo y se compila otra vez.
+- **Paso 22:** el programa `LeerCodigoMalFormado.cs` (se escribe con `cat > /tmp/sonda/LeerCodigoMalFormado.cs`; su texto está en la salida) referencia Infrastructure con `#:project` y se corre con `dotnet run`. Borra y migra la base de las pruebas (`tramos_pruebas`), escribe con SQL una zona, una ruta y dos tramos, uno con el código `RX12`, y lee de seis maneras. Un programa de un solo archivo se publica con AOT por omisión, y con AOT EF Core no arma el modelo: la línea `#:property PublishAot=false` lo apaga.
+- **En las líneas `$`** se ven las órdenes tal como se escriben, con sus comillas.
+
+## Tercera parte · Resultado, paso por paso
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 20 | Con la referencia directa, como está en el repo | 0 | Infrastructure: EF Core 10.0.12, Relational 10.0.12, Npgsql 10.0.3 |
+| 21 | **Sonda:** Infrastructure sin la referencia directa a Relational | 0 | 0 avisos y 0 errores. Relational queda en **10.0.4** en Infrastructure y en sus pruebas, y en **10.0.12** en la WebAPI (la trae `Design`). Las 67 pruebas pasan. Repuesta la línea, vuelve a 10.0.12 |
+| 22 | **Sonda:** un código mal formado, escrito por SQL, leído con el mapeo | 0 | La base acepta `RX12`. Contar y buscar el tramo sano andan; leer todos los tramos, con o sin seguimiento, y proyectar el código fallan con la `DomainException` de `CodigoDeTramo.Crear`, sin envolver; proyectar otra columna anda |
+
+## Tercera parte · Lo que sirve a quien escribe
+
+- **La trampa de versiones, medida.** Sin la referencia directa, NuGet deja `Relational` en la mínima que pide el proveedor, 10.0.4, con EF Core en 10.0.12. Y no avisa: compila con 0 avisos, las 67 pruebas pasan, y la misma solución queda con dos versiones de `Relational`. Infrastructure y sus pruebas tienen la 10.0.4. La WebAPI tiene la 10.0.12, porque `Microsoft.EntityFrameworkCore.Design` la pide en su versión. Los `.deps.json` lo confirman (paso 21).
+- **El código mal formado** (la regla que la base no comprueba):
+  - la base acepta la fila con `RX12` (`character varying(10)`, sin restricción de formato);
+  - las consultas que no materializan el código andan: `CountAsync` da 2, la búsqueda del tramo sano por su código da `RN99990020` y la proyección de otra columna da 2;
+  - toda consulta que lee el código de esa fila falla: leer todos los tramos, sin seguimiento y con seguimiento, y también la proyección `Select(t => t.Codigo)`;
+  - el llamador ve la excepción del dominio tal cual, `Tramos.Domain.DomainException: El código de tramo «RX12» no tiene el formato esperado…`, sin otra excepción de EF Core que la envuelva y sin excepción interna.
+- **Lo que no muestra:** qué responde la API, porque este paso del ejemplo no tiene una ruta que lea tramos; la escritura desde QGIS de verdad (aquí se imita con SQL).
+
+## Tercera parte · Salida completa
+
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. La primera y la última línea son la hora de inicio y de fin.
+
+```text
+2026-12-09T13:17:40+00:00
+### 20. Con la referencia directa a Relational, como está en el repo
+$ dotnet --version
+10.0.403
+[rc=0]
+$ dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx -v q -nologo | tail -4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.36
+[rc=0]
+$ dotnet list src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj package --include-transitive | grep -E 'EntityFrameworkCore|Npgsql'
+   > Microsoft.EntityFrameworkCore                 10.0.12     10.0.12 
+   > Microsoft.EntityFrameworkCore.Relational      10.0.12     10.0.12 
+   > Npgsql.EntityFrameworkCore.PostgreSQL         10.0.3      10.0.3  
+   > Microsoft.EntityFrameworkCore.Abstractions                 10.0.12 
+   > Microsoft.EntityFrameworkCore.Analyzers                    10.0.12 
+   > Npgsql                                                     10.0.3  
+[rc=0]
+### 21. Sonda: Relational sin la referencia directa (se quita la línea y después se repone)
+$ sed -i '/<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" \/>/d' src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj && diff /tmp/infra.csproj.bak src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj
+21d20
+<     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+[rc=1]
+$ dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx -nologo 2>&1 | grep -E 'warning|error|Warning\(s\)|Error\(s\)' | sort -u
+    0 Error(s)
+    0 Warning(s)
+[rc=0]
+$ dotnet list src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj package --include-transitive | grep -E 'EntityFrameworkCore|Npgsql'
+   > Microsoft.EntityFrameworkCore              10.0.12     10.0.12 
+   > Npgsql.EntityFrameworkCore.PostgreSQL      10.0.3      10.0.3  
+   > Microsoft.EntityFrameworkCore.Abstractions                 10.0.12 
+   > Microsoft.EntityFrameworkCore.Analyzers                    10.0.12 
+   > Microsoft.EntityFrameworkCore.Relational                   10.0.4  
+   > Npgsql                                                     10.0.3  
+[rc=0]
+$ dotnet list src/EJ-N2.7.Tramos.WebAPI/EJ-N2.7.Tramos.WebAPI.csproj package --include-transitive | grep -E 'EntityFrameworkCore|Npgsql'
+   > Microsoft.EntityFrameworkCore.Design      10.0.12     10.0.12 
+   > Microsoft.EntityFrameworkCore                   10.0.12 
+   > Microsoft.EntityFrameworkCore.Abstractions      10.0.12 
+   > Microsoft.EntityFrameworkCore.Analyzers         10.0.12 
+   > Microsoft.EntityFrameworkCore.Relational        10.0.12 
+   > Npgsql                                          10.0.3  
+   > Npgsql.EntityFrameworkCore.PostgreSQL           10.0.3  
+[rc=0]
+$ dotnet list tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj package --include-transitive | grep -E 'EntityFrameworkCore|Npgsql'
+   > Microsoft.EntityFrameworkCore                              10.0.12 
+   > Microsoft.EntityFrameworkCore.Abstractions                 10.0.12 
+   > Microsoft.EntityFrameworkCore.Analyzers                    10.0.12 
+   > Microsoft.EntityFrameworkCore.Relational                   10.0.4  
+   > Npgsql                                                     10.0.3  
+   > Npgsql.EntityFrameworkCore.PostgreSQL                      10.0.3  
+[rc=0]
+$ grep -h -o 'Microsoft.EntityFrameworkCore.Relational/[0-9.]*' src/EJ-N2.7.Tramos.WebAPI/bin/Debug/net10.0/*.deps.json tests/EJ-N2.7.Tramos.Infrastructure.Tests/bin/Debug/net10.0/*.deps.json | sort | uniq -c
+      2 Microsoft.EntityFrameworkCore.Relational/10.0.12
+      2 Microsoft.EntityFrameworkCore.Relational/10.0.4
+[rc=0]
+$ dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --no-build 2>&1 | grep -E '^(Passed|Failed)!|error' 
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 26 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 31 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 436 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ cp /tmp/infra.csproj.bak src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj && dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx -v q -nologo | tail -4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.57
+[rc=0]
+$ dotnet list src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj package --include-transitive | grep -E 'Relational'
+   > Microsoft.EntityFrameworkCore.Relational      10.0.12     10.0.12 
+[rc=0]
+### 22. Sonda: un código mal formado, escrito por SQL (como desde QGIS), y leído con el mapeo
+$ cat /tmp/sonda/LeerCodigoMalFormado.cs
+#:project /repo/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure
+// Un programa de un solo archivo se publica con AOT por omisión, y AOT no arma el modelo de EF Core: se apaga.
+#:property PublishAot=false
+using Microsoft.EntityFrameworkCore;
+using Tramos.Domain;
+using Tramos.Infrastructure.Persistence;
+
+// Una base nueva y migrada; dos tramos escritos con SQL, sin pasar por Tramo.Crear: uno sano y uno con «RX12».
+var opciones = new DbContextOptionsBuilder<TramosDbContext>()
+    .UseNpgsql(Environment.GetEnvironmentVariable("ConnectionStrings__TramosPruebas")).Options;
+await using (var db = new TramosDbContext(opciones))
+{
+    await db.Database.EnsureDeletedAsync();
+    await db.Database.MigrateAsync();
+    var filas = await db.Database.ExecuteSqlRawAsync("""
+        INSERT INTO "Zonas" ("Id", "Nombre") VALUES (1, 'Zona Norte');
+        INSERT INTO "Rutas" ("Codigo", "Nombre", "ZonaId") VALUES ('RN9999', 'Ruta de ejemplo', 1);
+        INSERT INTO "Tramos" ("Id", "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "RutaCodigo")
+        VALUES (gen_random_uuid(), 'RN99990020', 1, 0, 12.5, 'RN9999'),
+               (gen_random_uuid(), 'RX12', 1, 12.5, 20, NULL);
+        """);
+    Console.WriteLine($"Filas escritas por SQL: {filas} (la base aceptó «RX12»)");
+}
+
+await Probar("Contar los tramos", db => db.Tramos.CountAsync());
+await Probar("Buscar el tramo sano por su código", async db =>
+    (await db.Tramos.AsNoTracking().SingleAsync(t => t.Codigo == CodigoDeTramo.Crear("RN99990020"))).Codigo!.Valor);
+await Probar("Leer todos los tramos, sin seguimiento", async db => (await db.Tramos.AsNoTracking().ToListAsync()).Count);
+await Probar("Leer todos los tramos, con seguimiento", async db => (await db.Tramos.ToListAsync()).Count);
+await Probar("Proyectar sólo el código", async db => (await db.Tramos.Select(t => t.Codigo).ToListAsync()).Count);
+await Probar("Proyectar sin el código", async db => (await db.Tramos.Select(t => t.ProgresivaDestinoKm).ToListAsync()).Count);
+
+async Task Probar<T>(string que, Func<TramosDbContext, Task<T>> consulta)
+{
+    await using var db = new TramosDbContext(opciones);
+    try
+    {
+        Console.WriteLine($"{que}: {await consulta(db)}");
+    }
+    catch (Exception error)
+    {
+        Console.WriteLine($"{que}: FALLA");
+        for (var e = error; e is not null; e = e.InnerException)
+            Console.WriteLine($"  {e.GetType().FullName}: {e.Message}");
+    }
+}
+[rc=0]
+$ dotnet run /tmp/sonda/LeerCodigoMalFormado.cs 2>&1 | grep -v -E '^\s*$'
+Filas escritas por SQL: 4 (la base aceptó «RX12»)
+Contar los tramos: 2
+Buscar el tramo sano por su código: RN99990020
+Leer todos los tramos, sin seguimiento: FALLA
+  Tramos.Domain.DomainException: El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).
+Leer todos los tramos, con seguimiento: FALLA
+  Tramos.Domain.DomainException: El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).
+Proyectar sólo el código: FALLA
+  Tramos.Domain.DomainException: El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).
+Proyectar sin el código: 2
+[rc=0]
+2026-12-09T13:18:10+00:00
 ```

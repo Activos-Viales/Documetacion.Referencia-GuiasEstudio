@@ -22,8 +22,9 @@ builder.Services.AddScoped<ObtenerTramoPorIdHandler>(); // la consulta por Id, q
 
 // El anillo de claves con que se cifra la cookie. Para que el panel lea la cookie que emite esta API, las dos usan el
 // mismo nombre de aplicación y el mismo directorio de claves (Sesion__DirectorioDeClaves, fuera del repositorio:
-// quien tiene las claves puede fabricar una sesión). Sin directorio, las claves son propias de este proceso y la
-// cookie sólo la entiende esta API.
+// quien tiene las claves puede fabricar una sesión). Sin directorio, las claves van al lugar que ASP.NET Core elige
+// según el entorno (con HOME, la carpeta .aspnet/DataProtection-Keys del usuario; si no hay ninguno, sólo la memoria
+// del proceso), y en un contenedor se pierden con él: las sesiones dejan de valer.
 var proteccion = builder.Services.AddDataProtection().SetApplicationName(Sesion.Aplicacion);
 var directorioDeClaves = builder.Configuration["Sesion:DirectorioDeClaves"];
 if (!string.IsNullOrEmpty(directorioDeClaves))
@@ -40,7 +41,7 @@ builder.Services.ConfigureApplicationCookie(opciones =>
 {
     opciones.Cookie.Name = Sesion.Cookie;
     opciones.Cookie.HttpOnly = true;               // el JavaScript de la página no la puede leer
-    opciones.Cookie.SameSite = SameSiteMode.Lax;   // no viaja en pedidos que otro sitio arma por la persona
+    opciones.Cookie.SameSite = SameSiteMode.Lax;   // desde otro sitio viaja sólo al navegar con GET, nunca en su POST
     opciones.ExpireTimeSpan = TimeSpan.FromHours(8);
     opciones.SlidingExpiration = true;
 

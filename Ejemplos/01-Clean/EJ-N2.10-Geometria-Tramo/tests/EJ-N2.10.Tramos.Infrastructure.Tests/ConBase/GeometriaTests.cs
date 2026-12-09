@@ -75,7 +75,7 @@ public class GeometriaTests
     {
         await using var db = Nuevo(conexion);
         var handler = new AltaDeTramoHandler(new TramoRepository(db), new ConsultaDeRutas(db), new UnidadDeTrabajo(db));
-        return await handler.Handle(new AltaDeTramoCommand(Codigo, Superficie.Pavimentada, 20m, 25.1m));
+        return await handler.Handle(new AltaDeTramoCommand(Codigo, Superficie.Pavimentada, 0m, 12.5m));
     }
 
     /// <summary>Lo que hace QGIS: escribe la línea directo en la tabla, con SQL, sin pasar por la aplicación.</summary>

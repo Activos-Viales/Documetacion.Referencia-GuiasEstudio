@@ -18,7 +18,7 @@ test("la vista del fixture, al tocar su tramo, da el acuse del fixture", () => {
   mapa.montar(c, { alActivar: (a) => (recibido = a) });
   mapa.render(c, fixture.vista);
   const [lienzo] = [...dibujante.vivos];
-  assert.equal(lienzo?.tramos.length, 1);
+  assert.equal(lienzo?.tramos.length, 2);
   lienzo?.tocar(fixture.acuse.id);
 
   assert.ok(recibido, "no llegó ningún acuse");

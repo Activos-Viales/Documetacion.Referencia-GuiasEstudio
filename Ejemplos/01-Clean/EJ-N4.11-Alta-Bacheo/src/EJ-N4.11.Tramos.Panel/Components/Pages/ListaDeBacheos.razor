@@ -30,13 +30,16 @@
 
 @* La cuarta zona, el contenido: el acuse arriba y la lista debajo. *@
 <div class="contenido">
-    @* El acuse sale de la lista que devolvió el servidor, no de la pantalla del alta: si el bacheo no está, no hay acuse. *@
-    @if (guardado is not null)
-    {
-        <p class="msg-state msg-state--ok" role="status">
-            Bacheo guardado en el tramo @guardado.Tramo, progresiva @Formato.Km(guardado.ProgresivaKm).
-        </p>
-    }
+    @* El acuse sale de la lista que devolvió el servidor, no de la pantalla del alta: si el bacheo no está, no hay acuse.
+       La región viva está siempre, vacía hasta el acuse. *@
+    <div role="status">
+        @if (guardado is not null)
+        {
+            <p class="msg-state msg-state--ok" data-acuse>
+                Bacheo guardado en el tramo @guardado.Tramo, progresiva @Formato.Km(guardado.ProgresivaKm).
+            </p>
+        }
+    </div>
 
     @if (bacheos is null)
     {

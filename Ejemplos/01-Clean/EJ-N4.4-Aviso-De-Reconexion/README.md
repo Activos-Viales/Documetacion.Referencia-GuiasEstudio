@@ -29,4 +29,4 @@ dotnet run --project src/EJ-N4.4.Tramos.Panel --no-build --urls http://0.0.0.0:5
 
 Después, en el navegador: http://localhost:5084/tramos. Para cortar el circuito, se detiene el servidor (Ctrl+C) con la página abierta, y se lo vuelve a arrancar.
 
-**Salida.** `SALIDA.md`. Lo que se ve en el navegador al cortar el circuito todavía no está capturado: lo dice `SALIDA.md`.
+**Salida.** `SALIDA.md`, con la corrida en un navegador (Chromium, Playwright) y sus capturas en `capturas/`: el aviso aparece al cortar el circuito; si vuelve al mismo circuito, la página sigue igual; si el servidor arrancó de nuevo, la página se recarga y lo que tenía se pierde.

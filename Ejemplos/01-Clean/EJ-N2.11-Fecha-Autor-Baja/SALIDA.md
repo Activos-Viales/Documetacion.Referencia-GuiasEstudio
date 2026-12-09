@@ -2,8 +2,8 @@
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 07:03:32 a 07:04:27 (hora de Argentina; 10:03:32 a 10:04:27 UTC, como la muestra el contenedor). La migración se generó a las 06:59:52 (09:59:52 UTC).
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403) y, para la base, `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7). El digest de la imagen de la base no se midió en esta corrida: SIN VERIFICAR.
+- **Fecha:** 2026-12-09, de 07:03:32 a 07:04:27 (hora de Argentina; 10:03:32 a 10:04:27 UTC, como la muestra el contenedor). La migración se generó a las 06:59:52 (09:59:52 UTC). Los pasos 12 a 14, en una segunda corrida, de 10:02:43 a 10:03:10 (13:02:43 a 13:03:10 UTC), con las mismas imágenes y otra base nueva: el `Down` de `Trazabilidad` y una prueba nueva, la del límite de `ExecuteUpdate`.
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403) y, para la base, `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7). Digest de la base: `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído en el mismo equipo con `docker image inspect --format "{{index .RepoDigests 0}}" postgis/postgis:18-3.7`; la etiqueta apuntaba a esa imagen desde antes de la corrida (su última asignación es anterior).
 - **Paquetes,** de `Directory.Packages.props`, en la raíz del repo: los de EJ-N2.7 (EF Core 10.0.12, `Relational` 10.0.12 y Npgsql 10.0.3 en Infrastructure; `Design` 10.0.12 en la WebAPI; NUnit 4.3.2, `Microsoft.NET.Test.Sdk` 17.14.0 y `NUnit3TestAdapter` 5.0.0 en las pruebas). No se sumó ningún paquete. La herramienta `dotnet-ef` 10.0.12, del manifiesto de la raíz.
 - **La migración `Trazabilidad`** se generó con esta orden, sin base, sobre la solución ya compilada:
 
@@ -66,6 +66,9 @@ docker stop ej-n2-11-pg
 | 8 | las 12 pruebas de la trazabilidad, con base | 0 | 12 de 12 (abajo, una por una) |
 | 9 | **Falla provocada:** las mismas, sin `ConnectionStrings__TramosPruebas` | 0 | quedan ignoradas (`Skipped`), no fallan |
 | 10 | estado final, `dotnet test` con base | 0 | 84 en verde: 40, 8, 2 y 34 (las 19 con base: 7 heredadas de EJ-N2.7 y 12 nuevas) |
+| 12 | `dotnet ef migrations script Trazabilidad Inicial`: el `Down`, leído sin aplicarlo | 0 | borra el disparador y la función, quita los permisos, borra las cinco columnas y la fila del historial; ningún `DROP ROLE` |
+| 13 | **Límite:** la prueba nueva, `Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior` | 0 | `ExecuteUpdate` con la cuenta de la aplicación y otro autor (`beto.carga`): un `UPDATE` directo, con el filtro de la baja; la fila queda firmada por `ana.carga`, el autor anterior, y la fecha de modificación cambia |
+| 14 | estado final con la prueba nueva | 0 | las 13 de la trazabilidad en verde; con base, 85: 40, 8, 2 y 35; sin base, 65 |
 
 ## Lo que sirve a quien escribe
 
@@ -77,6 +80,7 @@ docker stop ej-n2-11-pg
 - **La baja lógica:** el filtro agrega `WHERE NOT (t."DadoDeBaja")` a toda consulta de EF Core sobre tramos, también a `GetByIdAsync`, que devuelve `null`. `IgnoreQueryFilters()` lo apaga. QGIS, por SQL, ve los dos tramos con su marca. La cuenta de la aplicación no puede borrar: 42501, y la fila queda.
 - **El código de un tramo dado de baja sigue ocupado:** con el filtro, `AnyAsync` responde `False`; el alta pregunta con `IgnoreQueryFilters` y lo rechaza con `DomainException`, sin escribir. Sin preguntar, la base responde 23505 por `IX_Tramos_Codigo`.
 - **Límite del conversor de `Codigo`:** la base no valida el formato del código, así que QGIS pudo guardar `RX12`; al leer, el conversor vuelve a crear `CodigoDeTramo`, y la consulta de todos los tramos falla con `DomainException`. Una fila mal formada que entró por QGIS rompe la lectura de la aplicación.
+- **`ExecuteUpdate` no pasa por el interceptor** (paso 13): manda un `UPDATE` directo, sin `SaveChanges`, y el disparador no le pone autor a la cuenta de la aplicación. La fila queda firmada por quien la modificó antes, sin error; la fecha sí cambia, porque la pone la base. EF Core agrega igual el filtro global (`WHERE NOT (t."DadoDeBaja")`).
 - **El valor por defecto `''` de los autores** lo pone EF Core en la migración generada, para que las filas que ya existían reciban la columna obligatoria. Antes de quitarlo, en una corrida previa, la cuenta de la aplicación pudo guardar una fila sin autor (la prueba `Falla_sin_autor_no_se_escribe` quedó en rojo: `Expected: <Npgsql.PostgresException> But was: null`). Una fila que ya existía antes de la migración queda con autor vacío.
 
 ## Salida completa
@@ -645,4 +649,95 @@ Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration:
 ```text
 2026-12-09T10:04:27Z
 2026-12-09T10:04:27Z
+```
+
+### 12. El `Down` de la migración Trazabilidad, leído sin aplicarlo
+
+```text
+2026-12-09T13:02:43Z
+$ dotnet ef migrations script Trazabilidad Inicial --project src/EJ-N2.11.Tramos.Infrastructure --startup-project src/EJ-N2.11.Tramos.WebAPI --no-build
+START TRANSACTION;
+DROP TRIGGER "TR_Tramos_Trazabilidad" ON "Tramos";
+DROP FUNCTION tramos_trazabilidad();
+REVOKE ALL ON "Zonas", "Rutas", "Tramos" FROM tramos_aplicacion, tramos_qgis;
+
+ALTER TABLE "Tramos" DROP COLUMN "AutorDeLaModificacion";
+
+ALTER TABLE "Tramos" DROP COLUMN "AutorDelAlta";
+
+ALTER TABLE "Tramos" DROP COLUMN "DadoDeBaja";
+
+ALTER TABLE "Tramos" DROP COLUMN "FechaDeAlta";
+
+ALTER TABLE "Tramos" DROP COLUMN "FechaDeModificacion";
+
+DELETE FROM "__EFMigrationsHistory"
+WHERE "MigrationId" = '20261209100014_Trazabilidad';
+
+COMMIT;
+
+
+[rc=0]
+```
+
+### 13. Límite: `ExecuteUpdate` no pasa por el interceptor, y queda el autor anterior
+
+```text
+2026-12-09T13:02:51Z
+$ dotnet test tests/EJ-N2.11.Tramos.Infrastructure.Tests/EJ-N2.11.Tramos.Infrastructure.Tests.csproj --no-build --filter "Name=Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior" --logger "console;verbosity=detailed"
+Test run for /repo/Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/tests/EJ-N2.11.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/tests/EJ-N2.11.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/tests/EJ-N2.11.Tramos.Infrastructure.Tests/bin/Debug/net10.0/Tramos.Infrastructure.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+Después del alta:            RN99990020 · alta 2026-12-09T13:02:54.3735940+00:00 por ana.carga · modificación 2026-12-09T13:02:54.3735940+00:00 por ana.carga · baja = False
+SQL> UPDATE "Tramos" AS t
+     SET "Superficie" = @p
+     WHERE NOT (t."DadoDeBaja") AND t."Id" = @id
+     @p = 2
+     @id = d249a9c0-8f39-4266-b29f-432a4d3e7e33
+ExecuteUpdate devolvió 1
+Después de ExecuteUpdate:    RN99990020 · alta 2026-12-09T13:02:54.3735940+00:00 por ana.carga · modificación 2026-12-09T13:02:54.4580510+00:00 por ana.carga · baja = False
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior [1 s]
+  Standard Output Messages:
+ Después del alta:            RN99990020 · alta 2026-12-09T13:02:54.3735940+00:00 por ana.carga · modificación 2026-12-09T13:02:54.3735940+00:00 por ana.carga · baja = False
+ SQL> UPDATE "Tramos" AS t
+      SET "Superficie" = @p
+      WHERE NOT (t."DadoDeBaja") AND t."Id" = @id
+      @p = 2
+      @id = d249a9c0-8f39-4266-b29f-432a4d3e7e33
+ ExecuteUpdate devolvió 1
+ Después de ExecuteUpdate:    RN99990020 · alta 2026-12-09T13:02:54.3735940+00:00 por ana.carga · modificación 2026-12-09T13:02:54.4580510+00:00 por ana.carga · baja = False
+
+
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 1.9134 Seconds
+[rc=0]
+```
+
+### 14. Estado final, con la prueba nueva
+
+```text
+2026-12-09T13:02:54Z
+$ dotnet test tests/EJ-N2.11.Tramos.Infrastructure.Tests/EJ-N2.11.Tramos.Infrastructure.Tests.csproj --no-build --filter "FullyQualifiedName~TrazabilidadTests" 2>&1 | grep -E "Passed!|Failed!|Failed "
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test EJ-N2.11-Fecha-Autor-Baja.slnx --no-build -nologo 2>&1 | grep -E "Passed!|Failed!|Failed "
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 24 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 76 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 671 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 3 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+$ dotnet test EJ-N2.11-Fecha-Autor-Baja.slnx --no-build -nologo --filter "Category!=Base" 2>&1 | grep -E "Passed!|Failed!|Failed "
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 56 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 19 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 406 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    15, Skipped:     0, Total:    15, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
 ```

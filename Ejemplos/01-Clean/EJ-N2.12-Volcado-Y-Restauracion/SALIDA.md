@@ -5,7 +5,7 @@ La base del caso (zonas, rutas y tramos, con el esquema de la migración `Inicia
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 06:50 a 07:02 (hora de Argentina). El esquema se generó a las 06:50:39 (09:50:39 UTC); el volcado, a las 09:59:06 UTC, según su índice (paso 1.8).
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403), con la herramienta `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json` de la raíz. La base, `postgis/postgis:18-3.7`: el volcado dice «Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)» y «Dumped by pg_dump version: 18.7» (paso 1.8). El digest de la imagen no se leyó en esta corrida.
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` da 10.0.403), con la herramienta `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json` de la raíz. La base, `postgis/postgis:18-3.7`: el volcado dice «Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)» y «Dumped by pg_dump version: 18.7» (paso 1.8). Digest de la base: `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído en el mismo equipo con `docker image inspect --format "{{index .RepoDigests 0}}" postgis/postgis:18-3.7`; la etiqueta apuntaba a esa imagen desde antes de la corrida (su última asignación es anterior).
 - **Paquetes:** los de EJ-N2.7, de `Directory.Packages.props`; esta carpeta no suma ninguno.
 - **Las órdenes,** desde la raíz del repo, son las del `README.md`: el SDK genera `generado/esquema.sql`; después, cada guion corre en su propio contenedor de PostGIS, sin red (`--network none`) y con la carpeta del ejemplo montada en sólo lectura. La base de ayer guarda sus datos en el volumen `guias-ej-n2-12-origen`, y el respaldo, en `guias-ej-n2-12-respaldo`; los dos contenedores de la restauración guardan sus datos en memoria (`--tmpfs`). Los dos volúmenes se borraron con `docker volume rm` (abajo).
 - **Las cuentas y sus claves** son las de `sql/cuentas.sql`, ILUSTRATIVAS. Dentro de cada contenedor, la administración entra como `postgres` por el socket; cada cuenta del caso entra por TCP con su clave, como entraría la aplicación.
@@ -29,10 +29,10 @@ La base del caso (zonas, rutas y tramos, con el esquema de la migración `Inicia
 | 2.2 | **falla:** `psql -v ON_ERROR_STOP=1 -f tramos.sql` | **3** | se detiene en la línea 37: `role "tramos_duenio" does not exist`; queda una tabla, `Rutas`, de `postgres` |
 | 2.3 | **falla:** el mismo volcado sin `ON_ERROR_STOP` | **0** | 18 errores `role … does not exist` (4 `OWNER TO` y 14 `GRANT`), y la orden termina con 0 |
 | 2.4 | **falla:** lo que quedó | 1 / 0 / 2 | `diff` con la base de ayer: las 4 tablas de `postgres` y sin ningún permiso; los datos, completos (2, 3, 2 y 1 fila); `tramos_app` no puede entrar: `role "tramos_app" does not exist` |
-| 3.1–3.2 | las cuentas primero; el volcado de texto con `psql`, restaurado por la dueña | 0 | sin errores |
+| 3.1–3.2 | las cuentas primero; la base vacía desde `template0` (`createdb -T template0`); el volcado de texto con `psql`, restaurado por la dueña | 0 | sin errores |
 | 3.3 | `diff` de `\dt` y `\dp` con la base de ayer | 0 | **dueños y permisos: iguales**; las mismas filas y la migración `20261209052518_Inicial` en el historial |
 | 3.4 | lo que cada cuenta puede, en la base restaurada | 0 / 3 | lo mismo que en el paso 1.5, orden por orden |
-| 3.5 | el volcado personalizado con `pg_restore --exit-on-error`, en una base nueva | 0 | **dueños y permisos: iguales**; las mismas filas |
+| 3.5 | el volcado personalizado con `pg_restore --exit-on-error`, en una base nueva, también desde `template0` | 0 | **dueños y permisos: iguales**; las mismas filas |
 | — | `docker volume rm guias-ej-n2-12-respaldo` | 0 | no queda ningún volumen del ejemplo |
 
 ## Lo que sirve a quien escribe
@@ -566,6 +566,8 @@ psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  role
 
 ### 3. Con las cuentas creadas antes: `bash 3-restaurar-con-cuentas.sh`, en otro contenedor limpio
 
+El guion crea las bases desde `template0` (`createdb -T template0`), como pide la documentación. Corrió el 2026-12-09, de 10:10 a 10:22 (hora de Argentina), sobre un respaldo nuevo: los pasos 0 y 1 se repitieron con las mismas órdenes, y la salida del guion 1 dio igual a la de arriba, línea por línea, salvo las horas y la clave de `\restrict` (comparada con `diff`). La versión anterior del guion, con `createdb` sin `-T`, dio el mismo resultado en todos los pasos.
+
 ```text
 ### 1. Primero las cuentas, con el mismo script que en la base de ayer
 $ psql -X -v ON_ERROR_STOP=1 -f sql/cuentas.sql
@@ -576,7 +578,7 @@ CREATE ROLE
 [rc=0]
 
 ### 2. La base vacía, de la misma dueña, y el volcado de texto con psql, restaurado por la dueña
-$ createdb --owner=tramos_duenio tramos
+$ createdb -T template0 --owner=tramos_duenio tramos
 [rc=0]
 $ PGPASSWORD=guias-duenio psql -X -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -U tramos_duenio -d tramos -f /respaldo/tramos.sql
  set_config 
@@ -650,7 +652,7 @@ ERROR:  permission denied for table Tramos
 [rc=3]
 
 ### 5. El volcado personalizado, con pg_restore, en una base nueva
-$ dropdb tramos && createdb --owner=tramos_duenio tramos
+$ dropdb tramos && createdb -T template0 --owner=tramos_duenio tramos
 [rc=0]
 $ pg_restore --exit-on-error -d tramos /respaldo/tramos.dump
 [rc=0]

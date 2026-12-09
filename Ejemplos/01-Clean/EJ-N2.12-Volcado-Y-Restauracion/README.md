@@ -52,6 +52,6 @@ Los contenedores de PostGIS corren con el usuario de la imagen, no con `--user`:
 
 **Datos.** Los del conjunto de ejemplo del caso de estudio: zonas 1 y 2; rutas `RN9999`, `RN9998` y `RH0001`; tramos `RN99990020` y `RN99990030`. ILUSTRATIVOS, como las cuentas y sus claves.
 
-**Lo que este ejemplo no muestra.** La geometría (EJ-N2.10): el esquema de EJ-N2.7 no tiene columnas de PostGIS. El respaldo programado, su retención y su copia fuera del servidor. La restauración «desde cero en otra computadora», con migrar y sembrar, es de EJ-N2.I (se construye en la ola 3).
+**Lo que este ejemplo no muestra.** La geometría (EJ-N2.10): el esquema de EJ-N2.7 no tiene columnas de PostGIS. El respaldo programado, su retención y su copia fuera del servidor. La restauración «desde cero en otra computadora», con migrar y sembrar, es de EJ-N2.I (`../EJ-N2.I-Migrar-Sembrar-Levantar/`).
 
 La salida de cada paso está en `SALIDA.md`.

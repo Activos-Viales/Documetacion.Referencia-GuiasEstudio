@@ -2,7 +2,7 @@
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 08:17:57 a 08:18:15 (hora de Argentina; 11:17:57 a 11:18:15 UTC, como la muestra el contenedor). Es la segunda corrida completa del ejemplo, con el mismo código que la primera (09:25:47 a 09:26:19 UTC del mismo día): los tres casos dieron lo mismo.
+- **Fecha:** 2026-12-09, de 10:00:23 a 10:00:37 (hora de Argentina; 13:00:23 a 13:00:37 UTC, como la muestra el contenedor).
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. `dotnet --version` da 10.0.403, el que fija `global.json` (runtime de ASP.NET Core 10.0.14, medido en la corrida de EJ-N1.21 con la misma imagen).
 - **Cómo se abre el contenedor** (desde la raíz del repo; las órdenes de abajo se escriben adentro):
 
@@ -41,7 +41,8 @@ docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.22-Errores-
 
 Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos. Las líneas entre paréntesis las escribe el guion que esperó a que la app respondiera o terminara. La primera y la última línea son la hora de inicio y de fin.
 
-2026-12-09T11:17:57+00:00
+```text
+2026-12-09T13:00:23+00:00
 
 ### 0. Herramientas
 $ dotnet --version
@@ -50,16 +51,15 @@ $ dotnet --version
 
 ### 1. Compila
 $ dotnet build EJ-N1.22-Errores-De-Arranque.slnx
-An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /repo/Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/src/EJ-N1.22.Arranque/EJ-N1.22.Arranque.csproj (in 65 ms).
+  All projects are up-to-date for restore.
   EJ-N1.22.Arranque -> /repo/Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/src/EJ-N1.22.Arranque/bin/Debug/net10.0/ErroresDeArranque.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:03.19
+Time Elapsed 00:00:01.22
 [rc=0]
 
 ### 2. El arranque correcto, en Development
@@ -67,16 +67,16 @@ $ cd src/EJ-N1.22.Arranque && ASPNETCORE_ENVIRONMENT=Development dotnet run --no
 (la app responde en http://localhost:5000)
 $ ./pedidos.sh
 ana    POST /tramos -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"} [201]
-beto   POST /tramos -> {"codigo":"RN99990050","superficie":"Ripio","desde":31.5,"hasta":40,"registradoPor":"beto"} [201]
+beto   POST /tramos -> {"codigo":"RN99990050","superficie":"NoPavimentada","desde":31.5,"hasta":40,"registradoPor":"beto"} [201]
 -      POST /tramos ->  [401]
--      GET /tramos -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"},{"codigo":"RN99990050","superficie":"Ripio","desde":31.5,"hasta":40,"registradoPor":"beto"}] [200]
+-      GET /tramos -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"},{"codigo":"RN99990050","superficie":"NoPavimentada","desde":31.5,"hasta":40,"registradoPor":"beto"}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
 --- registro de la app (/tmp/app.log) ---
 warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
       Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
 warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
-      No XML encryptor configured. Key {5cfc521b-ea2f-4a26-824f-184e5cb57be0} may be persisted to storage in unencrypted form.
+      No XML encryptor configured. Key {338d6838-acd4-4b13-a05a-90c38587af0e} may be persisted to storage in unencrypted form.
 warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:5000'.
 info: Microsoft.Hosting.Lifetime[14]
@@ -108,7 +108,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.50
+Time Elapsed 00:00:01.16
 [rc=0]
 
 #### Falla 1 en Development
@@ -169,7 +169,7 @@ info: Microsoft.Hosting.Lifetime[0]
 info: Microsoft.Hosting.Lifetime[0]
       Content root path: /repo/Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/src/EJ-N1.22.Arranque
 fail: Microsoft.AspNetCore.Server.Kestrel[13]
-      Connection id "0HNQLSOCHITFO", Request id "0HNQLSOCHITFO:00000001": An unhandled exception was thrown by the application.
+      Connection id "0HNQLUHJAVVMB", Request id "0HNQLUHJAVVMB:00000001": An unhandled exception was thrown by the application.
       System.InvalidOperationException: Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'ConsultaDeTramos'.
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
@@ -185,7 +185,7 @@ fail: Microsoft.AspNetCore.Server.Kestrel[13]
          at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
          at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
 fail: Microsoft.AspNetCore.Server.Kestrel[13]
-      Connection id "0HNQLSOCHITFP", Request id "0HNQLSOCHITFP:00000001": An unhandled exception was thrown by the application.
+      Connection id "0HNQLUHJAVVMC", Request id "0HNQLUHJAVVMC:00000001": An unhandled exception was thrown by the application.
       System.InvalidOperationException: Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'AltaDeTramo'.
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
@@ -204,7 +204,7 @@ fail: Microsoft.AspNetCore.Server.Kestrel[13]
          at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
          at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
 fail: Microsoft.AspNetCore.Server.Kestrel[13]
-      Connection id "0HNQLSOCHITFQ", Request id "0HNQLSOCHITFQ:00000001": An unhandled exception was thrown by the application.
+      Connection id "0HNQLUHJAVVMD", Request id "0HNQLUHJAVVMD:00000001": An unhandled exception was thrown by the application.
       System.InvalidOperationException: Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'AltaDeTramo'.
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
@@ -225,7 +225,7 @@ fail: Microsoft.AspNetCore.Server.Kestrel[13]
 info: EncabezadoDeUsuario[12]
       AuthenticationScheme: Encabezado was challenged.
 fail: Microsoft.AspNetCore.Server.Kestrel[13]
-      Connection id "0HNQLSOCHITFS", Request id "0HNQLSOCHITFS:00000001": An unhandled exception was thrown by the application.
+      Connection id "0HNQLUHJAVVMF", Request id "0HNQLUHJAVVMF:00000001": An unhandled exception was thrown by the application.
       System.InvalidOperationException: Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'ConsultaDeTramos'.
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateArgumentCallSites(ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain, ParameterInfo[] parameters, Boolean throwIfCallSiteNotFound)
          at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteFactory.CreateConstructorCallSite(ResultCache lifetime, ServiceIdentifier serviceIdentifier, Type implementationType, CallSiteChain callSiteChain)
@@ -263,7 +263,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.24
+Time Elapsed 00:00:01.13
 [rc=0]
 
 #### Falla 2 en Development
@@ -293,9 +293,9 @@ $ cd src/EJ-N1.22.Arranque && ASPNETCORE_ENVIRONMENT=Production dotnet run --no-
 (la app responde en http://localhost:5000)
 $ ./pedidos.sh
 ana    POST /tramos -> {"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"} [201]
-beto   POST /tramos -> {"codigo":"RN99990050","superficie":"Ripio","desde":31.5,"hasta":40,"registradoPor":"ana"} [201]
+beto   POST /tramos -> {"codigo":"RN99990050","superficie":"NoPavimentada","desde":31.5,"hasta":40,"registradoPor":"ana"} [201]
 -      POST /tramos ->  [401]
--      GET /tramos -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"},{"codigo":"RN99990050","superficie":"Ripio","desde":31.5,"hasta":40,"registradoPor":"ana"}] [200]
+-      GET /tramos -> [{"codigo":"RN99990040","superficie":"Pavimentada","desde":20,"hasta":31.5,"registradoPor":"ana"},{"codigo":"RN99990050","superficie":"NoPavimentada","desde":31.5,"hasta":40,"registradoPor":"ana"}] [200]
 [rc=0]
 $ kill -INT %1   # Ctrl+C: se baja la app
 --- registro de la app (/tmp/app.log) ---
@@ -338,7 +338,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.27
+Time Elapsed 00:00:01.11
 [rc=0]
 
 #### Falla 3 en Development
@@ -418,8 +418,8 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.64
+Time Elapsed 00:00:01.01
 [rc=0]
 
-2026-12-09T11:18:15+00:00
+2026-12-09T13:00:37+00:00
 ```

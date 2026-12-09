@@ -29,10 +29,13 @@
         <ValidationMessage For="() => formulario.AreaM2" />
     </div>
 
-    @if (general is not null)
-    {
-        <p class="msg-state msg-state--error" role="alert">@general</p>
-    }
+    @* La región viva está siempre, vacía cuando no hay aviso: así el lector de pantalla ya la conoce cuando cambia. *@
+    <div role="alert">
+        @if (general is not null)
+        {
+            <p class="msg-state msg-state--error" data-aviso>@general</p>
+        }
+    </div>
 
     <div class="form__actions">
         <a class="btn btn--secundario" href="bacheos">Cancelar</a>
@@ -67,8 +70,12 @@
     {
         contexto = new EditContext(formulario);
         delServidor = new ValidationMessageStore(contexto);
-        // Lo que dijo el servidor sobre un campo vale hasta que la persona cambia ese campo.
-        contexto.OnFieldChanged += (_, e) => delServidor.Clear(e.FieldIdentifier);
+        // Lo que dijo el servidor sobre un campo vale hasta que la persona cambia ese campo; después se avisa a la pantalla.
+        contexto.OnFieldChanged += (_, e) =>
+        {
+            delServidor.Clear(e.FieldIdentifier);
+            contexto.NotifyValidationStateChanged();
+        };
     }
 
     private async Task GuardarAsync()

@@ -1,5 +1,5 @@
-// Módulo JavaScript aislado: lo importa una sola página (UltimoTramo.razor) y nadie más lo ve.
-// Sus funciones no quedan en window: sólo las alcanza quien tenga la referencia que devuelve el import.
+// Módulo JavaScript aislado: lo importa la página UltimoTramo.razor.
+// Sus funciones no quedan en window: las usa quien importa el módulo, con la referencia que devuelve el import.
 // Guarda en el navegador (localStorage) el último tramo que la persona consultó; el dato no viaja al servidor.
 
 export function leer(clave) {

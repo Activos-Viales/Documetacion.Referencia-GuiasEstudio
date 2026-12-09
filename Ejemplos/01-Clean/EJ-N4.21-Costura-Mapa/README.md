@@ -2,7 +2,7 @@
 
 **Qué demuestra.** Cómo llega al panel Blazor un JavaScript que no se escribe en el panel sino en otro proyecto, con su propia construcción, y cómo se sabe en qué lado se rompió la costura. El proyecto `mapa-tramo/` (TypeScript, con Leaflet) emite dos artefactos: el bundle `dist/mapa.js`, que dibuja el tramo como una línea y no sabe nada de .NET, y la capa de interop `dist/main.js`, el único archivo que conoce `invokeMethodAsync`. La biblioteca Razor `Tramos.Mapa` es su único generador: su `dotnet build` construye el bundle, lo copia a sus estáticos y lo registra, y su componente `MapaTramo` lo usa con el ciclo de vida de U-N4.6. Al tocar la línea, el mapa le manda a C# un acuse, `tramo-activado`.
 
-**Temas.** T-N4.10.1 (bundle y capa de interop), T-N4.10.2 (el contrato entre los dos lenguajes), T-N4.10.3 (la cadena de construcción) y T-N4.10.4 (verificar la costura), del capítulo de U-N4.10. Continúa EJ-N4.18, donde el JavaScript estaba escrito a mano dentro del panel. Sobre esta costura se monta el mapa de U-N9.4, que suma la capa, el fondo y la atribución: acá hay un solo tramo, sin fondo.
+**Temas.** T-N4.10.1 (bundle y capa de interop), T-N4.10.2 (el contrato entre los dos lenguajes), T-N4.10.3 (la cadena de construcción) y T-N4.10.4 (verificar la costura), del capítulo de U-N4.10. Continúa EJ-N4.18, donde el JavaScript estaba escrito a mano dentro del panel. Sobre esta costura se monta el mapa de U-N9.4, que suma la capa, el fondo y la atribución: acá hay dos tramos, sin fondo.
 
 | Pieza | Dónde | Qué hace |
 | --- | --- | --- |
@@ -18,6 +18,7 @@
 | El envoltorio | `src/EJ-N4.21.Tramos.Mapa/MapaTramo.razor` | Import en `OnAfterRenderAsync`, `[JSInvokable(Contrato.AlActivar)]`, `DisposeAsync` |
 | La cadena | `src/EJ-N4.21.Tramos.Mapa/EJ-N4.21.Tramos.Mapa.csproj` | Targets `ConstruirBundle`, `EntregarBundle` y `DeclararArtefactos` |
 | El anfitrión Blazor | `src/EJ-N4.21.Tramos.Panel/` | La página `/mapa` (Interactive Server), que muestra el acuse y el viaje |
+| El viaje en un navegador | `navegador/viaje.cjs` y `capturas/` | Chromium con Playwright: abre los dos anfitriones, toca cada línea y lee lo que llegó del otro lado |
 | Las pruebas .NET | `tests/EJ-N4.21.Tramos.Mapa.Tests/` | bUnit con un navegador de prueba sobre el `JSRuntime` real; despachan la llamada que dejó la batería |
 
 **El contrato.** No hay un tipo generado de un lado al otro: hay dos declaraciones que se cambian juntas, en el mismo commit. Lo que tiene que coincidir y ningún compilador compara:
@@ -43,7 +44,14 @@ dotnet run --project src/EJ-N4.21.Tramos.Panel --launch-profile http   # http://
 
 `npm test` va antes que `dotnet test`: la prueba del viaje despacha a la biblioteca la llamada que `main.js` hizo en la batería. El anfitrión HTML se abre con `npm run anfitrion` (en `mapa-tramo/`) y `http://localhost:8080/anfitrion-html/`. Con contenedores (una imagen de Node y otra del SDK), los pasos están en `SALIDA.md`.
 
-**Resultado esperado.** Todo, con la salida, en `SALIDA.md`: el bundle y sus comprobaciones, la batería (7 pruebas), el anfitrión HTML servido, el build sin Node, el build desde limpio con el registro de estáticos en el primer build, las pruebas .NET (6), el panel prerenderizado con los estáticos de la biblioteca y la matriz que ubica cada falla. El recorrido en un navegador (la línea dibujada, el clic y el acuse en la página) no se capturó: SIN VERIFICAR (`SALIDA.md` §10).
+**El viaje en un navegador** (con el panel y el anfitrión HTML levantados; los pasos con contenedores, en `SALIDA.md` §11). Pide el paquete `playwright-core` en la versión de los navegadores instalados:
+
+```bash
+npm install --prefix /tmp/pw --no-save playwright-core@1.62.1
+NODE_PATH=/tmp/pw/node_modules node navegador/viaje.cjs    # deja capturas/1-anfitrion-html.png y capturas/2-panel-mapa.png
+```
+
+**Resultado esperado.** Todo, con la salida, en `SALIDA.md`: el bundle y sus comprobaciones, la batería (7 pruebas), el anfitrión HTML servido, el build sin Node, el build desde limpio con el registro de estáticos en el primer build, las pruebas .NET (6), el panel prerenderizado con los estáticos de la biblioteca y la matriz que ubica cada falla. El recorrido en un navegador (las dos líneas dibujadas, el clic y el acuse en la página, también el del tramo sin código) está en `SALIDA.md` §11, con sus dos capturas.
 
 **Fallas provocadas** (`SALIDA.md` §8): F1, el callback con otro nombre en `main.ts` (la batería sigue verde; la prueba del viaje falla); F2, el artefacto sin declarar dentro de un target (404 en la app publicada desde limpio, que desaparece en el segundo publish); F3, el import en `OnInitializedAsync` (500 en el prerender); F4, otra versión de Node que la pedida (`EBADENGINE`).
 
@@ -54,6 +62,6 @@ dotnet run --project src/EJ-N4.21.Tramos.Panel --launch-profile http   # http://
 4. **`@types/leaflet`** se suma a los paquetes: Leaflet 1.9.4 no trae sus tipos y el tipado es estricto.
 5. **`main.js` avisa en la consola** cuando .NET rechaza el acuse, en lugar de callarlo: así la falla F1 deja rastro en el navegador.
 6. **Bootstrap** sólo lo usa el anfitrión HTML, servido desde `node_modules/`; el panel no.
-7. **El tramo** es ILUSTRATIVO: código del conjunto de ejemplo del caso de estudio y coordenadas inventadas.
+7. **Los dos tramos** son ILUSTRATIVOS: el código del conjunto de ejemplo del caso de estudio y coordenadas inventadas. El segundo llegó sin código (`codigo` en `null`), para ver que se dibuja y que su acuse llega igual.
 
 **Qué no es.** No es el módulo escrito a mano de EJ-N4.18: acá el JavaScript viene de otro proyecto, con dependencias y su propia construcción. No versiona `dist/` ni `wwwroot/js/`: se reconstruyen. No trae fondo de mapa ni atribución de terceros: el bundle no le pide nada a la red.

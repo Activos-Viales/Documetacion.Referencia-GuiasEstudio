@@ -1,0 +1,397 @@
+inicio: 2026-12-09T13:25:14Z
+$ node --version
+v24.18.1
+$ ls /ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+ffmpeg-1011
+firefox-1538
+webkit-2336
+$ head -2 /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+ICU del sistema: /usr/lib/x86_64-linux-gnu/libicuuc.so.74
+$ /g7/out/pub/dotnet/dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.NETCore.App]
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador.mjs
+[   0.1 s] Chromium 151.0.7922.34
+[   0.1 s] ==== EJ-N4.19: el cascarón, en http://127.0.0.1:5081 ====
+[   2.3 s] --- 1. /tramos/12 a 1280 px: el circuito, el ítem activo y el menú lateral anclado
+[   3.2 s] websocket del circuito: ws://127.0.0.1:5081/_blazor?id=…
+[   3.2 s] {"ancho":1280,"tema":"(sin atributo)","guardado":null,"activo":["Tramos aria-current=page"],"gruposAbiertos":["grupo-red-vial"],"secciones":{"aria-expanded":"false","hidden":true,"barra":"flex"},"usuario":{"aria-expanded":"false","hidden":true},"lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false},"botonDelCajon":"flex","fondo":false,"foco":"h1 «Tramo 12»"}
+[   3.2 s] OK    un solo ítem activo, «Tramos»
+[   3.2 s] FALLA a 1280 px el menú lateral está anclado y el botón del cajón no se ve
+[   3.3 s] --- 2. El menú horizontal con el teclado: Tab hasta «Secciones»
+[   4.6 s] recorrido con Tab: a «RN99990020» → a «RN99990030» → body → button.icon-btn.topbar__menu «» → a.brand «PV Panel vial Tramos y bacheos» → button.horizontal-nav__trigger «Secciones»
+[   5.1 s] con el foco en «Secciones»: {"aria-expanded":"false","hidden":true,"barra":"flex"}
+[   5.1 s] OK    el foco solo no abre la lista
+[   5.1 s] anillo del foco: {"elemento":"button.horizontal-nav__trigger",":focus-visible":true,"outline-style":"solid","outline-width":"2px","outline-color":"rgb(58, 90, 120)","outline-offset":"2px"}
+[   5.1 s] OK    el foco se ve: contorno sólido de 2 px
+[   5.8 s] Enter: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[   5.8 s] OK    Enter abre la lista
+[   6.2 s] Tab 1: foco en a «Zonas»; lista abierta
+[   6.6 s] Tab 2: foco en a «Rutas»; lista abierta
+[   7.0 s] Tab 3: foco en a «Tramos»; lista abierta
+[   7.4 s] Tab 4: foco en a «Bacheos»; lista abierta
+[   7.4 s] OK    con Tab dentro de la lista, la lista sigue abierta
+[   8.0 s] Tab 5: foco en button «UE Usuario de ejemplo»; secciones {"aria-expanded":"false","hidden":true,"barra":"flex"}; usuario {"aria-expanded":"false","hidden":true}
+[   8.0 s] OK    al salir el foco de la lista, se cierra
+[   8.4 s] Shift+Tab: foco en button.horizontal-nav__trigger «Secciones»
+[   8.9 s] Espacio: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[   8.9 s] OK    Espacio abre la lista
+[   9.4 s] Escape: {"aria-expanded":"false","hidden":true,"barra":"flex"} foco en button «Secciones»
+[   9.4 s] OK    Escape cierra la lista
+[   9.4 s] --- 3. Con el mouse: pasar por encima, clic, y el otro menú
+[  10.1 s] mouse encima, sin clic: {"aria-expanded":"false","hidden":true,"barra":"flex"}
+[  10.1 s] OK    pasar el mouse no abre la lista
+[  10.6 s] clic: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[  10.6 s] OK    el clic abre la lista
+[  11.2 s] clic en el menú de usuario: secciones {"aria-expanded":"false","hidden":true,"barra":"flex"} usuario {"aria-expanded":"true","hidden":false}
+[  11.2 s] OK    abrir el menú de usuario cierra la lista de secciones (el foco salió)
+[  11.6 s] --- 4. Seguir un enlace de la lista: navegación mejorada, menús e ítem activo
+[  13.0 s] en /bacheos: {"mismoDocumento":true,"secciones":{"aria-expanded":"false","hidden":true,"barra":"flex"},"activo":["Bacheos aria-current=page"],"gruposAbiertos":["grupo-activos"]}
+[  13.0 s] OK    fue navegación mejorada: el documento es el mismo, sin recarga
+[  13.0 s] OK    al navegar, la lista de secciones quedó cerrada
+[  13.0 s] OK    el ítem activo pasó a «Bacheos» y se abrió su grupo
+[  13.0 s] --- 5. El tema: elegir oscuro, navegar, recargar
+[  14.0 s] después de «Modo oscuro»: {"tema":"dark","guardado":"oscuro","rotulo":"Modo claro"}
+[  14.0 s] OK    el tema cambia, se guarda y el botón cambia su rótulo
+[  15.8 s] en /rutas por navegación mejorada: {"tema":"dark","mismo":true,"cambios":["10055 ms: dark","11424 ms: dark"]}
+[  15.8 s] OK    después de la navegación mejorada el tema sigue oscuro
+[  16.6 s] después de recargar: {"tema":"dark","alPrimeraHoja":"dark","cambios":["11 ms: dark"]}
+[  16.6 s] OK    al recargar, el tema oscuro ya está puesto cuando entra la primera hoja
+[  17.5 s] vuelta al claro: (sin atributo) guardado claro
+[  17.5 s] --- 6. Los puntos de corte: 1025, 1024, 992 y 991 px
+[  18.9 s] 1025 px: {"barraHorizontal":"flex","botonDelCajon":"flex","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  18.9 s] OK    1025 px: el menú horizontal se ve
+[  19.5 s] 1024 px: {"barraHorizontal":"none","botonDelCajon":"flex","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  19.5 s] OK    1024 px: el menú horizontal se oculta
+[  20.1 s] 992 px: {"barraHorizontal":"none","botonDelCajon":"flex","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  20.1 s] FALLA 992 px: el menú lateral sigue anclado
+[  20.9 s] 991 px: {"barraHorizontal":"none","botonDelCajon":"flex","lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false}}
+[  20.9 s] OK    991 px: el menú lateral es un cajón cerrado y aparece su botón
+[  21.1 s] --- 7. El cajón a 991 px: abrir, cerrar con el fondo, cerrar al navegar
+[  21.8 s] botón del cajón: {"lateral":{"x":0,"ancho":300,"visibility":"visible","transform":"none","is-open":true},"fondo":true}
+[  21.8 s] OK    el botón abre el cajón, con el fondo
+[  22.5 s] clic en el fondo: {"lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false},"fondo":false}
+[  22.5 s] OK    el fondo cierra el cajón
+[  24.1 s] enlace del cajón a /zonas: {"mismoDocumento":true,"lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false},"fondo":false,"activo":["Zonas aria-current=page"]}
+[  24.1 s] OK    al navegar desde el cajón, el cajón se cierra y el ítem activo pasa a «Zonas»
+[  24.1 s] --- 8. El foco visible en el menú lateral, a 1280 px
+[  25.3 s] anillo del foco en el menú lateral: {"elemento":"a.sidebar__link.is-active",":focus-visible":true,"outline-style":"solid","outline-width":"2px","outline-color":"rgb(58, 90, 120)","outline-offset":"2px"}
+[  25.3 s] OK    el enlace del menú lateral muestra el foco
+[  25.7 s] ==== EJ-N4.4: el aviso de reconexión, en http://127.0.0.1:5084 ====
+[  26.3 s] --- 1. /tramos con el circuito abierto: el aviso oculto y un clic que viaja por el circuito
+[  26.4 s]   la página se cargó (load): http://127.0.0.1:5084/tramos
+[  27.2 s] {"data-estado":"oculto","display":"none","visible":[],"resumen":"Hay 3 tramos. Todavía no cambió nada."}
+[  27.2 s] OK    con el circuito abierto el aviso no se ve
+[  28.1 s] clic en «Sumar un tramo de prueba»: Hay 4 tramos. Se sumó RN99990040. | filas: 4
+[  28.1 s] OK    el clic cambia el dato y la página se vuelve a pintar
+[  28.1 s] --- 2. El servidor se congela (SIGSTOP) y vuelve (SIGCONT): el mismo circuito
+[  28.1 s] servidor congelado
+[  58.3 s]   evento components-reconnect-state-changed: show
+[  58.3 s]   evento components-reconnect-state-changed: retrying
+[  58.4 s] aviso: {"data-estado":"reintentando","display":"flex","visible":["La reconexión falló. Volvemos a intentar en 0 segundos."],"resumen":"Hay 4 tramos. Se sumó RN99990040."}
+[  58.4 s] OK    el aviso aparece abajo, con el texto de su estado
+[  58.4 s] árbol de accesibilidad del aviso:
+- status: La reconexión falló. Volvemos a intentar en 0 segundos.
+[  61.5 s] servidor reanudado
+[  61.6 s]   evento components-reconnect-state-changed: hide
+[  62.4 s] aviso: {"data-estado":"oculto","display":"none","visible":[],"resumen":"Hay 4 tramos. Se sumó RN99990040."}
+[  62.4 s] OK    al volver al mismo circuito, lo que había en la página sigue (4 tramos)
+[  62.4 s] --- 3. El servidor se detiene y vuelve a arrancar: otro proceso, sin el circuito
+[  63.8 s]   evento components-reconnect-state-changed: show
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s]   evento components-reconnect-state-changed: retrying
+[  63.8 s] servidor detenido
+[  64.8 s]   evento components-reconnect-state-changed: retrying
+[  66.4 s]   evento components-reconnect-state-changed: retrying
+[  66.4 s] aviso: {"data-estado":"reintentando","display":"flex","visible":["La reconexión falló. Volvemos a intentar en 3 segundos."],"resumen":"Hay 4 tramos. Se sumó RN99990040."}
+[  66.8 s]   evento components-reconnect-state-changed: retrying
+[  67.3 s] después de un clic en «Sumar» durante el corte: Hay 4 tramos. Se sumó RN99990040.
+[  67.8 s]   evento components-reconnect-state-changed: retrying
+[  68.6 s] servidor arrancado otra vez
+[  69.1 s]   evento components-reconnect-state-changed: retrying
+[  69.2 s]   evento components-reconnect-state-changed: rejected
+[  69.2 s]   la página se cargó (load): http://127.0.0.1:5084/tramos
+[  70.7 s] aviso: {"data-estado":"oculto","display":"none","visible":[],"resumen":"Hay 3 tramos. Todavía no cambió nada."}
+[  70.7 s] resumen después del regreso: Hay 3 tramos. Todavía no cambió nada.
+[  70.7 s] --- 4. El servidor no vuelve: el estado de falla y el botón
+[  70.7 s]   evento components-reconnect-state-changed: show
+[  70.7 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s]   evento components-reconnect-state-changed: retrying
+[  70.8 s] servidor detenido
+[  71.8 s]   evento components-reconnect-state-changed: retrying
+[  72.8 s]   evento components-reconnect-state-changed: retrying
+[  73.8 s]   evento components-reconnect-state-changed: retrying
+[  74.8 s]   evento components-reconnect-state-changed: retrying
+[  77.6 s]   evento components-reconnect-state-changed: retrying
+[  77.6 s]   evento components-reconnect-state-changed: retrying
+[  78.6 s]   evento components-reconnect-state-changed: retrying
+[  79.6 s]   evento components-reconnect-state-changed: retrying
+[  80.6 s]   evento components-reconnect-state-changed: retrying
+[  81.6 s]   evento components-reconnect-state-changed: retrying
+[  82.6 s]   evento components-reconnect-state-changed: retrying
+[  82.6 s]   evento components-reconnect-state-changed: retrying
+[  83.6 s]   evento components-reconnect-state-changed: retrying
+[  84.6 s]   evento components-reconnect-state-changed: retrying
+[  85.6 s]   evento components-reconnect-state-changed: retrying
+[  88.2 s]   evento components-reconnect-state-changed: retrying
+[  88.2 s]   evento components-reconnect-state-changed: retrying
+[  88.2 s]   evento components-reconnect-state-changed: retrying
+[  89.2 s]   evento components-reconnect-state-changed: retrying
+[  91.5 s]   evento components-reconnect-state-changed: retrying
+[  91.5 s]   evento components-reconnect-state-changed: retrying
+[  92.2 s]   evento components-reconnect-state-changed: retrying
+[  93.5 s]   evento components-reconnect-state-changed: retrying
+[  93.5 s]   evento components-reconnect-state-changed: retrying
+[  94.5 s]   evento components-reconnect-state-changed: retrying
+[  95.5 s]   evento components-reconnect-state-changed: retrying
+[  96.5 s]   evento components-reconnect-state-changed: retrying
+[  97.5 s]   evento components-reconnect-state-changed: retrying
+[  98.5 s]   evento components-reconnect-state-changed: retrying
+[  98.5 s]   evento components-reconnect-state-changed: retrying
+[  99.5 s]   evento components-reconnect-state-changed: retrying
+[ 100.5 s]   evento components-reconnect-state-changed: retrying
+[ 101.5 s]   evento components-reconnect-state-changed: retrying
+[ 102.5 s]   evento components-reconnect-state-changed: retrying
+[ 103.5 s]   evento components-reconnect-state-changed: retrying
+[ 103.5 s]   evento components-reconnect-state-changed: retrying
+[ 104.5 s]   evento components-reconnect-state-changed: retrying
+[ 105.5 s]   evento components-reconnect-state-changed: retrying
+[ 106.5 s]   evento components-reconnect-state-changed: retrying
+[ 107.5 s]   evento components-reconnect-state-changed: retrying
+[ 108.5 s]   evento components-reconnect-state-changed: retrying
+[ 110.5 s]   evento components-reconnect-state-changed: retrying
+[ 111.5 s]   evento components-reconnect-state-changed: retrying
+[ 112.5 s]   evento components-reconnect-state-changed: retrying
+[ 113.5 s]   evento components-reconnect-state-changed: retrying
+[ 115.3 s]   evento components-reconnect-state-changed: retrying
+[ 115.5 s]   evento components-reconnect-state-changed: retrying
+[ 115.5 s]   evento components-reconnect-state-changed: retrying
+[ 116.5 s]   evento components-reconnect-state-changed: retrying
+[ 117.5 s]   evento components-reconnect-state-changed: retrying
+[ 118.5 s]   evento components-reconnect-state-changed: retrying
+[ 119.5 s]   evento components-reconnect-state-changed: retrying
+[ 120.5 s]   evento components-reconnect-state-changed: retrying
+[ 122.5 s]   evento components-reconnect-state-changed: retrying
+[ 123.5 s]   evento components-reconnect-state-changed: retrying
+[ 124.5 s]   evento components-reconnect-state-changed: retrying
+[ 125.5 s]   evento components-reconnect-state-changed: retrying
+[ 128.4 s]   evento components-reconnect-state-changed: retrying
+[ 128.4 s]   evento components-reconnect-state-changed: retrying
+[ 128.4 s]   evento components-reconnect-state-changed: retrying
+[ 129.4 s]   evento components-reconnect-state-changed: retrying
+[ 130.4 s]   evento components-reconnect-state-changed: retrying
+[ 131.4 s]   evento components-reconnect-state-changed: retrying
+[ 132.4 s]   evento components-reconnect-state-changed: retrying
+[ 133.4 s]   evento components-reconnect-state-changed: retrying
+[ 134.4 s]   evento components-reconnect-state-changed: retrying
+[ 135.4 s]   evento components-reconnect-state-changed: retrying
+[ 136.4 s]   evento components-reconnect-state-changed: retrying
+[ 137.4 s]   evento components-reconnect-state-changed: retrying
+[ 138.4 s]   evento components-reconnect-state-changed: retrying
+[ 139.4 s]   evento components-reconnect-state-changed: retrying
+[ 140.4 s]   evento components-reconnect-state-changed: retrying
+[ 141.4 s]   evento components-reconnect-state-changed: retrying
+[ 142.6 s]   evento components-reconnect-state-changed: retrying
+[ 143.4 s]   evento components-reconnect-state-changed: retrying
+[ 144.4 s]   evento components-reconnect-state-changed: retrying
+[ 145.4 s]   evento components-reconnect-state-changed: retrying
+[ 146.4 s]   evento components-reconnect-state-changed: retrying
+[ 147.4 s]   evento components-reconnect-state-changed: retrying
+[ 148.4 s]   evento components-reconnect-state-changed: retrying
+[ 149.4 s]   evento components-reconnect-state-changed: retrying
+[ 150.4 s]   evento components-reconnect-state-changed: retrying
+[ 151.4 s]   evento components-reconnect-state-changed: retrying
+[ 152.4 s]   evento components-reconnect-state-changed: retrying
+[ 153.4 s]   evento components-reconnect-state-changed: retrying
+[ 154.4 s]   evento components-reconnect-state-changed: retrying
+[ 155.4 s]   evento components-reconnect-state-changed: retrying
+[ 156.4 s]   evento components-reconnect-state-changed: retrying
+[ 157.4 s]   evento components-reconnect-state-changed: retrying
+[ 158.4 s]   evento components-reconnect-state-changed: retrying
+[ 158.4 s]   evento components-reconnect-state-changed: retrying
+[ 159.4 s]   evento components-reconnect-state-changed: retrying
+[ 160.4 s]   evento components-reconnect-state-changed: retrying
+[ 161.4 s]   evento components-reconnect-state-changed: retrying
+[ 162.4 s]   evento components-reconnect-state-changed: retrying
+[ 165.5 s]   evento components-reconnect-state-changed: retrying
+[ 166.4 s]   evento components-reconnect-state-changed: retrying
+[ 167.5 s]   evento components-reconnect-state-changed: retrying
+[ 168.4 s]   evento components-reconnect-state-changed: retrying
+[ 169.5 s]   evento components-reconnect-state-changed: retrying
+[ 170.4 s]   evento components-reconnect-state-changed: retrying
+[ 171.5 s]   evento components-reconnect-state-changed: retrying
+[ 172.4 s]   evento components-reconnect-state-changed: retrying
+[ 173.5 s]   evento components-reconnect-state-changed: retrying
+[ 174.4 s]   evento components-reconnect-state-changed: retrying
+[ 175.5 s]   evento components-reconnect-state-changed: retrying
+[ 176.4 s]   evento components-reconnect-state-changed: retrying
+[ 177.5 s]   evento components-reconnect-state-changed: retrying
+[ 178.4 s]   evento components-reconnect-state-changed: retrying
+[ 179.5 s]   evento components-reconnect-state-changed: retrying
+[ 180.4 s]   evento components-reconnect-state-changed: retrying
+[ 181.5 s]   evento components-reconnect-state-changed: retrying
+[ 182.4 s]   evento components-reconnect-state-changed: retrying
+[ 183.5 s]   evento components-reconnect-state-changed: retrying
+[ 184.4 s]   evento components-reconnect-state-changed: retrying
+[ 185.5 s]   evento components-reconnect-state-changed: retrying
+[ 186.4 s]   evento components-reconnect-state-changed: retrying
+[ 187.5 s]   evento components-reconnect-state-changed: retrying
+[ 188.4 s]   evento components-reconnect-state-changed: retrying
+[ 188.4 s]   evento components-reconnect-state-changed: retrying
+[ 189.4 s]   evento components-reconnect-state-changed: retrying
+[ 190.4 s]   evento components-reconnect-state-changed: retrying
+[ 191.4 s]   evento components-reconnect-state-changed: retrying
+[ 192.4 s]   evento components-reconnect-state-changed: retrying
+[ 193.4 s]   evento components-reconnect-state-changed: retrying
+[ 194.4 s]   evento components-reconnect-state-changed: retrying
+[ 195.4 s]   evento components-reconnect-state-changed: retrying
+[ 196.4 s]   evento components-reconnect-state-changed: retrying
+[ 197.4 s]   evento components-reconnect-state-changed: retrying
+[ 198.4 s]   evento components-reconnect-state-changed: retrying
+[ 199.4 s]   evento components-reconnect-state-changed: retrying
+[ 200.4 s]   evento components-reconnect-state-changed: retrying
+[ 201.4 s]   evento components-reconnect-state-changed: retrying
+[ 202.4 s]   evento components-reconnect-state-changed: retrying
+[ 203.4 s]   evento components-reconnect-state-changed: retrying
+[ 204.4 s]   evento components-reconnect-state-changed: retrying
+[ 205.4 s]   evento components-reconnect-state-changed: retrying
+[ 206.4 s]   evento components-reconnect-state-changed: retrying
+[ 207.4 s]   evento components-reconnect-state-changed: retrying
+[ 208.4 s]   evento components-reconnect-state-changed: retrying
+[ 209.4 s]   evento components-reconnect-state-changed: retrying
+[ 210.4 s]   evento components-reconnect-state-changed: retrying
+[ 211.4 s]   evento components-reconnect-state-changed: retrying
+[ 212.4 s]   evento components-reconnect-state-changed: retrying
+[ 213.4 s]   evento components-reconnect-state-changed: retrying
+[ 214.4 s]   evento components-reconnect-state-changed: retrying
+[ 215.4 s]   evento components-reconnect-state-changed: retrying
+[ 216.4 s]   evento components-reconnect-state-changed: retrying
+[ 217.4 s]   evento components-reconnect-state-changed: retrying
+[ 218.4 s]   evento components-reconnect-state-changed: retrying
+[ 218.4 s]   evento components-reconnect-state-changed: retrying
+[ 219.4 s]   evento components-reconnect-state-changed: retrying
+[ 220.4 s]   evento components-reconnect-state-changed: retrying
+[ 221.4 s]   evento components-reconnect-state-changed: retrying
+[ 222.4 s]   evento components-reconnect-state-changed: retrying
+[ 223.4 s]   evento components-reconnect-state-changed: retrying
+[ 224.4 s]   evento components-reconnect-state-changed: retrying
+[ 225.4 s]   evento components-reconnect-state-changed: retrying
+[ 226.4 s]   evento components-reconnect-state-changed: retrying
+[ 227.4 s]   evento components-reconnect-state-changed: retrying
+[ 228.4 s]   evento components-reconnect-state-changed: retrying
+[ 229.4 s]   evento components-reconnect-state-changed: retrying
+[ 230.4 s]   evento components-reconnect-state-changed: retrying
+[ 231.4 s]   evento components-reconnect-state-changed: retrying
+[ 232.4 s]   evento components-reconnect-state-changed: retrying
+[ 233.4 s]   evento components-reconnect-state-changed: retrying
+[ 234.4 s]   evento components-reconnect-state-changed: retrying
+[ 235.4 s]   evento components-reconnect-state-changed: retrying
+[ 236.4 s]   evento components-reconnect-state-changed: retrying
+[ 237.4 s]   evento components-reconnect-state-changed: retrying
+[ 238.4 s]   evento components-reconnect-state-changed: retrying
+[ 239.4 s]   evento components-reconnect-state-changed: retrying
+[ 240.4 s]   evento components-reconnect-state-changed: retrying
+[ 241.4 s]   evento components-reconnect-state-changed: retrying
+[ 242.4 s]   evento components-reconnect-state-changed: retrying
+[ 243.4 s]   evento components-reconnect-state-changed: retrying
+[ 244.7 s]   evento components-reconnect-state-changed: retrying
+[ 245.4 s]   evento components-reconnect-state-changed: retrying
+[ 246.4 s]   evento components-reconnect-state-changed: retrying
+[ 247.4 s]   evento components-reconnect-state-changed: retrying
+[ 248.4 s]   evento components-reconnect-state-changed: retrying
+[ 248.4 s]   evento components-reconnect-state-changed: retrying
+[ 249.4 s]   evento components-reconnect-state-changed: retrying
+[ 250.4 s]   evento components-reconnect-state-changed: retrying
+[ 251.4 s]   evento components-reconnect-state-changed: retrying
+[ 252.4 s]   evento components-reconnect-state-changed: retrying
+[ 253.4 s]   evento components-reconnect-state-changed: retrying
+[ 254.4 s]   evento components-reconnect-state-changed: retrying
+[ 255.4 s]   evento components-reconnect-state-changed: retrying
+[ 256.4 s]   evento components-reconnect-state-changed: retrying
+[ 257.4 s]   evento components-reconnect-state-changed: retrying
+[ 258.4 s]   evento components-reconnect-state-changed: retrying
+[ 259.4 s]   evento components-reconnect-state-changed: retrying
+[ 260.4 s]   evento components-reconnect-state-changed: retrying
+[ 261.4 s]   evento components-reconnect-state-changed: retrying
+[ 262.4 s]   evento components-reconnect-state-changed: retrying
+[ 263.4 s]   evento components-reconnect-state-changed: retrying
+[ 264.4 s]   evento components-reconnect-state-changed: retrying
+[ 265.4 s]   evento components-reconnect-state-changed: retrying
+[ 266.5 s]   evento components-reconnect-state-changed: retrying
+[ 267.4 s]   evento components-reconnect-state-changed: retrying
+[ 268.5 s]   evento components-reconnect-state-changed: retrying
+[ 269.4 s]   evento components-reconnect-state-changed: retrying
+[ 270.5 s]   evento components-reconnect-state-changed: retrying
+[ 271.4 s]   evento components-reconnect-state-changed: retrying
+[ 272.5 s]   evento components-reconnect-state-changed: retrying
+[ 273.4 s]   evento components-reconnect-state-changed: retrying
+[ 274.5 s]   evento components-reconnect-state-changed: retrying
+[ 275.4 s]   evento components-reconnect-state-changed: retrying
+[ 276.5 s]   evento components-reconnect-state-changed: retrying
+[ 277.4 s]   evento components-reconnect-state-changed: retrying
+[ 278.4 s]   evento components-reconnect-state-changed: retrying
+[ 278.5 s]   evento components-reconnect-state-changed: retrying
+[ 279.5 s]   evento components-reconnect-state-changed: retrying
+[ 280.5 s]   evento components-reconnect-state-changed: retrying
+[ 281.5 s]   evento components-reconnect-state-changed: retrying
+[ 282.5 s]   evento components-reconnect-state-changed: retrying
+[ 283.5 s]   evento components-reconnect-state-changed: retrying
+[ 284.5 s]   evento components-reconnect-state-changed: retrying
+[ 285.5 s]   evento components-reconnect-state-changed: retrying
+[ 286.5 s]   evento components-reconnect-state-changed: retrying
+[ 287.5 s]   evento components-reconnect-state-changed: retrying
+[ 288.5 s]   evento components-reconnect-state-changed: retrying
+[ 289.5 s]   evento components-reconnect-state-changed: retrying
+[ 290.5 s]   evento components-reconnect-state-changed: retrying
+[ 291.5 s]   evento components-reconnect-state-changed: retrying
+[ 292.5 s]   evento components-reconnect-state-changed: retrying
+[ 293.5 s]   evento components-reconnect-state-changed: retrying
+[ 294.5 s]   evento components-reconnect-state-changed: retrying
+[ 295.5 s]   evento components-reconnect-state-changed: retrying
+[ 296.5 s]   evento components-reconnect-state-changed: retrying
+[ 297.5 s]   evento components-reconnect-state-changed: retrying
+[ 298.5 s]   evento components-reconnect-state-changed: retrying
+[ 299.5 s]   evento components-reconnect-state-changed: retrying
+[ 300.5 s]   evento components-reconnect-state-changed: retrying
+[ 301.5 s]   evento components-reconnect-state-changed: retrying
+[ 302.5 s]   evento components-reconnect-state-changed: retrying
+[ 303.5 s]   evento components-reconnect-state-changed: retrying
+[ 304.5 s]   evento components-reconnect-state-changed: retrying
+[ 305.5 s]   evento components-reconnect-state-changed: retrying
+[ 306.5 s]   evento components-reconnect-state-changed: retrying
+[ 307.5 s]   evento components-reconnect-state-changed: retrying
+[ 308.5 s]   evento components-reconnect-state-changed: retrying
+[ 308.5 s]   evento components-reconnect-state-changed: retrying
+[ 309.5 s]   evento components-reconnect-state-changed: retrying
+[ 310.5 s]   evento components-reconnect-state-changed: retrying
+[ 310.8 s] el estado «fallo» no llegó: no se cumplió en 240000 ms: () => document.getElementById('components-reconnect-modal').dataset.estado === 'fallo'
+[ 310.8 s] aviso: {"data-estado":"reintentando","display":"flex","visible":["La reconexión falló. Volvemos a intentar en 28 segundos."],"resumen":"Hay 3 tramos. Todavía no cambió nada."}
+[ 311.0 s] fallas: 3
+[código de salida: 1]
+fin: 2026-12-09T13:30:27Z

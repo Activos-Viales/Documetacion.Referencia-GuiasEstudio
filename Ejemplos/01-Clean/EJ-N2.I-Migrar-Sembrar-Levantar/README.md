@@ -2,7 +2,7 @@
 
 **Qué demuestra.** Con sólo el repositorio, una computadora nueva levanta la aplicación entera: la base vacía recibe el esquema por las migraciones y el catálogo y la red de ejemplo por la semilla, y la API responde con esos datos. Lo que se cargó trabajando en otra computadora no viaja con el repositorio: llega sólo con un volcado, y al restaurarlo trae también su historial de migraciones, así que `dotnet ef database update` no tiene nada que aplicar.
 
-Es la integración parcial de U-N2.2 a U-N2.6 de la guía 1:
+Es la integración parcial de T-N2.2.1, U-N2.3, U-N2.4 y U-N2.6 de la guía 1:
 
 | Unidad | Lo que se ve aquí |
 | --- | --- |

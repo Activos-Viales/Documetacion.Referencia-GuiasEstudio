@@ -15,7 +15,7 @@ internal static class Requisitos
 
     /// <summary>
     /// Los eventos que sólo dispara un puntero (mouse, dedo). Un clic sobre un botón o un enlace también lo dispara el
-    /// teclado (Enter o Espacio); sobre un div, no. Un onkeydown en un contenedor no entra: es justamente lo que hace
+    /// teclado (Enter o Espacio en un botón; Enter en un enlace); sobre un div, no. Un onkeydown en un contenedor no entra: es justamente lo que hace
     /// andar el teclado (Escape cierra el menú de la barra).
     /// </summary>
     private static bool DelPuntero(string evento) =>
@@ -26,9 +26,10 @@ internal static class Requisitos
 
     /// <summary>
     /// A11Y-ALTA-1 (WCAG 2.1.1, nivel A). Todo elemento con un manejador de puntero de Blazor (bUnit los muestra como
-    /// atributos «blazor:onclick» y parecidos) tiene que ser un control nativo o un enlace con href, y ningún elemento
-    /// lleva tabindex negativo. Las excepciones van con su equivalente de teclado escrito, y una prueba aparte lo
-    /// comprueba.
+    /// atributos «blazor:onclick» y parecidos) tiene que ser un control nativo o un enlace con href, y ningún control
+    /// (nativo, enlace con href o elemento con manejador) lleva tabindex negativo: el destino de un foco programático,
+    /// como un aviso al que se lleva el foco, puede llevarlo. Las excepciones van con su equivalente de teclado escrito,
+    /// y una prueba aparte lo comprueba.
     /// </summary>
     public static List<string> SoloConTeclado(IEnumerable<IElement> elementos, IReadOnlyDictionary<string, string>? excepciones = null)
     {
@@ -51,7 +52,7 @@ internal static class Requisitos
                 else
                     faltas.Add($"{nombre} [{string.Join(", ", eventos)}]: no es un control nativo ni un enlace con href; el teclado no llega");
             }
-            if (tabindex is not null && int.TryParse(tabindex, out var t) && t < 0)
+            if ((nativo || eventos.Length > 0) && tabindex is not null && int.TryParse(tabindex, out var t) && t < 0)
                 faltas.Add($"{nombre}: tabindex=\"{tabindex}\" lo saca del orden del teclado");
         }
         return faltas;

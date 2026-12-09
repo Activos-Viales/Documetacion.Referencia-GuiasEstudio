@@ -15,12 +15,16 @@
 <pre id="viaje">@viaje</pre>
 
 @code {
-    // Un tramo ILUSTRATIVO, el mismo de mapa-tramo/fixture/viaje.json.
+    // Dos tramos ILUSTRATIVOS, los mismos de mapa-tramo/fixture/viaje.json; el segundo llegó sin código.
     private readonly VistaDto vista = new([
         new TramoEnMapaDto(
             Guid.Parse("6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31"),
             "RN99990040",
-            [new(-38.9516, -68.0591), new(-38.9475, -68.042), new(-38.9433, -68.0287)])
+            [new(-38.9516, -68.0591), new(-38.9475, -68.042), new(-38.9433, -68.0287)]),
+        new TramoEnMapaDto(
+            Guid.Parse("b3e8d5a1-7c2f-4e90-8b16-5a4d3c2e1f07"),
+            null,
+            [new(-38.9601, -68.0552), new(-38.9574, -68.0405), new(-38.9549, -68.0302)])
     ]);
 
     private string mensaje = "Todavía no tocaste ningún tramo.";

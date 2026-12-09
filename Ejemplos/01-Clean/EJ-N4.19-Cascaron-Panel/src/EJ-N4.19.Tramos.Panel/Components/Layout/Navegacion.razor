@@ -21,9 +21,10 @@
         </a>
 
         <nav class="horizontal-nav" aria-label="Principal">
-            <div class="@(seccionesAbierto ? "horizontal-nav__item is-open" : "horizontal-nav__item")" @onkeydown="TeclaEnSecciones">
+            <div class="@(seccionesAbierto ? "horizontal-nav__item is-open" : "horizontal-nav__item")" @onkeydown="TeclaEnSecciones"
+                 @onfocusin="FocoEntraEnSecciones" @onfocusout="FocoSaleDeSecciones">
                 <button type="button" class="horizontal-nav__trigger" aria-expanded="@Si(seccionesAbierto)" aria-controls="menu-secciones"
-                        @onclick="ClicEnSecciones" @onfocus="FocoEnSecciones" @onfocusout="SalidaDeSecciones">
+                        @onclick="AlternarSecciones">
                     Secciones
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
@@ -100,10 +101,12 @@
 @code {
     private bool cajonAbierto;
     private bool seccionesAbierto;
-    private bool abiertoPorFoco;
+    private bool focoEnSecciones;
     private bool usuarioAbierto;
     private bool temaOscuro;
     private string? grupoAbierto;
+
+    private static readonly TimeSpan EsperaAlSalirElFoco = TimeSpan.FromMilliseconds(100);
 
     protected override void OnInitialized()
     {
@@ -132,28 +135,24 @@
 
     private void AlternarCajon() => cajonAbierto = !cajonAbierto;
 
-    // Menú horizontal: abre por foco (teclado) y por clic (mouse, táctil, Enter o espacio).
-    // El clic que sigue al foco que lo abrió no lo vuelve a cerrar.
-    private void FocoEnSecciones()
+    // Menú horizontal: abre y cierra con su botón (clic, toque, Enter o espacio), nunca por foco ni por hover.
+    // También cierra con Escape, al navegar y cuando el foco sale de la lista (W3C, Fly-out Menus).
+    private void AlternarSecciones() => seccionesAbierto = !seccionesAbierto;
+
+    // Al pasar con Tab del botón a un enlace de la misma lista, el navegador avisa primero que el foco
+    // salió (focusout) y enseguida que entró (focusin). Por eso el cierre espera un momento: si el foco
+    // volvió a entrar, la lista sigue abierta.
+    private void FocoEntraEnSecciones() => focoEnSecciones = true;
+
+    private async Task FocoSaleDeSecciones()
     {
-        if (!seccionesAbierto)
+        focoEnSecciones = false;
+        await Task.Delay(EsperaAlSalirElFoco);
+        if (!focoEnSecciones)
         {
-            seccionesAbierto = true;
-            abiertoPorFoco = true;
+            seccionesAbierto = false;
         }
     }
-
-    private void ClicEnSecciones()
-    {
-        if (abiertoPorFoco)
-        {
-            abiertoPorFoco = false;
-            return;
-        }
-        seccionesAbierto = !seccionesAbierto;
-    }
-
-    private void SalidaDeSecciones() => abiertoPorFoco = false;
 
     private void TeclaEnSecciones(KeyboardEventArgs e)
     {
@@ -179,7 +178,6 @@
     {
         cajonAbierto = false;
         seccionesAbierto = false;
-        abiertoPorFoco = false;
         usuarioAbierto = false;
     }
 

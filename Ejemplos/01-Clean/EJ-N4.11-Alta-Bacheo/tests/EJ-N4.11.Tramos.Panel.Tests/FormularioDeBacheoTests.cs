@@ -75,11 +75,33 @@ public class FormularioDeBacheoTests
         Assert.That(fila.QuerySelector(".validation-message")!.TextContent.Trim(),
             Is.EqualTo("El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km."), "al lado de la progresiva");
         Assert.That(cut.Find("#progresiva").ClassList, Does.Contain("invalid"));
-        Assert.That(cut.FindAll("[role=alert]"), Is.Empty, "no es un error genérico");
+        Assert.That(cut.FindAll("[data-aviso]"), Is.Empty, "no es un error genérico");
+        Assert.That(cut.Find("[role=alert]").TextContent.Trim(), Is.Empty, "la región viva está, vacía");
         Assert.That(cut.Find("#tramo").GetAttribute("value"), Is.EqualTo("RN99990020"), "lo escrito queda");
         Assert.That(cut.Find("#progresiva").GetAttribute("value"), Is.EqualTo("13"));
         Assert.That(cut.Find("#area").GetAttribute("value"), Is.EqualTo("1.80"));
         Assert.That(Direccion, Is.EqualTo(antes), "sin acuse: no se fue de la pantalla");
+    }
+
+    [Test]
+    public void El_mensaje_del_servidor_se_borra_cuando_se_cambia_su_campo()
+    {
+        const string rechazo = """
+            {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El bacheo no cumple una regla del alta.","status":422,"detail":"El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.","dato":"progresivaKm"}
+            """;
+        var api = ApiFalsa.Responde((_, _) => ApiFalsa.Json(HttpStatusCode.UnprocessableEntity, rechazo, "application/problem+json"));
+        var cut = Dibujar(api);
+
+        Cargar(cut, "RN99990020", "13", "1.80");
+        cut.Find("form").Submit();
+        cut.Hasta(() => cut.FindAll(".validation-message"), Has.Count.EqualTo(1));
+        TestContext.Out.WriteLine($"después del 422: {string.Join(" | ", Mensajes(cut))}");
+
+        cut.Find("#progresiva").Change("3.25");
+
+        TestContext.Out.WriteLine($"después de cambiar la progresiva: [{string.Join(" | ", Mensajes(cut))}]");
+        Assert.That(Mensajes(cut), Is.Empty, "el mensaje del servidor se fue con el cambio");
+        Assert.That(cut.Find("#progresiva").ClassList, Does.Not.Contain("invalid"));
     }
 
     [Test]
@@ -123,8 +145,8 @@ public class FormularioDeBacheoTests
         Cargar(cut, "RN99990020", "3.25", "1.80");
         cut.Find("form").Submit();
 
-        cut.Hasta(() => cut.FindAll("[role=alert]"), Has.Count.EqualTo(1));
-        TestContext.Out.WriteLine(cut.Find("[role=alert]").TextContent);
+        cut.Hasta(() => cut.FindAll("[data-aviso]"), Has.Count.EqualTo(1));
+        TestContext.Out.WriteLine(cut.Find("[role=alert]").TextContent.Trim());
         Assert.That(Direccion, Is.EqualTo(antes));
         Assert.That(cut.Find("#area").GetAttribute("value"), Is.EqualTo("1.80"));
     }

@@ -35,7 +35,7 @@ public class UltimoTramoTests
     [Test]
     public void Importa_el_modulo_despues_del_primer_render_una_sola_vez()
     {
-        _navegador.Almacen["tramos.ultimo"] = "RN99990010";
+        _navegador.Almacen["tramos.ultimo"] = "RN99990020";
 
         var pagina = _contexto.Render<UltimoTramo>();
         pagina.Render(); // un segundo render no vuelve a importar
@@ -45,7 +45,7 @@ public class UltimoTramoTests
             "import(./js/ultimo-tramo.js)",
             "modulo.leer(tramos.ultimo)",
         }));
-        Assert.That(pagina.Find("#recordado").TextContent, Is.EqualTo("El último que consultaste: RN99990010."));
+        Assert.That(pagina.Find("#recordado").TextContent, Is.EqualTo("El último que consultaste: RN99990020."));
     }
 
     [Test]

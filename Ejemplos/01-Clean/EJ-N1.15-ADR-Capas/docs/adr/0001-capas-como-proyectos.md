@@ -12,7 +12,7 @@ Un ADR (registro de decisión de arquitectura) es, como lo define el glosario de
 ## Contexto
 
 - El caso de las guías es el registro de tramos de ruta y sus activos. El backend tiene cuatro capas: dominio, aplicación, infraestructura y la API. El panel es otra aplicación, que consume la API por HTTP y comparte con ella sólo los tipos del contrato (`Contracts`).
-- El Plan de Trabajo de la PPS pide «Arquitectura limpia: reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API», y en la tarea 3, «Capas según [7] (dominio, aplicación, infraestructura, API, panel)» y «justificar la plataforma con fuentes oficiales y ADR».
+- El Plan de Trabajo de la PPS pide «Arquitectura limpia: reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API», y en la tarea 3, las capas «(dominio, aplicación, infraestructura, API, panel)» y «justificar la plataforma con fuentes oficiales y ADR».
 - La regla de dependencia dice que el dominio no nombra a las capas de afuera. La pregunta de este ADR es quién la hace cumplir: el compilador o una prueba.
 
 ## Decisión
@@ -37,7 +37,7 @@ Además, una prueba por capa vigila lo que el compilador no ve (ver «Consecuenc
 - con carpetas, el compilador no ve la regla: un tipo del dominio que nombra a `Infrastructure` compila (`SALIDA.md`, pasos 3 y 4);
 - todo queda a cargo de la prueba, que ve sólo lo que mira: la de este ejemplo encuentra el tipo prohibido en una propiedad (paso 3) y no lo encuentra dentro de un método (paso 4).
 
-**B. Un solo proyecto, sin separar las capas.** Es el primer escalón de la escalera de opciones de la guía de arquitectura .NET de Lab-Documentos (§9.2), y alcanza mientras no aparezca una señal para subir. **Descartada:** las señales ya están en el caso. Las flechas de esa escalera dicen «una regla se repite o se necesita probarla» y «segundo cliente (E-B)»; el Plan pide reglas «probadas sin base ni pantalla», y el panel consume la API desde otra aplicación, como cliente remoto (la fila «Cliente remoto (E-B)» de §8.3 de la misma guía).
+**B. Un solo proyecto, sin separar las capas.** Es el primer escalón de la escalera de opciones de la guía de arquitectura .NET de Lab-Documentos (§9.2), y alcanza mientras no aparezca una señal para subir. **Descartada:** las señales ya están en el caso. Las flechas de esa escalera dicen «una regla se repite o se necesita probarla» y «segundo cliente»; el Plan pide reglas «probadas sin base ni pantalla», y el panel consume la API desde otra aplicación, como cliente remoto (la fila del cliente remoto en §8.3 de la misma guía).
 
 ## Consecuencias
 
@@ -53,7 +53,7 @@ Además, una prueba por capa vigila lo que el compilador no ve (ver «Consecuenc
 ## Pruebas que la sostienen
 
 - `EJ-N1.11-Esqueleto/SALIDA.md`: pasos 5 (CS0234), 6 (MSB4006) y 7 (la prueba de la capa).
-- `EJ-N1.15-ADR-Capas/SALIDA.md`: pasos 3 y 4 (con carpetas, la falla compila) y paso 5 (la misma falla, con proyectos, no compila).
+- `EJ-N1.15-ADR-Capas/SALIDA.md`: pasos 3 y 4 (con carpetas, la falla compila) y paso 5 (una falla equivalente, con proyectos, no compila).
 
 ## Fuentes
 

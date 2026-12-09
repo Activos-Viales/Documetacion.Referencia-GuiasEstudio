@@ -5,6 +5,7 @@ Un módulo JavaScript aislado (`wwwroot/js/ultimo-tramo.js`) que la página `/ul
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 06:27:43 a 06:48 (hora de Argentina; 09:27:43 a 09:48 UTC, como la muestra el contenedor).
+- **Segunda corrida** (2026-12-09, de 10:04 a 10:25, hora de Argentina; 13:04 a 13:25 UTC): los pasos 1, 2, 3 y 5, después de dos cambios: el comentario de las líneas 1 y 2 de `ultimo-tramo.js` y el código de tramo de la prueba (`RN99990020`, del conjunto de ejemplo del caso). Los pasos 1 a 3 que siguen son los de esta corrida; el 4 es el de la primera, porque no depende de esos cambios. Con el comentario nuevo cambian la huella del módulo en el mapa de importación y su `Content-Length`.
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`; `dotnet --version` da 10.0.403.
 - **Paquetes,** de `Directory.Packages.props`, en la raíz del repo, sólo en las pruebas: `bunit` 2.15.2, NUnit 4.3.2, `Microsoft.NET.Test.Sdk` 17.14.0 y `NUnit3TestAdapter` 5.0.0. El panel no usa paquetes: sólo el framework de ASP.NET Core.
 - **Cómo se abre el contenedor** (desde la raíz del repo; las órdenes de abajo se escriben adentro):
@@ -25,11 +26,10 @@ Las cuatro pruebas usan `NavegadorDePrueba`, un doble de `IJSRuntime` que anota 
 
 ```text
 $ dotnet build EJ-N4.18-Modulo-JS-Aislado.slnx
-An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Panel/EJ-N4.18.Tramos.Panel.csproj (in 2.22 sec).
-  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Contracts/EJ-N4.18.Tramos.Contracts.csproj (in 2 ms).
-  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/tests/EJ-N4.18.Tramos.Panel.Tests/EJ-N4.18.Tramos.Panel.Tests.csproj (in 5.33 sec).
+  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Panel/EJ-N4.18.Tramos.Panel.csproj (in 1.52 sec).
+  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Contracts/EJ-N4.18.Tramos.Contracts.csproj (in 3 ms).
+  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/tests/EJ-N4.18.Tramos.Panel.Tests/EJ-N4.18.Tramos.Panel.Tests.csproj (in 16 sec).
   EJ-N4.18.Tramos.Contracts -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N4.18.Tramos.Panel -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/src/EJ-N4.18.Tramos.Panel/bin/Debug/net10.0/Tramos.Panel.dll
   EJ-N4.18.Tramos.Panel.Tests -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/tests/EJ-N4.18.Tramos.Panel.Tests/bin/Debug/net10.0/Tramos.Panel.Tests.dll
@@ -38,7 +38,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:10.95
+Time Elapsed 00:00:36.33
 [salida: 0]
 $ dotnet test EJ-N4.18-Modulo-JS-Aislado.slnx --no-build --logger "console;verbosity=detailed"
 Test run for /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/tests/EJ-N4.18.Tramos.Panel.Tests/bin/Debug/net10.0/Tramos.Panel.Tests.dll (.NETCoreApp,Version=v10.0)
@@ -63,27 +63,27 @@ Running all tests in /tmp/repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/test
   JS ← modulo.guardar(tramos.ultimo, RN99990040)
 
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Al_descartar_la_pagina_libera_el_modulo [242 ms]
+  Passed Al_descartar_la_pagina_libera_el_modulo [207 ms]
   Standard Output Messages:
    JS ← import(./js/ultimo-tramo.js)
    JS ← modulo.leer(tramos.ultimo)
    JS ← modulo.dispose
 
 
-  Passed Con_el_circuito_cerrado_liberar_no_rompe_la_pagina [7 ms]
+  Passed Con_el_circuito_cerrado_liberar_no_rompe_la_pagina [8 ms]
   Standard Output Messages:
    JS ← import(./js/ultimo-tramo.js)
    JS ← modulo.leer(tramos.ultimo)
    JS ← modulo.dispose → JSDisconnectedException
 
 
-  Passed Importa_el_modulo_despues_del_primer_render_una_sola_vez [49 ms]
+  Passed Importa_el_modulo_despues_del_primer_render_una_sola_vez [44 ms]
   Standard Output Messages:
    JS ← import(./js/ultimo-tramo.js)
    JS ← modulo.leer(tramos.ultimo)
 
 
-  Passed Recordar_le_pide_al_modulo_que_guarde_el_codigo [7 ms]
+  Passed Recordar_le_pide_al_modulo_que_guarde_el_codigo [9 ms]
   Standard Output Messages:
    JS ← import(./js/ultimo-tramo.js)
    JS ← modulo.leer(tramos.ultimo)
@@ -94,7 +94,7 @@ NUnit Adapter 5.0.0.0: Test execution complete
 Test Run Successful.
 Total tests: 4
      Passed: 4
- Total time: 0.9119 Seconds
+ Total time: 0.8011 Seconds
 [salida: 0]
 ```
 
@@ -119,12 +119,12 @@ $ curl -s http://localhost:5256/ultimo-tramo
     "./Components/Layout/ReconnectModal.razor.js": "./Components/Layout/ReconnectModal.cyz5k529gx.razor.js",
     "./_framework/blazor.server.js": "./_framework/blazor.server.7d17r9czpp.js",
     "./_framework/blazor.web.js": "./_framework/blazor.web.xmryko9e6j.js",
-    "./js/ultimo-tramo.js": "./js/ultimo-tramo.zn5iyrx0gt.js"
+    "./js/ultimo-tramo.js": "./js/ultimo-tramo.vqetzeaf1n.js"
   }
 }</script>
     <title>Último tramo consultado</title></head>
 
-<body><!--Blazor:{"type":"server","prerenderId":"bcab4f3e85c44323a533ebf8e9096fb1","key":{"locationHash":"1EFC40BE5315F67875161E87DC4195DB53A5F5F766ECC6D6B2193A4AEA1DDFCF:0","formattedComponentKey":""},"sequence":0,"descriptor":"CfDJ8Nq/4dHaprtHukoGWbuTR4ACquLaoSjrVQMtpyMU0TmNMa8ANo0lePVP6/geGE\u002B9QsSb8LKTYlqtYNtXnj/7eXU6bAToON7UHwdyNNAlBK8U8BasTOzz8S/24MGPLcwVvUJpSB6OcsMHXcMOOhR5qhWQDEQxp8WTujLCXt6SgU/fi65ii8R3ta0glOeQRU8HjPfJVuMTvdRVIT5t4xJiX6HM8sUuNdyZphRnPQ2lWu63oXIxJYRRzGD7VtIZCb1/DPuCgBXSHxuyO2\u002BUCLkFWZ0GDnKhYmCIoNTDZXGgY95P9GKbuy8V4L0SYo3Vq8Qw/MBRcK3tuxIJkj96JynM42BxkLw63kWmrAxH2rDi\u002BNdldwN6CYJVnzU4Ap1fu1rs67S3I7bBEmpjDmFp6YOlhj1O15oRkyHhT5YQw2j2AyoYe86f/erfkPEFdr0iTYiMAItISsjjDYnUVeW301h\u002B5X\u002BL0GnaWm7ZuZGxzkQ3JJKMElQ9mHUykmNmnKsv3VSnvpU9jl50q/HrfcWkAkDkrLlPeiuWjGgW7ZYp6w/7rf\u002BY"}-->
+<body><!--Blazor:{"type":"server","prerenderId":"5f6036a05a8540bfaa35d1d2b997d61a","key":{"locationHash":"1EFC40BE5315F67875161E87DC4195DB53A5F5F766ECC6D6B2193A4AEA1DDFCF:0","formattedComponentKey":""},"sequence":0,"descriptor":"CfDJ8ODxA6DDrfJHkwyv4/bQwMmVXWCkWMyL/xmx\u002BkvdCiLsudW1E3z8dcEfpJKDuGqgnMbRSNqDsPuXvPUZhHNXCwCmzgFSArmZJYREpDtTTKK9t/dzWvtWJgswsSObt2vbnBnHm7BGYt31zfb0BYqZpIr8fZPRot3fgZ5g/o30TOTbnrdI8STFu7HdXtCWZLGrEAs1QkW2CdaXFIRM8q9tLYWTmBRM4TKcKK8EfUs6mMckqULt4UVE3mmmumuGGQswb5fSHGA2E8SfBwEDjkn5KQTSkZn5vLWPtxb/6OFgMJmDfi5EnUjfvnVEGSPtuyiJHl8EZ0GtL70ZF1xhtHpH9gkuUyQYzzlwZKwJUtfZfmHZOkYF0vDefOloPB10RZ31Em4O28JjAia/Liz3SlLujQ5oevapsSSNtilTR/XQMq0XpFXxV2HSGfzQ7OgAJdec49cRcBgfbKd5tTVmXqXjpUp2NQGLgl9Mmo7ncSj\u002BNv\u002BsAvRIZ0PuE0GsLENOMphdApCZSbX4BkoOMQKp2TnOFdUsjmyS971sn28T\u002Br9zQndz"}-->
 
 <h1>Último tramo consultado</h1>
 <p>El panel recuerda, en este navegador, el último tramo que consultaste. El dato no viaja al servidor.</p>
@@ -133,7 +133,7 @@ $ curl -s http://localhost:5256/ultimo-tramo
 
 <label>Código del tramo <input id="codigo" value="" /></label>
 <button id="recordar" disabled>Recordar</button>
-<button id="olvidar" disabled>Olvidar</button><!--Blazor:{"prerenderId":"bcab4f3e85c44323a533ebf8e9096fb1"}-->
+<button id="olvidar" disabled>Olvidar</button><!--Blazor:{"prerenderId":"5f6036a05a8540bfaa35d1d2b997d61a"}-->
 
 <div id="blazor-error-ui" data-nosnippet b-hxgi81jtk9>
     An unhandled error has occurred.
@@ -165,19 +165,19 @@ $ curl -s http://localhost:5256/ultimo-tramo
         <button id="components-resume-button" class="components-pause-visible components-resume-failed-visible" b-brnzc4zbn0>
             Resume
         </button></div></dialog>
-    <script src="_framework/blazor.web.xmryko9e6j.js"></script></body></html><!--Blazor-Server-Component-State:CfDJ8Nq/4dHaprtHukoGWbuTR4BA5RDFYxcvLSaQbq38BXbP2fyag3Rrr91hsRfyjeFvbRLB1M2kxVsYvw0k8Rz1GitjDrtI0ZVerjvAr9fauXWHdCmWpK7S2la1Q3jHJ56C+jNsTM0/P9kfrDx19kO9umf0CUQGwAbveUiayjwctq/g+aWrQS9nPpBrw7xso+Ou+WUsXCeyBfQfa+BO/nALVTdyQz2exYJOJHTqW/Dn5TZns5tqIEV8ww/ZxkDg/6BJ4XcPKn8aGgvitA7gXHus1+ph6QthC59JJ6EqmcqvV7o8yAhhziIfSLp4+LxxE9Gq8efu35o4JeW4y/AqjOyf6XZUsCSxxAcFDlMEGAaTDiY8+BdUjIGF8Av14jZliGQwuNTsVUufYClPgE8mQ5r1WRUN7ZDuwDpwXuWwspaLu9oq+7vE3ubrM8dA4/crO2riXAaPTbSC62JFxeaUvsVLyRskuBQjIb8/zDHw3bAWnUurcJbjr//rjKwDm5o93F5xPrev/76maTWM2X2em0Bs+TQ2B/5v+yAnA7PvCALsaKtQx9PT1XesIPOoPH/0+S1O+6KBZVZ6nybE0AyzX2hTZPTmGxDW5xfu30cf5i+2J6Sg2L7Iwj2BAl1AqpljcDbHhxC5MVwacm/UQG1Mykp6dEd5gH6cjqMDJh/SJHSorN5LhX7i4sYDDbMBUnv/LePbtiAxYcLITHIwmlTbaFqcXdZ9pJdbBlIZdc9CFrkpe8jB2weTe74P5Z2KbPQHRBJdSoWkmMPRYFn588mq08QCp0LcFMLaE7ZMykBCRUxtuLHjikKb/2szbLj8Dx+bYbmSW8MGsK7b7z9UDwnyRJT2rT19iFr+esLG31urLc0B55FFaMSP/5aHYKtjWd8GCD0+bWKV0CO77mTSGSXhxjSVzCMii2dS/YHYCW6/TvL2CPaMosmzwn9u0AK67jKcGLjLsfL0HdzjXkshuqMQVIDTYfymNF/SM5BLHAGYSn7imkUqiO9E+pe5f4w7w2M3iNM5J9kypUAFsT1QdEiLHZfbaylQ1A1hizict9EYMS53xcOF0Oy7WmLKKhVI4UNqiJ6a+b/NnepmmVpQ7uOFqRviLTqP/kpB9yqjqD0lF7J5TlV+4STiN1nDZ90G33ykYSzbAg==-->
+    <script src="_framework/blazor.web.xmryko9e6j.js"></script></body></html><!--Blazor-Server-Component-State:CfDJ8ODxA6DDrfJHkwyv4/bQwMmEWSCIo9fCl/Wq2W70AC1Bm06FROiFf9NU19KvwdUzcJMu2PCJh90Qx6TqGVUwG/bPTQFX1bqjDHR1sFlBlcb0KBXyy6O9v3LFCN9JJCDJXQx8IcUk5TYAfVuK1WSaSlHQpp0UxVzzh7mz1WeFderSDWSGRbeEcxCLU0DAA8Wi2RiLhOcW43lFBHE/vMpyw8HwrBxcrLqFRBxNze0Rukj5canvwMg3oBJ+W0W33VMkYeV2I3QpxnIsNlM5KOhaefcDjfC5HHr5qSo8G8L/qj95b09W1Mf8g8r2n41LW2t6mUq9DseyOp3sux1Ay4Ib+h4r19pcXuWflzm9LZEy8bzBq6r1FvGZm0YVtsb8H/hBrwgsIXzycQl+w/lWa0/RQcT4jjJVDFHRqevDHND1fyPBxIsbzHoOpScp0fxPZLnrNt+O94yBXhoyuJ3SSzudoe9m4QLCoLkbpARuQe0drbKzN5VHHWv4meAZ66DyFX5pBqUjwlKL4wc+i6u45YciDifsMr/vWPFHmovbvTdC0K8XlSXtkq7GlTec9uficgGVfUbENlsH+4368EE4xUb5Nirc2Q7cWYMMyx6QsjXJZvCt2mAaLgUb6on1MnPehdVw0618J0nn03f/iip2L21UM0p+NNpwdf0lnMIwSn1OZmuMUcYAuCBJf9PDbCK46PgXajY4nJ2uwhgS+R+DG2xSNpE4Zk61tIT4O+QBVRYYKh2DFtZHq8NzCIWFzuhbfcF+9DfbLBJqk0JvlsbF7oQj1GVGEbpP5ziYVu8uJzp+chKxfNhKWf11O9d4lurEQuoknxoM4ZsQ2NjkTNEgSycXFPjgWKHtPKE06yqIHKqupmiOCZnGGhuc6gdQ8hewo5gS11QzEZ+YjYF9AUE8xGMBdu0YHx/7ON7XgsOp+6HDHbQwsmogjrM6H2STqnikwL3oocB3fxwm6sNZMtYBD1tBYVOKfn/QHuQlD2ukjh/9ihlUfN0yU8RicNMXY4r9d0v5rPq/5CVYhsL1e2zddQrhCawlrdVS1RTksed8eB3BJmahVS7vqeIcJ5FNFBYSHmjcWPnul2sGaonkpOvdIvUzcchaoTUX0krGCvkPctxpfC7IOH70FKv9MCc5gjfkAtwuNw==-->
 $ curl -s http://localhost:5256/ultimo-tramo | grep -c "ultimo-tramo.js"
 1
 $ curl -s -D - -o /dev/null http://localhost:5256/js/ultimo-tramo.js
 HTTP/1.1 200 OK
-Content-Length: 582
+Content-Length: 563
 Content-Type: text/javascript
-Date: Wed, 09 Dec 2026 09:27:57 GMT
+Date: Wed, 09 Dec 2026 13:16:04 GMT
 Server: Kestrel
 Accept-Ranges: bytes
 Cache-Control: no-cache
-ETag: "L6t4t4Oi2RUVTww4VUsBVa2aty2YWIgbJx5xmPf6/EY="
-Last-Modified: Wed, 09 Dec 2026 09:27:43 GMT
+ETag: "GbXbjmsV5VbH8gtnjld6TR5TfhCXrLJgLbPAwzQJIKg="
+Last-Modified: Wed, 09 Dec 2026 13:00:39 GMT
 Vary: Accept-Encoding
 
 $ curl -s http://localhost:5256/js/ultimo-tramo.js | grep "^export"
@@ -189,8 +189,6 @@ $ kill %1
 Using launch settings from src/EJ-N4.18.Tramos.Panel/Properties/launchSettings.json...
 warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
       Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
-warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
-      No XML encryptor configured. Key {d1e1bfda-a6da-47bb-ba4a-0659bb934780} may be persisted to storage in unencrypted form.
 warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:5256'.
 info: Microsoft.Hosting.Lifetime[14]
@@ -304,6 +302,35 @@ Time Elapsed 00:00:01.51
 [salida: 0]
 ```
 
-## 5. En el navegador: SIN VERIFICAR
+## 5. En el navegador
 
-Lo que pasa con un navegador de verdad no se capturó: la imagen del SDK no trae navegador. Queda SIN VERIFICAR, pendiente de corrida: que la página cargue el módulo después de abrir el circuito (pestaña «Red»), que «Recordar» deje la clave `tramos.ultimo` en `localStorage` y que el código siga ahí al recargar. El paso 3 muestra el lado del servidor y las pruebas del paso 2, el lado C# de la interop, sin ejecutar el archivo `.js`.
+El panel levantado como en el paso 3, pero escuchando en todas las interfaces (`--urls http://0.0.0.0:5256`), y abierto en Chromium 151.0.7922.34, el de la imagen `mcr.microsoft.com/playwright:v1.62.1-noble`, manejado con Playwright 1.62.1 desde otro contenedor. El recorrido es el del `README.md`: abrir `/ultimo-tramo`, esperar a que «Recordar» se habilite (el módulo ya está importado), escribir `RN99990040`, tocar «Recordar» y recargar. La lista de pedidos es la que muestra la pestaña «Red» de las herramientas del navegador (F12), leída con los eventos de Playwright; `localStorage` es lo que muestra «Almacenamiento».
+
+```text
+Pedidos de la primera carga, en orden (ms desde el goto):
+      2 ms  GET /ultimo-tramo
+     38 ms  GET /app.z4z4fil66m.css
+     38 ms  GET /Tramos.Panel.fdhriharor.styles.css
+     38 ms  GET /Components/Layout/ReconnectModal.cyz5k529gx.razor.js
+     38 ms  GET /_framework/blazor.web.xmryko9e6j.js
+     71 ms  GET /_blazor/initializers
+     81 ms  POST /_blazor/negotiate
+     90 ms  WebSocket /_blazor
+    187 ms  GET /js/ultimo-tramo.vqetzeaf1n.js
+#recordado antes: «Todavía no recordás ningún tramo.»
+localStorage['tramos.ultimo'] = "RN99990040"
+#recordado después de «Recordar»: «El último que consultaste: RN99990040.»
+Después de recargar: #recordado = «El último que consultaste: RN99990040.»; localStorage = "RN99990040"
+Pedidos de la recarga, en orden:
+    377 ms  GET /ultimo-tramo
+    411 ms  GET /app.z4z4fil66m.css
+    411 ms  GET /Tramos.Panel.fdhriharor.styles.css
+    412 ms  GET /Components/Layout/ReconnectModal.cyz5k529gx.razor.js
+    412 ms  GET /_framework/blazor.web.xmryko9e6j.js
+    418 ms  GET /_blazor/initializers
+    421 ms  POST /_blazor/negotiate
+    441 ms  WebSocket /_blazor
+    450 ms  GET /js/ultimo-tramo.vqetzeaf1n.js
+```
+
+El módulo se pide último, después de abrirse el circuito (`WebSocket /_blazor`), con la huella del mapa de importación del paso 3. «Recordar» deja la clave `tramos.ultimo` en `localStorage`, y el código sigue ahí al recargar: la página lo lee del navegador en el primer render.
