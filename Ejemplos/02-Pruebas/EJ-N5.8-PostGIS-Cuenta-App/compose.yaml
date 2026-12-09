@@ -1,0 +1,63 @@
+# EJ-N5.8 · Las pruebas de escritura contra PostGIS real, con la cuenta de la aplicación.
+# La base es la del sistema (mismas cuentas, misma imagen, mismo arranque que ID-1) con el esquema de EJ-N3.15, que ya
+# tiene la fecha y el autor del tramo. Se corre desde esta carpeta, con las claves en un archivo FUERA del repositorio
+# (copia de .env.example):
+#   docker compose --env-file ../../../../pruebas.env up -d --wait db     # la base, vacía, migrada y sembrada
+#   docker compose --env-file ../../../../pruebas.env run --rm pruebas    # las pruebas, con la cuenta tramos_app
+#   docker compose --env-file ../../../../pruebas.env down -v             # todo abajo, también el volumen
+# La cuenta de la aplicación no borra: las pruebas no pueden limpiar lo que escriben. Cada corrida empieza con una
+# base nueva (down -v al terminar).
+
+name: ej-n5-8
+
+services:
+  db:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest; la misma de la base del sistema
+    environment:
+      POSTGRES_DB: tramos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
+      TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+    volumes:
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data.
+      - datos:/var/lib/postgresql
+      # Lo que la imagen corre una sola vez, cuando el volumen está vacío, en orden alfabético.
+      # Se montan de a uno: montar la carpeta entera taparía el 10_postgis.sh que trae la imagen.
+      - ./db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro
+      - ./db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro
+      - ./db/esquema.sql:/esquema/esquema.sql:ro
+      # Las zonas y las rutas del conjunto de datos de ejemplo, por su ruta en el repositorio, sin copiarlas.
+      - ../../01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/datos.sql:/docker-entrypoint-initdb.d/50-datos.sql:ro
+    healthcheck:
+      # «Lista», no «corriendo»: por TCP (-h 127.0.0.1) sólo contesta el servidor definitivo, no el temporal del inicio.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tramos_app", "-d", "tramos"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+    # Sin «ports»: la base no se publica en el equipo; las pruebas la alcanzan por la red del proyecto, como «db».
+
+  pruebas:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    profiles: ["pruebas"]                   # «up» no lo levanta; corre con «run --rm pruebas»
+    user: ${PRUEBAS_USUARIO:-1000:1000}
+    working_dir: /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App
+    volumes:
+      # El repositorio entero, sólo lectura: el proyecto de pruebas usa el código de EJ-N3.15 por su ruta.
+      - ../../..:/repo:ro
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # La variable propia de las pruebas con base (nunca la de la API), con la cuenta de la aplicación.
+      ConnectionStrings__TramosPruebas: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+    depends_on:
+      db:
+        condition: service_healthy
+    # bin/ y obj/ van a /tmp (--artifacts-path): el repositorio queda como estaba.
+    command: ["dotnet", "test", "EJ-N5.8-PostGIS-Cuenta-App.slnx", "--artifacts-path", "/tmp/artefactos",
+              "--logger", "console;verbosity=detailed"]
+
+volumes:
+  datos:

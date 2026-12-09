@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Aceptacion.Tests</RootNamespace>
+    <AssemblyName>EJ-N5.9.Aceptacion.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <!--
+    Los casos que faltaban se prueban contra la API de EJ-N4.11 (el alta del tramo y la del bacheo), por ruta
+    relativa y sin copiar su código. La base de cada prueba la arma el mismo ApiConBase de EJ-N4.11: se enlaza el
+    archivo, no se copia.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\01-Clean\EJ-N4.11-Alta-Bacheo\src\EJ-N4.11.Tramos.WebAPI\EJ-N4.11.Tramos.WebAPI.csproj" />
+    <Compile Include="..\..\..\..\01-Clean\EJ-N4.11-Alta-Bacheo\tests\EJ-N4.11.Tramos.WebAPI.Tests\Api\ApiConBase.cs" Link="Cadena\ApiConBase.cs" />
+  </ItemGroup>
+
+</Project>
