@@ -1,0 +1,25 @@
+<Solution>
+  <!-- La solución de ID-2C (PLAN §5.5: una por aplicación). En id2c-i1 es el estado de EJ-N8.5: el esqueleto EJ-N1.11
+       con .specify/ y la constitución, copiado y declarado. Los proyectos conservan sus nombres EJ-N1.11.* y
+       EJ-N1.11-Esqueleto.slnx queda, porque la spec 001 de EJ-N8.9 (id2c-i2) los nombra en su plan. -->
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.WebAPI/EJ-N1.11.Tramos.WebAPI.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Panel/EJ-N1.11.Tramos.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N1.11.Tramos.Domain.Tests/EJ-N1.11.Tramos.Domain.Tests.csproj" />
+    <Project Path="tests/EJ-N1.11.Tramos.Application.Tests/EJ-N1.11.Tramos.Application.Tests.csproj" />
+    <Project Path="tests/EJ-N1.11.Tramos.Infrastructure.Tests/EJ-N1.11.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="tests/EJ-N1.11.Tramos.WebAPI.Tests/EJ-N1.11.Tramos.WebAPI.Tests.csproj" />
+  </Folder>
+  <!-- Lo que no es .NET entra como archivo de la solución: la constitución y lo que fija Spec Kit. -->
+  <Folder Name="/specify/">
+    <File Path=".specify/memory/constitution.md" />
+    <File Path=".specify/init-options.json" />
+    <File Path=".specify/integration.json" />
+  </Folder>
+</Solution>
