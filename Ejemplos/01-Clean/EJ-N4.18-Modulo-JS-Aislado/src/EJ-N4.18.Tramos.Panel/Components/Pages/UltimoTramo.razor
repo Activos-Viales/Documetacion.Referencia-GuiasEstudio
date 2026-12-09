@@ -1,0 +1,69 @@
+@page "/ultimo-tramo"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<PageTitle>Último tramo consultado</PageTitle>
+
+<h1>Último tramo consultado</h1>
+<p>El panel recuerda, en este navegador, el último tramo que consultaste. El dato no viaja al servidor.</p>
+
+<p id="recordado">@Recordado</p>
+
+<label>Código del tramo <input id="codigo" @bind="codigo" /></label>
+<button id="recordar" @onclick="RecordarAsync" disabled="@(modulo is null)">Recordar</button>
+<button id="olvidar" @onclick="OlvidarAsync" disabled="@(modulo is null)">Olvidar</button>
+
+@code {
+    private const string Clave = "tramos.ultimo";
+
+    // La referencia al módulo JS. La da el import y la libera DisposeAsync.
+    private IJSObjectReference? modulo;
+    private string? ultimo;
+    private string codigo = "";
+
+    private string Recordado =>
+        modulo is null ? "Cargando…"
+        : ultimo is null ? "Todavía no recordás ningún tramo."
+        : $"El último que consultaste: {ultimo}.";
+
+    protected override async Task OnAfterRenderAsync(bool primeraVez)
+    {
+        if (!primeraVez) return;
+        // Recién acá hay navegador: en el prerender, la página se arma en el servidor y no hay JavaScript.
+        modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/ultimo-tramo.js");
+        ultimo = await modulo.InvokeAsync<string?>("leer", Clave);
+        StateHasChanged();
+    }
+
+    private async Task RecordarAsync()
+    {
+        if (modulo is null || string.IsNullOrWhiteSpace(codigo)) return;
+        var limpio = codigo.Trim();
+        await modulo.InvokeVoidAsync("guardar", Clave, limpio);
+        ultimo = limpio;
+        codigo = "";
+    }
+
+    private async Task OlvidarAsync()
+    {
+        if (modulo is null) return;
+        await modulo.InvokeVoidAsync("olvidar", Clave);
+        ultimo = null;
+    }
+
+    // Blazor la llama cuando la página se descarta: al navegar a otra o al cerrarse el circuito.
+    public async ValueTask DisposeAsync()
+    {
+        if (modulo is null) return;
+        try
+        {
+            await modulo.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // El circuito ya se cerró (por ejemplo, se cerró la pestaña): del otro lado no queda
+            // navegador, así que no hay nada que liberar allá.
+        }
+    }
+}

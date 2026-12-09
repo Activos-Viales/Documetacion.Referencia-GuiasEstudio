@@ -1,0 +1,48 @@
+@page "/tramos"
+@rendermode InteractiveServer
+@* La lista de tramos y la baja de uno, confirmada con el diálogo de la biblioteca. El diálogo se monta una vez y la
+   página lo llama donde ocurre el acto. Datos ILUSTRATIVOS en memoria: no hay API. *@
+
+<PageTitle>Tramos</PageTitle>
+
+<h1>Tramos</h1>
+
+<ul>
+    @foreach (var codigo in _tramos)
+    {
+        <li>
+            @codigo
+            <button type="button" class="btn btn--danger" @onclick="() => DarDeBajaAsync(codigo)">Dar de baja</button>
+        </li>
+    }
+</ul>
+
+@if (_ultimo is not null)
+{
+    <p role="status">@_ultimo</p>
+}
+
+<Dialog @ref="_dialogo" />
+
+@code {
+    private readonly List<string> _tramos = ["RN99990020", "RN99990030"];
+    private Dialog _dialogo = default!;
+    private string? _ultimo;
+
+    private async Task DarDeBajaAsync(string codigo)
+    {
+        var confirmo = await _dialogo.ConfirmAsync(new ConfirmationRequest(
+            Title: $"¿Dar de baja el tramo {codigo}?",
+            Notice: "El tramo deja de aparecer en el listado y en el mapa.",
+            ActionLabel: "Dar de baja"));
+
+        if (!confirmo)
+        {
+            _ultimo = $"Cancelado: {codigo} sigue en el listado.";
+            return;
+        }
+
+        _tramos.Remove(codigo);
+        _ultimo = $"{codigo} salió del listado de este ejemplo (sin API).";
+    }
+}

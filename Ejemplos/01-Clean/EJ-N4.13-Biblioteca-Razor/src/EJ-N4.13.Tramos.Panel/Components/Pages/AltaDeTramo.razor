@@ -1,0 +1,77 @@
+@page "/tramos/nuevo"
+@rendermode InteractiveServer
+@* El alta de un tramo en tres pasos, con el asistente de la biblioteca. Lo cargado vive en un solo
+   modelo de la página (_alta): volver un paso no lo borra. Datos ILUSTRATIVOS: no hay API. *@
+
+<PageTitle>Alta de un tramo</PageTitle>
+
+@if (_resumen is null)
+{
+    <Wizard Title="Alta de un tramo" Labels="Pasos" CurrentStep="_paso" OnStepChange="CambiarDePaso"
+            OnConfirm="ConfirmarAsync" ConfirmLabel="Dar de alta" BusyLabel="Dando de alta…" Busy="_enCurso">
+        <WizardStep Number="1">
+            <label for="codigo">Código del tramo</label>
+            <input id="codigo" @bind="_alta.Codigo" placeholder="RN99990020" />
+            @if (_error is not null)
+            {
+                <p class="error" role="alert">@_error</p>
+            }
+        </WizardStep>
+        <WizardStep Number="2">
+            <label for="inicio">Progresiva de inicio (km)</label>
+            <input id="inicio" type="number" step="0.001" @bind="_alta.ProgresivaInicio" />
+            <label for="fin">Progresiva de fin (km)</label>
+            <input id="fin" type="number" step="0.001" @bind="_alta.ProgresivaFin" />
+        </WizardStep>
+        <WizardStep Number="3">
+            <label for="superficie">Superficie</label>
+            <select id="superficie" @bind="_alta.Superficie">
+                <option value="Pavimentada">Pavimentada</option>
+                <option value="Ripio">Ripio</option>
+                <option value="Tierra">Tierra</option>
+            </select>
+        </WizardStep>
+    </Wizard>
+}
+else
+{
+    <p role="status">@_resumen</p>
+}
+
+@code {
+    private static readonly string[] Pasos = ["Código", "Progresivas", "Superficie"];
+
+    private readonly AltaEnPasos _alta = new();
+    private int _paso = 1;
+    private bool _enCurso;
+    private string? _error;
+    private string? _resumen;
+
+    private void CambiarDePaso(int pedido)
+    {
+        // Hacia atrás, siempre; hacia adelante, sólo con el paso vigente completo.
+        if (pedido > _paso && _paso == 1 && string.IsNullOrWhiteSpace(_alta.Codigo))
+        {
+            _error = "Escribí el código del tramo para seguir.";
+            return;
+        }
+        _error = null;
+        _paso = pedido;
+    }
+
+    private async Task ConfirmarAsync()
+    {
+        _enCurso = true;
+        await Task.Delay(500); // ILUSTRATIVO: aquí iría la llamada a la API.
+        _enCurso = false;
+        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaInicio} a {_alta.ProgresivaFin}, {_alta.Superficie}. Este ejemplo no llama a la API.";
+    }
+
+    private sealed class AltaEnPasos
+    {
+        public string Codigo { get; set; } = string.Empty;
+        public decimal ProgresivaInicio { get; set; }
+        public decimal ProgresivaFin { get; set; }
+        public string Superficie { get; set; } = "Pavimentada";
+    }
+}

@@ -38,6 +38,14 @@
     <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
   </ItemGroup>
 
+  <!-- Guía 1, geometría (EJ-N2.10): NetTopologySuite directo, en el Domain, para la línea del tramo. Sin versión de
+       referencia: la estable vigente en nuget.org, 2.6.0, publicada el 2025-03-12 (consultada el 2026-12-09,
+       https://www.nuget.org/packages/NetTopologySuite/2.6.0). Es también la mínima que pide Npgsql.NetTopologySuite
+       10.0.3 («NetTopologySuite >= 2.6.0»), que llega con Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite. -->
+  <ItemGroup Label="Guia 1 - geometria (nuget.org 2026-12-09)">
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+  </ItemGroup>
+
   <!-- Guía 2, pruebas: temario §5.2.1, «Versiones de las herramientas», 2026-12-08. Versión de referencia
        del laboratorio. Testcontainers.PostgreSql no está en el laboratorio: vigente 4.17.0, con su fecha.
        NUnit 5.0.0 y Mvc.Testing 11.0.0 son saltos de versión mayor: entran sólo con una corrida que los pruebe. -->
@@ -103,8 +111,32 @@
       conviven, cada una en la carpeta de sus ejemplos.
     - Python 3.13.18 y langchain-ollama 1.2.0 (§5.4.1); servidor Ollama local 0.40.11 (§5.4.1 y §5.6.1).
     Versión: SIN VERIFICAR (temario §3.1: se fijan con fuente oficial y fecha):
-    Scalar, NetTopologySuite como paquete directo, QGIS, Docker Engine y Compose, GitHub Actions.
-    Pendiente: Scalar.AspNetCore y NetTopologySuite son NuGet y entran aquí cuando tengan
-    versión con fuente oficial y fecha; hasta entonces no se fija ninguna.
+    QGIS, Docker Engine y Compose, GitHub Actions.
+    Scalar.AspNetCore y NetTopologySuite ya entraron (grupos «contrato OpenAPI» y «geometria», 2026-12-09).
   -->
+
+  <!-- Guía 1, el contrato de la API (EJ-N3.6): el documento OpenAPI nativo, su interfaz Scalar y el esquema Bearer.
+       Sin versión de referencia en el temario: la estable vigente en nuget.org de la línea 10.0 (la 11.0 es otro
+       framework), consultada el 2026-12-09:
+       - https://www.nuget.org/packages/Microsoft.AspNetCore.OpenApi/10.0.16 (publicada el 2026-12-08; la plantilla
+         webapi del SDK 10.0.403 trae la 10.0.14). Arrastra Microsoft.OpenApi 2.x;
+       - https://www.nuget.org/packages/Microsoft.AspNetCore.Authentication.JwtBearer/10.0.16 (publicada el 2026-12-08);
+       - https://www.nuget.org/packages/Scalar.AspNetCore/3.4.4 (publicada el 2026-12-08; tiene net10.0).
+       Restore y build de EJ-N3.6 con las tres, sin NU1605 ni NU1608 (su SALIDA.md, paso 1). -->
+  <ItemGroup Label="Guia 1 - contrato OpenAPI (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.4.4" />
+  </ItemGroup>
+
+  <!-- Guía 1, inyección de dependencias: IServiceCollection, para el Add… de cada capa (AddApplication, AddInfrastructure)
+       cuando la capa no trae EF Core. La misma versión que EF Core 10.0.12, que la arrastra (EF Core → Logging →
+       DependencyInjection → Abstractions, todas 10.0.12): con otra, la capa que suma EF Core subiría o chocaría.
+       Fuente: nuget.org, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12
+       (publicada el 2026-09-08; consultada el 2026-12-09; la vigente es 11.0.1, del 2026-12-08, salto de versión mayor,
+       y la última de la línea 10.0 es 10.0.16). -->
+  <ItemGroup Label="Guia 1 - inyeccion de dependencias (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+  </ItemGroup>
+
 </Project>

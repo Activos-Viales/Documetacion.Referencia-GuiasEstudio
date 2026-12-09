@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Un solo proyecto de consola, con una carpeta por capa (Domain, Application, Infrastructure): el contraste
+    necesita ver juntas las tres formas del alta, no la solución entera de la cadena.
+    EF Core y su proveedor de PostgreSQL. El DAO escribe sobre Npgsql, el controlador ADO.NET que el proveedor
+    de EF trae consigo: no hace falta otro paquete. Las versiones salen del Directory.Packages.props de la raíz.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Base\*.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Contraste</RootNamespace>
+    <AssemblyName>Contraste</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

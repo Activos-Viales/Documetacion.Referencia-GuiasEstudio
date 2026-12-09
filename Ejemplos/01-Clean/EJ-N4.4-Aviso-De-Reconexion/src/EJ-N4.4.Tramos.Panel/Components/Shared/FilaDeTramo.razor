@@ -1,0 +1,22 @@
+@* Un componente: recibe un tramo por parámetro y avisa por evento cuando la persona pide quitarlo.
+   No tiene @page, así que no tiene ruta: sólo existe dentro de otro componente. *@
+
+<tr>
+    <td>@(Tramo.Codigo ?? "(sin código)")</td>
+    <td>@Tramo.Superficie</td>
+    <td>@Tramo.ProgresivaOrigenKm</td>
+    <td>@Tramo.ProgresivaDestinoKm</td>
+    <td><button type="button" class="quitar" @onclick="AvisarQuitar">Quitar</button></td>
+</tr>
+
+@code {
+    /// <summary>El dato entra por parámetro: lo pone el componente que contiene a la fila.</summary>
+    [Parameter, EditorRequired]
+    public TramoResponse Tramo { get; set; } = default!;
+
+    /// <summary>El evento sale hacia el que contiene a la fila. La fila no quita nada: avisa.</summary>
+    [Parameter]
+    public EventCallback<Guid> AlQuitar { get; set; }
+
+    private Task AvisarQuitar() => AlQuitar.InvokeAsync(Tramo.Id);
+}

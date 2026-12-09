@@ -1,4 +1,4 @@
-# Finales de línea del repo de guías (etapa 0; PLAN §5.4, ART T-N6.3.2).
+# Finales de línea del repo de guías.
 # Regla general: Git detecta el texto, lo guarda con LF y lo entrega con el final
 # de línea nativo de cada sistema (CRLF en Windows, LF en Linux y macOS).
 * text=auto

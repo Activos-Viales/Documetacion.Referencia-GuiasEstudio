@@ -1,0 +1,66 @@
+@page "/"
+@rendermode InteractiveServer
+@* La captura de un bacheo en tres pasos, con el mismo asistente y el mismo diálogo que el panel.
+   Datos ILUSTRATIVOS: no hay API. *@
+
+<PageTitle>Captura de bacheos</PageTitle>
+
+<h1>Captura de bacheos</h1>
+
+@if (_resumen is null)
+{
+    <Wizard Title="Bacheo nuevo" Labels="Pasos" CurrentStep="_paso" OnStepChange="p => _paso = p"
+            OnConfirm="Guardar" ConfirmLabel="Guardar el bacheo">
+        <WizardStep Number="1">
+            <label for="tramo">Tramo</label>
+            <input id="tramo" @bind="_bacheo.Tramo" placeholder="RN99990020" />
+        </WizardStep>
+        <WizardStep Number="2">
+            <label for="progresiva">Progresiva (km)</label>
+            <input id="progresiva" type="number" step="0.001" @bind="_bacheo.Progresiva" />
+        </WizardStep>
+        <WizardStep Number="3">
+            <label for="area">Área (m²)</label>
+            <input id="area" type="number" step="0.1" @bind="_bacheo.Area" />
+        </WizardStep>
+    </Wizard>
+
+    <button type="button" class="btn btn--secundario" @onclick="DescartarAsync">Descartar lo cargado</button>
+}
+else
+{
+    <p role="status">@_resumen</p>
+}
+
+<Dialog @ref="_dialogo" />
+
+@code {
+    private static readonly string[] Pasos = ["Tramo", "Ubicación", "Medida"];
+
+    private Bacheo _bacheo = new();
+    private int _paso = 1;
+    private string? _resumen;
+    private Dialog _dialogo = default!;
+
+    private void Guardar() =>
+        _resumen = $"Bacheo listo para enviar: {_bacheo.Tramo}, km {_bacheo.Progresiva}, {_bacheo.Area} m². Este ejemplo no llama a la API.";
+
+    private async Task DescartarAsync()
+    {
+        if (await _dialogo.ConfirmAsync(new ConfirmationRequest(
+                Title: "¿Descartar el bacheo cargado?",
+                Notice: "Se borra lo cargado en los tres pasos; no queda guardado en ningún lado.",
+                ActionLabel: "Descartar")))
+        {
+            _bacheo = new();
+            _paso = 1;
+        }
+    }
+
+    private sealed class Bacheo
+    {
+        public string Tramo { get; set; } = string.Empty;
+        public decimal Progresiva { get; set; }
+        public decimal Area { get; set; }
+    }
+}

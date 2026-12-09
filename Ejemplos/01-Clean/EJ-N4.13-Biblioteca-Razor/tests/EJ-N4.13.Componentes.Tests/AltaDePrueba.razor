@@ -1,0 +1,28 @@
+@* Una página mínima que usa el asistente como lo usaría una aplicación: el dato cargado vive en
+   la página (Dato), no en el paso. *@
+
+<Wizard Title="Alta de prueba" Labels="Pasos" CurrentStep="Paso" OnStepChange="p => Paso = p"
+        OnConfirm="() => Confirmaciones++" Busy="EnCurso">
+    <WizardStep Number="1">
+        <input id="dato" @bind="Dato" />
+    </WizardStep>
+    <WizardStep Number="2">
+        <p id="segundo">Segundo paso</p>
+    </WizardStep>
+</Wizard>
+
+@code {
+    private static readonly string[] Pasos = ["Uno", "Dos"];
+
+    [Parameter] public int PasoInicial { get; set; } = 1;
+
+    [Parameter] public bool EnCurso { get; set; }
+
+    public int Paso { get; set; }
+
+    public string Dato { get; set; } = string.Empty;
+
+    public int Confirmaciones { get; set; }
+
+    protected override void OnInitialized() => Paso = PasoInicial;
+}

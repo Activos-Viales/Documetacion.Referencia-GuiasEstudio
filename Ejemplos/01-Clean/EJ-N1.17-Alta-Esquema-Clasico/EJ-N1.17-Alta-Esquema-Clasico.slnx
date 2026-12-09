@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N1.17.AltaDeTramo/EJ-N1.17.AltaDeTramo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N1.17.AltaDeTramo.Tests/EJ-N1.17.AltaDeTramo.Tests.csproj" />
+  </Folder>
+</Solution>

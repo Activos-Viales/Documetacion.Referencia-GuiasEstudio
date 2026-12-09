@@ -1,0 +1,23 @@
+@page
+@model AltaDeTramo.Pages.Tramos.IndexModel
+@{
+    ViewData["Title"] = "Tramos";
+}
+<h1>Tramos</h1>
+<a asp-page="Alta">Nuevo tramo</a>
+<table>
+    <thead>
+        <tr>
+            <th>Código</th><th>Superficie</th><th>Origen (km)</th><th>Destino (km)</th><th>Cargado por</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model.Tramos)
+        {
+            <tr>
+                <td>@t.Codigo</td><td>@t.Superficie</td><td>@t.ProgresivaOrigenKm</td>
+                <td>@t.ProgresivaDestinoKm</td><td>@t.CargadoPor</td>
+            </tr>
+        }
+    </tbody>
+</table>

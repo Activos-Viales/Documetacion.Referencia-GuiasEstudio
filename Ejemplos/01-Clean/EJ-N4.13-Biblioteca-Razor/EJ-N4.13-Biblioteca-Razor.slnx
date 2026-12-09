@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N4.13.Componentes/EJ-N4.13.Componentes.csproj" />
+    <Project Path="src/EJ-N4.13.Tramos.Captura/EJ-N4.13.Tramos.Captura.csproj" />
+    <Project Path="src/EJ-N4.13.Tramos.Contracts/EJ-N4.13.Tramos.Contracts.csproj" />
+    <Project Path="src/EJ-N4.13.Tramos.Panel/EJ-N4.13.Tramos.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N4.13.Componentes.Tests/EJ-N4.13.Componentes.Tests.csproj" />
+  </Folder>
+</Solution>

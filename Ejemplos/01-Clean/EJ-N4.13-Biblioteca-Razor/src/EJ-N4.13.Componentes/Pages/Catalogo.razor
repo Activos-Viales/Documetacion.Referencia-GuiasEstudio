@@ -1,0 +1,26 @@
+@page "/componentes"
+@* El catálogo de la biblioteca: qué componente hay y cuándo se usa cada uno. Es una página de la
+   biblioteca, así que la aplicación que la quiera mostrar tiene que sumar este ensamblado a su
+   enrutador y a sus endpoints (AdditionalAssemblies). *@
+
+<PageTitle>Componentes compartidos</PageTitle>
+
+<h1>Componentes compartidos</h1>
+
+<table class="catalogo">
+    <thead>
+        <tr><th>Componente</th><th>Cuándo usarlo</th><th>Cuándo no</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Dialog</code> con <code>ConfirmAsync</code></td>
+            <td>Antes de un acto que no se deshace: el título nombra lo que se pierde y el botón dice el verbo.</td>
+            <td>Para un acto que se deshace en un clic, ni para avisar algo que no pide decisión.</td>
+        </tr>
+        <tr>
+            <td><code>Wizard</code> y <code>WizardStep</code></td>
+            <td>Para un acto divisible, cuando cada paso necesita lo cargado en los anteriores.</td>
+            <td>Para un formulario corto que entra en una pantalla.</td>
+        </tr>
+    </tbody>
+</table>

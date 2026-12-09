@@ -1,0 +1,53 @@
+@page "/tramos"
+@rendermode InteractiveServer
+@inject TramosEnMemoria Almacen
+
+@* Una página: un componente con @page, es decir, con ruta propia.
+   @rendermode InteractiveServer: el C# de esta página corre en el servidor, y el navegador le
+   manda los clics por una conexión que queda abierta, el circuito. Sin esta línea, la página
+   se pinta una vez en el servidor y no abre circuito. *@
+
+<PageTitle>Tramos</PageTitle>
+
+<h1>Tramos</h1>
+
+<p id="resumen">Hay @Almacen.Todos.Count tramos. @_ultimoCambio</p>
+
+<button type="button" id="sumar" @onclick="SumarUnTramo">Sumar un tramo de prueba</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Superficie</th>
+            <th>Desde (km)</th>
+            <th>Hasta (km)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tramo in Almacen.Todos)
+        {
+            <FilaDeTramo @key="tramo.Id" Tramo="tramo" AlQuitar="QuitarTramo" />
+        }
+    </tbody>
+</table>
+
+@code {
+    private string _ultimoCambio = "Todavía no cambió nada.";
+
+    private void SumarUnTramo()
+    {
+        var tramo = Almacen.SumarDePrueba();
+        _ultimoCambio = $"Se sumó {tramo.Codigo}.";
+    }
+
+    private void QuitarTramo(Guid id)
+    {
+        var codigo = Almacen.Todos.FirstOrDefault(t => t.Id == id)?.Codigo;
+        if (Almacen.Quitar(id))
+        {
+            _ultimoCambio = $"Se quitó {codigo}.";
+        }
+    }
+}

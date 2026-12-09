@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N4.2.Tramos.Contracts/EJ-N4.2.Tramos.Contracts.csproj" />
+    <Project Path="src/EJ-N4.2.Tramos.Panel/EJ-N4.2.Tramos.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N4.2.Tramos.Panel.Tests/EJ-N4.2.Tramos.Panel.Tests.csproj" />
+  </Folder>
+</Solution>
