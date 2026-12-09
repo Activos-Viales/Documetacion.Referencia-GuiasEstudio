@@ -173,6 +173,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 1. `Laminas/26-LC-00-mapa-simple-1-a-4.png` y `Laminas/27-LC-00-mapa-simple-5-a-8.png`, el camino tradicional: el mapa-simple de la guía 3, en dos mitades.
 2. `Laminas/28-LG-05E-arbol-del-proyecto.png`, el SDD estándar, con Spec Kit: lo que queda en el repositorio por cada funcionalidad.
 3. `Laminas/29-LG-05-mapa-en-dos-niveles.png`, la variante: el mapa en dos niveles. Va con la frase de la variante.
+4. La lámina del CDD, la tercera de la serie. No está en esta carpeta: la abre quien expone desde su repositorio del CDD. Cada paso trae una nota «Frente a SDD» que sirve para comparar.
 
 **Qué decir:**
 - Hay dos caminos para construir el mismo sistema. Los dos llegan a la misma arquitectura de la guía 1.
@@ -182,7 +183,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - En SDD, cada persona trabaja con su agente, una funcionalidad por vez. La especificación sirve para diseñar y también para probar.
 - Lo que no cambia entre los dos: el esqueleto, el entorno, el contrato de la API, la definición de terminado y los datos de prueba.
 - Lo que cambia es el camino: en uno, la historia se parte en tareas; en el otro, la historia se vuelve una especificación.
-- Del lado de SDD hay una serie, para comparar. La primera es el SDD estándar, con Spec Kit, la que acaban de ver. La segunda es una variante: el mismo descenso del producto, pero cada porción se ejecuta con SDD. Hay una tercera planificada, la del CDD, que todavía no está.
+- Del lado de SDD hay una serie, para comparar. La primera es el SDD estándar, con Spec Kit, la que acaban de ver. La segunda es una variante: el mismo descenso del producto, pero cada porción se ejecuta con SDD. La tercera es otra variante, el CDD: está armada con el mismo molde, y en cada paso dice qué cambia frente a la anterior. Pónganlas lado a lado: lo que se repite en las tres es el corazón de SDD.
 - Cómo se reparte el SDD entre varias personas todavía no lo tenemos escrito: va a ser una guía aparte.
 
 ---
