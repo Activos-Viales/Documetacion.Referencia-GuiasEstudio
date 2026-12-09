@@ -1,33 +1,46 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Infrastructure de ID-1 en I3. De EJ-N4.20: el contexto, las configuraciones, las migraciones (las mismas que
-    EJ-N4.11: las dos parten de EJ-N3.16), la unidad de trabajo y las consultas del tramo. De EJ-N4.11: el registro de
-    los servicios (que ya suma los del bacheo) y la consulta del bacheo.
-    Propio de ID-1: los dos repositorios, porque implementan los puertos que juntan las dos porciones.
+    Infrastructure de ID-1. De EJ-N4.20: el contexto, las configuraciones, las migraciones Inicial y Bacheos (las
+    mismas que EJ-N4.11 y EJ-N3.15: las tres parten de EJ-N3.16), la unidad de trabajo y las consultas del tramo. De
+    EJ-N4.11: la consulta del bacheo.
+    Desde I4 (la porción C), de EJ-N3.15: la configuración del tramo con sus cuatro columnas de trazabilidad (es la de
+    EJ-N4.20 más esas columnas), las columnas y SinAutor, la migración Trazabilidad (columnas del tramo, roles de las
+    dos vías, permisos sin DELETE y el disparador de la fecha y del autor) y las cuentas (CuentasDbContext, en su
+    esquema, con su migración).
+    Propio de ID-1: los dos repositorios (implementan los puertos que juntan las dos porciones); el registro de los
+    servicios (junta el de EJ-N4.11 y el de EJ-N3.15); el interceptor del autor, que es el de EJ-N3.15 extendido al
+    bacheo; las cuatro columnas del bacheo y su migración, TrazabilidadDelBacheo (generada con dotnet ef, más el
+    disparador escrito a mano); la instantánea del modelo, que dotnet ef reescribe al generar; y la consulta de la
+    trazabilidad.
   -->
   <PropertyGroup>
     <A>$(EJ420)src/EJ-N4.20.Tramos.Infrastructure/</A>
     <B>$(EJ411)src/EJ-N4.11.Tramos.Infrastructure/</B>
+    <C>$(EJ315)src/EJ-N3.15.Tramos.Infrastructure/</C>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="$(A)**/*.cs"
-             Exclude="$(A)bin/**;$(A)obj/**;$(A)DependencyInjection.cs;$(A)Persistence/Repositories/TramoRepository.cs"
+             Exclude="$(A)bin/**;$(A)obj/**;$(A)DependencyInjection.cs;$(A)Persistence/Repositories/TramoRepository.cs;$(A)Persistence/Configurations/TramoConfiguration.cs;$(A)Persistence/Migrations/TramosDbContextModelSnapshot.cs"
              Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Include="$(B)DependencyInjection.cs;$(B)Persistence/Consultas/ConsultaDeBacheos.cs"
-             Link="EJ-N4.11/%(Filename)%(Extension)" />
+    <Compile Include="$(B)Persistence/Consultas/ConsultaDeBacheos.cs" Link="EJ-N4.11/%(Filename)%(Extension)" />
+    <Compile Include="$(C)Persistence/Configurations/TramoConfiguration.cs;$(C)Persistence/Trazabilidad/ColumnasDeTrazabilidad.cs;$(C)Persistence/Trazabilidad/SinAutor.cs;$(C)Persistence/Migrations/20261209113244_Trazabilidad.cs;$(C)Persistence/Migrations/20261209113244_Trazabilidad.Designer.cs"
+             Link="EJ-N3.15/%(Filename)%(Extension)" />
+    <Compile Include="$(C)Persistence/Cuentas/**/*.cs" Link="EJ-N3.15/Cuentas/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ID-1.Tramos.Application\ID-1.Tramos.Application.csproj" />
   </ItemGroup>
 
-  <!-- Los mismos paquetes que EJ-N4.20; las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <!-- Los paquetes de EJ-N4.20 más el almacén de cuentas de EJ-N3.15; las versiones salen del Directory.Packages.props
+       de la raíz del repo. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
   </ItemGroup>
 
   <PropertyGroup>

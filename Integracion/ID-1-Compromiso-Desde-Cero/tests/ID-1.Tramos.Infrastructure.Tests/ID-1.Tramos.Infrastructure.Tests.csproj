@@ -19,7 +19,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**" Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Desde I4 salen las de EJ-N4.20 que escriben en la base sin autor (ConBase/ y SeguimientoConBaseTests: son de
+         antes de la porción C, y la base ya no deja escribir sin autor) y las que cuentan dos migraciones (Migracion/).
+         Las reemplaza, sin base, MigracionesDeI4Tests (propia). La escritura contra la base, con autor y con la cuenta
+         de la aplicación, es de ID-1.Tramos.PostGIS.Tests (EJ-N5.8). -->
+    <Compile Include="$(A)**/*.cs"
+             Exclude="$(A)bin/**;$(A)obj/**;$(A)ConBase/**;$(A)Migracion/**;$(A)Seguimiento/SeguimientoConBaseTests.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->

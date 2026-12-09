@@ -117,3 +117,134 @@ BEGIN
 END $EF$;
 COMMIT;
 
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    ALTER TABLE "Tramos" ADD "AutorDeLaModificacion" character varying(100) NOT NULL DEFAULT '';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    ALTER TABLE "Tramos" ADD "AutorDelAlta" character varying(100) NOT NULL DEFAULT '';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    ALTER TABLE "Tramos" ADD "FechaDeAlta" timestamp with time zone NOT NULL DEFAULT (now());
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    ALTER TABLE "Tramos" ADD "FechaDeModificacion" timestamp with time zone NOT NULL DEFAULT (now());
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    ALTER TABLE "Tramos" ALTER COLUMN "AutorDelAlta" DROP DEFAULT,
+                         ALTER COLUMN "AutorDeLaModificacion" DROP DEFAULT;
+
+    DO $$
+    BEGIN
+      IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tramos_aplicacion') THEN
+        CREATE ROLE tramos_aplicacion NOLOGIN;
+      END IF;
+      IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tramos_qgis') THEN
+        CREATE ROLE tramos_qgis NOLOGIN;
+      END IF;
+    END $$;
+
+    GRANT SELECT ON "Zonas", "Rutas" TO tramos_aplicacion, tramos_qgis;
+    GRANT SELECT, INSERT, UPDATE ON "Tramos" TO tramos_aplicacion, tramos_qgis;
+    GRANT SELECT, INSERT, UPDATE ON "Bacheos" TO tramos_aplicacion;
+
+    CREATE FUNCTION tramos_trazabilidad() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+      IF TG_OP = 'INSERT' THEN
+        NEW."FechaDeAlta" := now();
+      ELSE
+        NEW."FechaDeAlta" := OLD."FechaDeAlta";
+        NEW."AutorDelAlta" := OLD."AutorDelAlta";
+      END IF;
+      NEW."FechaDeModificacion" := now();
+      IF NOT pg_has_role(session_user, 'tramos_aplicacion', 'MEMBER') THEN
+        IF TG_OP = 'INSERT' THEN
+          NEW."AutorDelAlta" := session_user;
+        END IF;
+        NEW."AutorDeLaModificacion" := session_user;
+      END IF;
+      RETURN NEW;
+    END $$;
+
+    CREATE TRIGGER "TR_Tramos_Trazabilidad" BEFORE INSERT OR UPDATE ON "Tramos"
+      FOR EACH ROW EXECUTE FUNCTION tramos_trazabilidad();
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209113244_Trazabilidad') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261209113244_Trazabilidad', '10.0.12');
+    END IF;
+END $EF$;
+COMMIT;
+
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    ALTER TABLE "Bacheos" ADD "AutorDeLaModificacion" character varying(100) NOT NULL DEFAULT '';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    ALTER TABLE "Bacheos" ADD "AutorDelAlta" character varying(100) NOT NULL DEFAULT '';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    ALTER TABLE "Bacheos" ADD "FechaDeAlta" timestamp with time zone NOT NULL DEFAULT (now());
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    ALTER TABLE "Bacheos" ADD "FechaDeModificacion" timestamp with time zone NOT NULL DEFAULT (now());
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    ALTER TABLE "Bacheos" ALTER COLUMN "AutorDelAlta" DROP DEFAULT,
+                          ALTER COLUMN "AutorDeLaModificacion" DROP DEFAULT;
+    CREATE TRIGGER "TR_Bacheos_Trazabilidad" BEFORE INSERT OR UPDATE ON "Bacheos"
+      FOR EACH ROW EXECUTE FUNCTION tramos_trazabilidad();
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209224918_TrazabilidadDelBacheo') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261209224918_TrazabilidadDelBacheo', '10.0.12');
+    END IF;
+END $EF$;
+COMMIT;
+

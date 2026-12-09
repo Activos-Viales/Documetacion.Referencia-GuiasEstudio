@@ -20,6 +20,9 @@ RUN dotnet publish ${ID1}/src/ID-1.Tramos.WebAPI/ID-1.Tramos.WebAPI.csproj -c Re
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.14
 WORKDIR /app
 COPY --from=build /app .
+# Desde I4: la carpeta del anillo de claves de la sesión, del usuario «app». Un volumen nombrado que se monta aquí
+# vacío toma el dueño de esta carpeta, y así la API y el panel pueden escribir y leer las claves sin ser root.
+RUN mkdir /claves && chown $APP_UID /claves
 # El usuario sin privilegios «app» que traen las imágenes de .NET.
 USER $APP_UID
 EXPOSE 8080

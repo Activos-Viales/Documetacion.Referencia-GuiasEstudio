@@ -13,3 +13,8 @@
 !Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/
 **/bin/
 **/obj/
+# Desde I4: los contratos de la sesión (EJ-N3.15) y el panel con sesión (EJ-N4.12).
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/src/EJ-N4.12.Tramos.Panel/
+**/bin/
+**/obj/

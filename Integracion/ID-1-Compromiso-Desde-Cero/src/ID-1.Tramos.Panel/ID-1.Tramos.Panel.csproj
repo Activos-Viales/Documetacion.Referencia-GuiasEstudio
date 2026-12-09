@@ -8,10 +8,15 @@
     Propio de ID-1: Program.cs y los _Imports y App.razor, que juntan las dos porciones; la hoja bacheo.css, con los
     bloques del formulario que EJ-N4.11 suma a su panel.css; la lista de bacheos con su enlace al detalle; y el detalle
     con la modificación (HC-6).
+    Desde I4, de EJ-N4.12 (el panel de EJ-N3.11 con los estados de la sesión): el ingreso y la salida (la página, su
+    marco y los dos endpoints que pasan la cookie de la API al navegador), el reenvío de la cookie en cada pedido a la
+    API, los estados «ir a ingresar» y «sin permiso», y el enrutador que mira la sesión (Routes.razor). Propio:
+    Program.cs, que suma la sesión a los tres clientes de I3, y _Imports.
   -->
   <PropertyGroup>
     <A>$(EJ420)src/EJ-N4.20.Tramos.Panel/</A>
     <B>$(EJ411)src/EJ-N4.11.Tramos.Panel/</B>
+    <C>$(EJ412)src/EJ-N4.12.Tramos.Panel/</C>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,7 +25,7 @@
              Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- De EJ-N4.20: los componentes, menos los tres que ID-1 junta (App, _Imports) o reemplaza (la lista de bacheos). -->
     <Content Include="$(A)Components/**/*.razor;$(A)Components/**/*.razor.css"
-             Exclude="$(A)Components/App.razor;$(A)Components/_Imports.razor;$(A)Components/Pages/ListaDeBacheos.razor"
+             Exclude="$(A)Components/App.razor;$(A)Components/_Imports.razor;$(A)Components/Pages/ListaDeBacheos.razor;$(A)Components/Routes.razor"
              Link="Components/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- El módulo JS del aviso de reconexión va como un archivo más de wwwroot, en la misma dirección que tendría al lado
          de su componente (Components/Layout/ReconnectModal.razor.js, la que pide ReconnectModal.razor). Al lado del
@@ -36,6 +41,13 @@
     <Compile Include="$(B)Api/ClienteDeBacheos.cs" Link="Api/ClienteDeBacheos.cs" />
     <Content Include="$(B)Components/Pages/AltaDeBacheo.razor" Link="Components/Pages/AltaDeBacheo.razor" />
     <Content Include="$(B)Components/Formularios/FormularioDeBacheo.razor" Link="Components/Formularios/FormularioDeBacheo.razor" />
+
+    <!-- De EJ-N4.12, la sesión: el ingreso, la salida, el reenvío de la cookie y los estados sin sesión y sin permiso. -->
+    <Compile Include="$(C)Cuentas/*.cs" Link="Cuentas/%(Filename)%(Extension)" />
+    <Content Include="$(C)Components/Routes.razor" Link="Components/Routes.razor" />
+    <Content Include="$(C)Components/Pages/Ingreso.razor;$(C)Components/Pages/SinPermisoPagina.razor" Link="Components/Pages/%(Filename)%(Extension)" />
+    <Content Include="$(C)Components/Layout/IngresoLayout.razor" Link="Components/Layout/IngresoLayout.razor" />
+    <Content Include="$(C)Components/Estados/*.razor" Link="Components/Estados/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

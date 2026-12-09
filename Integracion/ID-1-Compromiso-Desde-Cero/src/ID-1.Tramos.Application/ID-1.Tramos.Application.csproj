@@ -4,10 +4,13 @@
     Application de ID-1 en I3: los casos de uso del tramo (EJ-N4.20: alta, consulta, lista, modificación y baja) y el
     alta del bacheo con su consulta (EJ-N4.11), desde su carpeta y sin copiarlos.
     Propio de ID-1: la modificación del bacheo (HC-6), en ModificacionDeBacheo/.
+    Desde I4: el puerto IAutorActual de EJ-N3.15 (quién escribe, sin saber de HTTP) y, propio, la consulta de la
+    trazabilidad del tramo y del bacheo (Lectura/IConsultaDeTrazabilidad.cs).
   -->
   <PropertyGroup>
     <A>$(EJ420)src/EJ-N4.20.Tramos.Application/</A>
     <B>$(EJ411)src/EJ-N4.11.Tramos.Application/</B>
+    <C>$(EJ315)src/EJ-N3.15.Tramos.Application/</C>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,6 +18,7 @@
              Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="$(B)AltaDeBacheo/*.cs;$(B)Lectura/BacheoDto.cs;$(B)Lectura/IConsultaDeBacheos.cs"
              Link="EJ-N4.11/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(C)IAutorActual.cs" Link="EJ-N3.15/IAutorActual.cs" />
   </ItemGroup>
 
   <ItemGroup>

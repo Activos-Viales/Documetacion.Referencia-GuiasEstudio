@@ -20,6 +20,11 @@
 !Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/
 !Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Infrastructure/
 !Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/
+# Desde I4, de EJ-N3.15: el ingreso, los niveles y el autor (Contracts, Application, Infrastructure y WebAPI).
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.WebAPI/
 # Lo compilado en la máquina de quien construye no entra: se compila adentro.
 **/bin/
 **/obj/

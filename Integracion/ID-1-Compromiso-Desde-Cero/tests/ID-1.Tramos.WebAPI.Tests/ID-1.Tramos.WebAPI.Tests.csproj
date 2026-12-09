@@ -16,11 +16,22 @@
   <PropertyGroup>
     <A>$(EJ420)tests/EJ-N4.20.Tramos.WebAPI.Tests/</A>
     <B>$(EJ411)tests/EJ-N4.11.Tramos.WebAPI.Tests/</B>
+    <C>$(EJ315)tests/EJ-N3.15.Tramos.WebAPI.Tests/</C>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- La API del tramo (EJ-N4.20) y el alta del bacheo por la API (EJ-N4.11), por su ruta; propia, la modificación. -->
-    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**" Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Desde I4, todas con sesión: la base de las pruebas de la API (ApiConBase) es propia. Es la de EJ-N3.15 (siembra
+         con su propio autor, cuentas de nivel 1 y 2, el cliente con la sesión de carga) más lo que pedían las de
+         EJ-N4.20 (AgregarBacheoAsync). La SuperficieTests de EJ-N4.20 sale: la de EJ-N3.15 es la misma con sesión. -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)Api/ApiConBase.cs;$(A)SuperficieTests.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- De EJ-N3.15, la porción C: el ingreso, la matriz del alta del tramo, el autor sin suplantación, el primer
+         administrador, el adaptador del autor, el seguro por defecto y el documento con la cookie. -->
+    <Compile Include="$(C)Api/IngresoTests.cs;$(C)Api/MatrizNivelPorOperacionTests.cs;$(C)Api/AutorSinSuplantacionTests.cs;$(C)Api/PrimerAdministradorTests.cs"
+             Link="EJ-N3.15/Api/%(Filename)%(Extension)" />
+    <Compile Include="$(C)AutorDeLaSesionTests.cs;$(C)SeguroPorDefectoTests.cs;$(C)DocumentoDeLaSesionTests.cs;$(C)SuperficieTests.cs"
+             Link="EJ-N3.15/%(Filename)%(Extension)" />
     <Compile Include="$(B)Api/AltaDeBacheoTests.cs" Link="EJ-N4.11/Api/AltaDeBacheoTests.cs" />
   </ItemGroup>
 

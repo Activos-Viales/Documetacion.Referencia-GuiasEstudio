@@ -1,5 +1,5 @@
 <Solution>
-  <!-- La solución de ID-1. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
+  <!-- La solución de ID-1. Desde I4 suma la porción C (EJ-N3.15 y EJ-N4.12), también por su ruta. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
        sin copiarlos: el tramo de EJ-N4.20 y el bacheo de EJ-N4.11 (ver Directory.Build.props y cada .csproj). -->
   <Folder Name="/src/">
     <Project Path="src/ID-1.Tramos.Domain/ID-1.Tramos.Domain.csproj" />
@@ -17,6 +17,8 @@
     <Project Path="tests/ID-1.Tramos.Infrastructure.Tests/ID-1.Tramos.Infrastructure.Tests.csproj" />
     <Project Path="tests/ID-1.Tramos.WebAPI.Tests/ID-1.Tramos.WebAPI.Tests.csproj" />
     <Project Path="tests/ID-1.Tramos.Panel.Tests/ID-1.Tramos.Panel.Tests.csproj" />
+    <!-- Desde I4: las escrituras con la cuenta de la aplicación, contra la base del sistema (EJ-N5.8). -->
+    <Project Path="tests/ID-1.Tramos.PostGIS.Tests/ID-1.Tramos.PostGIS.Tests.csproj" />
   </Folder>
   <!-- Lo que no es .NET entra como archivo de la solución. -->
   <Folder Name="/sistema/">
@@ -32,6 +34,9 @@
     <File Path="pruebas/integracion.yaml" />
     <File Path="pruebas/integracion.sh" />
     <File Path="pruebas/probar.sh" />
-    <File Path="SALIDA-I3.md" />
+    <File Path="db/50-datos.sh" />
+    <File Path="db/cuentas.sql" />
+    <File Path="pruebas/cuentas-de-prueba.yaml" />
+    <File Path="SALIDA-I4.md" />
   </Folder>
 </Solution>

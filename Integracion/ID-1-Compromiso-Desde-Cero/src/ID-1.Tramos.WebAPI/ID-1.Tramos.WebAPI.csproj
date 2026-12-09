@@ -4,13 +4,19 @@
     La WebAPI de ID-1 en I3. De EJ-N4.20: el controlador del tramo (alta, consulta, lista, modificación y baja) y la
     configuración. Propio de ID-1: Program.cs, que registra los casos de uso de las dos porciones, y el controlador del
     bacheo, que es el de EJ-N4.11 (alta y consulta) más la modificación (HC-6).
+    Desde I4, de EJ-N3.15: el ingreso (CuentasController), el autor de la sesión, las cuentas del primer arranque y
+    de ejemplo, y el documento OpenAPI con la cookie. Propio: la matriz nivel × operación como convención
+    (Cuentas/PoliticasDeLaMatriz.cs) y la lectura de la trazabilidad (Controllers/TrazabilidadController.cs).
   -->
   <PropertyGroup>
     <A>$(EJ420)src/EJ-N4.20.Tramos.WebAPI/</A>
+    <C>$(EJ315)src/EJ-N3.15.Tramos.WebAPI/</C>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="$(A)Controllers/TramosController.cs" Link="EJ-N4.20/Controllers/TramosController.cs" />
+    <Compile Include="$(C)Controllers/CuentasController.cs" Link="EJ-N3.15/Controllers/CuentasController.cs" />
+    <Compile Include="$(C)Cuentas/*.cs;$(C)OpenApi/*.cs" Link="EJ-N3.15/%(RecursiveDir)%(Filename)%(Extension)" />
     <Content Include="$(A)appsettings.json;$(A)appsettings.Development.json" Link="%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
@@ -24,6 +30,7 @@
   <!-- Design lo pide dotnet ef en el proyecto de inicio, como en EJ-N4.20. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 
   <PropertyGroup>

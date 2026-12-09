@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Propio de ID-1 (I4; U-N5.4, EJ-N5.8): las escrituras del compromiso contra la base del sistema (el servicio «db»
+    del compose), con la cuenta con que escribe la API, tramos_app, y no con la de administración. Es la forma de
+    EJ-N5.8 aplicada a ID-1, ahora con el bacheo, que EJ-N5.8 no podía probar. No se compila EJ-N5.8 por su ruta:
+    su base siembra sólo zonas y rutas, y sus pruebas dan de alta los tramos que la base de ID-1 ya trae
+    (RN99990020 y RN99990030); éstas usan la ruta RH0001, que el conjunto de ejemplo deja sin tramos.
+    La cuenta de la app no borra: lo que escriben queda en la base, y cada corrida empieza con el volumen vacío.
+    Categoría «CuentaDeLaApp»; variable propia, ConnectionStrings__TramosCuentaDeLaApp. Sin ella, quedan ignoradas.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.PostGIS.Tests</RootNamespace>
+    <AssemblyName>Tramos.PostGIS.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ID-1.Tramos.Infrastructure\ID-1.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -12,5 +12,9 @@
     <EJ420>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/</EJ420>
     <!-- La porción B: el alta del bacheo (HC-5), con el catálogo de EJ-N2.9 y las reglas de EJ-N2.14. -->
     <EJ411>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/</EJ411>
+    <!-- Desde I4, la porción C: el ingreso con la cookie, los niveles como políticas y el autor de la sesión
+         (EJ-N3.9 → EJ-N3.11 → EJ-N3.15, el último paso de esa cadena), y el panel con sesión de EJ-N4.12. -->
+    <EJ315>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/</EJ315>
+    <EJ412>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/</EJ412>
   </PropertyGroup>
 </Project>
