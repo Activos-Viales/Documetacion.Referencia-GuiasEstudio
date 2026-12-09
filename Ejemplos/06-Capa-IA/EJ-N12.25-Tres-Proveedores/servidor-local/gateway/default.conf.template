@@ -1,0 +1,37 @@
+# Gateway del ecosistema de IA local (nginx).
+# La imagen de nginx reemplaza ${TIEMPO_DE_LECTURA} al arrancar, con el valor del compose.
+# Las variables de nginx ($status, $request_time...) quedan como están.
+
+log_format ia '$time_local "$request" $status $body_bytes_sent '
+              'pedido=$request_time s motor=$upstream_response_time s tope=${TIEMPO_DE_LECTURA}';
+
+map $http_upgrade $conexion {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 80;
+    access_log /var/log/nginx/access.log ia;
+
+    client_max_body_size 50m;
+    proxy_http_version 1.1;
+    proxy_read_timeout ${TIEMPO_DE_LECTURA};   # cuánto espera al motor sin recibir nada
+    proxy_send_timeout ${TIEMPO_DE_LECTURA};
+    proxy_buffering off;                       # el stream llega token a token
+
+    # La API del motor: la nativa (/api) y la compatible con OpenAI (/v1).
+    location /api/ { proxy_pass http://motor:11434; }
+    location /v1/  { proxy_pass http://motor:11434; }
+
+    # La interfaz web, si la levantaste con el perfil «web».
+    # El nombre se resuelve en cada pedido: sin la interfaz, nginx arranca igual y responde 502.
+    location / {
+        resolver 127.0.0.11 valid=30s;
+        set $web http://interfaz-web:8080;
+        proxy_pass $web;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $conexion;
+    }
+}
