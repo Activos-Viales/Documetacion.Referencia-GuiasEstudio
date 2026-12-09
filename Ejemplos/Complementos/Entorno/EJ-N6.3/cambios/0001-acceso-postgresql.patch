@@ -1,0 +1,25 @@
+diff --git a/THIRD-PARTY-NOTICES.md b/THIRD-PARTY-NOTICES.md
+index 161ef7c..a9075cf 100644
+--- a/THIRD-PARTY-NOTICES.md
++++ b/THIRD-PARTY-NOTICES.md
+@@ -5,3 +5,6 @@ Los componentes de terceros que este repositorio usa y entrega, con su licencia.
+ | Componente | Versión | Licencia | Dónde se verificó | Se entrega |
+ | --- | --- | --- | --- | --- |
+ | .NET (runtime `Microsoft.NETCore.App`) | 10.0.14, el que trae el SDK 10.0.403 | MIT | `LICENSE.txt` de la instalación de .NET | sí, con la aplicación |
++| Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.3 | PostgreSQL | `<license>` del paquete NuGet | sí, con la aplicación |
++| Npgsql (dependencia del anterior) | 10.0.3 | PostgreSQL | `<license>` del paquete NuGet | sí, con la aplicación |
++| Microsoft.EntityFrameworkCore y Microsoft.Extensions.* (13 paquetes, dependencias del proveedor) | 10.0.4 | MIT | `<license>` de cada paquete NuGet | sí, con la aplicación |
+diff --git a/src/Viales.Consola/Viales.Consola.csproj b/src/Viales.Consola/Viales.Consola.csproj
+index dfb40ca..c1597a0 100644
+--- a/src/Viales.Consola/Viales.Consola.csproj
++++ b/src/Viales.Consola/Viales.Consola.csproj
+@@ -7,4 +7,9 @@
+     <Nullable>enable</Nullable>
+   </PropertyGroup>
+ 
++  <ItemGroup>
++    <!-- Sin versión: la fija Directory.Packages.props, en la raíz. -->
++    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
++  </ItemGroup>
++
+ </Project>

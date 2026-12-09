@@ -1,0 +1,13 @@
+# Lo que no entra al repositorio.
+
+# Secretos locales: .env tiene las claves de tu equipo. La plantilla .env.example sí entra.
+.env
+
+# Lo que genera la compilación de .NET: se vuelve a generar en cada equipo.
+bin/
+obj/
+
+# Configuración personal de los editores.
+.vs/
+.vscode/
+*.user
