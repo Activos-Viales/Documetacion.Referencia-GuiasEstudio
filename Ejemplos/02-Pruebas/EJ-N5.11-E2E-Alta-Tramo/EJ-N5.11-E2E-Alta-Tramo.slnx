@@ -1,0 +1,11 @@
+<Solution>
+  <!-- Lo que se prueba: la API, el panel y la semilla de EJ-N4.10, por su ruta en el repositorio, sin copiarlos. -->
+  <Folder Name="/sistema/">
+    <Project Path="../../01-Clean/EJ-N4.10-Flujo-Alta-Tramo/src/EJ-N4.10.Tramos.WebAPI/EJ-N4.10.Tramos.WebAPI.csproj" />
+    <Project Path="../../01-Clean/EJ-N4.10-Flujo-Alta-Tramo/src/EJ-N4.10.Tramos.Panel/EJ-N4.10.Tramos.Panel.csproj" />
+    <Project Path="../../01-Clean/EJ-N4.10-Flujo-Alta-Tramo/tests/EJ-N4.10.Tramos.Semilla/EJ-N4.10.Tramos.Semilla.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N5.11.Tramos.E2E/EJ-N5.11.Tramos.E2E.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,77 @@
+# EJ-N5.13 · Los casos de los Bloques 1 y 2 contra PostGIS real, con la cuenta de cada vía: consulta, técnico (QGIS)
+# y aplicación. La base es la de EJ-N9.5 (la de EJ-N5.8, más las cuentas de QGIS de EJ-N9.4, la capa publicada y la
+# regla de la provincia), armada con sus archivos por su ruta en el repositorio, sin copiarlos ni editarlos.
+# Se corre desde esta carpeta, con las claves en un archivo FUERA del repositorio (copia de .env.example):
+#   docker compose --env-file ../../../../pruebas-bloques.env up -d --wait db     # la base, vacía, migrada y sembrada
+#   docker compose --env-file ../../../../pruebas-bloques.env run --rm pruebas    # las pruebas, con las tres cuentas
+#   docker compose --env-file ../../../../pruebas-bloques.env down -v             # todo abajo, también el volumen
+# La cuenta de la aplicación y la del técnico no borran: las pruebas no pueden limpiar lo que escriben. Cada corrida
+# empieza con una base nueva (down -v al terminar).
+
+name: ej-n5-13
+
+services:
+  db:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest; la misma de la base del sistema
+    environment:
+      POSTGRES_DB: tramos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
+      TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      TRAMOS_TECNICO_CLAVE: ${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE en el archivo de variables}
+      TRAMOS_CONSULTA_CLAVE: ${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE en el archivo de variables}
+    volumes:
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data.
+      - datos:/var/lib/postgresql
+      # Lo que la imagen corre una sola vez, con el volumen vacío, en orden alfabético; de a un archivo, para no tapar
+      # el 10_postgis.sh de la imagen. Son los mismos pasos que arma EJ-N9.5 (su correr.sh), en el mismo orden.
+      # 20 y 30: las cuentas de la base y el esquema del caso (EJ-N5.8).
+      - ../EJ-N5.8-PostGIS-Cuenta-App/db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro
+      - ../EJ-N5.8-PostGIS-Cuenta-App/db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro
+      - ../EJ-N5.8-PostGIS-Cuenta-App/db/esquema.sql:/esquema/esquema.sql:ro
+      # 40: la cuenta del técnico y la de consulta, la geometría y los permisos por columna (EJ-N9.4).
+      - ../../Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/40-cuentas-qgis.sh:/docker-entrypoint-initdb.d/40-cuentas-qgis.sh:ro
+      - ../../Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/geometria-y-permisos.sql:/ej/db/geometria-y-permisos.sql:ro
+      # 50 y 60: las zonas y las rutas del conjunto de ejemplo (EJ-N2.12) y sus dos tramos (EJ-N9.4).
+      - ../../01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/datos.sql:/docker-entrypoint-initdb.d/50-datos.sql:ro
+      - ../../Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/60-tramos.sql:/docker-entrypoint-initdb.d/60-tramos.sql:ro
+      # 70: la baja lógica, el límite de la provincia, la regla y la capa publicada (EJ-N9.5).
+      - ../../Complementos/Mapas/EJ-N9.5-Capa-Publicada/db/70-capa-y-reglas.sh:/docker-entrypoint-initdb.d/70-capa-y-reglas.sh:ro
+      - ../../Complementos/Mapas/EJ-N9.5-Capa-Publicada/src/capa-y-reglas.sql:/ej95/src/capa-y-reglas.sql:ro
+      # La falla provocada: no la corre la imagen; se aplica a mano (ver README.md).
+      - ./pruebas:/pruebas:ro
+    healthcheck:
+      # «Lista», no «corriendo»: por TCP (-h 127.0.0.1) sólo contesta el servidor definitivo, no el temporal del inicio.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tramos_consulta", "-d", "tramos"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 180s                     # la base hace nueve pasos de inicio; con poca CPU tarda
+      start_interval: 1s
+    # Sin «ports»: la base no se publica en el equipo; las pruebas la alcanzan por la red del proyecto, como «db».
+
+  pruebas:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    profiles: ["pruebas"]                   # «up» no lo levanta; corre con «run --rm pruebas»
+    user: ${PRUEBAS_USUARIO:-1000:1000}
+    working_dir: /repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques
+    volumes:
+      # El repositorio entero, sólo lectura: el proyecto de pruebas usa el código de EJ-N3.15 por su ruta.
+      - ../../..:/repo:ro
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # Una variable propia por cuenta (nunca la de la API).
+      ConnectionStrings__TramosPruebas: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE}
+      ConnectionStrings__TramosPruebasTecnico: Host=db;Port=5432;Database=tramos;Username=tramos_tecnico;Password=${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE}
+      ConnectionStrings__TramosPruebasConsulta: Host=db;Port=5432;Database=tramos;Username=tramos_consulta;Password=${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE}
+    depends_on:
+      db:
+        condition: service_healthy
+    # bin/ y obj/ van a /tmp (--artifacts-path): el repositorio queda como estaba.
+    command: ["dotnet", "test", "EJ-N5.13-Casos-Bloques.slnx", "--artifacts-path", "/tmp/artefactos",
+              "--logger", "console;verbosity=detailed"]
+
+volumes:
+  datos:

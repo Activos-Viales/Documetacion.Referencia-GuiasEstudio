@@ -11,7 +11,7 @@ Las pruebas de escritura contra PostGIS real con la cuenta de la aplicación, `t
 - **Las órdenes** se escriben como las corre el lector, desde esta carpeta, con las claves en `../../../../pruebas.env`. En la computadora donde corrió, cada orden de Compose llevó además `-p guias-g2a-n58` (el nombre del proyecto en esa computadora: por eso los contenedores, la red y el volumen se llaman `guias-g2a-n58-…`) y un segundo archivo con límites de CPU y memoria que no está en el repositorio. Ese archivo le dio a la base media CPU en los pasos 3 a 8, salvo en 7c, donde le dio una (ver el paso 7).
 - **Las claves:** inventadas para la corrida, en un archivo fuera del repositorio; no aparecen en la salida. La orden de la falla 1 muestra `$POSTGRES_PASSWORD` como se escribe, sin su valor.
 - **Las fallas provocadas** no tocan ningún archivo del repositorio. Falla 1: la variable de las pruebas apunta a la cuenta de administración, `postgres`, en lugar de `tramos_app` (`run --rm -e …`). Falla 2: antes de las pruebas, `pruebas/sin-el-rol.sql` saca a `tramos_app` del rol `tramos_aplicacion` y le da los permisos sueltos que le da hoy la base del sistema (ID-1, `db/30-esquema.sh`). Cada una corre sobre una base nueva, y `down -v` la tira.
-- **La variante con Testcontainers** se compiló con el resto y no se corrió: lleva `[Explicit]`, y la salida la muestra como `Skipped`.
+- **La variante con Testcontainers** se compiló con el resto y no se corrió aquí: lleva `[Explicit]`, y la salida la muestra como `Skipped`. Se corrió aparte, el mismo día, con su filtro: `SALIDA-Testcontainers.md`.
 - **Las líneas `$`** muestran cada orden; `[rc=…]` es su código de salida.
 
 ## Resultado, paso por paso

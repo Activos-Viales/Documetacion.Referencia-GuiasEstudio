@@ -1,0 +1,83 @@
+# EJ-N5.8 · Salida de la variante con Testcontainers (T-N5.4.3)
+
+La variante opcional para aislar la base, `tests/…/ConTestcontainers/BaseDeUnSoloUsoTests.cs`: la prueba levanta su propia base con `Testcontainers.PostgreSql`, con la imagen de PostGIS del proyecto y los mismos guiones de inicio de `db/`, y la tira al terminar. La salida de la base del Compose está en `SALIDA.md`.
+
+## Qué se corrió
+
+- **Fecha:** 2026-12-09, de 15:03:43 a 15:05:19, hora de Argentina.
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`) para las pruebas; `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`) para la base que levanta la prueba; y `testcontainers/ryuk:0.14.0` (digest `sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0`), el contenedor auxiliar de Testcontainers, la versión que pide `Testcontainers` 4.17.0.
+- **Paquetes:** los del `Directory.Packages.props` de la raíz; `Testcontainers.PostgreSql` 4.17.0.
+- **Cómo:** las pruebas corrieron en el contenedor del SDK con el socket de Docker del equipo montado (`/var/run/docker.sock`), el grupo `docker` y el repositorio en sólo lectura; desde ahí, Testcontainers le pide a Docker la base y Ryuk. El contenedor sale con `--rm`, y el socket se desmonta con él. Desde la raíz del repositorio, la orden es:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" --group-add "$(getent group docker | cut -d: -f3)" -e HOME=/tmp \
+  -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD":/repo:ro \
+  -w /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --artifacts-path /tmp/artefactos \
+  --filter "Category=Testcontainers" --logger "console;verbosity=detailed"
+```
+
+  En la computadora donde corrió, la orden llevó además un nombre de contenedor, límites de CPU y memoria y una caché de NuGet fuera del repositorio. Con Docker en el mismo equipo, sin contenedor, alcanza con `dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --filter "Category=Testcontainers"` desde esta carpeta.
+- **`[fin]`** cierra cada lista de contenedores: si no hay líneas antes, no había ninguno.
+- **Las claves** de la base las inventa la prueba en cada corrida (`Guid.NewGuid()`); no aparecen en la salida.
+
+## Resultado
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | contenedores de Testcontainers antes de empezar | 0 | ninguno |
+| 2 | la variante, con `--filter "Category=Testcontainers"` | 0 | **1 de 1 en verde**, en 50 s: el filtro elige la prueba aunque lleve `[Explicit]` («Explicit run»); la base de PostGIS levantada desde la prueba corre los guiones de `db/`, y `tramos_app` entra y está en `tramos_aplicacion` |
+| 3 | contenedores de Testcontainers al terminar | 0 | sólo Ryuk (`testcontainers-ryuk-…`, «Up About a minute»); la base ya no estaba |
+| 4 | diez segundos después | 0 | ninguno: Ryuk se fue solo |
+
+## Lo que sirve a quien escribe
+
+- **Testcontainers.PostgreSql funciona con la imagen de PostGIS** del proyecto, `postgis/postgis:18-3.7`, y con los guiones de inicio copiados al contenedor (`WithResourceMapping`). Lo que en la sección estaba SIN VERIFICAR queda corrido.
+- **Lo que pide:** que la prueba pueda manejar Docker. Aquí, el socket montado en el contenedor de las pruebas, sólo para esta corrida; en el equipo de quien estudia, Docker instalado y su usuario en el grupo `docker`. Y una imagen más que la del proyecto: Ryuk.
+- **Lo que deja:** nada. La prueba tira su base al terminar la clase (`DisposeAsync`); Ryuk quedó unos segundos más y se fue solo. La mirada final con `docker ps -a --filter label=org.testcontainers` da vacía.
+
+## Salida completa
+
+```text
+2026-12-09T15:03:43-03:00
+$ docker ps -a --filter label=org.testcontainers (antes)
+[fin]
+$ dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --filter "Category=Testcontainers" (en el contenedor del SDK, con el socket de Docker)
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj (in 1.13 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Domain/EJ-N3.15.Tramos.Domain.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/EJ-N3.15.Tramos.Application.csproj (in 1 ms).
+  Restored /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj (in 4.77 sec).
+  EJ-N3.15.Tramos.Domain -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Domain/debug/Tramos.Domain.dll
+  EJ-N3.15.Tramos.Application -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Application/debug/Tramos.Application.dll
+  EJ-N3.15.Tramos.Infrastructure -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Infrastructure/debug/Tramos.Infrastructure.dll
+  EJ-N5.8.Tramos.PostGIS.Tests -> /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+Test run for /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+Cuenta: tramos_app; en tramos_aplicacion: True
+
+  Passed La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [165 ms]
+  Standard Output Messages:
+ Cuenta: tramos_app; en tramos_aplicacion: True
+
+
+NUnit Adapter 5.0.0.0: Test execution complete
+
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 50.1655 Seconds
+[rc=0]
+2026-12-09T15:05:09-03:00
+$ docker ps -a --filter label=org.testcontainers (al terminar)
+testcontainers-ryuk-dcf801b8-7c64-4524-929c-9c0f1414dce5 testcontainers/ryuk:0.14.0 Up About a minute
+[fin]
+2026-12-09T15:05:19-03:00
+$ docker ps -a --filter label=org.testcontainers (segunda mirada)
+[fin]
+```

@@ -26,7 +26,7 @@ La base del sistema (ID-1) parte de EJ-N3.16, que todavía no tiene las columnas
 | `db/esquema.sql`, `db/generar-esquema.sh` | el esquema de EJ-N3.15 y cómo se vuelve a generar |
 | `tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs` | la cuenta, el alta del tramo, la fecha, la modificación, el bacheo y el límite del autor |
 | `tests/…/LoQueLaCuentaDeLaAppNoPuedeTests.cs` | lo que la base le niega a la cuenta de la aplicación (42501), cada intento en una transacción que se deshace |
-| `tests/…/ConTestcontainers/BaseDeUnSoloUsoTests.cs` | la variante opcional: un contenedor por corrida, levantado desde la prueba. Compilada, sin corrida |
+| `tests/…/ConTestcontainers/BaseDeUnSoloUsoTests.cs` | la variante opcional: un contenedor por corrida, levantado desde la prueba. Corrida aparte: `SALIDA-Testcontainers.md` |
 | `pruebas/cuentas-y-permisos.sql` | lo que la base dice de sus cuentas y permisos |
 | `pruebas/sin-el-rol.sql` | la falla provocada 2: la cuenta de la aplicación con permisos sueltos, sin el rol |
 
@@ -65,4 +65,4 @@ La variante opcional, con Docker al alcance de la prueba: `dotnet test --filter 
 
 Todo, con la salida, en `SALIDA.md`.
 
-**Lo que queda para después.** La fecha y el autor del bacheo (la tabla `Bacheos` todavía no los tiene) y la modificación con sesión piden pasos de la cadena que no existen. Las demás cuentas (la de técnico, la de QGIS, la de consulta) y los casos de los Bloques son de EJ-N5.13. La variante con Testcontainers está compilada y sin corrida: que funcione con la imagen de PostGIS está SIN VERIFICAR.
+**Lo que queda para después.** La fecha y el autor del bacheo (la tabla `Bacheos` todavía no los tiene) y la modificación con sesión piden pasos de la cadena que no existen. Las demás cuentas (la de técnico, la de QGIS, la de consulta) y los casos de los Bloques son de EJ-N5.13. La variante con Testcontainers corrió aparte, con la imagen de PostGIS y Ryuk, en verde (`SALIDA-Testcontainers.md`).

@@ -1,0 +1,4 @@
+# Las claves no entran al repositorio: la copia de .env.example va fuera de la carpeta del clon.
+# Por si alguien la deja aquí, tampoco entra.
+.env
+*.env

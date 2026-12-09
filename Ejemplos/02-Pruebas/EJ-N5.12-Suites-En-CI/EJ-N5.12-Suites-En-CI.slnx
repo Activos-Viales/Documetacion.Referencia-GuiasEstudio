@@ -1,0 +1,14 @@
+<!--
+  EJ-N5.12 · Las suites que corre la CI. Sólo nombra proyectos de pruebas de otros ejemplos, por ruta relativa: no hay
+  código aquí. Las rutas valen desde esta carpeta y desde la de EJ-N5.8, que está al lado (ver compose.suites.yaml).
+-->
+<Solution>
+  <Folder Name="/unitarias/">
+    <!-- Sin categoría: no piden base ni navegador. -->
+    <Project Path="../EJ-N5.7-Tramo-Incompleto/tests/EJ-N5.7.Tramos.Domain.UnitTests/EJ-N5.7.Tramos.Domain.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/con-base/">
+    <!-- [Category("Base")]: piden PostgreSQL con PostGIS y leen ConnectionStrings__TramosPruebas. -->
+    <Project Path="../EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj" />
+  </Folder>
+</Solution>

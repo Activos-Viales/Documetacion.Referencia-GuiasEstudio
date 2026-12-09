@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Bloques.Tests</RootNamespace>
+    <AssemblyName>Tramos.Bloques.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <!--
+    Infrastructure de EJ-N3.15 (y con él Application, Domain, EF Core y el proveedor de PostgreSQL), por ruta relativa,
+    como EJ-N5.8: el alta de la aplicación va por su caso de uso. No se copia.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\01-Clean\EJ-N3.15-Autor-Sin-Suplantacion\src\EJ-N3.15.Tramos.Infrastructure\EJ-N3.15.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

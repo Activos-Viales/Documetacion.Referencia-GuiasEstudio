@@ -1,0 +1,22 @@
+# EJ-N5.12 · Qué suites corre la CI y cuáles deja afuera. Es un archivo de Compose que se suma al de EJ-N5.8: no es un
+# pipeline propio. Los pasos (base nueva, restaurar, compilar, probar, bajar todo) son los de
+# Ejemplos/Complementos/Entorno/EJ-N6.15/ci.sh, que se corre así, desde la raíz del repositorio:
+#
+#   COMPOSE_FILE=compose.yaml:../EJ-N5.12-Suites-En-CI/compose.suites.yaml bash Ejemplos/Complementos/Entorno/EJ-N6.15/ci.sh
+#
+# (COMPOSE_FILE lleva las rutas relativas a la carpeta de EJ-N5.8, como dice ci.sh.)
+# Este archivo cambia sólo dos cosas del servicio «pruebas»; lo demás queda como en el compose.yaml de EJ-N5.8.
+
+services:
+  pruebas:
+    volumes:
+      # 1. Qué proyectos: ci.sh prueba la solución de EJ-N5.8 por su nombre. En ese lugar, y sólo dentro del contenedor,
+      #    se pone la solución de las suites (unitarias + con base). En el disco no cambia nada.
+      - ../EJ-N5.12-Suites-En-CI/EJ-N5.12-Suites-En-CI.slnx:/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/EJ-N5.8-PostGIS-Cuenta-App.slnx:ro
+    environment:
+      # 2. Qué categorías NO corren en este paso. Es el filtro de «dotnet test --filter», como propiedad de MSBuild
+      #    (MSBuild lee las variables de entorno como propiedades).
+      #    - E2E: piden un navegador; van en otro paso.
+      #    - Testcontainers: la variante que levanta su propia base desde la prueba; pide el socket de Docker.
+      #    Las unitarias (sin categoría) y las de [Category("Base")] corren.
+      VSTestTestCaseFilter: "Category!=E2E&Category!=Testcontainers"
