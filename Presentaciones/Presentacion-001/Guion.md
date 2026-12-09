@@ -270,7 +270,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 2. Crean un espacio de software de tipo Scrum. Les recomendamos uno de los que administra la empresa: es una recomendación nuestra, no una regla de Jira. Elegimos ése porque ahí está documentado cómo importar las épicas con sus historias colgando, y los informes del sprint salen directos.
 3. Antes de los planes, prueban con el archivo de prueba, que tiene pocas filas. Si eso entra bien, cargan el plan.
 4. Para importar, un administrador entra en Settings, System, External System Import, y elige CSV. Elige el archivo y el espacio, y dice qué columna va a qué campo: el resumen, el tipo, el padre, la descripción, las etiquetas y los puntos. Las épicas van primero en el archivo, después las historias, y al final las subtareas.
-5. Los sprints no vienen en el archivo: se crean a mano, en el backlog, con Create sprint. Cada historia trae una etiqueta con el sprint previsto, por ejemplo «sprint-1». Filtran por esa etiqueta y arrastran las historias al sprint.
+5. Los sprints no vienen en el archivo: se crean a mano, en el backlog, con Create sprint. Cada historia y cada tarea traen una etiqueta con el sprint previsto, por ejemplo «sprint-1». Filtran por esa etiqueta y arrastran las historias y las tareas al sprint. Las subtareas entran solas, con su padre.
 6. Empiezan el sprint con Start sprint: le ponen nombre, fechas y un objetivo. Durante el sprint, mueven las tarjetas en el tablero.
 7. Para ver el avance, van a Reports: el Burndown Chart muestra cuánto trabajo falta a lo largo del sprint, y el Sprint report muestra qué se terminó. Al cerrar, Complete sprint: lo que no se terminó vuelve al backlog o pasa al sprint siguiente.
 

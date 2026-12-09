@@ -1,0 +1,6 @@
+Work item ID,Work type,Summary,Parent,Description,Labels,Labels,Story points
+1,Epic,Prueba - Los tramos,,"Épica de prueba: agrupa las historias de los tramos. Se puede borrar después de la prueba.",prueba,,
+2,Story,Prueba - Consultar un tramo con su superficie,1,"Dado un tramo cargado, cuando lo consulto por su código, entonces veo su ruta y su superficie.",prueba,sprint-1,3
+3,Story,Prueba - Dar de alta un tramo,1,"Dado un usuario de carga, cuando doy de alta un tramo con ruta y código, entonces queda guardado con quién lo cargó y cuándo.",prueba,sprint-1,5
+4,Sub-task,Prueba - La regla del alta en la capa de aplicación con sus pruebas,3,"Capa de aplicación: la regla del alta y sus pruebas unitarias.",prueba,sprint-1,
+5,Task,Prueba - Levantar el entorno con contenedores desde cero,,"Tarea sin padre: el entorno levanta en otra computadora.",prueba,sprint-1,2

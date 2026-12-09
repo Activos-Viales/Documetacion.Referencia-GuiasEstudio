@@ -2,7 +2,7 @@
  "meta": {
   "id": "LP-dos-planes",
   "archivo": "32-Dos-planes.png",
-  "que_es": "La comparación de los dos planes de ejecución (tradicional y SDD) sobre el mismo alcance. Las celdas con pendiente: true las completa la comparación de los planes: se cambia el texto, se borra pendiente y se vuelve a correr el generador."
+  "que_es": "La comparación de los dos planes de ejecución (tradicional y SDD) sobre el mismo alcance. Completada con la tabla «Qué cambia y qué no» de los dos planes."
  },
  "bloques": [
   {
@@ -70,34 +70,22 @@
     {
      "celdas": [
       "Lo hace",
-      "El equipo, por tareas",
-      "Cada uno con su agente"
+      "Cada uno su porción, a mano",
+      "Cada uno su spec, con su agente"
      ]
     },
     {
      "celdas": [
       "En Jira",
-      {
-       "texto": "Lo completan los planes",
-       "pendiente": true
-      },
-      {
-       "texto": "Lo completan los planes",
-       "pendiente": true
-      }
+      "Una épica por capacidad; subtareas por capa",
+      "Una épica por spec; el detalle, en el repo"
      ]
     },
     {
      "celdas": [
       "Sprints",
-      {
-       "texto": "Lo completan los planes",
-       "pendiente": true
-      },
-      {
-       "texto": "Lo completan los planes",
-       "pendiente": true
-      }
+      "Cuatro, entre los encuentros",
+      "Los mismos; en el 2, las specs"
      ]
     }
    ],
@@ -115,7 +103,7 @@
    "contenido": [
     {
      "tipo": "texto",
-     "texto": "Igual en los dos: el esqueleto, el entorno, el contrato de la API, la definición de terminado y los datos inventados.",
+     "texto": "Igual en los dos: el alcance, las nueve historias, las porciones, los cuatro sprints, la definición de terminado y los datos inventados.",
      "cuerpo": 40
     }
    ]

@@ -21,25 +21,28 @@
 <text id="r009" x="488.0" y="392.8" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Épica, historia y tarea</text>
 <rect x="1175.0" y="345.6" width="691.0" height="66.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
 <text id="r010" x="1185.0" y="392.8" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Spec, plan y tareas</text>
-<rect x="48.0" y="420.4" width="424.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<rect x="48.0" y="420.4" width="424.0" height="114.0" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
 <text id="r011" x="58.0" y="467.6" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Lo hace</text>
-<rect x="478.0" y="420.4" width="691.0" height="66.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r012" x="488.0" y="467.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El equipo, por tareas</text>
-<rect x="1175.0" y="420.4" width="691.0" height="66.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r013" x="1185.0" y="467.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Cada uno con su agente</text>
-<rect x="48.0" y="495.2" width="424.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r014" x="58.0" y="542.4" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">En Jira</text>
-<rect x="478.0" y="495.2" width="691.0" height="66.8" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="14 10"/>
-<text id="r015" x="488.0" y="542.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="italic" fill="#7A7A7A" text-anchor="start" xml:space="preserve">Lo completan los planes</text>
-<rect x="1175.0" y="495.2" width="691.0" height="66.8" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="14 10"/>
-<text id="r016" x="1185.0" y="542.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="italic" fill="#7A7A7A" text-anchor="start" xml:space="preserve">Lo completan los planes</text>
-<rect x="48.0" y="570.0" width="424.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r017" x="58.0" y="617.2" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Sprints</text>
-<rect x="478.0" y="570.0" width="691.0" height="66.8" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="14 10"/>
-<text id="r018" x="488.0" y="617.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="italic" fill="#7A7A7A" text-anchor="start" xml:space="preserve">Lo completan los planes</text>
-<rect x="1175.0" y="570.0" width="691.0" height="66.8" rx="6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="14 10"/>
-<text id="r019" x="1185.0" y="617.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="italic" fill="#7A7A7A" text-anchor="start" xml:space="preserve">Lo completan los planes</text>
+<rect x="478.0" y="420.4" width="691.0" height="114.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r012" x="488.0" y="467.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Cada uno su porción, a mano</text>
+<rect x="1175.0" y="420.4" width="691.0" height="114.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r013" x="1185.0" y="467.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Cada uno su spec, con su</text>
+<text id="r014" x="1185.0" y="514.8" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">agente</text>
+<rect x="48.0" y="542.4" width="424.0" height="114.0" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r015" x="58.0" y="589.6" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">En Jira</text>
+<rect x="478.0" y="542.4" width="691.0" height="114.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r016" x="488.0" y="589.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Una épica por capacidad;</text>
+<text id="r017" x="488.0" y="636.8" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">subtareas por capa</text>
+<rect x="1175.0" y="542.4" width="691.0" height="114.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r018" x="1185.0" y="589.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Una épica por spec; el detalle,</text>
+<text id="r019" x="1185.0" y="636.8" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">en el repo</text>
+<rect x="48.0" y="664.4" width="424.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r020" x="58.0" y="711.6" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Sprints</text>
+<rect x="478.0" y="664.4" width="691.0" height="66.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r021" x="488.0" y="711.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Cuatro, entre los encuentros</text>
+<rect x="1175.0" y="664.4" width="691.0" height="66.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r022" x="1185.0" y="711.6" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Los mismos; en el 2, las specs</text>
 <rect x="48.0" y="900.0" width="1818.0" height="122.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r020" x="62.0" y="951.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Igual en los dos: el esqueleto, el entorno, el contrato de la API, la definición de</text>
-<text id="r021" x="62.0" y="998.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">terminado y los datos inventados.</text>
+<text id="r023" x="62.0" y="951.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Igual en los dos: el alcance, las nueve historias, las porciones, los cuatro sprints, la</text>
+<text id="r024" x="62.0" y="998.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">definición de terminado y los datos inventados.</text>
 </svg>
