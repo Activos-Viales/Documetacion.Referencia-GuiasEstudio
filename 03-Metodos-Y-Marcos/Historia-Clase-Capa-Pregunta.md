@@ -29,6 +29,8 @@ Cada clase responde una pregunta y cambia por un motivo. Si dos clases cambiarí
 | ¿Qué necesita mostrar o editar esta pantalla? | ViewModel o form model | Cliente (panel) |
 | ¿Qué forma tiene la tabla? | Configuración de EF Core con la Fluent API | Infrastructure |
 
+**Los puertos** no necesitan una séptima pregunta. La interfaz vive con quien pregunta: en Domain si la necesita el dominio, como `ITramoRepository`, o en Application si la necesita sólo el caso de uso, como `IConsultaDeRutas` e `IUnidadDeTrabajo`. Se ubica con la pregunta de quien la usa, y su implementación responde «¿Con qué se guarda o se consulta?».
+
 ## 3. Historia → clase → capa → pregunta
 
 Cada fila es una parte de HC-2. La última columna dice en qué ejemplo está la clase: los de la cadena que crece de la guía 1 (`Ejemplos/01-Clean/`).
@@ -40,9 +42,9 @@ Cada fila es una parte de HC-2. La última columna dice en qué ejemplo está la
 | el formato del código | `CodigoDeTramo.Crear` | Domain | ¿Qué regla vale siempre? | EJ-N1.12, `Domain/CodigoDeTramo.cs` |
 | la superficie del catálogo | `Superficie` | Domain | ¿Qué regla vale siempre? | EJ-N1.12, `Domain/Superficie.cs` |
 | el código obligatorio en el alta; no repetido; la ruta existe | `AltaDeTramoHandler.Handle` | Application | ¿Qué quiere hacer el usuario? Son reglas del alta, no del tramo: un tramo sin código puede llegar desde QGIS | EJ-N1.13 |
-| buscar si el código ya existe; guardar el tramo | `ITramoRepository` (el puerto) | Domain | ¿Qué necesita el dominio para guardar, dicho sin nombrar la base? | EJ-N1.12, `Domain/ITramoRepository.cs` |
-| saber si la ruta existe | `IConsultaDeRutas` (el puerto) | Application | ¿Qué necesita saber el alta, dicho sin nombrar la base? | EJ-N1.13 |
-| confirmar el alta una sola vez | `IUnidadDeTrabajo` (el puerto) | Application | ¿Quién decide cuándo se confirma? El caso de uso | EJ-N1.13 |
+| buscar si el código ya existe; guardar el tramo | `ITramoRepository` (el puerto) | Domain | ¿Qué quiere hacer el usuario? (la regla es del alta). Puerto de quien pregunta: el repositorio de la entidad, en Domain | EJ-N1.12, `Domain/ITramoRepository.cs` |
+| saber si la ruta existe | `IConsultaDeRutas` (el puerto) | Application | ¿Qué quiere hacer el usuario? Puerto de quien pregunta: sólo el alta | EJ-N1.13 |
+| confirmar el alta una sola vez | `IUnidadDeTrabajo` (el puerto) | Application | ¿Qué quiere hacer el usuario? Confirmar una vez, al final del alta. Puerto de quien pregunta: el caso de uso, en Application | EJ-N1.13 |
 | guardar y consultar en PostgreSQL | `TramoRepository`, `ConsultaDeRutas`, `UnidadDeTrabajo` | Infrastructure | ¿Con qué se guarda o se consulta? | EJ-N2.7, `Infrastructure/Persistence/` |
 | la forma de la tabla | `TramosDbContext` y `TramoConfiguration` | Infrastructure | ¿Qué forma tiene la tabla? | EJ-N2.7, `Infrastructure/Persistence/` |
 | el pedido del alta por la API | `AltaDeTramoRequest` | Contracts | ¿Qué se le promete al consumidor de la API? | EJ-N3.3, `Contracts/` |
@@ -62,15 +64,15 @@ EJ-N1.17 es el mismo alta en el esquema clásico, en un solo proyecto. Cada fila
 | el atributo `[Range]` de las progresivas en `Models/Tramo.cs` (y los decimales, que nadie revisaba) | `Tramo.Crear` (rango y tres decimales) | Domain | ¿Qué regla vale siempre? | EJ-N1.12 |
 | el `string Superficie` y la lista del `<select>` de la página | el enum `Superficie` | Domain | ¿Qué regla vale siempre? | EJ-N1.12 |
 | `Models/Tramo.cs` (la clase de la tabla) | la entidad `Tramo`, porque tiene reglas | Domain | ¿Qué regla vale siempre? | EJ-N1.12 |
-| `db.Tramos.AnyAsync(...)` en `Guardar` | `ITramoRepository.ExistsByCodigoAsync` (el puerto) | Domain | ¿Qué necesita el dominio, dicho sin nombrar la base? | EJ-N1.12 |
-| `db.Rutas.AnyAsync(...)` en `Guardar` | `IConsultaDeRutas.ExisteAsync` (el puerto) | Application | ¿Qué necesita saber el alta? | EJ-N1.13 |
-| `db.Tramos.Add` y `db.SaveChangesAsync()` en `Guardar` | `ITramoRepository.AddAsync` y `IUnidadDeTrabajo.ConfirmarAsync` | Domain y Application | ¿Con qué se guarda? ¿Quién confirma? | EJ-N1.12 y EJ-N1.13 |
+| `db.Tramos.AnyAsync(...)` en `Guardar` | `ITramoRepository.ExistsByCodigoAsync` (el puerto) | Domain | ¿Qué quiere hacer el usuario? (la regla es del alta). Puerto de quien pregunta: el repositorio de la entidad, en Domain | EJ-N1.12 |
+| `db.Rutas.AnyAsync(...)` en `Guardar` | `IConsultaDeRutas.ExisteAsync` (el puerto) | Application | ¿Qué quiere hacer el usuario? Puerto de quien pregunta: sólo el alta | EJ-N1.13 |
+| `db.Tramos.Add` y `db.SaveChangesAsync()` en `Guardar` | `ITramoRepository.AddAsync` y `IUnidadDeTrabajo.ConfirmarAsync` | Domain y Application | ¿Qué quiere hacer el usuario? Confirmar una vez, al final del alta. Puertos de quien pregunta: el repositorio en Domain, la unidad de trabajo en Application | EJ-N1.12 y EJ-N1.13 |
 | `Data/TramosContext.cs` (inyectado en el servicio) | `TramosDbContext`, detrás de los puertos | Infrastructure | ¿Con qué se guarda o se consulta? | EJ-N2.7 |
 | `[Precision(9, 3)]` en `Models/Tramo.cs` y el índice único en `TramosContext` | `TramoConfiguration` (Fluent API) | Infrastructure | ¿Qué forma tiene la tabla? | EJ-N2.7 |
 | `Pages/Tramos/Alta.cshtml.cs`, con `Models.Tramo` como formulario | el request del alta y, en la pantalla, su form model | Contracts y cliente | ¿Qué se le promete al consumidor? ¿Qué necesita editar esta pantalla? | EJ-N3.3 (request); el panel, A CONSTRUIR (N4) |
 | `Pages/Tramos/Index.cshtml.cs`, que devuelve `Models.Tramo` en JSON | una respuesta con las columnas que se decidió mostrar | Contracts | ¿Qué se le promete al consumidor? | EJ-N3.16 |
 | `FechaDeCarga` y `CargadoPor` en `Models/Tramo.cs` | los datos de auditoría (el diccionario v1 todavía no los fija) | — | — | A CONSTRUIR en la guía 1 (U-N2.5) |
-| `ReglasDelAltaConBaseTests`: las siete reglas del alta, que piden PostgreSQL | `AltaDeTramoHandlerTests`: las mismas siete, con dobles en memoria, sin base | Application (pruebas) | ¿Cuál es la capa más adentro donde se responde la pregunta de la prueba? | EJ-N1.13 |
+| `ReglasDelAltaConBaseTests`: las siete reglas del alta, que piden PostgreSQL | `AltaDeTramoHandlerTests`: las mismas siete, con dobles en memoria, sin base | Application (pruebas) | La de las piezas que prueban: ¿Qué regla vale siempre? y ¿Qué quiere hacer el usuario? | EJ-N1.13 |
 
 **No hay una clase por capa y por concepto siempre.** EJ-N1.13 no tiene un repositorio de rutas: para saber si una ruta existe le alcanza un puerto de consulta. Un `DbContext` pasa a repositorio sólo si hace falta una interfaz propia.
 
