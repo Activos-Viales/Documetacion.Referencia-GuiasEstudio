@@ -1,0 +1,68 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@* El envoltorio no dibuja nada: le presta un elemento al mapa y sostiene el ciclo de vida de los dos lados. *@
+<div @ref="contenedor" class="mapa-tramo" role="region" aria-label="Mapa del tramo"></div>
+
+@code {
+    // La ruta sale del PackageId de esta biblioteca (Tramos.Mapa): si cambia el PackageId, cambia la ruta.
+    private const string RutaDelModulo = "./_content/Tramos.Mapa/js/main.js";
+
+    private ElementReference contenedor;
+    private IJSObjectReference? modulo;
+    private DotNetObjectReference<MapaTramo>? referencia;
+    private VistaDto? vistaDibujada;
+
+    [Parameter, EditorRequired] public VistaDto Vista { get; set; } = default!;
+
+    [Parameter] public EventCallback<AcuseDeActivacion> AlActivarTramo { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool primeraVez)
+    {
+        if (primeraVez)
+        {
+            // Recién acá hay navegador: en el prerender, la página se arma en el servidor y no hay JavaScript.
+            modulo = await JS.InvokeAsync<IJSObjectReference>("import", RutaDelModulo);
+            referencia = DotNetObjectReference.Create(this);
+            await modulo.InvokeVoidAsync("montar", contenedor, referencia);
+        }
+
+        if (modulo is not null && !ReferenceEquals(Vista, vistaDibujada))
+        {
+            await modulo.InvokeVoidAsync("render", contenedor, Vista);
+            vistaDibujada = Vista;
+        }
+    }
+
+    // main.js llama a este método por el nombre del atributo, no por el del método.
+    [JSInvokable(Contrato.AlActivar)]
+    public async Task RecibirAcuse(AcuseDeActivacion acuse)
+    {
+        if (acuse.Version != Contrato.Version)
+        {
+            throw new InvalidOperationException(
+                $"Contrato del mapa: el acuse trae la versión {acuse.Version} y esta biblioteca entiende la {Contrato.Version}.");
+        }
+
+        await AlActivarTramo.InvokeAsync(acuse);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (modulo is not null)
+        {
+            try
+            {
+                await modulo.InvokeVoidAsync("destruir", contenedor);
+                await modulo.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // El circuito ya se cerró: del otro lado no queda navegador al que pedirle nada.
+            }
+        }
+
+        // Siempre, aunque el circuito esté cerrado: deja de retener este componente para JavaScript.
+        referencia?.Dispose();
+    }
+}

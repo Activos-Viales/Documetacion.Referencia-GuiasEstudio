@@ -1,0 +1,10 @@
+/* La marca de la organización: el único archivo que cambia de un producto a otro.
+   Valores neutros de ejemplo, no medidos. */
+:root {
+    --primario: #3a5a78;       --primario-deep: #2b4560;
+    --primario-tint: #e6edf3;  --primario-tint-2: #f3f6f9;
+}
+
+html[data-theme="dark"] {
+    --primario-tint: #162330;  --primario-tint-2: #101b26;
+}

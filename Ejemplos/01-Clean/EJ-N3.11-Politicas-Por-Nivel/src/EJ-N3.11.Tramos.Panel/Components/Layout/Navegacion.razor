@@ -1,0 +1,206 @@
+@* La barra superior y el menú lateral: lo que queda a la vista en todas las pantallas.
+   Es interactivo (el layout lo declara así) porque abre y cierra menús y cambia el tema. *@
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@using Microsoft.AspNetCore.Components.Authorization
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <button type="button" class="icon-btn topbar__menu" aria-controls="menu-lateral"
+                aria-expanded="@Si(cajonAbierto)" aria-label="@(cajonAbierto ? "Cerrar menú" : "Abrir menú")"
+                @onclick="AlternarCajon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+
+        <a class="brand" href="">
+            <span class="brand__crest" aria-hidden="true">PV</span>
+            <span>
+                <span class="brand__name">Panel vial</span>
+                <span class="brand__sub">Tramos y bacheos</span>
+            </span>
+        </a>
+
+        <nav class="horizontal-nav" aria-label="Principal">
+            <div class="@(seccionesAbierto ? "horizontal-nav__item is-open" : "horizontal-nav__item")" @onkeydown="TeclaEnSecciones">
+                <button type="button" class="horizontal-nav__trigger" aria-expanded="@Si(seccionesAbierto)" aria-controls="menu-secciones"
+                        @onclick="ClicEnSecciones" @onfocus="FocoEnSecciones" @onfocusout="SalidaDeSecciones">
+                    Secciones
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="horizontal-nav__dropdown" id="menu-secciones" hidden="@(!seccionesAbierto)">
+                    @foreach (var grupo in MapaDeNavegacion.Grupos)
+                    {
+                        @foreach (var seccion in grupo.Secciones)
+                        {
+                            <a class="horizontal-nav__link" href="@seccion.Ruta">@seccion.Titulo</a>
+                        }
+                    }
+                </div>
+            </div>
+        </nav>
+
+        <div class="topbar__spacer"></div>
+
+        @* El usuario es el de la sesión: el nombre viaja en la cookie que emitió la API. *@
+        <div class="@(usuarioAbierto ? "user-menu is-open" : "user-menu")" @onkeydown="TeclaEnUsuario">
+            <button type="button" class="user" aria-expanded="@Si(usuarioAbierto)" aria-controls="menu-usuario"
+                    @onclick="AlternarUsuario">
+                <span class="avatar" aria-hidden="true">@Iniciales</span>
+                <span>@usuario</span>
+            </button>
+            <div class="user-menu__panel" id="menu-usuario" hidden="@(!usuarioAbierto)">
+                <div class="user-menu__header">
+                    <span class="avatar" aria-hidden="true">@Iniciales</span>
+                    <div>
+                        <div class="user-menu__name">@usuario</div>
+                        <div class="user-menu__email">Sesión del panel</div>
+                    </div>
+                </div>
+                <div class="user-menu__divider"></div>
+                <button type="button" id="tema" class="user-menu__item" @onclick="AlternarTema">
+                    @(temaOscuro ? "Modo claro" : "Modo oscuro")
+                </button>
+                <div class="user-menu__divider"></div>
+                @* El cierre de sesión es un formulario POST con el botón adentro y su token antifalsificación:
+                   un enlace lo podría disparar otra página. data-enhance="false": lo envía el navegador. *@
+                <form method="post" action="cuenta/salida" data-enhance="false">
+                    <AntiforgeryToken />
+                    <button type="submit" class="user-menu__item user-menu__item--danger">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<aside class="@(cajonAbierto ? "sidebar is-open" : "sidebar")" id="menu-lateral">
+    <nav class="sidebar__body" aria-label="Secciones">
+        <NavLink class="sidebar__link" ActiveClass="is-active" href="" Match="NavLinkMatch.All">Inicio</NavLink>
+        @foreach (var grupo in MapaDeNavegacion.Grupos)
+        {
+            var abierto = grupoAbierto == grupo.Id;
+            <div class="sidebar__group">
+                <button type="button" class="sidebar__toggle" aria-expanded="@Si(abierto)" aria-controls="grupo-@grupo.Id"
+                        @onclick="() => AlternarGrupo(grupo.Id)">
+                    <span>@grupo.Titulo</span>
+                    <svg class="sidebar__caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <div class="sidebar__submenu" id="grupo-@grupo.Id" hidden="@(!abierto)">
+                    @foreach (var seccion in grupo.Secciones)
+                    {
+                        <NavLink class="sidebar__link" ActiveClass="is-active" href="@seccion.Ruta">@seccion.Titulo</NavLink>
+                    }
+                </div>
+            </div>
+        }
+    </nav>
+</aside>
+
+@if (cajonAbierto)
+{
+    <div class="sidebar__backdrop" @onclick="CerrarTodo"></div>
+}
+
+@code {
+    private bool cajonAbierto;
+    private bool seccionesAbierto;
+    private bool abiertoPorFoco;
+    private bool usuarioAbierto;
+    private bool temaOscuro;
+    private string? grupoAbierto;
+    private string usuario = "";
+
+    /// <summary>Quién ingresó. Lo da AddCascadingAuthenticationState, a partir de la cookie.</summary>
+    [CascadingParameter]
+    private Task<AuthenticationState>? EstadoDeSesion { get; set; }
+
+    private string Iniciales => usuario.Length == 0 ? "?" : usuario[..Math.Min(2, usuario.Length)].ToUpperInvariant();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (EstadoDeSesion is not null)
+            usuario = (await EstadoDeSesion).User.Identity?.Name ?? "";
+    }
+
+    protected override void OnInitialized()
+    {
+        // El grupo de la sección actual empieza abierto: el ítem activo queda a la vista.
+        grupoAbierto = MapaDeNavegacion.GrupoDe(Nav.ToBaseRelativePath(Nav.Uri));
+        Nav.LocationChanged += AlNavegar;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // El tema lo aplicó tema.js antes de pintar; aquí sólo se lee para el rótulo del botón.
+            temaOscuro = await JS.InvokeAsync<string>("tema.actual") == "oscuro";
+            StateHasChanged();
+        }
+    }
+
+    private void AlNavegar(object? sender, LocationChangedEventArgs e)
+    {
+        // Al llegar a otra sección se cierra todo lo que estaba abierto, y se abre el grupo del ítem activo.
+        CerrarTodo();
+        grupoAbierto = MapaDeNavegacion.GrupoDe(Nav.ToBaseRelativePath(e.Location)) ?? grupoAbierto;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void AlternarCajon() => cajonAbierto = !cajonAbierto;
+
+    // Menú horizontal: abre por foco (teclado) y por clic (mouse, táctil, Enter o espacio).
+    // El clic que sigue al foco que lo abrió no lo vuelve a cerrar.
+    private void FocoEnSecciones()
+    {
+        if (!seccionesAbierto)
+        {
+            seccionesAbierto = true;
+            abiertoPorFoco = true;
+        }
+    }
+
+    private void ClicEnSecciones()
+    {
+        if (abiertoPorFoco)
+        {
+            abiertoPorFoco = false;
+            return;
+        }
+        seccionesAbierto = !seccionesAbierto;
+    }
+
+    private void SalidaDeSecciones() => abiertoPorFoco = false;
+
+    private void TeclaEnSecciones(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") seccionesAbierto = false;
+    }
+
+    private void AlternarUsuario() => usuarioAbierto = !usuarioAbierto;
+
+    private void TeclaEnUsuario(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") usuarioAbierto = false;
+    }
+
+    // Acordeón: abrir un grupo cierra el otro.
+    private void AlternarGrupo(string id) => grupoAbierto = grupoAbierto == id ? null : id;
+
+    private async Task AlternarTema()
+    {
+        temaOscuro = await JS.InvokeAsync<string>("tema.alternar") == "oscuro";
+    }
+
+    private void CerrarTodo()
+    {
+        cajonAbierto = false;
+        seccionesAbierto = false;
+        abiertoPorFoco = false;
+        usuarioAbierto = false;
+    }
+
+    private static string Si(bool valor) => valor ? "true" : "false";
+
+    public void Dispose() => Nav.LocationChanged -= AlNavegar;
+}

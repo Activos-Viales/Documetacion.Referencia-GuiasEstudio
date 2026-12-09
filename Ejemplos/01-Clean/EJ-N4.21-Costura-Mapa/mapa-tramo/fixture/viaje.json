@@ -1,0 +1,23 @@
+{
+  "vista": {
+    "tramos": [
+      {
+        "id": "6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31",
+        "codigo": "RN99990040",
+        "puntos": [
+          { "latitud": -38.9516, "longitud": -68.0591 },
+          { "latitud": -38.9475, "longitud": -68.042 },
+          { "latitud": -38.9433, "longitud": -68.0287 }
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "acuse": {
+    "tipo": "tramo-activado",
+    "version": 1,
+    "id": "6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31",
+    "codigo": "RN99990040",
+    "momento": "2026-12-09T12:00:00.000Z"
+  }
+}

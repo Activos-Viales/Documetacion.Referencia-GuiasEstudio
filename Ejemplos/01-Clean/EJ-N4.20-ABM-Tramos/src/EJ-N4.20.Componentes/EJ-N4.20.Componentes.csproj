@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- Biblioteca de clases Razor: los componentes de interfaz que comparten las dos aplicaciones.
+       Criterio de admisión, comprobable: cero ProjectReference (sólo el marco de ASP.NET Core) y
+       ninguna palabra del dominio en sus fuentes. Es la biblioteca de EJ-N4.13, sin cambios; sus pruebas están allí. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Componentes</RootNamespace>
+    <AssemblyName>Componentes</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

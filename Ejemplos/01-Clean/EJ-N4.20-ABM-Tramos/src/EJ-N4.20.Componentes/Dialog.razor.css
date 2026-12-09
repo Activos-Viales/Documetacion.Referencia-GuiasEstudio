@@ -1,0 +1,35 @@
+/* Estilo aislado: Blazor le agrega a cada regla el atributo propio del componente, así que estas
+   clases no alcanzan a ningún otro .modal de la aplicación. Ningún valor suelto: todo es token. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--capa-modal);
+    display: grid;
+    place-items: center;
+    background: var(--velo);
+}
+
+.modal {
+    width: min(32rem, calc(100vw - 2 * var(--espacio-4)));
+    padding: var(--espacio-4);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+}
+
+.modal__titulo {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--texto-titulo);
+}
+
+.modal__aviso {
+    margin: 0 0 var(--espacio-4);
+    color: var(--ink-soft);
+}
+
+.modal__pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espacio-2);
+}

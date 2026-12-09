@@ -1,0 +1,24 @@
+/* Los tokens del panel: la única fuente de color, forma, sombra y movimiento.
+   Una pantalla no escribe un color: usa var(--…). El tema oscuro sólo redefine tokens.
+   Valores neutros de ejemplo, no medidos. La familia de la marca está en marca.css. */
+:root {
+    --ink: #0d2622;   --ink-soft: #3b524e;  --muted: #71857f;
+    --line: #e3eae7;  --bg: #eef3f1;        --surface: #ffffff;
+    --danger: #d63a4a;  --danger-tint: #fcebed;
+    --success: #16a34a; --success-tint: #dcfce7;
+    --warning: #e08a16; --warning-tint: #fbf1dd;
+    --radius: 20px; --radius-sm: 13px;
+    --shadow-sm: 0 1px 2px rgba(13, 38, 34, .05);
+    --shadow: 0 10px 30px -12px rgba(13, 38, 34, .16);
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tema oscuro: un atributo en <html>. Sin el atributo, el claro. */
+html[data-theme="dark"] {
+    --ink: #e4efec;   --ink-soft: #9ab8b3;  --muted: #5a7a75;
+    --line: #1a3430;  --bg: #0d1f1d;        --surface: #112320;
+    --danger-tint: #2e0f13; --success-tint: #0a2014; --warning-tint: #2a1d05;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .4);
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, .65);
+}

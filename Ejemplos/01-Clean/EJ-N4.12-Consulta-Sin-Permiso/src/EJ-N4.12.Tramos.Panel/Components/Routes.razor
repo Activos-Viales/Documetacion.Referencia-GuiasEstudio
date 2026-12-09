@@ -1,0 +1,21 @@
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        @* AuthorizeRouteView mira el [Authorize] de la página antes de dibujarla. NotAuthorized es lo que dibuja el
+           enrutador cuando no se cumple: sin sesión, ir a ingresar; con sesión y sin el nivel, el estado «sin permiso».
+           En este panel las páginas se dibujan en el servidor (SSR estático), y ahí responde antes el pipeline de
+           ASP.NET Core: LoginPath y AccessDeniedPath, en Program.cs. NotAuthorized actúa en el ruteo interactivo. *@
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
+            <NotAuthorized>
+                @if (context.User.Identity?.IsAuthenticated != true)
+                {
+                    <IrAlIngreso />
+                }
+                else
+                {
+                    <SinPermiso />
+                }
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>

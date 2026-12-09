@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N3.9.Tramos.Application/EJ-N3.9.Tramos.Application.csproj" />
+    <Project Path="src/EJ-N3.9.Tramos.Contracts/EJ-N3.9.Tramos.Contracts.csproj" />
+    <Project Path="src/EJ-N3.9.Tramos.Domain/EJ-N3.9.Tramos.Domain.csproj" />
+    <Project Path="src/EJ-N3.9.Tramos.Infrastructure/EJ-N3.9.Tramos.Infrastructure.csproj" />
+    <Project Path="src/EJ-N3.9.Tramos.Panel/EJ-N3.9.Tramos.Panel.csproj" />
+    <Project Path="src/EJ-N3.9.Tramos.WebAPI/EJ-N3.9.Tramos.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N3.9.Tramos.Application.Tests/EJ-N3.9.Tramos.Application.Tests.csproj" />
+    <Project Path="tests/EJ-N3.9.Tramos.Domain.Tests/EJ-N3.9.Tramos.Domain.Tests.csproj" />
+    <Project Path="tests/EJ-N3.9.Tramos.Infrastructure.Tests/EJ-N3.9.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="tests/EJ-N3.9.Tramos.Panel.Tests/EJ-N3.9.Tramos.Panel.Tests.csproj" />
+    <Project Path="tests/EJ-N3.9.Tramos.WebAPI.Tests/EJ-N3.9.Tramos.WebAPI.Tests.csproj" />
+  </Folder>
+</Solution>

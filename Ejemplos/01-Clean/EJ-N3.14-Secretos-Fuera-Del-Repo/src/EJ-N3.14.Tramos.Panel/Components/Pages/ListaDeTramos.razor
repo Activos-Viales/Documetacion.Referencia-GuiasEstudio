@@ -1,0 +1,44 @@
+@page "/tramos"
+
+<PageTitle>Tramos · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Tramos</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Tramos <em>de la red</em></h1>
+        <p>Cada tramo es una parte de una ruta, entre dos progresivas.</p>
+    </div>
+    <div class="head__actions">
+        @* La acción de la pantalla va en la cabecera. El alta llega con el ABM de tramos. *@
+        <button type="button" class="btn btn--primario" disabled>Nuevo tramo</button>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Todos los tramos</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    <span class="section-label__count">@DatosDeEjemplo.Tramos.Count tramos · <span class="badge">datos de ejemplo</span></span>
+</div>
+
+<div class="table-wrap">
+    <table class="dtable">
+        <thead>
+            <tr><th scope="col">Código</th><th scope="col">Superficie</th><th scope="col">Desde</th><th scope="col">Hasta</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var tramo in DatosDeEjemplo.Tramos)
+            {
+                <tr>
+                    <td><a href="tramos/@tramo.Codigo">@tramo.Codigo</a></td>
+                    <td>@tramo.Superficie</td>
+                    <td>@Formato.Km(tramo.ProgresivaOrigenKm)</td>
+                    <td>@Formato.Km(tramo.ProgresivaDestinoKm)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

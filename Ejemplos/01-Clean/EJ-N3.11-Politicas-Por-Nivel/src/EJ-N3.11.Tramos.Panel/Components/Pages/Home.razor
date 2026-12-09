@@ -1,0 +1,58 @@
+@page "/"
+@inject IHttpClientFactory Clientes
+
+<PageTitle>Inicio · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <span class="crumb__here" aria-current="page">Inicio</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Panel <em>vial</em></h1>
+        <p>Desde aquí se llega a cada sección: elegí una o usá el menú.</p>
+        @* La prueba de que el panel le pasa la sesión a la API: la API dice a quién reconoce. *@
+        <p id="sesion-en-la-api">@reconocimiento</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Secciones</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    <span class="section-label__count">@MapaDeNavegacion.Grupos.Sum(g => g.Secciones.Count) secciones</span>
+</div>
+
+<section class="grid">
+    @foreach (var grupo in MapaDeNavegacion.Grupos)
+    {
+        @foreach (var seccion in grupo.Secciones)
+        {
+            <a class="card" href="@seccion.Ruta">
+                <span class="card__title">@seccion.Titulo</span>
+                <p class="card__desc">@seccion.Descripcion</p>
+            </a>
+        }
+    }
+</section>
+
+@code {
+    private string reconocimiento = "";
+
+    // La página se dibuja en el servidor, dentro del pedido del navegador: el cliente «Api» toma de ese pedido la
+    // cookie de sesión y se la pasa a la API (ReenvioDeLaSesion).
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var api = Clientes.CreateClient(ApiDeTramos.Nombre);
+            using var respuesta = await api.GetAsync("api/cuentas/sesion");
+            reconocimiento = respuesta.IsSuccessStatusCode
+                ? $"La API te reconoce como «{(await respuesta.Content.ReadFromJsonAsync<SesionResponse>())?.Usuario}»."
+                : $"La API no reconoce la sesión: respondió {(int)respuesta.StatusCode}.";
+        }
+        catch (HttpRequestException)
+        {
+            reconocimiento = "La API no respondió.";
+        }
+    }
+}

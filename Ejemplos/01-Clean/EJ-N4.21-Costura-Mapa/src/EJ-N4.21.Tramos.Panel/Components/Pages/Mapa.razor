@@ -1,0 +1,37 @@
+@page "/mapa"
+@rendermode InteractiveServer
+@using System.Text.Json
+
+<PageTitle>Mapa del tramo</PageTitle>
+
+<h1>Mapa del tramo</h1>
+<p>Tocá la línea del tramo: el mapa (JavaScript) avisa a esta página (C#), y la página muestra el acuse.</p>
+
+<MapaTramo Vista="vista" AlActivarTramo="Registrar" />
+
+<p id="acuse">@mensaje</p>
+
+@* El viaje: la vista que salió de C# y el acuse que volvió. Es la forma del fixture del proyecto del bundle. *@
+<pre id="viaje">@viaje</pre>
+
+@code {
+    // Un tramo ILUSTRATIVO, el mismo de mapa-tramo/fixture/viaje.json.
+    private readonly VistaDto vista = new([
+        new TramoEnMapaDto(
+            Guid.Parse("6f1c2a7e-3b9d-4c55-9a40-2d8e1f0b7c31"),
+            "RN99990040",
+            [new(-38.9516, -68.0591), new(-38.9475, -68.042), new(-38.9433, -68.0287)])
+    ]);
+
+    private string mensaje = "Todavía no tocaste ningún tramo.";
+    private string viaje = "";
+
+    // Las mismas convenciones que la interop: nombres en camelCase.
+    private static readonly JsonSerializerOptions Web = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
+    private void Registrar(AcuseDeActivacion acuse)
+    {
+        mensaje = $"Llegó el acuse: tocaste el tramo {acuse.Codigo ?? "(sin código)"}.";
+        viaje = JsonSerializer.Serialize(new { vista, acuse }, Web);
+    }
+}

@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Mapa</RootNamespace>
+    <!-- El PackageId sale del AssemblyName: los estáticos se sirven en _content/Tramos.Mapa/. -->
+    <AssemblyName>Tramos.Mapa</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- El proyecto del bundle: TypeScript, con su propia construcción. Esta biblioteca es su único generador. -->
+    <CarpetaDelBundle>$(MSBuildThisFileDirectory)..\..\mapa-tramo\</CarpetaDelBundle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Todo lo que cambia el bundle: las fuentes, el bloqueo y la configuración. Las pruebas no cuentan. -->
+    <FuenteDelBundle Include="$(CarpetaDelBundle)src\*.ts;$(CarpetaDelBundle)package.json;$(CarpetaDelBundle)package-lock.json;$(CarpetaDelBundle)tsconfig.json" />
+    <SalidaDelBundle Include="$(CarpetaDelBundle)dist\mapa.js;$(CarpetaDelBundle)dist\main.js;$(CarpetaDelBundle)dist\leaflet.css" />
+  </ItemGroup>
+
+  <!-- 1. Construir el bundle: npm ci y npm run build, sólo si cambió alguna fuente (Inputs y Outputs).
+       Hace falta Node; la versión está en un solo lugar, «engines» de package.json, y npm la compara (.npmrc). -->
+  <Target Name="ConstruirBundle" Inputs="@(FuenteDelBundle)" Outputs="@(SalidaDelBundle)">
+    <Exec Command="node --version" ContinueOnError="true" StandardOutputImportance="low">
+      <Output TaskParameter="ExitCode" PropertyName="SalidaDeNode" />
+    </Exec>
+    <Error Condition="'$(SalidaDeNode)' != '0'"
+           Text="Para construir el mapa hace falta Node, en la versión que pide mapa-tramo/package.json («engines»). Instalalo, o construí el bundle aparte con «npm ci» y «npm run build» en mapa-tramo/." />
+    <Exec Command="npm ci --no-fund --no-audit" WorkingDirectory="$(CarpetaDelBundle)" />
+    <Exec Command="npm run build" WorkingDirectory="$(CarpetaDelBundle)" />
+  </Target>
+
+  <!-- 2. Entregar: copiar la salida a los estáticos de la biblioteca. wwwroot/js y wwwroot/css no se versionan. -->
+  <Target Name="EntregarBundle" DependsOnTargets="ConstruirBundle" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="$(CarpetaDelBundle)dist\mapa.js;$(CarpetaDelBundle)dist\main.js" DestinationFolder="wwwroot\js\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(CarpetaDelBundle)dist\leaflet.css" DestinationFolder="wwwroot\css\" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- 3. Declarar lo copiado como estático DENTRO de un target. Los ítems se evalúan antes de que corra
+       cualquier target: en un build desde limpio, el glob de wwwroot/** no ve lo que se copió recién.
+       Exclude="@(Content)": si ya estaba al evaluar (segundo build), el glob lo trajo y no se agrega dos veces. -->
+  <Target Name="DeclararArtefactos" AfterTargets="EntregarBundle" BeforeTargets="ResolveStaticWebAssetsInputs">
+    <ItemGroup>
+      <Content Include="wwwroot\js\mapa.js;wwwroot\js\main.js;wwwroot\css\leaflet.css" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

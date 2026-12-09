@@ -1,0 +1,35 @@
+@page "/zonas"
+
+<PageTitle>Zonas · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Zonas</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Zonas <em>de la red</em></h1>
+        <p>Las zonas en que el organismo divide la red vial.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Todas las zonas</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    <span class="section-label__count">@DatosDeEjemplo.Zonas.Count zonas · <span class="badge">datos de ejemplo</span></span>
+</div>
+
+<div class="table-wrap">
+    <table class="dtable">
+        <thead>
+            <tr><th scope="col">Número</th><th scope="col">Nombre</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var zona in DatosDeEjemplo.Zonas)
+            {
+                <tr><td>@zona.Numero</td><td>@zona.Nombre</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

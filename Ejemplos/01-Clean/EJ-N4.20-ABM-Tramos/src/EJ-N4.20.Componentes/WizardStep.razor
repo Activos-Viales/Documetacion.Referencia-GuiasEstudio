@@ -1,0 +1,16 @@
+@* Un paso del asistente: se dibuja sólo cuando es el vigente. Lo que el paso muestra se enlaza al
+   modelo de la página, no a un estado propio del paso. *@
+
+@if (Wizard.CurrentStep == Number)
+{
+    <div class="wizard__contenido" data-paso="@Number">@ChildContent</div>
+}
+
+@code {
+    [CascadingParameter] private Wizard Wizard { get; set; } = default!;
+
+    /// <summary>El número del paso, contado desde 1.</summary>
+    [Parameter, EditorRequired] public int Number { get; set; }
+
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,35 @@
+@page "/rutas"
+
+<PageTitle>Rutas · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Rutas</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Rutas <em>de la red</em></h1>
+        <p>Cada ruta, con su código y la zona a la que pertenece.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Todas las rutas</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    <span class="section-label__count">@DatosDeEjemplo.Rutas.Count rutas · <span class="badge">datos de ejemplo</span></span>
+</div>
+
+<div class="table-wrap">
+    <table class="dtable">
+        <thead>
+            <tr><th scope="col">Código</th><th scope="col">Nombre</th><th scope="col">Zona</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var ruta in DatosDeEjemplo.Rutas)
+            {
+                <tr><td>@ruta.Codigo</td><td>@ruta.Nombre</td><td>@ruta.Zona</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

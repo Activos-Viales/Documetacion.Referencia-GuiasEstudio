@@ -1,0 +1,134 @@
+@page "/tramos/nuevo"
+@attribute [Authorize(Policy = Politicas.AltaYModificacion)]
+@using System.Text.Json
+@inject IHttpClientFactory Clientes
+@inject NavigationManager Nav
+
+@* El alta del tramo desde el panel. La página pide la política del alta: a un nivel 1 el servidor ni se la dibuja
+   (lo manda a /sin-permiso). Pero quien decide es la API: el panel le manda lo escrito con la cookie de la persona y
+   muestra lo que ella responde. Si la API dice 403, el panel muestra «sin permiso», aunque haya dibujado el
+   formulario. Sin @rendermode: el formulario viaja por POST y la respuesta se dibuja en el servidor. *@
+
+<PageTitle>Nuevo tramo · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="tramos">Tramos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Nuevo</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Nuevo <em>tramo</em></h1>
+        <p>El panel le pasa a la API lo que escribiste; la API decide si se guarda.</p>
+    </div>
+</div>
+
+@if (resultado == Resultado.SinPermiso)
+{
+    <SinPermiso />
+}
+else
+{
+    @if (resultado == Resultado.Guardado)
+    {
+        @* El acuse sale de la respuesta: sólo si la API dijo 201. *@
+        <p class="msg-state" id="acuse" role="status">Tramo @Pedido!.Codigo guardado.</p>
+    }
+    else if (rechazo is not null)
+    {
+        <p class="msg-state" id="rechazo" role="alert">@rechazo</p>
+    }
+
+    <EditForm Model="Pedido" FormName="alta-de-tramo" OnSubmit="Enviar" class="form-ingreso">
+        <label class="field__label" for="codigo">Código</label>
+        <InputText class="form-ingreso__campo" id="codigo" @bind-Value="Pedido!.Codigo" />
+
+        <label class="field__label" for="superficie">Superficie</label>
+        <InputSelect class="form-ingreso__campo" id="superficie" @bind-Value="Pedido!.Superficie">
+            <option value="Pavimentada">Pavimentada</option>
+            <option value="NoPavimentada">No pavimentada</option>
+        </InputSelect>
+
+        <label class="field__label" for="origen">Desde (km)</label>
+        <InputNumber class="form-ingreso__campo" id="origen" @bind-Value="Pedido!.ProgresivaOrigenKm" step="0.001" />
+
+        <label class="field__label" for="destino">Hasta (km)</label>
+        <InputNumber class="form-ingreso__campo" id="destino" @bind-Value="Pedido!.ProgresivaDestinoKm" step="0.001" />
+
+        <button type="submit" class="btn btn--primario">Guardar</button>
+    </EditForm>
+}
+
+@code {
+    /// <summary>Lo que escribe la persona. Llega del formulario en el POST.</summary>
+    [SupplyParameterFromForm]
+    private Formulario? Pedido { get; set; }
+
+    private enum Resultado { Ninguno, Guardado, SinPermiso }
+
+    private Resultado resultado;
+    private string? rechazo;
+
+    protected override void OnInitialized() => Pedido ??= new();
+
+    private async Task Enviar()
+    {
+        var api = Clientes.CreateClient(ApiDeTramos.Nombre);
+        try
+        {
+            using var respuesta = await api.PostAsJsonAsync("api/tramos", new AltaDeTramoRequest(
+                Pedido!.Codigo, Pedido.Superficie, Pedido.ProgresivaOrigenKm, Pedido.ProgresivaDestinoKm));
+
+            switch ((int)respuesta.StatusCode)
+            {
+                case StatusCodes.Status201Created:
+                    resultado = Resultado.Guardado;
+                    break;
+                case StatusCodes.Status403Forbidden:
+                    // La API sabe quién es y su nivel no alcanza: la misma negativa que recibe quien llama a la API.
+                    resultado = Resultado.SinPermiso;
+                    break;
+                case StatusCodes.Status401Unauthorized:
+                    // La API no reconoce la sesión: a ingresar de nuevo, y volver aquí.
+                    Nav.NavigateTo($"ingreso?ReturnUrl={Uri.EscapeDataString("/tramos/nuevo")}", forceLoad: true);
+                    break;
+                default:
+                    rechazo = await Rechazo(respuesta);
+                    break;
+            }
+        }
+        catch (HttpRequestException)
+        {
+            rechazo = "La API no respondió. Lo que escribiste no se guardó.";
+        }
+    }
+
+    /// <summary>El motivo que da la API (ProblemDetails): el «detail» de una regla (422) o los errores de forma (400).</summary>
+    private static async Task<string> Rechazo(HttpResponseMessage respuesta)
+    {
+        try
+        {
+            using var problema = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
+            var raiz = problema.RootElement;
+            if (raiz.TryGetProperty("detail", out var detalle) && detalle.ValueKind == JsonValueKind.String)
+                return detalle.GetString()!;
+            if (raiz.TryGetProperty("errors", out var errores) && errores.ValueKind == JsonValueKind.Object)
+                return string.Join(" ", errores.EnumerateObject()
+                    .SelectMany(e => e.Value.EnumerateArray().Select(m => m.GetString())));
+        }
+        catch (JsonException)
+        {
+        }
+        return $"La API rechazó el alta ({(int)respuesta.StatusCode}).";
+    }
+
+    /// <summary>Los campos del formulario, que se pueden escribir. El contrato (AltaDeTramoRequest) no se toca.</summary>
+    public sealed class Formulario
+    {
+        public string? Codigo { get; set; }
+        public string? Superficie { get; set; } = "Pavimentada";
+        public decimal? ProgresivaOrigenKm { get; set; }
+        public decimal? ProgresivaDestinoKm { get; set; }
+    }
+}

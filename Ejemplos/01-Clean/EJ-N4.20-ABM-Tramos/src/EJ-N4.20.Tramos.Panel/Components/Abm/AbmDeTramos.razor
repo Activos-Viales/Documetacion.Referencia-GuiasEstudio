@@ -1,0 +1,476 @@
+@inject ClienteDeTramos Api
+@inject NavigationManager Navegacion
+
+@* El ABM de tramos: la cabecera con «Nuevo tramo», el rótulo con la cuenta y el contenido (barra, tabla, paginador).
+   Es interactivo (abre el alta, la edición y la guarda de la baja). La página le pasa el estado de la dirección tal
+   como llegó, en texto; la conversión es de EstadoDeLaLista. La pantalla no decide ninguna regla del tramo: lo que
+   rechaza la API se muestra al lado del campo que nombra. *@
+
+<div class="head">
+    <div>
+        <h1>Tramos <em>de la red</em></h1>
+        <p>Cada tramo es una parte de una ruta, entre dos progresivas.</p>
+    </div>
+    <div class="head__actions">
+        <button type="button" class="btn btn--primario" data-accion="nuevo" @onclick="AbrirAlta">Nuevo tramo</button>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>@(estado.Q is null ? "Todos los tramos" : $"Tramos con «{estado.Q}»")</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    @if (pagina is not null)
+    {
+        <span class="section-label__count">@pagina.Total @(pagina.Total == 1 ? "tramo" : "tramos") · página @estado.Page de @Paginas</span>
+    }
+</div>
+
+<div class="contenido">
+    @if (acuse is not null)
+    {
+        <p class="msg-state msg-state--ok" role="status" data-acuse>@acuse</p>
+    }
+    @if (errorDeBaja is not null)
+    {
+        <p class="msg-state msg-state--error" role="alert">@errorDeBaja</p>
+    }
+
+    @* La barra: el filtro es un formulario GET, así que buscar es cambiar la dirección (y volver a la página 1). *@
+    <div class="toolbar">
+        <form class="toolbar__buscar" method="get" action="tramos" role="search">
+            <label class="sr-only" for="buscar">Buscar en el código</label>
+            <input class="form__input" id="buscar" name="q" value="@estado.Q" placeholder="Buscar en el código (RN9998, 0050…)" />
+            <input type="hidden" name="size" value="@estado.Size" />
+            <input type="hidden" name="orden" value="@estado.Orden" />
+            <button type="submit" class="btn btn--secundario">Buscar</button>
+        </form>
+        <nav class="toolbar__tamanos" aria-label="Tramos por página">
+            <span>Por página:</span>
+            @foreach (var tamano in EstadoDeLaLista.Tamanos)
+            {
+                <a class="pager__link @(tamano == estado.Size ? "is-active" : null)" href="@estado.ConTamano(tamano).Href"
+                   aria-current="@(tamano == estado.Size ? "true" : null)">@tamano</a>
+            }
+        </nav>
+    </div>
+
+    @if (pagina is null)
+    {
+        <p class="msg-state msg-state--error" role="alert">No se pudo leer la lista de tramos: el servidor no respondió. <a href="@estado.Href">Reintentar</a></p>
+    }
+    else if (pagina.Total == 0 && estado.Q is null)
+    {
+        <p class="msg-state" data-vacio="sin-datos">Todavía no hay tramos. Dé de alta el primero con «Nuevo tramo».</p>
+    }
+    else if (pagina.Total == 0)
+    {
+        <p class="msg-state" data-vacio="sin-coincidencias">Ningún tramo tiene «@estado.Q» en el código. <a href="@estado.SinFiltro().Href">Quitar el filtro</a></p>
+    }
+    else if (pagina.Tramos.Count == 0)
+    {
+        <p class="msg-state">La página @estado.Page no existe: hay @Paginas. <a href="@estado.ConPagina(Paginas).Href">Ir a la última</a></p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="dtable">
+                <thead>
+                    <tr>
+                        <th scope="col" aria-sort="@Sentido("codigo")"><a href="@estado.ConOrden(Siguiente("codigo")).Href">Código</a></th>
+                        <th scope="col">Superficie</th>
+                        <th scope="col" aria-sort="@Sentido("origen")"><a href="@estado.ConOrden(Siguiente("origen")).Href">Desde</a></th>
+                        <th scope="col">Hasta</th>
+                        <th scope="col"><span class="sr-only">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tramo in pagina.Tramos)
+                    {
+                        var nombre = tramo.Codigo ?? "sin código";
+                        <tr>
+                            <td>@nombre</td>
+                            <td>@Superficies.Rotulo(tramo.Superficie)</td>
+                            <td>@Formato.Km(tramo.ProgresivaOrigenKm)</td>
+                            <td>@Formato.Km(tramo.ProgresivaDestinoKm)</td>
+                            <td class="dtable__acciones">
+                                @* Lo frecuente con íconos; lo destructivo, aparte, en «⋮». Ver es ir a otra dirección: un enlace. *@
+                                <a class="icon-btn" href="tramos/@tramo.Id" aria-label="Ver el tramo @nombre" data-accion="ver">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </a>
+                                <button type="button" class="icon-btn" aria-label="Editar el tramo @nombre" data-accion="editar"
+                                        disabled="@enCurso" @onclick="() => AbrirEdicion(tramo)">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                                </button>
+                                <div class="row-menu @(menuAbierto == tramo.Id ? "is-open" : null)">
+                                    <button type="button" class="icon-btn" aria-haspopup="menu" aria-expanded="@(menuAbierto == tramo.Id ? "true" : "false")"
+                                            aria-label="Más acciones del tramo @nombre" data-accion="mas" disabled="@enCurso"
+                                            @onclick="() => AlternarMenu(tramo.Id)">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+                                    </button>
+                                    <div class="row-menu__panel" role="menu" hidden="@(menuAbierto != tramo.Id)">
+                                        <button type="button" role="menuitem" class="row-menu__item row-menu__item--danger" data-accion="baja"
+                                                @onclick="() => DarDeBajaAsync(tramo)">Dar de baja</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* El paginador usa enlaces, no eventos: cada página es una dirección. *@
+        <nav class="pager" aria-label="Páginas">
+            @if (estado.Page > 1)
+            {
+                <a class="pager__link" href="@estado.ConPagina(estado.Page - 1).Href" rel="prev">Anterior</a>
+            }
+            else
+            {
+                <span class="pager__link is-disabled" aria-disabled="true">Anterior</span>
+            }
+            @for (var numero = 1; numero <= Paginas; numero++)
+            {
+                if (numero == estado.Page)
+                {
+                    <span class="pager__link is-active" aria-current="page">@numero</span>
+                }
+                else
+                {
+                    <a class="pager__link" href="@estado.ConPagina(numero).Href">@numero</a>
+                }
+            }
+            @if (estado.Page < Paginas)
+            {
+                <a class="pager__link" href="@estado.ConPagina(estado.Page + 1).Href" rel="next">Siguiente</a>
+            }
+            else
+            {
+                <span class="pager__link is-disabled" aria-disabled="true">Siguiente</span>
+            }
+        </nav>
+    }
+</div>
+
+@* El alta, en un modal con el asistente de la biblioteca: código y superficie, después las progresivas. *@
+@if (alta is not null)
+{
+    <div class="modal-form" data-modal="alta">
+        <div class="modal-form__caja" role="dialog" aria-modal="true" aria-labelledby="asistente-titulo">
+            <Wizard Title="Nuevo tramo" Labels="PasosDelAlta" CurrentStep="alta.Paso" OnStepChange="CambiarPaso"
+                    OnConfirm="DarDeAltaAsync" ConfirmLabel="Dar de alta" BusyLabel="Dando de alta…" Busy="enCurso">
+                <WizardStep Number="1">
+                    <div class="form__row">
+                        <label class="form__label" for="alta-codigo">Código</label>
+                        <input class="form__input" id="alta-codigo" @bind="alta.Codigo" placeholder="RN99990040"
+                               aria-invalid="@Invalido("codigo")" aria-describedby="alta-codigo-error" />
+                        <p class="form__error" id="alta-codigo-error">@Mensaje("codigo")</p>
+                    </div>
+                    <div class="form__row">
+                        <label class="form__label" for="alta-superficie">Superficie</label>
+                        <select class="form__input" id="alta-superficie" @bind="alta.Superficie"
+                                aria-invalid="@Invalido("superficie")" aria-describedby="alta-superficie-error">
+                            @foreach (var (valor, rotulo) in Superficies.Catalogo)
+                            {
+                                <option value="@valor">@rotulo</option>
+                            }
+                        </select>
+                        <p class="form__error" id="alta-superficie-error">@Mensaje("superficie")</p>
+                    </div>
+                </WizardStep>
+                <WizardStep Number="2">
+                    <div class="form__row">
+                        <label class="form__label" for="alta-origen">Progresiva de origen (km)</label>
+                        <input class="form__input" id="alta-origen" type="number" step="0.001" @bind="alta.Origen"
+                               aria-invalid="@Invalido("progresivaOrigenKm")" aria-describedby="alta-origen-error" />
+                        <p class="form__error" id="alta-origen-error">@Mensaje("progresivaOrigenKm")</p>
+                    </div>
+                    <div class="form__row">
+                        <label class="form__label" for="alta-destino">Progresiva de destino (km)</label>
+                        <input class="form__input" id="alta-destino" type="number" step="0.001" @bind="alta.Destino"
+                               aria-invalid="@Invalido("progresivaDestinoKm")" aria-describedby="alta-destino-error" />
+                        <p class="form__error" id="alta-destino-error">@Mensaje("progresivaDestinoKm")</p>
+                    </div>
+                </WizardStep>
+            </Wizard>
+            @if (general is not null)
+            {
+                <p class="msg-state msg-state--error" role="alert">@general</p>
+            }
+            <div class="modal-form__pie">
+                <button type="button" class="btn btn--secundario" data-accion="cerrar" disabled="@enCurso" @onclick="Cerrar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+@* La modificación (historia HC-4): la superficie y las progresivas. El código no se corrige aquí. *@
+@if (edicion is not null)
+{
+    <div class="modal-form" data-modal="edicion">
+        <form class="modal-form__caja" role="dialog" aria-modal="true" aria-labelledby="edicion-titulo" @onsubmit="GuardarCambiosAsync">
+            <h2 class="modal-form__titulo" id="edicion-titulo">Editar el tramo @edicion.Codigo</h2>
+            <div class="form__row">
+                <label class="form__label" for="edicion-superficie">Superficie</label>
+                <select class="form__input" id="edicion-superficie" @bind="edicion.Superficie"
+                        aria-invalid="@Invalido("superficie")" aria-describedby="edicion-superficie-error">
+                    @foreach (var (valor, rotulo) in Superficies.Catalogo)
+                    {
+                        <option value="@valor">@rotulo</option>
+                    }
+                </select>
+                <p class="form__error" id="edicion-superficie-error">@Mensaje("superficie")</p>
+            </div>
+            <div class="form__row">
+                <label class="form__label" for="edicion-origen">Progresiva de origen (km)</label>
+                <input class="form__input" id="edicion-origen" type="number" step="0.001" @bind="edicion.Origen"
+                       aria-invalid="@Invalido("progresivaOrigenKm")" aria-describedby="edicion-origen-error" />
+                <p class="form__error" id="edicion-origen-error">@Mensaje("progresivaOrigenKm")</p>
+            </div>
+            <div class="form__row">
+                <label class="form__label" for="edicion-destino">Progresiva de destino (km)</label>
+                <input class="form__input" id="edicion-destino" type="number" step="0.001" @bind="edicion.Destino"
+                       aria-invalid="@Invalido("progresivaDestinoKm")" aria-describedby="edicion-destino-error" />
+                <p class="form__error" id="edicion-destino-error">@Mensaje("progresivaDestinoKm")</p>
+            </div>
+            @if (general is not null)
+            {
+                <p class="msg-state msg-state--error" role="alert">@general</p>
+            }
+            <div class="modal-form__pie">
+                <button type="button" class="btn btn--secundario" data-accion="cerrar" disabled="@enCurso" @onclick="Cerrar">Cancelar</button>
+                <button type="submit" class="btn btn--primario" data-accion="guardar" disabled="@enCurso"
+                        aria-busy="@(enCurso ? "true" : null)">@(enCurso ? "Guardando…" : "Guardar cambios")</button>
+            </div>
+        </form>
+    </div>
+}
+
+<Dialog @ref="dialogo" />
+
+@code {
+    /// <summary>Los cuatro parámetros de la dirección, como llegaron (texto o nada).</summary>
+    [Parameter] public string? Page { get; set; }
+    [Parameter] public string? Size { get; set; }
+    [Parameter] public string? Q { get; set; }
+    [Parameter] public string? Orden { get; set; }
+
+    private static readonly IReadOnlyList<string> PasosDelAlta = ["Código y superficie", "Progresivas"];
+
+    /// <summary>Los datos que tienen campo en esta pantalla, con su nombre en el JSON de la API.</summary>
+    private static readonly string[] Campos = ["codigo", "superficie", "progresivaOrigenKm", "progresivaDestinoKm"];
+
+    /// <summary>Lo que la persona carga en el alta. Vive en la página, así que volver un paso no borra nada.</summary>
+    private sealed class DatosDelAlta
+    {
+        public int Paso { get; set; } = 1;
+        public string? Codigo { get; set; }
+        public string Superficie { get; set; } = "";
+        public decimal? Origen { get; set; }
+        public decimal? Destino { get; set; }
+    }
+
+    private sealed class DatosDeLaEdicion
+    {
+        public Guid Id { get; init; }
+        public string Codigo { get; init; } = "";
+        public string Superficie { get; set; } = "";
+        public decimal? Origen { get; set; }
+        public decimal? Destino { get; set; }
+    }
+
+    private EstadoDeLaLista estado = EstadoDeLaLista.PorOmision;
+    private PaginaDeTramosResponse? pagina;
+    private DatosDelAlta? alta;
+    private DatosDeLaEdicion? edicion;
+    private Dialog dialogo = null!;
+    private Guid? menuAbierto;
+    private bool enCurso;
+    private string? acuse;
+    private string? errorDeBaja;
+    private string? general;
+    private Dictionary<string, string> mensajes = new(StringComparer.OrdinalIgnoreCase);
+
+    private int Paginas => pagina is null || pagina.Total == 0 ? 1 : (pagina.Total + estado.Size - 1) / estado.Size;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        estado = EstadoDeLaLista.Desde(Page, Size, Q, Orden);
+        await LeerAsync();
+    }
+
+    /// <summary>La lista se lee del servidor: al llegar y después de cada acción. Nunca se filtra la página recibida.</summary>
+    private async Task LeerAsync() => pagina = await Api.PaginaAsync(estado);
+
+    private string? Sentido(string columna) =>
+        estado.Orden == columna ? "ascending" : estado.Orden == "-" + columna ? "descending" : null;
+
+    private string Siguiente(string columna) => estado.Orden == columna ? "-" + columna : columna;
+
+    private string? Mensaje(string campo) => mensajes.GetValueOrDefault(campo);
+
+    private string? Invalido(string campo) => mensajes.ContainsKey(campo) ? "true" : null;
+
+    private void Limpiar()
+    {
+        mensajes = new(StringComparer.OrdinalIgnoreCase);
+        general = null;
+        acuse = null;
+        errorDeBaja = null;
+        menuAbierto = null;
+    }
+
+    private void AbrirAlta()
+    {
+        Limpiar();
+        alta = new DatosDelAlta();
+    }
+
+    private void AbrirEdicion(TramoResponse tramo)
+    {
+        Limpiar();
+        edicion = new DatosDeLaEdicion
+        {
+            Id = tramo.Id,
+            Codigo = tramo.Codigo ?? "sin código",
+            Superficie = tramo.Superficie,
+            Origen = tramo.ProgresivaOrigenKm,
+            Destino = tramo.ProgresivaDestinoKm,
+        };
+    }
+
+    private void Cerrar()
+    {
+        alta = null;
+        edicion = null;
+        mensajes = new(StringComparer.OrdinalIgnoreCase);
+        general = null;
+    }
+
+    private void AlternarMenu(Guid id) => menuAbierto = menuAbierto == id ? null : id;
+
+    /// <summary>El asistente pide cambiar de paso. Sin código no se avanza: es lo único que anticipa la pantalla.</summary>
+    private void CambiarPaso(int paso)
+    {
+        if (alta is null)
+            return;
+        if (paso > alta.Paso && string.IsNullOrWhiteSpace(alta.Codigo))
+        {
+            mensajes["codigo"] = "Escriba el código del tramo.";
+            return;
+        }
+        mensajes.Remove("codigo");
+        alta.Paso = Math.Clamp(paso, 1, PasosDelAlta.Count);
+    }
+
+    private async Task DarDeAltaAsync()
+    {
+        if (alta is null)
+            return;
+        mensajes = new(StringComparer.OrdinalIgnoreCase);
+        general = null;
+        enCurso = true;
+
+        var pedido = new AltaDeTramoRequest(alta.Codigo, Vacio(alta.Superficie), alta.Origen, alta.Destino);
+        var resultado = await Api.AltaAsync(pedido);
+        enCurso = false;
+
+        if (resultado is ResultadoDelEnvio.Hecho hecho)
+        {
+            // El servidor dijo que sí: recién ahora hay acuse. El código del acuse es el que guardó el servidor
+            // (se lee en la ubicación que devolvió), y la lista se vuelve a leer.
+            alta = null;
+            var guardado = hecho.Ubicacion is { } ubicacion && Guid.TryParse(ubicacion.Segments[^1], out var id)
+                ? (await Api.ObtenerAsync(id)).Tramo
+                : null;
+            acuse = guardado?.Codigo is { } codigo ? $"Tramo {codigo} guardado." : "Tramo guardado.";
+            await LeerAsync();
+            return;
+        }
+
+        MostrarRechazo(resultado);
+        // El mensaje queda en el paso de su campo: el asistente vuelve a ese paso, con todo lo escrito.
+        if (mensajes.ContainsKey("codigo") || mensajes.ContainsKey("superficie"))
+            alta.Paso = 1;
+        else if (mensajes.Count > 0)
+            alta.Paso = 2;
+    }
+
+    private async Task GuardarCambiosAsync()
+    {
+        if (edicion is null)
+            return;
+        mensajes = new(StringComparer.OrdinalIgnoreCase);
+        general = null;
+        enCurso = true;
+
+        var pedido = new ModificacionDeTramoRequest(Vacio(edicion.Superficie), edicion.Origen, edicion.Destino);
+        var resultado = await Api.ModificarAsync(edicion.Id, pedido);
+        enCurso = false;
+
+        if (resultado is ResultadoDelEnvio.Hecho)
+        {
+            acuse = $"Tramo {edicion.Codigo} actualizado.";
+            edicion = null;
+            await LeerAsync();
+            return;
+        }
+
+        MostrarRechazo(resultado);
+    }
+
+    private async Task DarDeBajaAsync(TramoResponse tramo)
+    {
+        Limpiar();
+        var nombre = tramo.Codigo ?? "sin código";
+
+        // La guarda nombra lo que se borra, y el verbo del botón es el del acto.
+        var confirmo = await dialogo.ConfirmAsync(new ConfirmationRequest(
+            $"¿Dar de baja el tramo {nombre}?",
+            "El tramo deja de estar en la red. No se puede deshacer.",
+            "Dar de baja"));
+        if (!confirmo)
+            return;
+
+        enCurso = true;
+        var resultado = await Api.DarDeBajaAsync(tramo.Id);
+        enCurso = false;
+
+        switch (resultado)
+        {
+            case ResultadoDelEnvio.Hecho:
+                acuse = $"Tramo {nombre} dado de baja.";
+                break;
+            case ResultadoDelEnvio.Rechazado { Rechazo: var rechazo }:
+                errorDeBaja = $"No se dio de baja: {rechazo.Mensaje}";
+                break;
+            default:
+                errorDeBaja = "No se dio de baja: el servidor no respondió. El tramo sigue en la lista.";
+                break;
+        }
+        await LeerAsync();
+    }
+
+    /// <summary>Cada mensaje del servidor va al campo que nombra; si no nombra ninguno, va abajo, en el modal.</summary>
+    private void MostrarRechazo(ResultadoDelEnvio resultado)
+    {
+        if (resultado is ResultadoDelEnvio.Rechazado { Rechazo: var rechazo })
+        {
+            foreach (var (campo, textos) in rechazo.PorCampo)
+            {
+                if (Campos.Contains(campo, StringComparer.OrdinalIgnoreCase))
+                    mensajes[campo] = string.Join(" ", textos);
+                else
+                    general = rechazo.Mensaje;   // un dato que esta pantalla no tiene: el mensaje va abajo
+            }
+            if (rechazo.PorCampo.Count == 0)
+                general = rechazo.Mensaje;
+        }
+        else
+        {
+            general = "No se pudo guardar: el servidor no respondió. Lo escrito sigue aquí; pruebe de nuevo.";
+        }
+    }
+
+    private static string? Vacio(string texto) => string.IsNullOrEmpty(texto) ? null : texto;
+}

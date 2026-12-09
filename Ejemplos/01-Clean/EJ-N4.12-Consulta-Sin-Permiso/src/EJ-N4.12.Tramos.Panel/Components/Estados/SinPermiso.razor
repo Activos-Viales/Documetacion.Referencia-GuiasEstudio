@@ -1,0 +1,32 @@
+@* El estado «sin permiso»: la persona ingresó, pero su nivel no alcanza para lo que pidió. Dice qué puede hacer y a
+   quién pedir más; no dice qué regla falló. Lo dibujan la página /sin-permiso (adonde manda el servidor), el
+   enrutador (NotAuthorized) y el alta, cuando la API responde 403. *@
+
+<div class="section-label">
+    <h2>Sin permiso</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+<p class="msg-state" id="sin-permiso" role="alert">
+    Tu cuenta (@nivel) no tiene permiso para esta acción. Con el nivel de consulta se ve todo lo que muestra el
+    panel, pero no se cargan ni se cambian datos. Si lo necesitás, pedile el nivel de carga a quien administra el panel.
+</p>
+
+<p><a href="@Volver">Volver a los tramos</a></p>
+
+@code {
+    /// <summary>Adónde lleva el enlace de vuelta.</summary>
+    [Parameter]
+    public string Volver { get; set; } = "tramos";
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? EstadoDeSesion { get; set; }
+
+    private string nivel = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (EstadoDeSesion is not null)
+            nivel = NivelDeLaSesion.Rotulo((await EstadoDeSesion).User);
+    }
+}

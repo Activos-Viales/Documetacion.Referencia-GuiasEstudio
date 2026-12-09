@@ -139,4 +139,17 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
   </ItemGroup>
 
+  <!-- Guía 1, identidad (EJ-N3.9 y los ejemplos que crecen de él): el almacén de cuentas de ASP.NET Core Identity sobre
+       EF Core. La cookie de sesión, el anillo de claves (Data Protection) y SignInManager vienen con el framework
+       (Microsoft.AspNetCore.App): no son paquetes. Fuente: nuget.org, consultada el 2026-12-09:
+       - la vigente de la línea 10.0 es https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16
+         (publicada el 2026-12-08), pero su .nuspec pide Microsoft.EntityFrameworkCore.Relational 10.0.16, y esta raíz
+         fija EF Core 10.0.12;
+       - se toma https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.12 (publicada el
+         2026-09-08), cuyo .nuspec pide Relational 10.0.12 y Microsoft.Extensions.Identity.Stores 10.0.12: la misma
+         versión que EF Core. Si EF Core sube, ésta sube con él, sólo con una corrida que lo pruebe. -->
+  <ItemGroup Label="Guia 1 - identidad (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
+  </ItemGroup>
+
 </Project>

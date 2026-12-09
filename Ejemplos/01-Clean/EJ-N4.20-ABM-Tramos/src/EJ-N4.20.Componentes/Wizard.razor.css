@@ -1,0 +1,75 @@
+/* Estilo aislado del asistente. Ningún valor suelto: todo es token de componentes.css. */
+.wizard {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.wizard__cabecera,
+.wizard__cuerpo,
+.wizard__pie {
+    padding: var(--espacio-4);
+}
+
+.wizard__titulo {
+    margin: 0 0 var(--espacio-2);
+    font-size: var(--texto-titulo);
+}
+
+.wizard__pasos {
+    display: flex;
+    gap: var(--espacio-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wizard__paso {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    color: var(--ink-soft);
+}
+
+.wizard__marca {
+    display: inline-grid;
+    place-items: center;
+    width: var(--espacio-6);
+    height: var(--espacio-6);
+    border: 1px solid var(--ink-soft);
+    border-radius: 50%;
+}
+
+.wizard__paso.is-active {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.wizard__paso.is-active .wizard__marca {
+    border-color: var(--primario);
+    background: var(--primario);
+    color: var(--sobre-primario);
+}
+
+.wizard__paso--hecho .wizard__marca {
+    background: var(--primario-tint);
+}
+
+.wizard__contador {
+    margin: var(--espacio-2) 0 0;
+    color: var(--ink-soft);
+}
+
+.wizard__pie {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+}
+
+/* Adaptable: por debajo de 560 px los rótulos de los pasos se esconden y queda el contador. */
+@media (max-width: 560px) {
+    .wizard__rotulo {
+        display: none;
+    }
+}
