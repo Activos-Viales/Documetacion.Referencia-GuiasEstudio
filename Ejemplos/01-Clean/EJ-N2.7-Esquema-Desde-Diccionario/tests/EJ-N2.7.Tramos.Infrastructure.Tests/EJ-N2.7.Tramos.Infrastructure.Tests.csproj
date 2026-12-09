@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure.Tests</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <!-- Sólo Infrastructure: el modelo se arma en memoria, sin proveedor y sin base. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EJ-N2.7.Tramos.Infrastructure\EJ-N2.7.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

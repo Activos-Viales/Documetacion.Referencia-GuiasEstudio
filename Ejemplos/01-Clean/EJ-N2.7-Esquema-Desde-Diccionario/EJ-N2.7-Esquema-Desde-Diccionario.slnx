@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/EJ-N1.12/">
+    <Project Path="../EJ-N1.12-Entidad-Tramo/src/EJ-N1.12.Tramos.Domain/EJ-N1.12.Tramos.Domain.csproj" />
+  </Folder>
+  <Folder Name="/EJ-N1.13/">
+    <Project Path="../EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Application/EJ-N1.13.Tramos.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N2.7.Tramos.Domain.Red/EJ-N2.7.Tramos.Domain.Red.csproj" />
+    <Project Path="src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj" />
+    <Project Path="src/EJ-N2.7.Tramos.Demo/EJ-N2.7.Tramos.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

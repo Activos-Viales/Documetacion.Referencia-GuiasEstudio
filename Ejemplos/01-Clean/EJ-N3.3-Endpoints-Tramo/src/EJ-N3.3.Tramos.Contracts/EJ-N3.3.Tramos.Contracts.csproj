@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    El contrato público de la API: lo que viaja por HTTP. No referencia ningún otro proyecto, porque lo usan
+    también quienes llaman (el panel, una prueba, otro programa) y no tienen por qué conocer el dominio.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Contracts</RootNamespace>
+    <AssemblyName>Tramos.Contracts</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

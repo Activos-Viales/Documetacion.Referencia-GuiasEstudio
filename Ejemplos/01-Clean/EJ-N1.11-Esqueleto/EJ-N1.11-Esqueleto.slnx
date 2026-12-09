@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.Panel/EJ-N1.11.Tramos.Panel.csproj" />
+    <Project Path="src/EJ-N1.11.Tramos.WebAPI/EJ-N1.11.Tramos.WebAPI.csproj" />
+  </Folder>
+</Solution>

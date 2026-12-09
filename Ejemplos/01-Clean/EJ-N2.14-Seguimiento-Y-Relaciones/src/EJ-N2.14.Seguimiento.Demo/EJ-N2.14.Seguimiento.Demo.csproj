@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    El programa que recorre alta, edición y baja de un bacheo contra PostgreSQL e imprime el estado de
+    cada entidad y el SQL de cada SaveChangesAsync. Es el único proyecto que conoce el proveedor:
+    el contexto (Infrastructure.Seguimiento) sólo conoce EF Core.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Seguimiento.Demo</RootNamespace>
+    <AssemblyName>Seguimiento.Demo</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N2.14.Tramos.Infrastructure.Seguimiento\EJ-N2.14.Tramos.Infrastructure.Seguimiento.csproj" />
+  </ItemGroup>
+
+</Project>

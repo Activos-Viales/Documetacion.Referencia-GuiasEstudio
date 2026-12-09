@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Application</RootNamespace>
+    <AssemblyName>Tramos.Application</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- El dominio es el de EJ-N1.12: se referencia, no se copia. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\EJ-N1.12-Entidad-Tramo\src\EJ-N1.12.Tramos.Domain\EJ-N1.12.Tramos.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

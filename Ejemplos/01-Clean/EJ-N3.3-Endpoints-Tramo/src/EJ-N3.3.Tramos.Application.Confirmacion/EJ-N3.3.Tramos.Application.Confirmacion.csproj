@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Un puerto de Application: «confirmar los cambios», dicho sin nombrar la base. Va en un proyecto propio porque
+    la cadena no copia el Application de EJ-N1.13 (lo mismo que Domain.Red en EJ-N2.7). Sin paquetes.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Application</RootNamespace>
+    <AssemblyName>Tramos.Application.Confirmacion</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

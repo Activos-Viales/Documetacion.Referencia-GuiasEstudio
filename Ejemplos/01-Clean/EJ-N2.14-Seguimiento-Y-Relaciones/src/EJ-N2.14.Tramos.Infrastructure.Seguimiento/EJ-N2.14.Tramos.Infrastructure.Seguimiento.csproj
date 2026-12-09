@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure.Seguimiento</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Sólo EF Core, como el Infrastructure de EJ-N2.7: el proveedor lo pone quien arma el contexto (Demo). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <!-- Se referencia, no se copia: el contexto y las configuraciones de zona, ruta y tramo son los de EJ-N2.7. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\EJ-N2.7-Esquema-Desde-Diccionario\src\EJ-N2.7.Tramos.Infrastructure\EJ-N2.7.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\EJ-N2.14.Tramos.Domain.Bacheos\EJ-N2.14.Tramos.Domain.Bacheos.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    La red vial: zonas y rutas. Es parte de Domain (mismo espacio de nombres, Tramos.Domain), pero va en
+    un proyecto propio porque la cadena de ejemplos no copia el Domain de EJ-N1.12: lo referencia.
+    Igual que ese Domain, no referencia ningún paquete: no sabe que existe una base.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Domain</RootNamespace>
+    <AssemblyName>Tramos.Domain.Red</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- DomainException es la de EJ-N1.12. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\EJ-N1.12-Entidad-Tramo\src\EJ-N1.12.Tramos.Domain\EJ-N1.12.Tramos.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

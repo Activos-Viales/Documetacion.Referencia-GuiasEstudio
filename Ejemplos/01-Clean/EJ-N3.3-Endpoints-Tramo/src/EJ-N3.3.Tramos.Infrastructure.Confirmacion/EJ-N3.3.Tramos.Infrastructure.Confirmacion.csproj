@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- El adaptador del puerto IUnidadDeTrabajo sobre el contexto de EJ-N2.7. Paquetes: los de Infrastructure. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure.Confirmacion</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N3.3.Tramos.Application.Confirmacion\EJ-N3.3.Tramos.Application.Confirmacion.csproj" />
+    <ProjectReference Include="..\..\..\EJ-N2.7-Esquema-Desde-Diccionario\src\EJ-N2.7.Tramos.Infrastructure\EJ-N2.7.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
