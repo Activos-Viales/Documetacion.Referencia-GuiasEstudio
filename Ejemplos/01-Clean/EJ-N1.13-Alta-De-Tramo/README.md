@@ -1,16 +1,24 @@
-# EJ-N1.13 · El alta de un tramo y su regla, probada sin base
+# EJ-N1.13 · El alta de un tramo y sus reglas, probadas sin base
 
-**Qué demuestra.** El caso de uso `AltaDeTramo` (un command y su handler) en `Application`, que guarda por el puerto `ITramoRepository` sin saber qué base hay detrás. Su regla, «dos tramos no comparten código», se prueba con un repositorio falso en memoria: sin base, sin pantalla y sin Infrastructure. La prueba se vio primero en rojo (el handler sin la regla) y después en verde.
+**Qué demuestra.** El caso de uso `AltaDeTramo` (un command y su handler) en `Application`. Guarda por el puerto `ITramoRepository`, pregunta por el puerto `IConsultaDeRutas` si la ruta existe y confirma con `IUnidadDeTrabajo`, sin saber qué base hay detrás. Sus reglas («la ruta existe» y «dos tramos no comparten código») se prueban con dobles en memoria: sin base, sin pantalla y sin Infrastructure. La prueba del código repetido se ve en rojo con el handler sin la regla, y después en verde.
 
 **Temas.** T-N1.5.1 a T-N1.5.3 (capítulo de U-N1.5); su salida se compara con la de EJ-N1.17, que necesita base (T-N5.1.4, guía 2).
 
-**Lo que hay.** `src/EJ-N1.13.Tramos.Application/AltaDeTramo/`: `AltaDeTramoCommand` y `AltaDeTramoHandler`. `tests/EJ-N1.13.Tramos.Application.Tests/`: `FakeTramoRepository` y cuatro pruebas con NUnit.
+**Es EJ-N1.12 más el alta.** Esta carpeta es la solución completa en este paso: una copia de EJ-N1.12 a la que se suma, sólo en `Application` y sus pruebas:
 
-**Parte de EJ-N1.12.** `Application` referencia el proyecto `Domain` de `../EJ-N1.12-Entidad-Tramo/` (`Tramo`, `CodigoDeTramo`, `ITramoRepository`): no lo copia. La solución de esta carpeta lo incluye en la carpeta de solución `EJ-N1.12`.
+| Se suma | Dónde |
+| --- | --- |
+| `AltaDeTramoCommand` y `AltaDeTramoHandler` | `src/EJ-N1.13.Tramos.Application/AltaDeTramo/` |
+| los puertos `IConsultaDeRutas` e `IUnidadDeTrabajo` | `src/EJ-N1.13.Tramos.Application/` |
+| `FakeTramoRepository`, `FakeConsultaDeRutas`, `FakeUnidadDeTrabajo` y cinco pruebas del alta | `tests/EJ-N1.13.Tramos.Application.Tests/` |
 
-**Datos.** Sintéticos (ruta RN9999, ILUSTRATIVO).
+Lo demás no cambia.
 
-**Precondiciones.** El SDK de `global.json` (10.0.403), la carpeta de EJ-N1.12 al lado, y red para el primer restore. Paquetes: los de la raíz, más los dos de ejecución de pruebas de `tests/Directory.Packages.props` (como en EJ-N1.12).
+**Quién confirma.** El repositorio prepara el alta y no la confirma; el handler confirma una sola vez, al final, cuando todas las reglas pasaron. Si una regla rechaza el alta, no se guarda ni se confirma nada.
+
+**Datos.** Los de la historia del alta del caso de estudio: las rutas `RN9999`, `RN9998` y `RH0001` existen; el alta de `RN99990040`, pavimentado, del km 20 al 31,5, se acepta; otra vez el mismo código, o un código de la ruta `RN1234`, que no existe, se rechaza. ILUSTRATIVOS.
+
+**Precondiciones.** El SDK de `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y red para el primer restore. Paquetes: los de `Directory.Packages.props`, en la raíz del repo.
 
 **Cómo se corre** (desde esta carpeta):
 
@@ -18,4 +26,4 @@
 dotnet test EJ-N1.13-Alta-De-Tramo.slnx
 ```
 
-**Resultado esperado.** 4 pruebas en verde. Cómo se vio el rojo (qué se quitó del handler y qué dijo la prueba) está en `SALIDA.md`.
+**Resultado esperado.** Todas las pruebas en verde: 6 en `Application` (las cinco del alta y la de la capa) y las de las otras capas. Cómo se vio el rojo (qué se quitó del handler y qué dijo la prueba) está en `SALIDA.md`.

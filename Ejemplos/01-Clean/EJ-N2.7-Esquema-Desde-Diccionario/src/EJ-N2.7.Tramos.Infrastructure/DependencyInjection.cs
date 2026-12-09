@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Tramos.Application;
 using Tramos.Domain;
 using Tramos.Infrastructure.Persistence;
 using Tramos.Infrastructure.Persistence.Consultas;
@@ -8,20 +9,24 @@ using Tramos.Infrastructure.Persistence.Repositories;
 namespace Tramos.Infrastructure;
 
 /// <summary>
-/// Lo que Infrastructure le aporta al contenedor de dependencias: el contexto, con su base, y los
-/// adaptadores. Quien arranca la aplicación (Program.cs) llama a AddInfrastructure y no sabe nada más.
+/// Lo que Infrastructure le aporta al contenedor de dependencias: el contexto, con su base, y los adaptadores
+/// de los puertos. Quien arranca la aplicación (Program.cs) llama a AddInfrastructure y no sabe nada más.
 /// </summary>
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string cadenaDeConexion)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string? cadenaDeConexion)
     {
-        // El proveedor. Es la única línea que nombra el motor: el laboratorio decía UseSqlite; el motor
-        // del organismo es PostgreSQL, y la línea pasa a ser UseNpgsql. Domain y Application no cambian.
-        services.AddDbContext<TramosDbContext>(opciones => opciones.UseNpgsql(cadenaDeConexion));
+        // El proveedor. Es la única línea que nombra el motor: el laboratorio decía UseSqlite; el motor del
+        // organismo es PostgreSQL, y la línea pasa a ser UseNpgsql. Domain y Application no cambian.
+        // Las opciones se arman la primera vez que alguien pide el contexto: sin cadena, el error sale ahí.
+        services.AddDbContext<TramosDbContext>(opciones => opciones.UseNpgsql(
+            cadenaDeConexion ?? throw new InvalidOperationException(
+                "Falta la cadena de conexión «Tramos» (variable de entorno ConnectionStrings__Tramos).")));
 
         // Un contexto por ámbito (por pedido), y los adaptadores con el mismo ciclo de vida.
         services.AddScoped<ITramoRepository, TramoRepository>();
-        services.AddScoped<ConsultaDeRutas>();
+        services.AddScoped<IConsultaDeRutas, ConsultaDeRutas>();
+        services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
 
         return services;
     }

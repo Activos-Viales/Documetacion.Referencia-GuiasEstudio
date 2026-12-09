@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI.Tests</RootNamespace>
+    <AssemblyName>Tramos.WebAPI.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <!-- Mvc.Testing levanta la API dentro del proceso de la prueba (WebApplicationFactory): la guía 2 la enseña. -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EJ-N1.12.Tramos.WebAPI\EJ-N1.12.Tramos.WebAPI.csproj" />
+  </ItemGroup>
+
+</Project>

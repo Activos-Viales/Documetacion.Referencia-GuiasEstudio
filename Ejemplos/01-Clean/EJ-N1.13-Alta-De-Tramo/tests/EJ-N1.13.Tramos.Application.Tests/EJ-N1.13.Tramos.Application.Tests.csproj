@@ -10,6 +10,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" />
@@ -20,7 +21,6 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
-  <!-- Sólo Application: el dominio llega a través de ella. Ni base, ni Infrastructure. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\EJ-N1.13.Tramos.Application\EJ-N1.13.Tramos.Application.csproj" />
   </ItemGroup>

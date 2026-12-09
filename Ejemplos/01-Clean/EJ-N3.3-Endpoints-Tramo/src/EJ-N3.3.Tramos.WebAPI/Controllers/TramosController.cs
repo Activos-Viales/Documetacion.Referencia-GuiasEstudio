@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Tramos.Application;
 using Tramos.Application.AltaDeTramo;
 using Tramos.Contracts;
 using Tramos.Domain;
@@ -7,27 +6,25 @@ using Tramos.Domain;
 namespace Tramos.WebAPI.Controllers;
 
 /// <summary>
-/// La puerta de entrada HTTP del alta de tramos. No decide ninguna regla: traduce el pedido al Command,
-/// llama al caso de uso de EJ-N1.13 y traduce el resultado a un código HTTP.
+/// La puerta de entrada HTTP del tramo. No decide ninguna regla ni confirma nada: traduce el pedido al Command,
+/// llama al caso de uso (que valida y confirma) y traduce el resultado a un código HTTP.
 /// </summary>
 [ApiController]                 // valida el cuerpo antes de entrar a la acción: si no cumple, 400 automático
 [Route("api/tramos")]
 public class TramosController : ControllerBase
 {
     private readonly AltaDeTramoHandler _alta;
-    private readonly IUnidadDeTrabajo _unidadDeTrabajo;
     private readonly ITramoRepository _repositorio;
 
     // El contenedor arma el controlador en cada pedido y le pasa lo que pide su constructor.
-    public TramosController(AltaDeTramoHandler alta, IUnidadDeTrabajo unidadDeTrabajo, ITramoRepository repositorio)
+    public TramosController(AltaDeTramoHandler alta, ITramoRepository repositorio)
     {
         _alta = alta;
-        _unidadDeTrabajo = unidadDeTrabajo;
         _repositorio = repositorio;
     }
 
     /// <summary>POST /api/tramos: el alta. 201 con la ubicación del tramo nuevo; 400 si el pedido está mal
-    /// formado; 422 si el dominio lo rechaza.</summary>
+    /// formado; 422 si una regla del tramo o del alta lo rechaza.</summary>
     [HttpPost]
     public async Task<IActionResult> Alta(AltaDeTramoRequest request, CancellationToken ct)
     {
@@ -41,14 +38,13 @@ public class TramosController : ControllerBase
         Guid id;
         try
         {
-            id = await _alta.Handle(command, ct);       // el caso de uso prepara el alta…
-            await _unidadDeTrabajo.ConfirmarAsync(ct);  // …y aquí se guarda
+            id = await _alta.Handle(command, ct);   // el caso de uso valida, guarda y confirma
         }
         catch (DomainException ex)
         {
-            // Una regla del tramo rechazó el pedido: no es un error del servidor, y quien llama tiene que saber por qué.
+            // Una regla rechazó el pedido: no es un error del servidor, y quien llama tiene que saber por qué.
             return Problem(
-                title: "El tramo no cumple una regla del dominio.",
+                title: "El tramo no cumple una regla del alta.",
                 detail: ex.Message,
                 statusCode: StatusCodes.Status422UnprocessableEntity);
         }

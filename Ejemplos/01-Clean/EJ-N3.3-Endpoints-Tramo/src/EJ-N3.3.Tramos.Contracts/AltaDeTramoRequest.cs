@@ -7,8 +7,9 @@ namespace Tramos.Contracts;
 /// de la entidad: Tramo no se puede armar desde afuera (su constructor es privado) y no todo lo que tiene lo
 /// decide quien llama (el Id lo pone el sistema).
 /// Los atributos controlan la forma del pedido, no las reglas del tramo: si falta un dato o la superficie no
-/// es una de las dos palabras, la API responde 400 sin llegar al caso de uso. Que el código tenga el formato
-/// de la ruta o que la progresiva de destino sea mayor que la de origen lo decide el dominio.
+/// es una palabra del catálogo, la API responde 400 sin llegar al caso de uso. Que el código tenga el formato
+/// del diccionario, que su ruta exista o que la progresiva de destino sea mayor que la de origen lo deciden el
+/// dominio y el caso de uso.
 /// </summary>
 public record AltaDeTramoRequest(
     [Required] string? Codigo,

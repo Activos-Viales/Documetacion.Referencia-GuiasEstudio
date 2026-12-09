@@ -80,6 +80,15 @@ public class ModeloSinBaseTests
     }
 
     [Test]
+    public void El_numero_de_zona_y_el_codigo_de_ruta_no_los_genera_la_base()
+    {
+        Assert.That(Entidad<Zona>().FindProperty(nameof(Zona.Id))!.ValueGenerated, Is.EqualTo(ValueGenerated.Never));
+        Assert.That(Entidad<Ruta>().FindProperty(nameof(Ruta.Codigo))!.ValueGenerated, Is.EqualTo(ValueGenerated.Never));
+        Assert.That(Entidad<Ruta>().FindProperty(nameof(Ruta.Codigo))!.GetMaxLength(), Is.EqualTo(6));
+        Assert.That(Entidad<Ruta>().FindProperty(nameof(Ruta.Nombre))!.GetMaxLength(), Is.EqualTo(100));
+    }
+
+    [Test]
     public void El_nombre_de_la_zona_es_obligatorio_y_unico()
     {
         var nombre = Entidad<Zona>().FindProperty(nameof(Zona.Nombre))!;
@@ -89,16 +98,15 @@ public class ModeloSinBaseTests
     }
 
     [Test]
-    public void Domain_no_referencia_EF_Core()
+    public void Zona_ruta_y_tramo_estan_en_Domain_y_Domain_no_referencia_EF_Core()
     {
-        string[] dominio = [typeof(Tramo).Assembly.GetName().Name!, typeof(Ruta).Assembly.GetName().Name!];
-        foreach (var ensamblado in new[] { typeof(Tramo).Assembly, typeof(Ruta).Assembly })
-        {
-            var referencias = ensamblado.GetReferencedAssemblies().Select(a => a.Name!).ToList();
-            TestContext.Out.WriteLine($"{ensamblado.GetName().Name} referencia: {string.Join(", ", referencias)}");
-            Assert.That(referencias, Has.None.StartsWith("Microsoft.EntityFrameworkCore"));
-        }
-        Assert.That(dominio, Is.EqualTo(new[] { "Tramos.Domain", "Tramos.Domain.Red" }));
+        var dominio = typeof(Tramo).Assembly;
+        Assert.That(typeof(Zona).Assembly, Is.SameAs(dominio));
+        Assert.That(typeof(Ruta).Assembly, Is.SameAs(dominio));
+
+        var referencias = dominio.GetReferencedAssemblies().Select(a => a.Name!).ToList();
+        TestContext.Out.WriteLine($"{dominio.GetName().Name} referencia: {string.Join(", ", referencias)}");
+        Assert.That(referencias, Has.None.StartsWith("Microsoft.EntityFrameworkCore"));
     }
 
     [Test]

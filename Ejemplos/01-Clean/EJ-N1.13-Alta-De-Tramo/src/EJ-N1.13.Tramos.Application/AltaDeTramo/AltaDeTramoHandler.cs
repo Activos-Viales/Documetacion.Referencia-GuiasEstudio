@@ -9,13 +9,24 @@ namespace Tramos.Application.AltaDeTramo;
 public class AltaDeTramoHandler
 {
     private readonly ITramoRepository _repository;
+    private readonly IConsultaDeRutas _rutas;
+    private readonly IUnidadDeTrabajo _unidadDeTrabajo;
 
-    public AltaDeTramoHandler(ITramoRepository repository) => _repository = repository;
+    public AltaDeTramoHandler(ITramoRepository repository, IConsultaDeRutas rutas, IUnidadDeTrabajo unidadDeTrabajo)
+    {
+        _repository = repository;
+        _rutas = rutas;
+        _unidadDeTrabajo = unidadDeTrabajo;
+    }
 
     public async Task<Guid> Handle(AltaDeTramoCommand command, CancellationToken ct = default)
     {
         // Desde la aplicación el código es obligatorio: un tramo incompleto sólo llega desde QGIS.
         var codigo = CodigoDeTramo.Crear(command.Codigo);
+
+        // Regla del alta: el tramo pertenece a una ruta que ya existe. Se le pregunta al puerto, no a la base.
+        if (!await _rutas.ExisteAsync(codigo.Ruta, ct))
+            throw new DomainException($"La ruta {codigo.Ruta} no existe.");
 
         // Regla del alta: dos tramos no comparten código. Se le pregunta al puerto, no a la base.
         if (await _repository.ExistsByCodigoAsync(codigo, ct))
@@ -23,6 +34,9 @@ public class AltaDeTramoHandler
 
         var tramo = Tramo.Crear(codigo, command.Superficie, command.ProgresivaOrigenKm, command.ProgresivaDestinoKm);
         await _repository.AddAsync(tramo, ct);
+
+        // Todas las reglas pasaron: el caso de uso confirma el alta, una sola vez.
+        await _unidadDeTrabajo.ConfirmarAsync(ct);
         return tramo.Id;
     }
 }

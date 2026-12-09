@@ -2,22 +2,43 @@
 
 ## Qué se corrió
 
-- **Dos corridas.** La 1 (turno 904, 2026-12-09 de 00:36:23 a 00:37:23, sin base) compiló y generó las 13 migraciones con `dotnet ef migrations add`; se copiaron tal cual a `Migraciones/`. La 2 (turnos 912 del SDK y 911 de la base, de 00:52:55 a 00:53:43) compiló con esas migraciones, las aplicó y corrió todo lo demás. Hora de Argentina; el contenedor la muestra en UTC. El par 909/906 fue una corrida 2 anterior, repetida porque la prueba de la falla se amplió (de «armar el modelo» a los cinco pasos).
-- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (SDK 10.0.403), con `--user` del usuario y `HOME=/tmp`; `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, PostgreSQL 18 con PostGIS 3.7.0.
-- **Combinaciones de P-ENM-D.1:** la de referencia, EF Core 10.0.12 con Npgsql 10.0.3 (la de la raíz), y la vigente, EF Core 10.0.16 con Npgsql 10.0.4, cambiando las cuatro versiones **sólo en la copia** del contenedor. Herramienta: `dotnet-ef` 10.0.12, local (`.config/dotnet-tools.json`).
-- **Red y volúmenes:** como EJ-N2.14 (la misma corrida): la red del contenedor de la base, sin puertos publicados; datos en `tmpfs`, sin volúmenes. Una base por fila y por combinación (`anexo_filaNN_a`, `anexo_filaNN_b`).
+- **Fecha:** 2026-12-09, de 02:14:56 a 02:15:35 (hora de Argentina; 05:14:56 a 05:15:35 UTC, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`; `dotnet --version` da 10.0.403, el que fija `global.json`. La base, `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (PostgreSQL 18 con PostGIS 3.7.0).
+- **Paquetes,** de `Directory.Packages.props`, en la raíz del repo: la combinación de referencia, EF Core 10.0.12 (con `Design` y `Relational` en la misma versión) y Npgsql 10.0.3, con su `NetTopologySuite`. Después, la combinación vigente, EF Core 10.0.16 con Npgsql 10.0.4, cambiando las versiones en `Directory.Packages.props` y reponiéndolas al final (paso 7). En las pruebas, NUnit 4.3.2, `Microsoft.NET.Test.Sdk` 17.14.0 y `NUnit3TestAdapter` 5.0.0.
+- **La herramienta** `dotnet-ef` 10.0.12 sale del manifiesto de la raíz del repo, `.config/dotnet-tools.json` (paso 1).
+- **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben adentro del segundo, desde la carpeta del ejemplo):
+
+```bash
+# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
+docker run -d --rm --name ej-n2-15-pg -e POSTGRES_PASSWORD=guias \
+  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
+
+# el SDK, en la red de la base: la ve en localhost:5432, la conexión que el programa usa si no hay ANEXO_PG
+docker run --rm -it --network container:ej-n2-15-pg -v "$PWD":/repo \
+  -w /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
+
+# al terminar
+docker stop ej-n2-15-pg
+```
+
+- **Red:** el SDK usa la red del contenedor de la base, y sale a internet sólo para el restore. **Volúmenes:** ninguno. Una base por fila (`anexo_fila01` a `anexo_fila13`) y una por cada falla.
+- **Las órdenes del paso 6 y del paso 7 cambian archivos** del ejemplo, y el mismo paso los repone: la migración de la falla se borra, y `Directory.Packages.props` vuelve a su copia.
+- **En las líneas `$`** no se ven las comillas de la orden: `--logger "console;verbosity=normal"` sale como `--logger console;verbosity=normal`. Al escribirla, van.
 
 ## Resultado, paso por paso
 
 | Paso | Qué | rc | Resultado |
 | --- | --- | --- | --- |
-| C1 | `dotnet build` y `dotnet ef migrations add Inicial` × 13 | 0 | 0 avisos; 13 migraciones (`Migraciones/Fila01` a `Fila13`) |
-| 4 | `dotnet build` y `dotnet list package`, referencia | 0 | 0 avisos; Design 10.0.12, Npgsql 10.0.3, NetTopologySuite 10.0.3 |
-| 5 | Las 13 filas: script, `MigrateAsync`, catálogo de la base y comprobación | 0 | las 13 migran y corren; `MigrateAsync` no dio el error de cambios de modelo sin migrar |
-| 6 | Falla de T-N2.7.4: TPT y TPC con objeto de valor | 0 | ver abajo |
-| 7 | `dotnet ef migrations add` del contexto de la falla | 0 | **no falla**: la herramienta genera la migración |
-| 8 | Combinación vigente: build, paquetes, las 13 filas y la falla | 0 | 0 avisos; mismo resultado |
-| 9 | `diff` entre las dos salidas de las 13 filas (793 líneas cada una) | 1 | sólo cambian las 13 líneas de `ProductVersion` en el historial (10.0.12 → 10.0.16) |
+| 1 | `dotnet tool restore` y `dotnet tool list --local` | 0 | `dotnet-ef` 10.0.12, del manifiesto `/repo/.config/dotnet-tools.json` (la raíz del repo) |
+| 2 | `dotnet build` y `dotnet list package --include-transitive` | 0 | 0 avisos, 0 errores. Design, Relational, EF Core y sus piezas, en 10.0.12; Npgsql en 10.0.3 |
+| 3 | `dotnet test` y `dotnet ef dbcontext list` | 0 | 13 de 13: cada fila tiene una migración, `…_Inicial`, y su modelo no cambió desde entonces. La herramienta encuentra los 13 contextos y los 2 de la falla |
+| 4 | Las 13 filas contra la base: script, `MigrateAsync`, el catálogo de la base y la comprobación | 0 | las 13 migran y corren |
+| 5 | **Falla provocada** de T-N2.7.4: TPT y TPC con un objeto de valor | 0 | ver abajo |
+| 6 | `dotnet ef migrations add` del contexto de la falla | 0 | **no falla**: la herramienta genera la migración |
+| 7 | La combinación vigente: build, pruebas, las 13 filas y la falla | 0 | 0 avisos; 13 de 13; el mismo resultado |
+| 8 | `diff` de las 13 filas entre las dos combinaciones, sin la primera línea (las versiones) | 1 | sólo cambian las 13 líneas del historial de migraciones: `'10.0.12'` → `'10.0.16'` |
 
 ## Lo que sirve a quien escribe
 
@@ -26,100 +47,41 @@
 | Fila | Lo medido |
 | --- | --- |
 | 1 Uno a muchos | `"TramoId"` en `Bacheos`, con `FK_Bacheos_Tramos_TramoId … ON DELETE CASCADE` (la convención para una relación obligatoria) e índice `IX_Bacheos_TramoId` |
-| 2 Uno a uno | **Índice único** `IX_Fichas_TramoId` (deja de estar SIN VERIFICAR): la segunda ficha del mismo tramo la rechaza la base, 23505 |
+| 2 Uno a uno | **Índice único** `IX_Fichas_TramoId`: la segunda ficha del mismo tramo la rechaza la base, 23505 |
 | 3 Muchos a muchos | Tabla de unión `CampaniaTramo` (`CampaniasId`, `TramosId`, clave de las dos), sin clase: en el modelo es una entidad de tipo `Dictionary<string, object>` |
-| 4 Objeto de valor | Columnas **`Progresiva_InicioKm` y `Progresiva_FinKm`**, `numeric(9,3)`, en `Tramos` (deja de estar SIN VERIFICAR) |
-| 5 TPH | Una tabla `Elementos` con la columna `Tipo` (`character varying(20)`); las columnas de cada tipo, nulas; la progresiva como objeto de valor. La inspección de un elemento inexistente: 23503 |
-| 6 TPT | `Elementos` y una tabla por tipo (`Alcantarilla`, `Bacheo`, `SenalVertical`, en singular: sin `DbSet` propio, EF usa el nombre de la clase), cada una con FK de `Id` a `Elementos`. Consulta: `LEFT JOIN` por tipo. Inspección inexistente: 23503 |
-| 7 TPC | **Sin tabla** `Elementos`; cada tipo con todas las columnas. Consulta: `UNION ALL`. **Sin FK** desde `Inspecciones`: la inspección de un elemento inexistente **se guarda** |
+| 4 Objeto de valor | Columnas **`Progresiva_InicioKm` y `Progresiva_FinKm`**, `numeric(9,3)`, en `Tramos` |
+| 5 TPH | Una tabla `Elementos` con la columna `Tipo` (`character varying(20)`) y la progresiva como objeto de valor. La inspección de un elemento inexistente: 23503 |
+| 6 TPT | `Elementos` y una tabla por tipo (`Alcantarilla`, `Bacheo`, `SenalVertical`, en singular: sin `DbSet` propio, EF usa el nombre de la clase), cada una con FK de `Id` a `Elementos`. La inspección de un elemento inexistente: 23503 |
+| 7 TPC | **Sin tabla** `Elementos`: cada tipo con todas sus columnas. La consulta, `UNION ALL`. **Sin FK** desde `Inspecciones`: la inspección de un elemento inexistente **se guarda** |
 | 8 Clave compuesta | `PK_Valores` sobre las dos columnas: el mismo código en dos catálogos se guarda; repetido en el mismo, 23505 |
 | 9 Índice único | `IX_Tramos_Codigo` único: el código repetido, 23505 |
 | 10 Conversión | `"Estado" character varying(20)`; la base guarda `Reparado`, y el filtro de la consulta compara con el texto |
 | 11 Geometría | Extensión `postgis 3.7.0` (la crea la migración); `Linea` `geometry(LineString,4326)`, `Referencia` `geometry` (sin tipo: acepta un polígono). **Una línea con SRID 0 se guardó** en la columna de 4326; con qué SRID quedó no se leyó |
 | 12 Filtro global | Sólo la columna `DadoDeBaja`. Con el filtro, 1 bacheo; con `IgnoreQueryFilters`, 2; leyendo la tabla directo (como QGIS), 2 |
-| 13 Proyección | Nada en la base. La entidad entera trae `CostoInternoPorKm`; la proyección pide sólo `Codigo` y la resta de progresivas, y no sigue ninguna entidad |
+| 13 Proyección | Nada en la base. La entidad entera trae `CostoInternoPorKm`; la proyección pide sólo `Codigo` y la resta de las progresivas, y no sigue ninguna entidad |
 
-**La falla de T-N2.7.4: el temario la tiene que corregir.** El temario dice que con EF Core 10.0.12 un objeto de valor no se puede usar con TPT o TPC, y la guía de EF Core 11 dice «until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» (https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew, abierta el 2026-12-09). Medido con las dos combinaciones, la 10 **no lo rechaza al configurarlo**:
-- el modelo se arma, `GenerateCreateScript` y `EnsureCreated` crean el esquema y `dotnet ef migrations add` genera la migración (paso 7), todo sin error ni aviso;
-- **TPT:** las columnas `Progresiva_*` quedan en `Elementos` y el alta guarda las 6 filas, pero la consulta no se traduce: `InvalidOperationException: Sequence contains more than one element`;
-- **TPC:** el esquema **no tiene las columnas de la progresiva** en ninguna tabla y el alta guarda 3 filas **perdiendo la progresiva sin avisar**; la consulta falla con `NullReferenceException`.
+**La falla de T-N2.7.4.** Con EF Core 10, una jerarquía con TPT o TPC y la progresiva como objeto de valor (`ComplexProperty`) **no se rechaza al configurarla**: el modelo se arma, `GenerateCreateScript` y `EnsureCreated` crean el esquema y `dotnet ef migrations add` genera la migración (paso 6), todo sin error ni aviso. Lo que falla es después:
+- **TPT:** las columnas `Progresiva_*` quedan en `Elementos` y el alta guarda las 6 filas, pero la consulta no se traduce: `InvalidOperationException: Sequence contains more than one element`.
+- **TPC:** el esquema **no tiene las columnas de la progresiva** en ninguna tabla, y el alta guarda 3 filas **perdiendo la progresiva sin avisar**; la consulta falla con `NullReferenceException`.
 
-Para el texto: en la 10, con TPT o TPC la progresiva va en columnas propias (filas 6 y 7), como ya dice el temario, pero el motivo no es un error de configuración, sino una consulta que falla y, en TPC, un dato que se pierde.
+Por eso, en la 10, con TPT o TPC la progresiva va en columnas propias (filas 6 y 7). La guía de EF Core 11 lo dice así: «until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» (https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew, abierta el 2026-12-09).
 
-**P-ENM-D.1, con base:** las dos combinaciones migran, guardan y consultan las 13 filas con el mismo resultado, y la falla es la misma. La diferencia medida es sólo el `ProductVersion` del historial de migraciones. Las migraciones generadas con 10.0.12 se aplican sin cambios con 10.0.16.
+**Las dos combinaciones de versiones,** con base: migran, guardan y consultan las 13 filas con el mismo resultado, y la falla es la misma. La diferencia medida es sólo la versión que queda en el historial de migraciones. Las migraciones generadas con 10.0.12 se aplican sin cambios con 10.0.16, y su modelo no cambia (las 13 pruebas pasan con las dos).
 
 **Lo que no muestra:** la fila 11 no prueba un SRID distinto de 0 ni otro tipo de geometría en la columna tipada; la fila 1 no prueba el borrado en cascada.
 
-## Cómo se reproduce
-
-Corrida 2: los mismos `docker run` y el mismo guion que `../EJ-N2.14-Seguimiento-Y-Relaciones/SALIDA.md` (pasos 4 a 9). Corrida 1, sin base:
-
-```bash
-docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 \
-  -v <RG>:/src:ro -v <guion>:/guion:ro -v <salida>:/salida mcr.microsoft.com/dotnet/sdk:10.0.403 bash /guion/generar.sh
-```
-
-```bash
-#!/bin/bash
-# Fase 1202, eslabón 3 — corrida 1: compilar EJ-N2.14 y EJ-N2.15 y generar las migraciones del anexo (sin base).
-set -u
-paso(){ echo; echo "### $*"; }
-run(){ echo "\$ $*"; "$@" 2>&1; local rc=$?; echo "[rc=$rc]"; return $rc; }
-date -Iseconds
-mkdir -p /tmp/rg && cp -a /src/. /tmp/rg/ && echo copiado
-cd /tmp/rg/Ejemplos/01-Clean
-run dotnet --version
-paso "EJ-N2.14: build"
-run dotnet build EJ-N2.14-Seguimiento-Y-Relaciones/EJ-N2.14-Seguimiento-Y-Relaciones.slnx -nologo
-cd EJ-N2.15-Anexo-Mapeos
-paso "EJ-N2.15: herramienta local y build"
-run dotnet tool restore
-run dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo || exit 1
-paso "EJ-N2.15: una migración por fila"
-for n in 01 02 03 04 05 06 07 08 09 10 11 12 13; do
-  run dotnet ef migrations add Inicial --context Fila${n}Context --output-dir Migraciones/Fila$n \
-     --project src/EJ-N2.15.Anexo.Mapeos --no-build || exit 1
-done
-cp -a src/EJ-N2.15.Anexo.Mapeos/Migraciones /salida/ && echo "migraciones copiadas"
-date -Iseconds
-```
-
 ## Salida completa
 
-### Corrida 1 (turno 904)
+Lo que imprimió cada orden, tal cual, en el orden en que corrió. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`); los `###` separan los pasos, y dentro del programa, las filas. La primera línea es la hora de inicio. Los identificadores (Guid) y los nombres de las migraciones de la falla cambian en cada corrida.
 
 ```text
-2026-12-09T03:36:23+00:00
-copiado
+2026-12-09T05:14:56+00:00
+
+### 1. La herramienta dotnet-ef, del manifiesto de la raíz del repo
 $ dotnet --version
 10.0.403
 [rc=0]
 
-### EJ-N2.14: build
-$ dotnet build EJ-N2.14-Seguimiento-Y-Relaciones/EJ-N2.14-Seguimiento-Y-Relaciones.slnx -nologo
-An issue was encountered verifying workloads. For more information, run "dotnet workload update".
-  Determining projects to restore...
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain.Red/EJ-N2.7.Tramos.Domain.Red.csproj (in 102 ms).
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Tramos.Infrastructure.Seguimiento/EJ-N2.14.Tramos.Infrastructure.Seguimiento.csproj (in 2.84 sec).
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj (in 2.97 sec).
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Tramos.Domain.Bacheos/EJ-N2.14.Tramos.Domain.Bacheos.csproj (in 2 ms).
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/src/EJ-N1.12.Tramos.Domain/EJ-N1.12.Tramos.Domain.csproj (in 2 ms).
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Seguimiento.Demo/EJ-N2.14.Seguimiento.Demo.csproj (in 1.03 sec).
-  EJ-N1.12.Tramos.Domain -> /tmp/rg/Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/src/EJ-N1.12.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
-  EJ-N2.14.Tramos.Domain.Bacheos -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Tramos.Domain.Bacheos/bin/Debug/net10.0/Tramos.Domain.Bacheos.dll
-  EJ-N2.7.Tramos.Domain.Red -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain.Red/bin/Debug/net10.0/Tramos.Domain.Red.dll
-  EJ-N2.7.Tramos.Infrastructure -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
-  EJ-N2.14.Tramos.Infrastructure.Seguimiento -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Tramos.Infrastructure.Seguimiento/bin/Debug/net10.0/Tramos.Infrastructure.Seguimiento.dll
-  EJ-N2.14.Seguimiento.Demo -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/src/EJ-N2.14.Seguimiento.Demo/bin/Debug/net10.0/Seguimiento.Demo.dll
-
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-Time Elapsed 00:00:09.45
-[rc=0]
-
-### EJ-N2.15: herramienta local y build
 $ dotnet tool restore
 Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
 
@@ -127,96 +89,121 @@ A newer version of tool 'dotnet-ef' is available (version '11.0.1'). Consider up
 
 Restore was successful.
 [rc=0]
-$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo
+
+$ dotnet tool list --local
+Package Id      Version      Commands       Manifest                       
+---------------------------------------------------------------------------
+dotnet-ef       10.0.12      dotnet-ef      /repo/.config/dotnet-tools.json
+[rc=0]
+
+
+### 2. Compila, y los paquetes de EF Core (Relational en la versión de EF Core)
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx
   Determining projects to restore...
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 6.34 sec).
-  EJ-N2.15.Anexo.Mapeos -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/EJ-N2.15.Anexo.Mapeos.Tests.csproj (in 2.84 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 4.47 sec).
+  EJ-N2.15.Anexo.Mapeos -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  EJ-N2.15.Anexo.Mapeos.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:09.10
+Time Elapsed 00:00:06.84
 [rc=0]
 
-### EJ-N2.15: una migración por fila
-$ dotnet ef migrations add Inicial --context Fila01Context --output-dir Migraciones/Fila01 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila02Context --output-dir Migraciones/Fila02 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila03Context --output-dir Migraciones/Fila03 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila04Context --output-dir Migraciones/Fila04 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila05Context --output-dir Migraciones/Fila05 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila06Context --output-dir Migraciones/Fila06 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila07Context --output-dir Migraciones/Fila07 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila08Context --output-dir Migraciones/Fila08 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila09Context --output-dir Migraciones/Fila09 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila10Context --output-dir Migraciones/Fila10 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila11Context --output-dir Migraciones/Fila11 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila12Context --output-dir Migraciones/Fila12 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-$ dotnet ef migrations add Inicial --context Fila13Context --output-dir Migraciones/Fila13 --project src/EJ-N2.15.Anexo.Mapeos --no-build
-Done. To undo this action, use 'ef migrations remove'
-[rc=0]
-migraciones copiadas
-2026-12-09T03:37:23+00:00
-```
-
-### Corrida 2 (turnos 912 y 911), pasos 4 a 9
-
-El arranque del contenedor (copia y espera de la base) está al principio de la salida de EJ-N2.14.
-
-```text
-### 4. EJ-N2.15, combinación de referencia (EF Core 10.0.12 con Npgsql 10.0.3): build y paquetes
-$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo
-  Determining projects to restore...
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 5.12 sec).
-  EJ-N2.15.Anexo.Mapeos -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
-
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-Time Elapsed 00:00:07.83
-[rc=0]
-$ dotnet list src/EJ-N2.15.Anexo.Mapeos package
-  Determining projects to restore...
-  All projects are up-to-date for restore.
-Project 'EJ-N2.15.Anexo.Mapeos' has the following package references
-   [net10.0]: 
-   Top-level Package                                             Requested   Resolved
+$ dotnet list src/EJ-N2.15.Anexo.Mapeos package --include-transitive | grep -E "EntityFrameworkCore|Npgsql"
    > Microsoft.EntityFrameworkCore.Design                        10.0.12     10.0.12 
+   > Microsoft.EntityFrameworkCore.Relational                    10.0.12     10.0.12 
    > Npgsql.EntityFrameworkCore.PostgreSQL                       10.0.3      10.0.3  
    > Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite      10.0.3      10.0.3  
-
+   > Microsoft.EntityFrameworkCore                              10.0.12 
+   > Microsoft.EntityFrameworkCore.Abstractions                 10.0.12 
+   > Microsoft.EntityFrameworkCore.Analyzers                    10.0.12 
+   > Npgsql                                                     10.0.3  
+   > Npgsql.NetTopologySuite                                    10.0.3  
 [rc=0]
 
-### 5. EJ-N2.15, combinación de referencia: las 13 filas
+
+### 3. Las pruebas: cada fila tiene su migración y su modelo no cambió (sin base)
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx --no-build --logger console;verbosity=normal
+Test run for /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 5.0.0.0: Test execution started
+Running all tests in /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll
+   NUnit3TestExecutor discovered 13 of 13 NUnit test cases using Current Discovery mode, Non-Explicit run
+Uno a muchos · Tramo y sus bacheos: 20261209033651_Inicial
+
+Uno a uno · Tramo y su ficha de superficie: 20261209033653_Inicial
+
+Muchos a muchos · Tramos y campañas: 20261209033656_Inicial
+
+Objeto de valor · Progresiva de inicio y fin: 20261209033659_Inicial
+
+Herencia TPH · Elementos en una tabla: 20261209033702_Inicial
+
+Herencia TPT · Una tabla por tipo: 20261209033704_Inicial
+
+Herencia TPC · Una tabla por tipo concreto: 20261209033707_Inicial
+
+Clave compuesta · Valor de catálogo por catálogo y código: 20261209033709_Inicial
+
+Índice único · Código del tramo: 20261209033712_Inicial
+
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 01 · Uno a muchos · Tramo y sus bacheos) [428 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 02 · Uno a uno · Tramo y su ficha de superficie) [27 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 03 · Muchos a muchos · Tramos y campañas) [70 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 04 · Objeto de valor · Progresiva de inicio y fin) [24 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 05 · Herencia TPH · Elementos en una tabla) [46 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 06 · Herencia TPT · Una tabla por tipo) [17 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 07 · Herencia TPC · Una tabla por tipo concreto) [12 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 08 · Clave compuesta · Valor de catálogo por catálogo y código) [11 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 09 · Índice único · Código del tramo) [5 ms]
+Conversión · Estado del bacheo como texto: 20261209033714_Inicial
+
+Geometría · Línea del tramo: 20261209033717_Inicial
+
+Filtro global · Baja lógica: 20261209033720_Inicial
+
+Proyección a DTO · Tramo que devuelve la API: 20261209033723_Inicial
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 10 · Conversión · Estado del bacheo como texto) [32 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 11 · Geometría · Línea del tramo) [40 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 12 · Filtro global · Baja lógica) [6 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 13 · Proyección a DTO · Tramo que devuelve la API) [3 ms]
+
+Test Run Successful.
+Total tests: 13
+     Passed: 13
+ Total time: 1.3617 Seconds
+[rc=0]
+
+$ dotnet ef dbcontext list --project src/EJ-N2.15.Anexo.Mapeos --no-build
+Anexo.Mapeos.Fila13.Fila13Context
+Anexo.Mapeos.Fila12.Fila12Context
+Anexo.Mapeos.Fila11.Fila11Context
+Anexo.Mapeos.Fila10.Fila10Context
+Anexo.Mapeos.Fila09.Fila09Context
+Anexo.Mapeos.Fila08.Fila08Context
+Anexo.Mapeos.Fila07.Fila07Context
+Anexo.Mapeos.Fila06.Fila06Context
+Anexo.Mapeos.Fila05.Fila05Context
+Anexo.Mapeos.Fila04.Fila04Context
+Anexo.Mapeos.Fila03.Fila03Context
+Anexo.Mapeos.Fila02.Fila02Context
+Anexo.Mapeos.Fila01.Fila01Context
+Anexo.Mapeos.Fallas.FallaTptConObjetoDeValorContext
+Anexo.Mapeos.Fallas.FallaTpcConObjetoDeValorContext
+[rc=0]
+
+
+### 4. Las 13 filas contra la base: script, migración aplicada, lo que queda en la base y la comprobación
+$ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas
 [rc=0]
 EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
 
-### Fila 1 · Uno a muchos · Tramo y sus bacheos · base anexo_fila01_a
+### Fila 1 · Uno a muchos · Tramo y sus bacheos · base anexo_fila01
 -- Migraciones del contexto: 20261209033651_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -274,7 +261,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
      ORDER BY t."Id"
    leído: RN99990020 con 2 bacheos
 
-### Fila 2 · Uno a uno · Tramo y su ficha de superficie · base anexo_fila02_a
+### Fila 2 · Uno a uno · Tramo y su ficha de superficie · base anexo_fila02
 -- Migraciones del contexto: 20261209033653_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -332,7 +319,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    rechazado por la base: DbUpdateException → PostgresException 23505, restricción IX_Fichas_TramoId
    duplicate key value violates unique constraint "IX_Fichas_TramoId"
 
-### Fila 3 · Muchos a muchos · Tramos y campañas · base anexo_fila03_a
+### Fila 3 · Muchos a muchos · Tramos y campañas · base anexo_fila03
 -- Migraciones del contexto: 20261209033656_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -398,7 +385,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    la entidad de unión que EF arma sola: «CampaniaTramo», tipo Dictionary`2
    leída: «Relevamiento de otoño» con 2 tramos
 
-### Fila 4 · Objeto de valor · Progresiva de inicio y fin · base anexo_fila04_a
+### Fila 4 · Objeto de valor · Progresiva de inicio y fin · base anexo_fila04
 -- Migraciones del contexto: 20261209033659_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -440,7 +427,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
      WHERE t."Progresiva_FinKm" > 10.0
    leído: RN99990020, Progresiva { InicioKm = 0.000, FinKm = 12.500 }
 
-### Fila 5 · Herencia TPH · Elementos en una tabla · base anexo_fila05_a
+### Fila 5 · Herencia TPH · Elementos en una tabla · base anexo_fila05
 -- Migraciones del contexto: 20261209033702_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -518,7 +505,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    rechazado por la base: DbUpdateException → PostgresException 23503, restricción FK_Inspecciones_Elementos_ElementoId
    insert or update on table "Inspecciones" violates foreign key constraint "FK_Inspecciones_Elementos_ElementoId"
 
-### Fila 6 · Herencia TPT · Una tabla por tipo · base anexo_fila06_a
+### Fila 6 · Herencia TPT · Una tabla por tipo · base anexo_fila06
 -- Migraciones del contexto: 20261209033704_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -642,7 +629,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    rechazado por la base: DbUpdateException → PostgresException 23503, restricción FK_Inspecciones_Elementos_ElementoId
    insert or update on table "Inspecciones" violates foreign key constraint "FK_Inspecciones_Elementos_ElementoId"
 
-### Fila 7 · Herencia TPC · Una tabla por tipo concreto · base anexo_fila07_a
+### Fila 7 · Herencia TPC · Una tabla por tipo concreto · base anexo_fila07
 -- Migraciones del contexto: 20261209033707_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -760,7 +747,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    ¿La base acepta una inspección de un elemento que no existe?
    guardado: 1 filas
 
-### Fila 8 · Clave compuesta · Valor de catálogo por catálogo y código · base anexo_fila08_a
+### Fila 8 · Clave compuesta · Valor de catálogo por catálogo y código · base anexo_fila08
 -- Migraciones del contexto: 20261209033709_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -798,7 +785,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    rechazado por la base: DbUpdateException → PostgresException 23505, restricción PK_Valores
    duplicate key value violates unique constraint "PK_Valores"
 
-### Fila 9 · Índice único · Código del tramo · base anexo_fila09_a
+### Fila 9 · Índice único · Código del tramo · base anexo_fila09
 -- Migraciones del contexto: 20261209033712_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -835,7 +822,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    rechazado por la base: DbUpdateException → PostgresException 23505, restricción IX_Tramos_Codigo
    duplicate key value violates unique constraint "IX_Tramos_Codigo"
 
-### Fila 10 · Conversión · Estado del bacheo como texto · base anexo_fila10_a
+### Fila 10 · Conversión · Estado del bacheo como texto · base anexo_fila10
 -- Migraciones del contexto: 20261209033714_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -874,7 +861,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
      FROM "Bacheos" AS b
      WHERE b."Estado" = 'Reparado'
 
-### Fila 11 · Geometría · Línea del tramo · base anexo_fila11_a
+### Fila 11 · Geometría · Línea del tramo · base anexo_fila11
 -- Migraciones del contexto: 20261209033717_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -918,7 +905,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    ¿Y un polígono en la columna sin tipo declarado?
    guardado: 1 filas
 
-### Fila 12 · Filtro global · Baja lógica · base anexo_fila12_a
+### Fila 12 · Filtro global · Baja lógica · base anexo_fila12
 -- Migraciones del contexto: 20261209033720_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -961,7 +948,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    con el filtro: 1 bacheos; sin el filtro: 2
    lo que ve quien lee la tabla directo (QGIS): 2 filas
 
-### Fila 13 · Proyección a DTO · Tramo que devuelve la API · base anexo_fila13_a
+### Fila 13 · Proyección a DTO · Tramo que devuelve la API · base anexo_fila13
 -- Migraciones del contexto: 20261209033723_Inicial
 -- Script de la migración (el mismo SQL que «dotnet ef migrations script»):
    CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
@@ -1009,11 +996,12 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    leído: TramoResponse { Codigo = RN99990020, LongitudKm = 12.500 }
    entidades seguidas después de proyectar: 0
 
-### 6. EJ-N2.15: falla provocada de T-N2.7.4 (TPT y TPC con objeto de valor), paso por paso
+
+### 5. Falla provocada: TPT y TPC con un objeto de valor, paso por paso
 $ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- falla-tpt
 EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
 
-### Falla: TPT con un objeto de valor (ComplexProperty) · base anexo_fallatptconobjetodevalor_a
+### Falla: TPT con un objeto de valor (ComplexProperty) · base anexo_fallatptconobjetodevalor
 -- a. armar el modelo
    5 entidades
 -- b. el script del esquema (GenerateCreateScript)
@@ -1113,7 +1101,7 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    SQL de Elementos:
    FALLA: InvalidOperationException: Sequence contains more than one element
 
-### Falla: TPC con un objeto de valor (ComplexProperty) · base anexo_fallatpcconobjetodevalor_a
+### Falla: TPC con un objeto de valor (ComplexProperty) · base anexo_fallatpcconobjetodevalor
 -- a. armar el modelo
    5 entidades
 -- b. el script del esquema (GenerateCreateScript)
@@ -1195,56 +1183,66 @@ EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
    FALLA: NullReferenceException: Object reference not set to an instance of an object.
 [rc=0]
 
-### 7. EJ-N2.15: la misma falla, con la herramienta (lo que ve quien pide la migración)
-$ dotnet tool restore
-Tool 'dotnet-ef' (version '10.0.12') was restored. Available commands: dotnet-ef
 
-A newer version of tool 'dotnet-ef' is available (version '11.0.1'). Consider updating your manifest file.
-
-Restore was successful.
-[rc=0]
+### 6. La misma falla, con la herramienta: lo que ve quien pide la migración
 $ dotnet ef migrations add Falla --context FallaTptConObjetoDeValorContext --output-dir Migraciones/Falla --project src/EJ-N2.15.Anexo.Mapeos --no-build
 Done. To undo this action, use 'ef migrations remove'
 [rc=0]
 
-### 8. EJ-N2.15, combinación vigente (EF Core 10.0.16 con Npgsql 10.0.4), sólo en la copia
-$ grep -n EntityFrameworkCore Directory.Packages.props
+$ ls src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+20261209051522_Falla.Designer.cs
+20261209051522_Falla.cs
+FallaTptConObjetoDeValorContextModelSnapshot.cs
+[rc=0]
+
+$ rm -rf src/EJ-N2.15.Anexo.Mapeos/Migraciones/Falla
+[rc=0]
+
+
+### 7. La combinación vigente (EF Core 10.0.16 con Npgsql 10.0.4): se cambian las versiones y después se reponen
+$ cp /repo/Directory.Packages.props /tmp/Directory.Packages.props
+[rc=0]
+
+$ sed -i -e s/"Microsoft.EntityFrameworkCore" Version="10.0.12"/"Microsoft.EntityFrameworkCore" Version="10.0.16"/ -e s/"Microsoft.EntityFrameworkCore.Design" Version="10.0.12"/"Microsoft.EntityFrameworkCore.Design" Version="10.0.16"/ -e s/"Microsoft.EntityFrameworkCore.Relational" Version="10.0.12"/"Microsoft.EntityFrameworkCore.Relational" Version="10.0.16"/ -e s/"Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3"/"Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4"/ -e s/"Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3"/"Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4"/ /repo/Directory.Packages.props
+[rc=0]
+
+$ grep -n Include="Microsoft.EntityFrameworkCore\|Include="Npgsql /repo/Directory.Packages.props
 19:    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
 20:    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
 21:    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
 22:    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4" />
-72:         arrastra EF Core 10.0.11 de forma transitiva si no referencia Microsoft.EntityFrameworkCore directo;
-79:    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+30:    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+98:    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
 [rc=0]
-$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo
+
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx
   Determining projects to restore...
-  Restored /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 1.86 sec).
-  EJ-N2.15.Anexo.Mapeos -> /tmp/rg/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 1.84 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/EJ-N2.15.Anexo.Mapeos.Tests.csproj (in 1.83 sec).
+  EJ-N2.15.Anexo.Mapeos -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  EJ-N2.15.Anexo.Mapeos.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:03.48
-[rc=0]
-$ dotnet list src/EJ-N2.15.Anexo.Mapeos package
-  Determining projects to restore...
-  All projects are up-to-date for restore.
-Project 'EJ-N2.15.Anexo.Mapeos' has the following package references
-   [net10.0]: 
-   Top-level Package                                             Requested   Resolved
-   > Microsoft.EntityFrameworkCore.Design                        10.0.16     10.0.16 
-   > Npgsql.EntityFrameworkCore.PostgreSQL                       10.0.4      10.0.4  
-   > Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite      10.0.4      10.0.4  
-
-[rc=0]
+Time Elapsed 00:00:03.25
 [rc=0]
 
-### 8.b La prueba de TPT y TPC con objeto de valor, con la combinación vigente
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx --no-build
+Test run for /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 830 ms - Anexo.Mapeos.Tests.dll (net10.0)
+[rc=0]
+
+$ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas
+[rc=0]
+
 $ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- falla-tpt
 EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
 
-### Falla: TPT con un objeto de valor (ComplexProperty) · base anexo_fallatptconobjetodevalor_b
+### Falla: TPT con un objeto de valor (ComplexProperty) · base anexo_fallatptconobjetodevalor
 -- a. armar el modelo
    5 entidades
 -- b. el script del esquema (GenerateCreateScript)
@@ -1344,7 +1342,7 @@ EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
    SQL de Elementos:
    FALLA: InvalidOperationException: Sequence contains more than one element
 
-### Falla: TPC con un objeto de valor (ComplexProperty) · base anexo_fallatpcconobjetodevalor_b
+### Falla: TPC con un objeto de valor (ComplexProperty) · base anexo_fallatpcconobjetodevalor
 -- a. armar el modelo
    5 entidades
 -- b. el script del esquema (GenerateCreateScript)
@@ -1426,10 +1424,17 @@ EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
    FALLA: NullReferenceException: Object reference not set to an instance of an object.
 [rc=0]
 
-### 9. Diferencias entre las dos combinaciones (sin la línea de versiones ni el sufijo de la base)
+
+### 8. Diferencias entre las dos combinaciones, en las 13 filas
+$ head -n 1 /tmp/anexo-a.txt /tmp/anexo-b.txt
+==> /tmp/anexo-a.txt <==
 EF Core 10.0.12 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3
+
+==> /tmp/anexo-b.txt <==
 EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
-líneas: 793 y 793
+[rc=0]
+
+$ diff <(tail -n +2 /tmp/anexo-a.txt) <(tail -n +2 /tmp/anexo-b.txt)
 29c29
 <    VALUES ('20261209033651_Inicial', '10.0.12');
 ---
@@ -1482,6 +1487,24 @@ líneas: 793 y 793
 <    VALUES ('20261209033723_Inicial', '10.0.12');
 ---
 >    VALUES ('20261209033723_Inicial', '10.0.16');
-[diff rc=1]
-2026-12-09T03:53:43+00:00
+[rc=1]
+
+$ cp /tmp/Directory.Packages.props /repo/Directory.Packages.props
+[rc=0]
+
+$ dotnet build EJ-N2.15-Anexo-Mapeos.slnx
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj (in 233 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/EJ-N2.15.Anexo.Mapeos.Tests.csproj (in 231 ms).
+  EJ-N2.15.Anexo.Mapeos -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/src/EJ-N2.15.Anexo.Mapeos/bin/Debug/net10.0/Anexo.Mapeos.dll
+  EJ-N2.15.Anexo.Mapeos.Tests -> /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/tests/EJ-N2.15.Anexo.Mapeos.Tests/bin/Debug/net10.0/Anexo.Mapeos.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.34
+[rc=0]
+
+2026-12-09T05:15:35+00:00
 ```

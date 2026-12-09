@@ -1,18 +1,15 @@
 <Solution>
-  <Folder Name="/EJ-N1.12/">
-    <Project Path="../EJ-N1.12-Entidad-Tramo/src/EJ-N1.12.Tramos.Domain/EJ-N1.12.Tramos.Domain.csproj" />
-  </Folder>
-  <Folder Name="/EJ-N1.13/">
-    <Project Path="../EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Application/EJ-N1.13.Tramos.Application.csproj" />
-  </Folder>
-  <Folder Name="/EJ-N2.7/">
-    <Project Path="../EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Domain.Red/EJ-N2.7.Tramos.Domain.Red.csproj" />
-    <Project Path="../EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj" />
-  </Folder>
   <Folder Name="/src/">
+    <Project Path="src/EJ-N3.3.Tramos.Application/EJ-N3.3.Tramos.Application.csproj" />
     <Project Path="src/EJ-N3.3.Tramos.Contracts/EJ-N3.3.Tramos.Contracts.csproj" />
-    <Project Path="src/EJ-N3.3.Tramos.Application.Confirmacion/EJ-N3.3.Tramos.Application.Confirmacion.csproj" />
-    <Project Path="src/EJ-N3.3.Tramos.Infrastructure.Confirmacion/EJ-N3.3.Tramos.Infrastructure.Confirmacion.csproj" />
+    <Project Path="src/EJ-N3.3.Tramos.Domain/EJ-N3.3.Tramos.Domain.csproj" />
+    <Project Path="src/EJ-N3.3.Tramos.Infrastructure/EJ-N3.3.Tramos.Infrastructure.csproj" />
     <Project Path="src/EJ-N3.3.Tramos.WebAPI/EJ-N3.3.Tramos.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N3.3.Tramos.Application.Tests/EJ-N3.3.Tramos.Application.Tests.csproj" />
+    <Project Path="tests/EJ-N3.3.Tramos.Domain.Tests/EJ-N3.3.Tramos.Domain.Tests.csproj" />
+    <Project Path="tests/EJ-N3.3.Tramos.Infrastructure.Tests/EJ-N3.3.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="tests/EJ-N3.3.Tramos.WebAPI.Tests/EJ-N3.3.Tramos.WebAPI.Tests.csproj" />
   </Folder>
 </Solution>

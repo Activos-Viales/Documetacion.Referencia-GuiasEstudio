@@ -5,7 +5,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure;
 namespace Anexo.Mapeos.Fila11;
 
 // Geometría · Línea del tramo · dueño: T-N2.2.3
-// SRID 4326 ILUSTRATIVO: el SRC del caso es la pregunta P-11. Coordenadas inventadas.
+// SRID 4326 ILUSTRATIVO: el sistema de referencia del caso todavía no está decidido. Coordenadas inventadas.
 public class Tramo
 {
     public Guid Id { get; set; }

@@ -1,18 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Tramos.Infrastructure</RootNamespace>
-    <AssemblyName>Tramos.Infrastructure</AssemblyName>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N2.7.Tramos.Application\EJ-N2.7.Tramos.Application.csproj" />
+  </ItemGroup>
 
   <!--
-    Primera parte (capítulo de U-N2.1): sólo EF Core, sin proveedor de base.
-    Segunda parte: el proveedor de PostgreSQL (capítulo de U-N2.2, T-N2.2.1). Con él llega
-    Microsoft.EntityFrameworkCore.Relational (tablas, columnas, restricciones y migraciones).
-    Versiones: las de Directory.Packages.props, en la raíz (Npgsql 10.0.3, la excepción declarada del temario).
+    EF Core y su proveedor de PostgreSQL. Con el proveedor llega lo relacional: tablas, columnas, restricciones
+    y migraciones. Las versiones salen del Directory.Packages.props de la raíz del repo.
   -->
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
@@ -20,19 +14,19 @@
   </ItemGroup>
 
   <!--
-    Relational, directo y sólo por la versión: Npgsql 10.0.3 la pide desde la 10.0.4, y NuGet toma esa. Con EF Core
-    en 10.0.12, el código compilado contra Relational 10.0.12 no carga con la 10.0.4 (FileNotFoundException, medido
-    en la fase 1202). Referenciada aquí, la 10.0.12 llega también a quien referencie Infrastructure.
-    Versión: Directory.Packages.props de esta carpeta (la raíz no la fija).
+    Relational, directo: el proveedor pide una versión mínima más vieja que la de EF Core, y NuGet toma la
+    mínima. Referenciada aquí, queda en la misma versión que EF Core, aquí y en quien referencie este proyecto.
   -->
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
   </ItemGroup>
 
-  <!-- Domain se referencia, no se copia: el tramo es el de EJ-N1.12; la zona y la ruta, las de este ejemplo. -->
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\EJ-N1.12-Entidad-Tramo\src\EJ-N1.12.Tramos.Domain\EJ-N1.12.Tramos.Domain.csproj" />
-    <ProjectReference Include="..\EJ-N2.7.Tramos.Domain.Red\EJ-N2.7.Tramos.Domain.Red.csproj" />
-  </ItemGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
 </Project>

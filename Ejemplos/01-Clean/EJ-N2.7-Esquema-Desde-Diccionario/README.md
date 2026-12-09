@@ -1,57 +1,63 @@
-# EJ-N2.7 · Zona, ruta y tramo desde el diccionario, hasta PostgreSQL
+# EJ-N2.7 · Zona, ruta y tramo desde el diccionario: el modelo, y después la base
 
-El ejemplo tiene dos partes, en la misma carpeta. La **primera** declara el modelo y su configuración, sin base. La **segunda** suma el proveedor de PostgreSQL, genera la primera migración con su instantánea, la aplica con la actualización local sobre una base vacía en PostGIS y lee sin seguimiento las rutas de una zona.
+Esta carpeta es la solución completa en el paso de U-N2.3: las dos partes juntas. La primera parte se lee como el paso de U-N2.1; la segunda dice qué se le sumó.
 
-**Qué demuestra.**
-- **Primera parte.** Cómo las tres entidades del diccionario (zona, ruta y tramo) pasan a un modelo de EF Core con sus claves, sus relaciones (ruta → zona, tramo → ruta) y sus restricciones (obligatorio, largo, único), **declaradas afuera de la entidad**, en Infrastructure, con una clase `IEntityTypeConfiguration<T>` por entidad. El adaptador `TramoRepository` implementa el puerto `ITramoRepository` de EJ-N1.12 sobre EF Core. `Tramos.Domain.dll` es el mismo archivo, byte por byte, antes y después de sumar EF Core (huella SHA-256).
-- **Segunda parte.** Para que el mismo modelo se guarde en PostgreSQL cambia un paquete y una línea: `Npgsql.EntityFrameworkCore.PostgreSQL` en Infrastructure y `UseNpgsql` en `DependencyInjection.cs`. Domain y Application no tienen paquetes y no cambian. La base se entera del modelo por una migración, que se lee antes de aplicarla (`dotnet ef migrations script`) y se aplica con `dotnet ef database update`; el programa no migra al arrancar. Contra la base vacía sin migrar, el programa falla. Después: el alta de un tramo con el caso de uso de EJ-N1.13, sin cambios; la lectura sin seguimiento, con un cambio que no se guarda, y la restricción de catálogo, que la base hace cumplir también para una fila que no pasa por `Tramo.Crear`.
+## Primera parte: el modelo, sin base
 
-**Temas.** Primera parte: T-N2.1.4, T-N2.1.1 y T-N2.1.2 (capítulo de U-N2.1). Segunda parte: T-N2.2.1 (el proveedor, capítulo de U-N2.2); T-N2.1.5 (la lectura sin seguimiento: el código, en el capítulo de la continuación de U-N2.1; su salida, en el de U-N2.3); T-N2.3.1 (migración, instantánea y actualización local, capítulo de U-N2.3). La compuerta de cambios pendientes de T-N2.3.3 aparece una vez, sin desarrollar (es complementaria; su ejemplo es EJ-N2.13).
+**Qué demuestra.** Las tres entidades del diccionario de datos del caso (zona, ruta y tramo) modeladas en `Domain` y configuradas con EF Core en `Infrastructure`, sin que `Domain` se entere: no referencia EF Core y no se vuelve a compilar. El modelo se lee y se prueba sin base. Si el mapeo se escribe dentro de la entidad, con un atributo de EF Core, `Domain` no compila.
 
-**Lo que hay.**
-- `src/EJ-N2.7.Tramos.Domain.Red/`: `Zona` y `Ruta` (con `CambiarNombre`, de la segunda parte). Espacio de nombres `Tramos.Domain`, el mismo del tramo; va en un proyecto propio porque la cadena no copia el `Domain` de EJ-N1.12. No referencia ningún paquete.
-- `src/EJ-N2.7.Tramos.Infrastructure/`:
-  - `Persistence/TramosDbContext.cs`, `Configurations/` (Zona, Ruta, Tramo; el tramo, con la restricción de catálogo `CK_Tramos_Superficie`) y `Repositories/TramoRepository.cs`;
-  - `Persistence/Consultas/ConsultaDeRutas.cs`: las rutas de una zona, con `AsNoTracking` (T-N2.1.5);
-  - `DependencyInjection.cs`: `AddInfrastructure`, con `UseNpgsql`, el repositorio y la consulta;
-  - `Persistence/Migrations/`: la migración `20261209040558_Inicial` (`.cs` y `.Designer.cs`) y la instantánea `TramosDbContextModelSnapshot.cs`, generadas por `dotnet ef` y sin editar.
-  - Paquetes: `Microsoft.EntityFrameworkCore`, `Npgsql.EntityFrameworkCore.PostgreSQL` y `Microsoft.EntityFrameworkCore.Relational` (esta última sólo para fijar su versión: ver el comentario del `.csproj`).
-- `src/EJ-N2.7.Tramos.Demo/`: el programa que arranca todo como lo hará la API (`Host.CreateApplicationBuilder`, `AddInfrastructure` y el caso de uso de EJ-N1.13) y el **proyecto de inicio** de `dotnet ef`. Tres modos: `crear-base-vacia`, `esquema` y `recorrido`. `SqlEnConsola.cs` imprime el SQL que manda EF Core. Paquete: `Microsoft.EntityFrameworkCore.Design` (lo pide `dotnet ef`).
-- `tests/EJ-N2.7.Tramos.Infrastructure.Tests/`: las nueve pruebas NUnit de la primera parte, que arman el modelo en memoria y lo leen.
-- `.config/dotnet-tools.json`: la herramienta `dotnet-ef` 10.0.12, local.
-- `Directory.Packages.props`: importa el de la raíz y suma sólo `Microsoft.EntityFrameworkCore.Relational` 10.0.12, que la raíz no fija.
+**Temas.** T-N2.1.4, T-N2.1.1 y T-N2.1.2 (capítulo de U-N2.1); T-N2.1.3 y T-N2.1.5, el código de la confirmación y de la lectura sin seguimiento. La segunda parte (el proveedor de PostgreSQL, la primera migración y la base) es de U-N2.3.
 
-**Parte de EJ-N1.12 y EJ-N1.13.** `Tramo`, `CodigoDeTramo`, `Superficie` e `ITramoRepository` son los de `../EJ-N1.12-Entidad-Tramo/`; `AltaDeTramoHandler`, el de `../EJ-N1.13-Alta-De-Tramo/` (referencias de proyecto, sin copia). `TramoRepository` ocupa el lugar del `FakeTramoRepository` de las pruebas de EJ-N1.13.
+**Es EJ-N1.13 más el modelo.** Esta carpeta es la solución completa en este paso: una copia de EJ-N1.13 a la que se suma:
 
-**Diccionario del ejemplo (ILUSTRATIVO, hasta el diccionario v1 del caso).**
+| Se suma | Dónde |
+| --- | --- |
+| `Zona` y `Ruta`, con sus reglas en `Crear` | `src/EJ-N2.7.Tramos.Domain/` |
+| el paquete `Microsoft.EntityFrameworkCore`, sin proveedor | `src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj` |
+| `TramosDbContext` y una configuración por entidad (`ZonaConfiguration`, `RutaConfiguration`, `TramoConfiguration`) | `src/EJ-N2.7.Tramos.Infrastructure/Persistence/` |
+| los adaptadores de los puertos: `TramoRepository`, `ConsultaDeRutas` y `UnidadDeTrabajo` | `src/EJ-N2.7.Tramos.Infrastructure/Persistence/` |
+| las pruebas de la zona y de la ruta | `tests/EJ-N2.7.Tramos.Domain.Tests/ZonaYRutaTests.cs` |
+| las pruebas del modelo sin base | `tests/EJ-N2.7.Tramos.Infrastructure.Tests/ModeloSinBaseTests.cs` |
 
-| Entidad | Clave | Campos y restricciones | Relación |
-| --- | --- | --- | --- |
-| Zona | `Id` (entero, lo da el organismo) | `Nombre`: obligatorio, hasta 60, único | — |
-| Ruta | `Codigo` (6: RN, RH o RI y cuatro dígitos) | `Nombre`: obligatorio, hasta 100 | pertenece a una zona (`ZonaId`, obligatoria) |
-| Tramo | `Id` (Guid) | `Codigo`: 10, único, puede faltar (tramo incompleto); `Superficie` obligatoria, del catálogo (1 Pavimentada, 2 No pavimentada); progresivas en km (9,3) | pertenece a una ruta (`RutaCodigo`, en la sombra; puede faltar) |
+En la primera parte, lo demás no cambia: el tramo, el alta y la WebAPI son los de EJ-N1.13.
 
-**Datos.** Primera parte: ninguno. Segunda parte: el programa siembra dos zonas y tres rutas (ILUSTRATIVO; la semilla dentro de la migración es de U-N2.4) y da de alta el tramo `RN99990020` (km 0 a 12,5).
+**Lo que dice el diccionario y dónde queda.** Zona: número dado por el organismo (la base no lo genera) y nombre obligatorio, de hasta 60 caracteres y único. Ruta: código de 6 caracteres como clave, nombre de hasta 100 y la zona a la que pertenece; una zona con rutas no se borra. Tramo: código de 10 caracteres, único y que puede faltar (tramo incompleto); progresivas con precisión 9,3; la ruta del tramo es una clave foránea que la clase no tiene (una propiedad en la sombra) y que completa el adaptador.
 
-**Precondiciones.** El SDK de `global.json` (10.0.403); las carpetas de EJ-N1.12 y EJ-N1.13 al lado; red para el primer restore y para `dotnet tool restore`. Para la segunda parte, un PostgreSQL (la corrida usó `postgis/postgis:18-3.7`) y la cadena de conexión en la variable `ConnectionStrings__Tramos`: el repositorio no guarda ninguna.
+**Quién confirma.** `TramoRepository` prepara y no confirma; `UnidadDeTrabajo` confirma con `SaveChangesAsync`, y la llama el caso de uso del alta, una sola vez.
+
+**Datos.** Los del conjunto de ejemplo del caso de estudio: zonas 1 «Zona Norte» y 2 «Zona Sur»; rutas `RN9999`, `RN9998` y `RH0001`. ILUSTRATIVOS.
+
+## Segunda parte: el proveedor de PostgreSQL y la primera migración
+
+**Qué demuestra.** El mismo modelo, guardado en PostgreSQL. Cambian un paquete y una línea: el proveedor `Npgsql.EntityFrameworkCore.PostgreSQL` en Infrastructure y `UseNpgsql` en `AddInfrastructure`; Domain y Application no cambian. La primera migración y su instantánea se generan con la herramienta local `dotnet ef`, se leen como SQL antes de aplicarlas y se aplican con `dotnet ef database update` sobre una base vacía. Las pruebas con base muestran la lectura sin seguimiento de las rutas de una zona, el alta con los adaptadores reales y tres fallas: sin migrar, la base responde 42P01; un cambio sobre una ruta leída sin seguimiento no se guarda (0 filas); una superficie fuera del catálogo, escrita por SQL, la rechaza la base con 23514.
+
+**Temas.** T-N2.2.1 (el proveedor, capítulo de U-N2.2) y T-N2.3.1 (migración, instantánea y actualización local, capítulo de U-N2.3); la salida de la lectura sin seguimiento de T-N2.1.5.
+
+**Se suma a la primera parte:**
+
+| Se suma | Dónde |
+| --- | --- |
+| `Npgsql.EntityFrameworkCore.PostgreSQL` y `Microsoft.EntityFrameworkCore.Relational`, directo | `src/EJ-N2.7.Tramos.Infrastructure/EJ-N2.7.Tramos.Infrastructure.csproj` |
+| `AddInfrastructure`: el contexto con `UseNpgsql` y los tres adaptadores | `src/EJ-N2.7.Tramos.Infrastructure/DependencyInjection.cs` |
+| la restricción de catálogo de la superficie (`CK_Tramos_Superficie`) | `…/Persistence/Configurations/TramoConfiguration.cs` |
+| la migración `Inicial` y la instantánea, generadas con `dotnet ef` y sin editar | `…/Persistence/Migrations/` |
+| la WebAPI como proyecto de inicio: llama a `AddInfrastructure` con la cadena `Tramos`, y lleva `Microsoft.EntityFrameworkCore.Design` | `src/EJ-N2.7.Tramos.WebAPI/` |
+| `Ruta.CambiarNombre`, para mostrar qué pasa con un cambio sobre lo leído sin seguimiento | `src/EJ-N2.7.Tramos.Domain/Ruta.cs` y `ZonaYRutaTests.cs` |
+| las pruebas de la migración sin base y las pruebas con base (categoría `Base`) | `tests/EJ-N2.7.Tramos.Infrastructure.Tests/Migracion/` y `ConBase/` |
+
+**Precondiciones.** El SDK de `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y red para el primer restore. Paquetes: los de `Directory.Packages.props`, en la raíz del repo; la herramienta `dotnet-ef` 10.0.12, del manifiesto `.config/dotnet-tools.json` de la raíz (`dotnet tool restore`). Para la segunda parte, una base PostgreSQL: `postgis/postgis:18-3.7`. Dos variables de entorno, nunca en el repositorio: `ConnectionStrings__Tramos`, la de la aplicación y de `dotnet ef`, y `ConnectionStrings__TramosPruebas`, la de las pruebas, que borran y vuelven a crear su base.
 
 **Cómo se corre** (desde esta carpeta):
 
 ```bash
-# Primera parte: el modelo, sin base
-dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --logger "console;verbosity=detailed"
+# primera parte y todo lo que no pide base
+dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx --filter "Category!=Base"
 
-# Segunda parte: con la base levantada
-export ConnectionStrings__Tramos="Host=localhost;Port=5432;Database=ej_n2_7;Username=<usuario>;Password=<clave>"
+# segunda parte: leer la migración, aplicarla y correr las pruebas con base
 dotnet tool restore
-EF="dotnet ef --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.Demo"
-$EF migrations script                                   # leer antes de aplicar
-dotnet run --project src/EJ-N2.7.Tramos.Demo -- crear-base-vacia
-$EF database update                                     # la actualización local
-dotnet run --project src/EJ-N2.7.Tramos.Demo -- esquema
-dotnet run --project src/EJ-N2.7.Tramos.Demo -- recorrido
+dotnet ef migrations script --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI
+dotnet ef database update --project src/EJ-N2.7.Tramos.Infrastructure --startup-project src/EJ-N2.7.Tramos.WebAPI
+dotnet test EJ-N2.7-Esquema-Desde-Diccionario.slnx
 ```
 
-La migración ya está generada. Se generó con `$EF migrations add Inicial --output-dir Persistence/Migrations`.
-
-**Resultado esperado.** Primera parte: 9 pruebas en verde y la descripción del modelo (`ToDebugString`). Segunda parte: el esquema de la migración en la base, el alta, la lectura sin seguimiento y las dos fallas. Todo, con la salida completa y la huella, en `SALIDA.md`.
+**Resultado esperado.** Sin base, 49 pruebas en verde: 27 en `Domain`, 6 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 56: las 7 de la categoría `Base` se suman a `Infrastructure`. Sin la variable de las pruebas, esas 7 quedan ignoradas, no fallan. Las órdenes, el SQL de la migración y la salida de cada prueba están en `SALIDA.md`.

@@ -1,26 +1,41 @@
 # EJ-N2.14 · Seguimiento de cambios y relaciones: un bacheo sobre un tramo
 
-**Qué demuestra.** Alta, edición y baja de un bacheo sobre un tramo, contra PostgreSQL. Antes y después de cada `SaveChangesAsync` imprime el estado de cada entidad que el contexto sigue (Detached, Added, Unchanged, Modified, Deleted) y el SQL que EF Core manda a la base. Muestra también la relación tramo–bacheos (clave foránea en el bacheo, navegación al tramo), una consulta con `Include` y otra proyectada a un resumen, y cuatro fallas provocadas.
+**Qué demuestra.** Alta, edición y baja de un bacheo sobre un tramo, contra PostgreSQL. Antes y después de cada `SaveChangesAsync`, las pruebas imprimen el estado de cada entidad que el contexto sigue (Detached, Added, Unchanged, Modified, Deleted) y el SQL que EF Core manda a la base, y lo comprueban. Muestran también la relación tramo–bacheos (la clave foránea en el bacheo y la navegación al tramo), una consulta con `Include`, otra proyectada a un resumen y cuatro fallas provocadas.
 
-**Temas.** T-N2.7.1 y T-N2.7.2 (capítulo de la apertura de U-N2.7: los estados); T-N2.7.3 y T-N2.7.5 (capítulo del cierre de U-N2.7: la relación y la consulta). La herencia (T-N2.7.4) y el anexo de mapeos están en EJ-N2.15.
+**Temas.** T-N2.7.1 y T-N2.7.2 (el capítulo de la apertura de U-N2.7: la vida del contexto y los estados); T-N2.7.3 y T-N2.7.5 (el capítulo del cierre de U-N2.7: la relación y la consulta). La herencia (T-N2.7.4) y el anexo de mapeos están en EJ-N2.15.
 
-**Lo que hay.**
-- `src/EJ-N2.14.Tramos.Domain.Bacheos/`: `Bacheo` y `EstadoDeBacheo`. Espacio de nombres `Tramos.Domain`; proyecto propio, porque la cadena no copia el `Domain` de EJ-N1.12 (como `Domain.Red` en EJ-N2.7). Sin paquetes.
-- `src/EJ-N2.14.Tramos.Infrastructure.Seguimiento/Persistence/`: `SeguimientoDbContext`, que **hereda** el `TramosDbContext` de EJ-N2.7 y suma los bacheos, y `Configurations/BacheoConfiguration.cs`. Sólo `Microsoft.EntityFrameworkCore`.
-- `src/EJ-N2.14.Seguimiento.Demo/Program.cs`: el recorrido. Es el único proyecto con el proveedor (`Npgsql.EntityFrameworkCore.PostgreSQL`).
+**Es EJ-N2.7, primera parte, más la relación.** Esta carpeta es la solución completa en este paso: una copia de EJ-N2.7 (el modelo de zona, ruta y tramo, sin proveedor) a la que se suma:
 
-**Parte de EJ-N1.12 y EJ-N2.7** (referencias de proyecto, sin copia): `Tramo` y `CodigoDeTramo` son los de `../EJ-N1.12-Entidad-Tramo/`; `Zona`, `Ruta`, `TramosDbContext` y sus configuraciones, los de `../EJ-N2.7-Esquema-Desde-Diccionario/`. `Tramo` no tiene lista de bacheos y la cadena no la agrega: la relación se mapea desde el bacheo (`HasOne(b => b.Tramo).WithMany()`). La forma con la lista en los dos lados (`HasMany(t => t.Bacheos).WithOne(b => b.Tramo)`) es la fila 1 de EJ-N2.15.
+| Se suma | Dónde |
+| --- | --- |
+| `Bacheo` y `EstadoDeBacheo`, con sus reglas en `Crear`, `CorregirArea` y `MarcarReparado` | `src/EJ-N2.14.Tramos.Domain/` |
+| la configuración del bacheo, con la relación al tramo (`BacheoConfiguration`) | `src/EJ-N2.14.Tramos.Infrastructure/Persistence/Configurations/` |
+| `Bacheos` en el contexto (`TramosDbContext`) | `src/EJ-N2.14.Tramos.Infrastructure/Persistence/` |
+| las pruebas del bacheo | `tests/EJ-N2.14.Tramos.Domain.Tests/BacheoTests.cs` |
+| la relación en el modelo sin base | `tests/EJ-N2.14.Tramos.Infrastructure.Tests/ModeloSinBaseTests.cs` |
+| las pruebas con base (estados, SQL y fallas) y las de la vida del contexto | `tests/EJ-N2.14.Tramos.Infrastructure.Tests/Seguimiento/` |
+| el proveedor de PostgreSQL, sólo en las pruebas de Infrastructure | `tests/EJ-N2.14.Tramos.Infrastructure.Tests/EJ-N2.14.Tramos.Infrastructure.Tests.csproj` |
 
-**Diccionario del ejemplo (ILUSTRATIVO, hasta el diccionario v1 del caso).** Bacheo: `Id` (Guid); `TramoId` (obligatorio, el tramo no se borra si tiene bacheos: `Restrict`); `ProgresivaKm` (9,3), dentro del tramo; `AreaM2` (7,2), mayor que cero; `Estado` (Detectado o Reparado).
+Lo demás no cambia: zona, ruta, tramo, el alta y la WebAPI son los de EJ-N2.7. Infrastructure sigue sin proveedor: lo elige quien arma las opciones del contexto, y en este paso son las pruebas.
 
-**Datos.** Una zona, una ruta y un tramo (`RN99990020`, km 0 a 12,5), sembrados por el programa; la base se borra y se vuelve a crear en cada corrida con `EnsureCreated` (las migraciones son de U-N2.3).
+**La relación.** El bacheo guarda `TramoId` y navega a su `Tramo`. El tramo no tiene lista de bacheos, y este paso no se la agrega: la relación se mapea desde el bacheo (`HasOne(b => b.Tramo).WithMany()`). Un tramo con bacheos no se borra (`Restrict`). La forma con la lista en los dos lados (`HasMany(t => t.Bacheos).WithOne(b => b.Tramo)`) es la fila 1 de EJ-N2.15.
 
-**Precondiciones.** El SDK de `global.json` (10.0.403); las carpetas de EJ-N1.12 y EJ-N2.7 al lado; red para el primer restore; un PostgreSQL en `localhost:5432` (usuario `postgres`, clave `guias`), o la cadena de conexión en la variable `EJ_PG`. La corrida registrada usó `postgis/postgis:18-3.7`.
+**Lo que dice el diccionario y dónde queda.** Bacheo (diccionario de datos v1 del caso): identificador que genera el sistema; tramo obligatorio, que tiene que existir; progresiva en km, con precisión 9,3, entre el origen y el destino del tramo, ambos incluidos; área en m², con precisión 7,2, mayor que cero al crear y al corregir; estado del catálogo (`Detectado` o `Reparado`, valores ILUSTRATIVOS), que nace detectado, y uno reparado no se marca reparado otra vez. La base no restringe los valores del estado.
 
-**Cómo se corre** (desde esta carpeta, con la base levantada):
+**Datos.** Los del conjunto de ejemplo del caso de estudio: la zona 1 «Zona Norte», la ruta `RN9999` y el tramo `RN99990020`, de 0 a 12,5 km; el bacheo, en el km 3,25, de 1,80 m². ILUSTRATIVOS. Cada prueba con base borra la base y la vuelve a crear con `EnsureCreated`: las migraciones llegan después.
+
+**Precondiciones.** El SDK de `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y red para el primer restore. Paquetes: los de `Directory.Packages.props`, en la raíz del repo. Para las pruebas con base, un PostgreSQL (la corrida registrada usó `postgis/postgis:18-3.7`) y su conexión en la variable `ConnectionStrings__TramosPruebas`, que es sólo de las pruebas. **Esas pruebas borran la base que nombra la variable.** Sin la variable, quedan ignoradas.
+
+**Cómo se corre** (desde esta carpeta):
 
 ```bash
-dotnet run --project src/EJ-N2.14.Seguimiento.Demo
+dotnet test EJ-N2.14-Seguimiento-Y-Relaciones.slnx --filter "Category!=Base"   # sin base
+
+export ConnectionStrings__TramosPruebas="Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias"
+dotnet test tests/EJ-N2.14.Tramos.Infrastructure.Tests/EJ-N2.14.Tramos.Infrastructure.Tests.csproj \
+  --filter "Category=Base" --logger "console;verbosity=detailed"            # con base, con la salida de cada prueba
 ```
 
-**Resultado esperado.** La salida completa, con los estados, el SQL y las cuatro fallas, está en `SALIDA.md`.
+Cómo levantar la base y el SDK en contenedores está en `SALIDA.md`.
+
+**Resultado esperado.** Sin base, 55 pruebas en verde: 33 en `Domain`, 6 en `Application`, 14 en `Infrastructure` y 2 en `WebAPI`. Con base, 63: las 8 de `Seguimiento/SeguimientoConBaseTests.cs` se suman a las de `Infrastructure`. Los estados, el SQL y las fallas están en `SALIDA.md`.

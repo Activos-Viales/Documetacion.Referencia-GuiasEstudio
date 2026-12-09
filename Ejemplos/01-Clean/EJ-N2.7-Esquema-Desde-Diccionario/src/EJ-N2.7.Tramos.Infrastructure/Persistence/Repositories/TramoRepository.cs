@@ -5,8 +5,8 @@ using Tramos.Infrastructure.Persistence.Configurations;
 namespace Tramos.Infrastructure.Persistence.Repositories;
 
 /// <summary>
-/// El adaptador del puerto ITramoRepository (EJ-N1.12) sobre EF Core. Reemplaza al repositorio
-/// falso de las pruebas de EJ-N1.13 sin que Domain ni Application cambien. No decide reglas:
+/// El adaptador del puerto ITramoRepository (Domain) sobre EF Core. Reemplaza al repositorio
+/// falso de las pruebas del alta sin que Domain ni Application cambien. No decide reglas:
 /// sólo traduce entre el tramo y lo que se guarda.
 /// </summary>
 public class TramoRepository : ITramoRepository
@@ -29,7 +29,6 @@ public class TramoRepository : ITramoRepository
         // columna de la clave foránea: la completa el adaptador.
         _context.Entry(tramo).Property(TramoConfiguration.RutaCodigo).CurrentValue = tramo.Codigo?.Ruta;
 
-        // El repositorio prepara y no confirma: quién llama a SaveChangesAsync es el tema de la
-        // confirmación (T-N2.1.3), que sigue a éste.
+        // El repositorio prepara y no confirma: confirma el caso de uso, con IUnidadDeTrabajo.
     }
 }

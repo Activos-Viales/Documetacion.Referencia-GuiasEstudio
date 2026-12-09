@@ -7,7 +7,7 @@ namespace Tramos.Infrastructure.Persistence.Configurations;
 /// <summary>
 /// Diccionario, fila «Tramo»: clave Id; Codigo de 10 caracteres, único y que puede faltar (tramo
 /// incompleto); Superficie obligatoria; progresivas en km con tres decimales; pertenece a una ruta
-/// (tramo → ruta). La clase Tramo de EJ-N1.12 no cambia por nada de esto.
+/// (tramo → ruta). La clase Tramo no cambia por nada de esto: el mapeo vive aquí, en Infrastructure.
 /// </summary>
 public class TramoConfiguration : IEntityTypeConfiguration<Tramo>
 {
@@ -31,17 +31,14 @@ public class TramoConfiguration : IEntityTypeConfiguration<Tramo>
             .HasMaxLength(10)
             .IsRequired(false);
 
-        // Dos tramos no comparten código. El caso de uso ya lo controla (EJ-N1.13); el índice
+        // Dos tramos no comparten código. El caso de uso ya lo controla (el alta); el índice
         // único es la segunda defensa, la que vale también para lo que llega desde QGIS.
         builder.HasIndex(t => t.Codigo).IsUnique();
 
+        // Obligatoria, y sólo con los valores del catálogo. La restricción vive en la tabla: también la
+        // cumple una fila que llega por fuera de la aplicación (QGIS). El texto entre comillas es el
+        // nombre de la columna en PostgreSQL.
         builder.Property(t => t.Superficie).IsRequired();
-
-        // Restricción de catálogo: la columna es un entero, y la base acepta sólo los valores del enum
-        // Superficie (hoy 1 y 2). Como el índice único, es la defensa que vale también para lo que no pasa
-        // por Tramo.Crear, por ejemplo una fila cargada desde QGIS. Los valores se toman del enum, así que
-        // un valor nuevo cambia la restricción y la próxima migración lo muestra. Necesita el proveedor
-        // relacional (segunda parte); el texto entre comillas es el nombre de la columna en PostgreSQL.
         var superficies = string.Join(", ", Enum.GetValues<Superficie>().Select(s => (int)s));
         builder.ToTable(tabla => tabla.HasCheckConstraint(
             "CK_Tramos_Superficie", $"\"Superficie\" IN ({superficies})"));

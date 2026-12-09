@@ -10,6 +10,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
 
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" />
@@ -20,7 +21,7 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
-  <!-- Sólo Infrastructure: el modelo se arma en memoria, sin proveedor y sin base. -->
+  <!-- El proveedor de PostgreSQL (y Relational, en su versión) llegan con Infrastructure. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\EJ-N2.7.Tramos.Infrastructure\EJ-N2.7.Tramos.Infrastructure.csproj" />
   </ItemGroup>

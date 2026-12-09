@@ -4,13 +4,19 @@
 
 **Temas.** T-N1.4.1 a T-N1.4.4 (capítulo de U-N1.4).
 
-**Lo que hay.** `src/EJ-N1.12.Tramos.Domain/`: `Tramo`, `CodigoDeTramo`, `Superficie`, `DomainException` y el puerto `ITramoRepository`, que usa el caso de uso de EJ-N1.13. `tests/EJ-N1.12.Tramos.Domain.Tests/`: once pruebas con NUnit, sin base.
+**Es EJ-N1.11 más la entidad.** Esta carpeta es la solución completa en este paso: una copia del esqueleto (los cinco proyectos y sus pruebas por capa) a la que se suma, sólo en `Domain`:
 
-**Datos.** Sintéticos. El formato del código (RN, RH o RI, cuatro dígitos de ruta y cuatro de orden) y los valores de la superficie son ILUSTRATIVOS hasta el diccionario v1 del caso.
+| Se suma | Dónde |
+| --- | --- |
+| `Tramo`, `CodigoDeTramo`, `Superficie`, `DomainException` | `src/EJ-N1.12.Tramos.Domain/` |
+| el puerto `ITramoRepository`, que usa el alta (EJ-N1.13) | `src/EJ-N1.12.Tramos.Domain/` |
+| `TramoTests` y `CodigoDeTramoTests` (once pruebas, sin base) | `tests/EJ-N1.12.Tramos.Domain.Tests/` |
 
-**Precondiciones.** El SDK de `global.json` (10.0.403) y red para el primer restore.
+Lo demás no cambia. La prueba de la capa sigue en verde: el dominio nuevo sólo usa la biblioteca base de .NET.
 
-**Paquetes.** Los de `Directory.Packages.props` de la raíz. `tests/Directory.Packages.props` lo importa y suma los dos que `dotnet test` necesita para NUnit (`Microsoft.NET.Test.Sdk` 17.14.0 y `NUnit3TestAdapter` 5.0.0, las del laboratorio de referencia).
+**Datos.** Los del conjunto de ejemplo del caso de estudio (el tramo `RN99990020`, del km 0 al 12,5). Los formatos son los del diccionario v1 del caso: el código, diez caracteres (RN, RH o RI, cuatro dígitos de ruta y cuatro de orden); la superficie, `Pavimentada` (1) o `NoPavimentada` (2). Los valores son ILUSTRATIVOS: el organismo no dio todavía los suyos.
+
+**Precondiciones.** El SDK de `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y red para el primer restore. Paquetes: los de `Directory.Packages.props`, en la raíz del repo.
 
 **Cómo se corre** (desde esta carpeta):
 
@@ -18,4 +24,4 @@
 dotnet test EJ-N1.12-Entidad-Tramo.slnx
 ```
 
-**Resultado esperado.** `Passed!  - Failed: 0, Passed: 11`. La falla provocada (cambiar el tramo desde afuera o crearlo con `new`) no compila: su salida está en `SALIDA.md`.
+**Resultado esperado.** Todas las pruebas en verde: 12 en `Domain` (las once del tramo y la de la capa) y las de las otras capas. La falla provocada (cambiar el tramo desde afuera o crearlo con `new`) no compila: su salida está en `SALIDA.md`.

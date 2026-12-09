@@ -22,9 +22,18 @@
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.3" />
   </ItemGroup>
 
+  <!-- Guía 1, EF Core relacional: la misma versión que EF Core. Npgsql 10.0.3 pide Relational 10.0.4 o más, y NuGet
+       toma el mínimo: sin esta fila, Relational queda en 10.0.4 con EF Core en 10.0.12. Quien la necesite la referencia
+       directo (Infrastructure). Fuente: nuget.org, https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/10.0.12
+       (publicada el 2026-09-08; consultada el 2026-12-09). -->
+  <ItemGroup Label="Guia 1 - EF Core relacional (temario 5.1.3, nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.12" />
+  </ItemGroup>
+
   <!-- Guía 1, mapeo opcional: temario §5.1.3, «Versiones» (vigente 4.3.1, Apache-2.0, sin referencia; 2026-12-08).
-       La herramienta dotnet-ef 10.0.12 (misma tabla) no es un PackageVersion: va como herramienta local
-       (manifiesto .config/dotnet-tools.json), A CONSTRUIR con el primer ejemplo de migraciones. -->
+       La herramienta dotnet-ef 10.0.12 (misma tabla) no es un PackageVersion: va como herramienta local, una sola vez,
+       en .config/dotnet-tools.json de la raíz (https://www.nuget.org/packages/dotnet-ef/10.0.12, publicada el
+       2026-09-08; consultada el 2026-12-09). «dotnet tool restore» la encuentra desde cualquier carpeta del repo. -->
   <ItemGroup Label="Guia 1 - mapeo (temario 5.1.3, 2026-12-08)">
     <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
   </ItemGroup>
@@ -39,6 +48,16 @@
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.11" />
     <PackageVersion Include="bunit" Version="2.15.2" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+  </ItemGroup>
+
+  <!-- Guía 2, ejecución de pruebas con NUnit: los dos paquetes que «dotnet test» necesita. Versión de referencia: la
+       del laboratorio de pruebas. Fuente: nuget.org, consultada el 2026-12-09:
+       - https://www.nuget.org/packages/Microsoft.NET.Test.Sdk/17.14.0 (publicada el 2025-05-20; la vigente es 18.13.0);
+       - https://www.nuget.org/packages/NUnit3TestAdapter/5.0.0 (publicada el 2025-02-07; la vigente es 6.4.0).
+       Las vigentes son saltos de versión mayor: entran sólo con una corrida que las pruebe (temario §3.1). -->
+  <ItemGroup Label="Guia 2 - ejecucion de pruebas (nuget.org 2026-12-09)">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="5.0.0" />
   </ItemGroup>
 
   <!-- Guías 4 y 6, capa de IA: temario §5.4.1 y §5.6.1, «Versiones» (regla K-N11.2), 2026-12-08.

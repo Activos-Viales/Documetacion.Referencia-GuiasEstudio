@@ -1,28 +1,33 @@
-// EJ-N3.3 · La API del tramo con controladores (T-N3.1.2) y sus códigos de respuesta (T-N3.1.3).
-// Primera mitad: registrar en el contenedor lo que la aplicación usa. Segunda mitad: armar el pipeline.
-using Tramos.Application;
 using Tramos.Application.AltaDeTramo;
 using Tramos.Infrastructure;
-using Tramos.Infrastructure.Persistence;
 
+// Primera mitad: registrar en el contenedor lo que la aplicación usa.
 var builder = WebApplication.CreateBuilder(args);
 
-// La cadena de conexión no está en el repositorio: llega por configuración, con la variable de entorno
-// ConnectionStrings__Tramos (la clave «ConnectionStrings:Tramos»).
-var cadena = builder.Configuration.GetConnectionString("Tramos")
-    ?? throw new InvalidOperationException(
-        "Falta la cadena de conexión «Tramos». Se da con la variable de entorno ConnectionStrings__Tramos.");
+// La base: la cadena de conexión «Tramos» sale de la configuración (en desarrollo, de la variable de entorno
+// ConnectionStrings__Tramos; nunca del repositorio). Program.cs no nombra el motor: lo elige AddInfrastructure.
+builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Tramos"));
 
-builder.Services.AddControllers();                               // los controladores, con su validación
-builder.Services.AddProblemDetails();                            // los errores, en formato ProblemDetails
-builder.Services.AddInfrastructure(cadena);                      // EJ-N2.7: el contexto, con PostgreSQL, y el repositorio
-builder.Services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>(); // quien confirma los cambios del pedido
-builder.Services.AddScoped<AltaDeTramoHandler>();                // EJ-N1.13: el caso de uso, tal cual
+builder.Services.AddControllers();                 // los controladores, con su validación
+builder.Services.AddProblemDetails();              // los errores, en formato ProblemDetails
+builder.Services.AddScoped<AltaDeTramoHandler>();  // el caso de uso del alta, tal cual
 
+// Segunda mitad: armar el pipeline que recorre cada pedido.
 var app = builder.Build();
 
 app.UseExceptionHandler();   // una excepción que nadie capturó sale como 500, en ProblemDetails y sin detalles internos
 app.UseStatusCodePages();    // un 404 o un 405 sin cuerpo también sale en ProblemDetails
+
+// Las capas que la WebAPI alcanza por sus referencias. Domain no está referenciado
+// directamente: llega a través de Application, porque las referencias son transitivas.
+app.MapGet("/capas", () => new[]
+{
+    Tramos.Domain.Capa.Nombre,
+    Tramos.Application.Capa.Nombre,
+    Tramos.Infrastructure.Capa.Nombre,
+    Tramos.Contracts.Capa.Nombre,
+});
+
 app.MapControllers();        // sin esta línea, ningún controlador recibe pedidos
 
 app.Run();

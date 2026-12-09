@@ -1,16 +1,16 @@
 namespace Tramos.Domain.Tests;
 
-// Datos sintéticos: la ruta RN9999 no existe (ILUSTRATIVO).
+// Datos del conjunto de ejemplo del caso: RN99990020 va del km 0 al 12,5 (ILUSTRATIVO).
 public class TramoTests
 {
     [Test]
     public void Crear_con_datos_validos_da_un_tramo_completo_con_su_longitud()
     {
-        var tramo = Tramo.Crear(CodigoDeTramo.Crear("RN99990020"), Superficie.Pavimentada, 12.5m, 20m);
+        var tramo = Tramo.Crear(CodigoDeTramo.Crear("RN99990020"), Superficie.Pavimentada, 0m, 12.5m);
 
         Assert.That(tramo.EstaIncompleto, Is.False);
         Assert.That(tramo.Codigo!.Ruta, Is.EqualTo("RN9999"));
-        Assert.That(tramo.LongitudKm, Is.EqualTo(7.5m));
+        Assert.That(tramo.LongitudKm, Is.EqualTo(12.5m));
     }
 
     [Test]

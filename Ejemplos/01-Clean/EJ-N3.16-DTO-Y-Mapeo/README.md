@@ -1,39 +1,47 @@
-# EJ-N3.16 · DTO y su mapeo: qué publica la API del tramo
+# EJ-N3.16 · DTO y su mapeo: lo que la API publica del tramo
 
-**Qué demuestra.** Qué campos publica la API del tramo y quién decidió cada uno. `TramosController` recibe un Request (`AltaDeTramoRequest`, de EJ-N3.3) y devuelve un Response (`TramoResponse`), y la entidad no cruza el borde. Las dos formas de mapeo que recomienda la fuente, en el mismo ejemplo: **a mano** (`TramoDto.From` en Application y `AResponse` en el controlador) y **proyectando** en la consulta (`ConsultaDeTramos`, un `Select` que arma el modelo de lectura sin cargar la entidad). Una prueba falla si un campo que nadie decidió llega a la respuesta: en rojo cuando la consulta devuelve la entidad, en rojo otra vez cuando la entidad gana un campo (un costo interno), y en verde con el DTO aunque el campo nuevo siga en la entidad.
+**Qué demuestra.** Que la API publica un contrato propio y no la entidad: entra un `AltaDeTramoRequest`, sale un `TramoResponse`, y en el medio nadie de afuera ve `Tramo`. Las dos formas recomendadas de mapear, en el mismo ejemplo: a mano (`TramoDto.From` en Application y `AResponse` en el controlador) y proyectando en la consulta (`ConsultaDeTramos`). Una prueba es la compuerta del contrato: compara el nombre y el tipo JSON de cada campo publicado, y se pone en rojo si llega un campo que nadie decidió o si un campo cambia de forma.
 
-**Temas.** T-N3.1.5 (DTO y su mapeo), del capítulo de U-N3.1. Usa lo de T-N3.1.2 y T-N3.1.3 (EJ-N3.3) y la proyección de T-N2.7.5.
+**Temas.** T-N3.1.5 (DTO y su mapeo), del capítulo de U-N3.1. Es la continuación de EJ-N3.3, que devuelve la entidad a propósito.
 
-**Lo que hay.**
-- `src/EJ-N3.16.Tramos.Contracts.Respuestas/`: `TramoResponse` (Id, Codigo, Superficie como palabra, ProgresivaOrigenKm, ProgresivaDestinoKm), con la razón de cada campo en el comentario. Espacio de nombres `Tramos.Contracts`, el mismo que el Request. Sin referencias.
-- `src/EJ-N3.16.Tramos.Application.Lectura/`: `TramoDto` (el modelo de lectura, con `From`), `ObtenerTramoPorIdQuery` y `ObtenerTramoPorIdHandler` (por el repositorio, con el mapeo a mano), e `IConsultaDeTramos` (el puerto de la lista por ruta). Sin paquetes.
-- `src/EJ-N3.16.Tramos.Infrastructure.Lectura/`: `ConsultaDeTramos`, la lista de una ruta con proyección.
-- `src/EJ-N3.16.Tramos.WebAPI/`: `Program.cs` (el de EJ-N3.3 con dos registros más), `Controllers/TramosController.cs` (`POST /api/tramos`, `GET /api/tramos/{id}`, `GET /api/tramos?ruta=…`) y `appsettings.json`.
-- `tests/EJ-N3.16.Tramos.WebAPI.Tests/ContratoDelTramoTests.cs`: dos pruebas NUnit que levantan la API en el proceso (`WebApplicationFactory`) contra una base de prueba y comparan los nombres de los campos de la respuesta con la lista decidida, en la consulta por Id y en la lista. `tests/Directory.Packages.props`: el mismo de EJ-N1.12, EJ-N1.13 y EJ-N2.7.
+**Es EJ-N3.3 más el contrato de salida.** Esta carpeta es la solución completa en este paso: una copia de EJ-N3.3 a la que se suma:
 
-**Parte de EJ-N1.12, EJ-N1.13, EJ-N2.7 y EJ-N3.3.** Referencias de proyecto, sin copia. De EJ-N3.3: el Request y la unidad de trabajo. El `Program.cs` y la acción del alta se repiten porque una API es un programa propio y la de EJ-N3.3 no se toca.
+| Se suma | Dónde |
+| --- | --- |
+| el modelo de lectura `TramoDto` (con `From`, el mapeo a mano), la consulta por Id (`ObtenerTramoPorIdHandler`) y el puerto `IConsultaDeTramos` | `src/EJ-N3.16.Tramos.Application/Lectura/` |
+| la consulta proyectada de los tramos de una ruta (`ConsultaDeTramos`) y su registro en `AddInfrastructure` | `src/EJ-N3.16.Tramos.Infrastructure/Persistence/Consultas/` y `DependencyInjection.cs` |
+| el contrato de salida, `TramoResponse` | `src/EJ-N3.16.Tramos.Contracts/` |
+| el controlador con las dos traducciones y `GET /api/tramos?ruta=` | `src/EJ-N3.16.Tramos.WebAPI/Controllers/` |
+| la compuerta del contrato, con base | `tests/EJ-N3.16.Tramos.WebAPI.Tests/Api/ContratoDelTramoTests.cs` |
+| el SQL de las dos lecturas, con base | `tests/EJ-N3.16.Tramos.Infrastructure.Tests/ConBase/ConsultaDeTramosTests.cs` |
+| la consulta por Id, sin base | `tests/EJ-N3.16.Tramos.Application.Tests/ObtenerTramoPorIdHandlerTests.cs` |
 
-**Datos.** ILUSTRATIVOS: los de la siembra de EJ-N2.7 para la API; para las pruebas, la zona 9 y la ruta RI0009, que siembra la prueba misma.
+Lo demás no cambia: el alta, las migraciones y el esquema son los de EJ-N3.3.
 
-**Precondiciones.** Las de EJ-N3.3. Para las pruebas, la variable `ConnectionStrings__Tramos` apuntando a una base **que la prueba borra**: usar una propia (la corrida usó `ej_n3_16_pruebas`).
+**El contrato.** `TramoResponse` tiene los cinco campos que pide la historia HC-3 del caso: el identificador, el código, la superficie como palabra del catálogo y las dos progresivas. En el JSON: `id`, `codigo` y `superficie` son texto; `progresivaOrigenKm` y `progresivaDestinoKm`, número. La longitud, el estado de incompleto y la ruta del tramo no salen, aunque la entidad o la tabla los tengan.
+
+**Endpoints.** `POST /api/tramos` (el alta, como en EJ-N3.3); `GET /api/tramos/{id}` (200 con `TramoResponse`, o 404); `GET /api/tramos?ruta=RN9999` (200 con la lista, ordenada por progresiva de origen; `[]` si la ruta no tiene tramos; 400 sin `ruta`).
+
+**Datos.** Los del conjunto de ejemplo del caso de estudio, que cada prueba con base siembra en su base, y el tramo `RN99990040` que da de alta. ILUSTRATIVOS.
+
+**Precondiciones.** Las de EJ-N3.3.
 
 **Cómo se corre** (desde esta carpeta):
 
 ```bash
-# La API, con la base de EJ-N2.7 migrada y sembrada
-export ConnectionStrings__Tramos="Host=localhost;Port=5432;Database=ej_n3_16;Username=<usuario>;Password=<clave>"
-dotnet build EJ-N3.16-DTO-Y-Mapeo.slnx
-( cd src/EJ-N3.16.Tramos.WebAPI/bin/Debug/net10.0 && dotnet Tramos.WebAPI.dll --urls http://127.0.0.1:5082 )
-curl -i "http://127.0.0.1:5082/api/tramos?ruta=RN9999"
+dotnet test EJ-N3.16-DTO-Y-Mapeo.slnx --filter "Category!=Base"   # sin base
 
-# La prueba del contrato (borra, migra y siembra su base)
-export ConnectionStrings__Tramos="Host=localhost;Port=5432;Database=ej_n3_16_pruebas;Username=<usuario>;Password=<clave>"
-dotnet test EJ-N3.16-DTO-Y-Mapeo.slnx --logger "console;verbosity=detailed"
+export ConnectionStrings__TramosPruebas="Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias"
+dotnet test tests/EJ-N3.16.Tramos.WebAPI.Tests/EJ-N3.16.Tramos.WebAPI.Tests.csproj \
+  --filter "FullyQualifiedName~ContratoDelTramo" --logger "console;verbosity=detailed"   # la compuerta
+dotnet test EJ-N3.16-DTO-Y-Mapeo.slnx                                                     # todo, con base
 ```
 
-**Resultado esperado.** La API publica cinco campos por tramo; 2 de 2 pruebas en verde. La falla provocada (la consulta devuelve la entidad, con y sin el campo nuevo) y la vuelta al verde, con la salida completa, en `SALIDA.md`.
+Cómo levantar la base y el SDK en contenedores está en `SALIDA.md` de EJ-N3.3.
 
-**Decisiones de este ejemplo (se avisan).**
-1. **La prueba compara nombres, no formas.** Detecta un campo de más o de menos; no detecta que un campo cambie de tipo (con la entidad, `codigo` es un objeto y `superficie` un número). Lo dice `SALIDA.md`.
-2. **Sin generador.** La variante opcional con un mapeador por generación de código no se construyó.
-3. **Las pruebas necesitan PostgreSQL.** Usan la base real porque la proyección es SQL; sin base, la prueba de la lista no tendría qué medir.
+**Resultado esperado.** La compuerta en verde con el contrato; en rojo con el modelo de lectura sin traducir (la superficie sale como número), con la entidad y con un campo nuevo en la entidad. Todo, con la salida, en `SALIDA.md`.
+
+**Decisiones de este ejemplo.**
+1. **El modelo de lectura vive en Application y el contrato en Contracts.** La consulta por Id carga la entidad con el repositorio y la copia a mano (`TramoDto.From`); la lista proyecta en la consulta. El controlador traduce `TramoDto` a `TramoResponse`: la superficie pasa de enum a palabra.
+2. **La compuerta compara nombre y tipo JSON.** No ve un campo con el mismo nombre, el mismo tipo y otro significado: eso lo cubre el contrato publicado (U-N3.2).
+3. **Sin generador.** La variante con un generador de mapeos es opcional y no se construyó.

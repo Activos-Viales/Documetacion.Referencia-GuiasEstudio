@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Tramos.Application;
 using Tramos.Application.AltaDeTramo;
 using Tramos.Application.Lectura;
 using Tramos.Contracts;
@@ -16,23 +15,17 @@ namespace Tramos.WebAPI.Controllers;
 public class TramosController : ControllerBase
 {
     private readonly AltaDeTramoHandler _alta;
-    private readonly IUnidadDeTrabajo _unidadDeTrabajo;
     private readonly ObtenerTramoPorIdHandler _obtener;
     private readonly IConsultaDeTramos _consulta;
 
-    public TramosController(
-        AltaDeTramoHandler alta,
-        IUnidadDeTrabajo unidadDeTrabajo,
-        ObtenerTramoPorIdHandler obtener,
-        IConsultaDeTramos consulta)
+    public TramosController(AltaDeTramoHandler alta, ObtenerTramoPorIdHandler obtener, IConsultaDeTramos consulta)
     {
         _alta = alta;
-        _unidadDeTrabajo = unidadDeTrabajo;
         _obtener = obtener;
         _consulta = consulta;
     }
 
-    /// <summary>POST /api/tramos: el alta, como en EJ-N3.3.</summary>
+    /// <summary>POST /api/tramos: el alta, como en EJ-N3.3. El caso de uso valida, guarda y confirma.</summary>
     [HttpPost]
     public async Task<IActionResult> Alta(AltaDeTramoRequest request, CancellationToken ct)
     {
@@ -40,12 +33,11 @@ public class TramosController : ControllerBase
         try
         {
             id = await _alta.Handle(ACommand(request), ct);
-            await _unidadDeTrabajo.ConfirmarAsync(ct);
         }
         catch (DomainException ex)
         {
             return Problem(
-                title: "El tramo no cumple una regla del dominio.",
+                title: "El tramo no cumple una regla del alta.",
                 detail: ex.Message,
                 statusCode: StatusCodes.Status422UnprocessableEntity);
         }

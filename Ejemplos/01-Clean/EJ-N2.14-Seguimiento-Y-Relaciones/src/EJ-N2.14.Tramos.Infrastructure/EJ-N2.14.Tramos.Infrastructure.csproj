@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N2.14.Tramos.Application\EJ-N2.14.Tramos.Application.csproj" />
+  </ItemGroup>
+
+  <!--
+    EF Core, sin proveedor de base: el modelo y su configuración se escriben y se prueban sin base.
+    El proveedor de PostgreSQL llega después, con la primera migración. La versión sale del
+    Directory.Packages.props de la raíz del repo.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
