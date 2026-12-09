@@ -1,0 +1,19 @@
+# EJ-N13.10 · La compuerta en verde y tres rojos provocados
+
+**Qué muestra.** La compuerta de la demo de UICascaron (`Demo/scripts/ci-local.sh`) es lo mismo que corre un PR antes de poder fusionarse: compila sin el contenedor nativo con los avisos como errores, corre tres suites de pruebas, publica el contenido y compila el APK. Primero se la ve en verde. Después se la rompe tres veces a propósito, con los tres parches de `Demo/etapas/`, y cada rojo aparece en un paso distinto:
+- `M-validador-largo-minimo.patch` cambia `>=` por `>` en el validador de definiciones: el build pasa y `Core.Tests` queda en rojo, 3 fallas de 194;
+- `aviso-promovido-a-error.patch` agrega una variable que nunca se usa: con `CI=true` el aviso CS0219 es un error y el paso 1 no compila;
+- `error-de-compilacion-en-el-cascaron.patch` asigna un texto a un `int` en `App.cs` del contenedor nativo: los pasos 1 a 5 quedan en verde y sólo el paso 6, el APK, falla con CS0029. Con `--hasta 4` ese rojo no se ve.
+
+Deshacer cada parche con `patch -R` deja el código otra vez igual al verde.
+
+Es un ejemplo E\*: son los ejercicios 2 a 4 de `Developer-Guide.md` del framework, corridos sobre la demo del commit `e63fe48`, exportada fuera de git. No se copia código del framework.
+
+**Qué hay en esta carpeta.**
+- `SALIDA.md`: las órdenes, el resultado de cada corrida, la salida completa, las versiones y las diferencias entre la corrida y las órdenes del lector.
+
+No hay `src/` ni `tests/`: el código es el de la demo del repositorio, en `e63fe48`.
+
+**Cómo se corre.** `SALIDA.md` §3. Hace falta Docker y `git`; .NET no hace falta, porque la compuerta corre dentro de la imagen de compilación de la demo. La primera vez, `scripts/contenedor.sh` construye esa imagen (varios minutos).
+
+**Fuentes.** UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48` (`e63fe48b4c1180ab682072d0063acd50c38a1a72`): `Developer-Guide.md` (ejercicios 2 a 4, L286-L340, y §7, L487-L501), `Demo/etapas/README.md` y sus tres parches, `Demo/scripts/ci-local.sh`, `Demo/scripts/contenedor.sh` y `Demo/scripts/imagen.sh`.

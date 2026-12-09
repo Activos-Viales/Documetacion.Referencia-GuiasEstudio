@@ -1,0 +1,3 @@
+Login tradicional: formulario propio de la app (usuario y clave), sin navegador.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:08.127Z; NO es el cascarón ni el teléfono.
+Comprobado: puerta-usuario, puerta-clave (oculta/mostrar), «Ingresar» deshabilitado sin red, error legible con clave incorrecta.

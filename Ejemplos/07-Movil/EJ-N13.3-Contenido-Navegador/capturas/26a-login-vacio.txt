@@ -1,0 +1,3 @@
+Login tradicional rediseñado: tarjeta, campos con ícono, ojito y «Ingresar» (sin red: deshabilitado con su motivo).
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:06.812Z; NO es el cascarón ni el teléfono.
+Comprobado: puerta-tarjeta, puerta-emblema, puerta-usuario, puerta-clave.

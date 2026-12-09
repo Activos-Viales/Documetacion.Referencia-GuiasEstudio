@@ -1,0 +1,339 @@
+# EJ-N13.14 · Salida
+
+El receptor de la app en ASP.NET Core: las tres rutas que llama la app de UICascaron, con una clave de idempotencia por envío y el autor tomado del token.
+
+## Qué se corrió
+
+- **Fecha:** 2026-12-09, de 18:06:54 a 18:07:43 UTC (15:06 a 15:07, hora de Argentina). Es la segunda corrida completa del mismo día. La primera, de 18:04:28 a 18:05:45 UTC, dio los mismos resultados, y su restauración bajó los paquetes de nuget.org en 9,85 s. Esta usó la caché que había dejado aquella.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, con digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`, leído de la imagen local con `docker image inspect` el mismo día. `dotnet --version` da `10.0.403`, y `curl`, `8.5.0`.
+- **Paquetes:** `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Microsoft.EntityFrameworkCore.Sqlite` 10.0.11, más los de prueba de la raíz (`Microsoft.AspNetCore.Mvc.Testing` 10.0.11, NUnit 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0). Las versiones resueltas están en el paso 1.
+- **El `Directory.Packages.props` de la guía 7** (`Ejemplos/07-Movil/`) importa el de la raíz y fija con `Update` las dos versiones de la guía: WebAssembly y Sqlite, las dos 10.0.11.
+  - Lo que prueba esta corrida: el archivo se importa, porque si no, JwtBearer no tendría versión y la restauración fallaría; y la restauración no da ningún aviso NU16xx, NU1605 incluido.
+  - Lo que no prueba: que `Update` gane sobre la raíz, porque hoy las dos dicen 10.0.11 para estos paquetes.
+- **Contenedor:** uno solo, con el SDK, sin red publicada (el receptor escucha en `localhost:5080` dentro del contenedor, y los `curl` corren en el mismo contenedor). El repositorio se montó en sólo lectura y se copió a una carpeta de trabajo, `/tmp/w`, con la misma estructura: `global.json`, el `Directory.Packages.props` de la raíz, el de `Ejemplos/07-Movil/` y esta carpeta. Las rutas `/tmp/w/…` de la salida son esa copia.
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/rg:ro \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash   # y adentro, la copia a /tmp/w y las órdenes de abajo
+```
+
+- **El receptor en marcha** (paso 4): `dotnet run -c Release --no-build --launch-profile http`. El perfil `http` (`Properties/launchSettings.json`) pone el entorno `Development` y la dirección `http://localhost:5080`. En `Development` se leen los secretos de usuario, donde `dotnet user-jwts` dejó la clave que firma los tokens.
+- **Lo tapado:** cada token aparece como `$TOKEN`, también el de `agente.sur`. Eran tokens de desarrollo firmados con una clave que se creó en el contenedor y se borró con él. La parte del medio del de `agente.norte` está decodificada en el paso 4, sin la firma.
+- **Las fallas provocadas** (pasos 5 y 6) cambian una línea con `sed` en la copia de trabajo, y el `diff` muestra cada cambio. El paso 7 los deshace con `cp`, y `cmp` contra el repositorio da rc 0 en los dos archivos.
+- **`dotnet user-jwts create`** reescribió `appsettings.Development.json` con el mismo contenido que trae el repositorio: el `diff` del paso 4 muestra sólo el salto de línea del final.
+
+## Resultado, paso por paso
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | `dotnet restore` de la solución | 0 | 0 avisos NU16xx; Sqlite 10.0.11 con EF Core y Relational 10.0.11; JwtBearer 10.0.16 |
+| 2 | `dotnet build -c Release` | 0 | 0 avisos, 0 errores |
+| 3 | `dotnet test` | 0 | 10 de 10 en verde |
+| 4a | el mismo `POST /acciones/hallazgos.alta` dos veces | 0 y 0 | 201 «nuevo» y 200 «repetido», con la misma `recibidoEl` |
+| 4b | `GET /envios` | 0 | un registro |
+| 4c | sin token | 0 | 401, con `WWW-Authenticate: Bearer` |
+| 4d | la misma clave con el token de `agente.sur` | 0 | 403 «la clave pertenece a otra identidad» |
+| 4e | la misma clave con otro cuerpo (`banquina`) | 0 | 409 «la clave ya se usó con otro envío» |
+| 4f | `POST /respuestas` dos veces | 0 y 0 | 201 y 200 |
+| 4g | `GET /referencias/plan` y `/referencias/zonas` | 0 y 0 | 200 con `"version": 3`, y 404 |
+| 4h | `GET /envios` al final | 0 | dos registros: la acción y la respuesta |
+| 5 | falla A: sin la búsqueda previa | 0 | 10 de 10 en verde; el índice único frena cada `INSERT` repetido (`SQLite Error 19`) y el receptor lo trata como reenvío |
+| 6 | falla B: sin la búsqueda y sin el índice único | 1 | 5 de 10 fallan; con `curl`, el mismo envío dos veces da 201 y 201, y `GET /envios` lista dos registros con la misma clave |
+| 7 | se deshacen las fallas | 0 | `cmp` rc 0 en los dos archivos; 10 de 10 en verde |
+
+**La falla A, por dentro.** El registro de EF Core de esa corrida muestra, por cada `INSERT` repetido:
+
+```text
+      INSERT INTO "Envios" ("Autor", "Clave", "Cuerpo", "RecibidoEl", "Ruta")
+      VALUES (@p0, @p1, @p2, @p3, @p4)
+      RETURNING "Id";
+---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 19: 'UNIQUE constraint failed: Envios.Clave'.
+```
+
+El receptor captura esa excepción (`DbUpdateException`), lee lo que guardó el otro pedido y responde como a un reenvío. Por eso las pruebas siguen en verde: lo que garantiza que no haya duplicados es el índice, no la búsqueda.
+
+## La salida completa
+
+Las líneas `$` muestran cada orden. Las que imprime la función del guion pierden las comillas: los encabezados de `curl` van entre comillas, como en el README. `[rc n]` es el código de salida. Las salidas de `dotnet test` van filtradas a las líneas de cada prueba y al total. En el paso 5, las líneas `Failed executing DbCommand` son del registro de EF Core, no de las pruebas.
+
+```text
+
+=================== PASO 0 · entorno (18:06:54 UTC)
+$ dotnet --version
+10.0.403
+[rc 0]
+$ curl --version
+curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+Wed Dec  9 18:06:54 UTC 2026
+
+=================== PASO 1 · restore: la sonda del props anidado (NU1605) (18:06:54 UTC)
+$ dotnet restore EJ-N13.14-Envio-A-La-API.slnx
+  Determining projects to restore...
+  Restored /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 1.06 sec).
+  Restored /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 1.06 sec).
+[rc 0]
+-- avisos NU16xx en la restauración:
+0
+$ dotnet list tests/EJ-N13.14.Hallazgos.Receptor.Tests package --include-transitive
+   Top-level Package                       Requested   Resolved
+   > Microsoft.AspNetCore.Mvc.Testing      10.0.11     10.0.11 
+   > Microsoft.NET.Test.Sdk                17.14.0     17.14.0 
+   > NUnit                                 4.3.2       4.3.2   
+   > NUnit3TestAdapter                     5.0.0       5.0.0   
+   Transitive Package                                             Resolved
+   > Microsoft.AspNetCore.Authentication.JwtBearer                10.0.16 
+   > Microsoft.Data.Sqlite.Core                                   10.0.11 
+   > Microsoft.EntityFrameworkCore                                10.0.11 
+   > Microsoft.EntityFrameworkCore.Abstractions                   10.0.11 
+   > Microsoft.EntityFrameworkCore.Analyzers                      10.0.11 
+   > Microsoft.EntityFrameworkCore.Relational                     10.0.11 
+   > Microsoft.EntityFrameworkCore.Sqlite                         10.0.11 
+   > Microsoft.EntityFrameworkCore.Sqlite.Core                    10.0.11 
+$ dotnet list src/EJ-N13.14.Hallazgos.Receptor package --include-transitive
+   Top-level Package                                    Requested   Resolved
+   > Microsoft.AspNetCore.Authentication.JwtBearer      10.0.16     10.0.16 
+   > Microsoft.EntityFrameworkCore.Sqlite               10.0.11     10.0.11 
+   Transitive Package                                     Resolved
+   > Microsoft.Data.Sqlite.Core                           10.0.11 
+   > Microsoft.EntityFrameworkCore                        10.0.11 
+   > Microsoft.EntityFrameworkCore.Relational             10.0.11 
+   > Microsoft.EntityFrameworkCore.Sqlite.Core            10.0.11 
+
+=================== PASO 2 · build (18:07:00 UTC)
+$ dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.11
+
+=================== PASO 3 · pruebas (18:07:10 UTC)
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build --logger "console;verbosity=normal"
+[rc 0]
+  Passed Dos_claves_distintas_son_dos_registros [1 s]
+  Passed Dos_envios_a_la_vez_con_la_misma_clave_dejan_un_registro [71 ms]
+  Passed El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro [79 ms]
+  Passed El_encabezado_y_el_cuerpo_tienen_que_decir_la_misma_clave [60 ms]
+  Passed El_mismo_envio_dos_veces_deja_un_registro [413 ms]
+  Passed La_clave_de_otra_identidad_es_403 [50 ms]
+  Passed La_misma_clave_con_otro_cuerpo_es_409 [89 ms]
+  Passed Las_referencias_vienen_con_su_version [43 ms]
+  Passed Sin_token_es_401_y_no_escribe [44 ms]
+  Passed Una_respuesta_enviada_dos_veces_deja_un_registro [80 ms]
+Test Run Successful.
+Total tests: 10
+     Passed: 10
+
+=================== PASO 4 · el receptor en marcha y los curl (18:07:14 UTC)
+$ TOKEN=$(dotnet user-jwts create --name agente.norte --output token)
+[rc 0] (token de 313 caracteres)
+$ TOKEN_SUR=$(dotnet user-jwts create --name agente.sur --output token)
+[rc 0]
+-- lo que user-jwts cambió en appsettings.Development.json:
+12c12
+< }
+---
+> }
+\ No newline at end of file
+-- los claims del token (la parte del medio, decodificada):
+{"unique_name":"agente.norte","sub":"agente.norte","jti":"9b95f5f4","aud":"http://localhost:5080","nbf":1796839635,"exp":1804615635,"iat":1796839635,"iss":"dotnet-user-jwts"}
+$ dotnet run -c Release --no-build --launch-profile http &
+$ curl -s http://localhost:5080/salud
+{"estado":"ok"}[rc 0]
+
+
+-- 4a. el mismo envío dos veces
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -H Idempotency-Key: 3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01 -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.200941+00:00","estado":"nuevo"}[rc 0]
+
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -H Idempotency-Key: 3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01 -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.200941+00:00","estado":"repetido"}[rc 0]
+
+
+-- 4b. lo que quedó guardado
+$ curl -s http://localhost:5080/envios -H Authorization: Bearer $TOKEN
+[{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.200941+00:00","estado":"guardado"}][rc 0]
+
+
+-- 4c. sin token
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+HTTP/1.1 401 Unauthorized
+Content-Length: 0
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+WWW-Authenticate: Bearer
+
+[rc 0]
+
+
+-- 4d. la misma clave desde otra identidad
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+HTTP/1.1 403 Forbidden
+Content-Type: application/problem+json
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.4","title":"Forbidden","status":403,"detail":"la clave pertenece a otra identidad"}[rc 0]
+
+
+-- 4e. la misma clave con otro cuerpo
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo-otro-cuerpo.json
+HTTP/1.1 409 Conflict
+Content-Type: application/problem+json
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.10","title":"Conflict","status":409,"detail":"la clave ya se usó con otro envío"}[rc 0]
+
+
+-- 4f. una respuesta de formulario, dos veces
+$ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/respuestas -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/respuesta.json
+201
+[rc 0]
+$ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/respuestas -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/respuesta.json
+200
+[rc 0]
+
+-- 4g. datos de referencia
+$ curl -s -i http://localhost:5080/referencias/plan -H Authorization: Bearer $TOKEN
+HTTP/1.1 200 OK
+Content-Length: 109
+Content-Type: application/json
+Date: Wed, 09 Dec 2026 18:07:19 GMT
+Server: Kestrel
+
+{
+  "version": 3,
+  "datos": {
+    "fecha": "2026-12-09",
+    "tramos": [ "RN99990020", "RN99990030" ]
+  }
+}
+[rc 0]
+
+$ curl -s -o /dev/null -w %{http_code}\n http://localhost:5080/referencias/zonas -H Authorization: Bearer $TOKEN
+404
+[rc 0]
+
+-- 4h. al final, lo de agente.norte
+$ curl -s http://localhost:5080/envios -H Authorization: Bearer $TOKEN
+[{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.200941+00:00","estado":"guardado"},{"clave":"8a1d4e7b-2c3f-4a5b-8c9d-0e1f2a3b4c5d","ruta":"respuestas","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.4652675+00:00","estado":"guardado"}][rc 0]
+
+-- registro del receptor:
+Using launch settings from /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Properties/launchSettings.json...
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/tmp/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:5080'.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+
+=================== PASO 5 · falla A: sin la búsqueda previa (queda el índice único) (18:07:19 UTC)
+$ sed -i "s|var existente = await db.Envios.AsNoTracking().SingleOrDefaultAsync(e => e.Clave == clave, ct);|EnvioRecibido? existente = null;|" src/EJ-N13.14.Hallazgos.Receptor/Envios/RegistroDeEnvios.cs
+$ diff /tmp/Registro.orig src/EJ-N13.14.Hallazgos.Receptor/Envios/RegistroDeEnvios.cs
+18c18
+<         var existente = await db.Envios.AsNoTracking().SingleOrDefaultAsync(e => e.Clave == clave, ct);
+---
+>         EnvioRecibido? existente = null;
+[rc 1]
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --logger "console;verbosity=normal"
+[rc 0]
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 240), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 240), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 240), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 240), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 10), @p1='?' (Size = 3), @p2='?' (Size = 240), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+  Passed Dos_claves_distintas_son_dos_registros [1 s]
+  Passed Dos_envios_a_la_vez_con_la_misma_clave_dejan_un_registro [116 ms]
+  Passed El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro [59 ms]
+  Passed El_encabezado_y_el_cuerpo_tienen_que_decir_la_misma_clave [269 ms]
+  Passed El_mismo_envio_dos_veces_deja_un_registro [35 ms]
+  Passed La_clave_de_otra_identidad_es_403 [41 ms]
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 243), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 23)], CommandType='Text', CommandTimeout='30']
+  Passed La_misma_clave_con_otro_cuerpo_es_409 [1 s]
+      Failed executing DbCommand (0ms) [Parameters=[@p0='?' (Size = 12), @p1='?' (Size = 3), @p2='?' (Size = 184), @p3='?' (DbType = DateTimeOffset), @p4='?' (Size = 10)], CommandType='Text', CommandTimeout='30']
+  Passed Las_referencias_vienen_con_su_version [761 ms]
+  Passed Sin_token_es_401_y_no_escribe [1 s]
+  Passed Una_respuesta_enviada_dos_veces_deja_un_registro [67 ms]
+Test Run Successful.
+Total tests: 10
+     Passed: 10
+
+=================== PASO 6 · falla B: sin la búsqueda y sin el índice único (18:07:28 UTC)
+$ sed -i "s|envio.HasIndex(e => e.Clave).IsUnique();|envio.HasIndex(e => e.Clave);|" src/EJ-N13.14.Hallazgos.Receptor/Envios/EnviosDbContext.cs
+$ diff /tmp/Contexto.orig src/EJ-N13.14.Hallazgos.Receptor/Envios/EnviosDbContext.cs
+29c29
+<         envio.HasIndex(e => e.Clave).IsUnique();
+---
+>         envio.HasIndex(e => e.Clave);
+[rc 1]
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --logger "console;verbosity=normal"
+[rc 1]
+  Passed Dos_claves_distintas_son_dos_registros [1 s]
+  Failed Dos_envios_a_la_vez_con_la_misma_clave_dejan_un_registro [242 ms]
+  Expected: 1
+  But was:  4
+  Passed El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro [80 ms]
+  Passed El_encabezado_y_el_cuerpo_tienen_que_decir_la_misma_clave [84 ms]
+  Failed El_mismo_envio_dos_veces_deja_un_registro [39 ms]
+  Expected: OK
+  But was:  Created
+  Failed La_clave_de_otra_identidad_es_403 [34 ms]
+  Expected: Forbidden
+  But was:  Created
+  Failed La_misma_clave_con_otro_cuerpo_es_409 [55 ms]
+  Expected: Conflict
+  But was:  Created
+  Passed Las_referencias_vienen_con_su_version [32 ms]
+  Passed Sin_token_es_401_y_no_escribe [40 ms]
+  Failed Una_respuesta_enviada_dos_veces_deja_un_registro [45 ms]
+  Expected: OK
+  But was:  Created
+Test Run Failed.
+Total tests: 10
+     Passed: 5
+     Failed: 5
+-- y con curl, sobre una base nueva:
+$ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+201
+[rc 0]
+$ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
+201
+[rc 0]
+$ curl -s http://localhost:5080/envios -H Authorization: Bearer $TOKEN
+[{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:36.5372509+00:00","estado":"guardado"},{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:36.8258462+00:00","estado":"guardado"}][rc 0]
+
+
+=================== PASO 7 · se deshacen las fallas (18:07:37 UTC)
+$ cmp /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Envios/RegistroDeEnvios.cs /rg/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Envios/RegistroDeEnvios.cs
+[rc 0]
+$ cmp /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Envios/EnviosDbContext.cs /rg/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Envios/EnviosDbContext.cs
+[rc 0]
+A total of 1 test files matched the specified pattern.
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 3 s - Hallazgos.Receptor.Tests.dll (net10.0)
+Wed Dec  9 18:07:43 UTC 2026
+FIN
+```

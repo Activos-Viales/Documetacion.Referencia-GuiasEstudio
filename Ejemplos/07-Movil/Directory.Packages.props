@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    Versiones de los paquetes de la guía 7 (Ejemplos/07-Movil/).
+    Importa el Directory.Packages.props de la raíz del repo, con todas sus versiones, y fija acá las de la guía 7:
+    las que usa UICascaron en la revisión que la guía cita (temario §5.7.1). MSBuild toma el primer
+    Directory.Packages.props que encuentra subiendo desde el proyecto: éste, para todo lo que está en 07-Movil/.
+    «Update» cambia la versión de un paquete que la raíz ya declara, sin declararlo dos veces (NU1506).
+    Cada proyecto referencia el paquete sin versión: <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />.
+    La prueba: EJ-N13.14 restaura con este archivo sin NU1605 (su SALIDA.md, paso 1).
+  -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)..'))" />
+
+  <ItemGroup Label="Guia 7 - movil (temario 5.7.1)">
+    <PackageVersion Update="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.11" />
+    <PackageVersion Update="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+</Project>
