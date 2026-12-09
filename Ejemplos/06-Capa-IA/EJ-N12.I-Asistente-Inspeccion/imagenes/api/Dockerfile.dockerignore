@@ -1,0 +1,12 @@
+# El contexto es la raíz del repositorio. Lista de permitidos: sólo entra lo que la API compila.
+*
+!global.json
+!Directory.Packages.props
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Domain/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Application/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Infrastructure/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.WebAPI/
+# Lo compilado en la máquina de quien construye no entra: se compila adentro.
+**/bin/
+**/obj/

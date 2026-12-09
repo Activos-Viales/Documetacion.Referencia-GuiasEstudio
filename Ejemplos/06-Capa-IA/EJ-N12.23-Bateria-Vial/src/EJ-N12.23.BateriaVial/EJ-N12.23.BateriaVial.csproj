@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>BateriaVial</RootNamespace>
+    <AssemblyName>BateriaVial</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    Microsoft.Extensions.AI trae IChatClient: el redactor y el juez por modelo hablan con esa interfaz.
+    OllamaSharp es el adaptador del servidor Ollama local, y sólo se usa con el redactor «modelo».
+    Las versiones salen del Directory.Packages.props de la raíz del repo.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <PackageReference Include="OllamaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BateriaVial.Tests" />
+  </ItemGroup>
+
+</Project>

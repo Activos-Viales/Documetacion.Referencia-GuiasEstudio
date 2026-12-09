@@ -1,0 +1,191 @@
+@* La consola conversacional: se monta una sola vez, en el layout del panel, y se ve en todas las pantallas.
+   Es un diálogo no modal: el fondo sigue usable. La superficie (lateral, hoja inferior o pantalla completa) la
+   decide el ancho con CSS, sobre el mismo elemento: las tres leen el mismo estado del hilo.
+   Apagada (Consola:Encendida = false) no deja rastro: ni botón ni panel. *@
+@implements IDisposable
+@inject ConversacionDeLaConsola Conversacion
+@inject PantallasDelPanel Pantallas
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@if (Conversacion.Estado != EstadoDeLaConsola.ConsolaApagada)
+{
+    <div class="consola-raiz" @ref="raiz" data-interactiva="@(interactiva ? "si" : "no")">
+        <button type="button" class="consola-abrir" @ref="botonAbrir" hidden="@abierta"
+                aria-expanded="@(abierta ? "true" : "false")" aria-controls="consola" data-accion="abrir" @onclick="AbrirAsync">
+            Preguntar al asistente
+        </button>
+
+        @if (abierta)
+        {
+            <section id="consola" class="consola" role="dialog" aria-modal="false" aria-labelledby="consola-titulo"
+                     data-estado="@Conversacion.Estado" data-ia="@(Conversacion.IaEncendida ? "encendida" : "apagada")"
+                     @onkeydown="TeclaAsync">
+                <CabeceraDeLaConsola @ref="cabecera" MotivoIaApagada="@(Conversacion.IaEncendida ? null : Conversacion.Opciones.MotivoIaApagada)"
+                                     OnNueva="NuevaAsync" OnCerrar="CerrarAsync" />
+
+                @if (Conversacion.Estado == EstadoDeLaConsola.NoDisponible)
+                {
+                    <div class="consola__no-disponible" data-no-disponible>
+                        <p>Esta conversación ya no está disponible.</p>
+                        <button type="button" class="btn btn--primario" data-accion="empezar" @onclick="NuevaAsync">Empezar una nueva</button>
+                    </div>
+                }
+                else
+                {
+                    @if (Conversacion.Turnos.Count == 0)
+                    {
+                        <div class="consola__vacio" data-vacio>
+                            <p class="consola__vacio-titulo">¿Qué querés saber de los tramos y los bacheos?</p>
+                            <p class="consola__vacio-bajada">Contesto sobre lo que muestra el panel y te llevo a la pantalla. No cargo ni borro datos.</p>
+                            <Sugerencias Textos="SugerenciasActuales" ComoTarjetas="true" OnElegir="PreguntarAsync" />
+                        </div>
+                    }
+                    else
+                    {
+                        <ListaDelDialogo Turnos="Conversacion.Turnos" Borrador="@Conversacion.Borrador" Demorada="Conversacion.Demorada"
+                                         OnDetener="Conversacion.Detener" OnElegir="ElegirAsync" OnIr="IrAsync" />
+                        @if (!Conversacion.Esperando && Conversacion.Borrador is null)
+                        {
+                            <Sugerencias Textos="SugerenciasActuales" OnElegir="PreguntarAsync" />
+                        }
+                    }
+
+                    <Compositor @ref="compositor" @bind-Texto="texto" Maximo="Conversacion.Opciones.MaximoDeCaracteres"
+                                Esperando="@(Conversacion.Esperando || Conversacion.Borrador is not null)" OnEnviar="PreguntarAsync">
+                        <ChipDeContexto Pantalla="pantalla" Puesto="chipPuesto" OnQuitar="() => chipPuesto = false"
+                                        OnReponer="() => chipPuesto = true" />
+                    </Compositor>
+                }
+
+                <div class="sr-only" role="status" aria-live="polite" data-anuncio>@Conversacion.Anuncio</div>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    /// <summary>
+    /// La barra del producto, si tiene una (por ejemplo «.topbar»). La consola se pone debajo de ella, con el alto que
+    /// mide el navegador: así nunca tapa el menú de sesión ni el menú principal, aunque la barra cambie de alto.
+    /// </summary>
+    [Parameter] public string? SelectorDeLaBarra { get; set; }
+
+    private ElementReference raiz;
+    private bool abierta;
+    private bool interactiva;
+    private bool chipPuesto = true;
+    private string texto = "";
+    private PantallasDelPanel.Pantalla? pantalla;
+    private ElementReference botonAbrir;
+    private CabeceraDeLaConsola? cabecera;
+    private Compositor? compositor;
+    private Func<Task>? despuesDelRender;
+
+    private IReadOnlyList<string> SugerenciasActuales =>
+        Pantallas.SugerenciasPara(Nav.ToBaseRelativePath(Nav.Uri), Conversacion.Opciones.Rol);
+
+    protected override void OnInitialized()
+    {
+        pantalla = Pantallas.De(Nav.ToBaseRelativePath(Nav.Uri));
+        Conversacion.Cambio += AlCambiar;
+        Nav.LocationChanged += AlNavegar;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool primera)
+    {
+        if (primera)
+        {
+            interactiva = true;
+            if (SelectorDeLaBarra is not null && Conversacion.Estado != EstadoDeLaConsola.ConsolaApagada)
+            {
+                var modulo = await JS.InvokeAsync<IJSObjectReference?>("import", "./_content/Consola/consola.js");
+                if (modulo is not null)
+                    await modulo.InvokeVoidAsync("seguirBarra", raiz, SelectorDeLaBarra);
+            }
+            StateHasChanged();
+        }
+        // El foco se mueve después del render: el elemento ya existe (o ya volvió a estar visible).
+        if (despuesDelRender is { } accion)
+        {
+            despuesDelRender = null;
+            await accion();
+        }
+    }
+
+    private void AlCambiar() => InvokeAsync(StateHasChanged);
+
+    private void AlNavegar(object? sender, LocationChangedEventArgs e)
+    {
+        // El chip sigue a la pantalla; si la persona lo había quitado, la pantalla nueva lo vuelve a poner.
+        pantalla = Pantallas.De(Nav.ToBaseRelativePath(e.Location));
+        chipPuesto = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private Task AbrirAsync()
+    {
+        abierta = true;
+        despuesDelRender = EnfocarEntradaAsync;
+        return Task.CompletedTask;
+    }
+
+    private Task CerrarAsync()
+    {
+        abierta = false;
+        despuesDelRender = () => botonAbrir.FocusAsync().AsTask();
+        return Task.CompletedTask;
+    }
+
+    private async Task EnfocarEntradaAsync()
+    {
+        if (compositor is not null) await compositor.EnfocarAsync();
+        else if (cabecera is not null) await cabecera.Titulo.FocusAsync();
+    }
+
+    private Task NuevaAsync()
+    {
+        Conversacion.Nueva();
+        despuesDelRender = EnfocarEntradaAsync;
+        return Task.CompletedTask;
+    }
+
+    private async Task TeclaAsync(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") await CerrarAsync();
+    }
+
+    /// <summary>
+    /// El campo se vacía antes de esperar. Si la consulta falla, lo escrito vuelve al campo y el foco se queda ahí.
+    /// </summary>
+    private Task PreguntarAsync(string pregunta) => ConsultarAsync(pregunta, null);
+
+    private async Task ConsultarAsync(string pregunta, string? comoSeMuestra)
+    {
+        texto = "";
+        await Conversacion.PreguntarAsync(pregunta, chipPuesto && pantalla is not null
+            ? new ContextoDePantalla(pantalla.Rotulo, pantalla.Segmento) : null, comoSeMuestra);
+        if (Conversacion.TextoParaReponer is { } reponer)
+        {
+            texto = reponer;
+            despuesDelRender = EnfocarEntradaAsync;
+        }
+        StateHasChanged();
+    }
+
+    private Task ElegirAsync(OpcionDeAclaracion opcion) => ConsultarAsync(opcion.Pregunta, opcion.Rotulo);
+
+    /// <summary>En pantalla completa, ir a un destino cierra la consola: la pantalla destino queda a la vista.</summary>
+    private async Task IrAsync()
+    {
+        var modulo = await JS.InvokeAsync<IJSObjectReference?>("import", "./_content/Consola/consola.js");
+        if (modulo is not null && await modulo.InvokeAsync<bool>("esPantallaCompleta"))
+            abierta = false;
+    }
+
+    public void Dispose()
+    {
+        Conversacion.Cambio -= AlCambiar;
+        Nav.LocationChanged -= AlNavegar;
+    }
+}

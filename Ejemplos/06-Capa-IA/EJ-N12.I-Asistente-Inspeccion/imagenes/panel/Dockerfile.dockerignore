@@ -1,0 +1,11 @@
+# El contexto es la raíz del repositorio. Lista de permitidos: sólo entra lo que el panel compila.
+*
+!global.json
+!Directory.Packages.props
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/
+!Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/
+!Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/
+!Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/
+**/bin/
+**/obj/

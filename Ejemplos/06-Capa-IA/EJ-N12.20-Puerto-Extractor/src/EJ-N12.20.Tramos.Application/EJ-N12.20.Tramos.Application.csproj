@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application define el puerto (IExtractorDeBacheo) y no referencia ningún paquete de IA. -->
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N12.20.Tramos.Domain\EJ-N12.20.Tramos.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Application</RootNamespace>
+    <AssemblyName>Tramos.Application</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

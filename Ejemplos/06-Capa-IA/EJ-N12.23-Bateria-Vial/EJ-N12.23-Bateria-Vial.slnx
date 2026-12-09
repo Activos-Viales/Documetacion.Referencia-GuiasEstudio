@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N12.23.BateriaVial/EJ-N12.23.BateriaVial.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N12.23.BateriaVial.Tests/EJ-N12.23.BateriaVial.Tests.csproj" />
+  </Folder>
+</Solution>

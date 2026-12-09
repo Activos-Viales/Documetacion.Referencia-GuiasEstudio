@@ -1,0 +1,43 @@
+@* Pieza 3, la lista del diálogo: los turnos en orden, lo nuevo abajo, pegado al compositor. El turno pendiente dice
+   «Buscando…» (y «Sigue buscando…» después del aviso de demora); si hay redacción por partes, muestra el borrador
+   marcado como tal y oculto al lector de pantalla, con «Detener» arriba para que el botón no se corra. *@
+
+<section class="consola__dialogo" aria-labelledby="consola-dialogo-titulo">
+    <h3 id="consola-dialogo-titulo" class="sr-only">Conversación</h3>
+    <ol class="consola__turnos">
+        @foreach (var turno in Turnos)
+        {
+            <li>
+                <article class="consola__turno" aria-labelledby="turno-@turno.Numero-pregunta" aria-busy="@(turno.Pendiente ? "true" : "false")"
+                         data-turno="@turno.Numero">
+                    <p class="consola__pregunta" id="turno-@turno.Numero-pregunta">@turno.Pregunta</p>
+                    @if (turno.Pendiente && Borrador is not null)
+                    {
+                        <button type="button" class="btn btn--secundario consola__detener" data-accion="detener" @onclick="OnDetener">Detener</button>
+                        <p class="consola__borrador" aria-hidden="true" data-borrador>
+                            <span class="consola__marca">Borrador, sin verificar</span>
+                            @Borrador
+                        </p>
+                    }
+                    else if (turno.Pendiente)
+                    {
+                        <p class="consola__buscando" data-buscando>@(Demorada ? "Sigue buscando…" : "Buscando…")</p>
+                    }
+                    else
+                    {
+                        <TarjetaDeRespuesta Turno="turno" OnElegir="OnElegir" OnIr="OnIr" />
+                    }
+                </article>
+            </li>
+        }
+    </ol>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<Turno> Turnos { get; set; } = [];
+    [Parameter] public string? Borrador { get; set; }
+    [Parameter] public bool Demorada { get; set; }
+    [Parameter] public EventCallback OnDetener { get; set; }
+    [Parameter] public EventCallback<OpcionDeAclaracion> OnElegir { get; set; }
+    [Parameter] public EventCallback OnIr { get; set; }
+}

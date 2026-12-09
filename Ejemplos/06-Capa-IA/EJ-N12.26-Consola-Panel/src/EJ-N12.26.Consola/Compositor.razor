@@ -1,0 +1,52 @@
+@* Pieza 6, el compositor: un campo con etiqueta, el contador, la ayuda de teclado y Enviar. Enviar no desaparece
+   cuando no se puede usar: queda con aria-disabled (se anuncia y no actúa), con el campo vacío, mientras se espera
+   y si el texto pasa del máximo. El campo no corta lo tecleado: el contador dice cuántos sobran. *@
+@inject IJSRuntime JS
+
+<div class="consola__compositor" aria-busy="@(Esperando ? "true" : "false")">
+    @ChildContent
+    <label class="consola__etiqueta" for="consola-campo">Tu pregunta</label>
+    <textarea id="consola-campo" class="consola__campo" rows="2" @ref="campo" @bind="Texto" @bind:event="oninput"
+              @bind:after="AlCambiar" aria-describedby="consola-ayuda consola-contador"></textarea>
+    <div class="consola__pie-campo">
+        <span id="consola-ayuda" class="consola__ayuda">Enter envía · Shift+Enter, otra línea</span>
+        <span id="consola-contador" class="@(Sobran > 0 ? "consola__contador consola__contador--exceso" : "consola__contador")" data-contador>
+            @(Sobran > 0 ? $"{Sobran} de más" : $"{Texto.Length} de {Maximo}")
+        </span>
+        <button type="button" class="btn btn--primario" @ref="enviar" data-accion="enviar"
+                aria-disabled="@(PuedeEnviar ? "false" : "true")" @onclick="EnviarAsync">Enviar</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Texto { get; set; } = "";
+    [Parameter] public EventCallback<string> TextoChanged { get; set; }
+    [Parameter] public int Maximo { get; set; } = 500;
+    [Parameter] public bool Esperando { get; set; }
+    [Parameter] public EventCallback<string> OnEnviar { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private ElementReference campo;
+    private ElementReference enviar;
+    private int Sobran => Math.Max(0, Texto.Length - Maximo);
+    private bool PuedeEnviar => !Esperando && !string.IsNullOrWhiteSpace(Texto) && Sobran == 0;
+
+    protected override async Task OnAfterRenderAsync(bool primera)
+    {
+        if (!primera) return;
+        // Enter envía y Shift+Enter hace otra línea, respetando la composición de caracteres (isComposing).
+        var modulo = await JS.InvokeAsync<IJSObjectReference?>("import", "./_content/Consola/consola.js");
+        if (modulo is not null)
+            await modulo.InvokeVoidAsync("montarCompositor", campo, enviar);
+    }
+
+    private Task AlCambiar() => TextoChanged.InvokeAsync(Texto);
+
+    private async Task EnviarAsync()
+    {
+        if (!PuedeEnviar) return;
+        await OnEnviar.InvokeAsync(Texto);
+    }
+
+    public ValueTask EnfocarAsync() => campo.FocusAsync();
+}

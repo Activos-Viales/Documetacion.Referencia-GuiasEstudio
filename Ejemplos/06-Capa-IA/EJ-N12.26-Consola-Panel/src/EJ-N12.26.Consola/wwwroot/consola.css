@@ -1,0 +1,138 @@
+/* La consola conversacional sobre el sistema de diseño del panel.
+   Reglas: sólo var(--…) para el color, la forma y la capa (ningún literal); BEM (consola__elemento--modificador).
+   La capa es la de la consola en la escala de tokens: entre la barra (--capa-barra) y los menús (--capa-menu).
+   Una sola superficie, tres formas según el ancho, con los cortes del panel (992 px y 560 px):
+   - desde 992 px, lateral a la derecha, debajo de la barra;
+   - de 561 a 991 px, hoja inferior;
+   - hasta 560 px, pantalla completa debajo de la barra.
+   Ninguna tapa la barra: el menú de sesión y el menú principal quedan alcanzables. */
+
+/* --consola-tope: el borde de abajo de la barra del producto. Lo pone consola.js, medido en el navegador
+   (SelectorDeLaBarra); sin barra, la consola empieza arriba. */
+.consola-raiz { --consola-tope: 0px; }
+
+.consola-abrir {
+    position: fixed; right: var(--espacio-6); bottom: var(--espacio-6); z-index: var(--capa-consola);
+    font: inherit; font-weight: 600; cursor: pointer;
+    padding: 12px 18px; border-radius: 999px; border: 0;
+    background: var(--primario); color: var(--surface); box-shadow: var(--shadow);
+}
+.consola-abrir:hover { background: var(--primario-deep); }
+
+.consola {
+    position: fixed; z-index: var(--capa-consola);
+    display: flex; flex-direction: column; gap: var(--espacio-2);
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    padding: var(--espacio-4);
+    overscroll-behavior: contain;
+}
+
+/* Lateral: desde 992 px. El fondo sigue usable a la izquierda. */
+@media (min-width: 992px) {
+    .consola { top: var(--consola-tope); right: 0; bottom: 0; width: 380px; border-radius: var(--radius-sm) 0 0 0; }
+}
+/* Hoja inferior: de 561 a 991 px. Alto cercano al 60 % de la ventana dinámica, como mucho el 85 %. */
+@media (min-width: 561px) and (max-width: 991.98px) {
+    .consola { left: 0; right: 0; bottom: 0; height: 60dvh; max-height: 85dvh; border-radius: var(--radius) var(--radius) 0 0; }
+}
+/* Pantalla completa: hasta 560 px, debajo de la barra. */
+@media (max-width: 560px) {
+    .consola {
+        top: var(--consola-tope); left: 0; right: 0; bottom: 0; border-radius: 0;
+        padding-bottom: calc(var(--espacio-4) + env(safe-area-inset-bottom));
+    }
+    .consola__pildora, .consola__destino, .consola__icono { min-height: 44px; }
+}
+
+/* 1. Cabecera */
+.consola__cabecera {
+    display: grid; grid-template-columns: 1fr auto; align-items: start; gap: var(--espacio-1) var(--espacio-2);
+    padding-bottom: var(--espacio-2); border-bottom: 1px solid var(--line);
+}
+.consola__titulo { font-size: var(--texto-titulo); grid-column: 1; }
+.consola__acciones { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: var(--espacio-1); }
+.consola__alcance { grid-column: 1; font-size: .8rem; color: var(--ink-soft); }
+.consola__motivo {
+    grid-column: 1; font-size: .85rem; color: var(--ink);
+    background: var(--warning-tint); border-left: 3px solid var(--warning); padding: var(--espacio-1) var(--espacio-2);
+}
+.consola__icono {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px;
+    font: inherit; color: inherit; background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+}
+.consola__icono:hover { background: var(--primario-tint-2); }
+
+/* 2. Chip de contexto (dentro del borde del compositor) */
+.consola__chip {
+    display: inline-flex; align-items: center; gap: var(--espacio-1); align-self: flex-start;
+    font: inherit; font-size: .8rem; padding: 2px 4px 2px 10px; border-radius: 999px;
+    background: var(--primario-tint); color: var(--ink); border: 1px solid var(--line);
+}
+.consola__chip--reponer { padding: 4px 10px; cursor: pointer; }
+.consola__chip-quitar { font: inherit; background: none; border: 0; cursor: pointer; padding: 0 6px; color: var(--ink-soft); }
+
+/* 3. Lista del diálogo: lo nuevo abajo, pegado al compositor */
+.consola__dialogo { flex: 1; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.consola__turnos { list-style: none; display: flex; flex-direction: column; gap: var(--espacio-4); }
+.consola__turno { display: flex; flex-direction: column; gap: var(--espacio-2); }
+.consola__pregunta {
+    align-self: flex-end; max-width: 85%; padding: var(--espacio-2) var(--espacio-4);
+    border-radius: var(--radius-sm); background: var(--primario-tint); color: var(--ink);
+}
+.consola__buscando { color: var(--ink-soft); animation: consola-latido 1.4s var(--ease) infinite; }
+.consola__borrador { color: var(--ink-soft); border-left: 3px dashed var(--line); padding-left: var(--espacio-2); }
+.consola__marca {
+    display: block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+}
+.consola__detener { align-self: flex-start; }
+@keyframes consola-latido { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .consola__buscando { animation: none; } }
+
+/* 4. Tarjeta de respuesta */
+.consola__bloqueo {
+    padding: var(--espacio-2); border-radius: var(--radius-sm);
+    background: var(--warning-tint); border-left: 3px solid var(--warning); color: var(--ink);
+}
+.consola__texto--error {
+    padding: var(--espacio-2); border-radius: var(--radius-sm);
+    background: var(--danger-tint); border-left: 3px solid var(--danger); color: var(--ink);
+}
+.consola__aviso { font-size: .85rem; color: var(--ink-soft); }
+.consola__destinos { display: flex; flex-wrap: wrap; gap: var(--espacio-2); align-items: center; }
+.consola__destino { display: inline-flex; align-items: center; }
+.consola__pie { display: flex; gap: var(--espacio-2); font-size: .75rem; color: var(--ink-soft); }
+.consola__origen { font-weight: 600; }
+.consola__origen--ia { color: var(--ink); background: var(--warning-tint); padding: 0 6px; border-radius: 999px; }
+
+/* 5. Sugerencias */
+.consola__vacio { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--espacio-2); }
+.consola__vacio-titulo { font-weight: 700; font-size: 1.05rem; }
+.consola__vacio-bajada { color: var(--ink-soft); font-size: .9rem; }
+.consola__sugerencias { display: flex; flex-wrap: wrap; gap: var(--espacio-2); }
+.consola__sugerencias--tarjetas { flex-direction: column; }
+.consola__pildora {
+    font: inherit; font-size: .85rem; text-align: left; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.consola__sugerencias--tarjetas .consola__pildora { border-radius: var(--radius-sm); padding: var(--espacio-2) var(--espacio-4); }
+.consola__pildora:hover { background: var(--primario-tint-2); }
+
+/* 6. Compositor */
+.consola__compositor {
+    display: flex; flex-direction: column; gap: var(--espacio-1);
+    border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--espacio-2);
+}
+.consola__etiqueta { font-size: .8rem; font-weight: 600; }
+.consola__campo { font: inherit; resize: none; border: 0; background: transparent; color: var(--ink); }
+.consola__pie-campo { display: flex; align-items: center; gap: var(--espacio-2); }
+.consola__ayuda { flex: 1; font-size: .75rem; color: var(--ink-soft); }
+.consola__contador { font-size: .75rem; color: var(--ink-soft); }
+.consola__contador--exceso { color: var(--danger); font-weight: 600; }
+.consola [aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+.consola__no-disponible { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--espacio-4); }
+
+/* Foco visible: anillo de 2 px en todos los controles de la consola. */
+.consola :focus-visible, .consola-abrir:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
+.consola__campo:focus-visible { outline-offset: 4px; }

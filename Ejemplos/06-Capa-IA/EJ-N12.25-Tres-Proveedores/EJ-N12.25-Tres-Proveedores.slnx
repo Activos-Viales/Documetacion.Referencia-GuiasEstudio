@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N12.25.Proveedores/EJ-N12.25.Proveedores.csproj" />
+    <Project Path="src/EJ-N12.25.Proponer/EJ-N12.25.Proponer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N12.25.Proveedores.Tests/EJ-N12.25.Proveedores.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,47 @@
+inicio: 2026-12-09T22:34:42Z
+$ node --version
+v24.18.1
+$ ls /ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+ffmpeg-1011
+firefox-1538
+webkit-2336
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador.mjs
+[   0.2 s] Chromium 151.0.7922.34
+[   0.2 s] en la base antes: []
+[   3.7 s] OK    1280 la lista viene de la API: la base todavía no tiene tramos 
+[   4.0 s] captura capturas/n12.i-01-lista-desde-la-api-1280.png
+[   4.3 s] OK    1280 la cabecera dice que la redacción con IA está apagada Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.
+[   4.7 s] captura capturas/n12.i-02-revisar-y-registrar-1280.png
+[   4.7 s] OK    1280 con el destino armado, la base sigue sin RN99990040 
+[   5.3 s] 1280 dirección: /tramos?alta=1&codigo=RN99990040&superficie=NoPavimentada&desde=20&hasta=32
+[   5.3 s] OK    1280 el alta se abrió con el código puesto 
+[   5.3 s] OK    1280 y con la superficie 
+[   5.6 s] captura capturas/n12.i-03-alta-con-los-campos-1280.png
+[   6.0 s] captura capturas/n12.i-04-antes-de-confirmar-1280.png
+[   6.0 s] OK    1280 antes de «Dar de alta», la base sigue sin RN99990040 
+[   6.8 s] OK    1280 el acuse sale del servidor Tramo RN99990040 guardado.
+[   7.3 s] captura capturas/n12.i-05-acuse-1280.png
+[   7.3 s] OK    1280 después de confirmar, RN99990040 está en la base ["RN99990040"]
+[   7.9 s] 768 respuesta de la consola: La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.
+[   7.9 s] 768 tramos de RN9999 en la base: ["RN99990040"]
+[   7.9 s] DESACUERDO 768 tramos que nombra la respuesta fija y no están en la base: ["RN99990020","RN99990030"]
+[   7.9 s] captura capturas/n12.i-06-respuesta-fija-768.png
+[   8.4 s] 768 dirección: /tramos?q=RN9999
+[   8.4 s] 768 la lista del destino D-02 (de la API): ["RN99990040"]
+[   8.4 s] OK    768 el destino lleva a la lista de la base 
+[   8.4 s] captura capturas/n12.i-07-destino-a-la-lista-768.png
+[   8.9 s] captura capturas/n12.i-08-revisar-y-registrar-390.png
+[  10.0 s] 390 rechazo en el formulario: ["Ya existe un tramo con el código RN99990040."]
+[  10.0 s] OK    390 el servidor rechaza el mismo alta y el rechazo queda en el formulario 
+[  10.0 s] OK    390 sin acuse 
+[  10.1 s] captura capturas/n12.i-09-rechazo-del-servidor-390.png
+[  10.1 s] OK    390 RN99990040 sigue una sola vez en la base ["RN99990040"]
+[  10.2 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-09T22:34:55Z

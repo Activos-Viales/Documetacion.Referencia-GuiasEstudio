@@ -1,0 +1,19 @@
+@* Pieza 5, las sugerencias: cada una dispara una pregunta concreta, según la pantalla y el rol. En el estado vacío
+   van como tarjetas; después, como píldoras encima del compositor (nunca las dos a la vez). *@
+
+@if (Textos.Count > 0)
+{
+    <div class="@(ComoTarjetas ? "consola__sugerencias consola__sugerencias--tarjetas" : "consola__sugerencias")"
+         role="group" aria-label="@(ComoTarjetas ? "Sugerencias" : "Probá con")">
+        @foreach (var texto in Textos)
+        {
+            <button type="button" class="consola__pildora" data-sugerencia @onclick="() => OnElegir.InvokeAsync(texto)">@texto</button>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public IReadOnlyList<string> Textos { get; set; } = [];
+    [Parameter] public bool ComoTarjetas { get; set; }
+    [Parameter] public EventCallback<string> OnElegir { get; set; }
+}
