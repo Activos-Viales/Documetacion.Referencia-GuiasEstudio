@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>EJ-N9.I · El tramo en el mapa</title>
+  <link rel="stylesheet" href="/css/leaflet.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    #mapa { height: 420px; width: 720px; border: 1px solid #999; }
+    pre { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Tramos publicados</h1>
+  <p id="fondo"></p>
+  <p>Tramos sin dibujo (no están en el mapa): <span id="sin-dibujo"></span></p>
+  <div id="mapa" role="region" aria-label="Mapa de tramos"></div>
+  <h2>Lo que recibiría .NET</h2>
+  <pre id="acuses"></pre>
+  <script type="module">
+    // main.js es la capa de interop de la costura (EJ-N4.21): importa ./mapa.js, que acá es el bundle de EJ-N9.6.
+    import { montar, render } from "/js/main.js";
+
+    // El fondo entra desde afuera, como lo haría la configuración del panel. ?fondo=osm usa el de OpenStreetMap.
+    const FONDOS = {
+      osm: {
+        url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        atribucion: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      },
+    };
+    const fondo = FONDOS[new URLSearchParams(location.search).get("fondo")] ?? null;
+    document.getElementById("fondo").textContent = fondo ? `Fondo: ${fondo.url}` : "Sin fondo";
+
+    // Un doble de la referencia .NET: anota la llamada en la página.
+    const referencia = {
+      invokeMethodAsync: async (metodo, ...args) => {
+        document.getElementById("acuses").textContent += `${metodo} ${JSON.stringify(args)}\n`;
+      },
+    };
+
+    const contenedor = document.getElementById("mapa");
+    montar(contenedor, referencia);
+    // La capa viene de la API, por el mismo origen que la página.
+    const respuesta = await fetch("/api/capa");
+    document.getElementById("sin-dibujo").textContent = respuesta.headers.get("x-tramos-sin-dibujo");
+    const capa = await respuesta.json();
+    render(contenedor, { version: 1, capa, fondo });
+    window.mapaListo = true;
+  </script>
+</body>
+</html>

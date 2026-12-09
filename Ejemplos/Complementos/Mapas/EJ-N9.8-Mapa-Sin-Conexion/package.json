@@ -1,0 +1,19 @@
+{
+  "name": "tramo-mapa-sin-conexion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.5 <23"
+  },
+  "scripts": {
+    "build": "esbuild src/contenido/mapa.js --bundle --format=esm --outfile=dist/mapa.js && cp node_modules/leaflet/dist/leaflet.css dist/leaflet.css",
+    "anfitrion": "node src/anfitrion/servir.mjs"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,56 @@
+@namespace Tramos.Panel.Adaptadores
+@implements IAsyncDisposable
+@using System.Text.Json
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* El adaptador de Leaflet: usa la costura del mapa (EJ-N4.21), el módulo main.js de la biblioteca Tramos.Mapa.
+   Es el único archivo del panel que sabe que hay JavaScript y una librería de mapas. *@
+<div @ref="contenedor" class="mapa-leaflet" role="region" aria-label="Mapa de tramos"></div>
+
+@code {
+    private const string RutaDelModulo = "./_content/Tramos.Mapa/js/main.js";
+
+    // La vista con la forma del contrato de la costura (versión 1): el adaptador traduce la capa a esa forma.
+    public sealed record PuntoDto(double Latitud, double Longitud);
+    public sealed record TramoEnMapaDto(Guid Id, string? Codigo, IReadOnlyList<PuntoDto> Puntos);
+    public sealed record VistaDto(int Version, IReadOnlyList<TramoEnMapaDto> Tramos);
+
+    private ElementReference contenedor;
+    private IJSObjectReference? modulo;
+    private DotNetObjectReference<MapaLeaflet>? referencia;
+
+    [Parameter, EditorRequired] public CapaParaElMapa Capa { get; set; } = default!;
+
+    protected override async Task OnAfterRenderAsync(bool primeraVez)
+    {
+        if (!primeraVez) return;
+        modulo = await JS.InvokeAsync<IJSObjectReference>("import", RutaDelModulo);
+        referencia = DotNetObjectReference.Create(this);
+        await modulo.InvokeVoidAsync("montar", contenedor, referencia);
+        var vista = new VistaDto(1, Capa.Tramos
+            .Select(t => new TramoEnMapaDto(t.Id, t.Codigo, t.Puntos.Select(p => new PuntoDto(p.Latitud, p.Longitud)).ToList()))
+            .ToList());
+        await modulo.InvokeVoidAsync("render", contenedor, vista);
+    }
+
+    [JSInvokable("TramoActivado")]
+    public Task RecibirAcuse(JsonElement acuse) => Task.CompletedTask;
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (modulo is not null)
+            {
+                await modulo.InvokeVoidAsync("destruir", contenedor);
+                await modulo.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // El circuito ya se cerró: no hay navegador al que avisarle.
+        }
+        referencia?.Dispose();
+    }
+}

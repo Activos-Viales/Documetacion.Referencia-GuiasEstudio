@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N9.7.Panel/EJ-N9.7.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N9.7.Panel.Tests/EJ-N9.7.Panel.Tests.csproj" />
+  </Folder>
+</Solution>

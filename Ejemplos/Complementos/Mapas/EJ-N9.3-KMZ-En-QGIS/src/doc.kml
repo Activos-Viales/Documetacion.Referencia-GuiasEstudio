@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EJ-N9.3 · Una red sintética, como la exportaría Google Earth. ILUSTRATIVA: no es una ruta real. -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Red sintética (ILUSTRATIVA)</name>
+    <Style id="linea-roja">
+      <LineStyle><color>ff0000ff</color><width>4</width></LineStyle>
+    </Style>
+    <Placemark>
+      <name>RN99990030</name>
+      <description>Tramo de 12,5 a 20 km, dibujado en Google Earth</description>
+      <styleUrl>#linea-roja</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-58.35,-34.62,12 -58.33,-34.635,14 -58.31,-34.65,15</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>Puente (sintético)</name>
+      <description>Un punto en el mismo archivo que la línea</description>
+      <Point>
+        <coordinates>-58.33,-34.635,14</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

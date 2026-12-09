@@ -1,0 +1,155 @@
+# EJ-N9.I · El tramo en el mapa, de punta a punta: la base con la capa publicada, la API que la entrega como GeoJSON
+# y el mapa que la dibuja; QGIS (con la cuenta del técnico) y un navegador sin red, a pedido.
+# Se levanta desde esta carpeta, con las claves en un archivo FUERA del repositorio (copia de .env.example):
+#   docker compose --env-file ../../../mapas.env up -d --build --wait
+#   bash pruebas/probar.sh ../../../mapas.env
+#   docker compose --env-file ../../../mapas.env down -v --rmi local
+# Lo de las otras carpetas (la base de EJ-N9.4 y EJ-N9.5, la capa de EJ-N9.6, la costura de EJ-N4.21) se usa por su
+# ruta en el repositorio, sin copiarlo.
+
+# El nombre del proyecto: prefijo de los contenedores (guias-id3-base-1…), de las redes y del volumen.
+name: guias-id3
+
+x-sin-privilegios: &sin-privilegios
+  # Tu usuario, para que lo que escriben (capturas, módulos) quede a tu nombre. En Linux: ID3_USUARIO=$(id -u):$(id -g).
+  user: "${ID3_USUARIO:-1000:1000}"
+  environment: &entorno-sin-privilegios
+    HOME: /tmp
+
+services:
+  base:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest
+    environment:
+      POSTGRES_DB: tramos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
+      TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      TRAMOS_TECNICO_CLAVE: ${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE en el archivo de variables}
+      TRAMOS_CONSULTA_CLAVE: ${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE en el archivo de variables}
+    volumes:
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data.
+      - datos:/var/lib/postgresql
+      # Lo que la imagen corre una sola vez, con el volumen vacío, en orden alfabético. Se montan de a uno: montar la
+      # carpeta entera taparía el 10_postgis.sh que trae la imagen.
+      # 20 y 30: las cuentas y el esquema del caso, con fecha y autor (EJ-N5.8).
+      - ../../Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro
+      - ../../Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro
+      - ../../Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/db/esquema.sql:/esquema/esquema.sql:ro
+      # 40: las cuentas del técnico y de consulta, la geometría y los permisos por columna (EJ-N9.4).
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/40-cuentas-qgis.sh:/docker-entrypoint-initdb.d/40-cuentas-qgis.sh:ro
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/geometria-y-permisos.sql:/ej/db/geometria-y-permisos.sql:ro
+      # 50: las zonas y las rutas del conjunto de ejemplo (EJ-N2.12). 60: dos tramos dados de alta sin dibujo (EJ-N9.4).
+      - ../../Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/datos.sql:/docker-entrypoint-initdb.d/50-datos.sql:ro
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/60-tramos.sql:/docker-entrypoint-initdb.d/60-tramos.sql:ro
+      # 70: la capa publicada (sin bajas) y la regla de la provincia, en la base (EJ-N9.5).
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.5-Capa-Publicada/db/70-capa-y-reglas.sh:/docker-entrypoint-initdb.d/70-capa-y-reglas.sh:ro
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.5-Capa-Publicada/src/capa-y-reglas.sql:/ej95/src/capa-y-reglas.sql:ro
+      # Las consultas de las pruebas, para correrlas dentro de la base.
+      - ./pruebas:/id3/pruebas:ro
+    healthcheck:
+      # «Lista», no «corriendo»: por TCP sólo contesta el servidor definitivo, no el temporal de la inicialización.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "tramos"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 90s
+      start_interval: 1s
+    networks: [interna]
+    # Sin «ports»: la base no se publica en el equipo; la API y QGIS la alcanzan por la red interna, con el nombre «base».
+
+  api:
+    build:
+      context: ../..                        # la raíz del repositorio: global.json y Directory.Packages.props
+      dockerfile: Integracion/ID-3-Tramo-En-El-Mapa/api/Dockerfile
+    image: guias-id3-api:0.1.0
+    environment:
+      # La API lee la capa publicada con la cuenta de consulta: no puede cambiar nada. La clave llega por variable.
+      ConnectionStrings__Capa: Host=base;Port=5432;Database=tramos;Username=tramos_consulta;Password=${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE en el archivo de variables}
+    depends_on:
+      base:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ID3_PUERTO_API:-8090}:8080"
+    networks: [interna, salida]
+
+  mapa:
+    # Node 22.23.5, el de la costura (EJ-N4.21), por su digest.
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    <<: *sin-privilegios
+    environment:
+      <<: *entorno-sin-privilegios
+      API: http://api:8080
+      PUERTO: "8080"
+    # El repositorio entero, de sólo lectura: el servidor toma la costura y el bundle del mapa por su ruta.
+    volumes:
+      - ../..:/repo:ro
+    command: ["node", "/repo/Integracion/ID-3-Tramo-En-El-Mapa/mapa/servir.mjs"]
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:${ID3_PUERTO_MAPA:-8091}:8080"
+    networks: [interna, salida]
+
+  # --- A pedido (perfiles): no arrancan con «up». ---
+
+  qgis:
+    # El técnico dibuja desde QGIS, sin pantalla, con su propia cuenta: docker compose run --rm qgis
+    profiles: [qgis]
+    image: qgis/qgis:3.44.16-noble
+    <<: *sin-privilegios
+    environment:
+      <<: *entorno-sin-privilegios
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /ej94/src                 # comun.py de EJ-N9.4: arrancar QGIS y la capa de PostGIS
+      PGHOST: base
+      PGPORT: "5432"
+      PGDATABASE: tramos
+      PGUSER: tramos_tecnico
+      PGPASSWORD: ${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE en el archivo de variables}
+    volumes:
+      - ../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/src/comun.py:/ej94/src/comun.py:ro
+      - ./qgis:/id3/qgis:ro
+    ulimits:
+      core: 0
+    command: ["python3", "/id3/qgis/dibujar-tramos.py"]
+    depends_on:
+      base:
+        condition: service_healthy
+    networks: [interna]                     # sin salida a internet
+
+  navegador-modulos:
+    # Baja playwright-core (la versión de los navegadores de la imagen) a una carpeta FUERA del repositorio.
+    profiles: [captura]
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    <<: *sin-privilegios
+    volumes:
+      - ${ID3_MODULOS_NAVEGADOR:-../../../modulos-navegador}:/pw
+    command: ["npm", "install", "--prefix", "/pw", "--no-save", "--no-audit", "--no-fund", "playwright-core@1.62.1"]
+    networks: [salida]
+
+  navegador:
+    # Chromium con Playwright, SIN salida a internet: un pedido a otro servidor no puede llegar.
+    profiles: [captura]
+    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    <<: *sin-privilegios
+    environment:
+      <<: *entorno-sin-privilegios
+      NODE_PATH: /pw/node_modules
+      MAPA: http://mapa:8080/
+    volumes:
+      - ${ID3_MODULOS_NAVEGADOR:-../../../modulos-navegador}:/pw:ro
+      - ./pruebas/captura.cjs:/id3/captura.cjs:ro
+      - ./capturas:/id3/capturas
+    entrypoint: ["node", "/id3/captura.cjs"]
+    depends_on: [mapa]
+    networks: [interna]
+
+networks:
+  # La red del sistema: «internal» la deja sin salida a internet.
+  interna:
+    internal: true
+  # Sólo la usan la API y el mapa para publicar su puerto en el equipo, y la descarga de playwright-core.
+  salida: {}
+
+volumes:
+  datos:

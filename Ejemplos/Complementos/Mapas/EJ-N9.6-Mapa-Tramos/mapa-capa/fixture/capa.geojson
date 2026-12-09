@@ -1,0 +1,111 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -58.4,
+            -34.6
+          ],
+          [
+            -58.35,
+            -34.62
+          ]
+        ]
+      },
+      "properties": {
+        "tipo": "tramo",
+        "id": "3f1c2a10-0000-4000-8000-000000000020",
+        "codigo": "RN99990020",
+        "superficie": "pavimentada",
+        "incompleto": false,
+        "largoDelDibujoM": 5094.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -58.35,
+            -34.62
+          ],
+          [
+            -58.32,
+            -34.635
+          ],
+          [
+            -58.3,
+            -34.65
+          ]
+        ]
+      },
+      "properties": {
+        "tipo": "tramo",
+        "id": "3f1c2a10-0000-4000-8000-000000000030",
+        "codigo": "RN99990030",
+        "superficie": "no pavimentada",
+        "incompleto": false,
+        "largoDelDibujoM": 5691.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -58.3,
+            -34.65
+          ],
+          [
+            -58.27,
+            -34.67
+          ]
+        ]
+      },
+      "properties": {
+        "tipo": "tramo",
+        "id": "3f1c2a10-0000-4000-8000-000000000050",
+        "codigo": null,
+        "superficie": "no pavimentada",
+        "incompleto": true,
+        "largoDelDibujoM": 3533.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.39,
+          -34.604
+        ]
+      },
+      "properties": {
+        "tipo": "bacheo",
+        "id": "b0000000-0000-4000-8000-000000000001",
+        "tramo": "RN99990020"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.32,
+          -34.635
+        ]
+      },
+      "properties": {
+        "tipo": "bacheo",
+        "id": "b0000000-0000-4000-8000-000000000002",
+        "tramo": "RN99990030"
+      }
+    }
+  ]
+}
