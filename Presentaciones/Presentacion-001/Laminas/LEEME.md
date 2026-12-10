@@ -25,8 +25,8 @@ El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en 
 | 13 | `13-LG-03-paso-1.png` | Guía 3 por dentro: disciplinas, marcos y «tradicional» · apoyo | Una línea por pieza |
 | 14 | `14-LC-00-guia-4.png` | Guía 4, Agentes, en el mapa | Una línea por pieza |
 | 15 | `15-LG-04-paso-1.png` | Guía 4 por dentro: modelo, contexto y herramienta | Una línea por pieza |
-| 16 | `16-LC-00-guia-5.png` | Guía 5, SDD, en el mapa | Una línea por pieza |
-| 17 | `17-LG-05E-especificar.png` | Guía 5 por dentro (Spec Kit): el paso de especificar | Una línea por pieza |
+| 16 | `16-LC-00-guia-5.png` | Guía 5, SDD (Spec Kit), en el mapa | Una línea por pieza |
+| 17 | `17-LG-05E-especificar.png` | Guía 5 por dentro, SDD (Spec Kit): el paso de especificar | Una línea por pieza |
 | 18 | `18-LC-00-guia-6.png` | Guía 6, Capa de IA, en el mapa | Una línea por pieza |
 | 19 | `19-LG-06-donde-vive-la-ia.png` | Guía 6 por dentro: ¿hace falta un modelo, y dónde vive? | Una línea por pieza |
 | 20 | `20-LC-00-guia-7.png` | Guía 7, Aplicaciones móviles, en el mapa | Una línea por pieza |
@@ -37,8 +37,8 @@ El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en 
 | 25 | `25-LC-00-panel-v2.png` | El panel y su asistente (guías 1 y 6) · apoyo | Una línea por pieza |
 | 26 | `26-LC-00-mapa-simple-1-a-4.png` | El mapa-simple, pasos 1 a 4 | Las dos líneas de desarrollo |
 | 27 | `27-LC-00-mapa-simple-5-a-8.png` | El mapa-simple, pasos 5 a 8 | Las dos líneas de desarrollo |
-| 28 | `28-LG-05E-arbol-del-proyecto.png` | SDD con Spec Kit: lo que queda en el repo por funcionalidad | Las dos líneas de desarrollo |
-| 29 | `29-LG-05-mapa-en-dos-niveles.png` | La variante del mapa en dos niveles · apoyo | Las dos líneas de desarrollo |
+| 28 | `28-LG-05E-arbol-del-proyecto.png` | SDD (Spec Kit): lo que queda en el repo por funcionalidad | Las dos líneas de desarrollo |
+| 29 | `29-LG-05-mapa-en-dos-niveles.png` | Variante: SDD continuo, el mapa en dos niveles · apoyo | Las dos líneas de desarrollo |
 | 30 | `30-LC-00-stack-en-corte.png` | El stack en capas, con la IA local o en la nube | El entorno y la IA local |
 | 31 | `31-El-proyecto.png` | El proyecto: lo que tiene que andar a las 60 h, las porciones, los encuentros y cuándo está terminada una historia | El proyecto |
 | 32 | `32-Dos-planes.png` | La comparación de los dos planes de ejecución | Cómo siguen |

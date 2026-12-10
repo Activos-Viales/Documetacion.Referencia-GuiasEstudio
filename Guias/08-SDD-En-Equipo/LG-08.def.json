@@ -1,0 +1,955 @@
+{
+ "meta": {
+  "id": "LG-08",
+  "version": "1.0",
+  "fecha": "2026-12-09",
+  "rotulo_agente": "Agente"
+ },
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 40,
+  "separacion_items": 16,
+  "separacion_filas": 22,
+  "separacion_artefactos": 26
+ },
+ "columnas": {
+  "izq": [
+   40,
+   880
+  ],
+  "cen": [
+   920,
+   1400
+  ],
+  "carriles": [
+   1428,
+   1462
+  ],
+  "der": [
+   1500,
+   2360
+  ]
+ },
+ "paleta": {
+  "tinta": "#111111",
+  "fondo": "#FFFFFF",
+  "blanco": "#FFFFFF",
+  "gris": "#EBEBEB",
+  "nota": "#F2F2F2",
+  "barra": "#9A9A9A",
+  "barra-suave": "#BDBDBD",
+  "linea-suave": "#AFAFAF",
+  "gris-texto": "#4A4A4A",
+  "remision-borde": "#7A7A7A"
+ },
+ "estilos": {
+  "titulo": {
+   "px": 46,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "arco": {
+   "px": 30,
+   "fam": "sans"
+  },
+  "entrada": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "lectura": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "paso": {
+   "px": 32,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "id": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "rotulo": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "pregunta": {
+   "px": 25,
+   "fam": "sans"
+  },
+  "tema": {
+   "px": 25,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "cuerpo": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "noes": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "nota-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-raiz": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "marca": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b",
+   "color": "gris-texto"
+  },
+  "fuente": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "cita": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "cita-mono": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "art-titulo": {
+   "px": 24,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "art-linea": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "quien": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "remision": {
+   "px": 22,
+   "fam": "sans",
+   "color": "tinta"
+  },
+  "remision-rot": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "tabla": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "tabla-enc": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-titulo": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-art": {
+   "px": 23,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "banda-preg": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "bajada": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "vuelta": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rotulo-lamina": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  }
+ },
+ "cabecera": [
+  {
+   "t": "texto",
+   "id": "TITULO",
+   "estilo": "titulo",
+   "texto": "Guía 8 · C en equipo: el recorrido de un requerimiento"
+  },
+  {
+   "t": "texto",
+   "id": "ARCO",
+   "estilo": "arco",
+   "texto": "Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias personas, cada una con su agente, sobre el mismo repositorio.",
+   "ancla": "Trazado §6, «La frase del arco»"
+  },
+  {
+   "t": "texto",
+   "id": "ENTRADA",
+   "estilo": "entrada",
+   "texto": "Llega un pedido y somos varios: ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?",
+   "ancla": "Trazado §6, «La pregunta que abre»"
+  },
+  {
+   "t": "texto",
+   "id": "LECTURA",
+   "estilo": "lectura",
+   "texto": "Cómo se lee: De arriba abajo, un paso por fila: a la izquierda, el paso y su pregunta; en el centro, lo que deja; a la derecha, el caso. ★ marca lo que es convención de esta guía. En cada caja, quién hace el paso: la persona, su agente o GitHub.",
+   "ancla": "Trazado §6, «Cómo se lee»"
+  },
+  {
+   "t": "texto",
+   "id": "AVISO",
+   "estilo": "lectura",
+   "texto": "Borrador de la lámina. El caso es ILUSTRATIVO, con personas inventadas."
+  }
+ ],
+ "mapa": {
+  "titulo": "Quién pone qué · T-N14.1.1",
+  "ancla": "Trazado §6, «Qué se ve primero»; T-N14.1.1",
+  "columnas": {
+   "a": [
+    40,
+    1220
+   ],
+   "b": [
+    1280,
+    2360
+   ]
+  },
+  "a": [
+   {
+    "t": "capas",
+    "id": "CAPAS",
+    "ancho_nombre": 390,
+    "ancla": "T-N14.1.1; I3-F1; I2-F7; R-B17; I2-B10",
+    "capas": [
+     {
+      "id": "C-SK",
+      "nombre": "Spec Kit: los artefactos",
+      "texto": "Deja archivos versionados que el equipo revisa. No es un gestor: el backlog, el Sprint y la asignación no están en él."
+     },
+     {
+      "id": "C-GH",
+      "nombre": "GitHub: la gestión",
+      "texto": "Los issues, los sub-issues, el tablero (Projects), el PR, la revisión y las reglas de rama: dónde se anota, se reparte, se sigue y se revisa el trabajo."
+     },
+     {
+      "id": "C-EQ",
+      "nombre": "El equipo: las decisiones",
+      "destacada": true,
+      "texto": "Qué recibe cada persona, quién decide que un pedido entra y cómo se reparten las specs. En las fuentes leídas no aparece prescrito: lo decide el equipo (Inf.)."
+     }
+    ]
+   },
+   {
+    "t": "nota",
+    "id": "N-AGENTE",
+    "lineas": [
+     "Agente: el local de cada persona. Copilot, asignado a un issue, es otra cosa."
+    ],
+    "ancla": "Trazado §6, «Notas»; T-N14.2.2; I4-G18; I4-G24; I4-G25"
+   }
+  ],
+  "b": [
+   {
+    "t": "tabla",
+    "id": "NIVELES",
+    "titulo": "Los tres niveles de reparto: la spec, la historia, la tarea · T-N14.1.2",
+    "anchos": [
+     0.27,
+     0.73
+    ],
+    "encabezado": [
+     "Qué recibe la persona",
+     "Dónde lo muestran las fuentes"
+    ],
+    "filas": [
+     [
+      "La spec entera",
+      "El curso de Spec Kit en Microsoft Learn: un desarrollador es dueño de la spec."
+     ],
+     [
+      "Una historia",
+      "La plantilla de tareas de Spec Kit: cada desarrollador toma una historia de usuario."
+     ],
+     [
+      "Una tarea",
+      "La extensión github de Spec Kit, que pasa las tareas a issues."
+     ]
+    ],
+    "ancla": "T-N14.1.2; I2-F7; I2-F1; I3-F1"
+   },
+   {
+    "t": "nota",
+    "id": "N-NIVELES",
+    "lineas": [
+     "Las fuentes muestran los tres niveles y no eligen (Inf.). No es una regla de la herramienta."
+    ],
+    "ancla": "T-N14.1.2; I2-F7; I2-F1; I3-F1"
+   }
+  ]
+ },
+ "bajada": {
+  "entrada": "A-ISSUE",
+  "texto": "La flecha sigue el camino más largo: el del pedido que se evalúa y llega a una spec. Las ramas de los pasos 2 y 3 dicen qué pedidos salen antes o saltean pasos. El ciclo de la spec (pasos 4 y 5) es el de la guía 5: acá no se vuelve a explicar."
+ },
+ "pasos": [
+  {
+   "id": "EQ-1",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-1",
+       "n": 1,
+       "nombre": "El pedido entra como issue",
+       "unidad": "U-N14.3 Relevar: del pedido al issue",
+       "pregunta": "¿Qué problema hay, para quién, y cómo sabremos que está resuelto?",
+       "ancla": "Trazado §6, EQ-1; T-N14.3.2"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.3.2",
+       "titulo": "El issue de entrada",
+       "es": "El pedido como problema, casos de uso y criterios de aceptación. Nace sin clasificar.",
+       "ancla": "T-N14.3.2; I2-F3; I4-S04",
+       "no_es": "la spec, ni tiene que volverse una."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-ISSUE",
+       "titulo": "el issue de entrada",
+       "lineas": [
+        "- el problema",
+        "- los casos de uso",
+        "- los criterios",
+        "nace sin clasificar"
+       ],
+       "persona": "lo escribe.",
+       "github": "pone el tipo y la etiqueta.",
+       "ancla": "Trazado §6, EQ-1; T-N14.3.2; I2-F3; T-N14.2.1; GE-F01"
+      }
+     ],
+     "der": [
+      {
+       "t": "malobueno",
+       "titulo": "El pedido del caso, con los campos del formulario:",
+       "malo": "«Hay que agregar los bacheos.»",
+       "bueno": "Problema: la persona de carga no puede registrar un bacheo sobre un tramo que ya existe.\nCasos de uso: dar de alta un bacheo con su progresiva y su área.\nCriterios: en el tramo RN99990020, un bacheo en el km 3,25 con 1,80 m² queda registrado como detectado; una progresiva fuera del tramo se rechaza.",
+       "marca": "ILUSTRATIVO · sale de la historia HC-5 del caso; los separan el problema, los casos de uso y los criterios",
+       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.3; Caso-De-Estudio.md, HC-5 (E2)"
+      },
+      {
+       "t": "nota",
+       "id": "N-PREVIA",
+       "lineas": [
+        "Vista previa al 9/12/2026: formularios, estados y asignación a Copilot."
+       ],
+       "ancla": "Trazado §6, «Notas», y §9.1, 9; U-N14.2; GE-F01; I4-G15; I4-G18"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "La historia y sus criterios:",
+       "items": [
+        "→ guía 3"
+       ],
+       "ancla": "Trazado §4: T-N7.3.3 y T-N7.3.4, en T-N14.3.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-2",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-2",
+       "n": 2,
+       "nombre": "Clasificar",
+       "unidad": "U-N14.4 El requerimiento nuevo",
+       "pregunta": "¿Es un defecto, un cambio chico, una idea a evaluar o un cambio de intención?",
+       "ancla": "Trazado §6, EQ-2; T-N14.4.1"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.4.1",
+       "titulo": "Clasificar: defecto, cambio chico, idea o cambio de intención",
+       "es": "Antes de especificar se decide si el pedido es un defecto contra lo acordado, un cambio chico, una idea a evaluar o un cambio de intención. No todo pasa por el ciclo.",
+       "ancla": "T-N14.4.1; I3-F1; I2-F3"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.4.2",
+       "titulo": "El defecto y el cambio chico: sin spec",
+       "es": "El defecto va a la extensión bug, sin el ciclo; el cambio chico, de su issue a su PR.",
+       "ancla": "T-N14.4.2; I3-F1; I2-F3; I4-S03",
+       "no_es": "saltearse la revisión."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CLASE",
+       "titulo": "la clase del pedido\ny su camino",
+       "lineas": [
+        "- defecto",
+        "- cambio chico",
+        "- idea a evaluar",
+        "- cambio de intención"
+       ],
+       "persona": "clasifica y elige el camino.",
+       "ancla": "Trazado §6, EQ-2; T-N14.4.1; I3-F1"
+      }
+     ],
+     "der": [
+      {
+       "t": "rama",
+       "apilada": true,
+       "raiz": "¿Qué clase de pedido es?",
+       "ramas": [
+        {
+         "titulo": "Defecto",
+         "texto": "a bug, sin el ciclo"
+        },
+        {
+         "titulo": "Idea a evaluar",
+         "texto": "al paso 3"
+        },
+        {
+         "titulo": "Cambio chico",
+         "texto": "issue y PR, al paso 6"
+        },
+        {
+         "titulo": "Cambio de intención",
+         "texto": "al paso 4"
+        }
+       ],
+       "ancla": "Trazado §6, «Rama de EQ-2»; T-N14.4.1; T-N14.4.2; I3-F1"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "El pedido del caso:",
+       "cita": "El alta de bacheos todavía no está en el sistema. Cambio de intención: a la spec.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.5; Caso-De-Estudio.md, I3 (E2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-3",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-3",
+       "n": 3,
+       "nombre": "Evaluar · assess (opcional)",
+       "unidad": "U-N14.3 Relevar: del pedido al issue",
+       "pregunta": "¿Vale la pena especificarlo?",
+       "ancla": "Trazado §6, EQ-3; T-N14.3.3"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.3.3",
+       "titulo": "Evaluar antes de especificar: assess",
+       "es": "La extensión assess, incluida y opcional: investiga una idea en cinco etapas (intake, research, define, shape y decide) y da un veredicto.",
+       "ancla": "T-N14.3.3; I2-F4; I3-F1",
+       "no_es": "implementar."
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.4.1",
+       "titulo": "Quién decide que un pedido se evalúa",
+       "es": "En el proyecto Spec Kit, los mantenedores deciden si se evalúa y qué se hace con el veredicto. En un equipo, quién lo decide no aparece en lo leído.",
+       "ancla": "Trazado §6, EQ-3 («Quién»); T-N14.4.1; I2-F3; GE-L04"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-ASSESS",
+       "titulo": "el veredicto",
+       "lineas": [
+        "go",
+        "needs-clarification",
+        "kill"
+       ],
+       "agente": "da el veredicto.",
+       "ancla": "Trazado §6, EQ-3; T-N14.3.3; I2-F4"
+      }
+     ],
+     "der": [
+      {
+       "t": "rama",
+       "apilada": true,
+       "raiz": "¿Qué dio la evaluación?",
+       "ramas": [
+        {
+         "titulo": "go",
+         "texto": "al paso 4"
+        },
+        {
+         "titulo": "needs-clarification",
+         "texto": "se completan los datos y se repite la etapa"
+        },
+        {
+         "titulo": "kill",
+         "texto": "se cierra, con su motivo"
+        }
+       ],
+       "ancla": "Trazado §6, «Rama de EQ-3»; T-N14.3.3; I2-F4"
+      },
+      {
+       "t": "nota",
+       "id": "N-ASSESS",
+       "titulo": "El caso: A CONSTRUIR",
+       "lineas": [
+        "La idea dudosa del caso y su veredicto salen de la corrida del ejemplo EJ-N14.4. Hasta que esté corrida, acá no se escribe un veredicto."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-4",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-4",
+       "n": 4,
+       "nombre": "La spec, con su dueño y su rama ★",
+       "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
+       "pregunta": "¿Quién responde por esta spec, y en qué rama vive?",
+       "ancla": "Trazado §6, EQ-4; T-N14.5.1"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.5.1",
+       "titulo": "La convención de la guía ★",
+       "es": "Una spec = un issue padre, una rama, un PR y un dueño con su agente. El issue de entrada pasa a ser el issue padre cuando se le asigna el dueño.",
+       "ancla": "T-N14.5.1; I3-F6; I3-F1; R-B06; I3-L3; GE-L05",
+       "no_es": "una regla de Spec Kit ni de GitHub, ni está probada con un equipo."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-SPEC",
+       "titulo": "la spec, con su dueño",
+       "lineas": [
+        "- el issue padre, asignado",
+        "- la rama",
+        "- spec.md"
+       ],
+       "persona": "la dueña de la spec, con su agente.",
+       "agente": "el local de la dueña.",
+       "ancla": "Trazado §6, EQ-4; T-N14.5.1; T-N11.2.1 (guía 4)"
+      }
+     ],
+     "der": [
+      {
+       "t": "texto",
+       "id": "V1-ROT",
+       "estilo": "vuelta",
+       "texto": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
+       "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1; T-N8.4.2 (guía 5)"
+      },
+      {
+       "t": "tabla",
+       "id": "REPARTO",
+       "titulo": "Las dos specs del caso, cada una con su dueño:",
+       "anchos": [
+        0.3,
+        0.22,
+        0.14,
+        0.34
+       ],
+       "encabezado": [
+        "Spec",
+        "Dueño",
+        "Issue padre",
+        "Rama"
+       ],
+       "filas": [
+        [
+         "E1 · el tramo con superficie",
+         "Ana, con su agente",
+         "#12",
+         "001-tramo-superficie"
+        ],
+        [
+         "E2 · el bacheo con catálogo",
+         "Bruno, con su agente",
+         "#15",
+         "002-bacheo-catalogo"
+        ]
+       ],
+       "marca": "ILUSTRATIVO · personas, números y nombres de rama inventados",
+       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.6 (a); Caso-De-Estudio.md, I2 (E1) e I3 (E2)"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "El ciclo de la spec:",
+       "items": [
+        "→ guía 5",
+        "→ LG-05E"
+       ],
+       "ancla": "Trazado §6, «Remisiones», y §4: U-N8.1 a U-N8.4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-5",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-5",
+       "n": 5,
+       "nombre": "Plan y tareas",
+       "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
+       "pregunta": "¿Qué tareas hay, y cuáles se reparten?",
+       "ancla": "Trazado §6, EQ-5; T-N14.5.3"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.5.3",
+       "titulo": "De las tareas a los issues, y cómo se sigue",
+       "es": "taskstoissues, oficial y opcional, pasa las tareas a issues, y pide el servidor MCP de GitHub. El avance se sigue en tasks.md o en el tablero.",
+       "ancla": "T-N14.5.3; I3-F1; I2-F6; I2-F7; I3-L5; R-B18",
+       "no_es": "un comando de spec a issue: en la versión 1.4.9 no aparece."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-TAREAS",
+       "titulo": "el plan y las tareas",
+       "lineas": [
+        "- plan.md",
+        "- tasks.md",
+        "+ issues de tarea, sólo si",
+        "  se reparten: colgarlos",
+        "  del padre es manual"
+       ],
+       "agente": "arma el plan y las tareas.",
+       "persona": "revisa lo que arma su agente.",
+       "ancla": "Trazado §6, EQ-5; T-N14.5.3; T-N14.5.1; GE-L05"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Las tareas de E2:",
+       "cita": "Las reglas del bacheo, el caso de uso del alta, el endpoint y sus pruebas. Bruno las lleva todas con su agente y las sigue en tasks.md: no se reparten, y no hay issues de tarea.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "Trazado §6, «El caso de cada paso»; Caso-De-Estudio.md, HC-5 («Estado del código»)"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "El plan y las tareas, paso a paso:",
+       "items": [
+        "→ guía 5",
+        "→ LG-05E"
+       ],
+       "ancla": "Trazado §6, «Remisiones», y §4: T-N8.3.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-6",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-6",
+       "n": 6,
+       "nombre": "El PR",
+       "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+       "pregunta": "¿Qué cambia, por qué, y qué issue cierra?",
+       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.6.1",
+       "titulo": "Un PR, un propósito",
+       "es": "Un solo cambio que otro puede revisar, medido por propósito y no por líneas.",
+       "ancla": "T-N14.6.1; I4-G01; I4-G26; I4-B13; R-B02",
+       "no_es": "un tope de líneas: en GitHub Docs no aparece una cifra."
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.6.2",
+       "titulo": "La plantilla y el vínculo con el issue",
+       "es": "El archivo que rellena la descripción del PR, y Closes #n, que cierra el issue al fusionar.",
+       "ancla": "T-N14.6.2; I4-G02; I4-G03; I4-G04; I4-S01"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-PR",
+       "titulo": "el PR",
+       "lineas": [
+        "- un propósito",
+        "- su plantilla",
+        "- Closes #n"
+       ],
+       "persona": "lo abre, ella o su agente.",
+       "agente": "puede abrirlo.",
+       "github": "pide la revisión.",
+       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2; I4-G04"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El PR de E2:",
+       "cita": "Título: «Alta de bacheos sobre un tramo». En la descripción, qué cambia y por qué, y una línea: Closes #15.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.2; I4-G04"
+      },
+      {
+       "t": "nota",
+       "id": "N-CLOSES",
+       "lineas": [
+        "Closes #n sólo vale contra la rama por defecto."
+       ],
+       "ancla": "Trazado §6, «Notas»; T-N14.6.2; I4-G04"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "La rama corta y el PR básico:",
+       "items": [
+        "→ Entorno"
+       ],
+       "ancla": "Trazado §6, «Remisiones», y §4: T-N6.1.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-7",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-7",
+       "n": 7,
+       "nombre": "La revisión",
+       "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+       "pregunta": "¿Otra persona entiende el cambio y lo aprueba?",
+       "ancla": "Trazado §6, EQ-7; T-N14.6.3"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.6.3",
+       "titulo": "Revisar y aprobar",
+       "es": "Las tres decisiones de una revisión: Comment, Approve o Request changes.",
+       "ancla": "T-N14.6.3; I4-G05; I4-G06",
+       "no_es": "una decisión del autor: el autor no aprueba su PR."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-REV",
+       "titulo": "la revisión",
+       "lineas": [
+        "Comment",
+        "Approve",
+        "Request changes"
+       ],
+       "persona": "otra, nunca el autor.",
+       "ancla": "Trazado §6, EQ-7; T-N14.6.3; I4-G05; I4-G06"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Quién revisa el PR de E2:",
+       "cita": "Ana revisa el PR de Bruno: pide un cambio (Request changes), Bruno lo corrige y Ana lo aprueba (Approve). Bruno, que es el autor, no aprueba su PR.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.3; I4-G06"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EQ-8",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "EQ-8",
+       "n": 8,
+       "nombre": "La fusión",
+       "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+       "pregunta": "¿Se cumplen las reglas de la rama?",
+       "ancla": "Trazado §6, EQ-8; T-N14.6.4"
+      },
+      {
+       "t": "tema",
+       "id": "T-N14.6.4",
+       "titulo": "Reglas de rama: ruleset y CODEOWNERS",
+       "es": "Lo que GitHub exige antes de fusionar, y CODEOWNERS, que pide la revisión a quien corresponde.",
+       "ancla": "T-N14.6.4; I4-G07; I4-G08; I4-G09; I4-G10; GE-F03; GE-F06",
+       "no_es": "algo que venga puesto: sin una regla, «Request changes» no impide fusionar."
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-FUSION",
+       "titulo": "el cambio, fusionado",
+       "lineas": [
+        "- el cambio, en la rama",
+        "  por defecto",
+        "- el issue, cerrado"
+       ],
+       "persona": "fusiona.",
+       "github": "aplica el ruleset, si el plan de la cuenta lo permite.",
+       "ancla": "Trazado §6, EQ-8; T-N14.6.4; I4-G04; I4-G09"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "La regla que deja fusionar el PR de E2:",
+       "cita": "El ruleset de la rama por defecto pide un PR y una aprobación. Con la de Ana, Bruno fusiona: el cambio queda en la rama por defecto y el issue #15 se cierra.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.4; I4-G09; I4-G04"
+      },
+      {
+       "t": "nota",
+       "id": "N-PLAN",
+       "lineas": [
+        "En un repositorio privado, CODEOWNERS y el ruleset piden un plan pago de GitHub."
+       ],
+       "ancla": "Trazado §6, «Notas», y §5, «El aviso de plan»; T-N14.6.4; GE-F03; GE-F06"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "La CI en cada PR:",
+       "items": [
+        "→ Entorno"
+       ],
+       "ancla": "Trazado §4: U-N6.6, en T-N14.6.4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vueltas": [
+  {
+   "id": "V1",
+   "desde": "A-PR",
+   "hasta": "A-SPEC",
+   "carril": 0,
+   "desde_y": 0.5,
+   "hasta_y": 0.5,
+   "rotulo": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
+   "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1"
+  }
+ ],
+ "cierre": {
+  "titulo": "Lo que es de esta guía, y lo que no se sabe",
+  "id_titulo": "CIERRE-TITULO",
+  "columnas": {
+   "a": [
+    40,
+    1220
+   ],
+   "b": [
+    1280,
+    2360
+   ]
+  },
+  "a": [
+   {
+    "t": "nota",
+    "id": "Z-CONVENCION",
+    "titulo": "★ Convención de esta guía · T-N14.5.1",
+    "lineas": [
+     "Una spec = un issue padre, una rama, un PR y un dueño con su agente. No la prescriben Spec Kit ni GitHub. No está probada con un equipo."
+    ]
+   },
+   {
+    "t": "remisiones",
+    "rotulo": "Se lee con:",
+    "items": [
+     "→ guía 5 y LG-05E: el ciclo, en los pasos 4 y 5",
+     "→ Entorno: la rama, el PR básico y la CI",
+     "→ guía 3: la historia, el backlog y el Sprint",
+     "→ guía 4: el agente"
+    ],
+    "ancla": "Trazado §6, «Remisiones», y §4"
+   }
+  ],
+  "b": [
+   {
+    "t": "nota",
+    "id": "Z-NO-SE-SABE",
+    "titulo": "Lo que no se sabe · T-N14.7.2 y T-N14.1.3",
+    "lineas": [
+     "Un estudio controlado de equipos: en lo buscado no aparece.",
+     "Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el proyecto Spec Kit, los mantenedores.",
+     "SDD dentro de Scrum: una lectura de esta guía, sin probar; se leyó un solo analista, y en parte."
+    ],
+    "ancla": "Trazado §6, zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
+   }
+  ]
+ },
+ "pie": {
+  "texto": "Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
+  "rotulo": "LG-08 1.0 · pizarra · borrador · 2026-12-09",
+  "rotulo_ancho": 760,
+  "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; Trazado §6, «Rótulo»"
+ }
+}

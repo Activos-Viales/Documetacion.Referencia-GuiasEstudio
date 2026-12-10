@@ -1,0 +1,88 @@
+# requerimiento.yml · formulario de issue para un pedido nuevo
+#
+# Dónde va: .github/ISSUE_TEMPLATE/requerimiento.yml, en la rama por defecto del repositorio.
+# Qué hace: le muestra a quien abre un issue los campos de abajo y le pone la etiqueta de entrada.
+#
+# Tres avisos (GitHub Docs, consultada el 2026-12-09):
+#   1. Los formularios de issue están en vista previa pública y pueden cambiar.
+#   2. La etiqueta needs-triage tiene que existir en el repositorio: si no existe, GitHub no la pone.
+#   3. «required: true» sólo se hace cumplir en repositorios públicos. En uno privado, que el pedido
+#      esté completo lo mira quien hace la primera mirada.
+#
+# Qué viene de dónde: las tres claves obligatorias (name, description, body) y la forma de cada
+# campo son de GitHub; el contenido (problema, casos de uso, criterios) sigue al formulario con que
+# el proyecto Spec Kit recibe sus pedidos; «Clase de pedido» y «De dónde sale» son convención de
+# esta guía.
+
+name: Requerimiento
+description: "Un pedido nuevo: qué problema hay, para quién, y cómo sabremos que está resuelto."
+labels: ["needs-triage"]
+body:
+  # Texto que se ve en el formulario y no se guarda en el issue.
+  - type: markdown
+    attributes:
+      value: |
+        Contá el **problema**, no la solución: cómo se resuelve se decide después, en la spec y en el plan.
+        No pegues datos reales del organismo, datos personales ni contraseñas.
+
+  # ¿Qué problema hay, y quién lo tiene?
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: "¿Qué no se puede hacer hoy, o qué sale mal? ¿A quién le pasa (por su rol, sin nombres)?"
+      placeholder: "La persona de carga no puede…"
+    validations:
+      required: true
+
+  # ¿En qué situaciones concretas se usaría?
+  - type: textarea
+    id: casos-de-uso
+    attributes:
+      label: Casos de uso
+      description: "Una situación por línea: quién hace qué. Sumá las que tienen que fallar."
+      placeholder: |
+        1. La persona de carga registra…
+        2. La persona de carga intenta… y el sistema lo rechaza.
+    validations:
+      required: true
+
+  # ¿Cómo sabremos que está resuelto?
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: "Con datos de ejemplo, de modo que otra persona pueda mostrarlos: dado…, cuando…, entonces…"
+      placeholder: |
+        - Dado…, cuando…, entonces…
+    validations:
+      required: true
+
+  # ¿Qué clase de pedido cree que es quien lo escribe? No es la clasificación: esa la hace el equipo.
+  - type: dropdown
+    id: clase
+    attributes:
+      label: Clase de pedido (propuesta)
+      description: "Lo que te parece a vos. El equipo lo clasifica después; si dudás, elegí la primera."
+      options:
+        - "No lo sé"
+        - "Defecto: el sistema no hace lo que se acordó"
+        - "Cambio chico: se entiende y se revisa sin más"
+        - "Idea a evaluar: no está claro que valga la pena"
+        - "Cambio de intención: algo nuevo, o un cambio de lo acordado"
+    validations:
+      required: true
+
+  # ¿Quién lo pidió, y cómo se relevó?
+  - type: textarea
+    id: origen
+    attributes:
+      label: De dónde sale
+      description: "Quién lo necesita (por su rol), quién habló con esa persona y cuándo. Si sale de una historia ya escrita, su id."
+
+  # ¿Qué más ayuda a entenderlo?
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: "De qué depende, qué queda afuera del pedido, enlaces. Si tenés una idea de solución, va acá, como idea."

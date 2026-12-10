@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="7680" viewBox="0 0 2400 7680">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect x="0" y="0" width="2400" height="7680" fill="#ffffff"/>
+<rect id="APERTURA" x="60.0" y="381.7" width="1080.0" height="160.9" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="U-N11.1-rem-chip0" x="82.0" y="1503.6" width="268.6" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P1" x="990.0" y="923.8" width="500.0" height="216.1" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P2" x="990.0" y="1203.8" width="500.0" height="187.9" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="EJ1-b" x="1598.0" y="1059.5" width="742.0" height="44.2" rx="0" fill="#f7f7f7" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="P3" x="990.0" y="1595.8" width="500.0" height="271.1" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P4" x="990.0" y="2107.8" width="500.0" height="328.7" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P5" x="990.0" y="2500.6" width="500.0" height="244.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="T-N11.3.1-chip0" x="82.0" y="3139.6" width="472.5" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="T-N11.3.2-chip0" x="82.0" y="3371.2" width="417.9" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="T-N11.3.3-chip0" x="82.0" y="3633.5" width="618.8" height="64.3" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P6" x="990.0" y="2800.8" width="500.0" height="356.9" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P7" x="990.0" y="3221.7" width="500.0" height="271.1" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P8" x="990.0" y="3677.4" width="500.0" height="244.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="EJ3-a" x="1598.0" y="2869.7" width="742.0" height="100.5" rx="0" fill="#f7f7f7" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="P9" x="990.0" y="3977.7" width="500.0" height="159.8" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="SEIS" x="1580.0" y="3977.7" width="760.0" height="351.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="U-N11.4" x="60.0" y="4438.9" width="1120.0" height="1535.7" rx="0" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<rect id="T-N11.4.3-chip0" x="106.0" y="5543.1" width="396.0" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="FAM-C" x="744.0" y="4755.6" width="412.0" height="155.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="CARP-C" x="744.0" y="5303.0" width="412.0" height="211.5" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="REM4-chip0" x="744.0" y="5769.8" width="407.3" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="REM4-chip1" x="744.0" y="5813.9" width="412.0" height="64.3" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="REM4-chip2" x="744.0" y="5886.2" width="412.0" height="64.3" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="U-N11.5" x="1220.0" y="4438.9" width="1120.0" height="1535.7" rx="0" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<rect id="T-N11.5.1-chip0" x="1266.0" y="4922.6" width="397.1" height="36.2" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="FAM-O" x="1904.0" y="4721.0" width="412.0" height="183.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="EJ5-b" x="1922.0" y="5123.0" width="394.0" height="72.3" rx="0" fill="#f7f7f7" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="CARP-O" x="1904.0" y="5253.5" width="412.0" height="183.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="REM5-chip0" x="1904.0" y="5460.9" width="412.0" height="64.3" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="P10" x="990.0" y="6090.6" width="500.0" height="187.9" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="EJ6-a" x="1598.0" y="6159.4" width="742.0" height="44.2" rx="0" fill="#f7f7f7" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="EJ6-b" x="1598.0" y="6241.8" width="742.0" height="44.2" rx="0" fill="#f7f7f7" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-c0" x="60.0" y="6838.4" width="217.1" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c1" x="277.1" y="6838.4" width="162.9" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c2" x="440.0" y="6838.4" width="195.4" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c3" x="635.4" y="6838.4" width="271.4" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c4" x="906.9" y="6838.4" width="206.3" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c5" x="1113.1" y="6838.4" width="173.7" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c6" x="1286.9" y="6838.4" width="195.4" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c7" x="1482.3" y="6838.4" width="358.3" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c8" x="1840.6" y="6838.4" width="325.7" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-c9" x="2166.3" y="6838.4" width="173.7" height="81.4" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.5"/>
+<rect id="GRILLA-f0-0" x="60.0" y="6919.8" width="217.1" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-1" x="277.1" y="6919.8" width="162.9" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-2" x="440.0" y="6919.8" width="195.4" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-3" x="635.4" y="6919.8" width="271.4" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-4" x="906.9" y="6919.8" width="206.3" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-5" x="1113.1" y="6919.8" width="173.7" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-6" x="1286.9" y="6919.8" width="195.4" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-7" x="1482.3" y="6919.8" width="358.3" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-8" x="1840.6" y="6919.8" width="325.7" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f0-9" x="2166.3" y="6919.8" width="173.7" height="80.3" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-0" x="60.0" y="7000.2" width="217.1" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-1" x="277.1" y="7000.2" width="162.9" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-2" x="440.0" y="7000.2" width="195.4" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-3" x="635.4" y="7000.2" width="271.4" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-4" x="906.9" y="7000.2" width="206.3" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-5" x="1113.1" y="7000.2" width="173.7" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-6" x="1286.9" y="7000.2" width="195.4" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-7" x="1482.3" y="7000.2" width="358.3" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-8" x="1840.6" y="7000.2" width="325.7" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f1-9" x="2166.3" y="7000.2" width="173.7" height="52.2" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-0" x="60.0" y="7052.3" width="217.1" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-1" x="277.1" y="7052.3" width="162.9" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-2" x="440.0" y="7052.3" width="195.4" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-3" x="635.4" y="7052.3" width="271.4" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-4" x="906.9" y="7052.3" width="206.3" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-5" x="1113.1" y="7052.3" width="173.7" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-6" x="1286.9" y="7052.3" width="195.4" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-7" x="1482.3" y="7052.3" width="358.3" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-8" x="1840.6" y="7052.3" width="325.7" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f2-9" x="2166.3" y="7052.3" width="173.7" height="164.8" rx="0" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-0" x="60.0" y="7217.1" width="217.1" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-1" x="277.1" y="7217.1" width="162.9" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-2" x="440.0" y="7217.1" width="195.4" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-3" x="635.4" y="7217.1" width="271.4" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-4" x="906.9" y="7217.1" width="206.3" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-5" x="1113.1" y="7217.1" width="173.7" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-6" x="1286.9" y="7217.1" width="195.4" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-7" x="1482.3" y="7217.1" width="358.3" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-8" x="1840.6" y="7217.1" width="325.7" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f3-9" x="2166.3" y="7217.1" width="173.7" height="80.3" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-0" x="60.0" y="7297.4" width="217.1" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-1" x="277.1" y="7297.4" width="162.9" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-2" x="440.0" y="7297.4" width="195.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-3" x="635.4" y="7297.4" width="271.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-4" x="906.9" y="7297.4" width="206.3" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-5" x="1113.1" y="7297.4" width="173.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-6" x="1286.9" y="7297.4" width="195.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-7" x="1482.3" y="7297.4" width="358.3" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-8" x="1840.6" y="7297.4" width="325.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f4-9" x="2166.3" y="7297.4" width="173.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-0" x="60.0" y="7349.6" width="217.1" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-1" x="277.1" y="7349.6" width="162.9" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-2" x="440.0" y="7349.6" width="195.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-3" x="635.4" y="7349.6" width="271.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-4" x="906.9" y="7349.6" width="206.3" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-5" x="1113.1" y="7349.6" width="173.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-6" x="1286.9" y="7349.6" width="195.4" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-7" x="1482.3" y="7349.6" width="358.3" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-8" x="1840.6" y="7349.6" width="325.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="GRILLA-f5-9" x="2166.3" y="7349.6" width="173.7" height="52.2" rx="0" fill="#efefef" stroke="#8c8c8c" stroke-width="1.0"/>
+<rect id="SAL-5" x="60.0" y="7499.9" width="702.3" height="62.7" rx="0" fill="#efefef" stroke="#222222" stroke-width="2.0"/>
+<rect id="SAL-6" x="802.3" y="7499.9" width="574.2" height="62.7" rx="0" fill="#efefef" stroke="#222222" stroke-width="2.0"/>
+<polyline id="MON-T1-barra" points="1226.0,450.6 1226.0,477.3" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="MON-T2-barra" points="1226.0,517.4 1226.0,544.2" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="REGLA-U-N11.1" points="60.0,895.8 2340.0,895.8" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<polyline id="T-N11.1.1-barra" points="65.0,1097.1 65.0,1256.6" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.1.2-barra" points="65.0,1284.6 65.0,1413.3" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="EJ1-a-barra" points="1586.0,992.6 1586.0,1019.4" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="REGLA-U-N11.2" points="60.0,1567.8 2340.0,1567.8" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<polyline id="T-N11.2.1-barra" points="65.0,1815.2 65.0,1974.6" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.2.2-barra" points="65.0,2002.6 65.0,2192.8" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.2.3-barra" points="65.0,2220.8 65.0,2380.2" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="EJ2-a-barra" points="1586.0,1664.6 1586.0,1752.8" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="MB2-sep" points="1960.0,1819.0 1960.0,1903.1" fill="none" stroke="#b4b4b4" stroke-width="3.0"/>
+<polyline id="MB2b-sep" points="1960.0,1937.1 1960.0,2052.0" fill="none" stroke="#b4b4b4" stroke-width="3.0"/>
+<polyline id="REGLA-U-N11.3" points="60.0,2772.8 2340.0,2772.8" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<polyline id="T-N11.3.1-barra" points="65.0,2974.2 65.0,3177.8" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.3.2-barra" points="65.0,3205.8 65.0,3409.4" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.3.3-barra" points="65.0,3437.4 65.0,3699.8" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="MB3-sep" points="1960.0,3034.3 1960.0,3179.9" fill="none" stroke="#b4b4b4" stroke-width="3.0"/>
+<polyline id="MB3b-sep" points="1960.0,3213.9 1960.0,3298.1" fill="none" stroke="#b4b4b4" stroke-width="3.0"/>
+<polyline id="REGLA-BIF" points="60.0,3949.7 2340.0,3949.7" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<polyline id="T-N11.4.1-barra" points="89.0,4759.6 89.0,4980.5" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.4.2-barra" points="89.0,5008.5 89.0,5260.1" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.4.3-barra" points="89.0,5288.1 89.0,5581.3" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="EJ4-a-barra" points="750.0,5031.8 750.0,5242.9" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.5.1-barra" points="1249.0,4725.0 1249.0,4960.8" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.5.2-barra" points="1249.0,4988.8 1249.0,5148.2" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.5.3-barra" points="1249.0,5176.2 1249.0,5397.1" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="EJ5-a-barra" points="1910.0,5025.4 1910.0,5082.9" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="BIF-U-N11.4" points="1240.0,4137.4 1240.0,4383.9 620.0,4383.9 620.0,4438.9" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="BIF-U-N11.5" points="1240.0,4137.4 1240.0,4383.9 1780.0,4383.9 1780.0,4438.9" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="REGLA-U-N11.6" points="60.0,6062.6 2340.0,6062.6" fill="none" stroke="#b4b4b4" stroke-width="2.0"/>
+<polyline id="T-N11.6.1-barra" points="65.0,6263.9 65.0,6392.6" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.6.2-barra" points="65.0,6420.6 65.0,6549.4" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="T-N11.6.3-barra" points="65.0,6577.4 65.0,6673.4" fill="none" stroke="#b4b4b4" stroke-width="5.0"/>
+<polyline id="MB6-sep" points="1960.0,6350.1 1960.0,6465.0" fill="none" stroke="#b4b4b4" stroke-width="3.0"/>
+<polyline id="GRILLA-f0-1-vacia" points="291.1,6988.2 426.0,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-2-vacia" points="454.0,6988.2 621.4,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-4-vacia" points="920.9,6988.2 1099.1,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-5-vacia" points="1127.1,6988.2 1272.9,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-6-vacia" points="1300.9,6988.2 1468.3,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-7-vacia" points="1496.3,6988.2 1826.6,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f0-9-vacia" points="2180.3,6988.2 2326.0,6988.2" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-1-vacia" points="291.1,7040.3 426.0,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-2-vacia" points="454.0,7040.3 621.4,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-5-vacia" points="1127.1,7040.3 1272.9,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-6-vacia" points="1300.9,7040.3 1468.3,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-7-vacia" points="1496.3,7040.3 1826.6,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f1-9-vacia" points="2180.3,7040.3 2326.0,7040.3" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f2-1-vacia" points="291.1,7205.1 426.0,7205.1" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f2-2-vacia" points="454.0,7205.1 621.4,7205.1" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f2-5-vacia" points="1127.1,7205.1 1272.9,7205.1" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f2-6-vacia" points="1300.9,7205.1 1468.3,7205.1" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f2-9-vacia" points="2180.3,7205.1 2326.0,7205.1" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-1-vacia" points="291.1,7285.4 426.0,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-2-vacia" points="454.0,7285.4 621.4,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-3-vacia" points="649.4,7285.4 892.9,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-4-vacia" points="920.9,7285.4 1099.1,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-6-vacia" points="1300.9,7285.4 1468.3,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f3-9-vacia" points="2180.3,7285.4 2326.0,7285.4" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-1-vacia" points="291.1,7337.6 426.0,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-2-vacia" points="454.0,7337.6 621.4,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-3-vacia" points="649.4,7337.6 892.9,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-4-vacia" points="920.9,7337.6 1099.1,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-5-vacia" points="1127.1,7337.6 1272.9,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-6-vacia" points="1300.9,7337.6 1468.3,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-7-vacia" points="1496.3,7337.6 1826.6,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f4-9-vacia" points="2180.3,7337.6 2326.0,7337.6" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-1-vacia" points="291.1,7389.8 426.0,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-2-vacia" points="454.0,7389.8 621.4,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-3-vacia" points="649.4,7389.8 892.9,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-4-vacia" points="920.9,7389.8 1099.1,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-6-vacia" points="1300.9,7389.8 1468.3,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-7-vacia" points="1496.3,7389.8 1826.6,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="GRILLA-f5-9-vacia" points="2180.3,7389.8 2326.0,7389.8" fill="none" stroke="#b4b4b4" stroke-width="1.5" stroke-dasharray="4,6"/>
+<polyline id="CAD-P1-P2" points="1240.0,1139.8 1240.0,1203.8" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P2-P3" points="1240.0,1391.8 1240.0,1595.8" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P3-P4" points="1240.0,1866.9 1240.0,2107.8" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P4-P5" points="1240.0,2436.6 1240.0,2500.6" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P5-P6" points="1240.0,2744.8 1240.0,2800.8" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P6-P7" points="1240.0,3157.7 1240.0,3221.7" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P7-P8" points="1240.0,3492.8 1240.0,3677.4" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CAD-P8-P9" points="1240.0,3921.7 1240.0,3977.7" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CONV-U-N11.4" points="620.0,5974.6 620.0,6014.6 1240.0,6014.6 1240.0,6090.6" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<polyline id="CONV-U-N11.5" points="1780.0,5974.6 1780.0,6014.6 1240.0,6014.6" fill="none" stroke="#222222" stroke-width="2.0"/>
+<polyline id="CICLO-1-flecha" points="1490.0,1731.3 1512.0,1731.3 1512.0,1017.8 1490.0,1017.8" fill="none" stroke="#222222" stroke-width="2.0" stroke-dasharray="10,6" marker-end="url(#punta)"/>
+<polyline id="CICLO-2-flecha" points="1490.0,3357.2 1548.0,3357.2 1548.0,1045.8 1490.0,1045.8" fill="none" stroke="#222222" stroke-width="2.0" stroke-dasharray="10,6" marker-end="url(#punta)"/>
+<polyline id="BMAD-SK" points="1244.0,4739.0 1230.0,4739.0 1230.0,5190.2 1244.0,5190.2" fill="none" stroke="#222222" stroke-width="2.0" marker-end="url(#punta)"/>
+<text x="60.0" y="82.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Guías de estudio · Activos viales · lámina de la guía 4 · 6 unidades, 17 temas · pizarra</tspan></text>
+<text x="60.0" y="158.2" font-family="DejaVu Sans" font-size="60" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Guía 4 · Agentes, orquestación, skills y memoria</tspan></text>
+<text x="60.0" y="211.0" font-family="DejaVu Sans" font-size="30" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cómo se pasa de un modelo que sólo escribe texto a un asistente que consulta un tramo y anota un bache, y cómo lo arma o lo organiza cada</tspan></text>
+<text x="60.0" y="249.4" font-family="DejaVu Sans" font-size="30" fill="#111111" xml:space="preserve"><tspan font-weight="normal">marco</tspan></text>
+<text x="60.0" y="303.8" font-family="DejaVu Sans" font-size="32" fill="#111111" xml:space="preserve"><tspan font-weight="bold">¿Qué piezas hacen falta para que un asistente consulte un tramo y anote un bache por mí, y dónde pone esas piezas cada</tspan></text>
+<text x="60.0" y="344.7" font-family="DejaVu Sans" font-size="32" fill="#111111" xml:space="preserve"><tspan font-weight="bold">marco?</tspan></text>
+<text x="76.0" y="421.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Dos palabras que no se confunden</tspan></text>
+<text x="76.0" y="454.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Herramienta:</tspan><tspan font-weight="normal"> la función que el modelo pide y el código ejecuta.</tspan></text>
+<text x="76.0" y="487.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agente de código:</tspan><tspan font-weight="normal"> el programa que ejecuta al modelo.</tspan></text>
+<text x="76.0" y="519.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">No es lo mismo: la guía usa cada palabra para una sola cosa.</tspan></text>
+<text x="60.0" y="582.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Marca PPS: «sin fuente en el Plan» en las seis unidades y los 17 temas. La guía va completa.</tspan></text>
+<text x="60.0" y="628.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Antes: C# básico → guía 1, U-N1.0. Python básico (externo) para T-N11.4.1 y T-N11.4.2.</tspan></text>
+<text x="1220.0" y="405.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Ejemplo común: el asistente de inspección de tramos</tspan></text>
+<text x="1220.0" y="440.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Tarea 1 · consultar</tspan></text>
+<text x="1242.0" y="472.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«¿Qué defectos abiertos tiene el tramo T-12?»</tspan></text>
+<text x="1220.0" y="507.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Tarea 2 · registrar</tspan></text>
+<text x="1242.0" y="539.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«Anotá un bache en el km 3,2 del mismo tramo»</tspan></text>
+<text x="1220.0" y="574.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Asistente de consola, sin la aplicación (E1, E2). La verificación: las dos respuestas y el registro</tspan></text>
+<text x="1220.0" y="602.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">guardado.</tspan></text>
+<text x="1220.0" y="636.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO: datos inventados</tspan></text>
+<text x="1220.0" y="682.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Cada paso es un capítulo: a la izquierda, su pregunta y sus temas; en el centro, la caja gris del</tspan></text>
+<text x="1220.0" y="710.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">artefacto que deja; a la derecha, el ejemplo del caso.</tspan></text>
+<text x="1220.0" y="739.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Las flechas del centro bajan de un artefacto al siguiente. «se realimenta» marca un ciclo.</tspan></text>
+<text x="1220.0" y="767.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía n, U-… es una remisión: el tema se explica en esa guía.</tspan></text>
+<text x="1220.0" y="795.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Siglas: E1 consultar un tramo, E2 registrar un bache y E7 del problema a las tareas del equipo</tspan></text>
+<text x="1220.0" y="823.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">(escenarios del temario). B es el método tradicional (guía 3) y C, SDD (guía 5). PPS: la práctica</tspan></text>
+<text x="1220.0" y="851.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">profesional supervisada; «sin fuente en el Plan» quiere decir que su Plan de Trabajo no lo nombra.</tspan></text>
+<text x="60.0" y="959.8" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 1: Modelo, contexto y herramienta</tspan></text>
+<text x="60.0" y="991.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.1</tspan></text>
+<text x="60.0" y="1029.0" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">¿Qué ve el modelo cuando responde, y cómo hace algo más</tspan></text>
+<text x="60.0" y="1063.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">que escribir texto?</tspan></text>
+<text x="82.0" y="1120.1" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Modelo y contexto</tspan></text>
+<text x="385.6" y="1120.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.1.1</tspan></text>
+<text x="82.0" y="1153.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Modelo y contexto: lo que no está en el contexto no existe para el</tspan></text>
+<text x="82.0" y="1184.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">modelo. El modelo interpreta, razona y decide con el texto que tiene</tspan></text>
+<text x="82.0" y="1215.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">en contexto; cada archivo cargado ocupa contexto.</tspan></text>
+<text x="82.0" y="1247.8" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es la memoria: la memoria es una de las fuentes del contexto.</tspan></text>
+<text x="82.0" y="1307.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Herramienta</tspan></text>
+<text x="293.6" y="1307.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.1.2</tspan></text>
+<text x="82.0" y="1341.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Herramienta: el modelo pide, el código ejecuta. Así lee una base o</tspan></text>
+<text x="82.0" y="1371.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">guarda un dato.</tspan></text>
+<text x="82.0" y="1404.6" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es la skill, ni el agente de código.</tspan></text>
+<text x="82.0" y="1459.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N12.8, primera herramienta de sólo lectura · EJ-N11.12, sólo</tspan></text>
+<text x="82.0" y="1487.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">su SALIDA.md, leída como corrida marcada.</tspan></text>
+<text x="92.0" y="1529.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 1, U-N1.0 (C#)</tspan></text>
+<text x="1006.0" y="963.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Lista del contexto</tspan></text>
+<text x="1006.0" y="995.5" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P1 · ¿Qué texto tiene delante el</tspan></text>
+<text x="1006.0" y="1024.9" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">modelo?</tspan></text>
+<text x="1006.0" y="1061.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- qué entró al contexto</tspan></text>
+<text x="1006.0" y="1089.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- qué herramienta pidió el modelo</tspan></text>
+<text x="1006.0" y="1117.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- qué ejecutó el código</tspan></text>
+<text x="1006.0" y="1243.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Firma de una herramienta</tspan></text>
+<text x="1006.0" y="1275.6" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P2 · ¿Cómo hace algo más que</tspan></text>
+<text x="1006.0" y="1305.0" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">escribir?</tspan></text>
+<text x="1006.0" y="1341.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- el modelo pide</tspan></text>
+<text x="1006.0" y="1369.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- el código ejecuta</tspan></text>
+<text x="1580.0" y="947.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso</tspan></text>
+<text x="1580.0" y="982.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">La pregunta entra al contexto:</tspan></text>
+<text x="1602.0" y="1014.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«¿Qué defectos abiertos tiene el tramo T-12?»</tspan></text>
+<text x="1580.0" y="1049.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">El modelo pide la herramienta; el código la ejecuta:</tspan></text>
+<text x="1610.0" y="1089.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">consultar_defectos(tramo = "T-12")</tspan></text>
+<text x="1580.0" y="1131.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="1580.0" y="1187.8" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">Pregunta guía: ¿qué pasa si la herramienta devuelve más</tspan></text>
+<text x="1580.0" y="1218.6" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">datos de los necesarios?</tspan></text>
+<text x="60.0" y="1631.8" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 2: Agente, subagente y</tspan></text>
+<text x="60.0" y="1677.8" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">orquestación</tspan></text>
+<text x="60.0" y="1709.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.2</tspan></text>
+<text x="60.0" y="1747.1" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">¿Quién decide el próximo paso, y cuándo conviene que lo</tspan></text>
+<text x="60.0" y="1781.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">haga otro agente?</tspan></text>
+<text x="82.0" y="1838.2" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agente</tspan></text>
+<text x="208.2" y="1838.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.2.1</tspan></text>
+<text x="82.0" y="1871.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Agente: el modelo dirige el bucle. En el workflow, el camino es fijo</tspan></text>
+<text x="82.0" y="1902.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">en código. Un agente tiene rol, instrucciones, contexto,</tspan></text>
+<text x="82.0" y="1933.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">herramientas, memoria de trabajo y criterio de finalización.</tspan></text>
+<text x="82.0" y="1965.9" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es un asistente que sólo responde texto (escalón 0).</tspan></text>
+<text x="82.0" y="2025.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agente definido y subagente</tspan></text>
+<text x="549.9" y="2025.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.2.2</tspan></text>
+<text x="82.0" y="2059.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Subagente: otro agente, con su propio contexto. El efímero nace con</tspan></text>
+<text x="82.0" y="2089.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">una carta escrita en ese momento y desaparece al terminar; el</tspan></text>
+<text x="82.0" y="2120.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">definido es un archivo markdown con encabezado YAML.</tspan></text>
+<text x="82.0" y="2153.4" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es un rol escrito dentro del mismo prompt, que comparte el</tspan></text>
+<text x="82.0" y="2184.1" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">contexto.</tspan></text>
+<text x="82.0" y="2243.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Orquestación</tspan></text>
+<text x="305.5" y="2243.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.2.3</tspan></text>
+<text x="82.0" y="2277.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Orquestación: quién reparte, en qué orden y quién decide.</tspan></text>
+<text x="82.0" y="2308.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Centralizada o no, secuencial o paralela, jerárquica; la persona</tspan></text>
+<text x="82.0" y="2338.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">puede ser el puente que decide.</tspan></text>
+<text x="82.0" y="2371.5" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">Más agentes no es mejor: EJ-N12.12 mide si hace falta un segundo.</tspan></text>
+<text x="82.0" y="2426.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N12.11, agente con aprobación · EJ-N11.1, un agente definido</tspan></text>
+<text x="82.0" y="2454.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">· EJ-N12.12, uno o varios agentes.</tspan></text>
+<text x="1006.0" y="1635.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Decisión de escalón</tspan></text>
+<text x="1006.0" y="1667.5" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P3 · ¿Quién decide el próximo paso?</tspan></text>
+<text x="1006.0" y="1703.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Escalera de agencia:</tspan></text>
+<text x="1006.0" y="1732.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 0 Llamada única</tspan></text>
+<text x="1006.0" y="1760.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 1 Con herramientas</tspan></text>
+<text x="1006.0" y="1788.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 2 Workflow</tspan></text>
+<text x="1006.0" y="1816.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 3 Agente</tspan></text>
+<text x="1006.0" y="1844.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- + el motivo del escalón</tspan></text>
+<text x="1256.0" y="1896.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">↺ Bucle del agente:</tspan></text>
+<text x="1256.0" y="1925.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">el modelo pide, el</tspan></text>
+<text x="1256.0" y="1953.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">código ejecuta y el</tspan></text>
+<text x="1256.0" y="1981.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">modelo decide el</tspan></text>
+<text x="1256.0" y="2009.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">próximo paso · se</tspan></text>
+<text x="1256.0" y="2037.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">realimenta</tspan></text>
+<text x="1006.0" y="2147.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Ficha de agente</tspan></text>
+<text x="1006.0" y="2179.6" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P4 · ¿Conviene que otro lo haga, con</tspan></text>
+<text x="1006.0" y="2209.0" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">su contexto?</tspan></text>
+<text x="1006.0" y="2245.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- name, description (obligatorios)</tspan></text>
+<text x="1006.0" y="2273.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- tools, model, memory</tspan></text>
+<text x="1033.3" y="2301.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">(opcionales)</tspan></text>
+<text x="1006.0" y="2329.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- cuerpo: rol, instrucciones,</tspan></text>
+<text x="1033.3" y="2358.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">contexto, herramientas, criterio</tspan></text>
+<text x="1033.3" y="2386.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">de finalización</tspan></text>
+<text x="1006.0" y="2414.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- vive en .claude/agents/</tspan></text>
+<text x="1006.0" y="2540.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Esquema de coordinación</tspan></text>
+<text x="1006.0" y="2572.3" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P5 · ¿Quién reparte y quién decide al</tspan></text>
+<text x="1006.0" y="2601.7" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">final?</tspan></text>
+<text x="1006.0" y="2638.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- quién reparte</tspan></text>
+<text x="1006.0" y="2666.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- en qué orden: secuencial o</tspan></text>
+<text x="1033.3" y="2694.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">paralela</tspan></text>
+<text x="1006.0" y="2722.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- quién decide al final</tspan></text>
+<text x="1580.0" y="1619.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso</tspan></text>
+<text x="1580.0" y="1654.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Decisión de escalón para anotar el bache:</tspan></text>
+<text x="1602.0" y="1686.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«Escalón 1, con herramientas: alcanza con que el modelo</tspan></text>
+<text x="1602.0" y="1717.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">pida registrar_defecto. No hace falta un agente ni un</tspan></text>
+<text x="1602.0" y="1748.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">segundo agente.» Lo revisa un compañero.</tspan></text>
+<text x="1580.0" y="1782.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="1580.0" y="1839.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan></text>
+<text x="1580.0" y="1869.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">un agente para lo que</tspan></text>
+<text x="1580.0" y="1900.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">resuelve una función</tspan></text>
+<text x="1975.0" y="1839.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan></text>
+<text x="1975.0" y="1869.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Si alcanza una función, no se</tspan></text>
+<text x="1975.0" y="1900.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">usa un agente.</tspan></text>
+<text x="1580.0" y="1957.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan></text>
+<text x="1580.0" y="1987.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">más agentes, por las dudas</tspan></text>
+<text x="1975.0" y="1957.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan></text>
+<text x="1975.0" y="1987.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">un segundo agente sólo si se</tspan></text>
+<text x="1975.0" y="2018.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">mide que hace falta</tspan></text>
+<text x="1975.0" y="2049.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">(EJ-N12.12)</tspan></text>
+<text x="60.0" y="2836.8" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 3: Skills y memoria</tspan></text>
+<text x="60.0" y="2868.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.3</tspan></text>
+<text x="60.0" y="2906.0" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">¿Cómo se fija una vez lo que el agente tiene que saber hacer y</tspan></text>
+<text x="60.0" y="2940.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">recordar?</tspan></text>
+<text x="82.0" y="2997.2" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Skill</tspan></text>
+<text x="163.1" y="2997.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.3.1</tspan></text>
+<text x="82.0" y="3030.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Skill: instrucciones que el agente lee; no se ejecuta. Una carpeta con</tspan></text>
+<text x="82.0" y="3061.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">un SKILL.md: la descripción está siempre en contexto y el cuerpo</tspan></text>
+<text x="82.0" y="3092.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">entra al usarse. Responde al «cómo».</tspan></text>
+<text x="82.0" y="3124.9" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es una herramienta: no se ejecuta, se lee.</tspan></text>
+<text x="92.0" y="3165.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 3, U-N7.3 (la historia de usuario)</tspan></text>
+<text x="82.0" y="3228.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Memoria</tspan></text>
+<text x="232.6" y="3228.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.3.2</tspan></text>
+<text x="82.0" y="3262.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Memoria: la de la conversación y la del proyecto. La persistente son</tspan></text>
+<text x="82.0" y="3293.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">archivos markdown que el agente escribe y lee; CLAUDE.md se</tspan></text>
+<text x="82.0" y="3323.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">carga en cada sesión y lo escribe la persona.</tspan></text>
+<text x="82.0" y="3356.5" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es la constitución como artefacto de SDD.</tspan></text>
+<text x="92.0" y="3397.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 5, T-N8.2.1 (la constitución)</tspan></text>
+<text x="82.0" y="3460.4" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Elegir el mecanismo</tspan></text>
+<text x="411.4" y="3460.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.3.3</tspan></text>
+<text x="82.0" y="3493.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Elegir el mecanismo: regla en el prompt, memoria, CLAUDE.md,</tspan></text>
+<text x="82.0" y="3524.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">hook, skill, agente definido, servidor MCP o plugin. El agente es el</tspan></text>
+<text x="82.0" y="3555.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">quién, la skill el cómo y el MCP el de dónde. MCP: de dónde vienen</tspan></text>
+<text x="82.0" y="3586.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">las herramientas; el servidor MCP como concepto es de este tema.</tspan></text>
+<text x="82.0" y="3618.8" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es «ponerlo todo en el prompt».</tspan></text>
+<text x="92.0" y="3659.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 6, T-N12.5.2 (caso de uso como</tspan></text>
+<text x="92.0" y="3687.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">herramienta)</tspan></text>
+<text x="82.0" y="3745.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N11.2, una skill escrita · EJ-N11.8, una skill propia del caso ·</tspan></text>
+<text x="82.0" y="3774.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">EJ-N12.13, servidor y cliente MCP.</tspan></text>
+<text x="1006.0" y="2840.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">SKILL.md</tspan></text>
+<text x="1006.0" y="2872.5" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P6 · ¿Cómo escribo una vez un</tspan></text>
+<text x="1006.0" y="2902.0" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">procedimiento?</tspan></text>
+<text x="1006.0" y="2938.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- name: hasta 64; minúsculas,</tspan></text>
+<text x="1033.3" y="2966.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">números y guiones</tspan></text>
+<text x="1006.0" y="2994.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- description: hasta 1024; qué</tspan></text>
+<text x="1033.3" y="3022.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">hace y cuándo usarla</tspan></text>
+<text x="1006.0" y="3051.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- cuerpo: pasos, ejemplos de</tspan></text>
+<text x="1033.3" y="3079.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">entrada y salida, casos borde</tspan></text>
+<text x="1006.0" y="3107.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- scripts/ references/ assets/</tspan></text>
+<text x="1033.3" y="3135.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">(opcionales)</tspan></text>
+<text x="1006.0" y="3261.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">CLAUDE.md</tspan></text>
+<text x="1006.0" y="3293.4" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P7 · ¿Qué recuerda entre sesiones?</tspan></text>
+<text x="1006.0" y="3329.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- qué es el proyecto</tspan></text>
+<text x="1006.0" y="3358.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- cómo se compila y se prueba</tspan></text>
+<text x="1006.0" y="3386.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- convenciones</tspan></text>
+<text x="1006.0" y="3414.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- reglas que valen siempre</tspan></text>
+<text x="1006.0" y="3442.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- qué no hacer</tspan></text>
+<text x="1006.0" y="3470.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- → la constitución (guía 5)</tspan></text>
+<text x="1256.0" y="3522.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">↺ La memoria entra</tspan></text>
+<text x="1256.0" y="3551.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">al contexto de la</tspan></text>
+<text x="1256.0" y="3579.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">sesión siguiente · se</tspan></text>
+<text x="1256.0" y="3607.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">realimenta</tspan></text>
+<text x="1006.0" y="3717.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Decisión de mecanismo</tspan></text>
+<text x="1006.0" y="3749.2" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P8 · ¿Regla, memoria, skill, agente o</tspan></text>
+<text x="1006.0" y="3778.6" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">MCP?</tspan></text>
+<text x="1006.0" y="3815.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- regla en el prompt</tspan></text>
+<text x="1006.0" y="3843.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- memoria · CLAUDE.md · hook</tspan></text>
+<text x="1006.0" y="3871.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- skill · agente definido</tspan></text>
+<text x="1006.0" y="3899.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- servidor MCP · plugin</tspan></text>
+<text x="1580.0" y="2824.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso</tspan></text>
+<text x="1580.0" y="2859.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Una skill para anotar defectos:</tspan></text>
+<text x="1610.0" y="2899.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">name: registrar-defecto</tspan></text>
+<text x="1610.0" y="2927.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">description: Anota un defecto en un tramo. Usala</tspan></text>
+<text x="1610.0" y="2956.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cuando piden registrar un bache.</tspan></text>
+<text x="1580.0" y="2998.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="1580.0" y="3054.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan></text>
+<text x="1580.0" y="3085.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">ponerlo todo en el prompt</tspan></text>
+<text x="1975.0" y="3054.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan></text>
+<text x="1975.0" y="3085.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cada comportamiento en su</tspan></text>
+<text x="1975.0" y="3115.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">mecanismo: agente = quién,</tspan></text>
+<text x="1975.0" y="3146.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">skill = cómo, MCP = de</tspan></text>
+<text x="1975.0" y="3177.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">dónde</tspan></text>
+<text x="1580.0" y="3233.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan></text>
+<text x="1580.0" y="3264.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">una skill para algo que debe</tspan></text>
+<text x="1580.0" y="3295.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">valer siempre</tspan></text>
+<text x="1975.0" y="3233.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan></text>
+<text x="1975.0" y="3264.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">un hook</tspan></text>
+<text x="60.0" y="3999.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Pasos 4 y 5 · la pregunta que abre las dos familias</tspan></text>
+<text x="60.0" y="4043.8" font-family="DejaVu Sans" font-size="32" fill="#111111" xml:space="preserve"><tspan font-weight="bold">¿El agente va a vivir dentro de mi aplicación o</tspan></text>
+<text x="60.0" y="4084.8" font-family="DejaVu Sans" font-size="32" fill="#111111" xml:space="preserve"><tspan font-weight="bold">va a trabajar sobre mi proyecto?</tspan></text>
+<text x="1006.0" y="4017.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Familia elegida</tspan></text>
+<text x="1006.0" y="4049.4" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P9 · ¿Vive en mi aplicación o trabaja</tspan></text>
+<text x="1006.0" y="4078.8" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">sobre mi proyecto?</tspan></text>
+<text x="1006.0" y="4115.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- construir u organizar</tspan></text>
+<text x="1596.0" y="4017.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Cada marco se lee con las mismas seis preguntas,</tspan></text>
+<text x="1596.0" y="4048.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">en orden:</tspan></text>
+<text x="1596.0" y="4081.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">1. Qué es y quién lo mantiene.</tspan></text>
+<text x="1596.0" y="4113.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">2. Qué resuelve y qué no es.</tspan></text>
+<text x="1596.0" y="4146.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">3. Cómo nombra los siete conceptos (modelo y contexto,</tspan></text>
+<text x="1596.0" y="4177.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">herramienta, agente, subagente, orquestación, skill y</tspan></text>
+<text x="1596.0" y="4208.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">memoria).</tspan></text>
+<text x="1596.0" y="4240.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">4. Cómo se instala, con versión fija, fuente oficial y fecha.</tspan></text>
+<text x="1596.0" y="4273.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">5. Su ejemplo.</tspan></text>
+<text x="1596.0" y="4306.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">6. Cuándo conviene y cuándo no.</tspan></text>
+<text x="84.0" y="4498.9" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 4: Frameworks para construir agentes con</tspan></text>
+<text x="84.0" y="4545.0" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">código</tspan></text>
+<text x="84.0" y="4577.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.4</tspan></text>
+<text x="84.0" y="4614.2" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Si el agente va a vivir dentro de mi aplicación, ¿con qué lo armo?</tspan></text>
+<text x="84.0" y="4656.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Construir con código:</tspan><tspan font-weight="normal"> LangChain · OpenAI Agents SDK · Semantic Kernel</tspan></text>
+<text x="84.0" y="4691.3" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">→ Microsoft Agent Framework</tspan></text>
+<text x="84.0" y="4724.9" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">El agente vive dentro de la aplicación.</tspan></text>
+<text x="106.0" y="4782.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">LangChain (con LangGraph)</tspan></text>
+<text x="555.9" y="4782.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.4.1</tspan></text>
+<text x="106.0" y="4816.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Arma el agente combinando piezas</tspan></text>
+<text x="106.0" y="4846.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">intercambiables: modelo, herramientas,</tspan></text>
+<text x="106.0" y="4877.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">memoria. LangGraph orquesta procesos largos</tspan></text>
+<text x="106.0" y="4908.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">y con estado. Python; langchain 1.5.2.</tspan></text>
+<text x="106.0" y="4941.0" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es LangGraph, ni un producto de .NET, ni el</tspan></text>
+<text x="106.0" y="4971.8" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">Agents SDK.</tspan></text>
+<text x="106.0" y="5031.5" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agents SDK</tspan></text>
+<text x="304.3" y="5031.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.4.2</tspan></text>
+<text x="106.0" y="5065.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">El de OpenAI, con pocas piezas: agentes,</tspan></text>
+<text x="106.0" y="5095.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">handoffs (un agente le pasa el trabajo a otro),</tspan></text>
+<text x="106.0" y="5126.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">guardrails, sessions y tracing. Python;</tspan></text>
+<text x="106.0" y="5157.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">openai-agents 0.26.2.</tspan></text>
+<text x="106.0" y="5189.9" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es la API de OpenAI a secas. El Claude Agent</tspan></text>
+<text x="106.0" y="5220.6" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">SDK se menciona al lado: no es un séptimo</tspan></text>
+<text x="106.0" y="5251.4" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">marco.</tspan></text>
+<text x="106.0" y="5311.1" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Semantic Kernel y su sucesor, MAF</tspan></text>
+<text x="106.0" y="5340.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.4.3</tspan></text>
+<text x="106.0" y="5372.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">MAF (Microsoft Agent Framework) es el sucesor</tspan></text>
+<text x="106.0" y="5403.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">directo de Semantic Kernel y de AutoGen: el</tspan></text>
+<text x="106.0" y="5434.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">agente en .NET. SK, sólo si ya está.</tspan></text>
+<text x="106.0" y="5465.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Microsoft.Agents.AI 1.26.0.</tspan></text>
+<text x="106.0" y="5497.7" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">MAF no es Microsoft.Extensions.AI, sobre la que</tspan></text>
+<text x="106.0" y="5528.4" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">se construye.</tspan></text>
+<text x="116.0" y="5569.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 1, U-N1.5 (el caso de uso)</tspan></text>
+<text x="106.0" y="5627.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N11.9, la base común · EJ-N11.10 a</tspan></text>
+<text x="106.0" y="5655.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">11.12, un marco cada uno · EJ-N12.14, sólo para</tspan></text>
+<text x="106.0" y="5683.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">quien migra de SK.</tspan></text>
+<text x="760.0" y="4795.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Familia: construir</tspan></text>
+<text x="760.0" y="4832.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- en cada marco, dónde se</tspan></text>
+<text x="787.3" y="4860.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">definen el agente, las</tspan></text>
+<text x="787.3" y="4888.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">herramientas y la memoria</tspan></text>
+<text x="744.0" y="4958.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso</tspan></text>
+<text x="744.0" y="4993.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">El mismo asistente en los tres</tspan></text>
+<text x="744.0" y="5021.7" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">marcos:</tspan></text>
+<text x="766.0" y="5053.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«Cada marco registra</tspan></text>
+<text x="766.0" y="5084.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">consultar_defectos y</tspan></text>
+<text x="766.0" y="5115.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">registrar_defecto como</tspan></text>
+<text x="766.0" y="5146.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">herramientas del agente. En</tspan></text>
+<text x="766.0" y="5176.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">MAF, la herramienta llama al</tspan></text>
+<text x="766.0" y="5207.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">caso de uso de la guía 1</tspan></text>
+<text x="766.0" y="5238.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">(T-N11.4.3).»</tspan></text>
+<text x="744.0" y="5272.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="760.0" y="5343.0" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Ejemplos/04-Agentes/</tspan></text>
+<text x="760.0" y="5379.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 00-Comun/ (enunciado y</tspan></text>
+<text x="787.3" y="5407.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">verificación)</tspan></text>
+<text x="760.0" y="5436.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 01-LangChain/</tspan></text>
+<text x="760.0" y="5464.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 02-Agents-SDK/</tspan></text>
+<text x="760.0" y="5492.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 03-Agent-Framework/ (C#)</tspan></text>
+<text x="744.0" y="5562.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan><tspan font-weight="normal"> una suscripción como</tspan></text>
+<text x="744.0" y="5593.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">motor de la aplicación</tspan></text>
+<text x="744.0" y="5628.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan><tspan font-weight="normal"> servidor Ollama local o</tspan></text>
+<text x="744.0" y="5658.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">clave de API</tspan></text>
+<text x="744.0" y="5711.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejecutar o leer: quien no ejecuta lee</tspan></text>
+<text x="744.0" y="5739.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">la SALIDA.md.</tspan></text>
+<text x="754.0" y="5795.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ Entorno, U-N6.2 (contenedores)</tspan></text>
+<text x="754.0" y="5839.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 6, T-N12.3.5 (montar el</tspan></text>
+<text x="754.0" y="5868.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">servidor Ollama local)</tspan></text>
+<text x="754.0" y="5912.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 6, T-N12.3.4 (tres</tspan></text>
+<text x="754.0" y="5940.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">proveedores)</tspan></text>
+<text x="1244.0" y="4498.9" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 5: Marcos para organizar agentes de</tspan></text>
+<text x="1244.0" y="4545.0" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">desarrollo</tspan></text>
+<text x="1244.0" y="4577.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.5</tspan></text>
+<text x="1244.0" y="4614.2" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Si el agente va a trabajar sobre mi proyecto, ¿cómo lo organizo?</tspan></text>
+<text x="1244.0" y="4656.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Organizar agentes de desarrollo:</tspan><tspan font-weight="normal"> BMAD Method · Agent OS · Agent Skills</tspan></text>
+<text x="1244.0" y="4690.3" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">El agente trabaja sobre el proyecto.</tspan></text>
+<text x="1266.0" y="4748.0" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">BMAD Method</tspan></text>
+<text x="1501.8" y="4748.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.5.1</tspan></text>
+<text x="1266.0" y="4781.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Reparte el desarrollo entre roles de agentes,</tspan></text>
+<text x="1266.0" y="4812.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">como un equipo: roles y flujos que un agente</tspan></text>
+<text x="1266.0" y="4843.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">de código carga. bmad-method 7.2.1.</tspan></text>
+<text x="1266.0" y="4875.8" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es un agente de código.</tspan></text>
+<text x="1266.0" y="4908.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">↓ BMAD 7 se instala como skills (T-N11.5.3)</tspan></text>
+<text x="1276.0" y="4948.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 3, N7 (los roles de Scrum)</tspan></text>
+<text x="1266.0" y="5011.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agent OS</tspan></text>
+<text x="1426.7" y="5011.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.5.2</tspan></text>
+<text x="1266.0" y="5045.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Descubre y documenta los estándares de</tspan></text>
+<text x="1266.0" y="5076.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">código que el proyecto ya sigue, para que cada</tspan></text>
+<text x="1266.0" y="5106.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">spec nueva salga alineada con ellos. v3.0.0.</tspan></text>
+<text x="1266.0" y="5139.5" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es la constitución de SDD ni CLAUDE.md.</tspan></text>
+<text x="1266.0" y="5199.2" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Agent Skills (estándar)</tspan></text>
+<text x="1641.5" y="5199.2" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.5.3</tspan></text>
+<text x="1266.0" y="5232.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Una especificación abierta: una skill es una</tspan></text>
+<text x="1266.0" y="5263.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">carpeta con, al menos, un SKILL.md.</tspan></text>
+<text x="1266.0" y="5294.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Empaqueta una capacidad para que la usen</tspan></text>
+<text x="1266.0" y="5325.0" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">distintos agentes de código. Versión: SIN</tspan></text>
+<text x="1266.0" y="5355.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">VERIFICAR.</tspan></text>
+<text x="1266.0" y="5388.4" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es una función ejecutable.</tspan></text>
+<text x="1266.0" y="5443.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N11.13 a 11.15, un marco cada uno ·</tspan></text>
+<text x="1266.0" y="5471.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">EJ-N11.8, contrastado con la especificación.</tspan></text>
+<text x="1920.0" y="4761.0" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Familia: organizar</tspan></text>
+<text x="1920.0" y="4797.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- los archivos que deja</tspan></text>
+<text x="1947.3" y="4825.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cada marco, y la pieza</tspan></text>
+<text x="1947.3" y="4854.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">del ciclo SDD que ocupa</tspan></text>
+<text x="1947.3" y="4882.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cada uno</tspan></text>
+<text x="1904.0" y="4952.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso</tspan></text>
+<text x="1904.0" y="4987.1" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Un agente de código construye el</tspan></text>
+<text x="1904.0" y="5015.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">mismo asistente (E7).</tspan></text>
+<text x="1926.0" y="5047.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">«Con Agent Skills, cada tarea</tspan></text>
+<text x="1926.0" y="5078.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">es una skill que el agente lee.»</tspan></text>
+<text x="1904.0" y="5112.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Agent Skills deja:</tspan></text>
+<text x="1934.0" y="5153.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">consultar/SKILL.md</tspan></text>
+<text x="1934.0" y="5181.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">registrar/SKILL.md</tspan></text>
+<text x="1904.0" y="5223.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="1920.0" y="5293.5" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Ejemplos/04-Agentes/</tspan></text>
+<text x="1920.0" y="5330.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 04-BMAD/</tspan></text>
+<text x="1920.0" y="5358.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 05-Agent-OS/</tspan></text>
+<text x="1920.0" y="5386.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- 06-Agent-Skills/</tspan></text>
+<text x="1920.0" y="5414.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- consultar/ registrar/</tspan></text>
+<text x="1914.0" y="5486.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">→ guía 5, U-N8.1 (el ciclo SDD;</tspan></text>
+<text x="1914.0" y="5515.0" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">recomendada)</tspan></text>
+<text x="60.0" y="6126.6" font-family="DejaVu Sans" font-size="36" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Paso 6: El ejemplo común y el contraste</tspan></text>
+<text x="60.0" y="6158.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">U-N11.6</tspan></text>
+<text x="60.0" y="6195.8" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Con el mismo enunciado, ¿dónde pone cada marco cada</tspan></text>
+<text x="60.0" y="6230.4" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="normal">pieza?</tspan></text>
+<text x="82.0" y="6286.9" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">El enunciado común</tspan></text>
+<text x="410.1" y="6286.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.6.1</tspan></text>
+<text x="82.0" y="6320.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Las dos tareas del asistente de inspección, con datos inventados. La</tspan></text>
+<text x="82.0" y="6351.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">verificación son las dos respuestas y el registro guardado.</tspan></text>
+<text x="82.0" y="6383.9" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">Ningún dato real del organismo.</tspan></text>
+<text x="82.0" y="6443.6" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">La tabla de contraste</tspan></text>
+<text x="430.4" y="6443.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.6.2</tspan></text>
+<text x="82.0" y="6477.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Una fila por marco, con las mismas columnas. Se completa una fila</tspan></text>
+<text x="82.0" y="6507.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">para un marco que no se estudió.</tspan></text>
+<text x="82.0" y="6540.6" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">No es elegir por popularidad.</tspan></text>
+<text x="82.0" y="6600.4" font-family="DejaVu Sans" font-size="27" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Herramienta frente a skill en el mismo caso</tspan></text>
+<text x="781.5" y="6600.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">T-N11.6.3</tspan></text>
+<text x="82.0" y="6633.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Registrar es una función que el agente llama en la familia de</tspan></text>
+<text x="82.0" y="6664.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">construir, e instrucciones que el agente lee en Agent Skills.</tspan></text>
+<text x="82.0" y="6719.4" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Ejemplos: EJ-N11.9, el enunciado · EJ-N11.16, Comparacion.md · EJ-N11.10</tspan></text>
+<text x="82.0" y="6747.5" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">a 11.12 frente a EJ-N11.15.</tspan></text>
+<text x="1006.0" y="6130.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Comparacion.md</tspan></text>
+<text x="1006.0" y="6162.3" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">P10 · Mismo enunciado, ¿dónde pone</tspan></text>
+<text x="1006.0" y="6191.7" font-family="DejaVu Sans" font-size="23" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cada pieza cada marco?</tspan></text>
+<text x="1006.0" y="6228.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">- una fila por marco: la grilla de</tspan></text>
+<text x="1033.3" y="6256.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">abajo</tspan></text>
+<text x="1580.0" y="6114.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">En el caso: registrar el bache</tspan></text>
+<text x="1580.0" y="6149.3" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Construir:</tspan></text>
+<text x="1610.0" y="6189.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">registrar_defecto("T-12", 3.2, "bache")</tspan></text>
+<text x="1580.0" y="6231.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Agent Skills:</tspan></text>
+<text x="1610.0" y="6271.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">registrar/SKILL.md, que el agente lee</tspan></text>
+<text x="1580.0" y="6313.9" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="bold">ILUSTRATIVO</tspan></text>
+<text x="1580.0" y="6370.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Malo:</tspan></text>
+<text x="1580.0" y="6400.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">elegir el marco por</tspan></text>
+<text x="1580.0" y="6431.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">popularidad</tspan></text>
+<text x="1975.0" y="6370.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Bueno:</tspan></text>
+<text x="1975.0" y="6400.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">elegir por su fila: dónde pone</tspan></text>
+<text x="1975.0" y="6431.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">cada pieza y cuándo</tspan></text>
+<text x="1975.0" y="6462.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="normal">conviene</tspan></text>
+<text x="1580.0" y="6519.0" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">Cierre: ¿qué columna de Comparacion.md queda vacía en</tspan></text>
+<text x="1580.0" y="6549.7" font-family="DejaVu Sans" font-size="24" fill="#4a4a4a" font-style="italic" xml:space="preserve"><tspan font-weight="normal">cada marco, y por qué?</tspan></text>
+<text x="60.0" y="6817.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">Comparacion.md: una fila por marco · agente · herramienta · orquestación · memoria · skill · archivos que deja · se apoya en · versión · cuándo conviene</tspan></text>
+<text x="70.0" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">marco</tspan></text>
+<text x="287.1" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">agente</tspan></text>
+<text x="450.0" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">herramienta</tspan></text>
+<text x="645.4" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">orquestación</tspan></text>
+<text x="916.9" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">memoria</tspan></text>
+<text x="1123.1" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">skill</tspan></text>
+<text x="1296.9" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">archivos</tspan></text>
+<text x="1296.9" y="6903.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">que deja</tspan></text>
+<text x="1492.3" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">se apoya en</tspan></text>
+<text x="1850.6" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">versión</tspan></text>
+<text x="2176.3" y="6872.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">cuándo</tspan></text>
+<text x="2176.3" y="6903.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">conviene</tspan></text>
+<text x="70.0" y="6953.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">LangChain</tspan></text>
+<text x="645.4" y="6953.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">LangGraph</tspan></text>
+<text x="1850.6" y="6953.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">langchain 1.5.2,</tspan></text>
+<text x="1850.6" y="6982.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">langgraph 1.2.25</tspan></text>
+<text x="70.0" y="7034.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Agents SDK</tspan></text>
+<text x="645.4" y="7034.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">handoffs</tspan></text>
+<text x="916.9" y="7034.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Sessions</tspan></text>
+<text x="1850.6" y="7034.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">openai-agents 0.26.2</tspan></text>
+<text x="70.0" y="7086.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">MAF</tspan></text>
+<text x="645.4" y="7086.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">sequential,</tspan></text>
+<text x="645.4" y="7114.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">concurrent,</tspan></text>
+<text x="645.4" y="7142.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">handoff,</tspan></text>
+<text x="645.4" y="7170.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">group-chat,</tspan></text>
+<text x="645.4" y="7199.0" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Magentic</tspan></text>
+<text x="916.9" y="7086.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">AgentSession</tspan></text>
+<text x="1492.3" y="7086.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Microsoft.Extensions.AI</tspan></text>
+<text x="1850.6" y="7086.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Microsoft.Agents.AI</tspan></text>
+<text x="1850.6" y="7114.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">1.26.0</tspan></text>
+<text x="70.0" y="7251.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">BMAD Method</tspan></text>
+<text x="1123.1" y="7251.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">SKILL.md</tspan></text>
+<text x="1492.3" y="7251.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Agent Skills (el CLI</tspan></text>
+<text x="1492.3" y="7279.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">skills)</tspan></text>
+<text x="1850.6" y="7251.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">bmad-method 7.2.1</tspan></text>
+<text x="70.0" y="7331.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Agent OS</tspan></text>
+<text x="1850.6" y="7331.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">v3.0.0</tspan></text>
+<text x="70.0" y="7383.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">Agent Skills</tspan></text>
+<text x="1123.1" y="7383.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">SKILL.md</tspan></text>
+<text x="1850.6" y="7383.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve"><tspan font-weight="normal">SIN VERIFICAR</tspan></text>
+<text x="60.0" y="7435.8" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">Filas blancas: construir · grises: organizar · las celdas llenas son las que ya fija el temario; las punteadas se completan en el capítulo 6 · sin columna para modelo y contexto, subagente ni MCP.</tspan></text>
+<text x="84.0" y="7539.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">→ Guía 5: memoria, skills y subagentes en SDD</tspan></text>
+<text x="826.3" y="7539.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve"><tspan font-weight="bold">→ Guía 6: la IA dentro de la aplicación</tspan></text>
+<text x="1973.7" y="7614.6" font-family="DejaVu Sans" font-size="22" fill="#4a4a4a" xml:space="preserve"><tspan font-weight="normal">LG-04 2.0 · pizarra · 2026-12-08</tspan></text>
+</svg>

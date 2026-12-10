@@ -1,0 +1,2551 @@
+{
+ "id": "LG-01",
+ "version": "2.1",
+ "forma": "pizarra",
+ "fuentes": {
+  "molde": "../LC-00-Conjunto/insumos/mapa-simple-referencia.png"
+ },
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 40,
+  "fondo": "#FFFFFF"
+ },
+ "columnas": {
+  "izq": [
+   40,
+   880
+  ],
+  "centro": [
+   920,
+   1480
+  ],
+  "carriles": [
+   900,
+   1510,
+   1540
+  ],
+  "der": [
+   1590,
+   2360
+  ]
+ },
+ "tipos": {
+  "suprarrotulo": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 24,
+   "color": "#555555"
+  },
+  "titulo": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 52,
+   "color": "#111111"
+  },
+  "arco": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 30,
+   "color": "#111111"
+  },
+  "pregunta_guia": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 30,
+   "color": "#111111"
+  },
+  "banda": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 36,
+   "color": "#111111"
+  },
+  "banda_sub": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 24,
+   "color": "#555555"
+  },
+  "seccion": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 28,
+   "color": "#333333"
+  },
+  "paso": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 29,
+   "color": "#111111"
+  },
+  "paso_id": {
+   "fam": "mono",
+   "peso": "n",
+   "px": 22,
+   "color": "#555555"
+  },
+  "pregunta": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 24,
+   "color": "#111111"
+  },
+  "capa": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#555555"
+  },
+  "tema_id": {
+   "fam": "mono",
+   "peso": "n",
+   "px": 22,
+   "color": "#555555"
+  },
+  "tema_titulo": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 24,
+   "color": "#111111"
+  },
+  "tema_linea": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#222222"
+  },
+  "art_titulo": {
+   "fam": "mono",
+   "peso": "b",
+   "px": 22,
+   "color": "#111111"
+  },
+  "art_linea": {
+   "fam": "mono",
+   "peso": "n",
+   "px": 22,
+   "color": "#111111"
+  },
+  "ejemplo": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 24,
+   "color": "#111111"
+  },
+  "marca": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#555555"
+  },
+  "rotulo_der": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 22,
+   "color": "#111111"
+  },
+  "texto_der": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#222222"
+  },
+  "remision": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#333333"
+  },
+  "vuelta": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 22,
+   "color": "#111111"
+  },
+  "vuelta_txt": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#333333"
+  },
+  "capa_nombre": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 24,
+   "color": "#111111"
+  },
+  "capa_rotulo": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#222222"
+  },
+  "pie": {
+   "fam": "sans",
+   "peso": "n",
+   "px": 22,
+   "color": "#333333"
+  },
+  "pie_b": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 22,
+   "color": "#111111"
+  }
+ },
+ "colores": {
+  "caja": "#EEEEEE",
+  "borde": "#9E9E9E",
+  "linea": "#333333",
+  "barra": "#BDBDBD",
+  "regla": "#9E9E9E"
+ },
+ "cabecera": {
+  "suprarrotulo": "Guías de estudio · Activos viales",
+  "titulo": "Guía 1 · Arquitectura .NET Clean",
+  "arco": "cómo se pasa del alta de un tramo escrita en el esquema que ya conocés (pantalla, servicio y acceso a datos) a una aplicación .NET 10 en capas Clean, con su base, su API y su panel, sabiendo en qué capa va cada pieza y por qué.",
+  "pregunta": "¿Dónde va cada pieza del alta de un tramo, y quién puede depender de quién?",
+  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 123 temas · 3 partes",
+  "como_leer": [
+   "De arriba abajo, un paso por capítulo, en el orden de lectura de la guía.",
+   "A la izquierda, el paso, su pregunta y todos sus temas (id en chico).",
+   "Al centro, la caja gris: el artefacto que deja el paso (EJ = ejemplo).",
+   "A la derecha, un ejemplo del caso vial, notas, malo y bueno, ramas y remisiones.",
+   "ILUSTRATIVO = el ejemplo no sale de una fuente. «→ guía n» = se estudia allá.",
+   "«Hilo n» = una de las nueve preguntas del recorrido (0 a 8), en el paso de su artefacto. Cada capa del stack dice sus pasos."
+  ]
+ },
+ "estratos": {
+  "titulo": "El stack en estratos: ninguna dependencia sale del núcleo",
+  "externas": [
+   {
+    "id": "E16",
+    "nombre": "Panel",
+    "rotulo": "Blazor Interactive Server para el panel",
+    "pasos": "pasos 27 a 29 y 34 a 40 · hilo 8",
+    "hacia": [
+     "E21"
+    ]
+   },
+   {
+    "id": "E15",
+    "nombre": "WebAPI",
+    "rotulo": "Web API REST con OpenAPI",
+    "pasos": "pasos 25, 26 y 29 a 32 · hilo 7",
+    "hacia": [
+     "E13",
+     "E21",
+     "E14"
+    ],
+    "hacia_rotulo": {
+     "E14": "arranque"
+    }
+   },
+   {
+    "id": "E14",
+    "nombre": "Infrastructure",
+    "rotulo": "EF Core · PostgreSQL con PostGIS",
+    "pasos": "pasos 14 a 22 y 24 · hilo 6",
+    "hacia": [
+     "E13"
+    ]
+   }
+  ],
+  "app": {
+   "id": "E13",
+   "nombre": "Application",
+   "rotulo": "lo que quiere hacer el usuario",
+   "pasos": "pasos 6, 9 y 32 · hilo 4"
+  },
+  "dom": {
+   "id": "E12",
+   "nombre": "Domain",
+   "rotulo": "lo que es verdad del tramo",
+   "pasos": "pasos 6 y 8 · hilo 3"
+  },
+  "pie": "Las dependencias apuntan hacia adentro · todo sobre .NET 10 y C#",
+  "banquina_izq": "Contenedores, Git y CI: complemento de Entorno",
+  "banquina_der": "Mapa: bundle JS con Leaflet; sigue en el complemento de Mapas",
+  "nota": "Las historias llegan dadas del caso: se aprenden a producir en la guía 3",
+  "contracts": {
+   "id": "E21",
+   "nombre": "Contracts",
+   "rotulo": "pedidos y respuestas de la API, sin lógica",
+   "pasos": "pasos 11 y 25"
+  }
+ },
+ "bandas": [
+  {
+   "id": "B1",
+   "titulo": "Parte 1 · Clean y el arranque",
+   "sub": "N1 · 13 pasos · 11 unidades · 38 temas",
+   "pasos": [
+    {
+     "n": 1,
+     "u": "U-N1.0",
+     "nombre": "El C# que el proyecto exige",
+     "preg": "¿Qué C# tengo que leer y escribir para seguir la guía?",
+     "capa": "ninguna: es el lenguaje",
+     "art": {
+      "t": "Material de C#",
+      "ej": "sin id · A CONSTRUIR",
+      "l": [
+       "POO y genéricos",
+       "LINQ",
+       "async / await",
+       "records"
+      ]
+     },
+     "ejemplo": {
+      "t": "Un record con el código y el largo del tramo, y un LINQ que filtra los tramos de una ruta.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N1.0.1",
+       "Inventario",
+       "El C# que usan U-N1.1 a U-N1.5: POO, genéricos, LINQ, async/await y records."
+      ],
+      [
+       "T-N1.0.2",
+       "Material",
+       "A CONSTRUIR: la bibliografía de arquitectura no enseña C# desde cero."
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "u": "U-N1.9",
+     "parte_de": "apertura",
+     "nombre": "Del esquema vista, servicio y DAL a Clean (apertura)",
+     "preg": "¿Qué duele del esquema que ya conozco (pantalla, servicio y DAL, la capa de acceso a datos) cuando la página guarda un tramo?",
+     "capa": "el esquema clásico, antes de Clean",
+     "art": {
+      "t": "EJ-N1.17 alta clásica",
+      "ej": "A CONSTRUIR · se lee y se anota",
+      "l": [
+       "Pages/",
+       "Services/",
+       "Data/",
+       "Models/  ← la clase de la tabla",
+       "           de punta a punta",
+       "EJ-N1.19 · existente:",
+       "mezclado compila,",
+       "separado falla"
+      ]
+     },
+     "ejemplo": {
+      "t": "Agrego una columna a la tabla de tramos y aparece sola en la pantalla del alta, sin que nadie lo haya decidido.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "El esquema clásico",
+       "items": [
+        "No es un error en sí: con una aplicación y pocas reglas es una arquitectura legítima",
+        "Los problemas llegan con su señal"
+       ]
+      }
+     ],
+     "ramas": {
+      "t": "Las cuatro problemáticas",
+      "h": [
+       [
+        "P1",
+        "la lógica depende de la base"
+       ],
+       [
+        "P2",
+        "probar la regla exige base"
+       ],
+       [
+        "P3",
+        "la tabla llega a la pantalla"
+       ],
+       [
+        "P4",
+        "la regla queda repartida"
+       ]
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.9.1",
+       "El esquema conocido y su modelo de persistencia",
+       "Página → servicio → acceso a datos, con la clase de Models/ que mapea el ORM · no es un error en sí."
+      ],
+      [
+       "T-N1.9.2",
+       "Las cuatro problemáticas",
+       "P1 a P4, cada una con su señal · no son problemas de siempre; la escalera es de T-N1.7.1."
+      ]
+     ],
+     "rem": [
+      "→ guía 2, T-N5.1.4"
+     ],
+     "hilo": "0 · ¿Qué duele del esquema que ya conozco? → el alta clásica anotada (EJ-N1.17)"
+    },
+    {
+     "n": 3,
+     "u": "U-N1.1",
+     "nombre": "Solución, proyecto, referencia y paquete",
+     "preg": "¿Qué le permite a un proyecto usar los tipos de otro, y con qué versión compila el equipo?",
+     "capa": "la solución y sus proyectos",
+     "art": {
+      "t": "EJ-N1.1 solución y proyectos",
+      "ej": "existente · el del piloto",
+      "l": [
+       "solución con dos proyectos",
+       "referencia de proyecto",
+       "el using solo no alcanza",
+       "global.json: .NET 10"
+      ]
+     },
+     "ejemplo": {
+      "t": "Escribo using con el espacio de nombres de Domain y no compila hasta que agrego la referencia al proyecto.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N1.1.1",
+       "Versión de la plataforma",
+       ".NET 10 LTS, con soporte hasta el 14-11-2028, fijada en global.json · no es «la última»."
+      ],
+      [
+       "T-N1.1.2",
+       "Solución, proyecto, referencia",
+       "La referencia es una flecha con dirección · no es el using."
+      ],
+      [
+       "T-N1.1.3",
+       "El C# de la arquitectura",
+       "Interfaces, record y constructores privados."
+      ]
+     ]
+    },
+    {
+     "n": 4,
+     "u": "U-N1.10",
+     "parte_de": "núcleo",
+     "nombre": "El arranque: el host, Program.cs y el contenedor de servicios (núcleo)",
+     "preg": "¿Quién arma la aplicación antes del primer pedido, y cómo le pido un objeto que nunca construyo?",
+     "capa": "el arranque (Program.cs)",
+     "art": {
+      "t": "EJ-N1.21 arranque",
+      "ej": "A CONSTRUIR · 3 versiones",
+      "l": [
+       "1. a mano, sin contenedor",
+       "2. con registros sueltos",
+       "3. por capa → paso 7",
+       "la misma salida en las tres",
+       "EJ-N1.2 · EJ-N1.3 existentes"
+      ]
+     },
+     "ejemplo": {
+      "t": "El controlador recibe el caso de uso del alta por su constructor, y en todo el proyecto no hay un solo new de esa clase.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "El host",
+       "items": [
+        "No es el servidor web: lo arranca como un servicio más",
+        "Program.cs corre una vez, al arrancar; no corre en cada pedido"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N1.10.1",
+       "El host y WebApplication.CreateBuilder",
+       "El host encapsula los recursos de la aplicación y arranca el servidor · no es el servidor web."
+      ],
+      [
+       "T-N1.10.2",
+       "Las dos mitades de Program.cs",
+       "Antes de Build(), los servicios; después, el pipeline, donde el orden importa."
+      ],
+      [
+       "T-N1.10.3",
+       "Registrar",
+       "Por tipo o por instancia; TryAdd y servicios con clave · no es crear el objeto: lo crea el contenedor."
+      ],
+      [
+       "T-N1.10.5",
+       "Resolver",
+       "Por constructor, con @inject o por parámetro; nunca GetService como localizador · no es salir a buscarla."
+      ],
+      [
+       "T-N1.10.6",
+       "Configuración y opciones",
+       "appsettings.json y appsettings.{Environment}.json · no es el lugar de los secretos (paso 31)."
+      ],
+      [
+       "T-N1.10.8",
+       "Si ya viste la inyección en Spring",
+       "Un solo contraste: el bean de Spring frente al servicio registrado · no es «lo mismo con otro nombre»."
+      ]
+     ],
+     "hilo": "2 · ¿Quién arma la aplicación antes del primer pedido? → el arranque en sus versiones (EJ-N1.21)"
+    },
+    {
+     "n": 5,
+     "u": "U-N1.2",
+     "nombre": "Regla de dependencia y Clean",
+     "preg": "¿Hacia dónde pueden apuntar las referencias sin que el negocio dependa de la base?",
+     "capa": "todas: la regla las ordena",
+     "art": {
+      "t": "EJ-N1.11 esqueleto",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "WebAPI   ─► Application",
+       "Panel    ─► Application",
+       "Infra    ─► Application",
+       "Application ─► Domain",
+       "Domain: sin referencias",
+       "EJ-N1.10 · sólo lectura"
+      ]
+     },
+     "ejemplo": {
+      "t": "¿Qué flecha agregarías para que Domain guarde un tramo, y por qué no se puede?",
+      "fuente": "guía de N1 en el temario"
+     },
+     "mb": {
+      "malo": [
+       "Domain → Infrastructure:",
+       "el negocio depende de la base"
+      ],
+      "bueno": [
+       "Infrastructure → Application → Domain:",
+       "las flechas apuntan hacia adentro"
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.2.1",
+       "Regla de dependencia",
+       "Las dependencias apuntan sólo hacia adentro · no es una ubicación en disco."
+      ],
+      [
+       "T-N1.2.2",
+       "El «estándar de Microsoft»",
+       "La regla es de Microsoft; partir Domain y Application es una adaptación."
+      ],
+      [
+       "T-N1.2.3",
+       "Clean, Hexagonal, Onion",
+       "Sinónimos en la bibliografía, como Ports-and-Adapters · no es N-Layer."
+      ],
+      [
+       "T-N1.2.4",
+       "Qué se gana y qué se paga",
+       "El balance de la regla; comparte la pregunta de T-N1.2.1."
+      ]
+     ],
+     "hilo": "1 · ¿Hacia dónde apuntan las flechas? → el mapa de referencias (EJ-N1.11)"
+    },
+    {
+     "n": 6,
+     "u": "U-N1.3",
+     "nombre": "Inversión e inyección",
+     "preg": "¿Cómo guarda el dominio un tramo si no puede nombrar la base, y cuánto vive lo que entrega el contenedor?",
+     "capa": "Application y Domain",
+     "art": {
+      "t": "EJ-N1.14 ciclos de vida",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "interfaz en el centro",
+       "implementación afuera",
+       "un registro por ciclo de vida",
+       "la dependencia cautiva,",
+       "  provocada y leída"
+      ]
+     },
+     "ejemplo": {
+      "t": "El alta pide un repositorio de tramos por su interfaz; nunca sabe que detrás hay EF Core y PostgreSQL.",
+      "ilus": true
+     },
+     "ramas": {
+      "t": "Ciclos de vida",
+      "h": [
+       [
+        "Singleton",
+        "uno para toda la aplicación"
+       ],
+       [
+        "Scoped",
+        "uno por pedido; el DbContext va acá"
+       ],
+       [
+        "Transient",
+        "uno nuevo cada vez que se pide"
+       ]
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.3.1",
+       "Inversión frente a inyección",
+       "Dos conceptos: la inversión decide dónde se declara la interfaz."
+      ],
+      [
+       "T-N1.3.2",
+       "Composition root",
+       "Un solo lugar cerca del arranque · no es permiso para llamar a Infrastructure desde la UI."
+      ],
+      [
+       "T-N1.3.3",
+       "Ciclos de vida",
+       "Singleton, Scoped y Transient; la dependencia cautiva."
+      ]
+     ]
+    },
+    {
+     "n": 7,
+     "u": "U-N1.10",
+     "parte_de": "cierre",
+     "nombre": "El arranque: el host, Program.cs y el contenedor de servicios (cierre)",
+     "preg": "¿Dónde registra cada proyecto lo suyo, y cómo me entero antes de producción de un ciclo de vida equivocado?",
+     "capa": "cada proyecto con su Add…",
+     "art": {
+      "t": "EJ-N1.22 errores",
+      "ej": "A CONSTRUIR · de arranque",
+      "l": [
+       "1. servicio sin registrar",
+       "2. Scoped dentro de Singleton",
+       "3. autorización antes de",
+       "   autenticación → paso 30",
+       "EJ-N1.21 · versión por capa",
+       "EJ-N1.7 · existente"
+      ]
+     },
+     "ejemplo": {
+      "t": "Program.cs sólo dice AddApplication() y AddInfrastructure(...): cada proyecto registra lo suyo.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "un Scoped inyectado en un Singleton:",
+       "la dependencia cautiva"
+      ],
+      "bueno": [
+       "cada servicio con su ciclo de vida,",
+       "validado al arrancar en desarrollo"
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.10.4",
+       "Registrar por interfaz y organizar por capa",
+       "Cada proyecto expone su Add… · no es esconder Infrastructure: Program.cs sigue nombrándolo."
+      ],
+      [
+       "T-N1.10.7",
+       "Diagnóstico",
+       "En desarrollo el proveedor valida los ámbitos; con CreateBuilder, SIN VERIFICAR · no es un error de compilación."
+      ]
+     ]
+    },
+    {
+     "n": 8,
+     "u": "U-N1.4",
+     "nombre": "Domain: lo que es verdad del tramo",
+     "preg": "¿Qué es verdad de un tramo en cualquier pantalla y por cualquier vía?",
+     "capa": "Domain",
+     "art": {
+      "t": "EJ-N1.12 Tramo",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "class Tramo",
+       "  constructor privado",
+       "  regla del diccionario v1",
+       "  excepción o resultado",
+       "EJ-N1.4 · existente"
+      ]
+     },
+     "ejemplo": {
+      "t": "Un tramo no puede quedar sin superficie, se cargue por el panel o por la API.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Qué regla vive en la base",
+       "items": [
+        "QGIS escribe directo en la tabla",
+        "Por eso el código no es invariante del tramo: puede haber «tramo incompleto»"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N1.4.1",
+       "Entity, Value Object, regla, invariante",
+       "DDD táctico · no es la fila de la tabla."
+      ],
+      [
+       "T-N1.4.2",
+       "Una regla del dominio vial",
+       "Sale del diccionario v1, que llega dado del caso."
+      ],
+      [
+       "T-N1.4.3",
+       "Qué regla vive en la base",
+       "QGIS escribe directo: el código no es invariante del tramo («tramo incompleto»)."
+      ],
+      [
+       "T-N1.4.4",
+       "Excepción o resultado",
+       "Cómo avisa el dominio que la regla no se cumplió; la variante de fábrica es opcional."
+      ]
+     ],
+     "hilo": "3 · ¿Qué es verdad del tramo, se guarde como se guarde? → la entidad Tramo (EJ-N1.12)"
+    },
+    {
+     "n": 9,
+     "u": "U-N1.5",
+     "nombre": "Application: caso de uso y prueba",
+     "preg": "¿Qué quiere hacer el usuario de carga, y cómo pruebo la regla sin base?",
+     "capa": "Application",
+     "art": {
+      "t": "EJ-N1.13 AltaDeTramo",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "command + handler",
+       "repositorio = puerto",
+       "prueba con repositorio falso:",
+       "  sin base ni pantalla",
+       "EJ-N1.16 · la misma porción",
+       "  en B y en C"
+      ]
+     },
+     "ejemplo": {
+      "t": "Como usuario de carga, quiero dar de alta un tramo con su superficie.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Caso de uso",
+       "items": [
+        "No es CQRS ni MediatR",
+        "Su prueba corre sin base y no es de integración"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N1.5.1",
+       "Caso de uso, command, query, handler",
+       "Lo que quiere hacer el usuario, en una clase · no es CQRS ni MediatR."
+      ],
+      [
+       "T-N1.5.2",
+       "Repositorio como puerto",
+       "La salvedad de Martin (2017) va como decisión, no como regla."
+      ],
+      [
+       "T-N1.5.3",
+       "Probar la regla sin base",
+       "Repositorio falso en el proyecto de pruebas · no es integración."
+      ],
+      [
+       "T-N1.5.4",
+       "Caso de uso con dos entidades",
+       "RegistrarPedido como modelo del bacheo sobre un tramo."
+      ]
+     ],
+     "rem": [
+      "→ guía 2, U-N5.2",
+      "→ guía 3, U-N7.3"
+     ],
+     "hilo": "4 · ¿Qué quiere hacer el usuario? → el caso de uso con su prueba sin base (EJ-N1.13)"
+    },
+    {
+     "n": 10,
+     "u": "U-N1.9",
+     "parte_de": "cierre",
+     "nombre": "Del esquema vista, servicio y DAL a Clean (cierre)",
+     "preg": "¿En qué capa va cada clase del alta, y qué pregunta la ubicó?",
+     "capa": "todas: cada clase a su capa",
+     "art": {
+      "t": "EJ-N1.18 documento",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "historia → clase → capa",
+       "  → pregunta",
+       "servicio.Add → Handler",
+       "Models/ → Entity,",
+       "  sólo si tiene reglas",
+       "DbContext → Repository,",
+       "  sólo si hace falta"
+      ]
+     },
+     "ejemplo": {
+      "t": "¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?",
+      "fuente": "la consulta literal del pedido"
+     },
+     "ramas": {
+      "t": "Las preguntas que ubican cada pieza",
+      "h": [
+       [
+        "Application",
+        "¿Qué quiere hacer el usuario? Caso de uso"
+       ],
+       [
+        "Domain",
+        "¿Qué regla vale siempre? Entity"
+       ],
+       [
+        "Infrastructure",
+        "¿Con qué se guarda? Repositorio"
+       ],
+       [
+        "WebAPI",
+        "¿Qué se le promete a la API? Request y Response"
+       ],
+       [
+        "Panel",
+        "¿Qué muestra la pantalla? ViewModel"
+       ],
+       [
+        "Infrastructure",
+        "¿Qué forma tiene la tabla? Fluent API"
+       ]
+      ]
+     },
+     "mb": {
+      "malo": [
+       "mover archivos a carpetas:",
+       "«una carpeta no restringe nada»"
+      ],
+      "bueno": [
+       "un caso de uso por intención",
+       "de la historia"
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.9.3",
+       "Las preguntas que ubican cada pieza",
+       "Cada clase responde una pregunta y cambia por un motivo · no es una clase por capa y concepto siempre."
+      ],
+      [
+       "T-N1.9.4",
+       "Del backlog a las clases: el alta del tramo en los dos esquemas",
+       "La capa de aplicación es donde vive lo que el usuario quiere hacer · no es mover archivos a carpetas."
+      ]
+     ],
+     "rem": [
+      "→ guía 3, U-N7.4",
+      "→ guía 2, U-N5.2"
+     ]
+    },
+    {
+     "n": 11,
+     "u": "U-N1.6",
+     "nombre": "Estructura física",
+     "preg": "¿Qué impide, al compilar, que alguien agregue una referencia prohibida?",
+     "capa": "un proyecto por capa",
+     "art": {
+      "t": "EJ-N1.6 · EJ-N1.8 carpetas por capa",
+      "ej": "existente · contraste",
+      "l": [
+       "src/",
+       "  Domain/",
+       "  Application/",
+       "  Infrastructure/",
+       "  WebAPI/",
+       "  Contracts/",
+       "tests/ prueba de arquitectura"
+      ]
+     },
+     "ejemplo": {
+      "t": "La WebAPI usa la entidad del tramo sin referenciar Domain: le llega por transitividad.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "carpetas en un solo proyecto:",
+       "no impiden nada"
+      ],
+      "bueno": [
+       "un proyecto por capa:",
+       "la referencia prohibida no compila"
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.6.1",
+       "Árbol y referencias permitidas",
+       "El árbol de proyectos y la transitividad de las referencias."
+      ],
+      [
+       "T-N1.6.2",
+       "Carpetas frente a proyectos",
+       "Sólo las referencias entre proyectos hacen cumplir la regla · la prueba de arquitectura ve la que se agrega."
+      ],
+      [
+       "T-N1.6.3",
+       "Contracts y cliente remoto",
+       "Tipos compartidos con un cliente .NET · no es el documento OpenAPI."
+      ]
+     ],
+     "rem": [
+      "→ guía 2, T-N5.7.3",
+      "→ Entorno, U-N6.5"
+     ]
+    },
+    {
+     "n": 12,
+     "u": "U-N1.7",
+     "nombre": "Escalera, ADR y dependencias",
+     "preg": "¿Cuánta estructura necesita el problema, dónde queda la decisión y puedo sumar este paquete?",
+     "capa": "la decisión, por escrito",
+     "art": {
+      "t": "EJ-N1.15 ADR de capas",
+      "ej": "A CONSTRUIR · Plantilla-ADR.md",
+      "l": [
+       "decisión propia",
+       "contexto",
+       "alternativas",
+       "  (y la descartada)",
+       "consecuencias",
+       "EJ-N1.9 · existente"
+      ]
+     },
+     "ejemplo": {
+      "t": "¿El panel usa Application en el mismo proceso o consume la API?",
+      "fuente": "caso para el ADR, T-N1.7.2"
+     },
+     "notas": [
+      {
+       "t": "MediatR y AutoMapper",
+       "items": [
+        "MediatR desde 13.0.0 y AutoMapper desde 15.0.0: licencia RPL-1.5 o comercial",
+        "La licencia comunitaria no está disponible para agencias de gobierno"
+       ]
+      }
+     ],
+     "mb": {
+      "malo": [
+       "sumar «el más descargado»"
+      ],
+      "bueno": [
+       "ficha del paquete: versión,",
+       "licencia y vulnerabilidades"
+      ]
+     },
+     "temas": [
+      [
+       "T-N1.7.1",
+       "Escalera de opciones",
+       "Se sube un escalón cuando aparece la señal · no es sobreingeniería."
+      ],
+      [
+       "T-N1.7.2",
+       "ADR",
+       "Decisión propia, contexto, alternativas y consecuencias."
+      ],
+      [
+       "T-N1.7.3",
+       "Evaluar un paquete NuGet",
+       "Versión, licencia y vulnerabilidades · no es «el más descargado»."
+      ]
+     ],
+     "hilo": "5 · ¿Cómo decido y dejo constancia? → el ADR (EJ-N1.15)"
+    },
+    {
+     "n": 13,
+     "u": "U-N1.8",
+     "nombre": "Estilos que no hacen falta todavía",
+     "preg": "¿Qué estilos voy a oír nombrar y por qué todavía no los necesito?",
+     "capa": "ninguna: se reconocen",
+     "art": {
+      "t": "Tabla de reconocimiento",
+      "ej": "sin ejemplo",
+      "l": [
+       "Vertical Slice",
+       "Modular Monolith",
+       "CQRS",
+       "microservicios",
+       "Event-Driven",
+       "DDD estratégico"
+      ]
+     },
+     "ejemplo": {
+      "t": "Si alguien propone microservicios para el alta de tramos, ¿qué señal tendría que aparecer primero?",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Unidad sin temas",
+       "items": [
+        "Se reconocen; no se construyen",
+        "Unidad opcional: se sube la escalera del paso 12 cuando aparece la señal"
+       ]
+      }
+     ],
+     "temas": []
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "titulo": "Parte 2 · Persistencia con EF Core",
+   "sub": "N2 · 11 pasos · 9 unidades · 30 temas · tres secciones",
+   "pasos": [
+    {
+     "n": 14,
+     "u": "U-N2.1",
+     "seccion": "Sección 1 · EF Core",
+     "nombre": "Modelo relacional, mapeo, confirmación, repositorio y consulta",
+     "preg": "¿Cómo llega el diccionario a tablas y una entidad que no sabe de tablas a ser una fila?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.7 esquema",
+      "ej": "A CONSTRUIR · 1.ª parte",
+      "l": [
+       "zona ─< ruta ─< tramo",
+       "configuración por entidad",
+       "HasIndex(codigo)",
+       "  .IsUnique()",
+       "sin base → paso 19",
+       "EJ-N2.1 · existente"
+      ]
+     },
+     "ejemplo": {
+      "t": "El código del tramo no se repite: la base lo rechaza sola, aunque el panel no lo valide.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N2.1.4",
+       "Del diccionario al esquema (va primero)",
+       "Tablas, claves, restricciones e índices únicos · no es escribir el diccionario."
+      ],
+      [
+       "T-N2.1.1",
+       "Mapeo desde afuera",
+       "La entidad no se entera · no es un modelo de persistencia aparte."
+      ],
+      [
+       "T-N2.1.2",
+       "Repositorio como adaptador",
+       "Cambiar el almacenamiento sin tocar Domain · no decide reglas."
+      ]
+     ]
+    },
+    {
+     "n": 15,
+     "u": "U-N2.7",
+     "parte_de": "apertura",
+     "nombre": "EF Core: el DbContext, el seguimiento, las relaciones, la herencia y la consulta (apertura)",
+     "preg": "Dentro de U-N2.1: ¿cuánto vive el objeto que sabe qué cambié, y cómo sabe qué UPDATE escribir?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.14 estados",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "Detached",
+       "Added",
+       "Unchanged",
+       "Modified",
+       "Deleted"
+      ]
+     },
+     "ejemplo": {
+      "t": "Cambio sólo la superficie del tramo y EF escribe un UPDATE de esa propiedad.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "El DbContext",
+       "items": [
+        "Es una unidad de trabajo corta",
+        "No es una conexión abierta ni vive toda la aplicación",
+        "Dentro de un Singleton queda cautivo"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N2.7.1",
+       "El DbContext y su vida",
+       "Una unidad de trabajo corta · no es una conexión abierta ni un objeto para toda la aplicación."
+      ],
+      [
+       "T-N2.7.2",
+       "Seguimiento de cambios",
+       "El contexto registra qué entregó y qué le pasó, en cinco estados · no es la confirmación."
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "u": "U-N2.1",
+     "parte_de": "continuación",
+     "nombre": "Modelo relacional, mapeo, confirmación, repositorio y consulta (continuación)",
+     "preg": "¿Cuándo pasa a la base lo que cambié, y cómo leo sin preparar escrituras?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.2 · EJ-N2.3 confirmar y consultar",
+      "ej": "existentes · y EJ-N2.7",
+      "l": [
+       "SaveChangesAsync()",
+       "  confirma una vez",
+       "Rutas de una zona",
+       "  .AsNoTracking()",
+       "  (salida → paso 19)"
+      ]
+     },
+     "ejemplo": {
+      "t": "Leo las rutas de una zona para un listado: nada queda preparado para escribirse.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N2.1.3",
+       "Confirmación y unidad de trabajo",
+       "SaveChangesAsync confirma · el repositorio prepara pero no confirma."
+      ],
+      [
+       "T-N2.1.5",
+       "Consulta de sólo lectura",
+       "AsNoTracking() · no es la consulta con seguimiento ni el endpoint."
+      ]
+     ]
+    },
+    {
+     "n": 17,
+     "u": "U-N2.2",
+     "nombre": "PostgreSQL con PostGIS desde .NET",
+     "preg": "¿Qué cambio para que el mismo modelo viva en PostgreSQL con PostGIS, y con qué cuenta escribe cada vía?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.10 geometría",
+      "ej": "A CONSTRUIR · EJ-N2.6",
+      "l": [
+       "Npgsql.EntityFrameworkCore",
+       "  .PostgreSQL 10.0.3",
+       "UseNetTopologySuite()",
+       "la línea del tramo",
+       "cuentas: App · Técnico",
+       "  · Consulta"
+      ]
+     },
+     "ejemplo": {
+      "t": "La cuenta App no toca la geometría ni la estructura de las tablas.",
+      "fuente": "T-N2.2.2 del temario"
+     },
+     "temas": [
+      [
+       "T-N2.2.1",
+       "Proveedor de PostgreSQL",
+       "Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3 · no es PostGIS."
+      ],
+      [
+       "T-N2.2.2",
+       "Cuentas de base por vía",
+       "Cada vía escribe con su cuenta · no es la autorización de la aplicación."
+      ],
+      [
+       "T-N2.2.3",
+       "Geometría persistida",
+       "NetTopologySuite y UseNetTopologySuite · no es el SRC (complemento de Mapas)."
+      ]
+     ],
+     "rem": [
+      "→ Entorno, U-N6.1 a U-N6.3",
+      "→ Mapas, N9 (SRC)",
+      "→ guía 2, U-N5.4"
+     ]
+    },
+    {
+     "n": 18,
+     "u": "U-N2.7",
+     "parte_de": "cierre",
+     "nombre": "EF Core: el DbContext, el seguimiento, las relaciones, la herencia y la consulta (cierre)",
+     "preg": "¿Cómo mapeo la relación tramo–bacheos, guardo seis tipos con un patrón común y traigo un tramo con sus bacheos?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.14 · EJ-N2.15 relaciones y anexo",
+      "ej": "A CONSTRUIR · relaciones, anexo",
+      "l": [
+       "Tramo 1 ─< * Bacheo",
+       "navegaciones en los dos",
+       "  sentidos",
+       "Include(bacheos)",
+       "o Select → DTO"
+      ]
+     },
+     "ejemplo": {
+      "t": "Los elementos “cuelgan del tramo”.",
+      "fuente": "Plan de Trabajo, en T-N2.7.3"
+     },
+     "ramas": {
+      "t": "Herencia: TPH, TPT y TPC",
+      "h": [
+       [
+        "TPH",
+        "una tabla y una columna discriminadora; la de omisión"
+       ],
+       [
+        "TPT",
+        "una tabla por tipo, unida por clave foránea"
+       ],
+       [
+        "TPC",
+        "una tabla por tipo concreto, con todas sus columnas"
+       ]
+      ]
+     },
+     "mb": {
+      "malo": [
+       "pasar la entidad",
+       "a la pantalla"
+      ],
+      "bueno": [
+       "un Select que arma el DTO:",
+       "«imposibilita el error de",
+       "devolver la entidad»"
+      ]
+     },
+     "temas": [
+      [
+       "T-N2.7.3",
+       "Relaciones",
+       "Clave primaria y foránea frente a referencias entre objetos · no es una regla del dominio."
+      ],
+      [
+       "T-N2.7.4",
+       "Herencia: TPH, TPT y TPC",
+       "Tres estrategias; TPT y TPC en detalle, opcional · el Plan pide un patrón común, no herencia."
+      ],
+      [
+       "T-N2.7.5",
+       "Consulta con relaciones y proyección",
+       "Include o un Select al DTO · no es la consulta de sólo lectura."
+      ]
+     ]
+    },
+    {
+     "n": 19,
+     "u": "U-N2.3",
+     "seccion": "Sección 2 · Herramientas y prácticas",
+     "nombre": "Evolución versionada del esquema",
+     "preg": "¿Cómo se entera la base de que cambié el modelo, sin crearla desde el modelo?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.8 · EJ-N2.13 migración aditiva",
+      "ej": "A CONSTRUIR · y EJ-N2.7, 2.ª",
+      "l": [
+       "dotnet ef migrations add",
+       "  AgregarSuperficie",
+       "Migrations/",
+       "  la migración",
+       "  la instantánea",
+       "historial en la base"
+      ]
+     },
+     "ejemplo": {
+      "t": "Agrego la superficie al tramo: nace la migración, la leo y recién entonces la aplico.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "EnsureCreated, o migrar al",
+       "arrancar: ya no se migra"
+      ],
+      "bueno": [
+       "leer la migración antes de",
+       "aplicarla; script idempotente"
+      ]
+     },
+     "temas": [
+      [
+       "T-N2.3.1",
+       "Migración, instantánea, actualización local",
+       "Leer antes de aplicar · no es crear desde el modelo."
+      ],
+      [
+       "T-N2.3.2",
+       "Historial, script idempotente y bundle",
+       "Qué le falta aplicar a la base · no es la versión de la base."
+      ],
+      [
+       "T-N2.3.3",
+       "Lo que no se hace",
+       "EnsureCreated impide migrar; no se migra al arrancar."
+      ],
+      [
+       "T-N2.3.4",
+       "La base que dice su versión",
+       "Un número de esquema que el programa comprueba al arrancar."
+      ]
+     ],
+     "hilo": "6 · ¿Cómo se vuelve fila y cómo cambia la tabla sin perder la cuenta? → la migración (EJ-N2.7, EJ-N2.8)"
+    },
+    {
+     "n": 20,
+     "u": "U-N2.8",
+     "nombre": "Herramientas de EF Core: la CLI dotnet ef, el scaffold y el registro del SQL",
+     "preg": "¿Qué programa genera la migración, cómo leo una base ajena y qué SQL mandó EF?",
+     "capa": "Infrastructure (diseño)",
+     "art": {
+      "t": "EJ-N2.16 CLI, scaffold y registro",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "dotnet ef, herramienta",
+       "  local y versionada",
+       "EntityFrameworkCore.Design",
+       "dbcontext scaffold",
+       "LogTo(...)"
+      ]
+     },
+     "ejemplo": {
+      "t": "QGIS agregó una columna: con el scaffold veo qué tiene hoy la base.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Los datos en el registro",
+       "items": [
+        "Por omisión, EF no muestra los valores en los mensajes",
+        "EnableSensitiveDataLogging, sólo en desarrollo"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N2.8.1",
+       "La CLI dotnet ef",
+       "Crea y aplica migraciones; local, con su versión en el repositorio · no es lo que aplica en producción."
+      ],
+      [
+       "T-N2.8.2",
+       "El scaffold",
+       "Lee una base que otro cambió, como QGIS · no es el camino del proyecto."
+      ],
+      [
+       "T-N2.8.3",
+       "El registro del SQL",
+       "LogTo y el registro de .NET · no es la auditoría de fecha y autor."
+      ]
+     ]
+    },
+    {
+     "n": 21,
+     "u": "U-N2.4",
+     "nombre": "Catálogo y semilla repetible",
+     "preg": "¿Con qué arranca una base nueva, siempre igual, y quién impide un valor fuera del catálogo?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.9 catálogo y semilla",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "migración con datos:",
+       "  catálogo v1 del bacheo",
+       "  con código estable",
+       "  una ruta con tramos",
+       "  (sintéticos)"
+      ]
+     },
+     "ejemplo": {
+      "t": "El tipo de bacheo sólo toma los valores del catálogo v1; cualquier otro, la base lo rechaza.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N2.4.1",
+       "Semilla dentro de la migración",
+       "Operaciones de datos en la migración · no es UseSeeding ni datos de prueba."
+      ],
+      [
+       "T-N2.4.2",
+       "Catálogo cerrado con código estable",
+       "Los valores admitidos y su código · no es el catálogo definitivo."
+      ],
+      [
+       "T-N2.4.3",
+       "Datos iniciales de la red",
+       "Al menos una ruta con tramos; en la guía, sintéticos."
+      ]
+     ]
+    },
+    {
+     "n": 22,
+     "u": "U-N2.5",
+     "nombre": "Trazabilidad y baja lógica",
+     "preg": "¿Quién cambió este tramo y cuándo, y cómo retiro un activo sin perder que existió?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.11 fecha, autor y baja",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "fecha de cambio",
+       "autor del cambio",
+       "baja lógica",
+       "HasQueryFilter(activos)",
+       "prueba de autor por vía"
+      ]
+     },
+     "ejemplo": {
+      "t": "El tramo dado de baja no aparece en el listado, pero sigue en la base.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Baja lógica",
+       "items": [
+        "No es el borrado ni un historial de valores",
+        "QGIS queda fuera del filtro"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N2.5.1",
+       "Fecha y autor",
+       "Por panel, API o QGIS, sin suplantación · no es historial de valores."
+      ],
+      [
+       "T-N2.5.2",
+       "Baja lógica",
+       "HasQueryFilter · no es el borrado; QGIS queda fuera del filtro."
+      ]
+     ]
+    },
+    {
+     "n": 23,
+     "u": "U-N2.6",
+     "nombre": "Respaldo y restauración",
+     "preg": "¿Cómo vuelvo a tener la base de ayer, con sus permisos?",
+     "capa": "la base",
+     "art": {
+      "t": "EJ-N2.12 · EJ-N2.I volcado y restauración",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "volcado lógico",
+       "contenedor limpio",
+       "  las cuentas, antes",
+       "restauración",
+       "migrar, sembrar, levantar"
+      ]
+     },
+     "ejemplo": {
+      "t": "Hoy se rompió la base: levanto un contenedor limpio, creo las cuentas y cargo el volcado de ayer.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N2.6.1",
+       "Volcado lógico",
+       "La copia de la base, para volver a ayer · no es una migración."
+      ],
+      [
+       "T-N2.6.2",
+       "Restauración",
+       "Las cuentas deben existir antes · no es el volcado."
+      ]
+     ],
+     "rem": [
+      "→ Entorno, U-N6.2"
+     ]
+    },
+    {
+     "n": 24,
+     "u": "U-N2.9",
+     "seccion": "Sección 3 · Contraste",
+     "nombre": "Contraste: un DAO tradicional que propaga la transacción, frente a la unidad de trabajo de EF Core",
+     "preg": "¿Dónde vive la garantía de que el alta queda entera: en el contexto, en el servicio o en la base?",
+     "capa": "Infrastructure",
+     "art": {
+      "t": "EJ-N2.17 DAO frente a unidad de trabajo",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "la misma alta de dos tablas:",
+       "  DAO sobre Npgsql que",
+       "  recibe la transacción",
+       "  frente a EF Core",
+       "falla la 2.ª escritura:",
+       "  ¿qué queda en la base?"
+      ]
+     },
+     "ejemplo": {
+      "t": "Guardo el bacheo y falla el cambio de estado del tramo: ¿queda el bacheo solo?",
+      "fuente": "pregunta de T-N2.9.2"
+     },
+     "ramas": {
+      "t": "Tres lugares para la atomicidad",
+      "h": [
+       [
+        "El contexto",
+        "la unidad de trabajo junta y confirma una vez"
+       ],
+       [
+        "El servicio",
+        "el DAO recibe la transacción que se propaga"
+       ],
+       [
+        "La base",
+        "un procedimiento valida y escribe (ILUSTRATIVO)"
+       ]
+      ]
+     },
+     "notas": [
+      {
+       "t": "El contraste",
+       "items": [
+        "No es una recomendación: la guía enseña EF Core",
+        "Unidad opcional",
+        "El DAO no es el repositorio de Clean, aunque puede implementarlo"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N2.9.1",
+       "El DAO tradicional",
+       "Una clase por tabla, con el SQL a mano · no es el repositorio de Clean, aunque puede implementarlo."
+      ],
+      [
+       "T-N2.9.2",
+       "La transacción propagada",
+       "Cada método recibe la misma conexión y transacción · no es la unidad de trabajo."
+      ],
+      [
+       "T-N2.9.3",
+       "Tres lugares para la atomicidad",
+       "El contexto, el servicio o la base · no es una recomendación: la guía enseña EF Core."
+      ]
+     ]
+    }
+   ],
+   "cierre": {
+    "t": "Cierre de la parte 2 · Anexo-Mapeos-EF-Core.md",
+    "items": [
+     "Tabla de consulta rápida, 13 filas",
+     "No enseña: cada fila remite a su tema dueño",
+     "Cada fila compilada en EJ-N2.15",
+     "La nombran T-N2.7.3, T-N2.7.4 y T-N3.1.5"
+    ]
+   }
+  },
+  {
+   "id": "B3",
+   "titulo": "Parte 3 · Las dos puertas: la API y el panel",
+   "sub": "N3 y N4 · 17 pasos · 17 unidades · 55 temas",
+   "pasos": [
+    {
+     "n": 25,
+     "u": "U-N3.1",
+     "nombre": "La API como adaptador de entrada",
+     "preg": "¿Cómo usa otro programa un caso de uso sin pasar por la pantalla, y qué campos publica?",
+     "capa": "WebAPI",
+     "art": {
+      "t": "EJ-N3.3 · EJ-N3.16 endpoints y DTO",
+      "ej": "A CONSTRUIR · y EJ-N1.20",
+      "l": [
+       "controlador de tramos",
+       "  POST → 201",
+       "  400 → ProblemDetails",
+       "Request → command",
+       "Response ← lectura",
+       "Program.cs comentado"
+      ]
+     },
+     "ejemplo": {
+      "t": "Otro programa da de alta un tramo con un código repetido y recibe un 400 que dice qué campo falló.",
+      "ilus": true
+     },
+     "ramas": {
+      "t": "Dos formas de endpoint",
+      "h": [
+       [
+        "Controladores",
+        "la forma de esta guía, por decisión del proyecto"
+       ],
+       [
+        "Minimal APIs",
+        "lo que Microsoft recomienda para proyectos nuevos"
+       ]
+      ]
+     },
+     "mb": {
+      "malo": [
+       "devolver la entidad:",
+       "la tabla llega al cliente"
+      ],
+      "bueno": [
+       "un Response propio, mapeado",
+       "a mano o proyectado"
+      ]
+     },
+     "temas": [
+      [
+       "T-N3.1.1",
+       "HTTP y REST",
+       "Verbos, códigos y recurso: una definición práctica para empezar."
+      ],
+      [
+       "T-N3.1.2",
+       "Endpoint con controladores",
+       "Deriva de ControllerBase; traduce y llama al caso de uso · no es una decisión de capas."
+      ],
+      [
+       "T-N3.1.3",
+       "Validación, códigos y ProblemDetails",
+       "Qué dice la API cuando no pudo hacer lo pedido · no es una excepción sin capturar."
+      ],
+      [
+       "T-N3.1.4",
+       "Minimal APIs: lo que Microsoft recomienda para proyectos nuevos",
+       "El mismo endpoint en la otra forma · no es «la forma vieja» ni un error."
+      ],
+      [
+       "T-N3.1.5",
+       "DTO y su mapeo",
+       "Request y Response en la WebAPI y Contracts · no es el modelo de persistencia ni el command."
+      ]
+     ],
+     "rem": [
+      "→ guía 2, U-N5.3"
+     ]
+    },
+    {
+     "n": 26,
+     "u": "U-N3.2",
+     "nombre": "El contrato: OpenAPI",
+     "preg": "¿Cómo sabe quien llama qué operaciones hay, sin leer el código?",
+     "capa": "WebAPI",
+     "art": {
+      "t": "EJ-N3.6 contrato",
+      "ej": "A CONSTRUIR · EJ-N3.4 y 3.5",
+      "l": [
+       "AddOpenApi()",
+       "MapOpenApi()",
+       "el documento OpenAPI",
+       "operaciones y esquemas",
+       "seguridad: Bearer"
+      ]
+     },
+     "ejemplo": {
+      "t": "En Scalar pego el token y pruebo el alta de un tramo sin escribir un cliente.",
+      "ilus": true
+     },
+     "ramas": {
+      "t": "El contrato en B y en C",
+      "h": [
+       [
+        "B · tradicional",
+        "el contrato sale del código (guía 3)"
+       ],
+       [
+        "C · con SDD",
+        "la spec lo contiene antes (guía 5)"
+       ]
+      ]
+     },
+     "temas": [
+      [
+       "T-N3.2.1",
+       "OpenAPI nativo de .NET 10",
+       "AddOpenApi y MapOpenApi · no es Swagger UI ni Scalar."
+      ],
+      [
+       "T-N3.2.2",
+       "Seguridad declarada",
+       "Qué pide credencial y qué es público a propósito."
+      ],
+      [
+       "T-N3.2.3",
+       "El contrato en B y en C",
+       "En B sale del código; en C, la spec lo contiene antes."
+      ],
+      [
+       "T-N3.2.4",
+       "Esquema Bearer en Scalar",
+       "Un transformer y la prueba con token."
+      ]
+     ],
+     "rem": [
+      "→ guía 5, T-N8.2.1",
+      "→ guía 5, U-N8.1"
+     ],
+     "hilo": "7 · ¿Qué publica la API y quién puede llamarla? → el contrato y la matriz nivel × operación (EJ-N3.6, EJ-N3.11)"
+    },
+    {
+     "n": 27,
+     "u": "U-N4.1",
+     "nombre": "Página Interactive Server",
+     "preg": "¿Dónde corre el C# de la pantalla y qué la mantiene conectada?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.1 · 4.2 · 4.4 página y reconexión",
+      "ej": "existentes",
+      "l": [
+       "modo Interactive Server",
+       "circuito:",
+       "  navegador ⇄ servidor",
+       "aviso de reconexión"
+      ]
+     },
+     "ejemplo": {
+      "t": "Se corta la señal y aparece el aviso de reconexión: la pantalla no anda sin conexión.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Interactive Server",
+       "items": [
+        "No es WebAssembly y no anda sin conexión",
+        "Sin señal: el paso 41"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N4.1.1",
+       "Modo de render y circuito",
+       "Conexión en tiempo real llamada circuito · no es WebAssembly ni anda sin conexión."
+      ],
+      [
+       "T-N4.1.2",
+       "Componentes Razor",
+       "Parámetros, eventos y binding · no es la página: sin @page no hay ruta."
+      ]
+     ]
+    },
+    {
+     "n": 28,
+     "u": "U-N4.9",
+     "nombre": "El cascarón del panel con el sistema de diseño V2: barra superior, menú lateral y patrón de página",
+     "preg": "¿Qué queda a la vista en todas las pantallas y cómo se llega a cada sección?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.19 cascarón",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "barra superior:",
+       "  marca · menú · usuario",
+       "  · tema",
+       "menú lateral, 2 niveles",
+       "página en 4 zonas:",
+       "  miga · cabecera ·",
+       "  rótulo · contenido"
+      ]
+     },
+     "ejemplo": {
+      "t": "Entro al alta y el ítem Tramos queda marcado en el menú; la miga dice dónde estoy.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "La miga y el menú",
+       "items": [
+        "La miga dice DÓNDE ESTÁS; el menú dice adónde ir",
+        "El menú abre por clic y por foco, nunca sólo por hover"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N4.9.1",
+       "Barra superior, menú horizontal, menú de usuario y tema",
+       "Franja fija; el menú abre por clic y por foco · no es prefers-color-scheme."
+      ],
+      [
+       "T-N4.9.2",
+       "Menú lateral: niveles, ítem activo y cajón",
+       "Anclado desde 992 px y cajón debajo; el activo sale de la ruta · no es la miga."
+      ],
+      [
+       "T-N4.9.3",
+       "Patrón de página",
+       "Miga, cabecera, rótulo y contenido; «una pantalla nueva no escribe CSS» · no es el layout."
+      ]
+     ],
+     "rem": [
+      "→ guía 6, U-N12.9"
+     ]
+    },
+    {
+     "n": 29,
+     "u": "U-N3.3",
+     "nombre": "Autenticación",
+     "preg": "¿Cómo sabe el servidor quién llama, y cómo ingresa la persona al panel?",
+     "capa": "WebAPI y Panel",
+     "art": {
+      "t": "EJ-N3.9 ingreso",
+      "ej": "A CONSTRUIR · EJ-N3.7 · 3.8",
+      "l": [
+       "401 ¿Quién eres?",
+       "403 ¿Qué puedes hacer?",
+       "panel: cookie",
+       "API: Bearer + JWT"
+      ]
+     },
+     "ejemplo": {
+      "t": "Una persona ingresa al panel con su usuario; otro programa llama a la API con un token.",
+      "ilus": true
+     },
+     "ramas": {
+      "t": "Dos credenciales",
+      "h": [
+       [
+        "Cookie",
+        "la del panel"
+       ],
+       [
+        "Token Bearer",
+        "la de la API: JWT con claims y vencimiento"
+       ]
+      ]
+     },
+     "notas": [
+      {
+       "t": "Un JWT",
+       "items": [
+        "Un JWT no se revoca solo",
+        "El JWT de la API no tiene fuente en el Plan"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N3.3.1",
+       "Autenticación frente a autorización",
+       "«¿Quién eres?» y «¿Qué puedes hacer?»: 401 y 403."
+      ],
+      [
+       "T-N3.3.2",
+       "Cookie y token Bearer",
+       "Cookie del panel; JWT con claims y vencimiento · un JWT no se revoca solo."
+      ],
+      [
+       "T-N3.3.3",
+       "Sistema de identidad de la plataforma",
+       "Lo pide el Plan; que sea ASP.NET Core Identity está SIN VERIFICAR."
+      ]
+     ]
+    },
+    {
+     "n": 30,
+     "u": "U-N3.4",
+     "nombre": "Autorización por niveles",
+     "preg": "¿Puede esta identidad hacer esta operación, aunque nadie haya marcado el endpoint?",
+     "capa": "WebAPI",
+     "art": {
+      "t": "EJ-N3.11 políticas",
+      "ej": "A CONSTRUIR · y EJ-N3.12",
+      "l": [
+       "matriz nivel × operación",
+       "         leer  alta  modif.",
+       "nivel 1   sí    no    no",
+       "nivel 2   sí    sí    sí",
+       "política de respaldo",
+       "prueba negativa: 403"
+      ]
+     },
+     "ejemplo": {
+      "t": "Nivel 1: “Solo lectura”. Nivel 2: “Alta y modificación”.",
+      "fuente": "los niveles del Plan, en T-N3.4.3"
+     },
+     "mb": {
+      "malo": [
+       "ocultar el botón de alta",
+       "al nivel 1"
+      ],
+      "bueno": [
+       "la política del nivel en el",
+       "servidor; lo nuevo, protegido"
+      ]
+     },
+     "temas": [
+      [
+       "T-N3.4.1",
+       "[Authorize], roles y políticas",
+       "Todos los requisitos deben pasar · no es validación de negocio (409 y 422)."
+      ],
+      [
+       "T-N3.4.2",
+       "Seguro por defecto",
+       "La política de respaldo protege lo que nadie marcó; por omisión es null."
+      ],
+      [
+       "T-N3.4.3",
+       "Niveles como políticas",
+       "Nivel 1, sólo lectura; nivel 2, alta y modificación · no es ocultar un botón."
+      ],
+      [
+       "T-N3.4.4",
+       "Autorización por recurso",
+       "AuthorizeAsync con el recurso; su ejemplo es ILUSTRATIVO."
+      ],
+      [
+       "T-N3.4.5",
+       "La misma política en el panel",
+       "Si el panel llama al caso de uso sin la API, el nivel se comprueba igual."
+      ]
+     ],
+     "rem": [
+      "→ guía 3, la matriz (tarea 4)",
+      "→ guía 2, U-N5.3"
+     ]
+    },
+    {
+     "n": 31,
+     "u": "U-N3.5",
+     "nombre": "Secretos y configuración",
+     "preg": "¿Dónde viven la contraseña de la base y la clave de firma para que no queden en el repositorio?",
+     "capa": "WebAPI (arranque)",
+     "art": {
+      "t": "EJ-N3.14 secretos fuera del repo",
+      "ej": "A CONSTRUIR · EJ-N3.13",
+      "l": [
+       "variables de entorno",
+       "  ConnectionStrings__…",
+       "Secret Manager:",
+       "  sólo en desarrollo",
+       "JwtOptions",
+       "  ValidateOnStart()"
+      ]
+     },
+     "ejemplo": {
+      "t": "Clono el repositorio y no encuentro la contraseña de la base: el arranque la lee de una variable de entorno.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "la clave en el appsettings.json",
+       "versionado"
+      ],
+      "bueno": [
+       "variable de entorno; Secret",
+       "Manager sólo en desarrollo"
+      ]
+     },
+     "temas": [
+      [
+       "T-N3.5.1",
+       "Qué es un secreto",
+       "El dato que deja entrar a la base o fabricar tokens válidos."
+      ],
+      [
+       "T-N3.5.2",
+       "Variables de entorno y Secret Manager",
+       "Separador __; Secret Manager sólo en desarrollo · no es appsettings.json versionado."
+      ],
+      [
+       "T-N3.5.3",
+       "Opciones tipadas",
+       "JwtOptions y ValidateOnStart: el código lee la clave sin saber de dónde viene."
+      ]
+     ]
+    },
+    {
+     "n": 32,
+     "u": "U-N3.6",
+     "nombre": "Identidad en la trazabilidad",
+     "preg": "¿Quién escribió este tramo, sin que nadie pueda firmar por otro?",
+     "capa": "WebAPI y Application",
+     "art": {
+      "t": "EJ-N3.15 autor sin suplantación",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "autor ← ClaimsPrincipal",
+       "  nunca del cuerpo",
+       "prueba de suplantación",
+       "cuentas: app · técnico",
+       "  · consulta"
+      ]
+     },
+     "ejemplo": {
+      "t": "Aunque el formulario mande otro autor, el tramo queda firmado por quien ingresó.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "el autor como un campo",
+       "que manda el cliente"
+      ],
+      "bueno": [
+       "el autor sale de la",
+       "identidad, con prueba"
+      ]
+     },
+     "temas": [
+      [
+       "T-N3.6.1",
+       "Autor desde ClaimsPrincipal",
+       "Sin suplantación, con prueba · no es un campo del cliente."
+      ],
+      [
+       "T-N3.6.2",
+       "Cuentas separadas",
+       "App, técnico y consulta; cita la pregunta de T-N2.2.2, su dueña."
+      ]
+     ]
+    },
+    {
+     "n": 33,
+     "u": "U-N3.7",
+     "nombre": "Lo que no hace falta todavía",
+     "preg": "¿Qué mecanismos de seguridad existen que este proyecto no necesita todavía?",
+     "capa": "ninguna: se reconocen",
+     "art": {
+      "t": "Tabla «qué resuelve /",
+      "ej": "por qué aquí no» · EJ-N3.7",
+      "l": [
+       "OAuth 2.0",
+       "OIDC",
+       "API Key",
+       "mTLS",
+       "BFF",
+       "auth en MAUI"
+      ]
+     },
+     "ejemplo": {
+      "t": "¿Hace falta un proveedor externo de identidad para un panel con usuarios propios?",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Unidad sin temas",
+       "items": [
+        "Se reconocen; no están en las 60 h",
+        "Unidad opcional; la auth en MAUI la enseña la guía 7"
+       ]
+      }
+     ],
+     "temas": [],
+     "rem": [
+      "→ guía 7, T-N13.6.5"
+     ]
+    },
+    {
+     "n": 34,
+     "u": "U-N4.2",
+     "nombre": "Flujo e inventario de estados",
+     "preg": "¿Qué pasos, decisiones, errores y estados atraviesa el usuario en el alta?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.10 flujo",
+      "ej": "A CONSTRUIR · EJ-N4.3 · 4.9",
+      "l": [
+       "flujo FLU- del alta",
+       "  datos → validar",
+       "  → guardar",
+       "  ├ error → mensaje",
+       "  └ ok → acuse",
+       "tabla de estados"
+      ]
+     },
+     "ejemplo": {
+      "t": "No se pudo guardar el tramo: el código ya existe. Cambialo y volvé a guardar.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Los estados",
+       "items": [
+        "Seis estados mínimos",
+        "SurfaceState, del ejemplo existente, no tiene «sin permiso»",
+        "No es el mockup"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N4.2.1",
+       "Flujo de usuario",
+       "Pasos, decisiones y ramas de error · no es el catálogo de pantallas."
+      ],
+      [
+       "T-N4.2.2",
+       "Inventario de estados",
+       "Qué ve la persona mientras espera, sin datos o con error · no es el mockup."
+      ],
+      [
+       "T-N4.2.3",
+       "Microcopy de error",
+       "Qué pasó y qué hacer · no es el código del error."
+      ]
+     ],
+     "rem": [
+      "→ guía 3, U-N7.3"
+     ],
+     "hilo": "8 · ¿Qué ve la persona y por dónde navega? → el flujo del alta y el panel (EJ-N4.10, EJ-N4.20)"
+    },
+    {
+     "n": 35,
+     "u": "U-N4.3",
+     "nombre": "Formularios, validación y ABM",
+     "preg": "¿Cómo se carga, lista y corrige un tramo sin que la pantalla decida la regla?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.11 · 4.12 · 4.20 alta, consulta y ABM",
+      "ej": "A CONSTRUIR · EJ-N4.5",
+      "l": [
+       "formulario del alta",
+       "grilla, filtro, paginado",
+       "estado en la URL:",
+       "  page, size, q, orden",
+       "acuse: sólo si el",
+       "  servidor dijo sí"
+      ]
+     },
+     "ejemplo": {
+      "t": "El listado de tramos, ordenado por nombre y en la página 3, sobrevive a F5 y se puede pasar por chat.",
+      "fuente": "pregunta de T-N4.3.4"
+     },
+     "mb": {
+      "malo": [
+       "un acuse verde antes de que",
+       "el servidor conteste"
+      ],
+      "bueno": [
+       "«Tramo guardado.» con el sí del",
+       "servidor, y la lista releída"
+      ]
+     },
+     "temas": [
+      [
+       "T-N4.3.1",
+       "Formularios y validaciones",
+       "EditForm · no es la regla de negocio."
+      ],
+      [
+       "T-N4.3.2",
+       "Grilla y filtro",
+       "Barra de herramientas, tabla y los dos vacíos · no es el formulario: muestra y filtra."
+      ],
+      [
+       "T-N4.3.3",
+       "Dónde vive la regla",
+       "En el centro, compartida por panel y API · no es la validación del formulario."
+      ],
+      [
+       "T-N4.3.4",
+       "Orden y paginado con el estado en la URL",
+       "page, size, q y orden viajan en la URL · no es estado escondido en el navegador."
+      ],
+      [
+       "T-N4.3.5",
+       "El acuse: el resultado, no la intención",
+       "«Si el servidor no dijo que sí, no hay acuse verde» · no es un toast."
+      ]
+     ]
+    },
+    {
+     "n": 36,
+     "u": "U-N4.4",
+     "nombre": "Asistentes, diálogos, estilos",
+     "preg": "¿Cómo se reutilizan pasos, diálogos y estilos sin copiarlos?",
+     "capa": "Panel (biblioteca compartida)",
+     "art": {
+      "t": "EJ-N4.13 biblioteca",
+      "ej": "A CONSTRUIR · Razor",
+      "l": [
+       "Dialog: ConfirmAsync",
+       "Wizard",
+       "Tokens.css",
+       "  capas: barra 50,",
+       "  menús 200, modal 900",
+       "botones por modificador"
+      ]
+     },
+     "ejemplo": {
+      "t": "Antes de borrar, el diálogo nombra el tramo que se borra y avisa que no se puede deshacer.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "La consola conversacional",
+       "items": [
+        "Tiene su capa reservada entre la barra superior y los menús",
+        "Se enseña en la guía 6"
+       ]
+      }
+     ],
+     "mb": {
+      "malo": [
+       "un enlace que borra",
+       "el tramo"
+      ],
+      "bueno": [
+       "un botón: lo que cambia estado",
+       "es botón; en curso, disabled"
+      ]
+     },
+     "temas": [
+      [
+       "T-N4.4.1",
+       "Asistente de pasos",
+       "Para actos divisibles que comparten lo cargado · no es una página por paso sin estado común."
+      ],
+      [
+       "T-N4.4.2",
+       "Diálogo de confirmación",
+       "ConfirmAsync, con fricción proporcional al daño · nunca confirm()."
+      ],
+      [
+       "T-N4.4.3",
+       "Sistema de diseño",
+       "Las decisiones, aparte del código; el V2 como caso · no es un catálogo sin cuándo usar cada uno."
+      ],
+      [
+       "T-N4.4.4",
+       "CSS aislado, variables, adaptable",
+       "Tokens.css como fuente única, tema oscuro, BEM y escala de capas · no son valores sueltos."
+      ],
+      [
+       "T-N4.4.5",
+       "Biblioteca de clases Razor",
+       "El mismo Dialog y Wizard en dos aplicaciones · no es Components/Shared/ de una web."
+      ],
+      [
+       "T-N4.4.6",
+       "Botones y acciones: jerarquía, orden y estado en curso",
+       "La primaria en la cabecera; en curso, sin spinner · no es un enlace."
+      ]
+     ],
+     "rem": [
+      "→ guía 6, U-N12.9"
+     ]
+    },
+    {
+     "n": 37,
+     "u": "U-N4.5",
+     "nombre": "Ingreso y vista por nivel",
+     "preg": "¿Qué ve cada nivel, y por qué ocultar un botón no protege nada?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.8 ingreso",
+      "ej": "existente · y EJ-N4.12",
+      "l": [
+       "ruta protegida",
+       "vista por nivel:",
+       "  nivel 2 ve «Alta»",
+       "estado «sin permiso»"
+      ]
+     },
+     "ejemplo": {
+      "t": "El nivel 1 entra a Tramos y ve la grilla, sin el botón de alta.",
+      "ilus": true
+     },
+     "notas": [
+      {
+       "t": "Ocultar un botón",
+       "items": [
+        "No protege nada: refleja lo que el servidor ya permite",
+        "Lo que protege es la política del paso 30"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N4.5.1",
+       "Ingreso y ruta protegida",
+       "AuthorizeRouteView · no es la autenticación del servidor."
+      ],
+      [
+       "T-N4.5.2",
+       "Vista por nivel",
+       "El estado «sin permiso» · no es la autorización."
+      ]
+     ]
+    },
+    {
+     "n": 38,
+     "u": "U-N4.6",
+     "nombre": "Interop con JavaScript",
+     "preg": "¿Cómo uso desde C# un JS que escribo yo?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.18 módulo JS",
+      "ej": "existente",
+      "l": [
+       "módulo JS aislado",
+       "IJSObjectReference",
+       "IAsyncDisposable:",
+       "  se libera"
+      ]
+     },
+     "ejemplo": {
+      "t": "Un módulo JS propio que el panel importa y libera al cerrar la página.",
+      "ilus": true
+     },
+     "temas": [
+      [
+       "T-N4.6.1",
+       "Módulo JS aislado",
+       "IJSObjectReference e IAsyncDisposable · no es DOM a mano, función global ni otro proyecto."
+      ]
+     ],
+     "rem": [
+      "→ Mapas, N9"
+     ]
+    },
+    {
+     "n": 39,
+     "u": "U-N4.10",
+     "nombre": "Integrar un proyecto no .NET por bundle JS: la costura con el mapa del tramo",
+     "preg": "¿Cómo llega a la app un JS que se construye en otro proyecto, y cómo sé dónde se rompió la costura?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.21 costura",
+      "ej": "A CONSTRUIR · A MEDIR",
+      "l": [
+       "bundle: agnóstico del",
+       "  anfitrión",
+       "main.js: el único con",
+       "  invokeMethodAsync",
+       "contrato.ts ⇄ Contrato.cs",
+       "dotnet build → bundle"
+      ]
+     },
+     "ejemplo": {
+      "t": "Hago clic sobre un tramo en el mapa y su código llega a la página Blazor.",
+      "ilus": true
+     },
+     "mb": {
+      "malo": [
+       "«compila, entonces anda»"
+      ],
+      "bueno": [
+       "verificar la costura con",
+       "anfitriones y una batería"
+      ]
+     },
+     "temas": [
+      [
+       "T-N4.10.1",
+       "Bundle y capa de interop",
+       "Dos artefactos: el bundle y main.js · no es el módulo escrito a mano de T-N4.6.1."
+      ],
+      [
+       "T-N4.10.2",
+       "El contrato entre los dos lenguajes",
+       "contrato.ts y Contrato.cs, con versión comparada · no es un tipo generado."
+      ],
+      [
+       "T-N4.10.3",
+       "La cadena de construcción",
+       "dotnet build construye también el bundle · no es un paso previo ni versionar dist/."
+      ],
+      [
+       "T-N4.10.4",
+       "Verificar la costura",
+       "Anfitriones, batería y matriz que ubica la falla · no es «compila, entonces anda»."
+      ]
+     ],
+     "rem": [
+      "→ Mapas, U-N9.4"
+     ]
+    },
+    {
+     "n": 40,
+     "u": "U-N4.7",
+     "nombre": "Usabilidad breve y accesibilidad",
+     "preg": "¿Completa el usuario el alta sin ayuda, y cómo se escribe un requisito de accesibilidad que pueda fallar?",
+     "capa": "Panel",
+     "art": {
+      "t": "EJ-N4.14 usabilidad",
+      "ej": "A CONSTRUIR",
+      "l": [
+       "tarea: alta de un tramo",
+       "tasa de éxito sin ayuda",
+       "tiempo en tarea · SUS",
+       "WCAG 2.2:",
+       "  2.1.1 y 3.3.1"
+      ]
+     },
+     "ejemplo": {
+      "t": "Un usuario de carga intenta dar de alta un tramo sin ayuda, y se registra si lo completa.",
+      "ilus": true
+     },
+     "ramas": {
+      "t": "Tres maneras de medir",
+      "h": [
+       [
+        "Heurísticas",
+        "un especialista, sin reclutar usuarios"
+       ],
+       [
+        "Tasa de éxito",
+        "eficacia: ¿lo completa sin ayuda?"
+       ],
+       [
+        "Tiempo y SUS",
+        "eficiencia: compara versiones"
+       ]
+      ]
+     },
+     "mb": {
+      "malo": [
+       "la accesibilidad declarativa:",
+       "«indistinguible de no haber escrito nada»"
+      ],
+      "bueno": [
+       "un criterio WCAG que una",
+       "prueba puede hacer fallar"
+      ]
+     },
+     "temas": [
+      [
+       "T-N4.7.1",
+       "Heurísticas de Nielsen",
+       "Revisión sin reclutar usuarios · no es la prueba con usuario."
+      ],
+      [
+       "T-N4.7.2",
+       "Tasa de éxito de tarea",
+       "Completan sin ayuda · no es la opinión de quien revisa."
+      ],
+      [
+       "T-N4.7.3",
+       "Tiempo en tarea y SUS",
+       "Comparan versiones · no es la tasa de éxito: mide eficiencia, no eficacia."
+      ],
+      [
+       "T-N4.7.4",
+       "Accesibilidad verificable",
+       "WCAG 2.2, criterios 2.1.1 y 3.3.1 · no es la accesibilidad declarativa."
+      ]
+     ]
+    },
+    {
+     "n": 41,
+     "u": "U-N4.8",
+     "nombre": "Captura sin conexión (C2)",
+     "preg": "¿Por qué el panel no sirve sin señal, y dónde se enseña la captura móvil?",
+     "capa": "el cliente móvil (C2)",
+     "art": {
+      "t": "EJ-N4.15 · 4.16 · 4.17 cliente móvil",
+      "ej": "existentes · EJ-N4.17 A CONSTRUIR",
+      "l": [
+       "Blazor Hybrid",
+       "  → T-N13.3.1",
+       "MVVM en MAUI",
+       "pantalla de un toque",
+       "  → T-N13.8.1"
+      ]
+     },
+     "ejemplo": {
+      "t": "En la ruta y sin señal, “Un toque crea el hallazgo”.",
+      "fuente": "T-N4.8.3, alias de T-N13.8.1"
+     },
+     "notas": [
+      {
+       "t": "Dos alias",
+       "items": [
+        "T-N4.8.1 y T-N4.8.3 son alias: remiten a su dueña en la guía 7",
+        "Unidad opcional"
+       ]
+      }
+     ],
+     "temas": [
+      [
+       "T-N4.8.1",
+       "Blazor Hybrid",
+       "Alias de T-N13.3.1, su dueña · no es el panel en el teléfono."
+      ],
+      [
+       "T-N4.8.2",
+       "MVVM en MAUI",
+       "BindingContext y ViewModel, como contraste · no es un componente Razor."
+      ],
+      [
+       "T-N4.8.3",
+       "Captura de un toque",
+       "Alias de T-N13.8.1: «Un toque crea el hallazgo» · no es un formulario de alta."
+      ]
+     ],
+     "rem": [
+      "→ guía 7, T-N13.3.1",
+      "→ guía 7, T-N13.8.1"
+     ]
+    }
+   ],
+   "cierre": {
+    "t": "Cierre de la parte 3 · H-1 Guía de usuario por nivel",
+    "items": [
+     "Ficha de hueco: el entregable está reservado y falta escribirlo",
+     "No cuenta como unidad",
+     "A CONSTRUIR en el incremento I5, el cierre desde cero",
+     "Marca PPS: esencial"
+    ]
+   }
+  }
+ ],
+ "vueltas": [
+  {
+   "id": "V1",
+   "desde": 19,
+   "hasta": 14,
+   "carril": 1510,
+   "palabra": "se realimenta",
+   "texto": "cada cambio del modelo vuelve a pedir una migración"
+  },
+  {
+   "id": "V2",
+   "desde": 32,
+   "hasta": 22,
+   "carril": 900,
+   "palabra": "vuelve",
+   "texto": "corte del ciclo U-N2.5 ↔ U-N3.6: con la identidad de N3 se completa la prueba de autor por vía de U-N2.5"
+  },
+  {
+   "id": "V3",
+   "desde": 25,
+   "hasta": 7,
+   "carril": 1540,
+   "palabra": "vuelve",
+   "texto": "EJ-N1.20: el Program.cs del alta, comentado, cierra U-N1.10"
+  }
+ ],
+ "leyenda": [
+  [
+   "Paso n",
+   "un capítulo de la guía, en su orden de lectura"
+  ],
+  [
+   "caja gris",
+   "el artefacto que deja el paso (EJ = ejemplo; A CONSTRUIR, existente)"
+  ],
+  [
+   "« … »",
+   "un ejemplo del caso vial; ILUSTRATIVO si no sale de una fuente"
+  ],
+  [
+   "Malo / Bueno",
+   "el criterio que da el temario"
+  ],
+  [
+   "→ guía n",
+   "remisión: se estudia en otra guía o complemento"
+  ],
+  [
+   "se realimenta",
+   "un ciclo de la guía, con su flecha de vuelta"
+  ],
+  [
+   "vuelve",
+   "flecha de vuelta sin realimentación: un paso de abajo completa uno de arriba"
+  ],
+  [
+   "recuadro",
+   "una nota al costado: qué no es el concepto"
+  ],
+  [
+   "ramas",
+   "donde un concepto se abre en variantes, cada una con su explicación corta"
+  ],
+  [
+   "Hilo n",
+   "una de las nueve preguntas del recorrido de la guía (trazado §6)"
+  ]
+ ],
+ "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
+ "rotulo": "LG-01 2.1 · pizarra · 2026-12-09"
+}

@@ -1,0 +1,3099 @@
+{
+ "meta": {
+  "id": "LG-05E",
+  "version": "1.4",
+  "fecha": "2026-12-09",
+  "pieza": "Guía 5 · C · SDD (Spec Kit)",
+  "rotulo_agente": "Agente",
+  "arbol": "Spec Kit v1.4.9 (37ab63b): templates/, templates/commands/, src/specify_cli/, docs/; RG/Ejemplos/01-Clean/EJ-N1.11-Esqueleto (ILUSTRATIVO)"
+ },
+ "lienzo": {
+  "ancho": 3400,
+  "margen": 40,
+  "separacion_items": 16,
+  "separacion_filas": 22,
+  "separacion_artefactos": 26,
+  "ancho_ciclo": 2400
+ },
+ "columnas": {
+  "izq": [
+   40,
+   880
+  ],
+  "cen": [
+   920,
+   1400
+  ],
+  "carriles": [
+   1428,
+   1462
+  ],
+  "der": [
+   1500,
+   2360
+  ]
+ },
+ "paleta": {
+  "tinta": "#111111",
+  "fondo": "#FFFFFF",
+  "blanco": "#FFFFFF",
+  "gris": "#EBEBEB",
+  "nota": "#F2F2F2",
+  "barra": "#9A9A9A",
+  "barra-suave": "#BDBDBD",
+  "linea-suave": "#AFAFAF",
+  "gris-texto": "#4A4A4A",
+  "remision-borde": "#7A7A7A"
+ },
+ "estilos": {
+  "titulo": {
+   "px": 46,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "arco": {
+   "px": 30,
+   "fam": "sans"
+  },
+  "entrada": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "lectura": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "paso": {
+   "px": 32,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "id": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "rotulo": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "pregunta": {
+   "px": 25,
+   "fam": "sans"
+  },
+  "tema": {
+   "px": 25,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "cuerpo": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "noes": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "nota-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-raiz": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "marca": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b",
+   "color": "gris-texto"
+  },
+  "fuente": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "cita": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "cita-mono": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "art-titulo": {
+   "px": 24,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "art-linea": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "quien": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "remision": {
+   "px": 22,
+   "fam": "sans",
+   "color": "tinta"
+  },
+  "remision-rot": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "tabla": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "tabla-enc": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-titulo": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-art": {
+   "px": 23,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "banda-preg": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "bajada": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "vuelta": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rotulo-lamina": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "etiqueta": {
+   "px": 24,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "arbol-titulo": {
+   "px": 34,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "arbol-lectura": {
+   "px": 24,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "arbol-nombre": {
+   "px": 28,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "arbol-parte": {
+   "px": 24,
+   "fam": "mono"
+  },
+  "arbol-glosa": {
+   "px": 24,
+   "fam": "sans",
+   "color": "gris-texto"
+  }
+ },
+ "cabecera": [
+  {
+   "t": "texto",
+   "id": "TITULO",
+   "estilo": "titulo",
+   "texto": "Guía 5 · C · SDD (Spec Kit)"
+  },
+  {
+   "t": "texto",
+   "id": "ARCO",
+   "estilo": "arco",
+   "texto": "Cómo una funcionalidad («quiero que el sistema haga esto») se vuelve una spec, la spec un plan y unas tareas, y las tareas un código que se contrasta con la spec hasta que converge: una persona con su agente, por funcionalidad."
+  },
+  {
+   "t": "texto",
+   "id": "ENTRADA",
+   "estilo": "entrada",
+   "texto": "Quiero que el sistema haga esto: ¿cómo lo llevo, con mi agente, a un código que cumple la spec?"
+  },
+  {
+   "t": "texto",
+   "id": "PARTES",
+   "estilo": "lectura",
+   "texto": "Parte 1, el diseño: pasos 0 a 8 (SK-0 a SK-8), de preparar el repo a implement · Parte 2, las pruebas: paso 9 (SK-9, converge) y la verificación del código contra la spec, que es correr las pruebas. Spec Kit 1.4.9 (8/12/2026): sale una versión cada pocos días, así que se fija la que se usa (paso 0)."
+  },
+  {
+   "t": "texto",
+   "id": "LECTURA",
+   "estilo": "lectura",
+   "texto": "Cómo se lee: a la izquierda, el ciclo; arriba, el mapa de la estructura (quién orquesta y las capas) y el contraste con el ciclo clásico (SDLC) · abajo, un paso por comando de Spec Kit, con su id: a la izquierda, el paso, su pregunta y sus conceptos; en el centro, en caja gris, lo que deja, y quién hace qué (T-N8.0.4); a la derecha, el ejemplo («ILUSTRATIVO» si no sale de una fuente), las notas y las remisiones (→ guía n). Cada concepto lleva el id del tema de la guía que lo desarrolla (T-N8.k.j). La flecha sigue el orden documentado del ciclo; los pasos «(opcional)» se pueden saltear. El mínimo son seis: constitution, specify, plan, tasks, implement y converge. El comando se escribe /speckit.x o /speckit-x, según el agente. A la derecha, el árbol del proyecto: cada carpeta, archivo y parte, con el paso (SK-n) que lo deja."
+  }
+ ],
+ "mapa": {
+  "titulo": "Mapa de la estructura: qué hay alrededor del ciclo, y quién lo conduce",
+  "columnas": {
+   "a": [
+    40,
+    1220
+   ],
+   "b": [
+    1280,
+    2360
+   ]
+  },
+  "a": [
+   {
+    "t": "capas",
+    "id": "CAPAS",
+    "ancho_nombre": 330,
+    "capas": [
+     {
+      "id": "C-ORQ",
+      "nombre": "Quién orquesta",
+      "destacada": true,
+      "texto": "En Spec Kit, la persona: corre los comandos en el chat del agente, de a uno, y revisa cada resultado antes de seguir."
+     },
+     {
+      "id": "C-PERSONA",
+      "nombre": "La persona",
+      "texto": "Describe la funcionalidad, responde las preguntas y aprueba la spec, el plan y las tareas."
+     },
+     {
+      "id": "C-AGENTE",
+      "nombre": "El agente",
+      "texto": "Uno, en el editor o en la terminal (GitHub Copilot, Claude Code, Codex CLI, opencode…). El modelo lo pone el agente."
+     },
+     {
+      "id": "C-PROMPTS",
+      "nombre": "Prompts estructurados y skills",
+      "texto": "Cada paso del ciclo es un prompt empaquetado como comando o skill: /speckit.specify, /speckit.plan…"
+     },
+     {
+      "id": "C-MEMORIA",
+      "nombre": "Memoria: la constitución",
+      "texto": ".specify/memory/constitution.md: los principios del proyecto; se escribe una vez y se lee en cada paso."
+     },
+     {
+      "id": "C-ARTEF",
+      "nombre": "Artefactos en el repo",
+      "texto": "specs/NNN-nombre/: spec.md, plan.md, tasks.md y lo que acompaña; y el código."
+     }
+    ],
+    "ancla": "SKI §2, §4 y §6; README.md",
+    "titulo": "Las capas de la estructura · T-N8.0.5"
+   },
+   {
+    "t": "remisiones",
+    "rotulo": "Se lee en:",
+    "items": [
+     "→ guía 4: construye los agentes, los prompts y las skills",
+     "Otra variante del SDD: → LG-05 (complementaria)",
+     "Cómo trabaja un equipo con SDD: → guía aparte, A CONSTRUIR"
+    ]
+   }
+  ],
+  "b": [
+   {
+    "t": "tabla",
+    "titulo": "Las variantes, según quién orquesta · T-N8.0.6",
+    "anchos": [
+     0.25,
+     0.25,
+     0.5
+    ],
+    "encabezado": [
+     "Herramienta",
+     "Quién orquesta",
+     "Cómo"
+    ],
+    "filas": [
+     [
+      "Spec Kit",
+      "La persona",
+      "Corre cada comando en el chat del agente, de a uno, y revisa el resultado."
+     ],
+     [
+      "Spec Kit, con un workflow",
+      "El CLI de Spec Kit",
+      "specify workflow run speckit corre specify, plan, tasks e implement, con compuertas de revisión después de la spec y del plan."
+     ],
+     [
+      "Kiro",
+      "El producto (el IDE)",
+      "Requisitos → diseño → tareas, en tres fases. La persona revisa cada fase; las tareas las corre Kiro."
+     ],
+     [
+      "BMAD 7.2.1",
+      "La persona, con un agente guía",
+      "bmad aconseja el paso siguiente («What's next?») y la persona llama a cada especialista: analista, PM, PO, UX, arquitecto y dev."
+     ]
+    ],
+    "ancla": "SKI §6: README.md; docs/workflows/overview.md; KI; BM docs/start/ y docs/agents/"
+   },
+   {
+    "t": "nota",
+    "titulo": "Lo que se parece y no es · T-N8.1.1",
+    "lineas": [
+     "En BMAD 7.2.1 no hay un agente que reparta el trabajo entre otros: el orquestador desatendido, bmad-loop, es externo.",
+     "Spec Kit es una herramienta abierta (MIT): la creó GitHub, que la publicó el 2/9/2025 y la mantiene con su personal y la comunidad. No es una norma de un organismo."
+    ]
+   },
+   {
+    "t": "remisiones",
+    "rotulo": "Antes:",
+    "items": [
+     "→ guía 4, BMAD 7.2.1"
+    ]
+   }
+  ]
+ },
+ "bajada": {
+  "entrada": "A-FUNC",
+  "texto": "Los pasos 0 y 1 se hacen una vez por proyecto: van sin flecha. Del paso 2 al 9, una vez por funcionalidad: la flecha arranca en la funcionalidad («quiero que el sistema haga esto») y sigue el orden del ciclo.",
+  "ancla": "SKI §2 («Create a constitution once per project and repeat the remaining steps for each feature»)"
+ },
+ "pasos": [
+  {
+   "id": "SK-0",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-0",
+       "n": 0,
+       "nombre": "Preparar el repo · specify init",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Con qué agente voy a trabajar, y qué le deja Spec Kit en el repo?",
+       "ancla": "SKI §1 y §2, SK-0; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Una integración por agente",
+       "es": "Spec Kit trae 41 integraciones, más generic y none: entre ellas GitHub Copilot, Claude Code, Codex CLI y opencode.",
+       "no_es": "el modelo: lo pone el agente que elegís; Spec Kit no lo elige.",
+       "ancla": "SKI §4; docs/integrations/index.md",
+       "id": "T-N8.0.5"
+      },
+      {
+       "t": "tema",
+       "titulo": "Un proyecto que ya existe",
+       "es": "Se inicia con specify init --here. La primera spec describe el cambio que se quiere hacer.",
+       "no_es": "una especificación retroactiva de todo lo que el sistema ya hace.",
+       "ancla": "SKI §5; docs/how-to/existing-projects.md",
+       "id": "T-N8.0.5"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-INIT",
+       "titulo": ".specify/",
+       "lineas": [
+        "una vez por proyecto",
+        "- plantillas y scripts",
+        "- los comandos o skills",
+        "  /speckit.* del agente"
+       ],
+       "persona": "elige el agente y corre el comando en la terminal.",
+       "asistente": "recibe los comandos como prompts o skills.",
+       "ancla": "SKI §2, SK-0; README.md",
+       "cadena": false
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Instalar con la versión fijada, e iniciar:",
+       "cita": "uv tool install specify-cli \\\n  --from git+<repo de Spec Kit>@v1.4.9\nspecify init <proyecto> --integration <clave>",
+       "estilo": "cita-mono",
+       "fuente": "Spec Kit 1.4.9, docs/installation.md («Replace vX.Y.Z with a release tag»)"
+      },
+      {
+       "t": "nota",
+       "titulo": "SIN VERIFICAR",
+       "lineas": [
+        "Que el ciclo cierre con un modelo local chico (por ejemplo, opencode con un servidor Ollama local). Spec Kit avisa: «Heavy reliance on advanced AI model capabilities». Hace falta una corrida propia antes de prometerlo."
+       ],
+       "ancla": "SKI §4"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 4: el agente, los prompts y las skills"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-1",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-1",
+       "n": 1,
+       "nombre": "Constitución · /speckit.constitution",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Qué principios valen para todas las funcionalidades del proyecto?",
+       "ancla": "SKI §2, SK-1; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Constitución",
+       "es": "Los principios del proyecto: se crea una vez y se actualiza. El plan de cada funcionalidad se controla contra ella («Constitution Check»).",
+       "no_es": "la spec de una funcionalidad.",
+       "ancla": "SKI §2 y §3; templates/constitution-template.md, plan-template.md",
+       "id": "T-N8.2.1"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CONST",
+       "titulo": ".specify/memory/\nconstitution.md",
+       "lineas": [
+        "una por proyecto: vale para",
+        "todas las funcionalidades",
+        "- Core Principles",
+        "- secciones propias",
+        "- Governance"
+       ],
+       "persona": "fija los principios y los revisa.",
+       "asistente": "la redacta desde la plantilla y la lee en cada paso.",
+       "ancla": "SKI §2, SK-1; templates/constitution-template.md; templates/commands/*.md: los nueve comandos citan la constitución",
+       "cadena": false
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El ejemplo de Spec Kit:",
+       "cita": "/speckit-constitution Create principles focused on code quality, testing, and maintainability.",
+       "estilo": "cita-mono",
+       "fuente": "Spec Kit 1.4.9, README"
+      },
+      {
+       "t": "malobueno",
+       "titulo": "¿Vale para todo el proyecto, o sólo para una funcionalidad?",
+       "malo": "«El alta de tramos guarda la superficie»: es de una funcionalidad; va a su spec.",
+       "bueno": "«Toda escritura lleva fecha y autor»: vale para todas.",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Se lee en:",
+       "items": [
+        "→ guía 4: la memoria del proyecto"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-2",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-2",
+       "n": 2,
+       "nombre": "Especificar · /speckit.specify",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Qué debe hacer la funcionalidad, y por qué, sin decir con qué?",
+       "ancla": "SKI §2, SK-2; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Se arranca de una funcionalidad",
+       "es": "Una descripción en lenguaje natural: «quiero que el sistema haga esto». La spec dice el qué y el porqué.",
+       "no_es": "el stack: eso va al plan (paso 4).",
+       "ancla": "SKI §2; docs/reference/agentic-sdd.md («the what and why […] not the tech stack»)",
+       "id": "T-N8.0.1"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-FUNC",
+       "titulo": "«quiero que el sistema\nhaga esto»",
+       "lineas": [
+        "la funcionalidad, en",
+        "lenguaje natural:",
+        "- el qué y el porqué",
+        "- sin el stack"
+       ],
+       "persona": "la describe.",
+       "asistente": "la toma como entrada del comando.",
+       "ancla": "SKI §2: la entrada es una funcionalidad (README.md)"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El ejemplo de Spec Kit:",
+       "cita": "/speckit-specify Build a photo organizer with albums grouped by date and a tile preview of each album.",
+       "estilo": "cita-mono",
+       "fuente": "Spec Kit 1.4.9, README"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "La funcionalidad del caso vial:",
+       "cita": "«Quiero registrar un tramo de una ruta con su tipo de superficie.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "titulo": "Escenarios de aceptación",
+       "es": "Cada historia de usuario lleva prioridad (P1, P2…), una prueba independiente y escenarios Dado / Cuando / Entonces (Given / When / Then).",
+       "no_es": "el código de las pruebas: es el criterio contra el que se prueba.",
+       "ancla": "SKI §3; templates/spec-template.md",
+       "id": "T-N8.2.2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Requisitos y criterios de éxito",
+       "es": "Requisitos FR-001… («System MUST…»), entidades clave y criterios de éxito SC-001…, medibles.",
+       "no_es": "el diseño técnico.",
+       "ancla": "SKI §3",
+       "id": "T-N8.2.2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Lo que falta decidir",
+       "es": "Hasta 3 marcas [NEEDS CLARIFICATION] en la spec: las resuelve el paso 3.",
+       "ancla": "templates/commands/specify.md («Maximum 3 [NEEDS CLARIFICATION] markers»)",
+       "id": "T-N8.2.2"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-SPEC",
+       "titulo": "specs/NNN-nombre/\nspec.md",
+       "lineas": [
+        "- User Scenarios & Testing:",
+        "  historias P1, P2…,",
+        "  Independent Test,",
+        "  Given / When / Then",
+        "- Edge Cases",
+        "- Requirements: FR-001…",
+        "- Key Entities",
+        "- Success Criteria: SC-001…",
+        "- Assumptions",
+        "+ checklists/requirements.md"
+       ],
+       "persona": "revisa el resultado antes de seguir.",
+       "asistente": "la redacta desde la plantilla.",
+       "ancla": "SKI §2, SK-2, y §3; templates/spec-template.md; README.md («reviewing each result before continuing»)"
+      }
+     ],
+     "der": [
+      {
+       "t": "malobueno",
+       "titulo": "La spec dice el qué y el porqué:",
+       "malo": "«Hacé el alta de tramos en Blazor.»",
+       "bueno": "«FR-001: el sistema DEBE registrar un tramo con su superficie. Escenario 1: Dado un tramo sin superficie, Cuando el operador elige ripio, Entonces el tramo queda con ripio, con fecha y autor.»",
+       "marca": "ILUSTRATIVO · los separan el id, el escenario y que no nombra el stack"
+      },
+      {
+       "t": "nota",
+       "titulo": "Sin «fuera de alcance»",
+       "lineas": [
+        "La plantilla no tiene esa sección: lo que queda afuera va como supuesto (Assumptions)."
+       ],
+       "ancla": "SKI §3"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Las pruebas que salen de acá:",
+       "items": [
+        "→ paso 9",
+        "→ guía 2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-3",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-3",
+       "n": 3,
+       "nombre": "Aclarar · /speckit.clarify (opcional)",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Qué quedó sin decidir en la spec antes de planificar?",
+       "ancla": "SKI §2, SK-3; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Clarify",
+       "es": "El agente hace hasta cinco preguntas puntuales, de a una, y vuelca las respuestas en la spec.",
+       "no_es": "una revisión del código.",
+       "ancla": "SKI §2; templates/commands/clarify.md («up to 5 highly targeted clarification questions»)",
+       "id": "T-N8.2.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CLAR",
+       "titulo": "spec.md corregida",
+       "lineas": [
+        "- las respuestas, volcadas",
+        "  en la spec",
+        "- sin [NEEDS CLARIFICATION]"
+       ],
+       "persona": "responde y decide.",
+       "asistente": "pregunta.",
+       "ancla": "SKI §2, SK-3"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Una pregunta de Clarify:",
+       "cita": "«Agente: ¿qué superficies acepta el alta? a) las del catálogo b) texto libre. Persona: a). Queda como requisito y como escenario.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-4",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-4",
+       "n": 4,
+       "nombre": "Planificar · /speckit.plan",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Con qué stack y con qué diseño se construye, sin romper la constitución?",
+       "ancla": "SKI §2, SK-4; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Fase 0, investigación",
+       "es": "Lo que no se sabe se investiga antes de diseñar, y queda en research.md.",
+       "no_es": "un paso aparte del ciclo: en el curso de SDD, Research es un paso propio; en Spec Kit es la fase 0 del plan.",
+       "ancla": "SKI §2 y §7",
+       "id": "T-N8.3.1"
+      },
+      {
+       "t": "tema",
+       "titulo": "Fase 1, diseño",
+       "es": "El modelo de datos, los contratos y una guía de prueba rápida (quickstart).",
+       "ancla": "SKI §2, SK-4",
+       "id": "T-N8.3.1"
+      },
+      {
+       "t": "tema",
+       "titulo": "Constitution Check",
+       "es": "El plan se controla contra los principios de la constitución.",
+       "ancla": "SKI §3; templates/plan-template.md",
+       "id": "T-N8.2.1"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-PLAN",
+       "titulo": "plan.md",
+       "lineas": [
+        "- Summary",
+        "- Technical Context",
+        "  (con Testing)",
+        "- Constitution Check",
+        "- Project Structure",
+        "+ research.md",
+        "+ data-model.md",
+        "+ contracts/",
+        "+ quickstart.md"
+       ],
+       "persona": "da el stack y revisa el plan.",
+       "asistente": "investiga y diseña.",
+       "ancla": "SKI §2, SK-4, y §3"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El ejemplo de Spec Kit:",
+       "cita": "/speckit-plan Use Vite with vanilla JavaScript. Keep images local and store metadata in SQLite.",
+       "estilo": "cita-mono",
+       "fuente": "Spec Kit 1.4.9, README"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "El plan del caso vial:",
+       "cita": "«/speckit.plan .NET con arquitectura limpia; la geometría del tramo, en PostGIS.»",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 1: la arquitectura"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-5",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-5",
+       "n": 5,
+       "nombre": "Revisar los requisitos · /speckit.checklist (opcional)",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Los requisitos están bien escritos: claros, completos y medibles?",
+       "ancla": "SKI §2, SK-5; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Checklist",
+       "es": "«Unit tests for your requirements»: listas que revisan la spec, no el código.",
+       "no_es": "una prueba del código.",
+       "ancla": "SKI §2; templates/commands/checklist.md",
+       "id": "T-N8.3.4"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CHECK",
+       "titulo": "checklists/*.md",
+       "lineas": [
+        "- una lista por tema",
+        "- cada ítem pregunta",
+        "  por la spec"
+       ],
+       "persona": "pide la lista y corrige la spec.",
+       "asistente": "genera la lista.",
+       "ancla": "SKI §2, SK-5"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Un ítem de la lista:",
+       "cita": "«¿Está definido qué pasa si el tramo ya tiene superficie?» Pregunta por la spec, no por el código.",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-6",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-6",
+       "n": 6,
+       "nombre": "Tareas · /speckit.tasks",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿En qué tareas, y en qué orden, se construye?",
+       "ancla": "SKI §2, SK-6; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Una fase por historia",
+       "es": "Tareas ordenadas por dependencia: preparación, base y una fase por historia, la P1 primero (el MVP).",
+       "ancla": "SKI §3; templates/tasks-template.md",
+       "id": "T-N8.3.2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Las pruebas se piden",
+       "es": "«Tests are OPTIONAL»: las tareas de prueba aparecen si la spec las pide.",
+       "no_es": "automáticas.",
+       "ancla": "SKI §3; templates/tasks-template.md",
+       "id": "T-N8.3.2"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-TASKS",
+       "titulo": "tasks.md",
+       "lineas": [
+        "[ID] [P?] [Story] Descripción",
+        "- Phase 1: Setup",
+        "- Phase 2: Foundational",
+        "- Phase 3…: una por",
+        "  historia (P1 = MVP)",
+        "- Polish",
+        "[P] = puede ir en paralelo"
+       ],
+       "persona": "revisa el orden.",
+       "asistente": "las deriva del plan.",
+       "ancla": "SKI §2, SK-6, y §3"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Dos tareas del caso vial:",
+       "cita": "T012 [P] [US1] Prueba del escenario 1\n     del alta de tramo\nT013 [US1] Entidad Tramo con superficie",
+       "estilo": "cita-mono",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "malobueno",
+       "titulo": "¿Quién pide las pruebas?",
+       "malo": "Esperar que tasks.md traiga las pruebas solas.",
+       "bueno": "Pedirlas en la spec: así aparecen como tareas, antes del código de cada historia.",
+       "fuente": "Spec Kit 1.4.9, plantilla de tareas («only include them if explicitly requested in the feature specification»; «Write these tests FIRST»)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-7",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-7",
+       "n": 7,
+       "nombre": "Analizar · /speckit.analyze (opcional)",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿La spec, el plan y las tareas dicen lo mismo?",
+       "ancla": "SKI §2, SK-7; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Analyze",
+       "es": "La consistencia entre spec.md, plan.md y tasks.md, antes de implementar.",
+       "no_es": "una corrección: es de sólo lectura; lo que propone lo aprueba la persona.",
+       "ancla": "SKI §2; templates/commands/analyze.md («STRICTLY READ-ONLY»)",
+       "id": "T-N8.3.4"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-ANALYZE",
+       "titulo": "informe de consistencia",
+       "lineas": [
+        "- hallazgos con gravedad",
+        "- no cambia archivos"
+       ],
+       "persona": "aprueba qué se corrige.",
+       "asistente": "lee los tres y señala.",
+       "ancla": "SKI §2, SK-7; templates/commands/analyze.md («Severity»)"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Un hallazgo:",
+       "cita": "«FR-002 (fecha y autor) no tiene ninguna tarea en tasks.md.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-8",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-8",
+       "n": 8,
+       "nombre": "Implementar · /speckit.implement",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Cómo se pasa de las tareas al código?",
+       "ancla": "SKI §2, SK-8; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Implement",
+       "es": "El agente ejecuta tasks.md por fases y marca con [X] cada tarea hecha.",
+       "no_es": "el final: después viene converge.",
+       "ancla": "SKI §2; templates/commands/implement.md",
+       "id": "T-N8.3.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CODE",
+       "titulo": "el código",
+       "lineas": [
+        "- las tareas, por fases",
+        "- con sus pruebas,",
+        "  si la spec las pidió",
+        "- tasks.md marcado [X]"
+       ],
+       "persona": "revisa el resultado.",
+       "asistente": "escribe el código y corre lo que pide cada tarea.",
+       "ancla": "SKI §2, SK-8"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El ejemplo de Spec Kit:",
+       "cita": "/speckit-implement",
+       "estilo": "cita-mono",
+       "fuente": "Spec Kit 1.4.9, README"
+      },
+      {
+       "t": "nota",
+       "titulo": "El motor",
+       "lineas": [
+        "El agente con suscripción es una herramienta de quien desarrolla, nunca el motor de la aplicación."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SK-9",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "SK-9",
+       "n": 9,
+       "nombre": "Converger · /speckit.converge",
+       "parte": "Parte 2, las pruebas",
+       "pregunta": "¿El código hace lo que dicen la spec, el plan y las tareas?",
+       "ancla": "SKI §2, SK-9; partes: TR5 §2"
+      },
+      {
+       "t": "tema",
+       "titulo": "Converge",
+       "es": "Contrasta el código con la spec, el plan y las tareas; lo que falta lo agrega como tareas nuevas al final de tasks.md.",
+       "no_es": "una corrida de pruebas, ni un cambio al código o a la spec: sólo agrega tareas («append-only»).",
+       "ancla": "templates/commands/converge.md (v1.4.9: sin «test»); RN8 §2, T-N8.4.4 (REF 2)",
+       "id": "T-N8.4.4"
+      },
+      {
+       "t": "rama",
+       "raiz": "¿Qué dice converge?",
+       "ramas": [
+        {
+         "titulo": "Converged",
+         "texto": "No queda nada por construir: la funcionalidad está."
+        },
+        {
+         "titulo": "Tareas nuevas",
+         "texto": "Se agregan a tasks.md y se vuelve a implement."
+        }
+       ],
+       "ancla": "SKI §2; README.md"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CONV",
+       "titulo": "veredicto de converge",
+       "lineas": [
+        "- «Converged», o",
+        "- tareas nuevas al final",
+        "  de tasks.md, con el",
+        "  FR o el SC que falta"
+       ],
+       "persona": "decide si sigue.",
+       "asistente": "compara y agrega tareas.",
+       "ancla": "SKI §2, SK-9; templates/commands/converge.md"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Lo que dice Spec Kit:",
+       "cita": "«Repeat implement and converge until convergence reports Converged.»",
+       "fuente": "Spec Kit 1.4.9, README"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "Un hallazgo del caso vial:",
+       "cita": "«F1 · falta · FR-002: el alta no guarda el autor → tarea nueva T020.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "titulo": "Las pruebas salen de la spec",
+       "es": "Los escenarios Given / When / Then, la prueba independiente de cada historia y los SC-### son la base de las pruebas. Verificar es correr las pruebas, que son tareas si la spec las pidió; converge no las corre.",
+       "no_es": "un paso de pruebas E2E: Spec Kit no tiene uno propio.",
+       "id": "T-N8.4.1"
+      },
+      {
+       "t": "tema",
+       "titulo": "Cuando cambia un requisito",
+       "es": "Se revisa la spec que existe o se abre otra con /speckit.specify. «Core has no dedicated command that automatically reconciles differences».",
+       "no_es": "un arreglo sólo en el código.",
+       "ancla": "SKI §5; docs/how-to/evolving-specs.md",
+       "id": "T-N8.4.2"
+      }
+     ],
+     "cen": [
+      {
+       "t": "texto",
+       "estilo": "vuelta",
+       "texto": "↺ se realimenta: implement y converge se repiten hasta «Converged» (vuelve a tasks.md) · T-N8.1.3, T-N8.4.4"
+      },
+      {
+       "t": "texto",
+       "estilo": "vuelta",
+       "texto": "↺ se realimenta: si cambia un requisito, primero la spec (vuelve a spec.md) · T-N8.4.2"
+      }
+     ],
+     "der": [
+      {
+       "t": "nota",
+       "titulo": "Spec-first · T-N8.1.2",
+       "lineas": [
+        "Böckeler (10/2025) ubica a Spec Kit como «spec-first only»: la spec se escribe primero y guía la tarea. Qué specs se conservan después de entregar no lo fija Spec Kit: hay cuatro modelos y «None is the default»."
+       ],
+       "ancla": "SKI §5 y §7; 1.3: la fecha, IS/Sintesis.md §2 (I1-F03, 15/10/2025)"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Las pruebas, E2E incluidas:",
+       "items": [
+        "→ guía 2"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vueltas": [
+  {
+   "id": "V1",
+   "desde": "A-CONV",
+   "hasta": "A-TASKS",
+   "carril": 0,
+   "desde_y": 0.3,
+   "hasta_y": 0.5,
+   "rotulo": "↺ se realimenta: implement y converge se repiten hasta «Converged»",
+   "ancla": "README.md; SKI §2"
+  },
+  {
+   "id": "V2",
+   "desde": "A-CONV",
+   "hasta": "A-SPEC",
+   "carril": 1,
+   "desde_y": 0.7,
+   "hasta_y": 0.5,
+   "rotulo": "↺ se realimenta: si cambia un requisito, primero la spec",
+   "ancla": "SKI §5; docs/how-to/evolving-specs.md"
+  }
+ ],
+ "pie": {
+  "texto": "Fuentes: Spec Kit 1.4.9 (etiqueta v1.4.9, 8/12/2026): README, documentación, plantillas, LICENSE y SUPPORT · el anuncio de Spec Kit en el blog de GitHub (2/9/2025) · Kiro, documentación de specs (15/11/2026) · BMAD-METHOD 7.2.1 · Birgitta Böckeler, artículo sobre tres herramientas de SDD (15/10/2025) · el curso de SDD · el esquema SDLC ↔ SDD de MoureDev by Brais Moure (video, 27/8/2026) · el árbol: las plantillas, los comandos, el código de init y el inventario de sus pruebas, de Spec Kit 1.4.9, y el esqueleto EJ-N1.11 de la guía 1 · molde: el mapa-simple y la LG-05. Glosas: SDD = desarrollo guiado por especificaciones · spec = especificación · constitución = los principios del proyecto · skill = instrucciones empaquetadas que el agente carga · MVP = la primera versión que ya sirve · converge = contrastar y completar.",
+  "rotulo": "LG-05E 1.4 · pizarra · 2026-12-10",
+  "rotulo_ancho": 760
+ },
+ "contraste": {
+  "titulo": "El ciclo clásico (SDLC) frente al SDD, como contraste · T-N8.1.1",
+  "id_titulo": "CONTRASTE-TITULO",
+  "columnas": {
+   "a": [
+    40,
+    1560
+   ],
+   "b": [
+    1620,
+    2360
+   ]
+  },
+  "a": [
+   {
+    "t": "tabla",
+    "id": "SDLC-SDD",
+    "titulo": "Tabla propia, armada sobre un esquema de un tercero:",
+    "anchos": [
+     0.21,
+     0.25,
+     0.54
+    ],
+    "encabezado": [
+     "SDLC clásico",
+     "SDD moderno (el esquema)",
+     "En Spec Kit 1.4.9"
+    ],
+    "filas": [
+     [
+      "Planificación y estándares",
+      "Constitución del proyecto",
+      "SK-1, /speckit.constitution: una vez por proyecto."
+     ],
+     [
+      "Análisis de requisitos",
+      "Especificación (spec)",
+      "SK-2, /speckit.specify, y SK-3, /speckit.clarify (opcional)."
+     ],
+     [
+      "Diseño",
+      "Plan técnico",
+      "SK-4, /speckit.plan."
+     ],
+     [
+      "Desglose del trabajo",
+      "Tareas",
+      "SK-6, /speckit.tasks. SK-5 y SK-7 (opcionales) revisan la spec y la consistencia."
+     ],
+     [
+      "Implementación",
+      "Implementación con IA y revisión",
+      "SK-8, /speckit.implement; la persona revisa el resultado."
+     ],
+     [
+      "Pruebas y QA",
+      "Validación contra la spec",
+      "Choca, manda Spec Kit: converge (SK-9) contrasta y agrega tareas, no corre pruebas. Las pruebas son tareas si la spec las pide (→ guía 2)."
+     ],
+     [
+      "Mantenimiento",
+      "Cambios iniciados",
+      "Si cambia un requisito, primero la spec: se revisa o se abre otra con /speckit.specify."
+     ]
+    ],
+    "ancla": "esquema leído el 2026-12-09; SKI §2, §3 y §5; templates/commands/converge.md; docs/how-to/evolving-specs.md"
+   }
+  ],
+  "b": [
+   {
+    "t": "nota",
+    "id": "SDLC-DIF",
+    "titulo": "Lo que el esquema no dice",
+    "lineas": [
+     "El SDLC se recorre una vez; en Spec Kit, del paso 2 al 9 se repite por funcionalidad, e implement y converge se repiten hasta «Converged».",
+     "El esquema no tiene converge ni specify init (paso 0)."
+    ],
+    "ancla": "README.md («Repeat implement and converge until convergence reports Converged»); SKI §2"
+   },
+   {
+    "t": "texto",
+    "id": "SDLC-FUENTE",
+    "estilo": "fuente",
+    "texto": "Fuente del esquema: el video «El fin del Vibe Coding: Crea software robusto con este método», del canal MoureDev by Brais Moure (YouTube, 27/8/2026). Las equivalencias son analogías: criterio de esta guía.",
+    "ancla": "youtube.com/watch?v=5HaOxAAA5qI: título y canal por oEmbed; fecha por publishDate de la página (2026-08-27T11:40:45-07:00)"
+   }
+  ]
+ },
+ "arbol": {
+  "columna": [
+   2460,
+   3360
+  ],
+  "division_x": 2410,
+  "sangria": 40,
+  "relleno": 12,
+  "separacion": {
+   "archivo": 14,
+   "carpeta": 10
+  },
+  "estilo_titulo": "arbol-titulo",
+  "estilo_lectura": "arbol-lectura",
+  "titulo": "El árbol del proyecto: qué queda en el repo y qué paso lo deja",
+  "lectura": "Un proyecto con Spec Kit 1.4.9 y Claude Code, de punta a punta. Carpeta en negrita; archivo en caja gris, con sus partes adentro (los títulos de las plantillas van en inglés, como están). A la derecha de cada pieza, el paso que la produce, el SK-n del ciclo de la izquierda; «SK-2 · SK-3»: un paso la crea y otro la completa. El nombre de la funcionalidad y el código, por capas como en la guía 1, son ILUSTRATIVOS.",
+  "nodos": [
+   {
+    "nivel": 0,
+    "tipo": "carpeta",
+    "nombre": "tramos/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/command_init.py:384",
+      "busca": [
+       "specify init my-project"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/command_init.py:388",
+      "busca": [
+       "specify init --here"
+      ]
+     }
+    ],
+    "glosa": "La raíz del repo: la crea specify init, o se usa la carpeta actual con --here",
+    "marca": "ILUSTRATIVO"
+   },
+   {
+    "nivel": 1,
+    "tipo": "carpeta",
+    "nombre": ".claude/skills/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/integrations/claude/__init__.py:62",
+      "busca": [
+       ".claude/skills"
+      ]
+     },
+     {
+      "ref": "SK:docs/integrations/claude.md:22",
+      "busca": [
+       ".claude/skills/"
+      ]
+     },
+     {
+      "ref": "SK:docs/upgrade.md:106",
+      "busca": [
+       ".github/skills/"
+      ]
+     },
+     {
+      "ref": "SK:docs/upgrade.md:383",
+      "busca": [
+       ".gemini/commands/"
+      ]
+     }
+    ],
+    "glosa": "Los comandos del agente, como skills de Claude Code. Otro agente usa su carpeta: .github/skills/, .gemini/commands/…"
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": "speckit-<comando>/SKILL.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:docs/integrations/claude.md:22",
+      "busca": [
+       "speckit-<command>/SKILL.md"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/integrations/claude/__init__.py:65",
+      "busca": [
+       "\"/SKILL.md\""
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "una skill por comando",
+      "sk": [
+       "SK-0"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands",
+        "busca": [
+         "constitution.md",
+         "specify.md",
+         "clarify.md",
+         "plan.md",
+         "checklist.md",
+         "tasks.md",
+         "analyze.md",
+         "implement.md",
+         "converge.md"
+        ]
+       }
+      ],
+      "detalle": "constitution · specify · clarify · plan · checklist · tasks · analyze · implement · converge",
+      "descriptiva": true
+     }
+    ]
+   },
+   {
+    "nivel": 1,
+    "tipo": "carpeta",
+    "nombre": ".specify/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:447",
+      "busca": [
+       "\".specify\""
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:595",
+      "busca": [
+       "\".specify\""
+      ]
+     }
+    ],
+    "glosa": "Lo que Spec Kit deja en el repo"
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "memory/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/command_init.py:231",
+      "busca": [
+       "\"memory\""
+      ]
+     }
+    ],
+    "glosa": "La memoria del proyecto"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "constitution.md",
+    "sk": [
+     "SK-0",
+     "SK-1"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/command_init.py:231",
+      "busca": [
+       "\"constitution.md\""
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/constitution.md:127",
+      "busca": [
+       ".specify/memory/constitution.md"
+      ]
+     }
+    ],
+    "glosa": "Init la copia de la plantilla; constitution la completa",
+    "partes": [
+     {
+      "texto": "Core Principles",
+      "sk": [
+       "SK-1"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/constitution-template.md:4",
+        "busca": [
+         "## Core Principles"
+        ]
+       },
+       {
+        "ref": "SK:templates/constitution-template.md:26",
+        "busca": [
+         "[PRINCIPLE_5_NAME]"
+        ]
+       }
+      ],
+      "detalle": "cinco principios con nombre, del I al V"
+     },
+     {
+      "texto": "[SECTION_2_NAME] · [SECTION_3_NAME]",
+      "sk": [
+       "SK-1"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/constitution-template.md:32",
+        "busca": [
+         "## [SECTION_2_NAME]",
+         "Additional Constraints"
+        ]
+       },
+       {
+        "ref": "SK:templates/constitution-template.md:38",
+        "busca": [
+         "## [SECTION_3_NAME]",
+         "Development Workflow"
+        ]
+       }
+      ],
+      "detalle": "dos secciones a elegir; p. ej., Additional Constraints y Development Workflow"
+     },
+     {
+      "texto": "Governance",
+      "sk": [
+       "SK-1"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/constitution-template.md:44",
+        "busca": [
+         "## Governance",
+         "Amendments"
+        ]
+       },
+       {
+        "ref": "SK:templates/constitution-template.md:49",
+        "busca": [
+         "**Version**",
+         "**Ratified**",
+         "**Last Amended**"
+        ]
+       }
+      ],
+      "detalle": "las reglas para enmendarla; al pie, Version · Ratified · Last Amended"
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": ".constitution-template.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/presets/_manager.py:35",
+      "busca": [
+       ".constitution-template.json"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/presets/_manager.py:141",
+      "busca": [
+       "_CONSTITUTION_PROVENANCE_FILE",
+       "\"sha256\"",
+       "\"source\""
+      ]
+     },
+     {
+      "ref": "SK:docs/presets/api.md:292",
+      "busca": [
+       ".specify/memory/.constitution-template.json",
+       "constitution provenance"
+      ]
+     }
+    ],
+    "glosa": "De qué plantilla salió constitution.md, y su huella"
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "templates/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:447",
+      "busca": [
+       "\"templates\""
+      ]
+     }
+    ],
+    "glosa": "Las plantillas que usan los comandos"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "spec-template.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates",
+      "busca": [
+       "spec-template.md"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "plan-template.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates",
+      "busca": [
+       "plan-template.md"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "tasks-template.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates",
+      "busca": [
+       "tasks-template.md"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "checklist-template.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates",
+      "busca": [
+       "checklist-template.md"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "constitution-template.md",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates",
+      "busca": [
+       "constitution-template.md"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "scripts/bash/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:595",
+      "busca": [
+       "\"scripts\""
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:488",
+      "busca": [
+       "\"bash\" if script_type == \"sh\" else \"powershell\""
+      ]
+     }
+    ],
+    "glosa": "Los scripts que corren los comandos; o powershell/, según la opción --script"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "create-new-feature.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "create-new-feature.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "setup-plan.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "setup-plan.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "setup-tasks.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "setup-tasks.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "check-prerequisites.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "check-prerequisites.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "common.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "common.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "resolve-template.sh",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:scripts/bash",
+      "busca": [
+       "resolve-template.sh"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "markdown_sections.py",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:604",
+      "busca": [
+       "markdown_sections.py",
+       "sources.append(section_engine)"
+      ]
+     },
+     {
+      "ref": "SK:scripts/bash/common.sh:642",
+      "busca": [
+       "markdown_sections.py"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/markdown_sections.py:1",
+      "busca": [
+       "Bounded Markdown section replacement"
+      ]
+     }
+    ],
+    "glosa": "Reemplaza secciones de Markdown; lo usa common.sh"
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "workflows/speckit/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/command_init.py:878",
+      "busca": [
+       "\"workflows\" / \"speckit\""
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "workflow.yml",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/command_init.py:883",
+      "busca": [
+       "workflow.yml"
+      ]
+     },
+     {
+      "ref": "SK:workflows/speckit/workflow.yml:7",
+      "busca": [
+       "specify → plan → tasks → implement",
+       "review gates"
+      ]
+     }
+    ],
+    "glosa": "El ciclo specify → plan → tasks → implement, con compuertas de revisión, para correrlo desde el CLI"
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": "workflows/workflow-registry.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/workflows/catalog/_domain.py:80",
+      "busca": [
+       ".specify/workflows/workflow-registry.json",
+       "registry of installed workflows"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/command_init.py:892",
+      "busca": [
+       "wf_registry.add",
+       "\"speckit\""
+      ]
+     }
+    ],
+    "glosa": "Los workflows instalados: init anota speckit"
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "integrations/",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/integrations/manifest.py:182",
+      "busca": [
+       "\"integrations\"",
+       "manifest JSON"
+      ]
+     }
+    ],
+    "glosa": "Manifiestos: lo que instaló el agente y lo compartido"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "claude.manifest.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/integrations/manifest.py:182",
+      "busca": [
+       "{self.key}.manifest.json"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/integrations/manifest.py:148",
+      "busca": [
+       "Tracks files installed by a single integration"
+      ]
+     },
+     {
+      "ref": "SK:tests/integrations/test_integration_claude.py:229",
+      "busca": [
+       "claude.manifest.json"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "speckit.manifest.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:124",
+      "busca": [
+       "speckit.manifest.json",
+       "shared infrastructure manifest"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:717",
+      "busca": [
+       "speckit.manifest.json",
+       "not the per-integration manifest"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": "integration.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/integration_state.py:13",
+      "busca": [
+       ".specify/integration.json"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/workflows/engine.py:1480",
+      "busca": [
+       "default integration key"
+      ]
+     },
+     {
+      "ref": "SK:docs/upgrade.md:132",
+      "busca": [
+       ".specify/integration.json",
+       "installed_integrations"
+      ]
+     }
+    ],
+    "glosa": "El agente por defecto y los instalados"
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": "init-options.json",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/_init_options.py:9",
+      "busca": [
+       ".specify/init-options.json"
+      ]
+     },
+     {
+      "ref": "SK:src/specify_cli/command_init.py:913",
+      "busca": [
+       "\"integration\"",
+       "\"script\"",
+       "\"feature_numbering\"",
+       "\"speckit_version\""
+      ]
+     }
+    ],
+    "glosa": "Lo que se eligió en init: el agente, los scripts, la numeración y la versión"
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": ".gitignore",
+    "sk": [
+     "SK-0"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:src/specify_cli/shared_infra.py:716",
+      "busca": [
+       "\".gitignore\"",
+       "machine-local state"
+      ]
+     },
+     {
+      "ref": "SK:docs/overview/core.md:91",
+      "busca": [
+       "managed `.specify/.gitignore`",
+       "feature.json"
+      ]
+     }
+    ],
+    "glosa": "Deja fuera de git lo de cada máquina: feature.json"
+   },
+   {
+    "nivel": 2,
+    "tipo": "archivo",
+    "nombre": "feature.json",
+    "sk": [
+     "SK-2"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:104",
+      "busca": [
+       ".specify/feature.json"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/specify.md:112",
+      "busca": [
+       "locate the feature directory"
+      ]
+     }
+    ],
+    "glosa": "Dónde está la funcionalidad en curso, para los pasos que siguen"
+   },
+   {
+    "nivel": 1,
+    "tipo": "carpeta",
+    "nombre": "specs/",
+    "sk": [
+     "SK-2"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:86",
+      "busca": [
+       "specs/"
+      ]
+     }
+    ],
+    "glosa": "Una carpeta por funcionalidad"
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "001-alta-de-tramo/",
+    "sk": [
+     "SK-2"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:93",
+      "busca": [
+       "NNN",
+       "3-digit"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/specify.md:68",
+      "busca": [
+       "2-4 word short name"
+      ]
+     }
+    ],
+    "glosa": "NNN-nombre: un número de tres cifras y un nombre corto",
+    "marca": "ILUSTRATIVO"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "spec.md",
+    "sk": [
+     "SK-2",
+     "SK-3"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:101",
+      "busca": [
+       "spec.md"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/clarify.md:208",
+      "busca": [
+       "Write the updated spec"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "Feature Branch · Created · Status · Input",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/spec-template.md:5",
+        "busca": [
+         "**Feature Branch**",
+         "**Created**",
+         "**Status**",
+         "**Input**"
+        ]
+       }
+      ],
+      "detalle": "la cabecera; Input es la descripción que recibió specify"
+     },
+     {
+      "texto": "User Scenarios & Testing",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/spec-template.md:11",
+        "busca": [
+         "## User Scenarios & Testing"
+        ]
+       },
+       {
+        "ref": "SK:templates/spec-template.md:26",
+        "busca": [
+         "### User Story 1",
+         "Priority: P1"
+        ]
+       },
+       {
+        "ref": "SK:templates/spec-template.md:55",
+        "busca": [
+         "Priority: P3"
+        ]
+       },
+       {
+        "ref": "SK:templates/spec-template.md:71",
+        "busca": [
+         "### Edge Cases"
+        ]
+       }
+      ],
+      "detalle": "User Story 1 a 3, con prioridad P1 a P3 · Edge Cases"
+     },
+     {
+      "texto": "Requirements",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/spec-template.md:81",
+        "busca": [
+         "## Requirements"
+        ]
+       },
+       {
+        "ref": "SK:templates/spec-template.md:89",
+        "busca": [
+         "### Functional Requirements",
+         "FR-001"
+        ]
+       },
+       {
+        "ref": "SK:templates/spec-template.md:101",
+        "busca": [
+         "### Key Entities"
+        ]
+       }
+      ],
+      "detalle": "Functional Requirements (FR-001…) · Key Entities"
+     },
+     {
+      "texto": "Success Criteria",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/spec-template.md:110",
+        "busca": [
+         "## Success Criteria",
+         "### Measurable Outcomes",
+         "SC-001"
+        ]
+       }
+      ],
+      "detalle": "Measurable Outcomes (SC-001…)"
+     },
+     {
+      "texto": "Assumptions",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/spec-template.md:120",
+        "busca": [
+         "## Assumptions"
+        ]
+       }
+      ]
+     },
+     {
+      "texto": "Clarifications",
+      "sk": [
+       "SK-3"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/clarify.md:185",
+        "busca": [
+         "## Clarifications",
+         "### Session YYYY-MM-DD"
+        ]
+       },
+       {
+        "ref": "SK:templates/commands/clarify.md:201",
+        "busca": [
+         "one bullet per accepted answer"
+        ]
+       }
+      ],
+      "detalle": "Session AAAA-MM-DD: una línea por respuesta; la agrega clarify"
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "carpeta",
+    "nombre": "checklists/",
+    "sk": [
+     "SK-2",
+     "SK-5"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:150",
+      "busca": [
+       "checklists/"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/checklist.md:140",
+      "busca": [
+       "checklists/"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 4,
+    "tipo": "archivo",
+    "nombre": "requirements.md",
+    "sk": [
+     "SK-2",
+     "SK-3"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/specify.md:150",
+      "busca": [
+       "checklists/requirements.md"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/clarify.md:210",
+      "busca": [
+       "checklists/requirements.md"
+      ]
+     }
+    ],
+    "glosa": "La revisión de la spec: specify la crea y clarify la repasa",
+    "partes": [
+     {
+      "texto": "Content Quality · Requirement Completeness · Feature Readiness · Notes",
+      "sk": [
+       "SK-2"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/specify.md:162",
+        "busca": [
+         "## Content Quality",
+         "## Requirement Completeness"
+        ]
+       },
+       {
+        "ref": "SK:templates/commands/specify.md:180",
+        "busca": [
+         "## Feature Readiness",
+         "## Notes"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 4,
+    "tipo": "archivo",
+    "nombre": "<dominio>.md",
+    "sk": [
+     "SK-5"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/checklist.md:142",
+      "busca": [
+       "ux.md",
+       "api.md",
+       "security.md",
+       "[domain].md"
+      ]
+     }
+    ],
+    "glosa": "p. ej., ux.md, api.md, security.md: uno por tema",
+    "partes": [
+     {
+      "texto": "[Category 1] · [Category 2] · Notes",
+      "sk": [
+       "SK-5"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/checklist-template.md:27",
+        "busca": [
+         "## [Category 1]",
+         "CHK001",
+         "## [Category 2]"
+        ]
+       },
+       {
+        "ref": "SK:templates/checklist-template.md:37",
+        "busca": [
+         "## Notes"
+        ]
+       },
+       {
+        "ref": "SK:templates/commands/checklist.md:139",
+        "busca": [
+         "Unit Tests for Requirements"
+        ]
+       }
+      ],
+      "detalle": "ítems CHK001…: «pruebas unitarias» de los requisitos, no del código"
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "plan.md",
+    "sk": [
+     "SK-4"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:51",
+      "busca": [
+       "plan.md"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/plan.md:64",
+      "busca": [
+       "Load IMPL_PLAN template"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "Summary",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/plan-template.md:9",
+        "busca": [
+         "## Summary"
+        ]
+       }
+      ]
+     },
+     {
+      "texto": "Technical Context",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/plan-template.md:13",
+        "busca": [
+         "## Technical Context"
+        ]
+       },
+       {
+        "ref": "SK:templates/plan-template.md:25",
+        "busca": [
+         "**Language/Version**",
+         "**Primary Dependencies**",
+         "**Storage**",
+         "**Testing**",
+         "**Target Platform**"
+        ]
+       }
+      ],
+      "detalle": "Language/Version · Primary Dependencies · Storage · Testing · Target Platform…"
+     },
+     {
+      "texto": "Constitution Check",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/plan-template.md:40",
+        "busca": [
+         "## Constitution Check",
+         "Must pass before Phase 0 research",
+         "Re-check after Phase 1"
+        ]
+       }
+      ],
+      "detalle": "la compuerta: antes de la fase 0, y de nuevo después de la 1"
+     },
+     {
+      "texto": "Project Structure",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/plan-template.md:47",
+        "busca": [
+         "## Project Structure",
+         "### Documentation"
+        ]
+       },
+       {
+        "ref": "SK:templates/plan-template.md:64",
+        "busca": [
+         "### Source Code",
+         "src/"
+        ]
+       }
+      ],
+      "detalle": "Documentation (esta carpeta) · Source Code: la forma de src/ y tests/"
+     },
+     {
+      "texto": "Complexity Tracking",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/plan-template.md:107",
+        "busca": [
+         "## Complexity Tracking",
+         "Fill ONLY if Constitution Check has violations"
+        ]
+       }
+      ],
+      "detalle": "sólo si hay que justificar algo que la constitución no deja"
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "research.md",
+    "sk": [
+     "SK-4"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:52",
+      "busca": [
+       "research.md",
+       "Phase 0"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/plan.md:130",
+      "busca": [
+       "research.md"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "Decision · Rationale · Alternatives considered",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/plan.md:130",
+        "busca": [
+         "research.md",
+         "Decision:",
+         "Rationale:",
+         "Alternatives considered:"
+        ]
+       },
+       {
+        "ref": "SK:templates/commands/plan.md:124",
+        "busca": [
+         "For each unknown in Technical Context"
+        ]
+       }
+      ],
+      "detalle": "una entrada por cada incógnita: la fase 0"
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "data-model.md",
+    "sk": [
+     "SK-4"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:53",
+      "busca": [
+       "data-model.md",
+       "Phase 1"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/plan.md:141",
+      "busca": [
+       "data-model.md"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "entidades: nombre, campos y relaciones",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/plan.md:142",
+        "busca": [
+         "data-model.md",
+         "Entity name, fields, relationships",
+         "Validation rules",
+         "State transitions"
+        ]
+       }
+      ],
+      "detalle": "reglas de validación · cambios de estado (fase 1)",
+      "descriptiva": true
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "quickstart.md",
+    "sk": [
+     "SK-4"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:54",
+      "busca": [
+       "quickstart.md",
+       "Phase 1"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/plan.md:152",
+      "busca": [
+       "quickstart.md"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "escenarios de validación",
+      "sk": [
+       "SK-4"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/plan.md:153",
+        "busca": [
+         "quickstart.md",
+         "Include prerequisites, setup commands, test/run commands, and expected outcomes"
+        ]
+       }
+      ],
+      "detalle": "prerrequisitos · preparación · órdenes de prueba y de ejecución · resultados esperados",
+      "descriptiva": true
+     }
+    ]
+   },
+   {
+    "nivel": 3,
+    "tipo": "carpeta",
+    "nombre": "contracts/",
+    "sk": [
+     "SK-4"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:55",
+      "busca": [
+       "contracts/",
+       "Phase 1"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/plan.md:148",
+      "busca": [
+       "Define interface contracts",
+       "Skip if project is purely internal"
+      ]
+     }
+    ],
+    "glosa": "Las interfaces que el sistema expone (una API, las órdenes de un CLI…); no va si el proyecto es interno"
+   },
+   {
+    "nivel": 3,
+    "tipo": "archivo",
+    "nombre": "tasks.md",
+    "sk": [
+     "SK-6",
+     "SK-8",
+     "SK-9"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/plan-template.md:56",
+      "busca": [
+       "tasks.md"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/tasks.md:83",
+      "busca": [
+       "Generate tasks.md"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/implement.md:169",
+      "busca": [
+       "tasks file"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/converge.md:210",
+      "busca": [
+       "Phase N: Convergence"
+      ]
+     }
+    ],
+    "partes": [
+     {
+      "texto": "Format · Path Conventions",
+      "sk": [
+       "SK-6"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/tasks-template.md:18",
+        "busca": [
+         "## Format: `[ID] [P?] [Story] Description`",
+         "**[P]**",
+         "US1",
+         "## Path Conventions"
+        ]
+       }
+      ],
+      "detalle": "[ID] [P?] [Story] Description: [P], en paralelo; [Story], US1, US2…"
+     },
+     {
+      "texto": "Phase 1: Setup · Phase 2: Foundational",
+      "sk": [
+       "SK-6"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/tasks-template.md:53",
+        "busca": [
+         "## Phase 1: Setup",
+         "## Phase 2: Foundational"
+        ]
+       }
+      ]
+     },
+     {
+      "texto": "Phase 3: User Story 1",
+      "sk": [
+       "SK-6"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/tasks-template.md:77",
+        "busca": [
+         "## Phase 3: User Story 1"
+        ]
+       },
+       {
+        "ref": "SK:templates/tasks-template.md:86",
+        "busca": [
+         "### Tests for User Story 1 (OPTIONAL",
+         "### Implementation for User Story 1"
+        ]
+       },
+       {
+        "ref": "SK:templates/tasks-template.md:103",
+        "busca": [
+         "## Phase 4: User Story 2"
+        ]
+       }
+      ],
+      "detalle": "una fase por historia: Tests for User Story 1 (OPTIONAL: sólo si se piden) · Implementation for User Story 1"
+     },
+     {
+      "texto": "Phase N: Polish & Cross-Cutting Concerns",
+      "sk": [
+       "SK-6"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/tasks-template.md:150",
+        "busca": [
+         "## Phase N: Polish & Cross-Cutting Concerns"
+        ]
+       }
+      ]
+     },
+     {
+      "texto": "Dependencies & Execution Order · Parallel Example · Implementation Strategy · Notes",
+      "sk": [
+       "SK-6"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/tasks-template.md:163",
+        "busca": [
+         "## Dependencies & Execution Order"
+        ]
+       },
+       {
+        "ref": "SK:templates/tasks-template.md:199",
+        "busca": [
+         "## Parallel Example"
+        ]
+       },
+       {
+        "ref": "SK:templates/tasks-template.md:213",
+        "busca": [
+         "## Implementation Strategy"
+        ]
+       },
+       {
+        "ref": "SK:templates/tasks-template.md:244",
+        "busca": [
+         "## Notes"
+        ]
+       }
+      ]
+     },
+     {
+      "texto": "[X] en cada tarea terminada",
+      "sk": [
+       "SK-8"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/implement.md:169",
+        "busca": [
+         "mark the task off as [X]"
+        ]
+       }
+      ],
+      "descriptiva": true
+     },
+     {
+      "texto": "Phase N: Convergence",
+      "sk": [
+       "SK-9"
+      ],
+      "fuentes": [
+       {
+        "ref": "SK:templates/commands/converge.md:210",
+        "busca": [
+         "## Phase N: Convergence"
+        ]
+       },
+       {
+        "ref": "SK:templates/commands/converge.md:82",
+        "busca": [
+         "byte-for-byte unchanged"
+        ]
+       }
+      ],
+      "detalle": "las tareas que faltan, al final; si no falta nada, no la escribe"
+     }
+    ]
+   },
+   {
+    "nivel": 1,
+    "tipo": "carpeta",
+    "nombre": "src/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "\"/src/\""
+      ]
+     },
+     {
+      "ref": "SK:templates/plan-template.md:69",
+      "busca": [
+       "src/"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/implement.md:149",
+      "busca": [
+       "Execute implementation following the task plan"
+      ]
+     }
+    ],
+    "glosa": "El código, por capas: las del esqueleto de la guía 1. La forma la fija plan.md (Project Structure)",
+    "marca": "ILUSTRATIVO",
+    "marca_hijos": true
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Domain/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Domain.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Application/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Application.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Infrastructure/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Infrastructure.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Contracts/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Contracts.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.WebAPI/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.WebAPI.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Panel/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Panel.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 1,
+    "tipo": "carpeta",
+    "nombre": "tests/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "\"/tests/\""
+      ]
+     },
+     {
+      "ref": "SK:templates/tasks-template.md:12",
+      "busca": [
+       "Tests are OPTIONAL - only include them if explicitly requested"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/implement.md:149",
+      "busca": [
+       "Execute implementation following the task plan"
+      ]
+     }
+    ],
+    "glosa": "Las pruebas, sólo si la spec las pide: entonces tasks.md trae sus tareas",
+    "marca": "ILUSTRATIVO",
+    "marca_hijos": true
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Domain.Tests/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Domain.Tests.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Application.Tests/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Application.Tests.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.Infrastructure.Tests/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.Infrastructure.Tests.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 2,
+    "tipo": "carpeta",
+    "nombre": "Tramos.WebAPI.Tests/",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "EJ-N1.11.Tramos.WebAPI.Tests.csproj"
+      ]
+     }
+    ]
+   },
+   {
+    "nivel": 1,
+    "tipo": "archivo",
+    "nombre": "Tramos.slnx",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
+      "busca": [
+       "<Solution>"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/implement.md:149",
+      "busca": [
+       "Execute implementation"
+      ]
+     }
+    ],
+    "glosa": "La solución, con los proyectos de src/ y de tests/",
+    "marca": "ILUSTRATIVO"
+   },
+   {
+    "nivel": 1,
+    "tipo": "archivo",
+    "nombre": ".gitignore",
+    "sk": [
+     "SK-8"
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/implement.md:103",
+      "busca": [
+       ".gitignore",
+       "git repo"
+      ]
+     }
+    ],
+    "glosa": "Implement la crea o la revisa, según la tecnología del proyecto"
+   }
+  ],
+  "notas": [
+   {
+    "t": "nota",
+    "id": "ARBOL-SIN-ARCHIVO",
+    "titulo": "Lo que no deja un archivo nuevo",
+    "lineas": [
+     "Analyze (SK-7) no escribe: el informe sale en el chat («Output a Markdown report (no file writes)», analyze.md).",
+     "Clarify (SK-3) completa spec.md y repasa requirements.md. Converge (SK-9) sólo agrega la fase Convergence al final de tasks.md.",
+     "Cada nombre sale del repo de Spec Kit en la etiqueta v1.4.9 (las plantillas, los comandos y el código de specify init), salvo lo ILUSTRATIVO."
+    ],
+    "fuentes": [
+     {
+      "ref": "SK:templates/commands/analyze.md:177",
+      "busca": [
+       "no file writes"
+      ]
+     },
+     {
+      "ref": "SK:templates/commands/converge.md:73",
+      "busca": [
+       "only** write is appending"
+      ]
+     }
+    ]
+   }
+  ],
+  "inventario": {
+   "ref": "SK:tests/integrations/test_integration_base_skills.py:472",
+   "integracion": "claude",
+   "script": "sh"
+  }
+ }
+}

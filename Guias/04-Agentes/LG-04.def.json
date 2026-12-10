@@ -1,0 +1,913 @@
+{
+ "id": "LG-04",
+ "version": "2.0",
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 60,
+  "fondo": "#ffffff",
+  "sep_banda": 56,
+  "col": {
+   "L": [
+    60,
+    880
+   ],
+   "C": [
+    990,
+    500
+   ],
+   "carril": [
+    1512,
+    1548
+   ],
+   "R": [
+    1580,
+    760
+   ]
+  },
+  "rama": {
+   "I": [
+    60,
+    1120
+   ],
+   "D": [
+    1220,
+    1120
+   ],
+   "sub_temas": 620,
+   "hueco": 40
+  }
+ },
+ "colores": {
+  "texto": "#111111",
+  "suave": "#4a4a4a",
+  "relleno": "#efefef",
+  "relleno2": "#f7f7f7",
+  "borde": "#8c8c8c",
+  "linea": "#222222",
+  "regla": "#b4b4b4"
+ },
+ "estilos": {
+  "sup": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 22,
+   "color": "suave"
+  },
+  "titulo": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 60,
+   "color": "texto"
+  },
+  "arco": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 30,
+   "color": "texto"
+  },
+  "apertura": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 32,
+   "color": "texto"
+  },
+  "paso": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 36,
+   "color": "texto"
+  },
+  "id": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 22,
+   "color": "suave"
+  },
+  "preg": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 27,
+   "color": "texto"
+  },
+  "rama": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 27,
+   "color": "texto"
+  },
+  "tema": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 27,
+   "color": "texto"
+  },
+  "cuerpo": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 24,
+   "color": "texto"
+  },
+  "noes": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 24,
+   "color": "suave",
+   "it": true
+  },
+  "chico": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 22,
+   "color": "suave"
+  },
+  "pq": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 23,
+   "color": "texto"
+  },
+  "art-tit": {
+   "fam": "mono",
+   "peso": "b",
+   "px": 24,
+   "color": "texto"
+  },
+  "art": {
+   "fam": "mono",
+   "peso": "r",
+   "px": 22,
+   "color": "texto"
+  },
+  "cita": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 24,
+   "color": "texto"
+  },
+  "bloque-tit": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 24,
+   "color": "texto"
+  },
+  "marca": {
+   "fam": "sans",
+   "peso": "b",
+   "px": 22,
+   "color": "suave"
+  },
+  "rotulo": {
+   "fam": "sans",
+   "peso": "r",
+   "px": 22,
+   "color": "suave"
+  }
+ },
+ "cabecera": {
+  "sup": "Guías de estudio · Activos viales · lámina de la guía 4 · 6 unidades, 17 temas · pizarra",
+  "titulo": {
+   "id": "TIT",
+   "t": "Guía 4 · Agentes, orquestación, skills y memoria"
+  },
+  "arco": {
+   "id": "ARCO",
+   "t": "cómo se pasa de un modelo que sólo escribe texto a un asistente que consulta un tramo y anota un bache, y cómo lo arma o lo organiza cada marco"
+  },
+  "pregunta": {
+   "id": "PREG",
+   "t": "¿Qué piezas hacen falta para que un asistente consulte un tramo y anote un bache por mí, y dónde pone esas piezas cada marco?"
+  },
+  "izq": [
+   {
+    "tipo": "nota",
+    "id": "APERTURA",
+    "titulo": "Dos palabras que no se confunden",
+    "lineas": [
+     "**Herramienta:** la función que el modelo pide y el código ejecuta.",
+     "**Agente de código:** el programa que ejecuta al modelo.",
+     "No es lo mismo: la guía usa cada palabra para una sola cosa."
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "PPS",
+    "est": "chico",
+    "t": "Marca PPS: «sin fuente en el Plan» en las seis unidades y los 17 temas. La guía va completa."
+   },
+   {
+    "tipo": "texto",
+    "id": "PRE",
+    "est": "chico",
+    "t": "Antes: C# básico → guía 1, U-N1.0. Python básico (externo) para T-N11.4.1 y T-N11.4.2."
+   }
+  ],
+  "der": [
+   {
+    "tipo": "ejemplo",
+    "id": "MON",
+    "titulo": "Ejemplo común: el asistente de inspección de tramos",
+    "citas": [
+     {
+      "id": "MON-T1",
+      "rotulo": "Tarea 1 · consultar",
+      "t": "«¿Qué defectos abiertos tiene el tramo T-12?»"
+     },
+     {
+      "id": "MON-T2",
+      "rotulo": "Tarea 2 · registrar",
+      "t": "«Anotá un bache en el km 3,2 del mismo tramo»"
+     }
+    ],
+    "pie": "Asistente de consola, sin la aplicación (E1, E2). La verificación: las dos respuestas y el registro guardado.",
+    "marca": "ILUSTRATIVO: datos inventados"
+   },
+   {
+    "tipo": "leyenda",
+    "id": "LEY",
+    "lineas": [
+     "Cada paso es un capítulo: a la izquierda, su pregunta y sus temas; en el centro, la caja gris del artefacto que deja; a la derecha, el ejemplo del caso.",
+     "Las flechas del centro bajan de un artefacto al siguiente. «se realimenta» marca un ciclo.",
+     "→ guía n, U-… es una remisión: el tema se explica en esa guía.",
+     "Siglas: E1 consultar un tramo, E2 registrar un bache y E7 del problema a las tareas del equipo (escenarios del temario). B es el método tradicional (guía 3) y C, SDD (guía 5). PPS: la práctica profesional supervisada; «sin fuente en el Plan» quiere decir que su Plan de Trabajo no lo nombra."
+    ]
+   }
+  ]
+ },
+ "bandas": [
+  {
+   "tipo": "paso",
+   "id": "U-N11.1",
+   "n": 1,
+   "nombre": "Modelo, contexto y herramienta",
+   "pregunta": "¿Qué ve el modelo cuando responde, y cómo hace algo más que escribir texto?",
+   "temas": [
+    {
+     "id": "T-N11.1.1",
+     "titulo": "Modelo y contexto",
+     "es": "Modelo y contexto: lo que no está en el contexto no existe para el modelo. El modelo interpreta, razona y decide con el texto que tiene en contexto; cada archivo cargado ocupa contexto.",
+     "noes": "No es la memoria: la memoria es una de las fuentes del contexto."
+    },
+    {
+     "id": "T-N11.1.2",
+     "titulo": "Herramienta",
+     "es": "Herramienta: el modelo pide, el código ejecuta. Así lee una base o guarda un dato.",
+     "noes": "No es la skill, ni el agente de código."
+    }
+   ],
+   "ejemplos": "Ejemplos: EJ-N12.8, primera herramienta de sólo lectura · EJ-N11.12, sólo su SALIDA.md, leída como corrida marcada.",
+   "remisiones": [
+    "→ guía 1, U-N1.0 (C#)"
+   ],
+   "artefactos": [
+    {
+     "id": "P1",
+     "p": 1,
+     "pregunta": "¿Qué texto tiene delante el modelo?",
+     "titulo": "Lista del contexto",
+     "contenido": [
+      "qué entró al contexto",
+      "qué herramienta pidió el modelo",
+      "qué ejecutó el código"
+     ]
+    },
+    {
+     "id": "P2",
+     "p": 2,
+     "pregunta": "¿Cómo hace algo más que escribir?",
+     "titulo": "Firma de una herramienta",
+     "contenido": [
+      "el modelo pide",
+      "el código ejecuta"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "EJ1",
+     "titulo": "En el caso",
+     "citas": [
+      {
+       "id": "EJ1-a",
+       "rotulo": "La pregunta entra al contexto:",
+       "t": "«¿Qué defectos abiertos tiene el tramo T-12?»"
+      },
+      {
+       "id": "EJ1-b",
+       "rotulo": "El modelo pide la herramienta; el código la ejecuta:",
+       "t": "consultar_defectos(tramo = \"T-12\")",
+       "mono": true
+      }
+     ],
+     "marca": "ILUSTRATIVO"
+    },
+    {
+     "tipo": "guia",
+     "id": "G1",
+     "t": "Pregunta guía: ¿qué pasa si la herramienta devuelve más datos de los necesarios?"
+    }
+   ]
+  },
+  {
+   "tipo": "paso",
+   "id": "U-N11.2",
+   "n": 2,
+   "nombre": "Agente, subagente y orquestación",
+   "pregunta": "¿Quién decide el próximo paso, y cuándo conviene que lo haga otro agente?",
+   "temas": [
+    {
+     "id": "T-N11.2.1",
+     "titulo": "Agente",
+     "es": "Agente: el modelo dirige el bucle. En el workflow, el camino es fijo en código. Un agente tiene rol, instrucciones, contexto, herramientas, memoria de trabajo y criterio de finalización.",
+     "noes": "No es un asistente que sólo responde texto (escalón 0)."
+    },
+    {
+     "id": "T-N11.2.2",
+     "titulo": "Agente definido y subagente",
+     "es": "Subagente: otro agente, con su propio contexto. El efímero nace con una carta escrita en ese momento y desaparece al terminar; el definido es un archivo markdown con encabezado YAML.",
+     "noes": "No es un rol escrito dentro del mismo prompt, que comparte el contexto."
+    },
+    {
+     "id": "T-N11.2.3",
+     "titulo": "Orquestación",
+     "es": "Orquestación: quién reparte, en qué orden y quién decide. Centralizada o no, secuencial o paralela, jerárquica; la persona puede ser el puente que decide.",
+     "noes": "Más agentes no es mejor: EJ-N12.12 mide si hace falta un segundo."
+    }
+   ],
+   "ejemplos": "Ejemplos: EJ-N12.11, agente con aprobación · EJ-N11.1, un agente definido · EJ-N12.12, uno o varios agentes.",
+   "remisiones": [],
+   "artefactos": [
+    {
+     "id": "P3",
+     "p": 3,
+     "pregunta": "¿Quién decide el próximo paso?",
+     "titulo": "Decisión de escalón",
+     "contenido": [
+      "Escalera de agencia:",
+      "0 Llamada única",
+      "1 Con herramientas",
+      "2 Workflow",
+      "3 Agente",
+      "+ el motivo del escalón"
+     ],
+     "ciclo": {
+      "id": "CICLO-1",
+      "a": "P1",
+      "t": "↺ Bucle del agente: el modelo pide, el código ejecuta y el modelo decide el próximo paso · se realimenta"
+     }
+    },
+    {
+     "id": "P4",
+     "p": 4,
+     "pregunta": "¿Conviene que otro lo haga, con su contexto?",
+     "titulo": "Ficha de agente",
+     "contenido": [
+      "name, description (obligatorios)",
+      "tools, model, memory (opcionales)",
+      "cuerpo: rol, instrucciones, contexto, herramientas, criterio de finalización",
+      "vive en .claude/agents/"
+     ]
+    },
+    {
+     "id": "P5",
+     "p": 5,
+     "pregunta": "¿Quién reparte y quién decide al final?",
+     "titulo": "Esquema de coordinación",
+     "contenido": [
+      "quién reparte",
+      "en qué orden: secuencial o paralela",
+      "quién decide al final"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "EJ2",
+     "titulo": "En el caso",
+     "citas": [
+      {
+       "id": "EJ2-a",
+       "rotulo": "Decisión de escalón para anotar el bache:",
+       "t": "«Escalón 1, con herramientas: alcanza con que el modelo pida registrar_defecto. No hace falta un agente ni un segundo agente.» Lo revisa un compañero."
+      }
+     ],
+     "marca": "ILUSTRATIVO"
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB2",
+     "malo": [
+      "un agente para lo que resuelve una función"
+     ],
+     "bueno": [
+      "Si alcanza una función, no se usa un agente."
+     ]
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB2b",
+     "malo": [
+      "más agentes, por las dudas"
+     ],
+     "bueno": [
+      "un segundo agente sólo si se mide que hace falta (EJ-N12.12)"
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "paso",
+   "id": "U-N11.3",
+   "n": 3,
+   "nombre": "Skills y memoria",
+   "pregunta": "¿Cómo se fija una vez lo que el agente tiene que saber hacer y recordar?",
+   "temas": [
+    {
+     "id": "T-N11.3.1",
+     "titulo": "Skill",
+     "es": "Skill: instrucciones que el agente lee; no se ejecuta. Una carpeta con un SKILL.md: la descripción está siempre en contexto y el cuerpo entra al usarse. Responde al «cómo».",
+     "noes": "No es una herramienta: no se ejecuta, se lee.",
+     "remisiones": [
+      "→ guía 3, U-N7.3 (la historia de usuario)"
+     ]
+    },
+    {
+     "id": "T-N11.3.2",
+     "titulo": "Memoria",
+     "es": "Memoria: la de la conversación y la del proyecto. La persistente son archivos markdown que el agente escribe y lee; CLAUDE.md se carga en cada sesión y lo escribe la persona.",
+     "noes": "No es la constitución como artefacto de SDD.",
+     "remisiones": [
+      "→ guía 5, T-N8.2.1 (la constitución)"
+     ]
+    },
+    {
+     "id": "T-N11.3.3",
+     "titulo": "Elegir el mecanismo",
+     "es": "Elegir el mecanismo: regla en el prompt, memoria, CLAUDE.md, hook, skill, agente definido, servidor MCP o plugin. El agente es el quién, la skill el cómo y el MCP el de dónde. MCP: de dónde vienen las herramientas; el servidor MCP como concepto es de este tema.",
+     "noes": "No es «ponerlo todo en el prompt».",
+     "remisiones": [
+      "→ guía 6, T-N12.5.2 (caso de uso como herramienta)"
+     ]
+    }
+   ],
+   "ejemplos": "Ejemplos: EJ-N11.2, una skill escrita · EJ-N11.8, una skill propia del caso · EJ-N12.13, servidor y cliente MCP.",
+   "remisiones": [],
+   "artefactos": [
+    {
+     "id": "P6",
+     "p": 6,
+     "pregunta": "¿Cómo escribo una vez un procedimiento?",
+     "titulo": "SKILL.md",
+     "contenido": [
+      "name: hasta 64; minúsculas, números y guiones",
+      "description: hasta 1024; qué hace y cuándo usarla",
+      "cuerpo: pasos, ejemplos de entrada y salida, casos borde",
+      "scripts/ references/ assets/ (opcionales)"
+     ]
+    },
+    {
+     "id": "P7",
+     "p": 7,
+     "pregunta": "¿Qué recuerda entre sesiones?",
+     "titulo": "CLAUDE.md",
+     "contenido": [
+      "qué es el proyecto",
+      "cómo se compila y se prueba",
+      "convenciones",
+      "reglas que valen siempre",
+      "qué no hacer",
+      "→ la constitución (guía 5)"
+     ],
+     "ciclo": {
+      "id": "CICLO-2",
+      "a": "P1",
+      "t": "↺ La memoria entra al contexto de la sesión siguiente · se realimenta"
+     }
+    },
+    {
+     "id": "P8",
+     "p": 8,
+     "pregunta": "¿Regla, memoria, skill, agente o MCP?",
+     "titulo": "Decisión de mecanismo",
+     "contenido": [
+      "regla en el prompt",
+      "memoria · CLAUDE.md · hook",
+      "skill · agente definido",
+      "servidor MCP · plugin"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "EJ3",
+     "titulo": "En el caso",
+     "citas": [
+      {
+       "id": "EJ3-a",
+       "rotulo": "Una skill para anotar defectos:",
+       "t": "name: registrar-defecto\ndescription: Anota un defecto en un tramo. Usala cuando piden registrar un bache.",
+       "mono": true
+      }
+     ],
+     "marca": "ILUSTRATIVO"
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB3",
+     "malo": [
+      "ponerlo todo en el prompt"
+     ],
+     "bueno": [
+      "cada comportamiento en su mecanismo: agente = quién, skill = cómo, MCP = de dónde"
+     ]
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB3b",
+     "malo": [
+      "una skill para algo que debe valer siempre"
+     ],
+     "bueno": [
+      "un hook"
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "bifurcacion",
+   "id": "BIF-BANDA",
+   "titulo": "Paso 4 y paso 5: la bifurcación",
+   "pregunta": {
+    "id": "BIF",
+    "t": "¿El agente va a vivir dentro de mi aplicación o va a trabajar sobre mi proyecto?"
+   },
+   "artefacto": {
+    "id": "P9",
+    "p": 9,
+    "pregunta": "¿Vive en mi aplicación o trabaja sobre mi proyecto?",
+    "titulo": "Familia elegida",
+    "contenido": [
+     "construir u organizar"
+    ]
+   },
+   "ramas": [
+    {
+     "id": "U-N11.4",
+     "n": 4,
+     "lado": "I",
+     "nombre": "Frameworks para construir agentes con código",
+     "rama": {
+      "id": "RAMA-I",
+      "t": "**Construir con código:** LangChain · OpenAI Agents SDK · Semantic Kernel → Microsoft Agent Framework"
+     },
+     "explica": "El agente vive dentro de la aplicación.",
+     "pregunta": "Si el agente va a vivir dentro de mi aplicación, ¿con qué lo armo?",
+     "temas": [
+      {
+       "id": "T-N11.4.1",
+       "titulo": "LangChain (con LangGraph)",
+       "es": "Arma el agente combinando piezas intercambiables: modelo, herramientas, memoria. LangGraph orquesta procesos largos y con estado. Python; langchain 1.5.2.",
+       "noes": "No es LangGraph, ni un producto de .NET, ni el Agents SDK."
+      },
+      {
+       "id": "T-N11.4.2",
+       "titulo": "Agents SDK",
+       "es": "El de OpenAI, con pocas piezas: agentes, handoffs (un agente le pasa el trabajo a otro), guardrails, sessions y tracing. Python; openai-agents 0.26.2.",
+       "noes": "No es la API de OpenAI a secas. El Claude Agent SDK se menciona al lado: no es un séptimo marco."
+      },
+      {
+       "id": "T-N11.4.3",
+       "titulo": "Semantic Kernel y su sucesor, MAF",
+       "es": "MAF (Microsoft Agent Framework) es el sucesor directo de Semantic Kernel y de AutoGen: el agente en .NET. SK, sólo si ya está. Microsoft.Agents.AI 1.26.0.",
+       "noes": "MAF no es Microsoft.Extensions.AI, sobre la que se construye.",
+       "remisiones": [
+        "→ guía 1, U-N1.5 (el caso de uso)"
+       ]
+      }
+     ],
+     "ejemplos": "Ejemplos: EJ-N11.9, la base común · EJ-N11.10 a 11.12, un marco cada uno · EJ-N12.14, sólo para quien migra de SK.",
+     "artefacto": {
+      "id": "FAM-C",
+      "titulo": "Familia: construir",
+      "contenido": [
+       "en cada marco, dónde se definen el agente, las herramientas y la memoria"
+      ]
+     },
+     "derecha": [
+      {
+       "tipo": "ejemplo",
+       "id": "EJ4",
+       "titulo": "En el caso",
+       "citas": [
+        {
+         "id": "EJ4-a",
+         "rotulo": "El mismo asistente en los tres marcos:",
+         "t": "«Cada marco registra consultar_defectos y registrar_defecto como herramientas del agente. En MAF, la herramienta llama al caso de uso de la guía 1 (T-N11.4.3).»"
+        }
+       ],
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "tipo": "carpeta",
+       "id": "CARP-C",
+       "titulo": "Ejemplos/04-Agentes/",
+       "contenido": [
+        "00-Comun/  (enunciado y verificación)",
+        "01-LangChain/",
+        "02-Agents-SDK/",
+        "03-Agent-Framework/  (C#)"
+       ]
+      },
+      {
+       "tipo": "malobueno",
+       "id": "MB4",
+       "malo": [
+        "una suscripción como motor de la aplicación"
+       ],
+       "bueno": [
+        "servidor Ollama local o clave de API"
+       ]
+      },
+      {
+       "tipo": "texto",
+       "id": "EJEC",
+       "est": "chico",
+       "t": "Ejecutar o leer: quien no ejecuta lee la SALIDA.md."
+      },
+      {
+       "tipo": "remision",
+       "id": "REM4",
+       "lineas": [
+        "→ Entorno, U-N6.2 (contenedores)",
+        "→ guía 6, T-N12.3.5 (montar el servidor Ollama local)",
+        "→ guía 6, T-N12.3.4 (tres proveedores)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U-N11.5",
+     "n": 5,
+     "lado": "D",
+     "nombre": "Marcos para organizar agentes de desarrollo",
+     "rama": {
+      "id": "RAMA-D",
+      "t": "**Organizar agentes de desarrollo:** BMAD Method · Agent OS · Agent Skills"
+     },
+     "explica": "El agente trabaja sobre el proyecto.",
+     "pregunta": "Si el agente va a trabajar sobre mi proyecto, ¿cómo lo organizo?",
+     "temas": [
+      {
+       "id": "T-N11.5.1",
+       "titulo": "BMAD Method",
+       "es": "Reparte el desarrollo entre roles de agentes, como un equipo: roles y flujos que un agente de código carga. bmad-method 7.2.1.",
+       "noes": "No es un agente de código.",
+       "remisiones": [
+        "→ guía 3, N7 (los roles de Scrum)"
+       ],
+       "flecha": {
+        "id": "BMAD-SK",
+        "a": "T-N11.5.3",
+        "t": "BMAD 7 se instala como skills"
+       }
+      },
+      {
+       "id": "T-N11.5.2",
+       "titulo": "Agent OS",
+       "es": "Descubre y documenta los estándares de código que el proyecto ya sigue, para que cada spec nueva salga alineada con ellos. v3.0.0.",
+       "noes": "No es la constitución de SDD ni CLAUDE.md."
+      },
+      {
+       "id": "T-N11.5.3",
+       "titulo": "Agent Skills (estándar)",
+       "es": "Una especificación abierta: una skill es una carpeta con, al menos, un SKILL.md. Empaqueta una capacidad para que la usen distintos agentes de código. Versión: SIN VERIFICAR.",
+       "noes": "No es una función ejecutable."
+      }
+     ],
+     "ejemplos": "Ejemplos: EJ-N11.13 a 11.15, un marco cada uno · EJ-N11.8, contrastado con la especificación.",
+     "artefacto": {
+      "id": "FAM-O",
+      "titulo": "Familia: organizar",
+      "contenido": [
+       "los archivos que deja cada marco, y la pieza del ciclo SDD que ocupa cada uno"
+      ]
+     },
+     "derecha": [
+      {
+       "tipo": "ejemplo",
+       "id": "EJ5",
+       "titulo": "En el caso",
+       "citas": [
+        {
+         "id": "EJ5-a",
+         "rotulo": "Un agente de código construye el mismo asistente (E7).",
+         "t": "«Con Agent Skills, cada tarea es una skill que el agente lee.»"
+        },
+        {
+         "id": "EJ5-b",
+         "rotulo": "Agent Skills deja:",
+         "t": "consultar/SKILL.md\nregistrar/SKILL.md",
+         "mono": true
+        }
+       ],
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "tipo": "carpeta",
+       "id": "CARP-O",
+       "titulo": "Ejemplos/04-Agentes/",
+       "contenido": [
+        "04-BMAD/",
+        "05-Agent-OS/",
+        "06-Agent-Skills/",
+        "  consultar/  registrar/"
+       ]
+      },
+      {
+       "tipo": "remision",
+       "id": "REM5",
+       "lineas": [
+        "→ guía 5, U-N8.1 (el ciclo SDD; recomendada)"
+       ]
+      }
+     ]
+    }
+   ],
+   "pie": {
+    "id": "SEIS",
+    "titulo": "Cada marco se lee con las mismas seis preguntas, en orden:",
+    "lineas": [
+     "1. Qué es y quién lo mantiene.",
+     "2. Qué resuelve y qué no es.",
+     "3. Cómo nombra los siete conceptos (modelo y contexto, herramienta, agente, subagente, orquestación, skill y memoria).",
+     "4. Cómo se instala, con versión fija, fuente oficial y fecha.",
+     "5. Su ejemplo.",
+     "6. Cuándo conviene y cuándo no."
+    ]
+   }
+  },
+  {
+   "tipo": "paso",
+   "id": "U-N11.6",
+   "n": 6,
+   "nombre": "El ejemplo común y el contraste",
+   "pregunta": "Con el mismo enunciado, ¿dónde pone cada marco cada pieza?",
+   "temas": [
+    {
+     "id": "T-N11.6.1",
+     "titulo": "El enunciado común",
+     "es": "Las dos tareas del asistente de inspección, con datos inventados. La verificación son las dos respuestas y el registro guardado.",
+     "noes": "Ningún dato real del organismo."
+    },
+    {
+     "id": "T-N11.6.2",
+     "titulo": "La tabla de contraste",
+     "es": "Una fila por marco, con las mismas columnas. Se completa una fila para un marco que no se estudió.",
+     "noes": "No es elegir por popularidad."
+    },
+    {
+     "id": "T-N11.6.3",
+     "titulo": "Herramienta frente a skill en el mismo caso",
+     "es": "Registrar es una función que el agente llama en la familia de construir, e instrucciones que el agente lee en Agent Skills."
+    }
+   ],
+   "ejemplos": "Ejemplos: EJ-N11.9, el enunciado · EJ-N11.16, Comparacion.md · EJ-N11.10 a 11.12 frente a EJ-N11.15.",
+   "remisiones": [],
+   "artefactos": [
+    {
+     "id": "P10",
+     "p": 10,
+     "pregunta": "Mismo enunciado, ¿dónde pone cada pieza cada marco?",
+     "titulo": "Comparacion.md",
+     "contenido": [
+      "una fila por marco: la grilla de abajo"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "EJ6",
+     "titulo": "En el caso: registrar el bache",
+     "citas": [
+      {
+       "id": "EJ6-a",
+       "rotulo": "Construir:",
+       "t": "registrar_defecto(\"T-12\", 3.2, \"bache\")",
+       "mono": true
+      },
+      {
+       "id": "EJ6-b",
+       "rotulo": "Agent Skills:",
+       "t": "registrar/SKILL.md, que el agente lee",
+       "mono": true
+      }
+     ],
+     "marca": "ILUSTRATIVO"
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB6",
+     "malo": [
+      "elegir el marco por popularidad"
+     ],
+     "bueno": [
+      "elegir por su fila: dónde pone cada pieza y cuándo conviene"
+     ]
+    },
+    {
+     "tipo": "guia",
+     "id": "G6",
+     "t": "Cierre: ¿qué columna de Comparacion.md queda vacía en cada marco, y por qué?"
+    }
+   ],
+   "grilla": {
+    "id": "GRILLA",
+    "titulo": "Comparacion.md: una fila por marco · agente · herramienta · orquestación · memoria · skill · archivos que deja · se apoya en · versión · cuándo conviene",
+    "columnas": [
+     "marco",
+     "agente",
+     "herramienta",
+     "orquestación",
+     "memoria",
+     "skill",
+     "archivos que deja",
+     "se apoya en",
+     "versión",
+     "cuándo conviene"
+    ],
+    "anchos": [
+     200,
+     150,
+     180,
+     250,
+     190,
+     160,
+     180,
+     330,
+     300,
+     160
+    ],
+    "filas": [
+     "LangChain",
+     "Agents SDK",
+     "MAF",
+     "BMAD Method",
+     "Agent OS",
+     "Agent Skills"
+    ],
+    "familias": [
+     "construir",
+     "construir",
+     "construir",
+     "organizar",
+     "organizar",
+     "organizar"
+    ],
+    "nota": "Filas blancas: construir · grises: organizar · las celdas llenas son las que ya fija el temario; las punteadas se completan en el capítulo 6 · sin columna para modelo y contexto, subagente ni MCP.",
+    "celdas": {
+     "LangChain": {
+      "orquestación": "LangGraph",
+      "versión": "langchain 1.5.2, langgraph 1.2.25"
+     },
+     "Agents SDK": {
+      "orquestación": "handoffs",
+      "memoria": "Sessions",
+      "versión": "openai-agents 0.26.2"
+     },
+     "MAF": {
+      "orquestación": "sequential, concurrent, handoff, group-chat, Magentic",
+      "memoria": "AgentSession",
+      "se apoya en": "Microsoft.Extensions.AI",
+      "versión": "Microsoft.Agents.AI 1.26.0"
+     },
+     "BMAD Method": {
+      "skill": "SKILL.md",
+      "se apoya en": "Agent Skills (el CLI skills)",
+      "versión": "bmad-method 7.2.1"
+     },
+     "Agent OS": {
+      "versión": "v3.0.0"
+     },
+     "Agent Skills": {
+      "skill": "SKILL.md",
+      "versión": "SIN VERIFICAR"
+     }
+    }
+   }
+  }
+ ],
+ "salidas": [
+  {
+   "id": "SAL-5",
+   "t": "→ Guía 5: memoria, skills y subagentes en SDD"
+  },
+  {
+   "id": "SAL-6",
+   "t": "→ Guía 6: la IA dentro de la aplicación"
+  }
+ ],
+ "rotulo": "LG-04 2.0 · pizarra · 2026-12-08"
+}

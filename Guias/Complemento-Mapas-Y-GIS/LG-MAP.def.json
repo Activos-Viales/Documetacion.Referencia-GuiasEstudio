@@ -1,0 +1,661 @@
+{
+ "version": "2.0",
+ "fuentes": {},
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 50,
+  "fondo": "#FFFFFF",
+  "columnas": {
+   "izq": [
+    50,
+    1010
+   ],
+   "eje": [
+    1060,
+    1580
+   ],
+   "der": [
+    1630,
+    2350
+   ]
+  },
+  "relleno_banda": 34
+ },
+ "paleta": {
+  "tinta": "#111111",
+  "gris": "#3F3F3F",
+  "id": "#555555",
+  "caja": "#EEEEEE",
+  "caja_borde": "#A8A8A8",
+  "nota_borde": "#8A8A8A",
+  "linea": "#222222",
+  "regla": "#9A9A9A",
+  "barra": "#BDBDBD",
+  "calle": "#D6D6D6"
+ },
+ "px": {
+  "titulo": 52,
+  "sub": 26,
+  "arco": 30,
+  "paso": 32,
+  "pregunta": 25,
+  "cuerpo": 22,
+  "chico": 22,
+  "col": 22
+ },
+ "cabecera": {
+  "titulo": "Mapas y GIS: dónde está el tramo y quién lo ve",
+  "sub": "Complemento de mapas · núcleo N9 · 5 capítulos y 23 temas · temario 2.1",
+  "arco": "cómo se pasa de saber dónde está un tramo a guardarlo, corregirlo y mostrarlo: de la progresiva y la geometría a la base, a QGIS, al panel y al camino",
+  "apertura_rotulo": "La pregunta que abre el recorrido:",
+  "apertura": "¿Sólo mostrar dónde está, o también gestionarlo por su ubicación?",
+  "lineas": [
+   "**Lo leen:** la guía 3 (T-N7.3.2 toma los pasos 1 y 2) · la PPS, ruta RL-4 · la extensión móvil, ruta RL-6 (paso 5, que usa la guía 7) · quien busca por pregunta, ruta RL-5",
+   "**Escenarios del caso:** E1 alta de un tramo · E2 alta de un bacheo · E3 edición de geometría desde QGIS con cuenta propia (el central) · E5 relevamiento sin señal · E6 revisión en oficina, con agrupamiento",
+   "**Cómo se trabaja cada capítulo:** las pruebas del Anexo B sirven como criterios de aceptación de la historia (→ guía 3, U-N7.3) o como criterios de la spec (→ guía 5, N8)"
+  ],
+  "columnas": [
+   "Paso (capítulo), su pregunta y sus temas",
+   "Lo que deja: el artefacto",
+   "Ejemplo del caso, notas y remisiones"
+  ]
+ },
+ "pasos": [
+  {
+   "id": "U-N9.1",
+   "n": 1,
+   "nombre": "Mapas, APIs de mapas y GIS",
+   "meta": "U-N9.1 · PPS: esencial (relevamiento con geometría) · escenarios E1, E3 · se evalúa: DoD 1",
+   "pregunta": "¿Necesito sólo mostrar dónde está algo, o también gestionarlo y analizarlo por su ubicación, y qué pieza del proyecto hace cada cosa?",
+   "glosa": "API de mapas: la que muestra. GIS o SIG, sistema de información geográfica: el que gestiona y analiza.",
+   "temas": [
+    {
+     "id": "T-N9.1.1",
+     "titulo": "API de mapas",
+     "linea": "Funciones geográficas sin infraestructura cartográfica · no es GIS"
+    },
+    {
+     "id": "T-N9.1.2",
+     "titulo": "GIS / SIG",
+     "linea": "Administrar y analizar información espacial · no es el visualizador"
+    },
+    {
+     "id": "T-N9.1.3",
+     "titulo": "Piezas en el esquema de capas",
+     "linea": "Leaflet, API .NET, PostGIS, QGIS: qué pieza cubre cada capa"
+    }
+   ],
+   "eje": [
+    {
+     "id": "A2",
+     "a": "API de mapas: muestra · GIS: gestiona y analiza",
+     "rama": [
+      {
+       "id": "A2a",
+       "a": "API de mapas",
+       "detalle": "muestra sobre un fondo de calles"
+      },
+      {
+       "id": "A2b",
+       "a": "GIS / SIG",
+       "detalle": "gestiona y analiza por la ubicación"
+      }
+     ]
+    },
+    {
+     "id": "A-PIEZAS",
+     "q": "¿Qué pieza del proyecto cubre cada capa del esquema?",
+     "a": "Tabla de piezas (EJ-N9.1)",
+     "lista": [
+      "Leaflet",
+      "OpenStreetMap (OSM)",
+      "QGIS",
+      "PostGIS",
+      "visor de SigmaVial",
+      "API .NET"
+     ],
+     "detalle": "pieza · ¿API de mapas o GIS? · capa del esquema"
+    }
+   ],
+   "ejemplos": [
+    {
+     "t": "«¿Qué uso para dibujar los tramos sobre un fondo de calles en el navegador?» → una API de mapas",
+     "fuente": "ART, T-N9.1.1"
+    },
+    {
+     "t": "«¿Con qué cruzo la red con las escuelas de un departamento?» → un GIS",
+     "fuente": "ART, T-N9.1.2"
+    }
+   ],
+   "notas": [
+    {
+     "id": "NOTA-1",
+     "titulo": "Dos cosas que se confunden",
+     "lineas": [
+      "La API de mapas no es un GIS: no administra ni analiza.",
+      "El GIS no es el visualizador."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ Caso de estudio, glosario",
+    "→ guía 3, T-N7.3.2"
+   ]
+  },
+  {
+   "id": "U-N9.2",
+   "n": 2,
+   "nombre": "Geometría, progresiva, SRC, KML/KMZ",
+   "meta": "U-N9.2 · PPS: esencial; T-N9.2.5 complementario · escenarios E1, E2, E3 · se evalúa: la ficha del tramo sintético",
+   "pregunta": "¿Cómo describo dónde está un tramo y qué forma tiene, de modo que la base lo mida en metros y que la red del sistema viejo pueda entrar?",
+   "glosa": "SRC: el sistema de referencia de coordenadas, que dice en qué unidad se mide. KML y KMZ: los archivos que exporta Google Earth.",
+   "temas": [
+    {
+     "id": "T-N9.2.1",
+     "titulo": "Geometría y tipo por capa",
+     "linea": "Un tipo de geometría por capa · no es la progresiva"
+    },
+    {
+     "id": "T-N9.2.2",
+     "titulo": "Progresiva frente a geometría",
+     "linea": "Dato de negocio frente a dato cartográfico; la regla va al diccionario"
+    },
+    {
+     "id": "T-N9.2.3",
+     "titulo": "SRC",
+     "linea": "Uno solo; el del proyecto es «(dato a completar)»: parámetro ILUSTRATIVO · no es la unidad de la columna"
+    },
+    {
+     "id": "T-N9.2.4",
+     "titulo": "KML y KMZ",
+     "linea": "Estándar OGC sobre WGS84; el SAER exporta KMZ · no es GeoJSON"
+    },
+    {
+     "id": "T-N9.2.5",
+     "titulo": "Leer el KMZ desde código",
+     "linea": "Prueba exploratoria en una rama que no se integra (complementario)"
+    }
+   ],
+   "eje": [
+    {
+     "id": "A12",
+     "a": "El mismo tramo, dos datos: progresiva y geometría",
+     "rama": [
+      {
+       "id": "A3",
+       "q": "¿Con qué se ubica un bache sin coordenada?",
+       "a": "Progresiva: ruta + km, el dato de negocio"
+      },
+      {
+       "id": "A4",
+       "q": "¿Cómo le describo a la computadora la forma del tramo?",
+       "a": "Geometría: una línea por tramo, un tipo por capa"
+      }
+     ]
+    },
+    {
+     "id": "A5",
+     "q": "¿Cómo sé que el largo sale en metros?",
+     "a": "Un SRC para todo: metros, no grados"
+    },
+    {
+     "id": "A6",
+     "q": "¿En qué archivo llega hoy la red?",
+     "a": "El KMZ que exporta Google Earth"
+    },
+    {
+     "id": "A-FICHA",
+     "q": "Lo que se evalúa: la ficha del tramo sintético",
+     "a": "Ficha de capa (plantilla PROPUESTA)",
+     "lista": [
+      "capa",
+      "tipo de geometría (uno solo)",
+      "SRC declarado y quién lo confirma",
+      "regla progresiva–geometría (para el diccionario)",
+      "unidad del largo",
+      "… se completa en el paso 3"
+     ],
+     "detalle": "se llena en T-N9.2.1"
+    }
+   ],
+   "boceto": {
+    "id": "BOCETO",
+    "titulo": "El tramo `RN99990020` · ILUSTRATIVO",
+    "progresiva": "progresiva: km 12,3 → km 18,7 (el dato de negocio)",
+    "geometria": "geometría: la línea entera, con sus vértices (el dato cartográfico)"
+   },
+   "ejemplos": [
+    {
+     "t": "«¿Por qué el largo de mi tramo dio 0,02?» → se midió en grados, sin un SRC métrico declarado",
+     "fuente": "ART, T-N9.2.3; la cifra es ILUSTRATIVA"
+    }
+   ],
+   "malobueno": [
+    {
+     "id": "MB-SRC",
+     "criterio": "Una geometría sin SRC o un largo sin unidad no pasan la revisión (ART §5.8.2)",
+     "malo": [
+      "largo = 0,02, sin unidad ni SRC"
+     ],
+     "bueno": [
+      "largo = 6.400 m, con el SRC declarado"
+     ],
+     "nota": "cifras ILUSTRATIVAS"
+    },
+    {
+     "id": "MB-TIPO",
+     "criterio": "Un tipo de geometría por capa (ART, T-N9.2.1)",
+     "malo": [
+      "puntos y líneas",
+      "en la misma capa"
+     ],
+     "bueno": [
+      "una línea por tramo,",
+      "un tipo por capa"
+     ]
+    }
+   ],
+   "notas": [
+    {
+     "id": "NOTA-2a",
+     "titulo": "Progresiva no es geometría",
+     "lineas": [
+      "Una es dato de negocio; la otra, cartográfico.",
+      "Si no coinciden, manda la regla escrita en el diccionario."
+     ]
+    },
+    {
+     "id": "NOTA-2b",
+     "titulo": "El SRC del proyecto",
+     "lineas": [
+      "Es un dato a completar: lo confirma el organismo.",
+      "Hasta entonces, el de los ejemplos es ILUSTRATIVO."
+     ]
+    },
+    {
+     "id": "NOTA-2c",
+     "titulo": "KML y KMZ",
+     "lineas": [
+      "Formato estándar (OGC) de geometrías; no es GeoJSON.",
+      "Leerlo desde código es una prueba aparte, que no se integra."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, T-N2.2.3"
+   ]
+  },
+  {
+   "id": "U-N9.3",
+   "n": 3,
+   "nombre": "PostGIS y QGIS por los datos",
+   "meta": "U-N9.3 · PPS: esencial T-N9.3.1, 3.2 y 3.5 en lo conceptual; la práctica, complementaria · escenario E3 · se evalúa: las pruebas 4, 5, 6, 9 y 11 del Anexo B",
+   "pregunta": "¿Cómo corrige un técnico el dibujo de un tramo desde QGIS, sin programar, sin saltear las reglas y dejando quién y cuándo?",
+   "glosa": "QGIS: el programa de escritorio del técnico. PostGIS: la extensión de la base que guarda y mide geometrías. «Por los datos»: QGIS se conecta a la base, sin código de por medio.",
+   "temas": [
+    {
+     "id": "T-N9.3.1",
+     "titulo": "Integración por datos",
+     "linea": "Conexión directa a PostGIS · no es un plugin"
+    },
+    {
+     "id": "T-N9.3.2",
+     "titulo": "Cuentas y permisos",
+     "linea": "El técnico edita geometría; la aplicación no. El diseño de las cuentas es de T-N2.2.2"
+    },
+    {
+     "id": "T-N9.3.5",
+     "titulo": "Google Earth → KMZ → QGIS",
+     "linea": "Sección C del estudio de factibilidad · no es importar al sistema"
+    },
+    {
+     "id": "T-N9.3.3",
+     "titulo": "Capa publicada",
+     "linea": "Sin bajas, con claves de cruce · no es la tabla con bajas"
+    },
+    {
+     "id": "T-N9.3.4",
+     "titulo": "Reglas espaciales en la base",
+     "linea": "Fuera de la provincia, tramo incompleto; las funciones de PostGIS: A CONSTRUIR"
+    }
+   ],
+   "orden": "Orden: T-N9.3.5 va después de T-N9.3.2 porque se apoya sólo en T-N9.3.1, T-N9.3.2 y T-N9.2.4; así las tres esenciales de la PPS quedan juntas.",
+   "eje": [
+    {
+     "id": "A7",
+     "q": "¿Dónde se guarda para que la base la mida y la valide?",
+     "a": "PostGIS: guarda, mide y frena lo que cae fuera de la provincia",
+     "lista": [
+      "la tabla con columna espacial"
+     ]
+    },
+    {
+     "id": "A8",
+     "q": "¿Cómo corrige un técnico sin perder quién lo hizo?",
+     "a": "QGIS con su cuenta: queda fecha y autor",
+     "rama": [
+      {
+       "id": "A8a",
+       "a": "cuenta del técnico",
+       "detalle": "edita la geometría"
+      },
+      {
+       "id": "A8b",
+       "a": "cuenta de la app",
+       "detalle": "no toca la geometría"
+      }
+     ]
+    },
+    {
+     "id": "A-SECC",
+     "q": "¿Cómo llega hoy a QGIS una línea dibujada en Google Earth?",
+     "a": "Estudio de factibilidad, sección C: registro de decisión"
+    },
+    {
+     "id": "A9",
+     "q": "¿Qué ve quien sólo consulta?",
+     "a": "Capa publicada: sin bajas, con el código de ruta, el de tramo y la progresiva para cruzarla con otros datos"
+    },
+    {
+     "id": "A-FICHA2",
+     "q": "La ficha de capa, completa",
+     "a": "Ficha de capa (plantilla PROPUESTA)",
+     "lista": [
+      "cuentas que escriben y que leen",
+      "claves de cruce",
+      "¿publicada? (sin bajas)",
+      "reglas que la base frena"
+     ],
+     "detalle": "se completa en T-N9.3.3"
+    }
+   ],
+   "ejemplos": [
+    {
+     "t": "«El técnico corrige en QGIS, con su cuenta, el dibujo del tramo RN99990020; la base guarda quién y cuándo»",
+     "ilustrativo": true
+    },
+    {
+     "t": "«¿Quién frena una geometría fuera de la provincia si QGIS escribe directo?» → la regla en la base",
+     "fuente": "ART, T-N9.3.4"
+    }
+   ],
+   "malobueno": [
+    {
+     "id": "MB-CAPA",
+     "criterio": "Quien consulta ve lo mismo que el mapa (ART, T-N9.3.3)",
+     "malo": [
+      "la tabla entera,",
+      "con las bajas"
+     ],
+     "bueno": [
+      "la capa publicada,",
+      "sin bajas"
+     ]
+    }
+   ],
+   "notas": [
+    {
+     "id": "NOTA-3a",
+     "titulo": "Integración por datos",
+     "lineas": [
+      "No es un plugin: QGIS se conecta directo a PostGIS.",
+      "Por eso la regla vive en la base: QGIS escribe directo en las tablas."
+     ]
+    },
+    {
+     "id": "NOTA-3b",
+     "titulo": "La sección C del estudio",
+     "lineas": [
+      "No es importar al sistema: describe cómo llega hoy la línea a QGIS."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, T-N2.2.2",
+    "→ guía 1, T-N1.4.3",
+    "→ guía 1, U-N2.5 y el ADR de U-N1.7: fecha y autor",
+    "→ guía 1, U-N1.7: registro de decisión",
+    "→ Entorno, U-N6.2",
+    "→ guía 2, U-N5.4 (EJ-N5.13)"
+   ]
+  },
+  {
+   "id": "U-N9.4",
+   "n": 4,
+   "nombre": "Leaflet con OSM en el panel",
+   "meta": "U-N9.4 · PPS: esencial T-N9.4.1, 4.3 y 4.5 en lo conceptual; construcción complementaria · escenarios E1, E2 · se evalúa: las pruebas 7 y 3 del Anexo B",
+   "pregunta": "¿Cómo ve quien usa el panel los tramos sobre un fondo de calles, con qué condiciones de uso, y cómo se cambia la librería sin tocar el resto?",
+   "glosa": "Leaflet: la librería de mapas del navegador. OSM, OpenStreetMap: el fondo de calles. GeoJSON: el formato de texto en que viaja la capa.",
+   "temas": [
+    {
+     "id": "T-N9.4.1",
+     "titulo": "Leaflet y fondo OSM",
+     "linea": "Control de capas de serie · no es un GIS"
+    },
+    {
+     "id": "T-N9.4.6",
+     "titulo": "Condiciones de uso del fondo",
+     "linea": "Atribución visible y política de teselas"
+    },
+    {
+     "id": "T-N9.4.7",
+     "titulo": "De la capa en C# a la librería",
+     "linea": "Qué capa entrega la API y qué hace el mapa con ella; cómo cruza es de U-N4.10"
+    },
+    {
+     "id": "T-N9.4.2",
+     "titulo": "Capa GeoJSON y control de tipos",
+     "linea": "Opciones `filter` y `style`; Leaflet 1.9.4"
+    },
+    {
+     "id": "T-N9.4.4",
+     "titulo": "Coloreo por un dato",
+     "linea": "Etapa 2 (opcional)"
+    },
+    {
+     "id": "T-N9.4.3",
+     "titulo": "Mapa como componente aislado",
+     "linea": "La regla de dependencia de N1, en la interfaz"
+    },
+    {
+     "id": "T-N9.4.5",
+     "titulo": "Leaflet frente a MapLibre",
+     "linea": "Sección A del estudio · no es el componente aislado"
+    }
+   ],
+   "orden": "Orden: el fondo y sus condiciones juntos; la capa antes de cómo se filtra y se pinta; el aislamiento antes de la decisión de cambiar, que lo usa. Cierra EJ-N9.I, el tramo de punta a punta.",
+   "eje": [
+    {
+     "id": "A10",
+     "q": "¿Cómo lo ve el usuario del panel sin instalar nada?",
+     "a": "Leaflet + OpenStreetMap: el componente de mapa"
+    },
+    {
+     "id": "A-GEOJSON",
+     "q": "¿Qué capa entrega la API al mapa?",
+     "a": "Capa GeoJSON (EJ-N9.6)",
+     "lista": [
+      "tipos: tramo · bacheo",
+      "filter: oculta un tipo",
+      "style: pinta",
+      "fondo OSM y atribución"
+     ]
+    },
+    {
+     "id": "A14",
+     "q": "¿Qué toco si mañana se cambia Leaflet por MapLibre?",
+     "a": "Componente aislado: cambiar de librería sin tocar las páginas",
+     "rama": [
+      {
+       "id": "A14a",
+       "a": "Leaflet 1.9.4",
+       "detalle": "la de hoy"
+      },
+      {
+       "id": "A14b",
+       "a": "MapLibre GL JS",
+       "detalle": "sólo como comparación"
+      }
+     ]
+    },
+    {
+     "id": "A-SECA",
+     "q": "¿En qué caso convendría cambiar Leaflet por MapLibre GL JS?",
+     "a": "Estudio de factibilidad, sección A: registro de decisión"
+    }
+   ],
+   "ejemplos": [
+    {
+     "t": "«¿Cómo oculto los bacheos sin pedir otra vez los datos?» → con el filtro de la capa GeoJSON",
+     "fuente": "ART, T-N9.4.2"
+    },
+    {
+     "t": "«Quien consulta abre el panel y ve el tramo RN99990020 sobre las calles, con © OpenStreetMap en una esquina»",
+     "ilustrativo": true
+    }
+   ],
+   "malobueno": [
+    {
+     "id": "MB-OSM",
+     "criterio": "© OpenStreetMap a la vista: condición para usar el fondo",
+     "malo": [
+      "sin atribución; descarga masiva o prefetch; uso sin conexión contra tile.openstreetmap.org"
+     ],
+     "bueno": [
+      "atribución visible: © OpenStreetMap; sin descarga masiva ni prefetch"
+     ]
+    }
+   ],
+   "notas": [
+    {
+     "id": "NOTA-4a",
+     "titulo": "La costura",
+     "lineas": [
+      "Cómo cruza el dato de C# al mapa: guía 1, U-N4.10. Qué capa cruza: este complemento",
+      "EJ-N9.6 se construye sobre EJ-N4.21: no vuelve a armar la costura."
+     ]
+    },
+    {
+     "id": "NOTA-4b",
+     "titulo": "Leaflet y el fondo OSM",
+     "lineas": [
+      "No es un GIS: muestra, no administra.",
+      "La sección A no es el componente aislado: decide si conviene cambiar.",
+      "El fondo entra con la compuerta de la guía 1, U-N4.10, y queda A MEDIR en el piloto."
+     ]
+    },
+    {
+     "id": "NOTA-4c",
+     "titulo": "Preguntas para cerrar el paso",
+     "lineas": [
+      "¿Qué capa necesita el mapa y qué no debe tocar el componente?",
+      "¿Cuándo no vale la pena aislar?"
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, U-N4.10",
+    "→ guía 1, U-N4.6",
+    "→ guía 1, U-N3.1",
+    "→ guía 1, U-N1.3",
+    "→ guía 1, U-N1.7"
+   ]
+  },
+  {
+   "id": "U-N9.5",
+   "n": 5,
+   "nombre": "Mapa en el campo y proximidad",
+   "opcional": true,
+   "meta": "U-N9.5 · PPS: opcional · escenarios E5, E6 · se evalúa: el informe del mapa sin conexión con Leaflet en el contenido",
+   "pregunta": "¿Qué necesita el mapa para andar en el camino sin señal, y cuándo dos observaciones cercanas son el mismo problema?",
+   "glosa": "Tesela: cada recorte cuadrado de imagen con que se arma el fondo. Contenido: la parte de la app que corre en Blazor WebAssembly. ArcGIS: una plataforma comercial que se descarta.",
+   "temas": [
+    {
+     "id": "T-N9.5.1",
+     "titulo": "Teselas sin conexión",
+     "linea": "Política de OSM citada por el documento de la idea, SIN VERIFICAR · no es el GPS, que sí anda sin datos"
+    },
+    {
+     "id": "T-N9.5.2",
+     "titulo": "Leaflet en el contenido y el descarte de ArcGIS",
+     "linea": "Por bundle JS, como en el panel; BSD 2-Clause; Leaflet 1.9.4 · no es una capacidad nativa"
+    },
+    {
+     "id": "T-N9.5.3",
+     "titulo": "Proximidad",
+     "linea": "300 m y 50 m: supuestos a calibrar, no normas"
+    }
+   ],
+   "eje": [
+    {
+     "id": "A11",
+     "q": "¿Y la cuadrilla, en el camino y sin señal? (opcional)",
+     "a": "El mapa del tramo en el teléfono, con teselas propias",
+     "detalle": "Leaflet en el contenido, por bundle JS",
+     "rama": [
+      {
+       "id": "A11a",
+       "a": "Canal OTA",
+       "detalle": "las teselas llegan con el contenido"
+      },
+      {
+       "id": "A11b",
+       "a": "Servidor del producto",
+       "detalle": "las teselas se bajan de él"
+      }
+     ],
+     "rama_nota": "falta decidir: lo decide UICascaron",
+     "nota": "De dónde llegan las teselas: falta decidir, lo decide UICascaron."
+    },
+    {
+     "id": "A-PROX",
+     "q": "¿Qué dos observaciones son el mismo bache?",
+     "a": "Aviso y agrupamiento por radio",
+     "detalle": "radios de 300 m y 50 m: supuestos a calibrar"
+    },
+    {
+     "id": "A-INFORME",
+     "q": "Lo que se evalúa",
+     "a": "Informe del mapa sin conexión"
+    }
+   ],
+   "ejemplos": [
+    {
+     "t": "«La cuadrilla está en el km 15, sin señal: el mapa se ve porque las teselas del tramo ya estaban en el teléfono»",
+     "ilustrativo": true
+    }
+   ],
+   "notas": [
+    {
+     "id": "NOTA-5a",
+     "titulo": "Sin señal",
+     "lineas": [
+      "Lo que no anda sin datos es el fondo.",
+      "No es el GPS: el GPS sí anda sin datos."
+     ]
+    },
+    {
+     "id": "NOTA-5b",
+     "titulo": "300 m y 50 m",
+     "lineas": [
+      "No son normas.",
+      "Son supuestos a calibrar."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, U-N4.8",
+    "→ guía 7, U-N13.8 y K-N13.3",
+    "→ guía 7, U-N13.3 y U-N13.6"
+   ]
+  }
+ ],
+ "pie": {
+  "leyenda": [
+   "**Cómo se lee:** cada paso es un capítulo, en el orden de la guía · a la izquierda, su pregunta y sus temas (con el id en chico) · en el centro, la caja gris del artefacto que deja y la flecha al siguiente · a la derecha, el ejemplo del caso, las notas «qué no es», malo frente a bueno y las remisiones (→)",
+   "**Marcas:** borde y flecha punteados = opcional · «…» ILUSTRATIVO = ejemplo que no sale de una fuente · «fuente:» = la línea de `ART` de donde sale · el código del tramo es ILUSTRATIVO · PROPUESTA = criterio propio de esta guía · SIN VERIFICAR = la fuente no se abrió",
+   "**Siglas:** API: interfaz de programación · GIS o SIG: sistema de información geográfica · SRC: sistema de referencia de coordenadas · OSM: OpenStreetMap · KML y KMZ: archivos de geometrías · PPS: práctica profesional supervisada · RL: ruta de lectura · E1–E6: escenarios del caso · ADR: registro de decisión · DoD: definición de terminado · estudio de factibilidad: el documento del proyecto cuyas secciones (A, C) son registros de decisión · BSD 2-Clause: la licencia libre de Leaflet · Etapa 2: lo que va después de la etapa base · bundle JS: el JavaScript empaquetado que se sirve al navegador · costura: el punto donde el dato de C# cruza al mapa (guía 1, U-N4.10) · EJ-N9.I: el ejemplo integrador, el tramo de punta a punta"
+  ],
+  "rotulo": "LG-MAP 2.0 · pizarra · 2026-12-08"
+ }
+}
