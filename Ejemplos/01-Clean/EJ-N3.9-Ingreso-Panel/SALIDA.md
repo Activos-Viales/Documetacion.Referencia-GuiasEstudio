@@ -554,3 +554,141 @@ HTTP/1.1 200 OK
 ```
 
 **Qué dice.** Por HTTPS la cookie llega con `Secure`, y el panel sigue reenviándola a la API; por HTTP no cambia nada respecto del paso 7.4. Detrás de un proxy que termina el TLS, el panel ve HTTP: ahí `Secure` depende de que reciba el esquema original (SIN VERIFICAR en este ejemplo).
+
+## 10. Las órdenes que provocan y deshacen las fallas de los pasos 6 y 7.7 (2026-12-10, de 06:16:31 a 06:17:28, hora de Argentina)
+
+Los pasos 6 y 7.7 mostraban el cambio y su efecto, pero no cómo se vuelve atrás. Aquí se repiten con todas las órdenes: la que provoca la falla, la que la deshace y la que comprueba que todo volvió a verde.
+
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (10.0.403) y `postgis/postgis:18-3.7`, como en «Qué se corrió», la base en su contenedor y el SDK en la red de ese contenedor.
+- **Dónde:** sobre una copia de la carpeta (con `global.json`, `Directory.Packages.props` y `.config` de la raíz), con el repositorio montado en sólo lectura; el último paso compara la copia con el original.
+- **Paso 6:** antes de borrar, `cp` guarda `Program.cs` en `/tmp`; `sed` borra el bloque del evento, de `opciones.Events.OnRedirectToLogin` hasta su `};`, y el mismo `cp`, al revés, lo deshace. Las líneas son 52 a 56: el comentario del anillo de claves, más arriba, creció una línea desde la primera corrida.
+- **Paso 7.7:** no cambia ningún archivo. La falla es arrancar el panel con otro directorio de claves, y se deshace deteniéndolo (`kill` del `dotnet run` guardado en `PANEL`) y arrancándolo con el directorio de la API. Las órdenes `dotnet ef` y `dotnet run` van completas; el ingreso es el de 7.3 y 7.4, con la clave tapada.
+- **Ruido que no es del ejemplo:** la compilación da 16 avisos, 0 en la primera corrida. Son de la restauración (`obj/project.assets.json`): `NU1902` por vulnerabilidades conocidas de severidad moderada en `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.12 y `Microsoft.Extensions.Identity.Core` 10.0.12, y `NU1903` por `Microsoft.Extensions.Validation` 10.0.13, que llega a las pruebas por bUnit. En esos archivos hay 8 entradas; la compilación muestra 16 (la cuenta doble no se investigó).
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 10.1 | la falla del paso 6, provocada y deshecha | 1 y 0 | sin el evento, la prueba del 401 en rojo con `Location: http://localhost/Account/Login?…`; después del `cp`, el `diff` da 0 y la prueba, 1 de 1 en verde |
+| 10.2 | la falla del paso 7.7, provocada y deshecha | 0 | con `/tmp/otras-claves`, la misma cookie da 302 a `/ingreso`; con el panel otra vez en `/tmp/claves`, 200 y «La API te reconoce como «admin».» |
+| 10.3 | la copia, igual al original | 0 | `iguales` |
+
+```text
+2026-12-10T09:16:31+00:00
+$ dotnet tool restore 2>&1 | tail -n 2
+
+Restore was successful.
+[rc=0]
+
+$ dotnet --version
+10.0.403
+[rc=0]
+
+$ dotnet build EJ-N3.9-Ingreso-Panel.slnx -v q -nologo 2>&1 | tail -n 4
+    16 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.82
+[rc=0]
+
+### 6. Falla provocada: la API sin el evento que cambia la redirección por 401
+$ cp src/EJ-N3.9.Tramos.WebAPI/Program.cs /tmp/Program.cs.orig
+[rc=0]
+
+$ sed -i '/opciones.Events.OnRedirectToLogin/,/};/d' src/EJ-N3.9.Tramos.WebAPI/Program.cs
+[rc=0]
+
+$ diff /tmp/Program.cs.orig src/EJ-N3.9.Tramos.WebAPI/Program.cs
+52,56d51
+<     opciones.Events.OnRedirectToLogin = contexto =>
+<     {
+<         contexto.Response.StatusCode = StatusCodes.Status401Unauthorized;   // no sé quién sos
+<         return Task.CompletedTask;
+<     };
+[rc=1]
+
+$ dotnet test tests/EJ-N3.9.Tramos.WebAPI.Tests --filter FullyQualifiedName~Sin_cookie_la_consulta_responde_401_y_no_redirige 2>&1 | grep -E '^\s+Failed |Expected|But was|Failed!|Passed!|^\s+(Total|Passed|Failed)'
+  Failed Sin_cookie_la_consulta_responde_401_y_no_redirige [1 s]
+  Expected: null
+  But was:  <http://localhost/Account/Login?ReturnUrl=%2Fapi%2Ftramos%3Fruta%3DRN9999>
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+[rc=1]
+
+(se deshace)
+$ cp /tmp/Program.cs.orig src/EJ-N3.9.Tramos.WebAPI/Program.cs
+[rc=0]
+
+$ diff /tmp/Program.cs.orig src/EJ-N3.9.Tramos.WebAPI/Program.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N3.9.Tramos.WebAPI.Tests --filter FullyQualifiedName~Sin_cookie_la_consulta_responde_401_y_no_redirige 2>&1 | grep -E '^\s+Failed |Failed!|Passed!|^\s+(Total|Passed|Failed)'
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+[rc=0]
+
+### 7. La API y el panel, con el anillo de claves compartido
+$ dotnet ef database drop --force --context TramosDbContext --project src/EJ-N3.9.Tramos.Infrastructure --startup-project src/EJ-N3.9.Tramos.WebAPI 2>&1 | tail -n 1
+Database 'tramos' did not exist, no action was taken.
+[rc=0]
+
+$ dotnet ef database update --context TramosDbContext --project src/EJ-N3.9.Tramos.Infrastructure --startup-project src/EJ-N3.9.Tramos.WebAPI 2>&1 | tail -n 1
+Done.
+[rc=0]
+
+$ dotnet ef database update --context CuentasDbContext --project src/EJ-N3.9.Tramos.Infrastructure --startup-project src/EJ-N3.9.Tramos.WebAPI 2>&1 | tail -n 1
+Done.
+[rc=0]
+
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/claves AdministradorInicial__Usuario=admin AdministradorInicial__Clave='<tapada>' dotnet run --project src/EJ-N3.9.Tramos.WebAPI --no-launch-profile --urls http://localhost:5071 &
+(responde a los 5 s)
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/claves Api__Direccion=http://localhost:5071/ dotnet run --project src/EJ-N3.9.Tramos.Panel --no-launch-profile --urls http://localhost:5256 &
+$ PANEL=$!
+(responde a los 4 s)
+### el ingreso (como en 7.3 y 7.4)
+$ curl -s -c sesion.txt http://localhost:5256/ingreso?ReturnUrl=%2F   (token del formulario: 155 caracteres)
+$ curl -s -i -b sesion.txt -c sesion.txt -d "__RequestVerificationToken=<token>&usuario=admin&clave=<la del primer arranque>&returnUrl=/" http://localhost:5256/cuenta/ingreso
+HTTP/1.1 302 Found
+Location: /
+Set-Cookie: .Tramos.Sesion=<tapado>; path=/; samesite=lax; httponly
+[rc=0]
+$ curl -s -i -b sesion.txt http://localhost:5256/ | grep -E '^HTTP|^Location|sesion-en-la-api'
+HTTP/1.1 200 OK
+        <p id="sesion-en-la-api">La API te reconoce como &#xAB;admin&#xBB;.</p></div></div>
+[rc=0]
+
+### 7.7 Falla provocada: el panel con otro directorio de claves
+$ kill $PANEL
+(el panel dejó de responder a los 1 s)
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/otras-claves Api__Direccion=http://localhost:5071/ dotnet run --project src/EJ-N3.9.Tramos.Panel --no-launch-profile --urls http://localhost:5256 &
+$ PANEL=$!
+(responde a los 4 s)
+$ curl -s -i -b sesion.txt http://localhost:5256/ | grep -E '^HTTP|^Location|sesion-en-la-api'
+HTTP/1.1 302 Found
+Location: http://localhost:5256/ingreso?ReturnUrl=%2F
+[rc=0]
+
+(se deshace)
+$ kill $PANEL
+(el panel dejó de responder a los 1 s)
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/claves Api__Direccion=http://localhost:5071/ dotnet run --project src/EJ-N3.9.Tramos.Panel --no-launch-profile --urls http://localhost:5256 &
+$ PANEL=$!
+(responde a los 4 s)
+$ curl -s -i -b sesion.txt http://localhost:5256/ | grep -E '^HTTP|^Location|sesion-en-la-api'
+HTTP/1.1 200 OK
+        <p id="sesion-en-la-api">La API te reconoce como &#xAB;admin&#xBB;.</p></div></div>
+[rc=0]
+
+$ ls /tmp/claves /tmp/otras-claves
+/tmp/claves:
+key-071b2b9a-44ef-4733-9828-6aa8edf37d94.xml
+
+/tmp/otras-claves:
+key-13b9d614-b7ba-4194-91c6-dce8328979a3.xml
+[rc=0]
+
+$ kill $PANEL
+(el panel dejó de responder a los 1 s)
+$ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel . -x sesion.txt && echo iguales
+iguales
+[rc=0]
+
+2026-12-10T09:17:28+00:00
+```
+

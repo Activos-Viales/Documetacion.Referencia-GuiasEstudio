@@ -43,6 +43,8 @@ Pide las cuentas y los roles de EJ-N9.4 (`tramos_consulta`, `tramos_qgis`, `tram
 | `src/capa-publicada.qgs`, `src/capa-publicada_attachments.zip` | El proyecto que dejó la corrida, sin credenciales (QGIS escribe los dos) |
 | `tests/capa-frente-a-tabla.sql` | Lo que lee la cuenta de consulta |
 | `tests/sin-la-regla.sql` | La falla provocada con la regla apagada, con `ROLLBACK` |
+| `tests/cambio-de-rol.sql` | El técnico toma otro rol dentro de la sesión: la base sigue firmando con su cuenta (`session_user`); con `ROLLBACK` |
+| `tests/sin-estructura.sql` | Las cuentas de las vías intentan apagar la regla (`ALTER TABLE`): sólo puede la dueña de la tabla |
 | `tests/comprobar.sql` | Las comprobaciones finales |
 | `capturas/capa-publicada.png` | El mapa de la capa publicada que exportó QGIS, sin fondo de calles |
 | `SALIDA.md` | La salida capturada |

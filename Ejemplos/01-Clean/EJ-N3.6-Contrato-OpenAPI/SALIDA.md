@@ -61,7 +61,7 @@ docker stop ej-n3-6-pg   # al terminar
 - **La seguridad declarada sale de la misma regla que la exigida, pero son dos piezas** (paso 9). Si se quita la política, el documento sigue diciendo 401 y la API no lo exige. Por eso la prueba llama a cada operación sin token.
 - **Sin `MapOpenApi` la dirección responde 401** (paso 7), no 404: con la política por omisión, una dirección que no existe también pide token.
 - **El token de prueba no es la identidad del sistema.** La prueba firma el token con una clave inventada; la API lo valida con la misma clave, recibida por configuración. Quién lo emite en el sistema es U-N3.3.
-- **Scalar en un navegador no se abrió.** Se midió la página (200, HTML, el esquema preferido y la dirección del documento). Que el campo del token aparezca en la página y que Scalar mande `Authorization: Bearer …`: SIN VERIFICAR en esta corrida.
+- **Scalar en un navegador no se abrió.** Se midió la página (200, HTML, el esquema preferido y la dirección del documento). Que el campo del token aparezca en la página y que Scalar mande `Authorization: Bearer …`: SIN VERIFICAR en esta corrida; lo mide la del 2026-12-10, al final («Corrida del 2026-12-10: Scalar en un navegador»).
 - Ruido que no es del ejemplo: `An issue was encountered verifying workloads` (el SDK de la imagen); los `FATAL: database "…" does not exist` de la base, cuando las pruebas la borran y la vuelven a crear (sólo en el registro de la base, no aquí). La salida de cada prueba aparece dos veces: mientras corre y en `Standard Output Messages`. Los identificadores, los `traceId` y las horas de vencimiento cambian en cada corrida.
 
 ## Salida completa
@@ -2025,4 +2025,110 @@ Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration:
 Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 50 ms - Tramos.Application.Tests.dll (net10.0)
 Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 737 ms - Tramos.Infrastructure.Tests.dll (net10.0)
 [rc=0]
+```
+
+## Corrida del 2026-12-10: Scalar en un navegador
+
+Hasta acá, las corridas del 2026-12-09. Ésta abre `/scalar/v1` en Chromium y manda una operación desde la página, sin token y con token. El código del ejemplo no cambió.
+
+- **Fecha:** 2026-12-10, de 06:26:05 a 06:28:00 (hora de Argentina; 09:26:05 a 09:28:00 UTC).
+- **Imágenes:** `postgis/postgis:18-3.7`, `mcr.microsoft.com/dotnet/sdk:10.0.403` y `mcr.microsoft.com/playwright:v1.62.1-noble` (Chromium 151.0.7922.34, sin interfaz).
+- **Cómo se corrió.** Tres contenedores en la red de la base. El del SDK compila, deja la base `tramos_api` migrada y con el conjunto de ejemplo (la prueba con base `ConYSinTokenTests` hace eso al empezar: rutas `RN9999`, `RN9998` y `RH0001`, tramos `RN99990020` y `RN99990030`) y publica la API. El del navegador levanta la API publicada en desarrollo, con la clave, el emisor y la audiencia de `TokenDePrueba` (ILUSTRATIVOS), y la recorre. Los guiones están en `capturas/`: `preparar.sh` (el SDK), `scalar.sh` y `scalar.mjs` (el navegador); la salida del navegador, entera, en `capturas/scalar.txt`.
+
+```bash
+docker run -d --rm --name ej-n3-6-pg -e POSTGRES_PASSWORD=guias --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
+docker run --rm --network container:ej-n3-6-pg --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e "ConnectionStrings__TramosPruebas=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
+  -v "$PWD":/rg:ro -v <carpeta de trabajo>:/g7 mcr.microsoft.com/dotnet/sdk:10.0.403 bash /g7/preparar.sh
+docker run --rm --cpus 2 --shm-size=1g --network container:ej-n3-6-pg --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v <carpeta de trabajo>:/g7 mcr.microsoft.com/playwright:v1.62.1-noble bash /g7/scalar.sh
+docker stop ej-n3-6-pg
+```
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 a 4 | SDK: compila, siembra `tramos_api` y publica | 0 | 2 de 2 en `ConYSinTokenTests`; la API publicada |
+| N1 | `/scalar/v1` en Chromium | 0 | 200; título «Tramos — API»; la página muestra las operaciones `/api/tramos` y `/api/tramos/{id}`, «Selected Auth Type: Bearer», la descripción del esquema («El token de acceso, sin la palabra «Bearer» delante.») y un campo «Bearer Token» |
+| N2 | «Test Request» de `GET /api/tramos`, `ruta` = `RN9999`, sin token | 0 | la página manda `GET /api/tramos?ruta=RN9999` con `Authorization: Bearer` (la palabra sola, sin token) y la API responde **401** |
+| N3 | El mismo pedido con un token pegado en «Bearer Token» | 0 | la página manda `Authorization: Bearer <el token pegado>` y la API responde **200**, con `RN99990020` y `RN99990030` |
+
+**Lo que sirve a quien escribe.**
+- **Lo que quedaba SIN VERIFICAR en la corrida del 2026-12-09** (Scalar en un navegador, el campo del token y el encabezado que manda) **está medido:** el campo aparece, en la página y en su cliente, y Scalar manda `Authorization: Bearer <token>`. Sin token, manda el encabezado con la palabra `Bearer` sola, y la API lo trata como sin credencial: 401.
+- **La página no pidió nada a otro sitio** durante el recorrido: todos los pedidos fueron a `http://127.0.0.1:5071`.
+- Capturas: `capturas/n3.6-1-scalar.png` (la referencia, con el bloque de autenticación), `n3.6-2-cliente.png` (el cliente abierto en `GET /api/tramos`), `n3.6-3-sin-token.png` (401) y `n3.6-4-con-token.png` (200, con los dos tramos).
+- **No se midió:** el alta (`POST`) desde la página ni un token vencido desde la página; los dos 401 de esos casos están medidos sin navegador (paso 5).
+
+### Salida completa, con el SDK
+
+```text
+inicio: 2026-12-10T09:26:05Z
+
+### 1. El SDK y la base
+$ dotnet --version
+10.0.403
+[código de salida: 0]
+
+
+### 2. Compila
+$ dotnet build EJ-N3.6-Contrato-OpenAPI.slnx 2>&1 | tail -3
+    0 Error(s)
+
+Time Elapsed 00:01:06.24
+[código de salida: 0]
+
+
+### 3. La base «tramos» con el conjunto de ejemplo: la prueba con base de la consulta la migra y la carga (ConnectionStrings__TramosPruebas apunta a «tramos»; la prueba le suma «_api»: la base queda en «tramos_api»)
+$ dotnet test tests/EJ-N3.6.Tramos.WebAPI.Tests/EJ-N3.6.Tramos.WebAPI.Tests.csproj --no-build --filter FullyQualifiedName~ConYSinToken 2>&1 | tail -1
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+[código de salida: 0]
+
+
+### 4. Se publica la API para la corrida en navegador
+$ dotnet publish src/EJ-N3.6.Tramos.WebAPI -o /g7/out/pub/ej-n3.6 2>&1 | tail -1
+  EJ-N3.6.Tramos.WebAPI -> /g7/out/pub/ej-n3.6/
+[código de salida: 0]
+
+fin: 2026-12-10T09:27:26Z
+```
+
+### Salida completa, en un navegador
+
+```text
+inicio: 2026-12-10T09:27:46Z
+$ /g7/out/pub/dotnet/dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.NETCore.App]
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node scalar.mjs
+[   0.8 s] Chromium 151.0.7922.34
+[   0.8 s] --- 1. /scalar/v1: la página lee el documento y lista las operaciones
+[   2.6 s] GET /scalar/v1: 200
+[   4.3 s] título: Tramos — API | operaciones en la página: /api/tramos: true, /api/tramos/{id}: true
+[   4.3 s] OK    la página se sirve sin token y muestra las operaciones del documento
+[   4.3 s] OK    la página muestra el esquema Bearer
+[   4.3 s] campos visibles en la referencia: [{"tag":"input","type":"text","placeholder":"Token","aria":"","id":"scalar-refs-0-30"},{"tag":"input","type":"text","placeholder":"Ask AI Agent","aria":"","id":""},{"tag":"input","type":"text","placeholder":"Ask AI Agent","aria":"","id":""},{"tag":"input","type":"checkbox","placeholder":"","aria":"","id":""}]
+[   4.3 s] --- 2. La operación GET /api/tramos?ruta= desde el cliente de la página: sin token
+[   4.3 s] secciones de operaciones en la página: ["v1/tag/tramos/POST/api/tramos","v1/tag/tramos/POST/api/tramos.body.codigo","v1/tag/tramos/POST/api/tramos.body.progresivaDestinoKm","v1/tag/tramos/POST/api/tramos.body.progresivaOrigenKm","v1/tag/tramos/POST/api/tramos.body.superficie","v1/tag/tramos/POST/api/tramos.responses.201","v1/tag/tramos/POST/api/tramos.responses.400","v1/tag/tramos/POST/api/tramos.responses.401","v1/tag/tramos/POST/api/tramos.responses.422","v1/tag/tramos/GET/api/tramos","v1/tag/tramos/GET/api/tramos.query.ruta","v1/tag/tramos/GET/api/tramos.responses.200","v1/tag/tramos/GET/api/tramos.responses.400","v1/tag/tramos/GET/api/tramos.responses.401","v1/tag/tramos/GET/api/tramos/{id}"]
+[   6.3 s] cliente abierto en GET /api/tramos: true | dirección: ?
+[   6.3 s] método en la barra del cliente: GET
+[   6.3 s] fila «ruta» en los parámetros: 2
+[   6.7 s] ruta=RN9999: true
+[   6.7 s] campo del token en el cliente: 1 | valor: ""
+[   6.8 s] respuesta a GET /api/tramos?ruta=RN9999: 401
+[   9.2 s] envío sin token: true
+[   9.2 s] pedido mandado por la página: {"metodo":"GET","url":"/api/tramos?ruta=RN9999","authorization":"Bearer"} | respuesta: 401
+[   9.2 s] OK    sin token, GET /api/tramos?ruta=RN9999 desde la página: 401
+[   9.5 s] --- 3. Con token: se pega en el campo «Bearer Token» del cliente
+[  10.9 s] respuesta a GET /api/tramos?ruta=RN9999: 200
+[  12.5 s] envío con token: true
+[  12.5 s] pedido mandado por la página: {"metodo":"GET","url":"/api/tramos?ruta=RN9999","authorization":"Bearer eyJhbGciOiJI…"} | respuesta: 200
+[  12.5 s] OK    con token, la página manda Authorization: Bearer <el token pegado> y la API responde 200
+[  12.5 s] códigos de tramo que muestra la respuesta en la página: ["RN99990020","RN99990030"]
+[  12.5 s] orígenes externos que pidió la página: []
+[  12.7 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-10T09:28:00Z
 ```

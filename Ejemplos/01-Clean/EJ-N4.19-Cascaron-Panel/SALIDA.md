@@ -1,5 +1,7 @@
 # EJ-N4.19 · Salida
 
+Dos corridas: la del 2026-12-09, que sigue, y la del 2026-12-10, al final («Corrida del 2026-12-10»), que cambia el modal de la plantilla por el aviso de EJ-N4.4 y corrige el botón del cajón en `panel.css`.
+
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09. Con el SDK, de 10:19:21 a 10:20:43 (hora de Argentina; 13:19:21 a 13:20:43 UTC, la primera y la última línea de la salida). En un navegador, desde las 10:25:14 (13:25:14 UTC), unos 26 s: la parte de EJ-N4.19 de `capturas/navegador.txt`.
@@ -918,4 +920,272 @@ $ node navegador.mjs
 [  24.1 s] --- 8. El foco visible en el menú lateral, a 1280 px
 [  25.3 s] anillo del foco en el menú lateral: {"elemento":"a.sidebar__link.is-active",":focus-visible":true,"outline-style":"solid","outline-width":"2px","outline-color":"rgb(58, 90, 120)","outline-offset":"2px"}
 [  25.3 s] OK    el enlace del menú lateral muestra el foco
+```
+
+## Corrida del 2026-12-10: el aviso de reconexión de EJ-N4.4 y el botón del cajón
+
+Lo de arriba es la corrida del 2026-12-09, tal como pasó. Esta corrida cambia dos cosas y vuelve a correr el ejemplo, con el SDK y en un navegador.
+
+**Qué cambió.**
+- **El aviso de reconexión.** Los tres archivos del modal de la plantilla (`Components/Layout/ReconnectModal.razor`, `.razor.js` y `.razor.css`) se borraron. En su lugar está el aviso de EJ-N4.4, en `Components/Layout/AvisoDeReconexion.razor` y `.razor.js` (iguales a los de EJ-N4.4, salvo la ruta del módulo), y `App.razor` dice `<AvisoDeReconexion />`. Su hoja aislada, `AvisoDeReconexion.razor.css`, es la de EJ-N4.4 con dos cambios: los colores son tokens (`--warning`, `--warning-tint` y `--ink`), porque en este panel sólo `tokens.css` y `marca.css` tienen colores, y los textos se muestran con `display: inline` y no `inline-flex`, para que el contador no pierda los espacios (en EJ-N4.4 se pinta «en0segundos»). `HojaTests` ya no exceptúa ninguna hoja aislada: `HojasConColores` queda en `tokens.css` y `marca.css`.
+- **El botón del cajón.** En `panel.css`, `.topbar__menu { display: none; }` pasó de la línea 44 a la 53, después de `.icon-btn`: con la misma especificidad gana la regla que viene después, y antes ganaba `.icon-btn { display: inline-flex; }`. La hoja sigue teniendo 243 líneas.
+
+- **Fecha:** 2026-12-10. Con el SDK, de 06:01:37 a 06:05:16 (hora de Argentina; 09:01:37 a 09:05:16 UTC); en un navegador, de 06:19:18 a 06:20:20 (09:19:18 a 09:20:20 UTC).
+- **Imágenes y forma de correr:** las de la corrida anterior (`mcr.microsoft.com/dotnet/sdk:10.0.403` y `mcr.microsoft.com/playwright:v1.62.1-noble`, Chromium 151.0.7922.34), sobre una copia del ejemplo en `/tmp/f` y con el repo en sólo lectura en `/rg`. El navegador recorre sólo EJ-N4.19: `EJEMPLOS=n4.19` (`capturas/navegador.mjs`, que ahora suma el bloque 9). La salida del navegador está entera en `capturas/navegador-2.txt`.
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | Los archivos del aviso y la regla del botón | 0 | `Components/Layout` sin `ReconnectModal.*`; `App.razor`:L22 `<AvisoDeReconexion />`; `.icon-btn` en la L48 y `.topbar__menu { display: none; }` en la L53 |
+| 2 | `dotnet build` | 0 | 0 errores y **2 avisos**, los dos `NU1903` de `Microsoft.Extensions.Validation` 10.0.13 en el proyecto de pruebas del panel: una vulnerabilidad publicada del paquete fijado en `Directory.Packages.props`, no un cambio de este ejemplo |
+| 3 | Las pruebas sin base | 0 | 109 en verde: 45, 10, 17, 2 y 35 |
+| 4 | `HojaTests`, con lo que revisan | 0 | 4 en verde; hojas revisadas: `AvisoDeReconexion.razor.css` y `panel.css` |
+| 5 | El panel corriendo, con `curl` | 0 y 1 | `/tramos/12` trae `<div id="components-reconnect-modal" class="aviso-reconexion" role="status" aria-live="polite" data-estado="oculto">`; ninguna línea con `ReconnectModal` ni `components-reconnect-first-attempt` (`grep -c` da 0, rc 1) |
+| 6 | **Falla provocada:** `background: #fff4c2;` (el amarillo de EJ-N4.4) en la hoja del aviso | **1** | falla `Ningun_color_literal_fuera_de_los_tokens`: «`Components/Layout/AvisoDeReconexion.razor.css:17: background: #fff4c2;`» |
+| 7 | Estado final | 0 | compila, 35 en verde y la copia igual al original |
+| 8 | `dotnet publish` del panel | 0 | para el navegador |
+| N | En un navegador | 0 | 30 comprobaciones, 30 OK y ninguna FALLA |
+
+**Lo que sirve a quien escribe.**
+- **El botón del cajón ya no se ve con el menú anclado:** `botonDelCajon` da `none` a 1280, 1025, 1024 y 992 px, y `flex` a 991 px (bloques 1 y 6). Las dos comprobaciones que fallaban en la corrida anterior pasan. Capturas: `capturas/n4.19-8-tramos-12-1280.png` y `capturas/n4.19-9-992-anclado.png`. Como el botón oculto no recibe foco, el recorrido con Tab de la barra ya no pasa por él (bloque 2: de `body` a la marca).
+- **El aviso en el cascarón** (bloque 9): con el circuito abierto, un solo `#components-reconnect-modal`, el aviso propio, oculto. Con el servidor congelado (`SIGSTOP`), a los 29 s el aviso estaba a la vista, abajo, en el estado `reintentando`, con un solo texto: «La reconexión falló. Volvemos a intentar en 0 segundos.»; el estado `reconectando` no llegó a registrarse antes. El árbol de accesibilidad da `status` con ese texto. Lo que se pinta (`innerText`) conserva los espacios del contador. Los colores son los tokens: fondo `rgb(251, 241, 221)` = `--warning-tint` (`#fbf1dd`), borde `rgb(224, 138, 22)` = `--warning` y texto `rgb(13, 38, 34)` = `--ink`. Al reanudar el servidor (`SIGCONT`), el aviso se oculta y el menú «Secciones» vuelve a abrir con un clic: es el mismo circuito. Capturas: `capturas/n4.19-10-aviso-reconectando.png` (la página con el aviso, a 1280 px) y `capturas/n4.19-11-aviso-reintentando.png` (el aviso de cerca).
+- **No se midió:** el tema oscuro del aviso, los estados `fallo`, `pausada` y `fallo-al-retomar`, y lo que anuncia un lector de pantalla.
+
+### Salida completa, con el SDK
+
+```text
+inicio: 2026-12-10T09:01:37Z
+
+### 0. El SDK
+$ dotnet --version
+10.0.403
+[código de salida: 0]
+
+
+### 1. El aviso en lugar del modal de la plantilla, y el botón del cajón después de .icon-btn
+$ ls src/EJ-N4.19.Tramos.Panel/Components/Layout
+AvisoDeReconexion.razor
+AvisoDeReconexion.razor.css
+AvisoDeReconexion.razor.js
+MainLayout.razor
+MapaDeNavegacion.cs
+Navegacion.razor
+[código de salida: 0]
+
+$ grep -n 'Aviso\|Reconnect' src/EJ-N4.19.Tramos.Panel/Components/App.razor
+22:    <AvisoDeReconexion />
+[código de salida: 0]
+
+$ grep -n 'topbar__menu\|^\.icon-btn {' src/EJ-N4.19.Tramos.Panel/wwwroot/css/panel.css
+48:.icon-btn {
+53:.topbar__menu { display: none; }   /* el botón del cajón: sólo debajo de 992 px; va después de .icon-btn, que si no le gana */
+231:    .topbar__menu { display: inline-flex; }
+[código de salida: 0]
+
+
+### 2. Compila la solución
+$ dotnet build EJ-N4.19-Cascaron-Panel.slnx 2>&1 | tail -4
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:22.73
+[código de salida: 0]
+
+$ dotnet build EJ-N4.19-Cascaron-Panel.slnx --no-incremental 2>&1 | grep -E 'warning' | sed -E 's#/tmp/f/##' | sort -u
+Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/tests/EJ-N4.19.Tramos.Panel.Tests/EJ-N4.19.Tramos.Panel.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/tests/EJ-N4.19.Tramos.Panel.Tests/EJ-N4.19.Tramos.Panel.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/tmp/f/Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/EJ-N4.19-Cascaron-Panel.slnx]
+[código de salida: 0]
+
+
+### 3. Las pruebas de la solución, sin base
+$ dotnet test EJ-N4.19-Cascaron-Panel.slnx --no-build --filter 'Category!=Base' 2>&1 | grep -E 'Passed!|Failed!|error'
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 21 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 29 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 336 ms - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[código de salida: 0]
+
+
+### 4. Las pruebas de la hoja, con lo que revisan
+$ dotnet test tests/EJ-N4.19.Tramos.Panel.Tests/EJ-N4.19.Tramos.Panel.Tests.csproj --no-build --filter FullyQualifiedName~HojaTests --logger 'console;verbosity=detailed' 2>&1 | grep -E 'hojas revisadas|Passed |Failed |Total tests|Passed!|Failed!'
+hojas revisadas: Components/Layout/AvisoDeReconexion.razor.css, wwwroot/css/panel.css
+  Passed Cada_clase_de_un_componente_esta_en_la_hoja [18 ms]
+  Passed El_foco_visible_esta_en_la_hoja_y_nadie_lo_anula [8 ms]
+  Passed Ningun_color_literal_fuera_de_los_tokens [12 ms]
+ hojas revisadas: Components/Layout/AvisoDeReconexion.razor.css, wwwroot/css/panel.css
+  Passed Ningun_componente_escribe_estilos [2 ms]
+Total tests: 4
+[código de salida: 0]
+
+
+### 5. Corre: el aviso llega en la página, oculto, con el id que busca el framework; no queda nada del modal de la plantilla
+$ curl -s http://127.0.0.1:5081/tramos/12 | grep -n -A2 'components-reconnect-modal\|AvisoDeReconexion\|ReconnectModal'
+13:    "./Components/Layout/AvisoDeReconexion.razor.js": "./Components/Layout/AvisoDeReconexion.an811hf2px.razor.js",
+14-    "./_framework/blazor.server.js": "./_framework/blazor.server.7d17r9czpp.js",
+15-    "./_framework/blazor.web.js": "./_framework/blazor.web.xmryko9e6j.js",
+--
+68:    <script src="Components/Layout/AvisoDeReconexion.an811hf2px.razor.js" type="module" b-qm91ui9x56></script>
+69-
+70:<div id="components-reconnect-modal" class="aviso-reconexion" role="status" aria-live="polite" data-estado="oculto" data-nosnippet b-qm91ui9x56><span data-visible-en="reconectando" b-qm91ui9x56>
+71-        Se perdió la conexión con el servidor. Estamos reconectando.
+72-    </span>
+[código de salida: 0]
+
+$ curl -s http://127.0.0.1:5081/tramos/12 | grep -c 'components-reconnect-first-attempt\|ReconnectModal'
+0
+[código de salida: 1]
+
+
+### 6. Falla provocada: un color literal en la hoja del aviso (el amarillo de EJ-N4.4)
+$ sed -i 's#background: var(--warning-tint);#background: \#fff4c2;#' src/EJ-N4.19.Tramos.Panel/Components/Layout/AvisoDeReconexion.razor.css && diff /rg/Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/src/EJ-N4.19.Tramos.Panel/Components/Layout/AvisoDeReconexion.razor.css src/EJ-N4.19.Tramos.Panel/Components/Layout/AvisoDeReconexion.razor.css
+17c17
+<     background: var(--warning-tint);
+---
+>     background: #fff4c2;
+[código de salida: 1]
+
+$ dotnet test tests/EJ-N4.19.Tramos.Panel.Tests/EJ-N4.19.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~Ningun_color_literal --logger 'console;verbosity=detailed' > /tmp/t6.txt 2>&1; rc=$?; grep -E 'AvisoDeReconexion|Failed |Passed |Passed!|Failed!' /tmp/t6.txt; exit $rc
+hojas revisadas: Components/Layout/AvisoDeReconexion.razor.css, wwwroot/css/panel.css
+Components/Layout/AvisoDeReconexion.razor.css:17: background: #fff4c2;
+  Failed Ningun_color_literal_fuera_de_los_tokens [37 ms]
+  But was:  < "Components/Layout/AvisoDeReconexion.razor.css:17: background: #fff4c2;" >
+ hojas revisadas: Components/Layout/AvisoDeReconexion.razor.css, wwwroot/css/panel.css
+ Components/Layout/AvisoDeReconexion.razor.css:17: background: #fff4c2;
+[código de salida: 1]
+
+$ cp /rg/Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/src/EJ-N4.19.Tramos.Panel/Components/Layout/AvisoDeReconexion.razor.css src/EJ-N4.19.Tramos.Panel/Components/Layout/AvisoDeReconexion.razor.css
+[código de salida: 0]
+
+
+### 7. Estado final: compila, las pruebas del panel pasan y la copia es igual al original
+$ dotnet build EJ-N4.19-Cascaron-Panel.slnx 2>&1 | tail -3
+    0 Error(s)
+
+Time Elapsed 00:00:03.00
+[código de salida: 0]
+
+$ dotnet test tests/EJ-N4.19.Tramos.Panel.Tests/EJ-N4.19.Tramos.Panel.Tests.csproj --no-build 2>&1 | tail -1
+Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 870 ms - Tramos.Panel.Tests.dll (net10.0)
+[código de salida: 0]
+
+$ diff -r --exclude=bin --exclude=obj . /rg/Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel && echo 'la copia quedó igual al original'
+la copia quedó igual al original
+[código de salida: 0]
+
+
+### 8. Se publica el panel para la corrida en navegador
+$ dotnet publish src/EJ-N4.19.Tramos.Panel -o /g7/out/pub/ej-n4.19 2>&1 | tail -1
+  EJ-N4.19.Tramos.Panel -> /g7/out/pub/ej-n4.19/
+[código de salida: 0]
+
+fin: 2026-12-10T09:05:16Z
+```
+
+### Salida completa, en un navegador
+
+```text
+inicio: 2026-12-10T09:19:18Z
+$ node --version
+v24.18.1
+$ ls /ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+ffmpeg-1011
+firefox-1538
+webkit-2336
+$ head -2 /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+ICU del sistema: /usr/lib/x86_64-linux-gnu/libicuuc.so.74
+$ /g7/out/pub/dotnet/dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.NETCore.App]
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador.mjs
+[   0.8 s] Chromium 151.0.7922.34
+[   0.8 s] ==== EJ-N4.19: el cascarón, en http://127.0.0.1:5081 ====
+[   3.1 s] --- 1. /tramos/12 a 1280 px: el circuito, el ítem activo y el menú lateral anclado
+[   4.0 s] websocket del circuito: ws://127.0.0.1:5081/_blazor?id=…
+[   4.0 s] {"ancho":1280,"tema":"(sin atributo)","guardado":null,"activo":["Tramos aria-current=page"],"gruposAbiertos":["grupo-red-vial"],"secciones":{"aria-expanded":"false","hidden":true,"barra":"flex"},"usuario":{"aria-expanded":"false","hidden":true},"lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false},"botonDelCajon":"none","fondo":false,"foco":"h1 «Tramo 12»"}
+[   4.0 s] OK    un solo ítem activo, «Tramos»
+[   4.0 s] OK    a 1280 px el menú lateral está anclado y el botón del cajón no se ve
+[   4.3 s] --- 2. El menú horizontal con el teclado: Tab hasta «Secciones»
+[   5.5 s] recorrido con Tab: a «RN99990020» → a «RN99990030» → body → a.brand «PV Panel vial Tramos y bacheos» → button.horizontal-nav__trigger «Secciones»
+[   6.0 s] con el foco en «Secciones»: {"aria-expanded":"false","hidden":true,"barra":"flex"}
+[   6.0 s] OK    el foco solo no abre la lista
+[   6.0 s] anillo del foco: {"elemento":"button.horizontal-nav__trigger",":focus-visible":true,"outline-style":"solid","outline-width":"2px","outline-color":"rgb(58, 90, 120)","outline-offset":"2px"}
+[   6.0 s] OK    el foco se ve: contorno sólido de 2 px
+[   6.6 s] Enter: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[   6.6 s] OK    Enter abre la lista
+[   7.0 s] Tab 1: foco en a «Zonas»; lista abierta
+[   7.4 s] Tab 2: foco en a «Rutas»; lista abierta
+[   7.8 s] Tab 3: foco en a «Tramos»; lista abierta
+[   8.2 s] Tab 4: foco en a «Bacheos»; lista abierta
+[   8.2 s] OK    con Tab dentro de la lista, la lista sigue abierta
+[   8.8 s] Tab 5: foco en button «UE Usuario de ejemplo»; secciones {"aria-expanded":"false","hidden":true,"barra":"flex"}; usuario {"aria-expanded":"false","hidden":true}
+[   8.8 s] OK    al salir el foco de la lista, se cierra
+[   9.2 s] Shift+Tab: foco en button.horizontal-nav__trigger «Secciones»
+[   9.7 s] Espacio: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[   9.7 s] OK    Espacio abre la lista
+[  10.2 s] Escape: {"aria-expanded":"false","hidden":true,"barra":"flex"} foco en button «Secciones»
+[  10.2 s] OK    Escape cierra la lista
+[  10.2 s] --- 3. Con el mouse: pasar por encima, clic, y el otro menú
+[  10.9 s] mouse encima, sin clic: {"aria-expanded":"false","hidden":true,"barra":"flex"}
+[  10.9 s] OK    pasar el mouse no abre la lista
+[  11.4 s] clic: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[  11.4 s] OK    el clic abre la lista
+[  12.0 s] clic en el menú de usuario: secciones {"aria-expanded":"false","hidden":true,"barra":"flex"} usuario {"aria-expanded":"true","hidden":false}
+[  12.0 s] OK    abrir el menú de usuario cierra la lista de secciones (el foco salió)
+[  12.4 s] --- 4. Seguir un enlace de la lista: navegación mejorada, menús e ítem activo
+[  14.3 s] en /bacheos: {"mismoDocumento":true,"secciones":{"aria-expanded":"false","hidden":true,"barra":"flex"},"activo":["Bacheos aria-current=page"],"gruposAbiertos":["grupo-activos"]}
+[  14.3 s] OK    fue navegación mejorada: el documento es el mismo, sin recarga
+[  14.3 s] OK    al navegar, la lista de secciones quedó cerrada
+[  14.3 s] OK    el ítem activo pasó a «Bacheos» y se abrió su grupo
+[  14.3 s] --- 5. El tema: elegir oscuro, navegar, recargar
+[  15.2 s] después de «Modo oscuro»: {"tema":"dark","guardado":"oscuro","rotulo":"Modo claro"}
+[  15.2 s] OK    el tema cambia, se guarda y el botón cambia su rótulo
+[  17.4 s] en /rutas por navegación mejorada: {"tema":"dark","mismo":true,"cambios":["10428 ms: dark","12550 ms: dark"]}
+[  17.4 s] OK    después de la navegación mejorada el tema sigue oscuro
+[  18.7 s] después de recargar: {"tema":"dark","alPrimeraHoja":"dark","cambios":["248 ms: dark"]}
+[  18.7 s] OK    al recargar, el tema oscuro ya está puesto cuando entra la primera hoja
+[  19.6 s] vuelta al claro: (sin atributo) guardado claro
+[  19.6 s] --- 6. Los puntos de corte: 1025, 1024, 992 y 991 px
+[  21.0 s] 1025 px: {"barraHorizontal":"flex","botonDelCajon":"none","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  21.0 s] OK    1025 px: el menú horizontal se ve
+[  21.6 s] 1024 px: {"barraHorizontal":"none","botonDelCajon":"none","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  21.6 s] OK    1024 px: el menú horizontal se oculta
+[  22.3 s] 992 px: {"barraHorizontal":"none","botonDelCajon":"none","lateral":{"x":0,"ancho":260,"visibility":"visible","transform":"none","is-open":false}}
+[  22.3 s] OK    992 px: el menú lateral sigue anclado
+[  23.0 s] 991 px: {"barraHorizontal":"none","botonDelCajon":"flex","lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false}}
+[  23.0 s] OK    991 px: el menú lateral es un cajón cerrado y aparece su botón
+[  23.1 s] --- 7. El cajón a 991 px: abrir, cerrar con el fondo, cerrar al navegar
+[  23.7 s] botón del cajón: {"lateral":{"x":0,"ancho":300,"visibility":"visible","transform":"none","is-open":true},"fondo":true}
+[  23.7 s] OK    el botón abre el cajón, con el fondo
+[  24.5 s] clic en el fondo: {"lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false},"fondo":false}
+[  24.5 s] OK    el fondo cierra el cajón
+[  26.1 s] enlace del cajón a /zonas: {"mismoDocumento":true,"lateral":{"x":-300,"ancho":300,"visibility":"hidden","transform":"matrix(1, 0, 0, 1, -300, 0)","is-open":false},"fondo":false,"activo":["Zonas aria-current=page"]}
+[  26.1 s] OK    al navegar desde el cajón, el cajón se cierra y el ítem activo pasa a «Zonas»
+[  26.1 s] --- 8. El foco visible en el menú lateral, a 1280 px
+[  27.3 s] anillo del foco en el menú lateral: {"elemento":"a.sidebar__link.is-active",":focus-visible":true,"outline-style":"solid","outline-width":"2px","outline-color":"rgb(58, 90, 120)","outline-offset":"2px"}
+[  27.3 s] OK    el enlace del menú lateral muestra el foco
+[  27.3 s] --- 9. El aviso de reconexión: el servidor se congela (SIGSTOP) y vuelve (SIGCONT)
+[  28.2 s] {"avisos":1,"clase":"aviso-reconexion","role":"status","data-estado":"oculto","display":"none","visible":[],"innerText":"Se perdió la conexión con el servidor. Estamos reconectando. La reconexión falló. Volvemos a intentar en segundos. No pudimos reconectar con el servidor. El servidor puso la sesión en pausa. No pudimos retomar la sesión. Reintentar la conexión Retomar la sesión","fondo":"rgb(251, 241, 221)","borde":"rgb(224, 138, 22)","texto":"rgb(13, 38, 34)","tokens":{"--warning-tint":"#fbf1dd","--warning":"#e08a16","--ink":"#0d2622"}}
+[  28.2 s] OK    con el circuito abierto, un solo elemento components-reconnect-modal: el aviso propio, oculto
+[  28.2 s] servidor congelado
+[  57.4 s] aviso: {"avisos":1,"clase":"aviso-reconexion","role":"status","data-estado":"reintentando","display":"flex","visible":["La reconexión falló. Volvemos a intentar en 0 segundos."],"innerText":"La reconexión falló. Volvemos a intentar en 0 segundos.","fondo":"rgb(251, 241, 221)","borde":"rgb(224, 138, 22)","texto":"rgb(13, 38, 34)","tokens":{"--warning-tint":"#fbf1dd","--warning":"#e08a16","--ink":"#0d2622"}}
+[  57.4 s] OK    el aviso aparece abajo, con un solo texto, el de su estado
+[  57.5 s] árbol de accesibilidad del aviso:
+- status: La reconexión falló. Volvemos a intentar en 0 segundos.
+[  57.8 s] aviso: {"data-estado":"reintentando","visible":["La reconexión falló. Volvemos a intentar en 0 segundos."],"innerText":"La reconexión falló. Volvemos a intentar en 0 segundos."}
+[  57.8 s] OK    lo que se ve del contador conserva los espacios («en N segundos»)
+[  57.8 s] servidor reanudado
+[  58.8 s] aviso: {"data-estado":"oculto","display":"none"}
+[  59.3 s] clic en «Secciones» después de volver: {"aria-expanded":"true","hidden":false,"barra":"flex"}
+[  59.3 s] OK    al volver al mismo circuito el aviso se oculta y el menú sigue respondiendo
+[  59.4 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-10T09:20:20Z
 ```

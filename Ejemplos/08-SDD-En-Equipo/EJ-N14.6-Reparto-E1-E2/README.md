@@ -2,7 +2,7 @@
 
 **Qué demuestra.** Cómo quedan repartidas dos funcionalidades entre dos personas con la convención de la guía 8: una spec, un issue padre, una rama, un PR y un dueño con su agente. Tiene dos partes:
 
-- **(a) La tabla de reparto.** El alta de tramo (E1) y el alta de bacheo (E2), cada una con su dueño, su issue padre, su rama y su PR; y, al lado, el mismo trabajo repartido «de palabra». Está en esta carpeta, con la orden que la comprueba.
+- **(a) La tabla de reparto.** El alta de tramo (E1) y el alta de bacheo (E2), cada una con su dueño, su issue padre, su rama y su PR, y quién revisa: E1 toca el esquema, y la revisan dos personas; y, al lado, el mismo trabajo repartido «de palabra». Está en esta carpeta, con la orden que la comprueba.
 - **(b) La corrida de la numeración.** Dos clones de un mismo remoto abren cada uno su spec, sin `push` entre ellos, para medir si las dos toman el mismo número, y la repetición con la numeración por fecha y hora. Corrió con Spec Kit `v1.4.9` y un agente de código (Claude Code); su salida está en `SALIDA.md` §5. En modo secuencial, las dos specs toman el `001`.
 
 **Tema.** T-N14.5.1 (la convención de la guía), del capítulo U-N14.5 de la guía 8, «SDD en equipo». La parte (b) es de T-N14.5.2.
@@ -24,7 +24,7 @@
 ## Precondiciones
 
 - Haber leído T-N14.2.2 (el issue padre, la dependencia y la asignación) y T-N14.5.1.
-- Para la comprobación: Python 3, sin paquetes. La salida registrada se obtuvo con Python 3.13.5, en Linux. No hace falta una cuenta de GitHub ni un contenedor.
+- Para la comprobación: Python 3, sin paquetes. La salida registrada se obtuvo con Python 3.13.18, en Linux (`SALIDA.md` §6; la primera, con 3.13.5). No hace falta una cuenta de GitHub ni un contenedor.
 
 ## Cómo se usa
 

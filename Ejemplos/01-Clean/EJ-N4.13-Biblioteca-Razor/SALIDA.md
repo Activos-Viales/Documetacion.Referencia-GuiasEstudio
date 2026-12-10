@@ -421,3 +421,126 @@ Paso 1 de 3
 <button type="button" class="btn btn--primario" data-accion="siguiente" b-67zqie3w61>
 [rc=0]
 ```
+
+## Las progresivas con los nombres del caso y el contraste, otra vez (2026-12-10, de 06:06:15 a 06:14:04, hora de Argentina)
+
+El paso 2 del asistente del panel decía «Progresiva de inicio» y «Progresiva de fin», con `ProgresivaInicio` y `ProgresivaFin` en el modelo de la página. El diccionario del caso las llama «Progresiva de origen» y «Progresiva de destino», y las otras páginas del alta de la cadena usan `ProgresivaOrigenKm` y `ProgresivaDestinoKm` (EJ-N4.10). Ahora el paso 2 usa los mismos rótulos, los mismos `id` (`origen` y `destino`) y los mismos nombres:
+
+```diff
+--- src/EJ-N4.13.Tramos.Panel/Components/Pages/AltaDeTramo.razor
++++ src/EJ-N4.13.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+@@ -18,10 +18,10 @@
+             }
+         </WizardStep>
+         <WizardStep Number="2">
+-            <label for="inicio">Progresiva de inicio (km)</label>
+-            <input id="inicio" type="number" step="0.001" @bind="_alta.ProgresivaInicio" />
+-            <label for="fin">Progresiva de fin (km)</label>
+-            <input id="fin" type="number" step="0.001" @bind="_alta.ProgresivaFin" />
++            <label for="origen">Progresiva de origen (km)</label>
++            <input id="origen" type="number" step="0.001" @bind="_alta.ProgresivaOrigenKm" />
++            <label for="destino">Progresiva de destino (km)</label>
++            <input id="destino" type="number" step="0.001" @bind="_alta.ProgresivaDestinoKm" />
+         </WizardStep>
+         <WizardStep Number="3">
+             <label for="superficie">Superficie</label>
+@@ -63,14 +63,14 @@ else
+         _enCurso = true;
+         await Task.Delay(500); // ILUSTRATIVO: aquí iría la llamada a la API.
+         _enCurso = false;
+-        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaInicio} a {_alta.ProgresivaFin}, {_alta.Superficie}. Este ejemplo no llama a la API.";
++        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaOrigenKm} a {_alta.ProgresivaDestinoKm}, {_alta.Superficie}. Este ejemplo no llama a la API.";
+     }
+ 
+     private sealed class AltaEnPasos
+     {
+         public string Codigo { get; set; } = string.Empty;
+-        public decimal ProgresivaInicio { get; set; }
+-        public decimal ProgresivaFin { get; set; }
++        public decimal ProgresivaOrigenKm { get; set; }
++        public decimal ProgresivaDestinoKm { get; set; }
+         public string Superficie { get; set; } = "Pavimentada";
+     }
+ }
+```
+
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (10.0.403) y, para el navegador, `mcr.microsoft.com/playwright:v1.62.1-noble` (Chromium 151.0.7922.34) con `playwright-core` 1.62.1 de `npm`, instalado fuera del repositorio.
+- **Cómo:** sobre una copia de la carpeta, con `global.json`, `Directory.Packages.props` y `.config` de la raíz; el panel, compilado y desde su carpeta, como en «Qué se corrió», en el puerto 5091. El navegador entra a `/tramos/nuevo`, escribe el código, pasa al paso 2 y lee los rótulos.
+- **Ruido que no es del ejemplo:** la compilación da 2 avisos `NU1903` de la restauración (una vulnerabilidad conocida de `Microsoft.Extensions.Validation` 10.0.13, que llega al proyecto de pruebas por bUnit; leído en `obj/project.assets.json`). En las corridas anteriores, 0 avisos.
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 18 | los nombres nuevos, y ningún `ProgresivaInicio` ni `ProgresivaFin` en `src` ni en `tests` | 0 y 1 | los cuatro renglones del paso 2 y el modelo con `ProgresivaOrigenKm` y `ProgresivaDestinoKm`; el `grep` de los nombres viejos no encuentra nada (rc 1) |
+| 19 | compila y pruebas | 0 | 0 errores (2 avisos `NU1903`); 9 en verde |
+| 20 | el contraste de los 7 pares, en los dos temas (la misma orden del paso 9) | 0 | lo mismo que en el paso 9: el menor es `--ink-soft` sobre `--primario-tint` en el tema oscuro, **6.61:1** |
+| 21 | el paso 2 en un navegador | 0 | los rótulos son «Progresiva de origen (km)» (`for="origen"`) y «Progresiva de destino (km)» (`for="destino"`) |
+
+### 18 y 19. Los nombres, la compilación y las pruebas
+
+```text
+2026-12-10T09:06:15+00:00
+$ grep -n "Progresiva\|for=\"origen\"\|for=\"destino\"" src/EJ-N4.13.Tramos.Panel/Components/Pages/AltaDeTramo.razor
+21:            <label for="origen">Progresiva de origen (km)</label>
+22:            <input id="origen" type="number" step="0.001" @bind="_alta.ProgresivaOrigenKm" />
+23:            <label for="destino">Progresiva de destino (km)</label>
+24:            <input id="destino" type="number" step="0.001" @bind="_alta.ProgresivaDestinoKm" />
+41:    private static readonly string[] Pasos = ["Código", "Progresivas", "Superficie"];
+66:        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaOrigenKm} a {_alta.ProgresivaDestinoKm}, {_alta.Superficie}. Este ejemplo no llama a la API.";
+72:        public decimal ProgresivaOrigenKm { get; set; }
+73:        public decimal ProgresivaDestinoKm { get; set; }
+[rc=0]
+
+$ grep -rnw "ProgresivaInicio\|ProgresivaFin" --include=*.razor --include=*.cs src tests
+[rc=1]
+
+$ dotnet build EJ-N4.13-Biblioteca-Razor.slnx 2>&1 | tail -n 4
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.77
+[rc=0]
+
+$ timeout 300 dotnet test EJ-N4.13-Biblioteca-Razor.slnx --no-build 2>&1 | tail -n 1
+Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 395 ms - Componentes.Tests.dll (net10.0)
+[rc=0]
+```
+
+### 20. El contraste de los tokens, en los dos temas
+
+```text
+$ dotnet run ../EJ-N4.7-Tokens-CSS/contraste.cs -- src/EJ-N4.13.Componentes/wwwroot/componentes.css :root --ink:--surface --ink-soft:--surface --ink:--bg --ink-soft:--bg --ink-soft:--primario-tint --sobre-primario:--primario --sobre-danger:--danger
+componentes.css, :root
+  --ink #0D2622 sobre --surface #FFFFFF: 15.94:1, pasa 4,5:1
+  --ink-soft #3B524E sobre --surface #FFFFFF: 8.39:1, pasa 4,5:1
+  --ink #0D2622 sobre --bg #EEF3F1: 14.21:1, pasa 4,5:1
+  --ink-soft #3B524E sobre --bg #EEF3F1: 7.48:1, pasa 4,5:1
+  --ink-soft #3B524E sobre --primario-tint #DCEBF2: 6.88:1, pasa 4,5:1
+  --sobre-primario #FFFFFF sobre --primario #1D5C7A: 7.33:1, pasa 4,5:1
+  --sobre-danger #FFFFFF sobre --danger #A3262F: 7.30:1, pasa 4,5:1
+[rc=0]
+
+$ dotnet run ../EJ-N4.7-Tokens-CSS/contraste.cs -- src/EJ-N4.13.Componentes/wwwroot/componentes.css 'html[data-theme="dark"]' --ink:--surface --ink-soft:--surface --ink:--bg --ink-soft:--bg --ink-soft:--primario-tint --sobre-primario:--primario --sobre-danger:--danger
+componentes.css, html[data-theme="dark"]
+  --ink #E6EFEC sobre --surface #16221F: 13.97:1, pasa 4,5:1
+  --ink-soft #B5C4BF sobre --surface #16221F: 9.05:1, pasa 4,5:1
+  --ink #E6EFEC sobre --bg #0D1715: 15.58:1, pasa 4,5:1
+  --ink-soft #B5C4BF sobre --bg #0D1715: 10.09:1, pasa 4,5:1
+  --ink-soft #B5C4BF sobre --primario-tint #1F3A48: 6.61:1, pasa 4,5:1
+  --sobre-primario #FFFFFF sobre --primario #1D5C7A: 7.33:1, pasa 4,5:1
+  --sobre-danger #FFFFFF sobre --danger #A3262F: 7.30:1, pasa 4,5:1
+[rc=0]
+```
+
+### 21. El paso 2 del asistente en un navegador
+
+```text
+$ NODE_PATH=/pw/node_modules node /guiones/navegador.cjs
+navegador: Chromium 151.0.7922.34
+2. EJ-N4.13, /tramos/nuevo del panel: el paso 2 del asistente
+  rótulos del paso 2: origen: Progresiva de origen (km) | destino: Progresiva de destino (km)
+  al confirmar: Paso 3 de 3
+[rc=0]
+```
+
+La última línea no es el resumen: el guion leyó el primer `role="status"` de la página, que es el «Paso 3 de 3» del asistente. El resumen con las progresivas (`km … a …`) no se capturó.
+

@@ -16,6 +16,8 @@
 | 2 | Los datos, cada uno con la cuenta de su vía | el técnico dibuja tres líneas y da de alta un tramo sin código ni ruta; la aplicación da de alta `RN99980010` y lo da de baja. Todo 00000 |
 | 3 | La regla de la provincia | la línea que sale del límite: técnico (modificación y alta) y aplicación (alta), **23514** «el tramo … queda fuera de la provincia»; la cuenta de administración también. **Falla provocada:** con la regla apagada dentro de una transacción, la línea entra (`dentro_de_la_provincia = f`); el `ROLLBACK` la deja como estaba |
 | 3b | Las dos reglas del código (`tests/reglas-del-codigo.sql`, corrida aparte, con `ROLLBACK`) | los dos `CHECK` entran sobre los datos del paso 2; el ejemplo del caso (`RN99990050` con la ruta `RH0001`) y el código de siete dígitos, **23514**; el tramo sin código ni ruta y el alta de la aplicación, 00000; después del `ROLLBACK`, 0 reglas en la tabla |
+| 3c | El técnico cambia de rol dentro de la sesión (`tests/cambio-de-rol.sql`, corrida aparte, con `ROLLBACK`) | con `SET ROLE tramos_qgis`, `current_user` pasa a `tramos_qgis` y `session_user` sigue en `tramos_tecnico`; corrige la línea de `RN99980010` (00000) y el autor de la modificación pasa de `beto.carga` a `tramos_tecnico`, no al rol. `SET ROLE tramos_aplicacion`, **42501**: no es miembro |
+| 3d | Las cuentas de las vías intentan apagar la regla (`tests/sin-estructura.sql`, con cada cuenta) | `tramos_app`, `tramos_tecnico` y `tramos_consulta`: `ALTER TABLE … DISABLE TRIGGER`, **42501** «must be owner of table Tramos»; la regla sigue habilitada (`O`) |
 | 4 | La cuenta de consulta | la capa publicada trae 3 tramos, con ruta, zona, superficie legible, incompleto y largo en metros; **falla provocada:** la tabla trae 4, con la baja. Consulta no puede deshacer la baja (42501) ni escribir en la capa (55000: la vista no se actualiza) |
 | 5 | QGIS como consulta | la capa publicada, 3 elementos; la tabla, 4; sin edición; la captura del mapa de la capa publicada. rc 0 |
 | 6 | QGIS como técnico | **falla:** el guardado de la línea afuera lo rechaza la base, y QGIS muestra el mensaje de la regla; **edición simultánea:** A y B guardan sin error y queda la línea de B, la última. rc 0 |
@@ -285,3 +287,100 @@ ROLLBACK
 ### cierre
 contenedores guias-ej-n9-5 que quedan: 0
 ```
+
+## Pasos 3c y 3d · el cambio de rol y las órdenes de estructura (corrida aparte)
+
+Corrió el 2026-12-10, de 06:22:22 a 06:23:38, hora de Argentina: los pasos 0 a 2 de `correr.sh`, tal cual, y después, con la cuenta de cada vía, por TCP y con su clave, `tests/cambio-de-rol.sql` (sólo el técnico) y `tests/sin-estructura.sql` (las tres). Mismas imágenes y el mismo tipo de lanzador que arriba; las claves, inventadas para la corrida. Los pasos 0 a 2 dieron lo mismo que arriba (todo 00000) y no se repiten. Las órdenes, desde esta carpeta, con la base del paso 1 encendida y la clave de cada cuenta en `PGPASSWORD`:
+
+```bash
+docker exec -i -e PGPASSWORD guias-ej-n9-5-pg psql -h 127.0.0.1 -U tramos_tecnico -d tramos -f /ej95/tests/cambio-de-rol.sql
+for c in tramos_app tramos_tecnico tramos_consulta; do   # con la clave de cada una en PGPASSWORD
+  docker exec -i -e PGPASSWORD guias-ej-n9-5-pg psql -h 127.0.0.1 -U $c -d tramos -f /ej95/tests/sin-estructura.sql
+done
+```
+
+```text
+### 3c · el técnico cambia de rol dentro de la sesión (tests/cambio-de-rol.sql, con ROLLBACK)
+Null display is "(sin dato)".
+--- antes: RN99980010 lo modificó por última vez la aplicación
+   Codigo   | AutorDeLaModificacion 
+------------+-----------------------
+ RN99980010 | beto.carga
+(1 row)
+
+BEGIN
+  session_user  |  current_user  
+----------------+----------------
+ tramos_tecnico | tramos_tecnico
+(1 row)
+
+--- tramos_tecnico toma el rol tramos_qgis y corrige la línea de RN99980010
+SET
+  session_user  | current_user 
+----------------+--------------
+ tramos_tecnico | tramos_qgis
+(1 row)
+
+UPDATE 1
+SQLSTATE: 00000
+   Codigo   | AutorDeLaModificacion 
+------------+-----------------------
+ RN99980010 | tramos_tecnico
+(1 row)
+
+ROLLBACK
+--- un rol del que no es miembro no se puede tomar: el técnico no pasa a ser la aplicación
+psql:/ej95/tests/cambio-de-rol.sql:18: ERROR:  permission denied to set role "tramos_aplicacion"
+SQLSTATE: 42501
+  session_user  |  current_user  
+----------------+----------------
+ tramos_tecnico | tramos_tecnico
+(1 row)
+
+
+### 3d · las cuentas de las vías no pueden apagar la regla (tests/sin-estructura.sql)
+--- tramos_app
+ session_user 
+--------------
+ tramos_app
+(1 row)
+
+psql:/ej95/tests/sin-estructura.sql:5: ERROR:  must be owner of table Tramos
+SQLSTATE: 42501
+       tgname        | tgenabled 
+---------------------+-----------
+ TR_Tramos_Provincia | O
+(1 row)
+
+--- tramos_tecnico
+  session_user  
+----------------
+ tramos_tecnico
+(1 row)
+
+SQLSTATE: 42501
+psql:/ej95/tests/sin-estructura.sql:5: ERROR:  must be owner of table Tramos
+       tgname        | tgenabled 
+---------------------+-----------
+ TR_Tramos_Provincia | O
+(1 row)
+
+--- tramos_consulta
+  session_user   
+-----------------
+ tramos_consulta
+(1 row)
+
+psql:/ej95/tests/sin-estructura.sql:5: ERROR:  must be owner of table Tramos
+SQLSTATE: 42501
+       tgname        | tgenabled 
+---------------------+-----------
+ TR_Tramos_Provincia | O
+(1 row)
+
+
+### cierre
+contenedores guias-ej-n9-5 que quedan: 0
+```
+
+Se lee así. **3c:** el autor sale de `session_user`, la cuenta con la que se abrió la conexión; `SET ROLE` cambia `current_user` y no la firma. Un rol del que la cuenta no es miembro no se puede tomar. **3d:** apagar un disparador es una orden de estructura, y la base se la niega a las tres cuentas de las vías con el mismo código; en la falla provocada del paso 3 la dio la cuenta de administración. En el segundo bloque de 3d, `SQLSTATE: 42501` sale antes que la línea `ERROR`: psql escribe el error por otra salida, y el orden en que se juntan no es el de las órdenes.

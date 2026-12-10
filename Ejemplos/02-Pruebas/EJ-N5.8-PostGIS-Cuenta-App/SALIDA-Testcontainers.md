@@ -81,3 +81,59 @@ testcontainers-ryuk-dcf801b8-7c64-4524-929c-9c0f1414dce5 testcontainers/ryuk:0.1
 $ docker ps -a --filter label=org.testcontainers (segunda mirada)
 [fin]
 ```
+
+## Falla provocada: la misma orden, sin acceso a Docker (2026-12-10)
+
+La misma orden de arriba, con el mismo filtro y el motivo nuevo de `[Explicit]` en el código, pero **sin el socket de Docker** ni el grupo `docker`: el contenedor de las pruebas no puede hablar con Docker, como el servicio `pruebas` del Compose. Corrió el 2026-12-10, de 05:59:47 a 06:02:57, hora de Argentina, con la misma imagen del SDK; la caché de NuGet, fuera del repositorio (`NUGET_PACKAGES`). Desde la raíz del repositorio:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro \
+  -w /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --artifacts-path /tmp/artefactos \
+  --filter "Category=Testcontainers" --logger "console;verbosity=detailed"
+```
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | contenedores de Testcontainers antes | 0 | ninguno |
+| 2 | la variante, sin acceso a Docker | **1** | **1 de 1 en rojo**, en 1,1 s: el filtro la elige («Explicit run») y su `OneTimeSetUp` falla con `DockerUnavailableException`; ninguna consulta llega a una base |
+| 3 | contenedores de Testcontainers al terminar y diez segundos después | 0 | ninguno: no se levantó nada |
+
+El tramo de la salida (las trazas de pila, recortadas con `[…]`):
+
+```text
+2026-12-10T05:59:47-03:00
+$ docker ps -a --filter label=org.testcontainers (antes)
+[fin]
+$ dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --filter "Category=Testcontainers" (en el contenedor del SDK, sin el socket de Docker)
+[…]
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Explicit run
+[…]
+TearDown : System.NullReferenceException : Object reference not set to an instance of an object.
+[…]
+  Failed La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [131 ms]
+  Error Message:
+   OneTimeSetUp: DotNet.Testcontainers.Builders.DockerUnavailableException : Docker is either not running or misconfigured. Please ensure that Docker is running and that the endpoint is properly configured.
+You can customize your configuration using either the environment variables or the ~/.testcontainers.properties file.
+For more information, visit: https://dotnet.testcontainers.org/custom_configuration/.
+  Details: 
+    Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.
+    Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.
+  ----> System.AggregateException : One or more errors occurred. (Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.) (Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.)
+  ----> DotNet.Testcontainers.Builders.DockerUnavailableException : Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.
+  ----> DotNet.Testcontainers.Builders.DockerUnavailableException : Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'.
+  ----> System.Net.Http.HttpRequestException : Connection failed.
+  ----> System.Net.Sockets.SocketException : Cannot assign requested address
+[…]
+Test Run Failed.
+Total tests: 1
+     Failed: 1
+ Total time: 1.1011 Seconds
+[rc=1]
+$ docker ps -a --filter label=org.testcontainers (al terminar)
+[fin]
+$ docker ps -a --filter label=org.testcontainers (diez segundos después)
+[fin]
+```
+
+Se lee así. Sin acceso a Docker, la variante no se saltea: falla en rojo, con un mensaje que dice qué falta («Docker is either not running or misconfigured») y dónde lo buscó (`unix:///var/run/docker.sock`). Por eso no va en el paso de pruebas de la CI, que la deja afuera con `Category!=Testcontainers` (EJ-N5.12). La línea `TearDown : System.NullReferenceException` es del `OneTimeTearDown`, que llama a `DisposeAsync` sobre una base que nunca se creó; el rojo lo pone el `OneTimeSetUp`.

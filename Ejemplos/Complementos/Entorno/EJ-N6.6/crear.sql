@@ -14,7 +14,7 @@ CREATE TABLE tramo (
 );
 
 INSERT INTO tramo (codigo, superficie, geom)
-VALUES ('RN-0001-A', 'asfalto',
+VALUES ('RN99990040', 'Pavimentada',
         ST_GeomFromText('LINESTRING(-58.4000 -34.6000, -58.3500 -34.6200)', 4326));
 
 SELECT id, codigo, superficie, ST_AsText(geom) AS geom,

@@ -160,3 +160,68 @@ Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration:
 rc=0
 
 ```
+
+## Corrida del 2026-12-10: el registro con la lista priorizada y el origen de DEF-004
+
+Lo de arriba es la corrida del 2026-12-09 y queda como pasó. Antes de esta corrida cambiaron tres líneas de datos: en `defectos.psv`, la solución de DEF-003 dice que la mejora va «a la lista priorizada» (antes, «a la pila del producto»), y el origen de DEF-004 es «prueba automática» (antes, «revisión cruzada»: DEF-004 sale de la falla provocada C de EJ-N5.9); en `Guion-De-Usabilidad.md` §4, la misma frase de la lista priorizada. `Registro-De-Defectos.md` e `Informe-De-Usabilidad.md` de esta carpeta son los de esta corrida.
+
+- **Fecha:** 2026-12-10, de 05:50:11 a 05:50:50, hora de Argentina (08:50:11 a 08:50:50 UTC).
+- **SDK:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version`: 10.0.403). Igual que el 2026-12-09: el repo en sólo lectura, una copia en `/tmp/w` con la raíz, esta carpeta y los dos `.psv` de EJ-N5.9; los dos documentos generados se copiaron después a esta carpeta.
+- **Las órdenes:** pasos 1 a 3 de arriba, con `--version "68cd7e2, con EJ-N5.10 sin confirmar"` (`git rev-parse --short HEAD`, con estos cambios sin confirmar) y `--fecha 2026-12-09`, el día de la sesión. Las fallas A y B no se volvieron a correr: los cambios no tocan la traza ni la verificación de DEF-004.
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | `dotnet build` | 0 | 0 avisos, 0 errores |
+| 2 | `dotnet test` | 0 | 14 de 14 en verde, también `El_registro_del_ejemplo_cumple_las_reglas`, que lee el `defectos.psv` nuevo |
+| 3 | `dotnet run --project src/EJ-N5.10.Registro` | 0 | la misma salida que el 2026-12-09; en el registro cambian la versión, el origen de DEF-004 (en la tabla y en «Visto») y el motivo del rechazo de DEF-003; en el informe, sólo la versión |
+
+```text
+################ 0. Entorno  [2026-12-10T08:50:11Z]
+dotnet --version: 10.0.403
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+
+################ 1. dotnet build EJ-N5.10-Usabilidad-Defectos.slnx  [2026-12-10T08:50:11Z]
+  EJ-N5.10.Registro -> /tmp/w/Ejemplos/02-Pruebas/EJ-N5.10-Usabilidad-Defectos/src/EJ-N5.10.Registro/bin/Debug/net10.0/EJ-N5.10.Registro.dll
+  EJ-N5.10.Registro.Tests -> /tmp/w/Ejemplos/02-Pruebas/EJ-N5.10-Usabilidad-Defectos/tests/EJ-N5.10.Registro.Tests/bin/Debug/net10.0/EJ-N5.10.Registro.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:36.34
+rc=0
+
+################ 2. dotnet test EJ-N5.10-Usabilidad-Defectos.slnx  [2026-12-10T08:50:48Z]
+  Passed Cerrado_con_un_caso_de_otro_criterio_se_rechaza [12 ms]
+  Passed Cerrado_sin_lo_que_lo_verifica_se_rechaza [8 ms]
+  Passed Con_ayuda_sin_decir_que_se_dijo_se_rechaza [2 ms]
+  Passed El_registro_del_ejemplo_cumple_las_reglas [5 ms]
+  Passed La_tarea_cuenta_solo_si_sus_dos_partes_fueron_sin_ayuda [9 ms]
+  Passed La_traza_sin_criterio_tiene_que_ser_una_de_las_diez_heuristicas("heurística 6",True) [< 1 ms]
+  Passed La_traza_sin_criterio_tiene_que_ser_una_de_las_diez_heuristicas("heurística 11",False) [< 1 ms]
+  Passed La_traza_sin_criterio_tiene_que_ser_una_de_las_diez_heuristicas("se ve feo",False) [< 1 ms]
+  Passed Sin_los_pasos_para_volver_a_verlo_se_rechaza [< 1 ms]
+  Passed Un_criterio_que_no_existe_se_rechaza [< 1 ms]
+  Passed Un_defecto_cerrado_con_su_caso_cumple [< 1 ms]
+  Passed Un_id_repetido_se_rechaza [< 1 ms]
+  Passed Una_severidad_fuera_de_la_escala_se_rechaza("grave") [< 1 ms]
+  Passed Una_severidad_fuera_de_la_escala_se_rechaza("") [< 1 ms]
+Test Run Successful.
+Total tests: 14
+     Passed: 14
+rc=0
+
+################ 3. dotnet run --project src/EJ-N5.10.Registro (el registro y el informe)  [2026-12-10T08:50:49Z]
+Registro: 4 defectos, sin problemas de forma.
+Tarea completada sin ayuda: 0 de 1.
+  parte tramo: 1 de 1
+  parte bacheo: 0 de 1
+Abiertos crítico: 0
+Abiertos mayor: 1
+Abiertos menor: 1
+Escritos: ./Registro-De-Defectos.md y ./Informe-De-Usabilidad.md
+rc=0
+copiados a la carpeta del ejemplo
+
+################ fin  [2026-12-10T08:50:50Z]
+```

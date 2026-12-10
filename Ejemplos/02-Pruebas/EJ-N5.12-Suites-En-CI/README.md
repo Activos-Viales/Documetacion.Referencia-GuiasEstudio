@@ -1,6 +1,6 @@
 # EJ-N5.12 · Qué suites corre la CI y cómo se separan
 
-Ejemplo de la guía 2, capítulo U-N5.8 (T-N5.8.1 y T-N5.8.2). Estado: A CONSTRUIR, construido y corrido en el equipo el 2026-12-09 en su parte de CI: un verde, un rojo provocado y una corrida de sólo unitarias. La corrida en GitHub se captura con la publicación del repositorio. La parte de la matriz (criterio de la spec → prueba) está corrida en la guía 5, el 2026-12-09, sobre el alta de tramo: ver «La matriz criterio → prueba», abajo.
+Ejemplo de la guía 2, capítulo U-N5.8 (T-N5.8.1 y T-N5.8.2). Estado: A CONSTRUIR, construido y corrido en el equipo el 2026-12-09 en su parte de CI: un verde, un rojo provocado y una corrida de sólo unitarias; las tres, otra vez el 2026-12-10, con EJ-N5.7 de dos pruebas, más el filtro con la suite E2E sumada. La corrida en GitHub se captura con la publicación del repositorio. La parte de la matriz (criterio de la spec → prueba) está corrida en la guía 5, el 2026-12-09, sobre el alta de tramo: ver «La matriz criterio → prueba», abajo.
 
 ## Qué demuestra
 
@@ -15,7 +15,7 @@ Ejemplo de la guía 2, capítulo U-N5.8 (T-N5.8.1 y T-N5.8.2). Estado: A CONSTRU
 | --- | --- |
 | `EJ-N5.12-Suites-En-CI.slnx` | La solución de las suites: el proyecto de pruebas de EJ-N5.7 (unitarias) y el de EJ-N5.8 (con base), por ruta relativa. No hay código aquí |
 | `compose.suites.yaml` | El archivo de Compose que se suma al de EJ-N5.8: pone la solución de las suites donde `ci.sh` la busca y fija el filtro de categorías |
-| `SALIDA.md` | La salida de las tres corridas, con las imágenes y sus digests |
+| `SALIDA.md` | La salida de las corridas, con las imágenes y sus digests |
 
 ## De dónde sale cada pieza
 
@@ -62,9 +62,9 @@ En el árbol de trabajo, sin commit, en `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/
 
 ## Resultado esperado
 
-- Sin cambios: 10 pruebas con base y 3 unitarias en verde, `CI: VERDE` y código 0.
-- Con la falla provocada: falla `Un_tramo_sin_codigo_esta_incompleto`, `CI: ROJO en el paso 4 (pruebas)` y código 4.
-- Sólo unitarias: 3 en verde; en el proyecto con base, ninguna prueba coincide con el filtro.
+- Sin cambios: 10 pruebas con base y 2 unitarias en verde, `CI: VERDE` y código 0.
+- Con la falla provocada: falla `Un_tramo_sin_codigo_esta_incompleto` y pasa la otra unitaria, `CI: ROJO en el paso 4 (pruebas)` y código 4.
+- Sólo unitarias: 2 en verde; en el proyecto con base, ninguna prueba coincide con el filtro.
 
 La salida real, en `SALIDA.md`.
 
@@ -81,5 +81,5 @@ Las órdenes, los 18 cambios y lo que dio cada uno, en `EJ-N8.9-Converge-Y-Matri
 
 ## Lo que queda para después
 
-- **La suite E2E.** Cuando el repositorio tenga pruebas de navegador con `[Category("E2E")]` (EJ-N5.11, U-N5.5), su proyecto se suma a la solución de las suites y el filtro de este paso la deja afuera. Hoy la solución no tiene ninguna prueba E2E: que el filtro la deje afuera es lo que dice la línea, sin corrida que lo muestre.
+- **La suite E2E.** Cuando el repositorio tenga pruebas de navegador con `[Category("E2E")]` (EJ-N5.11, U-N5.5), su proyecto se suma a la solución de las suites y el filtro de este paso la deja afuera. Hoy la solución no tiene ninguna prueba E2E. Con el proyecto de EJ-N5.11 sumado, el filtro la deja afuera: `No test matches the given testcase filter` en `Tramos.E2E.dll`, sin navegador (`SALIDA.md` §6).
 - **En GitHub.** El `ci.yml` de EJ-N6.15 corre `ci.sh` sin variables. Para que corra estas suites, su paso tiene que pasarle la misma variable (`env:` con `COMPOSE_FILE: compose.yaml:../EJ-N5.12-Suites-En-CI/compose.suites.yaml`). SIN VERIFICAR: no se corrió en GitHub; se captura con la publicación del repositorio.

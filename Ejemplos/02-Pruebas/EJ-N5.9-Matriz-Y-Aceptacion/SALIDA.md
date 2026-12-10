@@ -935,3 +935,196 @@ rc=0
  Network guias-rm-n59_default Removed 
 rc=0
 ```
+
+## Corrida del 2026-12-10: falla provocada D, ver fallar TC-203, TC-205, TC-206 y TC-207
+
+Lo de arriba queda como pasó. Las pruebas que cubren todo HC-2.3, HC-2.4 y HC-2.5 sólo se habían visto en verde. Aquí se rompe a propósito, con un cambio de una línea, lo que cada una verifica, y se corre esa prueba con las de su criterio que cubren una parte. Cada cambio se deshace antes del siguiente.
+
+- **Fecha:** 2026-12-10, de 06:15:24 a 06:18:56, hora de Argentina (09:15:24 a 09:18:56 UTC).
+- **Imágenes:** las de arriba, `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7`.
+- **Cómo:** con `compose.yaml` de esta carpeta, `docker compose up -d db` y `docker compose run --rm -T pruebas bash -s`, con las órdenes por la entrada estándar. Un segundo archivo de compose, fuera del repo, suma etiquetas y límites de CPU y memoria, y monta el repo en sólo lectura. En la salida, el nombre del proyecto de compose se escribe `<proyecto>`.
+- **Sobre una copia:** el contenedor copió a `/tmp/w` la raíz (`global.json`, `Directory.Packages.props`), EJ-N4.11 y esta carpeta, sin `bin/` ni `obj/`. Los cambios se hicieron con `sed` en la copia, y cada `diff` compara con el original de `/repo`.
+- **Un intento anterior**, de 05:56 a 06:01: las pruebas con base fallaron todas antes de llegar a lo que miran, con «Npgsql.NpgsqlException : Name or service not known» (el nombre `db` no se resolvió en ese contenedor). No vale como rojo. En este intento `getent hosts db` resolvió desde el principio.
+
+| Falla | Cambio (en la copia) | Prueba que cubre todo | Resultado |
+| --- | --- | --- | --- |
+| D1 | `CodigoDeTramo.cs`: el mensaje del rechazo sin «RN, RH o RI, » | TC-203, `N5.9-Aceptacion` | **falla**: «Expected: String containing "RN, RH o RI"», con el mensaje nuevo. Las dos que cubren una parte (Domain, 7 casos; WebAPI, el 422) **siguen en verde**: no miran el mensaje |
+| D2 | `Tramo.cs`: `<=` pasa a `<` en la regla del destino | TC-205, `N4.11-Domain`, el caso `(10.0d,10.0d)` | **falla**: «Expected: <Tramos.Domain.DomainException> But was: null». El caso `(20.0d,12.5d)`, de TC-204, sigue en verde |
+| D3 | `AltaDeTramoRequest.cs`: `ProgresivaDestinoKm` sin `[Required]` | TC-206, `N5.9-Aceptacion` | **falla**: «Expected: BadRequest But was: InternalServerError». También la de WebAPI que cubre una parte. TC-207 sigue en verde |
+| D4 | `AltaDeTramoRequest.cs`: `Superficie` sin `AllowedValues` | TC-207, `N5.9-Aceptacion` | **falla**: «Expected: BadRequest But was: InternalServerError». También las dos de WebAPI («Ripio» y «pavimentada»). TC-206 sigue en verde |
+
+Al final, la copia de EJ-N4.11 es igual al repo (`diff -rq`, sin `bin/` ni `obj/`).
+
+**Lo que muestran.** Las cuatro pruebas que cubren todo se vieron fallar cuando su criterio dejó de cumplirse. En D1, las pruebas de la cadena siguen en verde con el mensaje roto: sólo TC-203 lo detecta, y por eso la matriz las marca «parte». En D3 y D4 el rojo llega con el 500, antes de que el caso cuente los tramos: la parte «sin guardar nada» no se vio fallar sola.
+
+```text
+################ docker compose up -d db  [2026-12-10T09:15:24Z]
+ Volume <proyecto>_base Creating 
+ Network <proyecto>_default Creating 
+ Volume <proyecto>_base Created 
+ Network <proyecto>_default Created 
+ Container <proyecto>-db-1 Creating 
+ Container <proyecto>-db-1 Created 
+ Container <proyecto>-db-1 Starting 
+ Container <proyecto>-db-1 Started 
+ Container <proyecto>-db-1 Waiting 
+ Container <proyecto>-db-1 Healthy 
+rc=0
+ Container <proyecto>-db-1 Running 
+ Container <proyecto>-db-1 Waiting 
+ Container <proyecto>-db-1 Healthy 
+ Container <proyecto>-pruebas-run-0b64ee5f4e07 Creating 
+ Container <proyecto>-pruebas-run-0b64ee5f4e07 Created 
+
+################ 0. Entorno y compilación de la copia  [2026-12-10T09:15:56Z]
+dotnet --version: 10.0.403
+$ getent hosts db
+192.168.16.2    db
+    0 Warning(s)
+    0 Error(s)
+build EJ-N4.11.Tramos.Domain.Tests: rc=0
+    0 Warning(s)
+    0 Error(s)
+build EJ-N4.11.Tramos.WebAPI.Tests: rc=0
+    0 Warning(s)
+    0 Error(s)
+build EJ-N5.9.Aceptacion.Tests: rc=0
+
+################ D1. TC-203: el rechazo del código sin el formato esperado en el mensaje  [2026-12-10T09:16:46Z]
+--- /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/CodigoDeTramo.cs
++++ /tmp/w/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/CodigoDeTramo.cs
+@@ -33,7 +33,7 @@
+ 
+         if (!formatoValido)
+             throw new DomainException(
+-                $"El código de tramo «{valor}» no tiene el formato esperado: RN, RH o RI, "
++                $"El código de tramo «{valor}» no tiene el formato esperado: "
+                 + "cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).", Dato);
+ 
+         return new CodigoDeTramo(limpio);
+$ dotnet test EJ-N4.11.Tramos.Domain.Tests --filter "Name~Un_codigo_con_otro_formato"
+  Passed Un_codigo_con_otro_formato_se_rechaza("RN9999002") [5 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("RX99990020") [< 1 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("RN9999002A") [< 1 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("RX12") [< 1 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("RP99990020") [< 1 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("RN999A0020") [< 1 ms]
+  Passed Un_codigo_con_otro_formato_se_rechaza("") [< 1 ms]
+rc=0
+$ dotnet test EJ-N4.11.Tramos.WebAPI.Tests --filter "Name~Un_codigo_con_otro_formato_422"
+  Passed Un_codigo_con_otro_formato_422_lo_rechaza_el_dominio [6 s]
+rc=0
+$ dotnet test EJ-N5.9.Aceptacion.Tests --filter "Caso=TC-203"
+  Failed TC203_Un_codigo_con_otro_formato_se_rechaza_diciendo_el_formato_esperado [2 s]
+  Error Message:
+     Assert.That(detalle, Does.Contain("RN, RH o RI"))
+  Expected: String containing "RN, RH o RI"
+  But was:  "El código de tramo «RX12» no tiene el formato esperado: cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020)."
+
+rc=1
+(vuelta al original: Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/CodigoDeTramo.cs)
+
+################ D2. TC-205: el destino igual al origen deja de rechazarse  [2026-12-10T09:17:07Z]
+--- /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Tramo.cs
++++ /tmp/w/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Tramo.cs
+@@ -77,7 +77,7 @@
+         RevisarPrecision(progresivaOrigenKm, "de origen", nameof(ProgresivaOrigenKm));
+         RevisarPrecision(progresivaDestinoKm, "de destino", nameof(ProgresivaDestinoKm));
+ 
+-        if (progresivaDestinoKm <= progresivaOrigenKm)
++        if (progresivaDestinoKm < progresivaOrigenKm)
+             throw new DomainException(
+                 "La progresiva de destino tiene que ser mayor que la de origen.", nameof(ProgresivaDestinoKm));
+     }
+$ dotnet test EJ-N4.11.Tramos.Domain.Tests --filter "Name~Crear_con_el_destino_antes_del_origen_se_rechaza"
+  Passed Crear_con_el_destino_antes_del_origen_se_rechaza(20.0d,12.5d) [35 ms]
+  Failed Crear_con_el_destino_antes_del_origen_se_rechaza(10.0d,10.0d) [17 ms]
+  Error Message:
+     Assert.That(caughtException, expression)
+  Expected: <Tramos.Domain.DomainException>
+  But was:  null
+
+rc=1
+(vuelta al original: Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Tramo.cs)
+
+################ D3. TC-206: la progresiva de destino deja de ser obligatoria en el pedido  [2026-12-10T09:17:11Z]
+--- /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs
++++ /tmp/w/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs
+@@ -15,4 +15,4 @@
+     string? Codigo,
+     [Required, AllowedValues("Pavimentada", "NoPavimentada")] string? Superficie,
+     [Required] decimal? ProgresivaOrigenKm,
+-    [Required] decimal? ProgresivaDestinoKm);
++    decimal? ProgresivaDestinoKm);
+$ dotnet test EJ-N4.11.Tramos.WebAPI.Tests --filter "Name~Falta_un_dato_400"
+  Failed Falta_un_dato_400_sin_llegar_a_la_accion [4 s]
+  Error Message:
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.BadRequest))
+  Expected: BadRequest
+  But was:  InternalServerError
+
+rc=1
+$ dotnet test EJ-N5.9.Aceptacion.Tests --filter "Criterio=HC-2.5"
+  Failed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-206","{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}") [4 s]
+  Error Message:
+     TC-206
+Assert.That(estado, Is.EqualTo(HttpStatusCode.BadRequest))
+  Expected: BadRequest
+  But was:  InternalServerError
+
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-207","{\"codigo\":\"RN99990040\",\"superficie\":\"Ripio\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [2 s]
+rc=1
+(vuelta al original: Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs)
+
+################ D4. TC-207: la superficie deja de estar limitada al catálogo en el pedido  [2026-12-10T09:17:34Z]
+--- /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs
++++ /tmp/w/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs
+@@ -13,6 +13,6 @@
+ /// </summary>
+ public record AltaDeTramoRequest(
+     string? Codigo,
+-    [Required, AllowedValues("Pavimentada", "NoPavimentada")] string? Superficie,
++    [Required] string? Superficie,
+     [Required] decimal? ProgresivaOrigenKm,
+     [Required] decimal? ProgresivaDestinoKm);
+$ dotnet test EJ-N4.11.Tramos.WebAPI.Tests --filter "Name~Una_superficie_fuera_del_catalogo_400"
+  Failed Una_superficie_fuera_del_catalogo_400("Ripio") [4 s]
+  Error Message:
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.BadRequest))
+  Expected: BadRequest
+  But was:  InternalServerError
+
+  Failed Una_superficie_fuera_del_catalogo_400("pavimentada") [231 ms]
+  Error Message:
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.BadRequest))
+  Expected: BadRequest
+  But was:  InternalServerError
+
+rc=1
+$ dotnet test EJ-N5.9.Aceptacion.Tests --filter "Criterio=HC-2.5"
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-206","{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}") [6 s]
+  Failed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-207","{\"codigo\":\"RN99990040\",\"superficie\":\"Ripio\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [15 s]
+  Error Message:
+     TC-207
+Assert.That(estado, Is.EqualTo(HttpStatusCode.BadRequest))
+  Expected: BadRequest
+  But was:  InternalServerError
+
+rc=1
+(vuelta al original: Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/AltaDeTramoRequest.cs)
+
+################ 5. Estado final: la copia, igual al repo  [2026-12-10T09:18:13Z]
+sin diferencias en Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo
+
+################ fin  [2026-12-10T09:18:13Z]
+################ docker compose down -v  [2026-12-10T09:18:56Z]
+ Container <proyecto>-db-1 Stopping 
+ Container <proyecto>-db-1 Stopped 
+ Container <proyecto>-db-1 Removing 
+ Container <proyecto>-db-1 Removed 
+ Volume <proyecto>_base Removing 
+ Network <proyecto>_default Removing 
+ Volume <proyecto>_base Removed 
+ Network <proyecto>_default Removed 
+rc=0
+```

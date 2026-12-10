@@ -41,7 +41,6 @@ html[data-theme="dark"] a { color: var(--ink); }
     padding: 12px 24px;
 }
 .topbar__spacer { flex: 1; }
-.topbar__menu { display: none; }   /* el botón del cajón: sólo debajo de 992 px */
 
 .icon-btn, .user, .horizontal-nav__trigger, .sidebar__toggle, .user-menu__item {
     font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
@@ -51,6 +50,7 @@ html[data-theme="dark"] a { color: var(--ink); }
     width: 40px; height: 40px; border-radius: var(--radius-sm);
 }
 .icon-btn:hover { background: var(--primario-tint-2); }
+.topbar__menu { display: none; }   /* el botón del cajón: sólo debajo de 992 px; va después de .icon-btn, que si no le gana */
 
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand__crest {

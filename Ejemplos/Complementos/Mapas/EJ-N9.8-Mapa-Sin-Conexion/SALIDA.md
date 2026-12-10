@@ -8,6 +8,7 @@
 4. Lo que sirve a quien escribe
 5. Salida completa
 6. Cómo se reproduce
+7. La falla F3: las teselas en orden TMS (corrida aparte, 2026-12-10)
 
 ## 1. Qué se corrió
 
@@ -55,7 +56,7 @@
 - **Lo empaquetado tiene bordes:** el área y los niveles de acercamiento. Más cerca que el último nivel, `maxNativeZoom` estira las teselas en vez de pedir otras (paso 3.3). Fuera del área, con `bounds`, no se pide nada (paso 3.4); sin `bounds`, cada tesela que falta es un 404 (F2).
 - **Cuánto pesa:** 96 teselas y 151 kB para unos 8 × 7 km, del nivel 12 al 15, con un fondo casi liso. Un fondo real pesa más por tesela, y cada nivel más multiplica por cuatro las teselas del área. Con estos números el ejemplo no estima el tamaño de un fondo real.
 - **`-w none` importa:** sin esa opción, `gdal2tiles` también escribe páginas de visor HTML junto a las teselas. Lo que esas páginas traen no se miró en esta corrida, porque se generó sin ellas.
-- **XYZ y no TMS:** las teselas se cortaron con `--xyz`, el orden que usa Leaflet por defecto. La captura 1 muestra el camino del fondo debajo de la línea roja del tramo, en el mismo lugar. Qué pasa si se cortan en el orden TMS no se corrió.
+- **XYZ y no TMS:** las teselas se cortaron con `--xyz`, el orden que usa Leaflet por defecto. La captura 1 muestra el camino del fondo debajo de la línea roja del tramo, en el mismo lugar. Qué pasa si se cortan en el orden TMS lo dice §7 (falla F3), de una corrida aparte.
 - **Leaflet en el contenido (T-N9.5.2):** el mapa es el mismo Leaflet 1.9.4 del panel, empaquetado con esbuild; lo único que cambia es el fondo que se le pasa (`FONDO_PROPIO` frente al de la oficina).
 
 ## 5. Salida completa
@@ -205,3 +206,49 @@ bash Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/correr.sh
 ```
 
 Necesita Docker Engine y las tres imágenes de §1. `playwright-core` se instala en `/tmp/pw-ej-n9-8`, fuera del repo; otra carpeta, con `PW=…`. Para mirar el mapa en un navegador propio, después de la corrida: `npm run anfitrion` (con Node 22) y `http://localhost:8080/`, `…/?fondo=oficina`, `…/?zoom=17`, `…/?lugar=fuera` y `…/?lugar=fuera&limites=no`.
+
+## 7. La falla F3: las teselas en orden TMS (corrida aparte, 2026-12-10)
+
+**Qué cambia.** Sólo las teselas. `orden-tms.sh` corta el mismo ráster con `gdal2tiles.py` sin `--xyz`, que numera las filas en orden TMS, en `dist/teselas-tms/`, y monta esa carpeta, sólo para lectura, donde el anfitrión busca las teselas. El mapa no cambia: `mapa.js` no le pasa la opción `tms` a Leaflet, que pide las filas en orden XYZ. `tests/orden-tms.cjs` abre la página en Chromium, igual que la escena 1, y guarda `capturas/5-orden-tms.png`.
+
+**Cómo se corrió.** Después de la corrida de §5, con `dist/mapa.js` y `playwright-core` 1.62.1 ya en su lugar: `bash orden-tms.sh`. Dos contenedores, los dos con `--network none`, `--rm`, 2 CPU y 4 GB, y el usuario de quien corre: `qgis/qgis:3.44.16-noble` para las teselas y `mcr.microsoft.com/playwright:v1.62.1-noble` para el navegador (Chromium 151.0.7922.34), con las imágenes de §1. Salida del guion: 0.
+
+```text
+### 1 · las mismas teselas, en orden TMS: gdal2tiles sin --xyz, en dist/teselas-tms (sin red)
+$ gdal2tiles.py -z 12-15 -w none -r bilinear --processes=2 /tmp/fondo.tif dist/teselas-tms
+total: 96 teselas
+filas del nivel 14 en dist/teselas (XYZ):     9871 9872 9873 9874 
+filas del nivel 14 en dist/teselas-tms (TMS): 6509 6510 6511 6512 
+2^14 - 1 - fila XYZ:                          6512 6511 6510 6509 
+rc: 0
+
+### 2 · el navegador, SIN RED, con las teselas TMS en la carpeta de las teselas
+$ node tests/orden-tms.cjs
+Chromium 151.0.7922.34
+
+== 6 · falla provocada: teselas en orden TMS, leídas como XYZ (acercamiento 14, sobre el tramo)
+  teselas cargadas: 0; con error: 12
+  pedidos de teselas al anfitrión: 12 {"404":12}
+  pedidos a otro servidor, cortados antes de salir: 0
+  la primera: /teselas/14/5534/9872.png → 404; en la carpeta está 14/5534/6511.png: true
+  pedidas cuya fila invertida está en la carpeta: 12 de 12
+  ok   no carga ninguna tesela: cada pedido recibe 404 y el fondo queda gris, con el tramo encima
+  ok   las teselas están, en la fila del orden TMS
+  ok   ningún pedido a otro servidor
+== todas las comprobaciones en verde
+
+== lo que registró el anfitrión, contado por ruta y estado
+      1 GET / → 200
+      1 GET /leaflet.css → 200
+      1 GET /mapa.js → 200
+     12 GET /teselas/14/x/y.png → 404
+      1 GET /tramo.geojson → 200
+      1 anfitrión en http://localhost:8080/
+rc: 0
+```
+
+**Lo que se ve** (captura 5): el fondo gris, sin una sola tesela, y la línea roja del tramo encima, en su lugar, porque viene en el GeoJSON. La atribución del fondo propio sigue a la vista. No se ve un fondo corrido ni dado vuelta: las teselas no cargan.
+
+**Por qué.** Las teselas están, pero en otra fila. En el nivel 14, el área ocupa las filas 9871 a 9874 en orden XYZ y las 6509 a 6512 en orden TMS: cada fila TMS es 2^14 − 1 menos la fila XYZ. El mapa pide la fila XYZ, el anfitrión no la tiene y responde 404, como en F2. Las 12 teselas pedidas están en la carpeta, en la fila invertida.
+
+**Lo que no dice:** qué pasa con un área en la que las dos numeraciones nombran filas que existen en las dos (cerca del ecuador, o en los niveles más bajos); ni el arreglo del lado del mapa, la opción `tms: true` de Leaflet, que no se corrió.

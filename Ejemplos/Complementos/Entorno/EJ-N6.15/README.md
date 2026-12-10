@@ -14,7 +14,7 @@ Ejemplo del complemento de Entorno, capítulo U-N6.6 (T-N6.6.1 y T-N6.6.2). Esta
 | Ruta | Qué es |
 | --- | --- |
 | `ci.sh` | Los pasos: versiones, base nueva, `dotnet restore`, `dotnet build --no-restore`, `dotnet test --no-build`, y abajo todo con `down -v` |
-| `ci.yml` | El workflow de GitHub Actions: cuándo corre (`on`, con filtro de ruta), dónde (`runs-on: ubuntu-latest`) y qué pasos (`steps`) |
+| `ci.yml` | El workflow de GitHub Actions: cuándo corre (`on`: en todo PR, y al integrar en `main` con filtro de ruta), dónde (`runs-on: ubuntu-latest`) y qué pasos (`steps`) |
 | `SALIDA.md` | La salida de las dos corridas, con las imágenes y sus digests |
 
 `ci.yml` está en esta carpeta para leerlo. GitHub Actions sólo corre los workflows de `.github/workflows/`, en la raíz del repositorio; para activarlo, se copia allí como `ci.yml`.
@@ -45,7 +45,7 @@ echo $?     # 0: verde; otro número: rojo
 
 El guion genera claves de un solo uso para la base en un archivo temporal fuera del repositorio y lo borra al terminar. La base no se publica en el equipo. Al final no queda ningún contenedor ni volumen del proyecto `guias-ci`.
 
-En GitHub: con `ci.yml` copiado a `.github/workflows/`, cada PR que toque las carpetas del filtro corre el workflow, y el PR muestra el resultado.
+En GitHub: con `ci.yml` copiado a `.github/workflows/`, cada PR corre el workflow, y el PR muestra el resultado; al integrar en `main`, corre sólo si el cambio toca las carpetas del filtro. Sin corrida en GitHub hasta la publicación del repositorio.
 
 ## La falla provocada
 

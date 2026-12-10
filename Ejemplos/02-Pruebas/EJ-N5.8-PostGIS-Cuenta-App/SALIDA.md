@@ -34,6 +34,8 @@ Las pruebas de escritura contra PostGIS real con la cuenta de la aplicación, `t
 | 10c | lo que quedó en la base después de los intentos aceptados | 0 | el tramo `RN99990070` sigue (1), el bacheo sigue (1) y el disparador `TR_Tramos_Trazabilidad` está habilitado (`O`): los tres intentos que dejarían rastro en los datos se deshicieron |
 | 10d | lo que quedó encendido | 0 | nada |
 | 11 | **falla 1, corrida limpia** (2026-12-10): `up`, las pruebas con `postgres`, lo que quedó en la base y lo encendido | **1** | el `up` llegó a `Healthy` (rc 0), sin el corte del inicio de 10b; **5 de 10 en rojo**, las mismas que en 7c y 10b; en la base, tramo 1, bacheo 1 y disparador `O`; nada encendido |
+| 12a | **falta una clave** (2026-12-10): el archivo de variables sin `TRAMOS_APP_CLAVE`, con `up` y con `run` | **1** | Compose se detiene antes de crear nada y dice cuál falta: `required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables`, una vez por cada lugar donde se usa; 0 contenedores y 0 volúmenes |
+| 12b | las pruebas con las tres claves, con el motivo nuevo de `[Explicit]` | 0 | `Healthy`; **10 de 10 en verde**; la variante opcional `Skipped` con «Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.»; abajo con el volumen, nada encendido |
 
 ## Lo que sirve a quien escribe
 
@@ -1720,4 +1722,185 @@ $ docker ps -a --filter name=guias-rm-n58 --format '{{.Names}}'
 $ docker volume ls --filter name=guias-rm-n58 --format '{{.Name}}'
 [rc=0]
 2026-12-10T01:25:17-03:00
+```
+
+### 12. Falta una clave, y las pruebas con el motivo nuevo de `[Explicit]`
+
+El 2026-12-10, de 06:17:54 a 06:21:23, con las mismas imágenes, desde esta carpeta. En la computadora donde corrió, cada orden de Compose llevó además un nombre de proyecto propio (por eso los nombres empiezan con `guias-g58-n58`; el nombre real llevaba además el número de la corrida, que aquí se quita) y un segundo archivo con límites de CPU y memoria, más paciencia para el arranque de la base y una caché de NuGet fuera del repositorio; sus líneas no se muestran. Las claves, inventadas para la corrida, en archivos fuera del repositorio.
+
+**12a. Falta una clave.** El archivo de variables tiene `POSTGRES_PASSWORD` y `TRAMOS_DUENIO_CLAVE`, y no `TRAMOS_APP_CLAVE`. Compose sale con 1 antes de crear la red, el volumen o un contenedor, y el mensaje es el que escribe `compose.yaml` después de `:?`. `TRAMOS_APP_CLAVE` aparece dos veces en `compose.yaml` (la base y la cadena de conexión de las pruebas), y Compose avisa por las dos.
+
+```text
+2026-12-10T06:17:54-03:00
+### A. Falta una clave: el archivo de variables sin TRAMOS_APP_CLAVE
+$ docker compose --env-file ../../../../pruebas.env up -d --wait db
+error while interpolating services.db.environment.TRAMOS_APP_CLAVE: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+error while interpolating services.pruebas.environment.ConnectionStrings__TramosPruebas: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+[rc=1]
+$ docker compose --env-file ../../../../pruebas.env run --rm pruebas
+error while interpolating services.db.environment.TRAMOS_APP_CLAVE: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+error while interpolating services.pruebas.environment.ConnectionStrings__TramosPruebas: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+[rc=1]
+contenedores y volúmenes del proyecto: 0 y 0
+2026-12-10T06:17:54-03:00
+```
+
+**12b. Con las tres claves.** La corrida del paso 5, con el código de hoy: el motivo de `[Explicit]` cambió, y la variante opcional se saltea con el texto nuevo. Las cuatro líneas `warning NU1902` de la restauración son nuevas: avisan de una vulnerabilidad moderada conocida en dos paquetes de Identity 10.0.12 que trae EJ-N3.15; no cambian el resultado.
+
+```text
+### B. Con las tres claves: la base, las pruebas y abajo
+$ docker compose --env-file ../../../../pruebas.env up -d --wait db
+ Volume guias-g58-n58_datos Creating 
+ Network guias-g58-n58_default Creating 
+ Volume guias-g58-n58_datos Created 
+ Network guias-g58-n58_default Created 
+ Container guias-g58-n58-db-1 Creating 
+ Container guias-g58-n58-db-1 Created 
+ Container guias-g58-n58-db-1 Starting 
+ Container guias-g58-n58-db-1 Started 
+ Container guias-g58-n58-db-1 Waiting 
+ Container guias-g58-n58-db-1 Healthy 
+[rc=0]
+$ docker compose --env-file ../../../../pruebas.env run --rm pruebas
+ Container guias-g58-n58-db-1 Running 
+ Container guias-g58-n58-db-1 Waiting 
+ Container guias-g58-n58-db-1 Healthy 
+ Container guias-g58-n58-pruebas-run-7a1d545990d5 Creating 
+ Container guias-g58-n58-pruebas-run-7a1d545990d5 Created 
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/EJ-N5.8-PostGIS-Cuenta-App.slnx]
+/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/EJ-N5.8-PostGIS-Cuenta-App.slnx]
+  Restored /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj (in 1.43 sec).
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/EJ-N5.8-PostGIS-Cuenta-App.slnx]
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/EJ-N5.8-PostGIS-Cuenta-App.slnx]
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj (in 11 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Domain/EJ-N3.15.Tramos.Domain.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/EJ-N3.15.Tramos.Application.csproj (in 0.9 ms).
+/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+  EJ-N3.15.Tramos.Domain -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Domain/debug/Tramos.Domain.dll
+  EJ-N3.15.Tramos.Application -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Application/debug/Tramos.Application.dll
+  EJ-N3.15.Tramos.Infrastructure -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Infrastructure/debug/Tramos.Infrastructure.dll
+  EJ-N5.8.Tramos.PostGIS.Tests -> /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+Test run for /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running all tests in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+   NUnit3TestExecutor discovered 10 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
+La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
+  Skipped La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [7 ms]
+  Error Message:
+   OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
+  Standard Output Messages:
+ OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
+
+SaveChangesAsync del bacheo: 1 fila
+En la base: tramo RN99990020, km 3.250, 1.80 m², estado 1 (Detectado)
+Columnas de Bacheos: Id, TramoId, ProgresivaKm, AreaM2, Estado
+
+Reloj de la base antes del alta:   2026-12-10T09:20:25.2475450+00:00
+RN99990030 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.2625810+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.2625810+00:00
+Reloj de la base después del alta: 2026-12-10T09:20:25.4129550+00:00
+
+INSERT con FechaDeAlta = 2000-01-01: 1 fila
+RN99990040 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.4248130+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.4248130+00:00
+
+Cuenta: tramos_app; superusuario: False; en tramos_aplicacion: True; en tramos_duenio: False
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
+
+RN99990060, escrito por tramos_app con el autor «otra.persona»: AutorDelAlta = otra.persona, FechaDeAlta = 2026-12-10T09:20:25.6952050+00:00, AutorDeLaModificacion = otra.persona, FechaDeModificacion = 2026-12-10T09:20:25.6952050+00:00
+
+  Passed El_alta_de_un_bacheo_con_la_cuenta_de_la_aplicacion_queda_detectado_y_colgado_del_tramo [1 s]
+  Standard Output Messages:
+ SaveChangesAsync del bacheo: 1 fila
+ En la base: tramo RN99990020, km 3.250, 1.80 m², estado 1 (Detectado)
+ Columnas de Bacheos: Id, TramoId, ProgresivaKm, AreaM2, Estado
+
+
+  Passed El_alta_del_tramo_guarda_el_autor_de_la_identidad_y_la_fecha_del_servidor [176 ms]
+  Standard Output Messages:
+ Reloj de la base antes del alta:   2026-12-10T09:20:25.2475450+00:00
+ RN99990030 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.2625810+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.2625810+00:00
+ Reloj de la base después del alta: 2026-12-10T09:20:25.4129550+00:00
+
+
+  Passed La_fecha_que_manda_quien_escribe_no_cuenta_la_pone_la_base [260 ms]
+  Standard Output Messages:
+ INSERT con FechaDeAlta = 2000-01-01: 1 fila
+ RN99990040 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.4248130+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.4248130+00:00
+
+
+  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [10 ms]
+  Standard Output Messages:
+ Cuenta: tramos_app; superusuario: False; en tramos_aplicacion: True; en tramos_duenio: False
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
+
+
+  Passed Limite_con_la_cuenta_de_la_aplicacion_la_base_guarda_el_autor_que_le_mandan [268 ms]
+  Standard Output Messages:
+ RN99990060, escrito por tramos_app con el autor «otra.persona»: AutorDelAlta = otra.persona, FechaDeAlta = 2026-12-10T09:20:25.6952050+00:00, AutorDeLaModificacion = otra.persona, FechaDeModificacion = 2026-12-10T09:20:25.6952050+00:00
+
+
+Después del alta:         AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.9651150+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.9651150+00:00
+UPDATE que también trae AutorDelAlta y FechaDeAlta: 1 fila
+Después de la modificación: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.9651150+00:00, AutorDeLaModificacion = beto.carga, FechaDeModificacion = 2026-12-10T09:20:26.2265390+00:00
+
+DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → SqlState 42501: permission denied for table Tramos
+
+DELETE FROM "Bacheos" → SqlState 42501: permission denied for table Bacheos
+
+ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → SqlState 42501: must be owner of table Tramos
+
+SET ROLE tramos_duenio → SqlState 42501: permission denied to set role "tramos_duenio"
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Una_modificacion_no_reescribe_ni_el_autor_ni_la_fecha_del_alta [906 ms]
+  Standard Output Messages:
+ Después del alta:         AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.9651150+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T09:20:25.9651150+00:00
+ UPDATE que también trae AutorDelAlta y FechaDeAlta: 1 fila
+ Después de la modificación: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T09:20:25.9651150+00:00, AutorDeLaModificacion = beto.carga, FechaDeModificacion = 2026-12-10T09:20:26.2265390+00:00
+
+
+  Passed No_borra_un_tramo [22 ms]
+  Standard Output Messages:
+ DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_borra_bacheos [1 ms]
+  Standard Output Messages:
+ DELETE FROM "Bacheos" → SqlState 42501: permission denied for table Bacheos
+
+
+  Passed No_apaga_el_disparador_de_la_fecha_y_del_autor [< 1 ms]
+  Standard Output Messages:
+ ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → SqlState 42501: must be owner of table Tramos
+
+
+  Passed No_actua_como_la_duenia_de_las_tablas [< 1 ms]
+  Standard Output Messages:
+ SET ROLE tramos_duenio → SqlState 42501: permission denied to set role "tramos_duenio"
+
+
+
+Test Run Successful.
+Total tests: 10
+     Passed: 10
+ Total time: 4.7751 Seconds
+[rc=0]
+$ docker compose --env-file ../../../../pruebas.env down -v
+ Container guias-g58-n58-db-1 Stopping 
+ Container guias-g58-n58-db-1 Stopped 
+ Container guias-g58-n58-db-1 Removing 
+ Container guias-g58-n58-db-1 Removed 
+ Volume guias-g58-n58_datos Removing 
+ Network guias-g58-n58_default Removing 
+ Volume guias-g58-n58_datos Removed 
+ Network guias-g58-n58_default Removed 
+[rc=0]
+contenedores y volúmenes del proyecto: 0 y 0
+2026-12-10T06:21:23-03:00
 ```

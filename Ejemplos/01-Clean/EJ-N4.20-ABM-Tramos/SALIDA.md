@@ -895,3 +895,382 @@ iguales
 
 2026-12-09T13:22:23+00:00
 ````
+
+## Tercera corrida: las órdenes de los pasos 8 y 10, cómo se deshace cada falla y el menú «⋮» con el teclado (2026-12-10)
+
+Sin cambios en el código. Lo que suma: las órdenes completas de los pasos 8 y 10, que la primera corrida no mostraba; las tres fallas provocadas y la del paso 15, cada una con la orden que la provoca y la que la deshace (`cp` de la copia guardada antes), y el menú «⋮» de la fila, recorrido con el teclado en un navegador.
+
+- **Fecha:** 2026-12-10, de 06:06:15 a 06:15:08 (hora de Argentina; 09:06:15 a 09:15:08 UTC, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version`: 10.0.403), `postgis/postgis:18-3.7` y, para el navegador, `mcr.microsoft.com/playwright:v1.62.1-noble` (Chromium 151.0.7922.34), manejado con `playwright-core` 1.62.1 instalado con `npm` fuera del repositorio.
+- **Dónde:** la base en su contenedor; el SDK y el navegador, en la red de ese contenedor (`--network container:…`), así que la API (5080) y el panel (5081) se ven en `127.0.0.1` desde los dos. El SDK trabaja sobre una copia de la carpeta (con `global.json`, `Directory.Packages.props` y `.config` de la raíz), con el repositorio montado en sólo lectura; el último paso compara la copia con el original. La base se creó vacía en esta corrida: `dotnet ef database update` y después `sembrar.sql`, desde el contenedor de la base.
+- **Ruido que no es del ejemplo:** la compilación da 2 avisos: son `NU1903`, de la restauración, por una vulnerabilidad conocida de `Microsoft.Extensions.Validation` 10.0.13, que llega a los proyectos de pruebas por bUnit (leído en `obj/project.assets.json`). En la primera corrida, 0 avisos.
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 16 | las 5 pruebas de la categoría `Api`, con la API en marcha | **1** | **3 de 5.** `El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube` no encuentra `#alta-codigo` (27 ms), y `La_pagina_3_la_corta_la_API…` cuenta 22 tramos porque el alta no se hizo. Con la base vacía y sembrada otra vez, lo mismo. **Sola, el alta pasa** («Tramo RN99990040 guardado.»); lo que falla es su orden en la tanda. La causa no se investigó |
+| 17 | el panel: las cinco direcciones del paso 10 | 0 | 200 en las cinco; cuentas de 22, 2, 0 y 22 tramos (el alta del paso 16 no se hizo) |
+| 18 | las cuatro fallas, provocadas y deshechas | 1 y 0 | cada una da rojo con el cambio y verde después del `cp`; el `diff` contra la copia guardada da 0 |
+| 19 | estado final, sin la categoría `Api` | 0 | 191 en verde (50, 15, 39, 33 y 54); la copia, igual al original |
+| 20 | el menú «⋮» con el teclado | 0 | **Enter lo abre** (`aria-expanded="true"`), pero **el foco se queda en «⋮»**; **Escape no lo cierra**; otro Enter lo cierra |
+
+### 16. Compilación, base y semilla; el paso 8, con sus órdenes
+
+```text
+$ dotnet build EJ-N4.20-ABM-Tramos.slnx 2>&1 | tail -n 4
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:16.81
+[rc=0]
+
+$ dotnet ef database update --project src/EJ-N4.20.Tramos.Infrastructure --startup-project src/EJ-N4.20.Tramos.WebAPI 2>&1 | tail -n 3
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20261209054648_Bacheos', '10.0.12');
+Done.
+[rc=0]
+
+$ psql -U postgres -d tramos -f sembrar.sql
+BEGIN
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 21
+COMMIT
+[rc=0]
+
+### 8. El ABM contra la API de verdad, por loopback
+$ dotnet run --project src/EJ-N4.20.Tramos.WebAPI --urls http://127.0.0.1:5080 &
+(responde a los 4 s)
+$ Api__BaseUrl=http://127.0.0.1:5080/ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter Category=Api --logger "console;verbosity=detailed" | grep -E "^\s+(Passed|Failed) |^\s{3}\S|^Total|^\s+(Passed|Failed):"
+Test Run Failed.
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [597 ms]
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+   Mensaje al lado del código: La ruta RN1234 no existe.
+  Failed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [27 ms]
+   Bunit.ElementNotFoundException : No elements were found that matches the selector '#alta-codigo'
+   at Bunit.RenderedComponentExtensions.Find[TComponent](IRenderedComponent`1 renderedComponent, String cssSelector) in /_/src/bunit/Extensions/RenderedComponentExtensions.cs:line 21
+   at Tramos.Panel.Tests.PanelConApiTests.El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube() in /w/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Panel.Tests/PanelConApiTests.cs:line 81
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [197 ms]
+   1 tramo · página 1 de 1: RN99990020
+   No se dio de baja: El tramo RN99990020 tiene bacheos: no se puede dar de baja.
+   1 tramo · página 1 de 1: RN99980210
+   Tramo RN99980210 dado de baja.
+  Passed La_modificacion_que_rompe_una_regla_queda_en_su_campo_y_la_buena_da_acuse [59 ms]
+   1 tramo · página 1 de 1: RN99990030
+   Mensaje al lado del destino: La progresiva de destino tiene que ser mayor que la de origen.
+   Acuse: Tramo RN99990030 actualizado.
+  Failed La_pagina_3_la_corta_la_API_y_el_filtro_lo_aplica_la_API [15 ms]
+   22 tramos · página 3 de 3: RN99990020, RN99990030
+Total tests: 5
+     Passed: 3
+     Failed: 2
+[rc=1]
+
+$ dotnet run --project src/EJ-N4.20.Tramos.Panel --urls http://127.0.0.1:5081 &
+(responde a los 4 s)
+```
+
+Repetida una vez, con la base vacía y sembrada de nuevo, y después la prueba del alta sola (la base ya tenía la baja y la modificación de la tanda, por eso cuenta 22 antes y 23 después):
+
+```text
+$ psql -U postgres -d tramos -c 'TRUNCATE "Bacheos", "Tramos", "Rutas", "Zonas"' && psql -U postgres -d tramos -f sembrar.sql
+TRUNCATE TABLE
+BEGIN
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 21
+COMMIT
+[rc=0]
+$ Api__BaseUrl=http://127.0.0.1:5080/ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter Category=Api --logger "console;verbosity=detailed"
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [350 ms]
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+   Mensaje al lado del código: La ruta RN1234 no existe.
+  Failed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [27 ms]
+   Bunit.ElementNotFoundException : No elements were found that matches the selector '#alta-codigo'
+   at Bunit.RenderedComponentExtensions.Find[TComponent](IRenderedComponent`1 renderedComponent, String cssSelector) in /_/src/bunit/Extensions/RenderedComponentExtensions.cs:line 21
+   at Tramos.Panel.Tests.PanelConApiTests.El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube() in /w/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Panel.Tests/PanelConApiTests.cs:line 81
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [33 ms]
+   1 tramo · página 1 de 1: RN99990020
+   No se dio de baja: El tramo RN99990020 tiene bacheos: no se puede dar de baja.
+   1 tramo · página 1 de 1: RN99980210
+   Tramo RN99980210 dado de baja.
+  Passed La_modificacion_que_rompe_una_regla_queda_en_su_campo_y_la_buena_da_acuse [26 ms]
+   1 tramo · página 1 de 1: RN99990030
+   Mensaje al lado del destino: La progresiva de destino tiene que ser mayor que la de origen.
+   Acuse: Tramo RN99990030 actualizado.
+  Failed La_pagina_3_la_corta_la_API_y_el_filtro_lo_aplica_la_API [15 ms]
+   22 tramos · página 3 de 3: RN99990020, RN99990030
+Total tests: 5
+     Passed: 3
+     Failed: 2
+[rc=1]
+
+$ Api__BaseUrl=http://127.0.0.1:5080/ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter "FullyQualifiedName~El_alta_valida" --logger "console;verbosity=detailed"
+NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+  Failed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [396 ms]
+  Expected: String starting with "24 tramos"
+  But was:  "23 tramos · página 1 de 3"
+   22 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+   Acuse: Tramo RN99990040 guardado.; 23 tramos · página 1 de 3
+Total tests: 1
+```
+
+### 17. El paso 10, con sus órdenes
+
+El panel se levanta con `dotnet run` y cada página se pide con `curl`; de cada una se muestra el código, el título y la cuenta.
+
+```text
+$ dotnet run --project src/EJ-N4.20.Tramos.Panel --urls http://127.0.0.1:5081 &
+(responde a los 4 s)
+### 10. Lo que manda el panel
+$ curl -s -o /tmp/p.html -w '%{http_code} /tramos?page=3&size=10&orden=codigo\n' 'http://127.0.0.1:5081/tramos?page=3&size=10&orden=codigo' && grep -oE 'class="section-label__count"[^>]*>[^<]*|<h1[^>]*>[^<]*' /tmp/p.html | sed -E 's/.*>//'
+200 /tramos?page=3&size=10&orden=codigo
+Tramos
+22 tramos · página 3 de 3
+[rc=0]
+
+$ curl -s -o /tmp/p.html -w '%{http_code} /tramos?page=1&size=10&orden=-codigo&q=rn9999\n' 'http://127.0.0.1:5081/tramos?page=1&size=10&orden=-codigo&q=rn9999' && grep -oE 'class="section-label__count"[^>]*>[^<]*|<h1[^>]*>[^<]*' /tmp/p.html | sed -E 's/.*>//'
+200 /tramos?page=1&size=10&orden=-codigo&q=rn9999
+Tramos
+2 tramos · página 1 de 1
+[rc=0]
+
+$ curl -s -o /tmp/p.html -w '%{http_code} /tramos?q=zz\n' 'http://127.0.0.1:5081/tramos?q=zz' && grep -oE 'class="section-label__count"[^>]*>[^<]*|<h1[^>]*>[^<]*' /tmp/p.html | sed -E 's/.*>//'
+200 /tramos?q=zz
+Tramos
+0 tramos · página 1 de 1
+[rc=0]
+
+$ curl -s -o /tmp/p.html -w '%{http_code} /tramos?page=abc&size=7&orden=nombre\n' 'http://127.0.0.1:5081/tramos?page=abc&size=7&orden=nombre' && grep -oE 'class="section-label__count"[^>]*>[^<]*|<h1[^>]*>[^<]*' /tmp/p.html | sed -E 's/.*>//'
+200 /tramos?page=abc&size=7&orden=nombre
+Tramos
+22 tramos · página 1 de 3
+[rc=0]
+
+$ curl -s -o /tmp/p.html -w '%{http_code} /tramos/8f1c2a3e-0000-4000-8000-000000000020\n' 'http://127.0.0.1:5081/tramos/8f1c2a3e-0000-4000-8000-000000000020' && grep -oE 'class="section-label__count"[^>]*>[^<]*|<h1[^>]*>[^<]*' /tmp/p.html | sed -E 's/.*>//'
+200 /tramos/8f1c2a3e-0000-4000-8000-000000000020
+Tramo
+[rc=0]
+```
+
+### 18. Las fallas provocadas y cómo se deshace cada una
+
+Antes de cada cambio, `cp` guarda el archivo en `/tmp`; el mismo `cp`, al revés, lo deshace, y el `diff` contra la copia guardada lo confirma (rc 0, sin salida). La cuarta es la del paso 15: el ABM como estaba antes de la región viva del acuse (en `/extra`, la versión anterior del archivo).
+
+```text
+### Falla 1: el acuse por la intención
+$ cp src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor /tmp/AbmDeTramos.razor.orig
+[rc=0]
+
+$ sed -i '/var resultado = await Api.AltaAsync(pedido);/i\        acuse = "Tramo guardado.";' src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+
+$ diff -u /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+--- /tmp/AbmDeTramos.razor.orig	2026-12-10 09:14:06.769187075 +0000
++++ src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor	2026-12-10 09:14:06.773187230 +0000
+@@ -372,6 +372,7 @@
+         enCurso = true;
+
+         var pedido = new AltaDeTramoRequest(alta.Codigo, Vacio(alta.Superficie), alta.Origen, alta.Destino);
++        acuse = "Tramo guardado.";
+         var resultado = await Api.AltaAsync(pedido);
+         enCurso = false;
+
+[rc=1]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~AbmDeTramosTests 2>&1 | grep -E '^\s+Failed |Total tests|^\s+(Passed|Failed):|Failed!|Passed!'
+  Failed Un_422_del_alta_queda_en_el_modal_al_lado_de_su_campo_y_sin_acuse [29 ms]
+Failed!  - Failed:     1, Passed:    12, Skipped:     0, Total:    13, Duration: 800 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=1]
+
+$ cp /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+
+$ diff -u /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~AbmDeTramosTests 2>&1 | grep -E 'Failed!|Passed!'
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 581 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+### Falla 2: cambiar el orden sin volver a la página 1
+$ cp src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs /tmp/EstadoDeLaLista.cs.orig
+[rc=0]
+
+$ sed -i 's/this with { Orden = orden, Page = 1 }/this with { Orden = orden }/' src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+[rc=0]
+
+$ diff -u /tmp/EstadoDeLaLista.cs.orig src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+--- /tmp/EstadoDeLaLista.cs.orig	2026-12-10 09:14:19.053666775 +0000
++++ src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs	2026-12-10 09:14:19.057666931 +0000
+@@ -29,7 +29,7 @@
+
+     public EstadoDeLaLista ConTamano(int tamano) => this with { Size = tamano, Page = 1 };
+
+-    public EstadoDeLaLista ConOrden(string orden) => this with { Orden = orden, Page = 1 };
++    public EstadoDeLaLista ConOrden(string orden) => this with { Orden = orden };
+
+     public EstadoDeLaLista SinFiltro() => this with { Q = null, Page = 1 };
+
+[rc=1]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~EstadoDeLaListaTests|FullyQualifiedName~La_pagina_3' 2>&1 | grep -E '^\s+Failed |Failed!|Passed!'
+  Failed La_pagina_3_ordenada_es_la_que_pide_la_direccion_y_el_paginador_son_enlaces [429 ms]
+  Failed Cambiar_orden_tamano_o_filtro_vuelve_a_la_pagina_1_y_cambiar_de_pagina_no_toca_lo_demas [< 1 ms]
+Failed!  - Failed:     2, Passed:     7, Skipped:     1, Total:    10, Duration: 436 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=1]
+
+$ cp /tmp/EstadoDeLaLista.cs.orig src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+[rc=0]
+
+$ diff -u /tmp/EstadoDeLaLista.cs.orig src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~EstadoDeLaListaTests|FullyQualifiedName~La_pagina_3' 2>&1 | grep -E 'Failed!|Passed!'
+Passed!  - Failed:     0, Passed:     9, Skipped:     1, Total:    10, Duration: 405 ms - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+### Falla 3: el filtro escrito en LINQ sobre el objeto de valor
+$ cp src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs /tmp/ConsultaDeTramos.cs.orig
+[rc=0]
+
+$ sed -i 's#_context.Tramos.FromSql(.*LIKE {patron}""");#_context.Tramos.Where(t => t.Codigo!.Valor.Contains(consulta.Texto.Trim().ToUpperInvariant()));#' src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+[rc=0]
+
+$ diff -u /tmp/ConsultaDeTramos.cs.orig src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+--- /tmp/ConsultaDeTramos.cs.orig	2026-12-10 09:14:27.978015264 +0000
++++ src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs	2026-12-10 09:14:27.982015421 +0000
+@@ -43,7 +43,7 @@
+         if (!string.IsNullOrWhiteSpace(consulta.Texto))
+         {
+             var patron = "%" + Escapar(consulta.Texto.Trim().ToUpperInvariant()) + "%";
+-            tramos = _context.Tramos.FromSql($"""SELECT * FROM "Tramos" WHERE "Codigo" LIKE {patron}""");
++            tramos = _context.Tramos.Where(t => t.Codigo!.Valor.Contains(consulta.Texto.Trim().ToUpperInvariant()));
+         }
+
+         var total = await tramos.CountAsync(ct);
+[rc=1]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj --filter FullyQualifiedName~PaginaDeTramosTests 2>&1 | grep -E '^\s+Failed |could not be translated|Failed!|Passed!' | cut -c1-200
+  Failed El_filtro_busca_dentro_del_codigo_en_la_base_y_sin_importar_mayusculas [1 s]
+    .Where(t => t.Codigo.Valor.Contains(@ToUpperInvariant))' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting
+  Failed Un_comodin_de_LIKE_se_busca_como_texto("%") [63 ms]
+    .Where(t => t.Codigo.Valor.Contains(@ToUpperInvariant))' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting
+  Failed Un_comodin_de_LIKE_se_busca_como_texto("_") [66 ms]
+    .Where(t => t.Codigo.Valor.Contains(@ToUpperInvariant))' could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting
+Failed!  - Failed:     3, Passed:     2, Skipped:     0, Total:     5, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=1]
+
+$ cp /tmp/ConsultaDeTramos.cs.orig src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+[rc=0]
+
+$ diff -u /tmp/ConsultaDeTramos.cs.orig src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+[rc=0]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj --filter FullyQualifiedName~PaginaDeTramosTests 2>&1 | grep -E 'Failed!|Passed!'
+Passed!  - Failed:     0, Passed:     5, Skipped:     0, Total:     5, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
+[rc=0]
+
+### Falla 4: el ABM como estaba antes de la región viva del acuse
+$ cp src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor /tmp/AbmDeTramos.razor.orig
+[rc=0]
+
+$ cp /extra/AbmDeTramos.antes.razor src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+
+$ diff -u /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+--- /tmp/AbmDeTramos.razor.orig	2026-12-10 09:14:36.158334700 +0000
++++ src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor	2026-12-10 09:14:36.218337042 +0000
+@@ -26,10 +26,10 @@
+ </div>
+
+ <div class="contenido">
+-    @* La región viva del acuse está siempre, vacía hasta el sí: así el lector de pantalla ya la conoce cuando cambia. *@
+-    <div role="status">
+-        @if (acuse is not null) { <p class="msg-state msg-state--ok" data-acuse>@acuse</p> }
+-    </div>
++    @if (acuse is not null)
++    {
++        <p class="msg-state msg-state--ok" role="status" data-acuse>@acuse</p>
++    }
+     @if (errorDeBaja is not null)
+     {
+         <p class="msg-state msg-state--error" role="alert">@errorDeBaja</p>
+[rc=1]
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'Category!=Api' 2>&1 | grep -E '^\s+Failed |Failed!|Passed!'
+  Failed Un_422_del_alta_queda_en_el_modal_al_lado_de_su_campo_y_sin_acuse [35 ms]
+Failed!  - Failed:     1, Passed:    53, Skipped:     0, Total:    54, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=1]
+
+$ cp /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+
+$ diff -u /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+[rc=0]
+```
+
+### 19. Estado final
+
+```text
+### Estado final, sin la categoría Api
+$ dotnet test EJ-N4.20-ABM-Tramos.slnx --filter 'Category!=Api' 2>&1 | grep -E 'Passed!|Failed!|error'
+Passed!  - Failed:     0, Passed:    50, Skipped:     0, Total:    50, Duration: 83 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    15, Skipped:     0, Total:    15, Duration: 31 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    39, Skipped:     0, Total:    39, Duration: 3 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    33, Skipped:     0, Total:    33, Duration: 4 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    54, Skipped:     0, Total:    54, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+$ diff -r -q --exclude=bin --exclude=obj /rg/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos . && echo iguales
+iguales
+[rc=0]
+
+2026-12-10T09:14:57+00:00
+```
+
+### 20. El menú «⋮» de la fila con el teclado
+
+El guion del navegador abre `/tramos?page=3&size=10&orden=codigo`, espera el circuito, pone el foco en el «⋮» de la primera fila y aprieta Enter, Escape, Enter y Tab, en ese orden. Después de cada tecla lee `aria-expanded` del botón, si el panel del menú tiene `hidden` y qué elemento tiene el foco. La segunda parte es la del paso 2 del asistente de EJ-N4.13 y está en la `SALIDA.md` de ese ejemplo.
+
+```text
+$ node --version
+v24.18.1
+[rc=0]
+$ npm install --prefix /pw --no-save --no-audit --no-fund playwright-core@1.62.1 2>&1 | tail -n 2
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[rc=0]
+2026-12-10T09:13:55+00:00
+
+$ NODE_PATH=/pw/node_modules node /guiones/navegador.cjs
+navegador: Chromium 151.0.7922.34
+1. EJ-N4.20, /tramos?page=3&size=10&orden=codigo: el menú «⋮» de la primera fila, con el teclado
+  circuito: /_blazor
+  el botón: «Más acciones del tramo RN99990020», aria-haspopup=menu
+  antes, con el foco en «⋮»: aria-expanded=false; menú oculto; foco en button[data-accion=mas]
+  después de Enter: aria-expanded=true; menú visible; foco en button[data-accion=mas]
+  después de Escape: aria-expanded=true; menú visible; foco en button[data-accion=mas]
+  después de otro Enter: aria-expanded=false; menú oculto; foco en button[data-accion=mas]
+  después de Tab: aria-expanded=false; menú oculto; foco en a[data-accion=ver]
+2. EJ-N4.13, /tramos/nuevo del panel: el paso 2 del asistente
+  rótulos del paso 2: origen: Progresiva de origen (km) | destino: Progresiva de destino (km)
+  al confirmar: Paso 3 de 3
+[rc=0]
+
+2026-12-10T09:14:04+00:00
+```
+
+**Qué dice.** Enter abre el menú porque «⋮» es un `<button>`: el navegador convierte la tecla en un clic. Lo demás que pide el patrón *menu button* del W3C no está: el foco no pasa al primer ítem («Dar de baja») y Escape no cierra el menú; se cierra con otro Enter sobre «⋮». Con el menú cerrado, Tab lleva el foco al enlace «ver» siguiente (`a[data-accion=ver]`).
+

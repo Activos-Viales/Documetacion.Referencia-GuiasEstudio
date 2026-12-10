@@ -739,3 +739,22 @@ docker volume ls --filter name=guias-ci --format '{{.Name}}'
 ```
 
 Las dos órdenes no devuelven nada.
+
+## 4. El cambio de `ci.yml`: sin filtro de rutas en `pull_request` (2026-12-10)
+
+`ci.yml` ya no lleva `paths` en `pull_request`: el workflow corre en todo PR, y el filtro queda sólo en `push` a `main`. El motivo, en la documentación de GitHub (*Workflow syntax for GitHub Actions*, abierta el 2026-12-10, https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions): si un workflow se saltea por el filtro de rutas, «checks associated with that workflow will remain in a "Pending" state», y «A pull request that requires those checks to be successful will be blocked from merging». El evento sin configuración lleva igual sus dos puntos: «You must append a colon (`:`) to all events, including events without configuration».
+
+Lo único que se comprobó en el equipo es que el archivo se lee como YAML y que `on` queda como se quiso: `pull_request` sin configuración y `push` con `branches` y `paths`. Con Python y PyYAML, desde esta carpeta:
+
+```bash
+python3 -c "import yaml,json;d=yaml.safe_load(open('ci.yml'));print(json.dumps({k:(None if v is None else sorted(v)) for k,v in d[True].items()}))"
+```
+
+```text
+{"pull_request": null, "push": ["branches", "paths"]}
+rc=0
+```
+
+(PyYAML lee la clave `on` como el valor verdadero, `True`: por eso `d[True]`. GitHub la lee como el nombre `on`.)
+
+`ci.sh` no lee `ci.yml`: correrlo en el equipo no prueba el filtro, y las corridas 1 y 2 de arriba valen igual para los pasos. Qué hace GitHub con este `ci.yml` (que un PR que sólo cambia una guía dé el check) queda **SIN VERIFICAR** hasta la publicación del repositorio.

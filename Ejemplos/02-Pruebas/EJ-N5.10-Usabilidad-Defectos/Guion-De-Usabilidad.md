@@ -25,7 +25,7 @@ Cada parte se anota con uno de los tres resultados del guion de EJ-N4.14: **sin 
 
 - Quien observa anota con la hora lo que la persona hace, dice y duda, como en EJ-N4.14 (su planilla `Registro.md` sirve para las notas de la sesión).
 - **El mismo día,** cada tropiezo pasa a `defectos.psv` como una fila: qué se vio (no la solución), en qué pantalla, con qué pasos se vuelve a ver, su severidad y su traza. La traza es el criterio de aceptación que no se cumple, o, si no rompe ninguno, la heurística que toca (la numeración es la de la revisión heurística de EJ-N4.14).
-- **No todo tropiezo es un defecto del producto.** Si el criterio se cumple y lo que falta es una ayuda nueva (por ejemplo, decir el rango antes de guardar), el defecto se rechaza con su motivo, y la mejora va a la pila del producto como una historia.
+- **No todo tropiezo es un defecto del producto.** Si el criterio se cumple y lo que falta es una ayuda nueva (por ejemplo, decir el rango antes de guardar), el defecto se rechaza con su motivo, y la mejora va a la lista priorizada como una historia.
 - Después se corre `src/EJ-N5.10.Registro`, que revisa el registro y arma el registro legible y el informe de usabilidad (ver `README.md`).
 
 ## 5. Lo que esta prueba no es

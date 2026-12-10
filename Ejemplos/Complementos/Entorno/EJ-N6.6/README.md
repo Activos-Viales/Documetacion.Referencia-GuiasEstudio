@@ -9,7 +9,7 @@ Ejemplo puntual del complemento de Entorno, capítulo U-N6.2 (T-N6.2.2 y T-N6.2.
 - Dónde monta el volumen la imagen de PostgreSQL 18: en `/var/lib/postgresql`, que es la carpeta que declara la imagen.
 - Que la imagen `postgis/postgis:18-3.7` ya trae PostGIS, y cuál es su digest el día de la corrida.
 
-El tramo `RN-0001-A` es ILUSTRATIVO: no es una ruta real.
+El tramo `RN99990040`, con superficie `Pavimentada`, es ILUSTRATIVO: usa el código y la superficie del caso, pero no es una ruta real.
 
 ## Qué hay en la carpeta
 
@@ -38,4 +38,4 @@ El guion crea el volumen `guias-ej-n6-6` y lo borra al final. Si se corta antes,
 
 ## Resultado
 
-En `SALIDA.md`, en esta misma carpeta: §2 y §3 para los pasos y la falla provocada, §5 para la salida completa. La §7 suma dos corridas más: la plantilla del anexo de U-N6.2 (una base que queda corriendo, con `--env-file .env` y `-p 127.0.0.1:5432:5432`) y el volumen montado en `/var/lib/postgresql/data`, donde la imagen 18 no arranca.
+En `SALIDA.md`, en esta misma carpeta: §8 para la corrida con los archivos como están (el tramo `RN99990040`); §2, §3 y §5, para la primera corrida, con un tramo de prueba anterior. La §7 suma dos corridas más: la plantilla del anexo de U-N6.2 (una base que queda corriendo, con `--env-file .env` y `-p 127.0.0.1:5432:5432`) y el volumen montado en `/var/lib/postgresql/data`, donde la imagen 18 no arranca.

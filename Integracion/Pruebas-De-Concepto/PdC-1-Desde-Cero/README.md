@@ -1,6 +1,6 @@
 # PdC-1 · Desde cero
 
-**Estado:** construida el 2026-12-09 y corrida el 2026-12-10 (`SALIDA.md`). La última corrida, de las 05:28, sale de un clon limpio con la prueba del recorrido corregida: el sistema levanta, la base nace migrada y sembrada, `probar.sh` da 96 de 96 y, sobre una base nueva, las pruebas de integración pasan y `DesdeCero` da 5 de 5. La falla provocada que separa un volumen cargado corrió en la corrida anterior, de las 01:54: el guion se detiene en el paso 0.
+**Estado:** construida el 2026-12-09 y corrida el 2026-12-10 (`SALIDA.md`). La última corrida, de las 05:28, sale de un clon limpio con la prueba del recorrido corregida: el sistema levanta, la base nace migrada y sembrada, `probar.sh` da 96 de 96 y, sobre una base nueva, las pruebas de integración pasan y `DesdeCero` da 5 de 5. La falla provocada que separa un volumen cargado corrió en la corrida anterior, de las 01:54: el guion se detiene en el paso 0. Desde las 06:14, el guion sale con 1 si falla un paso y sigue mostrando lo mismo (`SALIDA.md`, sección 7): se probó con una falla provocada en cada paso, y la corrida entera desde un clon limpio de `id1-i5` da `DesdeCero` 5 de 5 y sale con 0.
 
 **Qué valida.** La primera cláusula del cierre del compromiso: «Desde otra computadora, con el sistema levantado con contenedores desde cero». Y el final del punto 4 de la definición de terminado del Plan: «el sistema completo levanta con contenedores desde cero». En la historia del caso, HC-9: con un clon limpio y un equipo sin datos previos, siguiendo los pasos del `README.md`, la base se crea, se migra y se siembra sin pasos a mano; el sistema recién levantado hace lo de HC-1 a HC-4; y cada escritura se prueba contra PostgreSQL con PostGIS de verdad.
 
@@ -39,12 +39,14 @@ La última fila es la falla provocada del guion (paso 7, abajo): después de una
 7. **La falla provocada:** `down` sin `-v`, `up` otra vez, y la prueba `DesdeCero` sobre el volumen ya cargado.
 8. **Al terminar:** `down -v`, borra las dos imágenes y muestra que no quedan contenedores ni volúmenes del proyecto.
 
+**El código de salida.** 0 si todo dio lo esperado; 3 si el guion se detuvo (`ALTO`); 1 si un paso falló y el guion siguió hasta el final: una consulta del paso 4, `probar.sh`, las pruebas de integración, un `up` o un volumen que falta, un paso 7 que no da rojo, o algo que el paso 8 no dejó limpio. Cada paso guarda su falla y el guion sale con ella al final, como `integracion.sh` de ID-1: lo que muestra es lo mismo.
+
 **Cómo se corre.** Desde esta carpeta, con un archivo de variables fuera del repositorio: una copia de `.env.example` de ID-1 con las claves completas, `CUENTAS_DE_PRUEBA_CLAVE` incluida (ver `INSTALACION.md` de ID-1, sección 7), y en `ETIQUETA_ID1` una etiqueta que el equipo no tenga, porque la prueba exige que no haya imagen previa. La API y el panel se publican en los puertos `API_PUERTO` y `PANEL_PUERTO` de ese archivo. El directorio nuevo tiene que no existir.
 
 ```bash
 bash pruebas/desde-cero.sh <dirección-del-repositorio> id1-i5 ../../../../cero ../../../../cero.env
 ```
 
-Si el equipo pide límites de CPU y memoria para los contenedores, se le pasan como un archivo de Compose más, al final (`-f <archivo>`); al servicio de las pruebas de integración, en la variable `INTEGRACION_EXTRA`. Ninguno cambia un servicio.
+Si el equipo pide límites de CPU y memoria para los contenedores, se le pasan como un archivo de Compose más, al final (`-f <archivo>`); al servicio de las pruebas de integración, en la variable `INTEGRACION_EXTRA`. Ninguno cambia un servicio. En un equipo cargado, la base puede tardar en arrancar o en apagarse después de sus guiones de inicio; el mismo archivo puede alargar sólo las esperas de la base (`healthcheck: {start_period: 600s}` y `environment: {PGCTLTIMEOUT: "600"}`, `SALIDA.md`, secciones 1 y 7).
 
 **Datos.** Los del conjunto de ejemplo del caso de estudio, que siembra ID-1. ILUSTRATIVOS.

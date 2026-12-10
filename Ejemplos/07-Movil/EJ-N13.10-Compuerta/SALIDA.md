@@ -8,6 +8,8 @@
 4. Diferencias entre la corrida y las órdenes del lector
 5. Hallazgos (para UICascaron)
 6. Salida completa
+7. Un clon con base `main`: el rojo de la instantánea del contrato y la compilación sin `CI` (2026-12-10)
+8. Desde la máquina: `ci-local.sh` con `scripts/contenedor.sh` (2026-12-10)
 
 ## 1. Qué se corrió
 
@@ -604,4 +606,594 @@ $ diff -rq ~/verde/src ~/compuerta/src -x bin -x obj
 [rc 0]
 $ diff -rq ~/verde ~/compuerta -x bin -x obj
 [rc 0]
+```
+
+## 7. Un clon con base `main`: el rojo de la instantánea del contrato y la compilación sin `CI`
+
+### 7.1 Qué se corrió
+
+Lo que la corrida de §1 a §6 no cubre, porque usó una copia fuera de git: la compuerta en un clon del repositorio, donde el paso 0 arma la base con la demo de `origin/main`. Sobre ese clon:
+
+1. la compuerta en verde, `--hasta 4`;
+2. el rojo de la instantánea del contrato que describe la estrategia de pruebas del framework («Cambiar la forma de un método sin subir el puente», `04-Estrategia-De-Pruebas.md`, §4.1): el parámetro `id` de `documents.get` pasa de `string` a `int` en `src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs`, y la versión del puente sigue en 1.4.0;
+3. el mismo cambio, con `contrato.json` regenerado sin subir la versión (`dotnet run --project tools/UICascaron.Tools -c Release -- contrato`): ahora el código y `contrato.json` coinciden, y sólo la comparación con la base lo ve;
+4. el parche `aviso-promovido-a-error.patch` compilado con `dotnet build UICascaron.Demo.SinMaui.slnf -c Release --no-incremental` sin la variable `CI`, y después con `CI=true`.
+
+Entre el caso 3 y el 4, `git checkout -- Demo` deshizo los cambios; al final, `git status --short` no nombró ningún archivo.
+
+- **UICascaron:** clon de `https://github.com/UICascaron-Framework/UICascaron.git`, rama `main` en `d4df442` (`d4df442d39184a35f532ed37f1865d430c012a20`), igual a `origin/main`. No es el commit de §1 (`e63fe48`): entre los dos cambian 92 archivos de `Demo/`, y en `d4df442` las suites tienen 226, 102 y 71 pruebas. `ci-local.sh` suma en `d4df442` un paso «0. Receta y comando del devcontainer».
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`), no la imagen de compilación de la demo: los pasos 0 a 4 no usan el contenedor nativo. `global.json` pide 10.0.400 con `latestPatch`, así que 10.0.403 vale. La imagen trae `git` 2.43.0 y no trae `patch`: el parche se aplicó con `git apply`. Los mensajes de `dotnet` salen en inglés.
+- **Recursos del contenedor:** 2 CPU y 4 GB de memoria; el clon montado en `/w`.
+- **Fecha:** 2026-12-10, 08:50 UTC (primera corrida) y de 08:56:23 a 08:57:47 UTC (segunda).
+
+### 7.2 Resultado
+
+**Primera corrida: la compuerta en rojo sin tocar el código.** Con el clon sin cambios, el paso 1 no compila: la restauración avisa de dos paquetes con una vulnerabilidad de severidad alta, y con `CI=true` el aviso NU1903 es un error («3 Error(s)», código de salida 1). Los dos paquetes (`Microsoft.Extensions.Validation` 10.0.11 y `Microsoft.Bcl.Cryptography` 10.0.2) no se nombran en ningún `.csproj` ni `.props` de la demo (`grep` en `Demo/`): llegan como dependencias de otros. El aviso cita un aviso de seguridad publicado (`GHSA-rqwp-67g9-2w53` y `GHSA-jhxf-6qff-p2jg`), no una línea del código; si la misma compuerta, con el mismo commit, pasaba antes de esos avisos no se comprobó. Como el rojo está en el paso 1, los casos 1 a 3 de esta corrida dieron el mismo error y no mostraron nada del contrato. Sin `CI`, el caso 4 compiló con el aviso CS0219 y siete avisos en total, entre ellos los NU1903.
+
+**Segunda corrida: la misma, con `NuGetAudit=false`** en el entorno del contenedor, para que la restauración no consulte la base de vulnerabilidades:
+
+| Caso | Orden | Paso que falla | Qué pasa | Salida |
+| --- | --- | --- | --- | --- |
+| 1. Verde | `ci-local.sh --hasta 4` | ninguno | «base: origin/main:Demo → salida/compuerta/base». Build 0 avisos, 0 errores. `Core.Tests` 226 de 226; `Update.Tests` 102 de 102; `Gate.Tests` 71 de 71. 24,9 s | 0 |
+| 2. Código frente a `contrato.json` | cambio en `TablaDeMetodos.cs` y `ci-local.sh --hasta 4` | 4, `Gate.Tests` | Falla `ElCodigoCoincideConContratoJson`: «el contrato cambió y la versión del puente sigue en 1.4.0; corresponde subir el MAYOR (P3)», con la diferencia «[Mayor] «documents.get», parámetros: «id» cambió de tipo string → int». 1 de 71 | **1** |
+| 3. `contrato.json` frente a la base | además, `contrato` regenerado («contrato 1.4.0 escrito en src/UICascaron.Core/Contracts/contrato.json») y `ci-local.sh --hasta 4` | 4, `Gate.Tests` | Falla `LaVersionSubeSegunLaClasificacionFrenteALaBase`: «Base del PR (1.4.0) frente a este PR (1.4.0): el contrato cambió y la versión del puente sigue en 1.4.0; corresponde subir el MAYOR (P3)». 1 de 71 | **1** |
+| 4a. Sin `CI` | `git apply` del parche y `dotnet build … --no-incremental` | ninguno | `warning CS0219`; «Build succeeded», 1 aviso, 0 errores | 0 |
+| 4b. Con `CI=true` | el mismo build | build | `error CS0219`; «Build FAILED», 0 avisos, 1 error, en 3,4 s | **1** |
+
+Lo que enseña el caso 3: el código y la instantánea coinciden, así que mirando sólo el cambio no hay nada que falle. Lo detecta la comparación con lo publicado en `main`. Con una copia fuera de git (§2), la base queda vacía y esa prueba no tiene con qué comparar.
+
+### 7.3 Las órdenes, como las corre el lector
+
+```bash
+git clone https://github.com/UICascaron-Framework/UICascaron.git
+cd UICascaron/Demo
+
+# 1. La compuerta en verde: la base es la demo de origin/main
+scripts/ci-local.sh --hasta 4
+
+# 2. Cambiar la forma de un método sin subir el puente: en src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs,
+#    en documents.get, C("id", "string") pasa a C("id", "int")
+scripts/ci-local.sh --hasta 4
+
+# 3. Regenerar la instantánea sin subir la versión: ahora sólo la base lo ve
+dotnet run --project tools/UICascaron.Tools -c Release -- contrato
+scripts/ci-local.sh --hasta 4
+git checkout -- .
+
+# 4. El aviso, sin CI y con CI
+patch -p1 < etapas/aviso-promovido-a-error.patch
+dotnet build UICascaron.Demo.SinMaui.slnf -c Release --no-incremental
+CI=true dotnet build UICascaron.Demo.SinMaui.slnf -c Release --no-incremental
+patch -R -p1 < etapas/aviso-promovido-a-error.patch
+```
+
+El paso 3 y el 4 piden `dotnet` en tu máquina; sin `dotnet`, cada uno se corre con `scripts/contenedor.sh` delante. Si la compuerta queda en rojo en el paso 1 con NU1903 sin que hayas tocado nada, es el caso de la primera corrida de §7.2: para ver los rojos del contrato, corré con `NuGetAudit=false` en el entorno.
+
+### 7.4 Diferencias entre la corrida y las órdenes del lector
+
+- **Dónde corre.** Todo corrió dentro de `mcr.microsoft.com/dotnet/sdk:10.0.403`, con el clon montado: como ahí hay `dotnet`, `ci-local.sh` corre los pasos sin levantar otro contenedor, y el paso 0 usa el `git` de la imagen.
+- **`NuGetAudit=false`** en la segunda corrida (§7.2).
+- **El cambio de la tabla** se hizo con `sed` sobre el bloque de `documents.get`, y el parche con `git apply`, porque la imagen no trae `patch`.
+- **La caché NuGet** fue una carpeta propia montada en `/nuget`.
+
+### 7.5 Salida completa
+
+#### Primera corrida, caso 1 (verde, `--hasta 4`): NU1903
+
+```text
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.403
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determining projects to restore...
+/w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Warning As Error: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+  Failed to restore /w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (in 8.27 sec).
+  Restored /w/Demo/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (in 14.61 sec).
+  Restored /w/Demo/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (in 6.79 sec).
+  Restored /w/Demo/tools/UICascaron.Tools/UICascaron.Tools.csproj (in 1 ms).
+  Restored /w/Demo/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (in 2 ms).
+  Restored /w/Demo/src/UICascaron.Core/UICascaron.Core.csproj (in 0.8 ms).
+  Restored /w/Demo/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (in 3.45 sec).
+/w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj : error NU1903: Warning As Error: Package 'Microsoft.Extensions.Validation' 10.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+  Failed to restore /w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj (in 1.23 sec).
+/w/Demo/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Warning As Error: Package 'Microsoft.Extensions.Validation' 10.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+  Failed to restore /w/Demo/src/UICascaron.Content/UICascaron.Content.csproj (in 12.02 sec).
+
+Build FAILED.
+
+/w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Warning As Error: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+/w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj : error NU1903: Warning As Error: Package 'Microsoft.Extensions.Validation' 10.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+/w/Demo/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Warning As Error: Package 'Microsoft.Extensions.Validation' 10.0.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/w/Demo/UICascaron.Demo.SinMaui.slnf]
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:28.89
+
+real	0m29.288s
+user	0m15.443s
+sys	0m1.861s
+rc=1
+```
+
+#### Segunda corrida, caso 1: verde, `--hasta 4`
+
+```text
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.403
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determining projects to restore...
+  Restored /w/Demo/src/UICascaron.Core/UICascaron.Core.csproj (in 103 ms).
+  Restored /w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj (in 16 ms).
+  Restored /w/Demo/src/UICascaron.Content/UICascaron.Content.csproj (in 138 ms).
+  Restored /w/Demo/tools/UICascaron.Tools/UICascaron.Tools.csproj (in 2 ms).
+  Restored /w/Demo/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (in 34 ms).
+  Restored /w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (in 30 ms).
+  Restored /w/Demo/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (in 3 ms).
+  Restored /w/Demo/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (in 71 ms).
+  Restored /w/Demo/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (in 7 ms).
+  UICascaron.Core -> /w/Demo/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /w/Demo/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Content.Kit -> /w/Demo/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Update.Tests -> /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /w/Demo/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /w/Demo/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Gate.Tests -> /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+  UICascaron.Content -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.40
+
+=== 2. Core.Tests ===
+Test run for /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   226, Skipped:     0, Total:   226, Duration: 166 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Test run for /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   102, Skipped:     0, Total:   102, Duration: 11 s - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Test run for /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    71, Skipped:     0, Total:    71, Duration: 862 ms - UICascaron.Gate.Tests.dll (net10.0)
+
+real	0m24.890s
+user	0m9.514s
+sys	0m1.097s
+rc=0
+```
+
+#### Caso 2: el código frente a `contrato.json`
+
+```text
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.403
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  UICascaron.Core -> /w/Demo/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /w/Demo/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Update.Tests -> /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Content.Kit -> /w/Demo/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Core.Tests -> /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /w/Demo/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /w/Demo/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Content -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+  UICascaron.Gate.Tests -> /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.47
+
+=== 2. Core.Tests ===
+Test run for /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   226, Skipped:     0, Total:   226, Duration: 403 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Test run for /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   102, Skipped:     0, Total:   102, Duration: 5 s - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Test run for /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed ElCodigoCoincideConContratoJson [53 ms]
+  Error Message:
+   Código frente a src/UICascaron.Core/Contracts/contrato.json: el contrato cambió y la versión del puente sigue en 1.4.0; corresponde subir el MAYOR (P3). Diferencias:
+  - [Mayor] «documents.get», parámetros: «id» cambió de tipo string → int
+Después de subir ContratoDelPuente.Version, regenerá la instantánea con: dotnet run --project tools/UICascaron.Tools -- contrato
+  Stack Trace:
+     at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /w/Demo/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+1)    at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /w/Demo/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+
+
+Failed!  - Failed:     1, Passed:    70, Skipped:     0, Total:    71, Duration: 788 ms - UICascaron.Gate.Tests.dll (net10.0)
+
+real	0m19.694s
+user	0m11.424s
+sys	0m1.076s
+rc=1
+```
+
+#### Caso 3: `contrato` regenerado
+
+```text
+contrato 1.4.0 escrito en src/UICascaron.Core/Contracts/contrato.json
+
+real	0m2.508s
+user	0m1.749s
+sys	0m0.168s
+rc=0
+```
+
+#### Caso 3: `contrato.json` frente a la base
+
+```text
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.403
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determining projects to restore...
+  Restored /w/Demo/src/UICascaron.Core/UICascaron.Core.csproj (in 70 ms).
+  Restored /w/Demo/tools/UICascaron.Tools/UICascaron.Tools.csproj (in 121 ms).
+  7 of 9 projects are up-to-date for restore.
+  UICascaron.Core -> /w/Demo/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /w/Demo/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Update.Tests -> /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Content.Kit -> /w/Demo/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Tools -> /w/Demo/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /w/Demo/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Content -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+  UICascaron.Gate.Tests -> /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.59
+
+=== 2. Core.Tests ===
+Test run for /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   226, Skipped:     0, Total:   226, Duration: 283 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Test run for /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   102, Skipped:     0, Total:   102, Duration: 9 s - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Test run for /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed LaVersionSubeSegunLaClasificacionFrenteALaBase [15 ms]
+  Error Message:
+     Base del PR (1.4.0) frente a este PR (1.4.0): el contrato cambió y la versión del puente sigue en 1.4.0; corresponde subir el MAYOR (P3). Diferencias:
+  - [Mayor] «documents.get», parámetros: «id» cambió de tipo string → int
+Assert.That(problema, Is.Null)
+  Expected: null
+  But was:  "el contrato cambió y la versión del puente sigue en 1.4.0; corresponde subir el MAYOR (P3)"
+
+  Stack Trace:
+     at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.LaVersionSubeSegunLaClasificacionFrenteALaBase() in /w/Demo/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 64
+
+1)    at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.LaVersionSubeSegunLaClasificacionFrenteALaBase() in /w/Demo/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 64
+
+
+
+Failed!  - Failed:     1, Passed:    70, Skipped:     0, Total:    71, Duration: 666 ms - UICascaron.Gate.Tests.dll (net10.0)
+
+real	0m21.516s
+user	0m9.556s
+sys	0m0.979s
+rc=1
+```
+
+#### Caso 4a: sin `CI`
+
+```text
+  Determining projects to restore...
+  Restored /w/Demo/src/UICascaron.Core/UICascaron.Core.csproj (in 65 ms).
+  Restored /w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj (in 41 ms).
+  Restored /w/Demo/src/UICascaron.Content/UICascaron.Content.csproj (in 141 ms).
+  Restored /w/Demo/tools/UICascaron.Tools/UICascaron.Tools.csproj (in 2 ms).
+  Restored /w/Demo/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (in 32 ms).
+  Restored /w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (in 16 ms).
+  Restored /w/Demo/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (in 43 ms).
+  Restored /w/Demo/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (in 5 ms).
+  Restored /w/Demo/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (in 18 ms).
+/w/Demo/src/UICascaron.Core/Contracts/VersionSemantica.cs(47,13): warning CS0219: The variable 'sinUso' is assigned but its value is never used [/w/Demo/src/UICascaron.Core/UICascaron.Core.csproj]
+  UICascaron.Core -> /w/Demo/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /w/Demo/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Update.Tests -> /w/Demo/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Content.Kit -> /w/Demo/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Core.Tests -> /w/Demo/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /w/Demo/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /w/Demo/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Content -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /w/Demo/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+  UICascaron.Gate.Tests -> /w/Demo/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+
+Build succeeded.
+
+/w/Demo/src/UICascaron.Core/Contracts/VersionSemantica.cs(47,13): warning CS0219: The variable 'sinUso' is assigned but its value is never used [/w/Demo/src/UICascaron.Core/UICascaron.Core.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.74
+
+real	0m10.968s
+user	0m4.344s
+sys	0m0.429s
+rc=0
+```
+
+#### Caso 4b: con `CI=true`
+
+```text
+  Determining projects to restore...
+  Restored /w/Demo/tools/UICascaron.Tools/UICascaron.Tools.csproj (in 75 ms).
+  Restored /w/Demo/src/UICascaron.Core/UICascaron.Core.csproj (in 2 ms).
+  Restored /w/Demo/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (in 94 ms).
+  Restored /w/Demo/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj (in 14 ms).
+  Restored /w/Demo/src/UICascaron.Content/UICascaron.Content.csproj (in 52 ms).
+  Restored /w/Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (in 5 ms).
+  Restored /w/Demo/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (in 3 ms).
+  Restored /w/Demo/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (in 36 ms).
+  Restored /w/Demo/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (in 9 ms).
+/w/Demo/src/UICascaron.Core/Contracts/VersionSemantica.cs(47,13): error CS0219: The variable 'sinUso' is assigned but its value is never used [/w/Demo/src/UICascaron.Core/UICascaron.Core.csproj]
+
+Build FAILED.
+
+/w/Demo/src/UICascaron.Core/Contracts/VersionSemantica.cs(47,13): error CS0219: The variable 'sinUso' is assigned but its value is never used [/w/Demo/src/UICascaron.Core/UICascaron.Core.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.15
+
+real	0m3.356s
+user	0m1.933s
+sys	0m0.281s
+rc=1
+```
+
+## 8. Desde la máquina: `ci-local.sh` con `scripts/contenedor.sh`
+
+### 8.1 Qué se corrió
+
+El camino del lector que §4 deja afuera: `scripts/ci-local.sh` corrido en una máquina sin `dotnet`, así que cada paso va dentro de la imagen de compilación por `scripts/contenedor.sh`. La demo es la de §1, `e63fe48`, exportada fuera de git como en el paso 1 del lector. Dos órdenes: la compuerta en verde (`--hasta 4`) y el aviso que se vuelve error (`--hasta 1`, con el parche aplicado y deshecho con `patch`).
+
+- **La imagen** se construyó desde `contenedor/Dockerfile` de `e63fe48`, sin caché, con la misma orden que da `scripts/imagen.sh` la primera vez (§8.4). Tardó 20 min 40 s y pesa 8.754.314.414 B. La huella es la misma, `f327f6144f9b`.
+- **El volumen de la caché NuGet** es nuevo y vacío, como en una máquina limpia: lo crea `contenedor.sh`.
+- **Recursos de cada contenedor:** 2 CPU y 4 GB de memoria.
+- **Fecha:** 2026-12-10, de 08:50 a 09:21 UTC.
+
+### 8.2 Resultado
+
+| Intento | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| 1 | `scripts/ci-local.sh --hasta 4` | El paso 0 dice «base: la demo no está en un repositorio git → base vacía» y el SDK es 10.0.400. En el paso 1, la restauración no puede escribir en la caché: «error : Access to the path '/nuget/packages' is denied.» | **1** |
+| 2 | el volumen con el dueño de quien llama (§8.3) y `scripts/ci-local.sh --hasta 4` | El paso 1 restaura y se corta con dos `error NU1903: Advertencia como error`: «El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida» (en `UICascaron.Content`) y lo mismo de `Microsoft.Bcl.Cryptography` 10.0.2 (en `UICascaron.Receptor`). «0 Advertencia(s), 2 Errores» | **1** |
+| 2 | el parche del aviso y `scripts/ci-local.sh --hasta 1` | Los mismos dos NU1903; el build no llega a compilar `VersionSemantica.cs`, así que no aparece CS0219 | **1** |
+
+Lo que muestra la corrida:
+
+1. **El volumen nuevo es de `root`.** `contenedor.sh` crea `fc-nuget` con `docker volume create` y corre el contenedor con el usuario de quien llama (`-u "$(id -u):$(id -g)"`). El volumen nuevo se monta con dueño `root:root` y permisos 755 (lo leyó `stat` dentro de la imagen), y ese usuario no puede escribir en él. En la máquina del lector, la primera compuerta falla así hasta que el volumen cambia de dueño. El guion de la app ya lo hace con otro volumen, el del almacén de claves (`Demo/scripts/guion.sh` en `v0.1.3`, L318: `docker run --rm -u 0 … --entrypoint chown`); con `fc-nuget`, `contenedor.sh` no lo hace.
+2. **La compuerta del 2026-12-09 hoy queda en rojo.** Con el mismo commit, la misma receta y el mismo SDK que la corrida 1 de §2, el paso 1 no pasa: la restauración avisa de dos dependencias con una vulnerabilidad publicada y `CI=true` vuelve el aviso error. Los dos paquetes no se nombran en ningún proyecto de la demo. Por qué el 2026-12-09 no salió el aviso no se comprobó. En un clon de `main` pasa lo mismo, y con `NuGetAudit=false` la compuerta queda en verde (§7.2).
+3. **Las rutas empiezan por `/work/`.** Los mensajes del paso 1 nombran `/work/src/UICascaron.Content/UICascaron.Content.csproj` y `/work/UICascaron.Demo.SinMaui.slnf`: es la carpeta donde `contenedor.sh` monta la demo.
+
+### 8.3 Las órdenes
+
+```bash
+cd ~/compuerta                     # la demo de e63fe48, fuera de git (§3, paso 1)
+scripts/ci-local.sh --hasta 4      # la primera vez construye la imagen y crea el volumen fc-nuget
+
+# Si el paso 1 dice «Access to the path '/nuget/packages' is denied», el volumen es de root:
+docker run --rm -u 0 -v fc-nuget:/nuget --entrypoint chown fc-demo-build:f327f6144f9b "$(id -u):$(id -g)" /nuget
+scripts/ci-local.sh --hasta 4
+
+patch -p1 < etapas/aviso-promovido-a-error.patch
+scripts/ci-local.sh --hasta 1
+patch -R -p1 < etapas/aviso-promovido-a-error.patch
+```
+
+### 8.4 Diferencias entre la corrida y las órdenes del lector
+
+- **La imagen** se construyó con `docker build --no-cache -t <otro nombre>:f327f6144f9b contenedor/`, la orden de `scripts/imagen.sh` (L17) con otra etiqueta, y se le pasó a `contenedor.sh` con `FC_IMAGEN`: así la construcción ocurre aunque la máquina ya tenga una imagen con esa huella. `--no-cache` hace que ninguna capa salga de una construcción anterior, como en una máquina limpia.
+- **El volumen y el contenedor** se llamaron de otra manera (`FC_NUGET` y `FC_NOMBRE`), y las opciones de recursos y etiquetas fueron por `FC_DOCKER`. El cambio de dueño del volumen se hizo con la orden de §8.3, con esa imagen.
+- **El tiempo de la imagen** (20 min 40 s) es el de una máquina con otras cargas: la instalación de los paquetes del sistema tardó 636 s; el SDK de Android, 274 s; la carga de trabajo de MAUI, 139 s; y exportar las capas, 126 s.
+
+### 8.5 Salida completa
+
+#### La imagen: `docker build --no-cache` (sólo el encabezado y el cierre de cada paso; el registro completo tiene 604 líneas)
+
+```text
+#1 [internal] load build definition from Dockerfile
+#1 DONE 2.8s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.400-noble@sha256:4beef5b8919dcaa2dc924233bd069257e883cc7a061e09088a97d152d6a48510
+#2 DONE 1.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.1s
+#4 [1/7] FROM mcr.microsoft.com/dotnet/sdk:10.0.400-noble@sha256:4beef5b8919dcaa2dc924233bd069257e883cc7a061e09088a97d152d6a48510
+#5 [2/7] RUN apt-get update && apt-get install -y --no-install-recommends         openjdk-17-jdk-headless         unzip zip curl git ca-certificates         libicu-dev locales         python3 openssl     && rm -rf /var/lib/apt/lists/*
+#5 DONE 636.5s
+#6 [3/7] RUN sed -i 's/^# es_AR.UTF-8/es_AR.UTF-8/; s/^# en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen && locale-gen
+#6 DONE 5.8s
+#7 [4/7] RUN mkdir -p /opt/android-sdk/cmdline-tools     && curl -fsSL -o /tmp/cmdline.zip         https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip     && unzip -q /tmp/cmdline.zip -d /opt/android-sdk/cmdline-tools     && mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest     && rm /tmp/cmdline.zip
+#7 DONE 18.8s
+#8 [5/7] RUN yes | sdkmanager --licenses > /dev/null     && sdkmanager --install         "platform-tools"         "platforms;android-36"         "platforms;android-35"         "build-tools;36.0.0"         "build-tools;35.0.0"     && rm -rf /opt/android-sdk/.temp     && chmod -R a+rX /opt/android-sdk
+#8 DONE 274.4s
+#9 [6/7] RUN dotnet workload install maui-android --version 10.0.400.1 --skip-sign-check     && dotnet nuget locals all --clear
+#9 DONE 139.4s
+#10 [7/7] WORKDIR /work
+#10 DONE 2.7s
+#11 exporting layers 101.5s done
+#11 naming to docker.io/library/<otro-nombre>:f327f6144f9b done
+#11 DONE 125.5s
+real	20m39,999s
+user	0m0,957s
+sys	0m0,455s
+rc=0
+```
+
+#### El dueño del volumen, antes y después del cambio
+
+```text
+volumen antes: root:root 755
+volumen después: 1000:1000 755
+```
+
+#### Intento 1: `scripts/ci-local.sh --hasta 4`
+
+```text
+
+=== 0. Base del PR ===
+base: la demo no está en un repositorio git → base vacía
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/tools/UICascaron.Tools/UICascaron.Tools.csproj (en 118 ms).
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error : Access to the path '/nuget/packages' is denied. [/work/UICascaron.Demo.SinMaui.slnf]
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error :   Permission denied [/work/UICascaron.Demo.SinMaui.slnf]
+
+ERROR al compilar.
+
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error : Access to the path '/nuget/packages' is denied. [/work/UICascaron.Demo.SinMaui.slnf]
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error :   Permission denied [/work/UICascaron.Demo.SinMaui.slnf]
+    0 Advertencia(s)
+    1 Errores
+
+Tiempo transcurrido 00:00:07.72
+
+real	2m3,789s
+user	0m0,059s
+sys	0m0,067s
+rc=1
+```
+
+#### Intento 2: `scripts/ci-local.sh --hasta 4`
+
+```text
+
+=== 0. Base del PR ===
+base: la demo no está en un repositorio git → base vacía
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (en 10,75 s).
+  Se ha restaurado /work/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (en 17,61 s).
+/work/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/work/UICascaron.Demo.SinMaui.slnf]
+  No se pudo restaurar /work/src/UICascaron.Content/UICascaron.Content.csproj (en 16,22 s).
+  Se ha restaurado /work/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (en 9,81 s).
+  Se ha restaurado /work/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (en 1 ms).
+/work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Bcl.Cryptography" 10.0.2 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/work/UICascaron.Demo.SinMaui.slnf]
+  No se pudo restaurar /work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (en 3,33 s).
+  2 de 8 proyectos están actualizados para la restauración.
+
+ERROR al compilar.
+
+/work/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/work/UICascaron.Demo.SinMaui.slnf]
+/work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Bcl.Cryptography" 10.0.2 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/work/UICascaron.Demo.SinMaui.slnf]
+    0 Advertencia(s)
+    2 Errores
+
+Tiempo transcurrido 00:00:31.83
+
+real	1m3,963s
+user	0m0,074s
+sys	0m0,043s
+rc=1
+```
+
+#### Intento 2: el parche del aviso y `scripts/ci-local.sh --hasta 1`
+
+```text
+
+=== 0. Base del PR ===
+base: la demo no está en un repositorio git → base vacía
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+/work/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/work/UICascaron.Demo.SinMaui.slnf]
+/work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Bcl.Cryptography" 10.0.2 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/work/UICascaron.Demo.SinMaui.slnf]
+  No se pudo restaurar /work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (en 1,67 s).
+  No se pudo restaurar /work/src/UICascaron.Content/UICascaron.Content.csproj (en 1,87 s).
+  6 de 8 proyectos están actualizados para la restauración.
+
+ERROR al compilar.
+
+/work/src/UICascaron.Content/UICascaron.Content.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/work/UICascaron.Demo.SinMaui.slnf]
+/work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj : error NU1903: Advertencia como error: El paquete "Microsoft.Bcl.Cryptography" 10.0.2 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/work/UICascaron.Demo.SinMaui.slnf]
+    0 Advertencia(s)
+    2 Errores
+
+Tiempo transcurrido 00:00:04.53
+
+real	0m15,144s
+user	0m0,071s
+sys	0m0,027s
+rc=1
 ```

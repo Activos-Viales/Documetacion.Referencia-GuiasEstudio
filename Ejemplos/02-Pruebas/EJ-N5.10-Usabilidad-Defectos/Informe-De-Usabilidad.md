@@ -8,7 +8,7 @@ Es el apartado de usabilidad del informe de pruebas de aceptación y de usabilid
 
 - **La tarea, una sola:** dar de alta un tramo y un bacheo, con un usuario de carga (`Guion-De-Usabilidad.md`).
 - **Participantes:** 1.
-- **Versión del código:** b2428a1, con EJ-N5.10 sin confirmar.
+- **Versión del código:** 68cd7e2, con EJ-N5.10 sin confirmar.
 - **Fecha:** 2026-12-09.
 
 ## 2. La tarea y su resultado

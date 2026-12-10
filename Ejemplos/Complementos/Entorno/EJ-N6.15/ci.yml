@@ -9,18 +9,11 @@
 name: CI · pruebas con base                   # el nombre que se ve en la pestaña Actions y en el PR
 
 on:                                           # cuándo corre
-  pull_request:                               # en cada PR (y en cada push a la rama del PR)...
-    paths:                                    # ...pero sólo si el cambio toca algo de lo que se prueba
-      - "Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/**"
-      - "Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/**"
-      - "Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/**"
-      - "Ejemplos/Complementos/Entorno/EJ-N6.15/**"
-      - "Directory.Packages.props"
-      - "global.json"
-      - ".github/workflows/ci.yml"
-  push:                                       # y al integrar en main, con el mismo filtro
+  pull_request:                               # en cada PR (y en cada push a la rama del PR), sin filtro de rutas:
+                                              # si la protección de main exige este check, todo PR tiene que darlo
+  push:                                       # y al integrar en main...
     branches: [main]
-    paths:
+    paths:                                    # ...sólo si el cambio toca algo de lo que se prueba
       - "Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/**"
       - "Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/**"
       - "Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/**"

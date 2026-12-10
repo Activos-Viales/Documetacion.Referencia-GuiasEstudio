@@ -9,11 +9,11 @@ namespace Tramos.PostGIS.Tests.ConTestcontainers;
 /// La variante opcional para aislar la base: un contenedor por corrida, que la prueba levanta y tira con
 /// Testcontainers.PostgreSql, con la imagen de PostGIS del proyecto y los mismos guiones de inicio de db/.
 ///
-/// Compilada y SIN CORRIDA: lleva [Explicit], así «dotnet test» no la corre. Que Testcontainers.PostgreSql funcione con
-/// la imagen postgis/postgis no está verificado (la página del módulo usa la imagen postgres y no menciona PostGIS),
-/// y pide que la prueba pueda hablar con Docker. Para correrla: --filter "Category=Testcontainers".
+/// Lleva [Explicit], así «dotnet test» sin filtro no la corre: pide que la prueba pueda hablar con Docker. Para correrla:
+/// --filter "Category=Testcontainers". La página del módulo usa la imagen postgres y no menciona PostGIS; la corrida con
+/// postgis/postgis y estos guiones está en SALIDA-Testcontainers.md.
 /// </summary>
-[Explicit("Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.")]
+[Explicit("Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.")]
 [Category("Testcontainers")]
 public class BaseDeUnSoloUsoTests
 {

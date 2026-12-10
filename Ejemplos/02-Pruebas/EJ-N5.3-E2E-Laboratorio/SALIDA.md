@@ -155,3 +155,55 @@ VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a
 [rc=1]
 2026-12-09T20:39:55-03:00
 ```
+
+## Corrida del 2026-12-10: un caso solo, con la orden de `E2G` §7.10
+
+Lo de arriba es la corrida del 2026-12-09 y queda como pasó. Ésta prueba el paso 2 del diagnóstico de `E2G` §7.10, «Correr solo ese caso», con su orden tal cual: `dotnet test --filter "FullyQualifiedName~RechazaElAltaConCamposInvalidos"`. En `59399ba` hay dos métodos con ese nombre: `tests/MovilidadUrbana.E2ETests/LocalidadesTests.cs`, línea 34, y `tests/MovilidadUrbana.ApiWeb.Tests/LocalidadesTests.cs`, línea 61 (`git grep -n RechazaElAltaConCamposInvalidos 59399ba`). Por eso la orden se corre desde la carpeta del proyecto E2E: así el filtro sólo ve ese proyecto.
+
+- **Fecha:** 2026-12-10, de 05:52:43 a 05:54:46, hora de Argentina (08:52:43 a 08:54:46 UTC).
+- **Origen:** la misma copia de `59399ba` (`git archive`), descartada al terminar.
+- **Imagen:** `mcr.microsoft.com/playwright:v1.62.1-noble`, con el Chromium de la imagen (`/ms-playwright/chromium-1234`). **SDK:** 10.0.403, instalado en la copia con `dotnet-install.sh --version 10.0.403`, la versión que fijan las guías (el script del laboratorio baja la última del canal 10.0).
+- **Sin el script ni `pruebas.runsettings`:** la orden de `E2G` no los nombra. El navegador queda en Chromium, el valor por defecto.
+
+```bash
+cd tests/MovilidadUrbana.E2ETests
+dotnet test --filter "FullyQualifiedName~RechazaElAltaConCamposInvalidos"
+```
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 1 | la orden de `E2G` §7.10, desde la carpeta del proyecto E2E | 0 | el filtro elige 1 caso («discovered 1 of 1»): **1 de 1 en verde**, en 11 s; la corrida entera, 29,6 s, con la publicación de la aplicación que hace `TestAppServer` |
+
+```text
+################ 0. Entorno  [2026-12-10T08:52:43Z]
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+dotnet-install rc=0
+$ dotnet --version
+10.0.403
+
+################ 1. Correr sólo ese caso, desde la carpeta del proyecto E2E  [2026-12-10T08:53:40Z]
+$ pwd
+<copia de 59399ba>/tests/MovilidadUrbana.E2ETests
+$ dotnet test --filter "FullyQualifiedName~RechazaElAltaConCamposInvalidos" --logger "console;verbosity=normal"
+  MovilidadUrbana.E2ETests -> /trabajo/tests/MovilidadUrbana.E2ETests/bin/Debug/net10.0/MovilidadUrbana.E2ETests.dll
+Test run for /trabajo/tests/MovilidadUrbana.E2ETests/bin/Debug/net10.0/MovilidadUrbana.E2ETests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /trabajo/tests/MovilidadUrbana.E2ETests/bin/Debug/net10.0/MovilidadUrbana.E2ETests.dll
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run
+Asegurando el navegador «chromium»…
+Publicando la aplicación bajo prueba en «/trabajo/publicacion»…
+      No XML encryptor configured. Key {b39156ae-b565-4fd8-b19e-ccb7447bfaa4} may be persisted to storage in unencrypted form.
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed RechazaElAltaConCamposInvalidos [11 s]
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 29.5936 Seconds
+rc=0
+
+################ fin  [2026-12-10T08:54:46Z]
+```

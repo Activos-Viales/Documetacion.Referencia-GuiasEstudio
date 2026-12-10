@@ -127,10 +127,17 @@ def comprobar(ruta):
             aviso(f"{f['Carpeta']}: todavía no tiene PR")
         else:
             falta(f"{f['Carpeta']}: el PR «{f['PR']}» no es un número")
+        # «Revisa» puede nombrar dos personas: un cambio de esquema lleva dos (T-N14.6.3). Se mira cada una.
+        revisan = personas(f["Revisa"])
         if f["Revisa"].lower() in VACIO:
             aviso(f"{f['Carpeta']}: no dice quién revisa")
-        elif f["Revisa"] in personas(f["Dueño"]):
+        elif len(revisan) == 1 and revisan[0] in personas(f["Dueño"]):
             falta(f"{f['Carpeta']}: revisa {f['Revisa']}, que figura como quien la lleva")
+        elif any(r in personas(f["Dueño"]) for r in revisan):
+            dueno = next(r for r in revisan if r in personas(f["Dueño"]))
+            falta(f"{f['Carpeta']}: revisan {f['Revisa']}, y {dueno} figura como quien la lleva")
+        elif len(revisan) > 1:
+            print(f"  OK     {f['Carpeta']}: revisan {f['Revisa']}, que no son quien la lleva")
         else:
             print(f"  OK     {f['Carpeta']}: revisa {f['Revisa']}, que no es quien la lleva")
     for n in repetidos([f["PR"] for f in specs if NUMERO.match(f["PR"])]):

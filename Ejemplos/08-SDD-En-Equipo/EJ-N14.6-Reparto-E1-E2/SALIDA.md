@@ -2,6 +2,8 @@
 
 **Parte (a): la tabla de reparto.** La comprobación de `reparto.md` y de `reparto-malo.md` contra la convención de la guía 8 (T-N14.5.1). **No hay ejecución contra GitHub:** el ejemplo es un documento. Lo que se corrió es `comprobar.py`, y su salida se pega entera.
 
+**La parte (a) con los archivos como están es la de §6:** la fila de E1 lleva dos personas en «Revisa», y `comprobar.py` mira cada una. Las §3 y §4 son la corrida anterior, con una sola.
+
 **Parte (b): la corrida de la numeración.** Dos clones de un remoto local abren cada uno su spec con Spec Kit y un agente, sin `push` entre ellos, en tres modos de numeración (§5).
 
 **Fecha:** 2026-12-10 (la parte (a) se volvió a correr después de poner una raya en el PR de E2, que todavía espera a `#12`). **Herramientas de (a):** Python 3.13.5, sin paquetes, en Linux. **Quién:** quien escribió el capítulo, con asistencia de IA. La revisión de un compañero, con la misma orden, queda para la revisión del capítulo.
@@ -695,3 +697,93 @@ main
 - **Si dos specs abiertas en el mismo segundo chocan con `timestamp`.** Las de esta corrida se abrieron con más de un minuto de diferencia.
 - **Si otro agente u otro modelo numera igual la carpeta.** La numera el agente: otra corrida puede dar otra cosa.
 - **El caso con `push` de la rama antes de abrir la otra spec** (el acuerdo 1 de T-N14.5.2): no se corrió.
+
+## 6. Parte (a), otra vez: E1 con dos personas que revisan
+
+**Qué cambió.** El alta de tramo (E1) toca el esquema de tramos. Con la regla de T-N14.6.3 (un cambio de esquema lo revisan dos personas, una de ellas el referente del tema), la fila de E1 en `reparto.md` dice ahora «Revisa: Bruno y Carla». `comprobar.py` miraba la celda entera contra el dueño: con dos nombres, una tabla con «Revisa: Ana y Bruno» en la spec de Ana pasaba la regla D. Ahora mira cada persona de la celda. `reparto-malo.md` no cambió.
+
+**Herramientas:** Python 3.13.18 (imagen `python:3.13.18-slim`), sin paquetes, en un contenedor sin red, con la carpeta `Ejemplos/` montada sólo para lectura. **Fecha:** 2026-12-10.
+
+**Las órdenes,** desde la carpeta del ejemplo: las dos de §2, una falla provocada (la fila de E1 con «Revisa: Ana y Bruno», en una copia fuera de la carpeta) y la cuenta de las tareas de E1.
+
+```text
+### fecha: 2026-12-10T09:01:38Z
+### $ python3 --version
+Python 3.13.18
+### $ sha256sum reparto.md reparto-malo.md comprobar.py
+2745ca6db0153dd7affbc5a605d43c03513613012a4c32d915a6a36026eaaebd  reparto.md
+33247654a2b4586025206d17d02f9ceef9fa97ec15e26cdef951987bd7c73f01  reparto-malo.md
+79d7bc03c1fe15e164c30f586d7150d005ecbf56e55661d8711cbda73c05c73f  comprobar.py
+### $ python3 comprobar.py reparto.md
+reparto: reparto.md
+  specs: 2   issues de tarea: 2
+A. Una spec, un dueño
+  OK     specs/001-alta-tramo: la lleva Ana
+  OK     specs/002-alta-bacheo: la lleva Bruno
+B. Una spec, un issue padre
+  OK     specs/001-alta-tramo: issue padre #12
+  OK     specs/002-alta-bacheo: issue padre #15
+C. Una spec, una rama
+  OK     specs/001-alta-tramo: rama 001-alta-tramo, con el nombre de su carpeta
+  OK     specs/002-alta-bacheo: rama 002-alta-bacheo, con el nombre de su carpeta
+D. Una spec, un PR, que revisa otra persona
+  OK     specs/001-alta-tramo: PR #24
+  OK     specs/001-alta-tramo: revisan Bruno y Carla, que no son quien la lleva
+  AVISO  specs/002-alta-bacheo: todavía no tiene PR
+  OK     specs/002-alta-bacheo: revisa Ana, que no es quien la lleva
+E. Lo que espera a otra spec
+  OK     specs/001-alta-tramo: no espera a ninguna
+  OK     specs/002-alta-bacheo: espera a #12, que está en la tabla
+F. Los issues de tarea
+  OK     #18: T075, T076, de #12; lo toma Carla
+  AVISO  #19: no dice qué tarea de tasks.md es
+  AVISO  #19: no lo tomó nadie
+G. Los números
+  OK     5 números, y ninguno nombra dos cosas distintas
+resultado: 0 faltas, 3 avisos
+### código de salida: 0
+### $ python3 comprobar.py reparto-malo.md
+reparto: reparto-malo.md
+  specs: 2   issues de tarea: 2
+A. Una spec, un dueño
+  FALTA  specs/001-alta-tramo: el dueño es «Ana y Carla», y tiene que ser una sola persona
+  FALTA  specs/002-alta-bacheo: el dueño es «el equipo», y tiene que ser una sola persona
+B. Una spec, un issue padre
+  OK     specs/001-alta-tramo: issue padre #12
+  FALTA  specs/002-alta-bacheo: no tiene issue padre («—»)
+C. Una spec, una rama
+  AVISO  specs/001-alta-tramo: la rama «desarrollo» no se llama como la carpeta «001-alta-tramo»
+  AVISO  specs/002-alta-bacheo: la rama «desarrollo» no se llama como la carpeta «002-alta-bacheo»
+  FALTA  la rama «desarrollo» está en más de una spec
+D. Una spec, un PR, que revisa otra persona
+  OK     specs/001-alta-tramo: PR #24
+  FALTA  specs/001-alta-tramo: revisa Ana, que figura como quien la lleva
+  OK     specs/002-alta-bacheo: PR #24
+  OK     specs/002-alta-bacheo: revisa Bruno, que no es quien la lleva
+  FALTA  el PR #24 está en más de una spec
+E. Lo que espera a otra spec
+  OK     specs/001-alta-tramo: no espera a ninguna
+  FALTA  specs/002-alta-bacheo: espera a #40, que no es el issue padre de ninguna spec de la tabla
+F. Los issues de tarea
+  AVISO  #18: lo toma Ana, que ya lleva la spec: esa tarea no necesita un issue
+  FALTA  #24: cuelga de #31, que no es el issue padre de ninguna spec de la tabla
+G. Los números
+  FALTA  #24 es a la vez PR e issue de tarea: en GitHub, issues y PR comparten la numeración
+resultado: 9 faltas, 3 avisos
+### código de salida: 1
+### falla provocada: la fila de E1 con «Revisa: Ana y Bruno» (la dueña entre quienes revisan)
+### $ sed "s/| #24 | Bruno y Carla |/| #24 | Ana y Bruno |/" reparto.md > /tmp/reparto-dueña-revisa.md
+### $ python3 comprobar.py /tmp/reparto-dueña-revisa.md | grep -E "^D\.|001-alta-tramo: (revisa|revisan)|^resultado"
+D. Una spec, un PR, que revisa otra persona
+  FALTA  specs/001-alta-tramo: revisan Ana y Bruno, y Ana figura como quien la lleva
+resultado: 1 faltas, 3 avisos
+### código de salida: 1
+### $ grep -c "^- \[ \] T[0-9]" ../../05-SDD/EJ-N8.8-Plan-Y-Tareas-E1/specs/001-alta-tramo/tasks.md
+80
+```
+
+**Qué dice.**
+- `reparto.md` sigue sin faltas y con los tres avisos de §4. La regla D dice ahora «revisan Bruno y Carla, que no son quien la lleva».
+- `reparto-malo.md` da lo mismo que en §3: nueve faltas y tres avisos, salida 1.
+- **La falla provocada:** con la dueña entre quienes revisan, la regla D da una falta y la orden sale con 1. La versión anterior comparaba la celda entera contra el dueño, y «Ana y Bruno» no es «Ana»: esa fila pasaba como «OK».
+- **Lo que no dice:** si la segunda persona es el referente del tema, ni si el cambio toca de verdad el esquema. La tabla no tiene esas columnas; las dos cosas se miran al repartir (T-N14.6.3). Tampoco avisa que Carla revisa un PR que lleva dos tareas suyas (el issue `#18`).

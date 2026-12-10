@@ -19,7 +19,8 @@ docker-entrypoint.sh postgres > /tmp/postgres.log 2>&1 &
 PID=$!
 
 # Por TCP sólo responde el servidor definitivo (el de la primera inicialización escucha sólo por socket).
-for _ in $(seq 1 90); do pg_isready -q -h 127.0.0.1 -U postgres && break; sleep 1; done
+# Hasta 10 minutos: con el disco ocupado, la primera inicialización puede pasar de minuto y medio.
+for _ in $(seq 1 600); do pg_isready -q -h 127.0.0.1 -U postgres && break; sleep 1; done
 pg_isready -h 127.0.0.1 -U postgres
 echo "usuario del proceso postgres: $(stat -c '%U (uid %u)' /proc/$PID)"
 

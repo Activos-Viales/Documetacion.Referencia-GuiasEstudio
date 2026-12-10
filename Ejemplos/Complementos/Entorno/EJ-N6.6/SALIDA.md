@@ -1,5 +1,7 @@
 # EJ-N6.6 · PostGIS en un contenedor con volumen nombrado — salida
 
+**Los archivos, como están, corrieron en §8,** con el tramo `RN99990040` y la superficie `Pavimentada`. Las §1 a §7 son de las corridas anteriores, con un tramo de prueba que ya no está en `crear.sql`.
+
 ## Índice
 
 1. Qué se corrió
@@ -9,6 +11,7 @@
 5. Salida completa
 6. Cómo se reproduce
 7. Corridas adicionales: la plantilla del anexo de U-N6.2 y el montaje en `/var/lib/postgresql/data`
+8. La corrida con los datos del caso: el tramo `RN99990040` (2026-12-10)
 
 ## 1. Qué se corrió
 
@@ -490,4 +493,161 @@ Error: in 18+, these Docker images are configured to store database data in a
 [rc=1]
 $ docker volume rm guias-ej-n6-6-data
 guias-ej-n6-6-data
+```
+
+## 8. La corrida con los datos del caso: el tramo `RN99990040` (2026-12-10)
+
+**Qué cambió.** `crear.sql` guarda ahora el tramo con el código y la superficie del caso, `RN99990040` y `Pavimentada`, en lugar del tramo de prueba de §1. La línea y la tabla son las mismas. `paso.sh` espera hasta 10 minutos a que la base acepte conexiones, en lugar de 90 segundos.
+
+**Por qué el cambio de `paso.sh`.** Un primer intento, el mismo día y con el equipo muy cargado, no llegó: en el contenedor A, `pg_isready` dio «no response» a los 90 segundos, mientras la imagen todavía apagaba el servidor de la primera inicialización, y psql salió con 2; en el contenedor D, la inicialización seguía en «syncing data to disk» a los 15 minutos, y se lo paró. El contenido de la base no tuvo que ver: lo que tardó fue escribir en el disco. Con la espera más larga, la corrida de abajo salió entera.
+
+**Imagen, motor y contenedores:** los de §1 (la misma imagen, por su digest), cuatro contenedores con `docker run --rm`, `--network none`, 2 CPU y 4 GB. Los cuatro terminaron con salida 0, y el guion también. Duración: unos 7 minutos, con el equipo cargado.
+
+| Etapa | Contenedor | Resultado |
+| --- | --- | --- |
+| 2 | A | crea la base y guarda `RN99990040`, `Pavimentada`, 5094 m. rc de psql 0 |
+| 4 | B, nuevo, con el mismo volumen | «datos previos en PGDATA: sí»; el tramo sigue, igual. rc de psql 0 |
+| 5 | C, sin volumen nombrado | como A. rc de psql 0 |
+| 6 | D, nuevo, sin volumen nombrado | `ERROR: relation "tramo" does not exist`, rc de psql 3: la falla provocada de §3, igual |
+| 8 | — | el volumen `guias-ej-n6-6`, borrado |
+
+**La salida completa,** por la salida estándar:
+
+```text
+### 0 · el motor
+Docker Engine 29.10.1 (cliente 29.10.1)
+Docker Compose version v5.8.1
+
+### 1 · crear el volumen nombrado
+guias-ej-n6-6
+
+### 2 · contenedor A: crea la base en el volumen y guarda un tramo
+== paso crear · contenedor faaab380fdac · 2026-12-10T09:22:10Z
+PGDATA=/var/lib/postgresql/18/docker
+datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
+127.0.0.1:5432 - accepting connections
+usuario del proceso postgres: postgres (uid 999)
+-- versiones
+                                                      version                                                       
+--------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+CREATE EXTENSION
+ postgis 
+---------
+ 3.7.0
+(1 row)
+
+-- la tabla y el tramo sintético
+CREATE TABLE
+INSERT 0 1
+ id |   codigo   | superficie  |                 geom                  | metros 
+----+------------+-------------+---------------------------------------+--------
+  1 | RN99990040 | Pavimentada | LINESTRING(-58.4 -34.6,-58.35 -34.62) |   5094
+(1 row)
+
+rc de psql: 0
+== fin del paso crear (postgres apagado)
+rc del contenedor: 0
+
+### 3 · el contenedor A ya no existe; el volumen sí
+contenedores guias-ej-n6-6-*: 0
+DRIVER    VOLUME NAME
+local     guias-ej-n6-6
+
+### 4 · contenedor B, nuevo, con el mismo volumen (sin contraseña ni base: ya existen)
+== paso leer · contenedor 0abc6572dde9 · 2026-12-10T09:24:25Z
+PGDATA=/var/lib/postgresql/18/docker
+datos previos en PGDATA: sí (PG_VERSION 18)
+127.0.0.1:5432 - accepting connections
+usuario del proceso postgres: postgres (uid 999)
+ extname | extversion 
+---------+------------
+ postgis | 3.7.0
+(1 row)
+
+ id |   codigo   | superficie  |                 geom                  | metros 
+----+------------+-------------+---------------------------------------+--------
+  1 | RN99990040 | Pavimentada | LINESTRING(-58.4 -34.6,-58.35 -34.62) |   5094
+(1 row)
+
+rc de psql: 0
+== fin del paso leer (postgres apagado)
+rc del contenedor: 0
+
+### 5 · contraste: contenedor C, sin volumen nombrado, guarda el mismo tramo
+== paso crear · contenedor 4931a3922583 · 2026-12-10T09:25:56Z
+PGDATA=/var/lib/postgresql/18/docker
+datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
+127.0.0.1:5432 - accepting connections
+usuario del proceso postgres: postgres (uid 999)
+-- versiones
+                                                      version                                                       
+--------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+CREATE EXTENSION
+ postgis 
+---------
+ 3.7.0
+(1 row)
+
+-- la tabla y el tramo sintético
+CREATE TABLE
+INSERT 0 1
+ id |   codigo   | superficie  |                 geom                  | metros 
+----+------------+-------------+---------------------------------------+--------
+  1 | RN99990040 | Pavimentada | LINESTRING(-58.4 -34.6,-58.35 -34.62) |   5094
+(1 row)
+
+rc de psql: 0
+== fin del paso crear (postgres apagado)
+rc del contenedor: 0
+
+### 6 · contraste: contenedor D, sin volumen nombrado, busca el tramo (falla provocada)
+== paso leer · contenedor 36969f161065 · 2026-12-10T09:27:46Z
+PGDATA=/var/lib/postgresql/18/docker
+datos previos en PGDATA: no (carpeta vacía: la imagen va a crear la base)
+127.0.0.1:5432 - accepting connections
+usuario del proceso postgres: postgres (uid 999)
+ extname | extversion 
+---------+------------
+ postgis | 3.7.0
+(1 row)
+
+rc de psql: 3
+-- últimas líneas del registro de postgres:
+2026-12-10 09:28:31.766 UTC [9] LOG:  database system is ready to accept connections
+2026-12-10 09:28:32.415 UTC [187] ERROR:  relation "tramo" does not exist at character 113
+2026-12-10 09:28:32.415 UTC [187] STATEMENT:  SELECT id, codigo, superficie, ST_AsText(geom) AS geom,
+	       round(ST_Length(geom::geography)) AS metros
+	FROM tramo;
+== fin del paso leer (postgres apagado)
+rc del contenedor: 0
+
+### 7 · la imagen usada
+RepoDigests: ["postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269"]
+Id: sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269
+Creada: 2026-12-07T16:54:38.97088657Z
+Volúmenes que declara: {"/var/lib/postgresql":{}}
+PG_MAJOR=18
+PG_VERSION=18.7-1.pgdg13+5
+PGDATA=/var/lib/postgresql/18/docker
+POSTGIS_MAJOR=3
+POSTGIS_VERSION=3.7.0+dfsg-2.pgdg13+1
+
+### 8 · limpieza: borrar el volumen
+guias-ej-n6-6
+```
+
+**Lo que salió por la salida de errores** (psql escribe ahí sus avisos y sus errores; van aparte porque se capturaron en otro archivo, y su lugar en la secuencia es el de las etapas 2, 5 y 6):
+
+```text
+psql:/ej/crear.sql:5: NOTICE:  extension "postgis" already exists, skipping
+psql:/ej/crear.sql:5: NOTICE:  extension "postgis" already exists, skipping
+psql:/ej/leer.sql:6: ERROR:  relation "tramo" does not exist
+LINE 3: FROM tramo;
+             ^
 ```

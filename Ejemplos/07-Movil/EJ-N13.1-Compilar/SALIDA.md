@@ -10,6 +10,7 @@
 6. Salida completa
 7. La app frente al framework: `diff`, `sha1sum` y `RunAOTCompilation`
 8. Volver de segundo plano, en un emulador
+9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app (2026-12-10)
 
 ## 1. Qué se corrió
 
@@ -366,3 +367,266 @@ $ adb logcat -d -v time -T '<hora del arranque>' -s FC:I
 - **La vuelta:** `app: reanudada` aparece a los 48 s del inicio del proceso, después de la pausa en segundo plano, y el proceso es el mismo antes y después (`pidof` da 3713 las dos veces). No es un arranque en frío: `am start` avisa que la tarea «has been brought to the front». La línea siguiente, `red: salud falla`, llega 0,9 s después, fuera del ritmo de los chequeos anteriores (a los 6, 16 y 36 s): coincide con el chequeo de red que `App.cs` pide al volver (`IMonitorDeRed.Reevaluar()`).
 - **Sin consulta al canal al volver:** el registro no muestra una consulta después de `app: reanudada`. Es lo que pide el código de `App.cs`: la consulta en segundo plano corre sólo si hay una versión de contenido activa, y esta app no tiene ninguna.
 - **El bloqueo después de 5 minutos no se comprueba acá.** En `SesionDelUsuario.cs` de la app, `AlVolverAlFrente` sale sin hacer nada cuando la app no usa cuenta, y la de este ejemplo no la usa: el bloqueo al volver necesita una sesión con cuenta y el desbloqueo activado.
+
+## 9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app
+
+### 9.1 Qué se corrió
+
+Lo que §4 deja SIN VERIFICAR, en una máquina sin `dotnet`: la imagen construida desde la receta la primera vez, `dotnet new` corrido con `contenedor.sh` del framework y la app compilada con sus propios guiones. El framework es la carpeta `Demo/` de `v0.1.3` (`c7b7ff4`), exportada en `UICascaron/Demo`; la app se crea en una carpeta vecina, como en las órdenes del lector (`../UICascaron/Demo/scripts/contenedor.sh`).
+
+- **Imagen:** construida desde `contenedor/Dockerfile` sin caché, en 20 min 40 s, 8.754.314.414 B, huella `f327f6144f9b`, la misma de §1 (`SALIDA.md` de EJ-N13.10, §8, tiene la salida de la construcción). Dentro, SDK 10.0.400.
+- **Paquetes:** como en §4, sin token: los cuatro paquetes 0.1.3 en un feed local, armados con `scripts/paquetes.sh` desde la máquina.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`.
+- **Recursos de cada contenedor:** 2 CPU y 4 GB de memoria.
+- **Fecha:** 2026-12-10, de 09:13 a 09:26 UTC.
+
+### 9.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| 1. Paquetes, volumen nuevo | `scripts/paquetes.sh salida/feed` | «Access to the path '/nuget/packages' is denied.»: el volumen `fc-nuget` que crea `contenedor.sh` es de `root` (`SALIDA.md` de EJ-N13.10, §8.2) | **1** |
+| 2. Paquetes, volumen con el dueño de quien llama | la misma | `UICascaron.Core`, `UICascaron.Content.Kit`, `UICascaron.Tools` y `UICascaron.Templates` 0.1.3 en `salida/feed`, en 24,7 s | 0 |
+| 3. `dotnet new install` | `../UICascaron/Demo/scripts/contenedor.sh dotnet new install salida/feed/UICascaron.Templates.0.1.3.nupkg` | «UICascaron.Templates@0.1.3 instaló correctamente las siguientes plantillas», `uicascaron-app` | 0 |
+| 4. `dotnet new uicascaron-app` | `../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".» No se creó nada, ni en la carpeta del lector ni en `Demo/` | **103** |
+| 5. Los dos en un contenedor | `FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh bash -c '…install… && dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo'` | «La plantilla "App de UICascaron (…)" se creó correctamente.» La app queda en `GuiaMovil/`, en la carpeta del lector | 0 |
+| 6. Los guiones de la app | `ls -l scripts/` | `contenedor.sh`, `guion.sh` e `imagen.sh` con `-rw-r--r--`: sin permiso de ejecución, como registra EJ-N13.6 (H1). Se les dio con `chmod +x` | — |
+| 7. El contenido | `scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release` | «Compilación correcta», 2 avisos (NU1903, `Microsoft.Extensions.Validation` 10.0.11), 0 errores, en 17 s | 0 |
+| 8. `guion.sh` | `claves`, `publicar v1`, `firmar`, `verificar` | Clave `demo-2026`; contenido 1.0.0+local, 49 archivos, zip de 3.804.910 B; índice firmado; «verificar: OK — dev/puente-1, firmado por demo-2026» | 0 |
+
+Lo que muestra la corrida:
+
+1. **`dotnet new install` no sobrevive al contenedor.** `contenedor.sh` corre cada orden en un contenedor que se borra al terminar (`--rm`), con `HOME=/tmp/home` dentro de él. La plantilla queda instalada en ese `HOME` y se pierde con el contenedor: la orden siguiente no la encuentra (paso 4). Instalar y crear tienen que ir en el mismo contenedor.
+2. **`contenedor.sh` del framework monta su propia carpeta.** Monta `Demo/` en `/work` y trabaja ahí (`-v "$DEMO":/work -w /work`), sin mirar la carpeta desde donde se lo llama: por eso `salida/feed/…` se lee de `Demo/`, y una app creada sin más iría a parar a `Demo/`. En el paso 5, `FC_DOCKER` monta la carpeta del lector en `/app` y la vuelve la carpeta de trabajo; `-w /app` va después de `-w /work` en la orden de `docker run`, y vale el último.
+3. **Con la app creada, los guiones de la app andan desde la máquina:** su `contenedor.sh` monta la app en `/work` (los mensajes nombran `/work/src/GuiaMovil.Content/…`), y `guion.sh` corre `claves`, `publicar`, `firmar` y `verificar` con él.
+
+### 9.3 Las órdenes, como las corre el lector
+
+```bash
+# En la carpeta donde está el clon UICascaron (con la etiqueta v0.1.3), sin dotnet en la máquina
+mkdir -p lector && cd lector
+
+# 1. La plantilla y la app, en un solo contenedor (la instalación no sobrevive al contenedor)
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh bash -c \
+  'dotnet new install UICascaron.Templates::0.1.3 && dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo'
+cd GuiaMovil
+chmod +x scripts/guion.sh scripts/contenedor.sh scripts/imagen.sh
+
+# 2. El contenido y el canal, con los guiones de la app
+scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
+scripts/guion.sh claves
+scripts/guion.sh publicar v1
+scripts/guion.sh firmar
+scripts/guion.sh verificar
+```
+
+Si la primera orden dice «Access to the path '/nuget/packages' is denied», el volumen `fc-nuget` es de `root`: la orden para cambiarle el dueño está en `SALIDA.md` de EJ-N13.10, §8.3. Con el token de GitHub Packages, `dotnet new install UICascaron.Templates::0.1.3` dentro del contenedor necesita además las dos variables del paso 1 de §3, que `contenedor.sh` pasa por nombre: ese camino queda SIN VERIFICAR.
+
+### 9.4 Diferencias entre la corrida y las órdenes del lector
+
+- **La plantilla** se instaló desde el feed local (`/work/salida/feed/UICascaron.Templates.0.1.3.nupkg`), no desde GitHub Packages, y el `nuget.config` de la app se cambió como en §4: el feed `local` habilitado, con los cuatro paquetes copiados en `feed-local/`, y sin la fuente `uicascaron` ni sus credenciales.
+- **La imagen, el volumen y los contenedores** se llamaron de otra manera (`FC_IMAGEN`, `FC_NUGET`, `FC_NOMBRE`), y las opciones de recursos y etiquetas fueron por `FC_DOCKER` (en el paso 5, junto con `-v` y `-w`). El volumen nuevo se pasó al usuario de quien llama con la orden de EJ-N13.10, §8.3.
+- **Sin el contenedor nativo:** no se compiló el APK.
+
+### 9.5 Salida completa
+
+#### Paso 1: `scripts/paquetes.sh salida/feed`, volumen nuevo
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error : Access to the path '/nuget/packages' is denied. [/work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj]
+/usr/share/dotnet/sdk/10.0.400/NuGet.targets(198,5): error :   Permission denied [/work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj]
+
+real	0m17,135s
+user	0m0,064s
+sys	0m0,022s
+rc=1
+```
+
+#### Paso 2: `scripts/paquetes.sh salida/feed`
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+/work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+/work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+/work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+salida/feed/UICascaron.Templates.0.1.3.nupkg
+salida/feed/UICascaron.Content.Kit.0.1.3.nupkg
+salida/feed/UICascaron.Core.0.1.3.nupkg
+salida/feed/UICascaron.Templates.0.1.3.nupkg
+salida/feed/UICascaron.Tools.0.1.3.nupkg
+
+real	0m24,687s
+user	0m0,041s
+sys	0m0,056s
+rc=0
+```
+
+#### Paso 3: `dotnet new install`
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+Se instalarán los siguientes paquetes de plantillas:
+   /work/salida/feed/UICascaron.Templates.0.1.3.nupkg
+
+UICascaron.Templates@0.1.3 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+
+real	0m22,248s
+user	0m0,050s
+sys	0m0,039s
+rc=0
+```
+
+#### Paso 4: `dotnet new uicascaron-app`, en otro contenedor
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".
+
+Para enumerar las plantillas instaladas similares a “uicascaron-app”, ejecute:
+   dotnet new list uicascaron-app
+Para buscar las plantillas en NuGet.org, ejecute:
+   dotnet new search uicascaron-app
+
+
+Para obtener más información sobre el código de salida, consulte https://aka.ms/templating-exit-codes#103
+
+real	1m13,225s
+user	0m0,044s
+sys	0m0,042s
+rc=103
+```
+
+#### Paso 5: los dos en un contenedor
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+Se instalarán los siguientes paquetes de plantillas:
+   /work/salida/feed/UICascaron.Templates.0.1.3.nupkg
+
+UICascaron.Templates@0.1.3 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+
+
+real	0m34,842s
+user	0m0,048s
+sys	0m0,029s
+rc=0
+```
+
+#### Paso 6: `ls -l scripts/`
+
+```text
+total 52
+-rw-r--r-- 1 <usuario> <usuario>  2509 dic 10 06:23 contenedor.sh
+-rw-r--r-- 1 <usuario> <usuario> 41802 dic 10 06:23 guion.sh
+-rw-r--r-- 1 <usuario> <usuario>   853 dic 10 06:23 imagen.sh
+```
+
+#### Paso 7: el contenido
+
+```text
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+  Determinando los proyectos que se van a restaurar...
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 5,05 s).
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+    2 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:16.90
+
+real	0m26,970s
+user	0m0,044s
+sys	0m0,035s
+rc=0
+```
+
+#### Paso 8: `scripts/guion.sh claves`
+
+```text
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8q4L5NWjhrP8PJTM2jxlp5V4zOtyUQj4fJhpdrnsNeUWx0WPvJX8RV1OwaTNH3vTO9gPeOau5d+8RKOCA29rNA==
+  huella sha256 del SPKI:   3f99781e9657867186c586fa04f4edbd221ebcc14bf612f8ab2ae8282e75275a
+
+real	0m8,461s
+user	0m0,054s
+sys	0m0,039s
+rc=0
+```
+
+#### Paso 8: `scripts/guion.sh publicar v1`
+
+```text
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+Se encontró un problema al comprobar las cargas de trabajo. Para obtener más información, ejecute "dotnet workload update".
+  Determinando los proyectos que se van a restaurar...
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+  Todos los proyectos están actualizados para la restauración.
+/work/src/GuiaMovil.Content/GuiaMovil.Content.csproj : warning NU1903: El paquete "Microsoft.Extensions.Validation" 10.0.11 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.0.0.zip
+  archivos: 49 (9844798 B sin comprimir), zip: 3804910 B
+  sha256: e35a6c2259fc422a91462796f194a801343d65abe094df45b42e8c9b9692cebd
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+
+real	0m28,658s
+user	0m0,127s
+sys	0m0,069s
+rc=0
+```
+
+#### Paso 8: `scripts/guion.sh firmar`
+
+```text
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-10 09:25Z · expires 2027-01-09 09:25Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+
+real	0m12,556s
+user	0m0,056s
+sys	0m0,028s
+rc=0
+```
+
+#### Paso 8: `scripts/guion.sh verificar`
+
+```text
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-09, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+real	0m40,272s
+user	0m0,055s
+sys	0m0,036s
+rc=0
+```

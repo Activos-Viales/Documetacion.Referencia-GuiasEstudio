@@ -61,9 +61,9 @@ public partial class HojaTests
         Assert.That(hallazgos, Is.Empty, "ni <style> ni style= en un componente");
     }
 
-    // Las hojas que no son de la pantalla: los dos archivos de tokens, donde viven los colores, y la hoja
-    // aislada del modal de reconexión, que viene así de la plantilla de .NET y no se toca.
-    private static readonly string[] HojasConColores = ["tokens.css", "marca.css", "ReconnectModal.razor.css"];
+    // Las hojas que no son de la pantalla: los dos archivos de tokens, donde viven los colores. La hoja aislada del
+    // aviso de reconexión (AvisoDeReconexion.razor.css) no está en la lista: usa var(--…), como panel.css.
+    private static readonly string[] HojasConColores = ["tokens.css", "marca.css"];
 
     private static IEnumerable<(string Ruta, string[] Lineas)> HojasDelPanel() =>
         Fuentes.Archivos("*.css").Where(a => !HojasConColores.Contains(Path.GetFileName(a.Ruta)));

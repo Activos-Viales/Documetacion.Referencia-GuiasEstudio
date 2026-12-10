@@ -7,6 +7,8 @@ import fs from 'node:fs';
 const OUT = process.env.OUT;
 const DOTNET = process.env.DOTNET;
 const CAP = `${OUT}/capturas`;
+// EJ-N4.19 se recorre siempre; EJ-N4.4, si EJEMPLOS lo nombra (por omisión, los dos; EJEMPLOS=n4.19, sólo el cascarón).
+const EJEMPLOS = (process.env.EJEMPLOS ?? 'n4.19 n4.4').split(/[ ,]+/);
 const t0 = Date.now();
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStart(6)} s]`, ...a);
@@ -121,7 +123,7 @@ await esperarArriba('http://127.0.0.1:5081/');
   let e = await page.evaluate(estadoDelCascaron); log(json(e));
   comprobar(e.activo.length === 1 && e.activo[0].startsWith('Tramos'), 'un solo ítem activo, «Tramos»');
   comprobar(e.lateral.x === 0 && e.lateral.visibility === 'visible' && e.botonDelCajon === 'none', 'a 1280 px el menú lateral está anclado y el botón del cajón no se ve');
-  await page.screenshot({ path: `${CAP}/n4.19-1-tramos-12-1280.png` });
+  await page.screenshot({ path: `${CAP}/n4.19-8-tramos-12-1280.png` });
 
   log('--- 2. El menú horizontal con el teclado: Tab hasta «Secciones»');
   await circuitoAbierto(page, () => page.goto('http://127.0.0.1:5081/tramos'));
@@ -217,6 +219,7 @@ await esperarArriba('http://127.0.0.1:5081/');
     if (ancho === 1025) comprobar(e.secciones.barra === 'flex', '1025 px: el menú horizontal se ve');
     if (ancho === 1024) comprobar(e.secciones.barra === 'none', '1024 px: el menú horizontal se oculta');
     if (ancho === 992) comprobar(e.lateral.x === 0 && e.lateral.visibility === 'visible' && e.botonDelCajon === 'none', '992 px: el menú lateral sigue anclado');
+    if (ancho === 992) await page.screenshot({ path: `${CAP}/n4.19-9-992-anclado.png` });
     if (ancho === 991) comprobar(e.lateral.visibility === 'hidden' && e.lateral.x < 0 && e.botonDelCajon !== 'none', '991 px: el menú lateral es un cajón cerrado y aparece su botón');
   }
   await page.screenshot({ path: `${CAP}/n4.19-5-991-cajon-cerrado.png` });
@@ -247,6 +250,44 @@ await esperarArriba('http://127.0.0.1:5081/');
   comprobar(anillo2[':focus-visible'] && anillo2['outline-style'] === 'solid', 'el enlace del menú lateral muestra el foco');
   await page.screenshot({ path: `${CAP}/n4.19-7-foco-en-el-menu-lateral.png`, clip: { x: 0, y: 0, width: 640, height: 400 } });
 
+  log('--- 9. El aviso de reconexión: el servidor se congela (SIGSTOP) y vuelve (SIGCONT)');
+  const aviso = () => page.evaluate(() => {
+    const a = document.getElementById('components-reconnect-modal');
+    const cs = getComputedStyle(a); const raiz = getComputedStyle(document.documentElement);
+    const vis = [...a.querySelectorAll('[data-visible-en]')].filter(x => getComputedStyle(x).display !== 'none')
+      .map(x => x.textContent.trim().replace(/\s+/g, ' '));
+    return { avisos: document.querySelectorAll('#components-reconnect-modal').length, clase: a.className.split(' ')[0],
+      role: a.getAttribute('role'), 'data-estado': a.dataset.estado, display: cs.display, visible: vis,
+      innerText: a.innerText.trim().replace(/\s+/g, ' '),
+      fondo: cs.backgroundColor, borde: cs.borderTopColor, texto: cs.color,
+      tokens: { '--warning-tint': raiz.getPropertyValue('--warning-tint').trim(), '--warning': raiz.getPropertyValue('--warning').trim(), '--ink': raiz.getPropertyValue('--ink').trim() } };
+  });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await circuitoAbierto(page, () => page.goto('http://127.0.0.1:5081/tramos/12'));
+  let av = await aviso(); log(json(av));
+  comprobar(av.avisos === 1 && av.clase === 'aviso-reconexion' && av.role === 'status' && av['data-estado'] === 'oculto' && av.display === 'none',
+    'con el circuito abierto, un solo elemento components-reconnect-modal: el aviso propio, oculto');
+  panel19.kill('SIGSTOP'); log('servidor congelado');
+  await esperar(page, () => document.getElementById('components-reconnect-modal').dataset.estado !== 'oculto', 90000);
+  av = await aviso(); log('aviso:', json(av));
+  comprobar(av.display === 'flex' && av.visible.length === 1, 'el aviso aparece abajo, con un solo texto, el de su estado');
+  log('árbol de accesibilidad del aviso:\n' + await page.locator('#components-reconnect-modal').ariaSnapshot());
+  await page.screenshot({ path: `${CAP}/n4.19-10-aviso-reconectando.png` });
+  try {
+    await esperar(page, () => document.getElementById('components-reconnect-modal').dataset.estado === 'reintentando', 60000);
+    await dormir(300);
+    av = await aviso(); log('aviso:', json({ 'data-estado': av['data-estado'], visible: av.visible, innerText: av.innerText }));
+    comprobar(/ en \d+ segundos\./.test(av.innerText), 'lo que se ve del contador conserva los espacios («en N segundos»)');
+    await page.screenshot({ path: `${CAP}/n4.19-11-aviso-reintentando.png`, clip: { x: 0, y: 680, width: 1280, height: 120 } });
+  } catch (err) { log('el estado «reintentando» no llegó:', err.message.split('\n')[0]); fallas++; }
+  panel19.kill('SIGCONT'); log('servidor reanudado');
+  await esperar(page, () => document.getElementById('components-reconnect-modal').dataset.estado === 'oculto', 90000);
+  await dormir(800);
+  av = await aviso(); log('aviso:', json({ 'data-estado': av['data-estado'], display: av.display }));
+  await page.click(B); await dormir(500);
+  e = await page.evaluate(estadoDelCascaron); log('clic en «Secciones» después de volver:', json(e.secciones));
+  comprobar(av.display === 'none' && e.secciones['aria-expanded'] === 'true', 'al volver al mismo circuito el aviso se oculta y el menú sigue respondiendo');
+
   await ctx.close();
 }
 await terminar(panel19);
@@ -254,6 +295,7 @@ await terminar(panel19);
 // ======================================================================================
 // EJ-N4.4 · El aviso de reconexión (U-N4.1)
 // ======================================================================================
+if (EJEMPLOS.includes('n4.4')) {
 log('==== EJ-N4.4: el aviso de reconexión, en http://127.0.0.1:5084 ====');
 const DIR44 = `${OUT}/pub/ej-n4.4`;
 let panel44 = arrancar('ej-n4.4-panel', DIR44, 'http://127.0.0.1:5084');
@@ -328,6 +370,7 @@ await esperarArriba('http://127.0.0.1:5084/');
   await ctx.close();
 }
 await terminar(panel44);
+}
 await browser.close();
 log(`fallas: ${fallas}`);
 process.exit(fallas === 0 ? 0 : 1);
