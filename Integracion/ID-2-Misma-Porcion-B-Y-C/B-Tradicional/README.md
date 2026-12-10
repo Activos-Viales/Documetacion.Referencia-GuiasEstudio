@@ -57,7 +57,7 @@ El código se lee en el estado que guarda cada etiqueta, no en la rama: la carpe
 | `id1-i2` | `09991a8` | E1: el tramo con su superficie, de la entidad al panel, con la API probada antes que la pantalla | EJ-N4.20, por su ruta (la solución lista sus siete proyectos y sus cinco de pruebas, y no copia ninguno) | `SALIDA-I2.md`; la `SALIDA.md` de esa etiqueta es la de I1 |
 | `id1-i3` | `f8b1f82` | E2: el bacheo sobre el tramo, de punta a punta (dominio, API, panel y pruebas) | Ver «I3 · La porción B: el bacheo sobre el tramo» en el `README.md` de ID-1 | `SALIDA-I3.md` |
 | `id1-i4` | `987e043` | Los niveles de la matriz se aplican en el servidor, y el autor del cambio sale de la identidad | Ver «I4 · La porción C: los niveles en el servidor y el autor sin suplantación» | `SALIDA-I4.md` |
-| `id1-i5` | `1ccaf82` | El cierre del compromiso: el sistema se levanta desde cero, y toda operación exige sesión | Ver «I5 · El cierre del compromiso: desde cero» | `SALIDA-I5.md` |
+| `id1-i5` | `bb0be81` | El cierre del compromiso: el sistema se levanta desde cero, y toda operación exige sesión | Ver «I5 · El cierre del compromiso: desde cero» | `SALIDA-I5.md` |
 
 La comparación con C usa sólo E1, es decir, `id1-i1` e `id1-i2`. Las tres etiquetas siguientes sirven para seguir B más allá: E2 en B es `id1-i3`, y en C es `id2c-i3`.
 
