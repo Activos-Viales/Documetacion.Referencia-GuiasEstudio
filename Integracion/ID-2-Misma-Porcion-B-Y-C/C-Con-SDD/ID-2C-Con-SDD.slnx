@@ -1,7 +1,8 @@
 <Solution>
-  <!-- La solución de ID-2C (PLAN §5.5: una por aplicación). En id2c-i1 es el estado de EJ-N8.5: el esqueleto EJ-N1.11
-       con .specify/ y la constitución, copiado y declarado. Los proyectos conservan sus nombres EJ-N1.11.* y
-       EJ-N1.11-Esqueleto.slnx queda, porque la spec 001 de EJ-N8.9 (id2c-i2) los nombra en su plan. -->
+  <!-- La solución de ID-2C (PLAN §5.5: una por aplicación). id2c-i1 fue el estado de EJ-N8.5 (el esqueleto EJ-N1.11
+       con .specify/ y la constitución); id2c-i2 es el estado de EJ-N8.9 (la spec 001, el alta del tramo, convergida),
+       copiado y declarado. Los proyectos conservan sus nombres EJ-N1.11.* y EJ-N1.11-Esqueleto.slnx queda, porque la
+       spec 001 los nombra en su plan. -->
   <Folder Name="/src/">
     <Project Path="src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" />
     <Project Path="src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" />
@@ -21,5 +22,17 @@
     <File Path=".specify/memory/constitution.md" />
     <File Path=".specify/init-options.json" />
     <File Path=".specify/integration.json" />
+  </Folder>
+  <!-- Las specs, una carpeta por funcionalidad. -->
+  <Folder Name="/specs/001-alta-tramo/">
+    <File Path="specs/001-alta-tramo/spec.md" />
+    <File Path="specs/001-alta-tramo/plan.md" />
+    <File Path="specs/001-alta-tramo/research.md" />
+    <File Path="specs/001-alta-tramo/data-model.md" />
+    <File Path="specs/001-alta-tramo/quickstart.md" />
+    <File Path="specs/001-alta-tramo/tasks.md" />
+    <File Path="specs/001-alta-tramo/contracts/openapi.yaml" />
+    <File Path="specs/001-alta-tramo/checklists/requirements.md" />
+    <File Path="specs/001-alta-tramo/checklists/api.md" />
   </Folder>
 </Solution>

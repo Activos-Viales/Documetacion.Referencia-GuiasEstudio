@@ -6,6 +6,13 @@
     <ProjectReference Include="..\EJ-N1.11.Tramos.Contracts\EJ-N1.11.Tramos.Contracts.csproj" />
   </ItemGroup>
 
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Tramos.WebAPI</RootNamespace>
