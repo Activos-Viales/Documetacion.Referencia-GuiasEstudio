@@ -11,8 +11,8 @@ namespace Tramos.WebAPI.Tests.Api;
 /// operaciones que la API de ID-1 publica sobre el tramo y el bacheo. Cada fila se pide tres veces: con la cuenta de
 /// nivel 1 (consulta), con la de nivel 2 (carga) y sin sesión. Lee: 200, 200, 401. Escribe: 403, 2xx, 401.
 /// La de EJ-N3.15 (MatrizNivelPorOperacionTests) prueba el alta y la consulta del tramo; ésta suma la modificación
-/// del tramo, el bacheo entero, la baja y la trazabilidad. Las filas de zonas y rutas no están: la API no publica
-/// todavía su consulta (HC-1, A CONSTRUIR).
+/// del tramo, el bacheo entero, la baja y la trazabilidad. Desde I5, también la consulta de zonas y rutas (HC-1); su
+/// alta, cambio y baja («No existe (405)») están en ZonasYRutasDelCompromisoTests.
 /// </summary>
 [Category("Base")]
 public class MatrizDelCompromisoTests : ApiConBase
@@ -34,6 +34,11 @@ public class MatrizDelCompromisoTests : ApiConBase
     public static IEnumerable<TestCaseData> Filas()
     {
         // operación, método, ruta (con {t} y {b}), cuerpo, nivel 1, nivel 2, sin sesión
+        yield return F("Consultar las zonas", "GET", "/api/zonas", null, 200, 200, 401);              // desde I5 (HC-1)
+        yield return F("Consultar una zona", "GET", "/api/zonas/1", null, 200, 200, 401);
+        yield return F("Consultar las rutas de una zona", "GET", "/api/zonas/1/rutas", null, 200, 200, 401);
+        yield return F("Consultar las rutas", "GET", "/api/rutas", null, 200, 200, 401);
+        yield return F("Consultar una ruta", "GET", "/api/rutas/RN9999", null, 200, 200, 401);
         yield return F("Consultar un tramo", "GET", "/api/tramos/{t}", null, 200, 200, 401);
         yield return F("Consultar los tramos de una ruta", "GET", "/api/tramos?ruta=RN9999", null, 200, 200, 401);
         yield return F("Dar de alta un tramo", "POST", "/api/tramos",

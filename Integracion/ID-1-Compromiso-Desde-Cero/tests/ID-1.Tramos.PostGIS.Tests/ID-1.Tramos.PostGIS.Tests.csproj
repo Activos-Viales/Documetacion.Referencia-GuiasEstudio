@@ -8,6 +8,8 @@
     (RN99990020 y RN99990030); éstas usan la ruta RH0001, que el conjunto de ejemplo deja sin tramos.
     La cuenta de la app no borra: lo que escriben queda en la base, y cada corrida empieza con el volumen vacío.
     Categoría «CuentaDeLaApp»; variable propia, ConnectionStrings__TramosCuentaDeLaApp. Sin ella, quedan ignoradas.
+    Desde I5, categoría «DesdeCero» (SistemaDesdeCeroTests, HC-9): la base recién creada, con sus migraciones y su
+    semilla, y el recorrido por la API del sistema con la cuenta de prueba «carga» (Sistema__Api, Sistema__ClaveDeCarga).
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

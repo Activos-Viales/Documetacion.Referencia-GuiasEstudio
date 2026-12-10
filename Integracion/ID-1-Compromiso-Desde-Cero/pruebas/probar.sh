@@ -1,6 +1,7 @@
 #!/bin/bash
-# probar.sh · las pruebas del sistema levantado en I4: la porción A (el tramo con su superficie, HC-1 a HC-4), la
+# probar.sh · las pruebas del sistema levantado en I5: la porción A (el tramo con su superficie, HC-1 a HC-4), la
 # porción B (el bacheo sobre el tramo, HC-5 y HC-6) y, desde I4, la porción C (los niveles y el autor, HC-7 y HC-8).
+# Desde I5, la sección 1 consulta zonas y rutas por la API (HC-1), que antes sólo se miraban en la base.
 # Desde I4 la API y el panel piden sesión: las secciones 1 a 9 son las de I3 y corren con la sesión de la cuenta de
 # carga (nivel 2); la 10 prueba la porción C. Las cuentas de prueba las crea pruebas/cuentas-de-prueba.yaml.
 # Uso (desde esta carpeta, con el sistema recién levantado, desde cero):
@@ -60,10 +61,20 @@ echo; echo "=== 1. HC-1 · zonas y rutas"
 db 'select "Codigo" from "Rutas" where "ZonaId" = 1 order by 1'
 mirar "las rutas de la zona 1 son RN9998 y RN9999, sin RH0001 (en la base)" \
   test "$(tr '\n' ' ' < /tmp/respuesta.txt)" = "RN9998 RN9999 "
-pedir "$API/api/rutas"
-mirar "la API no publica la consulta de rutas en este incremento (404)" es 404
-pedir -X POST "$API/api/zonas" -H "$JSON" -d '{"id":3,"nombre":"Zona Oeste"}'
-mirar "la API no publica el alta de una zona (404)" es 404
+# Desde I5, la API publica la consulta de zonas y rutas, con sesión (antes daba 404).
+pedir_como /tmp/sesion-consulta.txt "$API/api/zonas/1/rutas"
+mirar "por la API, con la sesión de consulta, las rutas de la zona 1 son RN9998 y RN9999 (200)" \
+  bash -c "grep -q 'HTTP 200' /tmp/respuesta.txt && grep -q '\"codigo\":\"RN9998\"' /tmp/respuesta.txt && grep -q '\"codigo\":\"RN9999\"' /tmp/respuesta.txt"
+mirar "y RH0001 no está" no_tiene 'RH0001'
+pedir_como /tmp/sesion-consulta.txt "$API/api/zonas"
+mirar "las zonas, con su número y su nombre (200)" \
+  grep -qF '[{"numero":1,"nombre":"Zona Norte"},{"numero":2,"nombre":"Zona Sur"}]' /tmp/respuesta.txt
+pedir_como /dev/null "$API/api/zonas"
+mirar "sin sesión, la consulta de zonas pide identificarse (401)" es 401
+pedir -X POST "$API/api/zonas" -H "$JSON" -d '{"numero":3,"nombre":"Zona Oeste"}'
+mirar "el alta de una zona no existe: 405, también para la cuenta de carga" es 405
+pedir -X DELETE "$API/api/rutas/RH0001"
+mirar "la baja de una ruta no existe: 405" es 405
 db 'select count(*) from "Zonas"'
 mirar "siguen siendo 2 zonas" test "$(cat /tmp/respuesta.txt)" = 2
 

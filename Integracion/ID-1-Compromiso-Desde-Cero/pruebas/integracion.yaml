@@ -17,6 +17,10 @@ services:
       ConnectionStrings__TramosPruebas: Host=db;Port=5432;Database=tramos_pruebas;Username=postgres;Password=${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
       # Desde I4 (EJ-N5.8): las escrituras con la cuenta de la aplicación, contra la base del sistema, «tramos».
       ConnectionStrings__TramosCuentaDeLaApp: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      # Desde I5 (HC-9): la API del sistema, por el nombre del servicio, y la clave de la cuenta de prueba «carga». Sin
+      # la clave, el recorrido por la API queda ignorado.
+      Sistema__Api: http://api:8080/
+      Sistema__ClaveDeCarga: ${CUENTAS_DE_PRUEBA_CLAVE:-}
     volumes:
       - ../..:/repo:ro                      # la raíz del repositorio, de sólo lectura
     working_dir: /repo

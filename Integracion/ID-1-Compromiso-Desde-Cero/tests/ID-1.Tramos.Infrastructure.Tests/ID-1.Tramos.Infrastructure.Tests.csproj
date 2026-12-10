@@ -23,8 +23,11 @@
          antes de la porción C, y la base ya no deja escribir sin autor) y las que cuentan dos migraciones (Migracion/).
          Las reemplaza, sin base, MigracionesDeI4Tests (propia). La escritura contra la base, con autor y con la cuenta
          de la aplicación, es de ID-1.Tramos.PostGIS.Tests (EJ-N5.8). -->
+    <!-- Desde I5 sale también ModeloSinBaseTests: describe el modelo de EJ-N4.20, de cuatro entidades y una clave
+         foránea por entidad, y el de ID-1 suma el catálogo v1 (tres tablas y dos claves foráneas más). Lo reemplaza
+         ModeloDeI5Tests (propia), que mira el modelo con el catálogo. -->
     <Compile Include="$(A)**/*.cs"
-             Exclude="$(A)bin/**;$(A)obj/**;$(A)ConBase/**;$(A)Migracion/**;$(A)Seguimiento/SeguimientoConBaseTests.cs"
+             Exclude="$(A)bin/**;$(A)obj/**;$(A)ConBase/**;$(A)Migracion/**;$(A)Seguimiento/SeguimientoConBaseTests.cs;$(A)ModeloSinBaseTests.cs"
              Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 

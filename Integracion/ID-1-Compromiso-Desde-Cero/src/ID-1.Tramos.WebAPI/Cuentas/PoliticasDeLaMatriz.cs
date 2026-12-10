@@ -16,7 +16,8 @@ namespace Tramos.WebAPI.Cuentas;
 /// </summary>
 public sealed class PoliticasDeLaMatriz : IActionModelConvention
 {
-    private static readonly string[] Controladores = ["Tramos", "Bacheos", "Trazabilidad"];
+    // Desde I5, también «Zonas» (HC-1): zonas y rutas sólo se leen, así que todas sus acciones piden «Lectura».
+    private static readonly string[] Controladores = ["Tramos", "Bacheos", "Trazabilidad", "Zonas"];
 
     public void Apply(ActionModel accion)
     {

@@ -63,6 +63,8 @@ namespace Tramos.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Estado");
+
                     b.HasIndex("TramoId");
 
                     b.ToTable("Bacheos");
@@ -140,6 +142,8 @@ namespace Tramos.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("RutaCodigo");
 
+                    b.HasIndex("Superficie");
+
                     b.ToTable("Tramos", t =>
                         {
                             t.HasCheckConstraint("CK_Tramos_Superficie", "\"Superficie\" IN (1, 2)");
@@ -164,8 +168,137 @@ namespace Tramos.Infrastructure.Persistence.Migrations
                     b.ToTable("Zonas");
                 });
 
+            modelBuilder.Entity("Tramos.Infrastructure.Persistence.Catalogos.TipoDeActivo", b =>
+                {
+                    b.Property<int>("Codigo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Naturaleza")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Codigo");
+
+                    b.ToTable("TiposDeActivo", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Codigo = 1,
+                            Naturaleza = "Puntual",
+                            Nombre = "Bacheo o daño de pavimento"
+                        },
+                        new
+                        {
+                            Codigo = 2,
+                            Naturaleza = "Lineal",
+                            Nombre = "Señal horizontal"
+                        },
+                        new
+                        {
+                            Codigo = 3,
+                            Naturaleza = "Puntual",
+                            Nombre = "Señal vertical"
+                        },
+                        new
+                        {
+                            Codigo = 4,
+                            Naturaleza = "Lineal",
+                            Nombre = "Banquina"
+                        },
+                        new
+                        {
+                            Codigo = 5,
+                            Nombre = "Alcantarilla"
+                        },
+                        new
+                        {
+                            Codigo = 6,
+                            Nombre = "Defensa"
+                        });
+                });
+
+            modelBuilder.Entity("Tramos.Infrastructure.Persistence.Catalogos.ValorDeEstadoDeBacheo", b =>
+                {
+                    b.Property<int>("Codigo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.HasKey("Codigo");
+
+                    b.ToTable("EstadosDeBacheo", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Codigo = 1,
+                            Descripcion = "Registrado, sin reparar",
+                            Nombre = "Detectado"
+                        },
+                        new
+                        {
+                            Codigo = 2,
+                            Descripcion = "Registrado como reparado",
+                            Nombre = "Reparado"
+                        });
+                });
+
+            modelBuilder.Entity("Tramos.Infrastructure.Persistence.Catalogos.ValorDeSuperficie", b =>
+                {
+                    b.Property<int>("Codigo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.HasKey("Codigo");
+
+                    b.ToTable("Superficies", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Codigo = 1,
+                            Descripcion = "Tramo con calzada pavimentada",
+                            Nombre = "Pavimentada"
+                        },
+                        new
+                        {
+                            Codigo = 2,
+                            Descripcion = "Tramo sin pavimentar",
+                            Nombre = "NoPavimentada"
+                        });
+                });
+
             modelBuilder.Entity("Tramos.Domain.Bacheo", b =>
                 {
+                    b.HasOne("Tramos.Infrastructure.Persistence.Catalogos.ValorDeEstadoDeBacheo", null)
+                        .WithMany()
+                        .HasForeignKey("Estado")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Tramos.Domain.Tramo", "Tramo")
                         .WithMany()
                         .HasForeignKey("TramoId")
@@ -190,6 +323,12 @@ namespace Tramos.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("RutaCodigo")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Tramos.Infrastructure.Persistence.Catalogos.ValorDeSuperficie", null)
+                        .WithMany()
+                        .HasForeignKey("Superficie")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

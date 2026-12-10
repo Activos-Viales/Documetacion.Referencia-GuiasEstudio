@@ -2,6 +2,7 @@
 
   <!--
     Las pruebas de la API de ID-1 en I3, dentro del proceso (WebApplicationFactory) y contra PostgreSQL: categoría «Base».
+    Desde I5, también las de zonas y rutas (HC-1), la de «sin sesión, 401 en toda operación» (HC-7) y las de EJ-N5.9.
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -33,6 +34,11 @@
     <Compile Include="$(C)AutorDeLaSesionTests.cs;$(C)SeguroPorDefectoTests.cs;$(C)DocumentoDeLaSesionTests.cs;$(C)SuperficieTests.cs"
              Link="EJ-N3.15/%(Filename)%(Extension)" />
     <Compile Include="$(B)Api/AltaDeBacheoTests.cs" Link="EJ-N4.11/Api/AltaDeBacheoTests.cs" />
+    <!-- Desde I5 (U-N5.6), de EJ-N5.9: los casos que su matriz criterio → caso agregó a HC-2 y HC-5 (TC-203, TC-206,
+         TC-207 y TC-502), que miran todo el «entonces». Usan sólo PedirAsync y TramosConCodigoAsync de ApiConBase, que
+         la de ID-1 también tiene: corren contra la API de ID-1, con la sesión de la cuenta de carga. -->
+    <Compile Include="$(EJ59)tests/EJ-N5.9.Aceptacion.Tests/AltaDeTramoCriteriosTests.cs;$(EJ59)tests/EJ-N5.9.Aceptacion.Tests/AltaDeBacheoCriteriosTests.cs"
+             Link="EJ-N5.9/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->

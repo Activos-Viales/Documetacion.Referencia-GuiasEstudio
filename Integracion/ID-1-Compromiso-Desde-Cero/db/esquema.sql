@@ -248,3 +248,116 @@ BEGIN
 END $EF$;
 COMMIT;
 
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    CREATE TABLE "EstadosDeBacheo" (
+        "Codigo" integer NOT NULL,
+        "Nombre" character varying(40) NOT NULL,
+        "Descripcion" character varying(100) NOT NULL,
+        CONSTRAINT "PK_EstadosDeBacheo" PRIMARY KEY ("Codigo")
+    );
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    CREATE TABLE "Superficies" (
+        "Codigo" integer NOT NULL,
+        "Nombre" character varying(40) NOT NULL,
+        "Descripcion" character varying(100) NOT NULL,
+        CONSTRAINT "PK_Superficies" PRIMARY KEY ("Codigo")
+    );
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    CREATE TABLE "TiposDeActivo" (
+        "Codigo" integer NOT NULL,
+        "Nombre" character varying(60) NOT NULL,
+        "Naturaleza" character varying(10),
+        CONSTRAINT "PK_TiposDeActivo" PRIMARY KEY ("Codigo")
+    );
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    INSERT INTO "EstadosDeBacheo" ("Codigo", "Descripcion", "Nombre")
+    VALUES (1, 'Registrado, sin reparar', 'Detectado');
+    INSERT INTO "EstadosDeBacheo" ("Codigo", "Descripcion", "Nombre")
+    VALUES (2, 'Registrado como reparado', 'Reparado');
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    INSERT INTO "Superficies" ("Codigo", "Descripcion", "Nombre")
+    VALUES (1, 'Tramo con calzada pavimentada', 'Pavimentada');
+    INSERT INTO "Superficies" ("Codigo", "Descripcion", "Nombre")
+    VALUES (2, 'Tramo sin pavimentar', 'NoPavimentada');
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (1, 'Puntual', 'Bacheo o daño de pavimento');
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (2, 'Lineal', 'Señal horizontal');
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (3, 'Puntual', 'Señal vertical');
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (4, 'Lineal', 'Banquina');
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (5, NULL, 'Alcantarilla');
+    INSERT INTO "TiposDeActivo" ("Codigo", "Naturaleza", "Nombre")
+    VALUES (6, NULL, 'Defensa');
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    CREATE INDEX "IX_Tramos_Superficie" ON "Tramos" ("Superficie");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    CREATE INDEX "IX_Bacheos_Estado" ON "Bacheos" ("Estado");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    ALTER TABLE "Bacheos" ADD CONSTRAINT "FK_Bacheos_EstadosDeBacheo_Estado" FOREIGN KEY ("Estado") REFERENCES "EstadosDeBacheo" ("Codigo") ON DELETE RESTRICT;
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    ALTER TABLE "Tramos" ADD CONSTRAINT "FK_Tramos_Superficies_Superficie" FOREIGN KEY ("Superficie") REFERENCES "Superficies" ("Codigo") ON DELETE RESTRICT;
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209233015_CatalogoV1') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261209233015_CatalogoV1', '10.0.12');
+    END IF;
+END $EF$;
+COMMIT;
+

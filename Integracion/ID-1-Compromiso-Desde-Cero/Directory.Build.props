@@ -16,5 +16,10 @@
          (EJ-N3.9 → EJ-N3.11 → EJ-N3.15, el último paso de esa cadena), y el panel con sesión de EJ-N4.12. -->
     <EJ315>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/</EJ315>
     <EJ412>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/</EJ412>
+    <!-- Desde I5, el cierre desde cero: las tablas del catálogo v1 con sus filas (HasData), de EJ-N2.I (que las trae
+         de EJ-N2.9), para que la semilla del catálogo viaje con las migraciones. -->
+    <EJ2I>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/</EJ2I>
+    <!-- Desde I5, la aceptación del compromiso (U-N5.6): los casos de EJ-N5.9 y su herramienta del informe. -->
+    <EJ59>$(RaizDelRepo)Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/</EJ59>
   </PropertyGroup>
 </Project>

@@ -25,6 +25,8 @@
 !Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/
 !Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/
 !Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.WebAPI/
+# Desde I5, de EJ-N2.I: las tablas del catálogo v1 con sus filas (sólo esa carpeta de su Infrastructure).
+!Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/src/EJ-N2.I.Tramos.Infrastructure/Persistence/Catalogos/
 # Lo compilado en la máquina de quien construye no entra: se compila adentro.
 **/bin/
 **/obj/

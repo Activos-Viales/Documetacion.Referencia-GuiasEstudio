@@ -43,6 +43,7 @@ public static class DependencyInjection
         services.AddScoped<IBacheoRepository, BacheoRepository>();
         services.AddScoped<IConsultaDeBacheos, ConsultaDeBacheos>();
         services.AddScoped<IConsultaDeTrazabilidad, ConsultaDeTrazabilidad>();   // propio de ID-1 (HC-8)
+        services.AddScoped<IConsultaDeZonas, ConsultaDeZonas>();                 // propio de ID-1 (I5, HC-1)
         return services;
     }
 

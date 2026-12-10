@@ -1,0 +1,39 @@
+# Los criterios de aceptación del compromiso, HC-1 a HC-9, tal como los da el caso de estudio (sección 3.2), en su
+# orden; sin el formato de Markdown. El número del criterio es su lugar en la historia: HC-9.2 es el segundo «dado,
+# cuando, entonces» de HC-9. El criterio pertenece al requisito: este archivo no se toca para que una prueba pase.
+# Se suma un requisito no funcional que ninguna historia nombra y el Plan pide como métrica: RNF-M, la dirección de
+# las dependencias entre capas, con su prueba (la prueba de arquitectura).
+#
+# historia | criterio | dado, cuando, entonces
+HC-1 | HC-1.1 | Dado el conjunto de ejemplo, cuando pido las rutas de la zona 1, entonces veo RN9999 y RN9998, y no veo RH0001.
+HC-1 | HC-1.2 | Dado cualquier usuario, de consulta o de carga, cuando intenta crear, cambiar o borrar una zona o una ruta, entonces el sistema lo rechaza porque esa operación no existe: en esta versión, zonas y rutas son de sólo lectura para todos y la API no publica su alta, su cambio ni su baja (matriz).
+HC-2 | HC-2.1 | Dado que la ruta RN9999 existe y el código RN99990040 no está usado, cuando doy de alta ese tramo, pavimentado, de 20 a 31,5 km, entonces queda registrado y puedo consultarlo.
+HC-2 | HC-2.2 | Dado que RN99990040 ya existe, cuando intento darlo de alta otra vez, entonces el sistema lo rechaza y dice que el código ya existe.
+HC-2 | HC-2.3 | Dado un código que no respeta el formato, como RX12, cuando intento el alta, entonces el sistema lo rechaza y dice cuál es el formato esperado.
+HC-2 | HC-2.4 | Dada una progresiva de destino igual o menor que la de origen, cuando intento el alta, entonces el sistema la rechaza.
+HC-2 | HC-2.5 | Dado un pedido al que le falta un dato, o con una superficie que no está en el catálogo, cuando intento el alta, entonces el sistema lo rechaza sin guardar nada.
+HC-2 | HC-2.6 | Dado un código cuya ruta no existe, como RN12340010, cuando intento el alta, entonces el sistema lo rechaza como una regla más del alta, igual que el código repetido.
+HC-3 | HC-3.1 | Dado el tramo RN99990020, cuando lo pido, entonces veo su identificador, su código, su superficie como palabra del catálogo y sus dos progresivas, y nada más.
+HC-3 | HC-3.2 | Dado un identificador que no existe, cuando lo pido, entonces el sistema responde que no lo encontró.
+HC-3 | HC-3.3 | Dada la ruta RN9999, cuando pido sus tramos, entonces veo RN99990020 y RN99990030.
+HC-4 | HC-4.1 | Dado el tramo RN99990030, cuando cambio su superficie a pavimentada, entonces la consulta muestra la superficie nueva.
+HC-4 | HC-4.2 | Dado un cambio que rompe una regla del diccionario, como un destino menor que el origen, cuando lo guardo, entonces el sistema lo rechaza y el tramo queda como estaba.
+HC-5 | HC-5.1 | Dado el tramo RN99990020, de 0 a 12,5 km, cuando doy de alta un bacheo en el km 3,25 con 1,80 m², entonces queda registrado como detectado y colgado de ese tramo.
+HC-5 | HC-5.2 | Dada una progresiva fuera del tramo, como el km 13, cuando intento el alta, entonces el sistema la rechaza y dice entre qué progresivas tiene que estar.
+HC-5 | HC-5.3 | Dada un área de cero o negativa, cuando intento el alta, entonces el sistema la rechaza.
+HC-5 | HC-5.4 | Dado un tramo que no existe, cuando intento el alta, entonces el sistema la rechaza.
+HC-6 | HC-6.1 | Dado el bacheo del conjunto de ejemplo, cuando corrijo su área a 2,10 m², entonces la consulta muestra el área nueva.
+HC-6 | HC-6.2 | Dado un bacheo detectado, cuando lo marco reparado, entonces su estado pasa a reparado.
+HC-6 | HC-6.3 | Dado un bacheo ya reparado, cuando intento marcarlo reparado otra vez, entonces el sistema lo rechaza.
+HC-7 | HC-7.1 | Dado un usuario de nivel 1, cuando consulta un tramo, entonces lo ve.
+HC-7 | HC-7.2 | Dado un usuario de nivel 1, cuando intenta dar de alta un tramo o un bacheo por la API, entonces el sistema responde que no tiene permiso.
+HC-7 | HC-7.3 | Dado un usuario de nivel 1 en el panel, cuando intenta la misma operación, entonces recibe la misma negativa, porque el panel pasa por la API.
+HC-7 | HC-7.4 | Dado alguien que no se identificó, cuando intenta cualquier operación, entonces el sistema le pide que se identifique.
+HC-8 | HC-8.1 | Dado un usuario de carga identificado, cuando da de alta un tramo, entonces el tramo guarda su nombre de cuenta como autor del alta y la fecha del servidor.
+HC-8 | HC-8.2 | Dado un pedido de alta que trae en el cuerpo otro autor, cuando se guarda, entonces el autor que queda es el de la identidad, no el del cuerpo.
+HC-8 | HC-8.3 | Dado un tramo modificado, cuando lo consulto con sesión, entonces veo la fecha y el autor de la última modificación; los valores anteriores no se guardan.
+HC-8 | HC-8.4 | Dado un usuario de carga identificado, cuando da de alta o modifica un bacheo, entonces el bacheo guarda su nombre de cuenta y la fecha del servidor, como el tramo, y un autor que venga en el cuerpo no cuenta.
+HC-9 | HC-9.1 | Dado un clon limpio del repositorio y una computadora con contenedores y sin datos previos, cuando sigo los pasos del README, entonces la base se crea, se migra y se siembra con el conjunto de ejemplo, sin pasos a mano.
+HC-9 | HC-9.2 | Dado el sistema recién levantado, cuando consulto las rutas de la zona 1, doy de alta un tramo con su superficie, lo modifico y lo consulto, entonces todo funciona como en HC-1 a HC-4.
+HC-9 | HC-9.3 | Dado el sistema recién levantado, cuando corro las pruebas de integración, entonces cada escritura (alta y modificación de un tramo y de un bacheo) se prueba contra PostgreSQL con PostGIS real, no contra una base simulada.
+RNF-M | RNF-M.1 | Dada la solución, cuando alguien agrega una referencia prohibida entre capas (el dominio a otra capa, Application a Infrastructure, el panel a algo que no sea Contracts), entonces una prueba falla: la dirección de las dependencias se comprueba con pruebas en verde en cada integración.

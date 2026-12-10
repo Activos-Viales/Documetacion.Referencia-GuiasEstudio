@@ -13,11 +13,16 @@
     bacheo; las cuatro columnas del bacheo y su migración, TrazabilidadDelBacheo (generada con dotnet ef, más el
     disparador escrito a mano); la instantánea del modelo, que dotnet ef reescribe al generar; y la consulta de la
     trazabilidad.
+    Desde I5 (el cierre desde cero), de EJ-N2.I: las tres tablas del catálogo v1 y sus filas (CatalogoConfiguration y
+    ValoresDeCatalogo, que EJ-N2.I trae de EJ-N2.9). Propio de ID-1: las claves foráneas de la superficie y del estado
+    a su catálogo (ClavesDelCatalogo, las mismas líneas que la configuración del tramo y del bacheo de EJ-N2.I), la
+    migración CatalogoV1 (generada con dotnet ef, sin editar) y la consulta de zonas y rutas (HC-1).
   -->
   <PropertyGroup>
     <A>$(EJ420)src/EJ-N4.20.Tramos.Infrastructure/</A>
     <B>$(EJ411)src/EJ-N4.11.Tramos.Infrastructure/</B>
     <C>$(EJ315)src/EJ-N3.15.Tramos.Infrastructure/</C>
+    <D>$(EJ2I)src/EJ-N2.I.Tramos.Infrastructure/</D>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,6 +33,8 @@
     <Compile Include="$(C)Persistence/Configurations/TramoConfiguration.cs;$(C)Persistence/Trazabilidad/ColumnasDeTrazabilidad.cs;$(C)Persistence/Trazabilidad/SinAutor.cs;$(C)Persistence/Migrations/20261209113244_Trazabilidad.cs;$(C)Persistence/Migrations/20261209113244_Trazabilidad.Designer.cs"
              Link="EJ-N3.15/%(Filename)%(Extension)" />
     <Compile Include="$(C)Persistence/Cuentas/**/*.cs" Link="EJ-N3.15/Cuentas/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(D)Persistence/Catalogos/CatalogoConfiguration.cs;$(D)Persistence/Catalogos/ValoresDeCatalogo.cs"
+             Link="EJ-N2.I/Catalogos/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

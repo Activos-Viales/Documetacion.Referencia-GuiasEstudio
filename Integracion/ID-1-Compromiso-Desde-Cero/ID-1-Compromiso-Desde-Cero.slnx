@@ -1,5 +1,5 @@
 <Solution>
-  <!-- La solución de ID-1. Desde I4 suma la porción C (EJ-N3.15 y EJ-N4.12), también por su ruta. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
+  <!-- La solución de ID-1. Desde I5 suma el catálogo v1 de EJ-N2.I y los casos de EJ-N5.9, por su ruta. Desde I4 suma la porción C (EJ-N3.15 y EJ-N4.12), también por su ruta. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
        sin copiarlos: el tramo de EJ-N4.20 y el bacheo de EJ-N4.11 (ver Directory.Build.props y cada .csproj). -->
   <Folder Name="/src/">
     <Project Path="src/ID-1.Tramos.Domain/ID-1.Tramos.Domain.csproj" />
@@ -38,5 +38,11 @@
     <File Path="db/cuentas.sql" />
     <File Path="pruebas/cuentas-de-prueba.yaml" />
     <File Path="SALIDA-I4.md" />
+    <!-- Desde I5: la aceptación del compromiso (los criterios, la matriz y el guion que arma el informe). -->
+    <File Path="aceptacion/criterios.psv" />
+    <File Path="aceptacion/matriz.psv" />
+    <File Path="pruebas/aceptacion.sh" />
+    <File Path="db/generar-esquema.sh" />
+    <File Path="SALIDA-I5.md" />
   </Folder>
 </Solution>
