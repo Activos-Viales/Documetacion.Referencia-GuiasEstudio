@@ -37,7 +37,8 @@ public class BaseDePruebas
         var propia = new NpgsqlConnectionStringBuilder(original);
         propia.Database = (string.IsNullOrWhiteSpace(propia.Database) ? "tramos_pruebas" : propia.Database) + sufijo;
 
-        var mantenimiento = new NpgsqlConnectionStringBuilder(original) { Database = "postgres", Pooling = false };
+        // DROP/CREATE DATABASE fuerzan un checkpoint: en un servidor cargado superan los 30 s por omisión de Npgsql.
+        var mantenimiento = new NpgsqlConnectionStringBuilder(original) { Database = "postgres", Pooling = false, CommandTimeout = 300 };
         await using var conexion = new NpgsqlConnection(mantenimiento.ConnectionString);
         await conexion.OpenAsync();
         await using (var borrar = new NpgsqlCommand($"DROP DATABASE IF EXISTS \"{propia.Database}\" WITH (FORCE)", conexion))
@@ -55,7 +56,8 @@ public class BaseDePruebas
             .AddInterceptors(new RegistroDeEscrituraInterceptor(reloj ?? TimeProvider.System, new UsuarioDePrueba(autor)))
             .Options);
 
-    public static Task VaciarAsync() => EjecutarAsync("TRUNCATE tramos, rutas");
+    // bacheos referencia a tramos: PostgreSQL no trunca tramos sin truncarla también (002 R-01).
+    public static Task VaciarAsync() => EjecutarAsync("TRUNCATE bacheos, tramos, rutas");
 
     public static async Task AgregarRutasAsync(params string[] codigos)
     {
@@ -68,6 +70,14 @@ public class BaseDePruebas
         await using var conexion = new NpgsqlConnection(Cadena);
         await conexion.OpenAsync();
         await using var comando = new NpgsqlCommand("SELECT count(*) FROM tramos", conexion);
+        return (long)(await comando.ExecuteScalarAsync())!;
+    }
+
+    public static async Task<long> ContarBacheosAsync()
+    {
+        await using var conexion = new NpgsqlConnection(Cadena);
+        await conexion.OpenAsync();
+        await using var comando = new NpgsqlCommand("SELECT count(*) FROM bacheos", conexion);
         return (long)(await comando.ExecuteScalarAsync())!;
     }
 

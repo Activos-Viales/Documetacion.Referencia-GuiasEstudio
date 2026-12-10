@@ -13,7 +13,7 @@ internal sealed class TramoConfiguracion : IEntityTypeConfiguration<Tramo>
             ? codigo
             : throw new InvalidOperationException($"La base tiene un código de tramo inválido: «{valor}».");
 
-    private static readonly ValueConverter<CodigoDeTramo, string> ConversorDeCodigo =
+    internal static readonly ValueConverter<CodigoDeTramo, string> ConversorDeCodigo =
         new(codigo => codigo.Valor, valor => LeerCodigo(valor));
 
     public void Configure(EntityTypeBuilder<Tramo> builder)
@@ -28,8 +28,10 @@ internal sealed class TramoConfiguracion : IEntityTypeConfiguration<Tramo>
             .HasMaxLength(10)
             .HasConversion(ConversorDeCodigo)
             .IsRequired();
-        // El código se guarda normalizado en mayúsculas: un índice común alcanza para «sin distinguir mayúsculas» (R-07).
-        builder.HasIndex(t => t.Codigo).IsUnique().HasDatabaseName("ux_tramos_codigo");
+        // El código se guarda normalizado en mayúsculas: una unicidad común alcanza para «sin distinguir mayúsculas»
+        // (R-07). Es restricción única (clave alternativa) y no índice para que fk_bacheos_tramos la referencie; el
+        // nombre es el mismo, así que el error 23505 que atrapa RepositorioDeTramos no cambia (002 R-05).
+        builder.HasAlternateKey(t => t.Codigo).HasName("ux_tramos_codigo");
 
         builder.Property(t => t.Ruta)
             .HasColumnName("ruta_codigo")

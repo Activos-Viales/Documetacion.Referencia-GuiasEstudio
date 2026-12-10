@@ -15,5 +15,6 @@ public sealed class TramosDbContext(DbContextOptions<TramosDbContext> opciones) 
 
         modelBuilder.ApplyConfiguration(new RutaConfiguracion());
         modelBuilder.ApplyConfiguration(new TramoConfiguracion());
+        modelBuilder.ApplyConfiguration(new BacheoConfiguracion());
     }
 }

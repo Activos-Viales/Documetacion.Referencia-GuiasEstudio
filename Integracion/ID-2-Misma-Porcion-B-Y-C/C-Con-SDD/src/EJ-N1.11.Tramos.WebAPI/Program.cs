@@ -15,10 +15,15 @@ builder.Services.AddScoped<IUsuarioActual, UsuarioActualDesdeHttp>();
 builder.Services.AddAutenticacionDeTramos();
 builder.Services.AddScoped<DarDeAltaTramo>();
 builder.Services.AddScoped<ConsultarTramos>();
+builder.Services.AddScoped<DarDeAltaBacheo>();
+builder.Services.AddScoped<ConsultarBacheos>();
+builder.Services.AddScoped<CorregirAreaDeBacheo>();
+builder.Services.AddScoped<MarcarBacheoReparado>();
 builder.Services.AddOpenApi(opciones =>
 {
     opciones.AddDocumentTransformer<EsquemaBearerTransformer>();
     opciones.AddSchemaTransformer<SuperficieEnumTransformer>();
+    opciones.AddSchemaTransformer<EstadoDeBacheoEnumTransformer>();
 });
 
 var app = builder.Build();
@@ -40,6 +45,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapTramos();
+app.MapBacheos();
 
 // Las capas que la WebAPI alcanza por sus referencias. Domain no está referenciado
 // directamente: llega a través de Application, porque las referencias son transitivas.

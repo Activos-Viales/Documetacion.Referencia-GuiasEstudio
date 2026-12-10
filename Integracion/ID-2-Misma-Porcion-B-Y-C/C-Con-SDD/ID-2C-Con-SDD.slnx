@@ -35,4 +35,15 @@
     <File Path="specs/001-alta-tramo/checklists/requirements.md" />
     <File Path="specs/001-alta-tramo/checklists/api.md" />
   </Folder>
+  <Folder Name="/specs/002-alta-bacheo/">
+    <File Path="specs/002-alta-bacheo/spec.md" />
+    <File Path="specs/002-alta-bacheo/plan.md" />
+    <File Path="specs/002-alta-bacheo/research.md" />
+    <File Path="specs/002-alta-bacheo/data-model.md" />
+    <File Path="specs/002-alta-bacheo/quickstart.md" />
+    <File Path="specs/002-alta-bacheo/tasks.md" />
+    <File Path="specs/002-alta-bacheo/contracts/openapi.yaml" />
+    <File Path="specs/002-alta-bacheo/checklists/requirements.md" />
+    <File Path="specs/002-alta-bacheo/checklists/api.md" />
+  </Folder>
 </Solution>

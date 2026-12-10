@@ -31,7 +31,8 @@ public class BaseDeLaApi
         var propia = new NpgsqlConnectionStringBuilder(original);
         propia.Database = (string.IsNullOrWhiteSpace(propia.Database) ? "tramos_pruebas" : propia.Database) + "_webapi";
 
-        var mantenimiento = new NpgsqlConnectionStringBuilder(original) { Database = "postgres", Pooling = false };
+        // DROP/CREATE DATABASE fuerzan un checkpoint: en un servidor cargado superan los 30 s por omisión de Npgsql.
+        var mantenimiento = new NpgsqlConnectionStringBuilder(original) { Database = "postgres", Pooling = false, CommandTimeout = 300 };
         await using (var conexion = new NpgsqlConnection(mantenimiento.ConnectionString))
         {
             await conexion.OpenAsync();
@@ -65,7 +66,32 @@ public sealed class FabricaDeLaApi : WebApplicationFactory<Program>
         return cliente;
     }
 
-    public static Task VaciarAsync() => EjecutarAsync("TRUNCATE tramos, rutas");
+    // bacheos referencia a tramos: PostgreSQL no trunca tramos sin truncarla también (002 R-01).
+    public static Task VaciarAsync() => EjecutarAsync("TRUNCATE bacheos, tramos, rutas");
+
+    /// <summary>Cambia el estado directo en la base, para preparar datos sin depender del marcado reparado.</summary>
+    public static Task CambiarEstadoDeBacheoAsync(Guid id, string estado) =>
+        EjecutarAsync("UPDATE bacheos SET estado = @estado WHERE id = @id",
+            new NpgsqlParameter("estado", estado), new NpgsqlParameter("id", id));
+
+    /// <summary>Todas las columnas de <c>bacheos</c>, leídas directo de la base (no por la API).</summary>
+    public static async Task<IReadOnlyList<FilaDeBacheo>> LeerBacheosAsync()
+    {
+        await using var conexion = new NpgsqlConnection(BaseDeLaApi.Cadena);
+        await conexion.OpenAsync();
+        await using var comando = new NpgsqlCommand(
+            "SELECT id, tramo_codigo, progresiva, area, estado, fecha_alta, autor_alta, fecha_modificacion, autor_modificacion " +
+            "FROM bacheos ORDER BY progresiva, fecha_alta", conexion);
+        await using var lector = await comando.ExecuteReaderAsync();
+        var filas = new List<FilaDeBacheo>();
+        while (await lector.ReadAsync())
+            filas.Add(new FilaDeBacheo(
+                lector.GetGuid(0), lector.GetString(1), lector.GetDecimal(2), lector.GetDecimal(3), lector.GetString(4),
+                lector.GetFieldValue<DateTimeOffset>(5), lector.GetString(6),
+                lector.IsDBNull(7) ? null : lector.GetFieldValue<DateTimeOffset>(7),
+                lector.IsDBNull(8) ? null : lector.GetString(8)));
+        return filas;
+    }
 
     public static async Task AgregarRutasAsync(params string[] codigos)
     {
@@ -103,3 +129,7 @@ public sealed class FabricaDeLaApi : WebApplicationFactory<Program>
 public sealed record FilaDeTramo(
     Guid Id, string Codigo, string RutaCodigo, string Superficie,
     decimal ProgresivaInicial, decimal ProgresivaFinal, DateTimeOffset FechaAlta, string AutorAlta);
+
+public sealed record FilaDeBacheo(
+    Guid Id, string TramoCodigo, decimal Progresiva, decimal Area, string Estado,
+    DateTimeOffset FechaAlta, string AutorAlta, DateTimeOffset? FechaModificacion, string? AutorModificacion);

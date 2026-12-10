@@ -23,6 +23,66 @@ namespace Tramos.Infrastructure.Persistencia.Migraciones
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "postgis");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Tramos.Domain.Bacheo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<decimal>("Area")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("numeric(9,2)")
+                        .HasColumnName("area");
+
+                    b.Property<string>("AutorAlta")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("autor_alta");
+
+                    b.Property<string>("AutorModificacion")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("autor_modificacion");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateTimeOffset>("FechaAlta")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("fecha_alta");
+
+                    b.Property<DateTimeOffset?>("FechaModificacion")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("fecha_modificacion");
+
+                    b.Property<decimal>("Progresiva")
+                        .HasPrecision(9, 3)
+                        .HasColumnType("numeric(9,3)")
+                        .HasColumnName("progresiva");
+
+                    b.Property<string>("Tramo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("tramo_codigo");
+
+                    b.HasKey("Id")
+                        .HasName("pk_bacheos");
+
+                    b.HasIndex("Tramo", "Progresiva")
+                        .HasDatabaseName("ix_bacheos_tramo_progresiva");
+
+                    b.ToTable("bacheos", (string)null);
+
+                    b
+                        .HasAnnotation("Tramos:RegistroDeEscritura", true)
+                        .HasAnnotation("Tramos:RegistroDeModificacion", true);
+                });
+
             modelBuilder.Entity("Tramos.Domain.Tramo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -70,9 +130,8 @@ namespace Tramos.Infrastructure.Persistencia.Migraciones
                     b.HasKey("Id")
                         .HasName("pk_tramos");
 
-                    b.HasIndex("Codigo")
-                        .IsUnique()
-                        .HasDatabaseName("ux_tramos_codigo");
+                    b.HasAlternateKey("Codigo")
+                        .HasName("ux_tramos_codigo");
 
                     b.HasIndex("Ruta", "ProgresivaInicial")
                         .HasDatabaseName("ix_tramos_ruta_progresiva");
@@ -93,6 +152,17 @@ namespace Tramos.Infrastructure.Persistencia.Migraciones
                         .HasName("pk_rutas");
 
                     b.ToTable("rutas", (string)null);
+                });
+
+            modelBuilder.Entity("Tramos.Domain.Bacheo", b =>
+                {
+                    b.HasOne("Tramos.Domain.Tramo", null)
+                        .WithMany()
+                        .HasForeignKey("Tramo")
+                        .HasPrincipalKey("Codigo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_bacheos_tramos");
                 });
 
             modelBuilder.Entity("Tramos.Domain.Tramo", b =>

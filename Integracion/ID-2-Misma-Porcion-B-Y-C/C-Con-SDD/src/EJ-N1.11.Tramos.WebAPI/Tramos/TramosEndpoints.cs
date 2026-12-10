@@ -85,7 +85,7 @@ public static class TramosEndpoints
     }
 
     /// <summary>ValidationProblemDetails con los motivos agrupados por campo (R-14).</summary>
-    private static ProblemHttpResult Rechazo(int estado, string titulo, IEnumerable<MotivoDeRechazo> motivos) =>
+    internal static ProblemHttpResult Rechazo(int estado, string titulo, IEnumerable<MotivoDeRechazo> motivos) =>
         TypedResults.Problem(new HttpValidationProblemDetails(
             motivos.GroupBy(m => m.Campo).ToDictionary(g => g.Key, g => g.Select(m => m.Mensaje).ToArray()))
         {

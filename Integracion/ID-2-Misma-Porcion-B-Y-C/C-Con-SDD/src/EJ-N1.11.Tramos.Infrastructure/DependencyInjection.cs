@@ -24,6 +24,7 @@ public static class DependencyInjection
         });
         services.AddScoped<IRepositorioDeTramos, RepositorioDeTramos>();
         services.AddScoped<IRepositorioDeRutas, RepositorioDeRutas>();
+        services.AddScoped<IRepositorioDeBacheos, RepositorioDeBacheos>();
         return services;
     }
 
