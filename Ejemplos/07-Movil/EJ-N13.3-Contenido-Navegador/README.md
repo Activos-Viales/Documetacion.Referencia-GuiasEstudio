@@ -26,4 +26,6 @@ La guía del framework escribe la misma orden desde `Demo/` (`src/UICascaron.Con
 
 **Qué NO prueba** (lo dice el propio guion): el cascarón real, el WebView de Android ni el transporte de `HybridWebView`. Eso es la integración en el teléfono.
 
+**Una captura más.** `camara-no-disponible.mjs`, de esta carpeta, abre el contenido v1 con el mismo puente simulado, llega al último paso del formulario y captura el bloque de la foto, que dice «No disponible» con su motivo porque el catálogo no trae `camera.capture`. Se corre después de `probar-en-navegador.sh`, con la orden de `SALIDA.md` §8.
+
 **Salida:** `SALIDA.md`.

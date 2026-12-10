@@ -13,7 +13,7 @@
 | Organizar | Agent OS | EJ-N11.14 | [`05-Agent-OS/`](05-Agent-OS/SALIDA.md) |
 | Organizar | Agent Skills (especificación abierta) | EJ-N11.15 | [`06-Agent-Skills/`](06-Agent-Skills/SALIDA.md) |
 
-No hay nada que correr aquí: esta tabla no tiene `SALIDA.md` propia. Si una celda no sale de una corrida, lo dice. Una raya (—) es una celda vacía; por qué está vacía se explica más abajo, en «Las celdas vacías».
+No hay nada que correr aquí: en lugar de una `SALIDA.md`, la tabla trae su cotejo al final, en «Cotejo». Si una celda no sale de una corrida, lo dice. Una raya (—) es una celda vacía; por qué está vacía se explica más abajo, en «Las celdas vacías».
 
 ## La tabla, primera parte: dónde va cada pieza
 
@@ -24,7 +24,7 @@ No hay nada que correr aquí: esta tabla no tiene `SALIDA.md` propia. Si una cel
 | **MAF** | Uno: `cliente.AsAIAgent(instructions, name, tools)`. Las instrucciones viajan aparte de los mensajes, en las opciones de cada llamada | Métodos de C# con `[Description]`, convertidos con `AIFunctionFactory.Create` (`HerramientasMaf.cs`) | — (un solo agente). Las herramientas las ejecuta el eslabón de invocación que agrega `AsAIAgent` | `AgentSession` (`CreateSessionAsync()`), que se pasa en cada `RunAsync`: la tarea 2 empieza con 5 mensajes | — |
 | *SK, al lado de MAF* | No hay un objeto agente: un `Kernel` con el servicio de chat, el plugin y `FunctionChoiceBehavior.Auto()` | Los mismos métodos con `[KernelFunction]`, en un plugin: el modelo los ve como `Inspeccion_consultar_defectos` | — (un solo bucle). Las funciones las ejecuta el eslabón `UseKernelFunctionInvocation()`; sin él, nadie las ejecuta | `ChatHistory`, que el programa completa en cada tarea (termina con 9 mensajes) | — |
 | **BMad Method** | Roles, escritos como skills de agente: `bmad-agent-analyst` («Mary, the Business Analyst»), `-pm`, `-architect`, `-po`, `-ux-designer`, `-dev`. El que trabaja es el agente de código donde se instalan | — (usa las del agente de código) | La persona llama cada rol o flujo; la skill `bmad` es el asesor de la instalación. Sin sesión corrida | Los documentos que escriben los roles en el repositorio. Dónde y con qué nombre: SIN VERIFICAR (no se corrió una sesión) | Todo es skill: 24 skills de trabajo y 2 registros de módulo, con el formato de Agent Skills |
-| **Agent OS** | — (no trae agentes ni roles: trabaja el agente de código) | — | — (la deja al agente de código) | Los **estándares** del proyecto, en `agent-os/standards/` con un índice, que se inyectan cuando la tarea los pide. Los escribe el equipo | — (trae **comandos**, no skills: cinco archivos en `commands/agent-os/`) |
+| **Agent OS** | — (no trae agentes ni roles: trabaja el agente de código) | — | — (la deja al agente de código) | Los **estándares** del proyecto, en `agent-os/standards/` con un índice, que se inyectan cuando la tarea los pide. Los escribe el equipo (según el script y el README, leído, no corrido: la corrida no llega a crearlos) | — (trae **comandos**, no skills: cinco archivos en `commands/agent-os/`) |
 | **Agent Skills** | — (cualquier agente de código que lea el formato; el ejemplo instala para Claude Code y Codex) | — (no son funciones: son instrucciones) | — | — (una skill guarda un procedimiento, no lo que pasó en una sesión) | Dos: `consultar-bacheos/SKILL.md` y `registrar-bacheo/SKILL.md`, esta con `references/formato-del-registro.md` |
 
 ## La tabla, segunda parte: qué deja, en qué se apoya, con qué versión y cuándo conviene
@@ -102,3 +102,39 @@ Para un marco que no estudiaste, a partir de su ejemplo. Cada celda, con la ruta
 - **La calidad con otro modelo.** Todas las corridas usan `qwen3.5:4b` en el servidor Ollama local, con el razonamiento apagado y un tope de 256 tokens. Con otro modelo, las fallas pueden ser otras.
 - **El Claude Agent SDK.** Se menciona en T-N11.4.2, sin ejemplo ni fila.
 - **Los marcos de organizar, resolviendo las tareas.** Piden una sesión con un agente de código y un modelo; no se corrió ninguna.
+
+## Cotejo
+
+Una revisión de un compañero contra la lista de verificación de la plantilla de la fila (T-N11.6.2, parte 7), hecha el 2026-12-09 sobre este archivo y las carpetas `00-Comun/` a `07-Skill-Del-Caso/`.
+
+**Qué se cotejó.** Las siete filas de las dos partes de la tabla y las listas de abajo, celda por celda, contra la `SALIDA.md` de su carpeta y, donde la celda nombra código, contra el archivo (`asistente.py`, `inventario.py`, `requirements.txt`, los `.cs` de `03-Agent-Framework/src/`, los `SKILL.md`). Por ejemplo: los 4 y 8 elementos de `SQLiteSession` (`02-Agents-SDK/SALIDA.md`), los 5 mensajes con que empieza la tarea 2 de MAF y los 9 del `ChatHistory` de SK (`03-Agent-Framework/SALIDA.md`), las 24 skills y los 2 registros de módulo de BMad Method (`04-BMAD/SALIDA.md`), la etiqueta `v3.0.0` y el commit `809fb4e` de Agent OS (`05-Agent-OS/SALIDA.md`), las versiones de cada paquete y el modelo de «Lo que no se comparó».
+
+**Resultado.** Las celdas coinciden con su fuente. Lo que sale de leer un script y no de una corrida lo dice en la celda: los archivos y los estándares de Agent OS. Lo que no se corrió dice SIN VERIFICAR: dónde escribe sus documentos BMad Method y el número de versión de la especificación de Agent Skills.
+
+**La lista de verificación de la plantilla:**
+- [x] Cada celda remite a un archivo o a una línea de la `SALIDA.md`, o dice SIN VERIFICAR: la fuente de cada fila es la `SALIDA.md` de su carpeta («De dónde sale»), y las celdas que salen de leer un script lo dicen.
+- [x] Cada «—» tiene su motivo: en la misma celda o en «Las celdas vacías».
+- [x] La versión es fija y tiene fecha: la de la corrida del 2026-12-09; la especificación de Agent Skills, con su fecha de consulta.
+- [x] «Cuándo conviene» va rotulada como criterio, debajo de la segunda parte.
+- [x] Las dos partes de la tabla no dicen «PASA» ni «NO PASA»: eso va en «Lo que verificó cada uno», separado por familia.
+
+**La orden que repite una verificación sin modelo.** Desde esta carpeta, con la carpeta montada en sólo lectura y la imagen de EJ-N11.10, `python:3.13.18-slim` (`python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7`); 2026-12-09, a las 20:27 (hora de Argentina):
+
+```bash
+docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+  -v "$PWD":/ej:ro -w /ej/01-LangChain python:3.13.18-slim \
+  python ../00-Comun/verificar.py --respuesta corrida/respuesta-consulta.md \
+    --inventario-despues corrida/inventario-despues.json
+```
+
+```text
+== Tarea 1, la consulta: corrida/respuesta-consulta.md
+   se espera: 2 bacheos detectados en RN99990020, en los km 3.25, 7.4
+   Tarea 1: PASA (0 errores)
+== Tarea 2, el registro: corrida/inventario-despues.json
+   se espera: un bacheo nuevo en RN99990020, km 3.2, 0.6 m², Detectado, con fecha y autor
+   Tarea 2: PASA (0 errores)
+[rc=0]
+```
+
+Es la misma salida que registra `01-LangChain/SALIDA.md`: el verificador lee los dos archivos de la corrida y no usa el modelo.

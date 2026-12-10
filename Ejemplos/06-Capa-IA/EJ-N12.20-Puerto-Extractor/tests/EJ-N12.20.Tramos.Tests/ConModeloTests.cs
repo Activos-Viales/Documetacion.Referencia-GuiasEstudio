@@ -7,8 +7,9 @@ namespace Tramos.Tests;
 
 /// <summary>
 /// Con el servidor Ollama local de verdad. Categoría LLM: fuera de «dotnet test --filter "Category!=LLM"».
-/// Si el servidor no responde, la prueba se salta con el motivo. La respuesta del modelo no es
-/// determinista: lo que se afirma es lo que el código garantiza, diga lo que diga el modelo.
+/// Sin IA__Endpoint o sin IA__Modelo, o si el servidor no responde, la prueba se salta con el motivo:
+/// no hay valores por omisión. La respuesta del modelo no es determinista: lo que se afirma es lo
+/// que el código garantiza, diga lo que diga el modelo.
 /// </summary>
 [Category("LLM")]
 public class ConModeloTests
@@ -16,8 +17,10 @@ public class ConModeloTests
     [Test]
     public async Task ConElModelo_NingunDatoInventadoLlegaALaPropuesta()
     {
-        var endpoint = Environment.GetEnvironmentVariable("IA__Endpoint") ?? "http://localhost:11435";
-        var modelo = Environment.GetEnvironmentVariable("IA__Modelo") ?? "qwen3.5:4b";
+        var endpoint = Environment.GetEnvironmentVariable("IA__Endpoint");
+        var modelo = Environment.GetEnvironmentVariable("IA__Modelo");
+        if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(modelo))
+            Assert.Ignore("Sin IA__Endpoint o sin IA__Modelo: esta prueba no tiene valores por omisión.");
         using var sonda = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
         try { (await sonda.GetAsync(new Uri(new Uri(endpoint), "/api/version"))).EnsureSuccessStatusCode(); }
         catch (Exception ex) { Assert.Ignore($"Sin servidor Ollama local en {endpoint}: {ex.Message}"); }

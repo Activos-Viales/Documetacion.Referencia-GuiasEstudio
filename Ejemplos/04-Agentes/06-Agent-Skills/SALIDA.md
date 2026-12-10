@@ -24,6 +24,7 @@ Las dos skills pasan el verificador de forma de EJ-N11.8, y la CLI `skills` 1.9.
 | `skills add` con `falla/` (falla provocada 1) | Sale con 1: «YAML parse error: Nested mappings are not allowed in compact mappings at line 2, column 14», y «No valid skills found» |
 | `skills add` con la falla de EJ-N11.8 (falla provocada 2) | Sale con 1: «missing required frontmatter field(s): description» |
 | Una válida y una inválida juntas (corrida anterior) | Sale con 0: instala la válida y saltea la otra con un aviso |
+| `skills add ../07-Skill-Del-Caso --list` (la skill de EJ-N11.8) | Sale con 0: «Found 1 skill», `redactar-historia-de-usuario`, con su `description` |
 
 ## Salida completa: el verificador
 
@@ -490,6 +491,47 @@ $ find . -path ./datos -prune -o -path ./referencia -prune -o -path ./falla -pru
 ./verificar.py
 [rc=0]
 ````
+
+## La skill de EJ-N11.8 con la CLI
+
+La CLI `skills` 1.9.1 sobre la carpeta de EJ-N11.8, con `--list`, que lista y no instala. Mismo contenedor y mismas versiones que arriba (`node:26.14.0-slim`, `skills` 1.9.1); 2026-12-09, a las 20:27 (hora de Argentina). Desde esta carpeta:
+
+```bash
+docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -w /tmp -v "$PWD/..":/ej:ro node:26.14.0-slim \
+  npx --yes skills@1.9.1 add /ej/07-Skill-Del-Caso --list
+```
+
+Se quitaron las secuencias de control de la terminal y el logotipo en letras grandes.
+
+````text
+┌   skills
+│
+│  Tip: use the --yes (-y) and --global (-g) flags to install without prompts.
+│
+◇  Source: /ej/07-Skill-Del-Caso
+│
+◇  Local path validated
+│
+◇  Found 1 skill
+│
+◇  Available Skills
+│
+│    redactar-historia-de-usuario
+│
+│      Redacta una historia de usuario del caso de activos viales, «Como <actor>, quiero <acción>, para <resultado>», con sus criterios de aceptación en la forma «dado, cuando, entonces», a partir de un pedido escrito en palabras comunes. Usala cuando alguien pida escribir, completar o revisar una historia de usuario o sus criterios de aceptación sobre zonas, rutas, tramos o bacheos.
+
+│
+└  Use --skill <name> to install specific skills
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[rc=0]
+````
+
+La CLI lee el encabezado de la skill de EJ-N11.8 y la ofrece para instalar. No se instaló: la orden es la de listar.
 
 ## Lo que no se comprobó
 

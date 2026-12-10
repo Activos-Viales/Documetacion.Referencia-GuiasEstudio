@@ -258,6 +258,19 @@ $ git diff --stat fc96545~1 fc96545
  1 file changed, 305 insertions(+)
 ```
 
+**La cuenta de criterios, sobre la carpeta.** Esta carpeta es el repositorio después de las decisiones de §6, que sumaron CA-2.13: la lista quedó en 80 tareas. Comprobación del 2026-12-09, 20:33, desde la raíz de esta carpeta:
+
+```text
+$ grep '^- \[ \] T' specs/001-alta-tramo/tasks.md | grep -oE 'CA_[0-9]_[0-9]+' | sort -u | wc -l
+24
+$ grep -oE 'CA-[0-9]\.[0-9]+' specs/001-alta-tramo/spec.md | sort -u | wc -l
+24
+$ grep -c '^- \[ \] T' specs/001-alta-tramo/tasks.md
+80
+```
+
+Son los 24 criterios de la spec, de CA-1.1 a CA-3.6, y cada uno aparece en las tareas como el prefijo de una prueba (`CA_x_y_…`).
+
 ## 5. SK-7, primera corrida · `/speckit-analyze` (opcional)
 
 **Reloj:** 209 s. Analyze no escribe archivos: su informe completo está en `analyze-1.md`.
@@ -414,4 +427,4 @@ Analicé `spec.md`, `plan.md`, `tasks.md`, `data-model.md`, `research.md`, `quic
   - CO4: es el C3 de la primera corrida, que la persona había dejado como estaba, y que pasó de MEDIO a HIGH.
 
   Cada corrida lee todo de nuevo: no compara con la anterior ni sigue sus identificadores.
-- **Se implementó con CO1 a CO4 abiertos.** Fue una decisión de la persona, que se registra acá. Si el código no los cumple, converge los mostrará como tareas nuevas en `tasks.md`.
+- **Se implementó con CO1 a CO4 abiertos.** Fue una decisión de la persona, que se registra acá, con la expectativa de que converge los devolviera como tareas nuevas en `tasks.md` si el código no los cumplía. No pasó: en EJ-N8.9, ninguna de las tres vueltas de converge los devolvió como tarea, y CO1 sigue abierto (en el `contracts/openapi.yaml` de EJ-N8.9, ningún `GET` declara 403).

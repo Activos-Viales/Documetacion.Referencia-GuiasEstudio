@@ -11,8 +11,11 @@ namespace Tramos.Infrastructure.AI;
 /// </summary>
 public sealed class ClienteGuionado : IChatClient
 {
-    /// <summary>Un paso del guion: si el último mensaje de la persona contiene la clave, el «modelo» pide esta herramienta.</summary>
-    public sealed record Paso(string Clave, string Herramienta, IReadOnlyDictionary<string, object?> Argumentos);
+    /// <summary>
+    /// Un paso del guion: si el último mensaje de la persona contiene la clave, el «modelo» pide esta herramienta, y en la
+    /// misma respuesta la de <c>Y</c>, si la hay (su clave no se usa).
+    /// </summary>
+    public sealed record Paso(string Clave, string Herramienta, IReadOnlyDictionary<string, object?> Argumentos, Paso? Y = null);
 
     /// <summary>El guion del ejemplo, en orden: gana la primera clave que aparece. Los datos son ILUSTRATIVOS.</summary>
     public static readonly IReadOnlyList<Paso> GuionDelEjemplo =
@@ -37,6 +40,11 @@ public sealed class ClienteGuionado : IChatClient
             new Dictionary<string, object?> { ["codigoDeTramo"] = "RN99990020" }),
         new("sin reparar tiene el tramo RN99990099", HerramientasDelInspector.Consultar,
             new Dictionary<string, object?> { ["codigoDeTramo"] = "RN99990099" }),
+        // Las dos en la misma respuesta: una lectura y una escritura que pide aprobación.
+        new("Fijate los bacheos y anotá", HerramientasDelInspector.Consultar,
+            new Dictionary<string, object?> { ["codigoDeTramo"] = "RN99990020" },
+            Y: new("", HerramientasDelInspector.Anotar,
+                new Dictionary<string, object?> { ["progresivaKm"] = 3.2m, ["areaM2"] = 0.60m })),
     ];
 
     private static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -67,12 +75,17 @@ public sealed class ClienteGuionado : IChatClient
         if (paso is null)
             return Responder(new TextContent("No entendí el pedido."));
 
-        var callId = $"llamada-{Interlocked.Increment(ref _llamadas)}";
-        return Responder(new FunctionCallContent(callId, paso.Herramienta, new Dictionary<string, object?>(paso.Argumentos)));
+        var llamadas = new List<AIContent>();
+        for (var p = paso; p is not null; p = p.Y)
+        {
+            var callId = $"llamada-{Interlocked.Increment(ref _llamadas)}";
+            llamadas.Add(new FunctionCallContent(callId, p.Herramienta, new Dictionary<string, object?>(p.Argumentos)));
+        }
+        return Responder([.. llamadas]);
     }
 
-    private static Task<ChatResponse> Responder(AIContent contenido) =>
-        Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, [contenido])) { ModelId = "guion" });
+    private static Task<ChatResponse> Responder(params AIContent[] contenidos) =>
+        Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, contenidos)) { ModelId = "guion" });
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(
         IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>

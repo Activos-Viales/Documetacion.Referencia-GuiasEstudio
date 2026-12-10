@@ -9,13 +9,14 @@ La verificación de `Historias-Tramo-Bacheo.md` contra la plantilla de historia 
 - [La salida](#la-salida)
 - [Falla provocada A: una palabra cambiada en un criterio](#falla-provocada-a-una-palabra-cambiada-en-un-criterio)
 - [Falla provocada B: una historia mal escrita](#falla-provocada-b-una-historia-mal-escrita)
+- [Una historia vaga: la orden marca, pero no juzga](#una-historia-vaga-la-orden-marca-pero-no-juzga)
 - [Lo que mostró la verificación](#lo-que-mostró-la-verificación)
 - [Lo que no se verificó](#lo-que-no-se-verificó)
 
 ## Qué se verificó
 
-- **Fecha:** 2026-12-09, 14:3x (hora de Argentina).
-- **Quién:** el ejecutor del capítulo U-N7.3, con asistencia de IA. La revisión de un compañero, con la misma orden, queda para la revisión del capítulo.
+- **Fecha:** 2026-12-09, 14:3x (hora de Argentina). Segunda corrida, el mismo día a las 20:2x: el paso 8 de las fallas A y B, y la historia vaga. Mismo documento (mismo sha256), mismo caso y mismas herramientas.
+- **Quién:** quien construyó el ejemplo, con asistencia de IA. La revisión de un compañero, con la misma orden, queda para quien use el ejemplo.
 - **Contra qué:**
   - la plantilla de historia de usuario de la guía 3: los doce campos de la ficha (los del capítulo 3 completos; los de los capítulos 4, 5 y 8, con «se completa en el capítulo n»);
   - `Caso-De-Estudio.md`, versión 0.2.0 (borrador del 2026-12-09), sección 3.2: el texto de HC-1 a HC-9.
@@ -146,6 +147,8 @@ Lo que mostró, en el paso 2 (no hay línea «diff: sin diferencias»):
 > - Dada una progresiva de destino menor que la de origen, cuando intento el alta, entonces el sistema la rechaza.
 ```
 
+El paso 8 también cambia, por el lugar de la copia y no por el defecto: ver el final de la falla B.
+
 ## Falla provocada B: una historia mal escrita
 
 Sobre otra copia, la línea de HC-2 se reemplazó por una historia escrita desde el sistema: «Como sistema, quiero un endpoint POST que guarde el tramo en PostgreSQL.» Tiene los tres defectos que enseña T-N7.3.3: el rol es un componente, la acción es una tecnología y no dice para qué.
@@ -156,7 +159,7 @@ sed -i 's/^\*\*HC-2 · Dar de alta un tramo con su superficie\*\* (E1, C4; etapa
 bash verificar.sh <ruta>/Caso-De-Estudio.md /tmp/historia-mal-escrita.md
 ```
 
-Lo que mostró en los pasos 2 y 4 a 6 (los otros pasos no cambian):
+Lo que mostró en los pasos 2, 4 a 6 y 8 (los pasos 1, 3 y 7 no cambian):
 
 ```text
 == 2. Copia palabra por palabra (diff vacío = igual)
@@ -181,9 +184,56 @@ HC-9: tutor
 HC-2: endpoint,PostgreSQL
 HC-7: panel,API
 HC-9: contenedores
+== 8. Remisiones por id
+EJ-N5.9: 0 carpeta(s)
+EJ-N7.7: 0 carpeta(s)
+      1 T-N7.3.3
+      1 T-N7.3.4
 ```
 
-El `diff` marca que el texto ya no es el del caso; el paso 4 suma HC-2 a las historias sin «para…»; el paso 5 muestra «sistema» como rol, y el paso 6, «endpoint» y «PostgreSQL» en la línea de la historia.
+El `diff` marca que el texto ya no es el del caso; el paso 4 suma HC-2 a las historias sin «para…»; el paso 5 muestra «sistema» como rol, y el paso 6, «endpoint» y «PostgreSQL» en la línea de la historia. El paso 8 da «0 carpeta(s)» para cada id porque busca las carpetas de los ejemplos junto al documento, y la copia está fuera del repo: no es un defecto de la historia, y pasa igual en la falla A.
+
+## Una historia vaga: la orden marca, pero no juzga
+
+Sobre otra copia, la línea de HC-2 se reemplazó por una historia vaga que tiene rol, «quiero» y «para»: «Como usuario, quiero gestionar tramos, para gestionar tramos.»
+
+```bash
+cp Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/Historias-Tramo-Bacheo.md /tmp/historia-vaga.md
+sed -i 's/^\*\*HC-2 · Dar de alta un tramo con su superficie\*\* (E1, C4; etapa I2)\. Como persona de carga, .*/**HC-2 · Dar de alta un tramo con su superficie** (E1, C4; etapa I2). Como usuario, quiero gestionar tramos, para gestionar tramos./' /tmp/historia-vaga.md
+bash verificar.sh <ruta>/Caso-De-Estudio.md /tmp/historia-vaga.md
+```
+
+Lo que mostró en los pasos 2, 4 a 6 y 8 (los pasos 1, 3 y 7 no cambian):
+
+```text
+== 2. Copia palabra por palabra (diff vacío = igual)
+4c4
+< **HC-2 · Dar de alta un tramo con su superficie** (E1, C4; etapa I2). Como persona de carga, quiero registrar un tramo con su código, su superficie y sus progresivas, para que quede en la red y se pueda consultar.
+---
+> **HC-2 · Dar de alta un tramo con su superficie** (E1, C4; etapa I2). Como usuario, quiero gestionar tramos, para gestionar tramos.
+== 4. Forma «Como…, quiero…, para…» (las que no tienen «, para»)
+HC-8 · Fecha y autor sin suplantación
+== 5. Rol de cada historia
+HC-1: persona de consulta
+HC-2: usuario
+HC-3: persona de consulta
+HC-4: persona de carga
+HC-5: persona de carga
+HC-6: persona de carga
+HC-7: organismo
+HC-8: organismo
+HC-9: tutor
+== 6. Tecnología en la línea de la historia (rol, acción, beneficio)
+HC-7: panel,API
+HC-9: contenedores
+== 8. Remisiones por id
+EJ-N5.9: 0 carpeta(s)
+EJ-N7.7: 0 carpeta(s)
+      1 T-N7.3.3
+      1 T-N7.3.4
+```
+
+Sólo el `diff` contra el caso la marca. El paso 4 no la suma a las historias sin «para…», el paso 6 no encuentra tecnología, y el paso 5 muestra «usuario» como rol sin decir si es un rol del caso. Con una historia propia del lector, que no está en el caso, el `diff` tampoco tiene contra qué comparar. Un paso limpio no hace buena la historia: eso lo decide la revisión de un compañero.
 
 ## Lo que mostró la verificación
 

@@ -1,6 +1,6 @@
 # EJ-N5.7 · La unitaria del tramo incompleto, vista en rojo
 
-**Qué demuestra.** Una prueba unitaria pura de una sola regla del tramo: «un tramo sin código está incompleto» (diccionario de datos v1, campo «Código», en el caso de estudio). Cada prueba le da una entrada a `Tramo.Crear` y mira una salida, `EstaIncompleto` o la ruta del código. No hay base, ni pantalla, ni dobles: si la regla pidiera un colaborador, ya no sería este tema (T-N5.2.2). La prueba se ve fallar una vez, con la regla rota a propósito, y después pasa.
+**Qué demuestra.** Una prueba unitaria pura de una sola regla del tramo: «un tramo sin código está incompleto» (diccionario de datos v1, campo «Código», en el caso de estudio). Cada prueba le da una entrada a `Tramo.Crear` y mira una salida, `EstaIncompleto`: una prueba por cada lado del límite, sin código y con código. No hay base, ni pantalla, ni dobles: si la regla pidiera un colaborador, ya no sería este tema (T-N5.2.2). La prueba se ve fallar una vez, con la regla rota a propósito, y después pasa.
 
 **Temas.** T-N5.2.1 (capítulo de U-N5.2); T-N5.1.1 lo anuncia.
 
@@ -8,7 +8,7 @@
 
 | Archivo | Qué es |
 | --- | --- |
-| `tests/EJ-N5.7.Tramos.Domain.UnitTests/TramoIncompletoTests.cs` | las tres pruebas: sin código, incompleto; con código, completo; sin código, sin ruta |
+| `tests/EJ-N5.7.Tramos.Domain.UnitTests/TramoIncompletoTests.cs` | las dos pruebas: sin código, incompleto; con código, completo |
 | `tests/EJ-N5.7.Tramos.Domain.UnitTests/EJ-N5.7.Tramos.Domain.UnitTests.csproj` | NUnit, con las versiones de `Directory.Packages.props`, y la referencia al `Domain` de EJ-N3.16 |
 | `EJ-N5.7-Tramo-Incompleto.slnx` | la solución de este ejemplo |
 
@@ -32,4 +32,4 @@ dotnet test EJ-N5.7-Tramo-Incompleto.slnx
 cp /tmp/Tramo.cs.orig $D/Tramo.cs
 ```
 
-**Resultado esperado.** Las tres pruebas en verde. Con la regla rota, falla sólo `Un_tramo_sin_codigo_esta_incompleto` («Expected: True But was: False») y las otras dos siguen en verde. La salida capturada está en `SALIDA.md`.
+**Resultado esperado.** Las dos pruebas en verde. Con la regla rota, falla sólo `Un_tramo_sin_codigo_esta_incompleto` («Expected: True But was: False») y la otra sigue en verde. La salida capturada está en `SALIDA.md`.

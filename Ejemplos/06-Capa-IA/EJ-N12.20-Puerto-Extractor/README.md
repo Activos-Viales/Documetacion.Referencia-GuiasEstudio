@@ -21,7 +21,7 @@ Todo sale de la sección `IA`, que se pasa por variable de entorno. `appsettings
 
 | Variable | Valores | Para qué |
 | --- | --- | --- |
-| `IA__Proveedor` | `guion` (por omisión) u `ollama` | elige el `IChatClient`: el guionado, sin red, o el del servidor Ollama local |
+| `IA__Proveedor` | `guion` (el de `appsettings.json`) u `ollama` | elige el `IChatClient`: el guionado, sin red, o el del servidor Ollama local |
 | `IA__Endpoint` | una dirección completa, `http://…` | la dirección del servidor; con `ollama`, obligatoria |
 | `IA__Modelo` | por ejemplo `qwen3.5:4b` | el modelo del servidor; con `ollama`, obligatorio |
 
@@ -58,7 +58,7 @@ Para usar el servidor Ollama local se agregan `-e IA__Proveedor=ollama -e IA__En
 ## Las pruebas
 
 - **Sin modelo** (`dotnet test --filter "Category!=LLM"`): el caso de uso con un extractor fijo, sin `IChatClient`; el adaptador con el cliente guionado; la configuración; la arquitectura (Domain, Application y WebAPI no referencian paquetes de IA); y la API entera con el guion.
-- **Con modelo** (`[Category("LLM")]`, `ConModeloTests`): contra el servidor de `IA__Endpoint` (por omisión `http://localhost:11435`). Si no responde, se salta con el motivo. Afirma lo que garantiza el código, no lo que dice el modelo: con un texto que no trae el área, la propuesta no puede quedar lista.
+- **Con modelo** (`[Category("LLM")]`, `ConModeloTests`): contra el servidor de `IA__Endpoint`, con el modelo de `IA__Modelo`; ninguna de las dos tiene valor por omisión. Si falta alguna, o si el servidor no responde, se salta con el motivo. Afirma lo que garantiza el código, no lo que dice el modelo: con un texto que no trae el área, la propuesta no puede quedar lista.
 
 ## Las fallas provocadas
 

@@ -31,12 +31,19 @@ public class LoQueLaCuentaDeLaAppNoPuedeTests
         await using var transaccion = await c.BeginTransactionAsync();
         await using var cmd = new NpgsqlCommand(orden, c, transaccion);
 
-        var error = Assert.ThrowsAsync<PostgresException>(async () =>
-            Linea($"{orden.Trim()} → la base lo aceptó: {await cmd.ExecuteNonQueryAsync()} filas (se deshace)"));
-        if (error is not null)
-            Linea($"{orden.Trim()} → SqlState {error.SqlState}: {error.MessageText}");
+        try
+        {
+            var error = Assert.ThrowsAsync<PostgresException>(async () =>
+                Linea($"{orden.Trim()} → la base lo aceptó: {await cmd.ExecuteNonQueryAsync()} filas (se deshace)"));
+            if (error is not null)
+                Linea($"{orden.Trim()} → SqlState {error.SqlState}: {error.MessageText}");
 
-        Assert.That(error?.SqlState, Is.EqualTo(PostgresErrorCodes.InsufficientPrivilege)); // 42501
-        await transaccion.RollbackAsync();
+            Assert.That(error?.SqlState, Is.EqualTo(PostgresErrorCodes.InsufficientPrivilege)); // 42501
+        }
+        finally
+        {
+            // También cuando la base acepta y la aserción falla: el intento no se confirma nunca.
+            await transaccion.RollbackAsync();
+        }
     }
 }

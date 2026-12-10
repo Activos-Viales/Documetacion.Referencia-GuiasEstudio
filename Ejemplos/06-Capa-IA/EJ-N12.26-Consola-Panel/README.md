@@ -9,7 +9,7 @@
 
 **Temas.** T-N12.9.1 a T-N12.9.5, del capítulo U-N12.9 (guía 6). Usa el cascarón de U-N4.9, los diálogos de U-N4.4 y su escala de capas (T-N4.4.4), y el mapa conversacional de EJ-N12.21 (los ids de destino D-02 a D-06).
 
-**Sin modelo y con modelo.** Esta carpeta corre **sin modelo**: las respuestas salen de un guion (`RespuestasFijas`) y la redacción por partes, cuando se pide, la hace un cliente guionado sin red (`ChatGuionado`), que no es IA: devuelve fragmentos escritos de antemano para que se vea el estado «Redactando». La corrida con modelo cambia sólo la raíz de composición (`Program.cs`): un `Redactor` sobre el adaptador del proveedor de EJ-N12.25. La consola no cambia.
+**Sin modelo y con modelo.** Las respuestas salen siempre de un guion (`RespuestasFijas`). Lo que cambia es la redacción, según `Consola:Redaccion`: por omisión está apagada; con `guionada`, la redacción por partes la hace un cliente guionado sin red (`ChatGuionado`), que no es IA: devuelve fragmentos escritos de antemano para que se vea el estado «Redactando»; con `modelo`, la hace un `Redactor` sobre el cliente de chat que arma la raíz de IA de EJ-N12.25 (`../EJ-N12.25-Tres-Proveedores/`) con la sección `IA`. Cambian la raíz de composición (`Program.cs`) y una referencia del csproj del panel; la consola no cambia.
 
 ## Lo que se suma
 
@@ -19,12 +19,14 @@ Es el panel de EJ-N4.20 más la consola. Contracts y la biblioteca de componente
 | --- | --- |
 | La consola: sus seis piezas, su estado y sus dos puertos (`IRespondedor` y `Redactor`, sobre `IChatClient`) | `src/EJ-N12.26.Consola/` (biblioteca Razor; no conoce el panel) |
 | El catálogo de destinos (D-02 a D-06) y las pantallas que reconoce el chip | `src/EJ-N12.26.Tramos.Panel/Datos/ConsolaDelPanel.cs` |
-| La raíz de composición: el guion, la redacción (apagada salvo `Consola:Redaccion=guionada`) y la conversación por circuito | `Program.cs`, `appsettings.json` (sección `Consola`) |
+| La raíz de composición: el guion, la redacción (apagada salvo `Consola:Redaccion=guionada` o `Consola:Redaccion=modelo`) y la conversación por circuito | `Program.cs`, `appsettings.json` (sección `Consola`) |
+| La referencia a la raíz de IA de EJ-N12.25 (`EJ-N12.25.Proveedores`, que trae el puerto de EJ-N12.20), para `Consola:Redaccion=modelo` | `EJ-N12.26.Tramos.Panel.csproj` |
 | La consola en el layout, con su hoja de estilo | `Components/Layout/MainLayout.razor`, `Components/App.razor`, `_Imports.razor` |
 | La barra con su token de capa, y que suba a la capa de menú mientras tiene un menú abierto | `wwwroot/css/panel.css` |
 | El alta abierta con los campos puestos (`tramos?alta=1&codigo=…&superficie=…&desde=…&hasta=…`): el destino D-06, que el mapa de EJ-N12.21 dejaba pendiente | `Components/Pages/ListaDeTramos.razor`, `Components/Abm/AbmDeTramos.razor` |
 | Las pruebas de componente, una por estado y una por regla | `tests/EJ-N12.26.Consola.Tests/` |
 | La corrida en el SDK y la del navegador, con las capturas | `corrida/sdk.sh`, `capturas/navegador.sh`, `capturas/navegador.mjs`, `capturas/*.png` |
+| La corrida con modelo | `corrida/sdk-modelo.sh`, `capturas/navegador-modelo.sh`, `capturas/navegador-modelo.mjs`, `capturas/n12.26-m*.png` |
 
 ## La tabla de estados
 
@@ -58,6 +60,8 @@ Consola__Redaccion=guionada dotnet run --project src/EJ-N12.26.Tramos.Panel --ur
 Consola__Rol=consulta dotnet run --project src/EJ-N12.26.Tramos.Panel --urls http://127.0.0.1:5081
 Consola__Encendida=false dotnet run --project src/EJ-N12.26.Tramos.Panel --urls http://127.0.0.1:5081
 ```
+
+Con modelo, `Consola__Redaccion=modelo` y la sección `IA` (`IA__Proveedor`, `IA__Endpoint`, `IA__Modelo`), con el servidor Ollama local de EJ-N12.25 levantado: las órdenes están en `SALIDA.md`, «Con modelo».
 
 El panel busca la API de tramos en `Api:BaseUrl` (`http://127.0.0.1:5080/`), como en EJ-N4.20: la consola no la usa, pero la lista de tramos sí. Sin API, la consola funciona igual. Las frases del guion son las sugerencias de cada pantalla y, además: «¿Cómo está el bache?» (aclaración), «¿Cuántos bacheos hay en toda la provincia?» (tarda más que la espera máxima: pensando y después error) y «Retomá la conversación de ayer» (conversación no disponible).
 

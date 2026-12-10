@@ -59,7 +59,7 @@ Cómo se llena cada columna:
 | 2 | | | | | | | | |
 | 3 | | | | | | | | |
 
-Y por pregunta, las tres corridas: «✓ / ✓ / ✗», con el motivo de cada falla y la pieza a la que vuelve (mapa, glosario, catálogo o herramienta, redacción, permisos, entorno).
+Y por pregunta, las tres corridas: «✓ / ✓ / ✗», con el motivo de cada falla y la pieza a la que vuelve (mapa, glosario, catálogo o herramienta, redacción, permisos, entorno, u oráculo, cuando la falla es de la batería y no del asistente).
 
 ## Terminado cuando
 

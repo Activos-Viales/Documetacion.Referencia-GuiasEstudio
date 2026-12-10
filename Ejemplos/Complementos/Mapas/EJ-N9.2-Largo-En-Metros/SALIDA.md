@@ -11,10 +11,10 @@
 
 ## 1. Qué se corrió
 
-- **Fecha:** 2026-12-09, a las 12:25 (hora de Argentina; el contenedor muestra 15:25 UTC). Una sola corrida, sobre la carpeta como está.
+- **Fecha:** 2026-12-09, a las 20:47 (hora de Argentina; el contenedor muestra 23:47 UTC). Una sola corrida, sobre la carpeta como está. Reemplaza a la de las 12:25, que no tenía la falla F5 ni la distancia del paso 5 sobre `geometry`; lo demás dio lo mismo.
 - **Imagen:** `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`. Trae PostgreSQL 18.7, PostGIS 3.7.0 y PROJ 9.9.0 (primera línea de la salida).
 - **Motor:** Docker Engine 29.10.1.
-- **Contenedor:** uno, `guias-ej-n9-2`, con `docker run --rm`, `--network none` (sin red), 2 CPU y 4 GB, y esta carpeta montada en `/ej` sólo para lectura. Terminó con salida 0, en unos 15 s.
+- **Contenedor:** uno, `guias-ej-n9-2`, con `docker run --rm`, `--network none` (sin red), 2 CPU y 4 GB, y esta carpeta montada en `/ej` sólo para lectura. Terminó con salida 0.
 - **`--user` no se usó:** la imagen arranca como root y baja a `postgres` por su cuenta (como en EJ-N6.6).
 - **Archivos:** `correr.sh` (lo del anfitrión), `paso.sh` (lo que corre adentro), `src/capas.sql`, `src/medir.sql`, `src/fallas.sql` y `tests/comprobar.sql`.
 - **Datos ILUSTRATIVOS.** Los tramos `RN99990020` (0 a 12,5 km) y `RN99990030` (12,5 a 20 km) y el bacheo del km 3,25 son los del conjunto de ejemplo del caso. La línea de `RN99990020`, `LINESTRING(-58.4 -34.6, -58.35 -34.62)`, es la del tramo sintético de EJ-N6.6 y EJ-N2.10: no es una ruta real.
@@ -30,11 +30,11 @@
 | 2 | El largo de `RN99990020` | 0,05385164807134093 en 4326 (grados); 5.095,457 m en 5348; 5.094,459 m con `geography`; diferencia 0,998 m |
 | 3 | Progresivas frente a dibujo | `RN99990020`: 12.500 m por progresivas y 5.094,5 m de dibujo, 7.405,5 m de diferencia. `RN99990030`: 7.500 m y sin dibujo |
 | 4 | El tramo sin dibujo | `RN99990030` sigue en la red, con sus progresivas; su largo medido es nulo |
-| 5 | El km 3,25 sobre el dibujo | Como fracción de las progresivas cae en 0,26 de la línea; como 3.250 m medidos, en 0,6379. Los dos puntos quedan a 1.925,5 m. El punto dibujado del bacheo está a 0,3 m del primero |
+| 5 | El km 3,25 sobre el dibujo | Como fracción de las progresivas cae en 0,26 de la línea; como 3.250 m medidos, en 0,6379. Los dos puntos quedan a 1.925,5 m. El punto dibujado del bacheo está a 0,3 m de la línea medido con `geography`, y a 3,3·10⁻¹⁵ grados sobre `geometry`: cero, salvo el redondeo de la máquina |
 | 6 | «A menos de 20» | Un punto a 799,2 m del tramo: `ST_DWithin(…, 20)` en 4326 da verdadero (20 grados); con `geography`, falso (20 m) |
 | 7 | Si dos líneas se cruzan | Verdadero en 4326 y en 5348: la relación no depende de la unidad |
 | 8 | Sumar un tipo de elemento | `CREATE TABLE alcantarilla` (Point, 4326): tres capas en `geometry_columns`; `\d tramo` no cambió |
-| fallas | Ver §3 | F1 a F3 rechazadas con 22023; F4 entra |
+| fallas | Ver §3 | F1 a F3 rechazadas con 22023; F4 y F5 entran |
 | pruebas | `tests/comprobar.sql` | «todas en verde» |
 
 ## 3. Las fallas provocadas
@@ -45,6 +45,7 @@
 | F2 | Una línea en la capa de bacheos | `ERROR: Geometry type (LineString) does not match column type (Point)`, 22023 |
 | F3 | La línea en 5348 en la columna de 4326 | `ERROR: Geometry SRID (5348) does not match column SRID (4326)`, 22023 |
 | F4 | La línea sin sistema (SRID 0) | **Entra** (SQLSTATE 00000) y queda guardada con SRID 4326: la columna le pone el suyo. Se borra enseguida |
+| F5 | Una línea en metros (`6460000 6170000`, como de 5348) sin sistema (SRID 0) | **Entra** (00000) y queda con SRID 4326 y los mismos números: metros guardados como si fueran grados. La columna compara el SRID, no los valores. Se borra enseguida |
 
 ## 4. Lo que sirve a quien escribe
 
@@ -65,14 +66,14 @@ La salida de `correr.sh`, sin las líneas del lanzador del entorno de la corrida
 Docker Engine 29.10.1 (cliente 29.10.1)
 
 ### 1 · un contenedor: crea las capas, mide, provoca las fallas y comprueba
-== contenedor 3c8ad315411c · 2026-12-09T15:25:06Z
+== contenedor 96cda6840f53 · 2026-12-09T23:47:58Z
 127.0.0.1:5432 - accepting connections
 PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) · PostGIS 3.7.0 · PROJ 9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db
 
 ######## src/capas.sql
 == capas.sql: la extensión y dos capas
-CREATE EXTENSION
 psql:/ej/src/capas.sql:8: NOTICE:  extension "postgis" already exists, skipping
+CREATE EXTENSION
 CREATE TABLE
 CREATE TABLE
 == los datos del ejemplo
@@ -117,9 +118,9 @@ Null display is "(sin dato)".
 (1 row)
 
 == 5 · el km 3,25 del bacheo, ubicado sobre el dibujo de dos maneras
- fraccion_por_progresivas | fraccion_por_metros |         punto_a         |          punto_b          | distancia_a_b_m | punto_dibujado_a_la_linea_m 
---------------------------+---------------------+-------------------------+---------------------------+-----------------+-----------------------------
-                   0.2600 |              0.6379 | POINT(-58.387 -34.6052) | POINT(-58.3681 -34.61276) |          1925.5 |                         0.3
+ fraccion_por_progresivas | fraccion_por_metros |         punto_a         |          punto_b          | distancia_a_b_m | punto_dibujado_a_la_linea_m | punto_dibujado_a_la_linea_en_geometry 
+--------------------------+---------------------+-------------------------+---------------------------+-----------------+-----------------------------+---------------------------------------
+                   0.2600 |              0.6379 | POINT(-58.387 -34.6052) | POINT(-58.3681 -34.61276) |          1925.5 |                         0.3 |                3.3249862390241703e-15
 (1 row)
 
 == 6 · «a menos de 20»: en 4326 el 20 son grados; con geography, metros
@@ -176,6 +177,15 @@ SQLSTATE: 00000
    codigo   | srid_guardado 
 ------------+---------------
  RN99990040 |          4326
+(1 row)
+
+DELETE 1
+== F5 · una línea en metros (como de 5348) sin sistema declarado (SRID 0)
+INSERT 0 1
+SQLSTATE: 00000
+   codigo   | srid_guardado |                 como_quedo                  
+------------+---------------+---------------------------------------------
+ RN99990040 |          4326 | LINESTRING(6460000 6170000,6464500 6166700)
 (1 row)
 
 DELETE 1

@@ -14,7 +14,7 @@ find .specify -type f | sort
 find .claude -type f | sort
 ```
 
-En la corrida, Spec Kit se instaló en un contenedor que no tiene Claude Code; por eso `specify init` llevó además `--ignore-agent-tools`, que saltea el control de que el agente esté instalado (la ayuda lo dice: «Skip checks for coding agent tools like Claude Code»). Quien tiene Claude Code instalado no lo necesita. `uv` se instaló con `pip install uv==0.13.13`.
+En la corrida, Spec Kit se instaló en un contenedor que no tiene Claude Code; por eso `specify init` llevó además `--ignore-agent-tools`, que saltea el control de que el agente esté instalado (la ayuda lo dice: «Skip checks for coding agent tools like Claude Code»). Quien tiene Claude Code instalado no lo necesita. `uv` se instaló con `pip install uv==0.13.13`. La imagen `python:3.13.18-slim` no trae git: se instaló dentro del contenedor, que se descarta al terminar, con `apt-get install git` (2.47.3); por eso el contenedor corrió como root, y al final los archivos del repo se devolvieron al usuario con `chown`.
 
 Salida completa:
 

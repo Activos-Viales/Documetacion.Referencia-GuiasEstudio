@@ -1,6 +1,6 @@
-# EJ-N12.26 · Salida (sin modelo)
+# EJ-N12.26 · Salida
 
-La consola conversacional montada en el layout del panel de EJ-N4.20, sin modelo: las pruebas de componente (una por estado y una por regla), dos fallas provocadas en el SDK, una en el navegador, y una captura por estado a 1280, 768 y 390 px. La corrida con modelo (el adaptador de EJ-N12.25) es otra, y se suma a este archivo en su propia sección.
+La consola conversacional montada en el layout del panel de EJ-N4.20, sin modelo: las pruebas de componente (una por estado y una por regla), dos fallas provocadas en el SDK, una en el navegador, y una captura por estado a 1280, 768 y 390 px. La corrida con modelo (el adaptador de EJ-N12.25) es otra, y está en su propia sección, «Con modelo».
 
 ## Qué se corrió
 
@@ -19,7 +19,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
   mcr.microsoft.com/playwright:v1.62.1-noble bash /trabajo/navegador.sh
 ```
 
-- **Dónde:** el SDK trabaja sobre una copia del repo dentro del contenedor (la raíz, EJ-N4.20 y esta carpeta, sin `bin` ni `obj`); el repo se monta en sólo lectura, y de la copia salen los `cp` que deshacen cada falla provocada. El paso 10 compara la copia con el original.
+- **Dónde:** el SDK trabaja sobre una copia del repo dentro del contenedor (la raíz, EJ-N4.20, EJ-N12.20 y EJ-N12.25, que el csproj del panel referencia por `Consola:Redaccion=modelo`, y esta carpeta, sin `bin` ni `obj`); el repo se monta en sólo lectura, y de la copia salen los `cp` que deshacen cada falla provocada. El paso 10 compara la copia con el original. La salida A es anterior a esa referencia: el guion copiaba entonces la raíz, EJ-N4.20 y esta carpeta, y con las dos copias nuevas no se volvió a correr; la compilación y las pruebas con la referencia están en D.
 - **Sin base, sin API y sin modelo.** Las pruebas de componente no necesitan nada más. En el navegador, el panel corre cuatro veces con configuraciones distintas (A: redacción guionada y rol de carga; B: IA apagada y rol de carga; C: consola apagada; D: IA apagada y rol de consulta), con `Consola__EsperaMaxima=00:00:08`, y la API de tramos es un doble de sólo lectura en Node, con los dos tramos del conjunto de ejemplo (ILUSTRATIVOS). La consola no usa la API: el doble está para que la lista de tramos se dibuje detrás del alta.
 - **La redacción por partes** del panel A la hace `ChatGuionado`, un `IChatClient` sin red que devuelve fragmentos escritos de antemano cada 700 ms. No es un modelo: está para que se vea el estado «Redactando».
 
@@ -41,7 +41,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
 | B, falla provocada 3 | A 1280, la barra sin la regla que la sube a la capa de menú | — | el punto del ítem «Modo oscuro» cae en la consola, no en el menú de sesión (`n12.26-11b-falla-menu-tapado-1280.png`) |
 | C | **La primera corrida en el navegador** (una falla que no se buscó) | 1 | con el alto de la barra escrito a mano (65 px), la consola tapaba el borde de abajo de la barra a 1280 (la barra mide 68,19 px) y 22 px a 390 (la barra mide 87,38 px, porque la marca ocupa dos líneas). Se cambió por la medida del navegador (`SelectorDeLaBarra`, `consola.js`), y la corrida B lo comprueba |
 
-## Lo que sirve a quien escribe
+## Qué mirar
 
 - **Una consola, tres superficies, un estado** (B, «superficie:»): el mismo `section#consola` es lateral de 380 px a 1280, hoja inferior a 768 (empieza cerca del 40 % del alto) y pantalla completa a 390, siempre debajo de la barra; su `z-index` es 100, el valor de `--capa-consola`. Cambiar el ancho no crea otra conversación: no hay otra.
 - **El menú de sesión gana** (B, paso 11, y la falla provocada 3): la barra crea su propio contexto de apilamiento, y un menú que vive adentro no puede quedar arriba de algo que está arriba de la barra. Con la regla `.topbar:has(.is-open) { z-index: var(--capa-menu); }`, el ítem del menú es lo que está en ese punto; sin ella, es la consola.

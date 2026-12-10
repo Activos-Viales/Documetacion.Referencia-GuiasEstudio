@@ -5,10 +5,10 @@ Generado por `src/EJ-N5.9.Informe` desde la matriz y los resultados de la corrid
 ## 1. Datos de la corrida
 
 - **Compromiso:** HC-2 y HC-5 del caso de estudio (ILUSTRATIVO).
-- **Versión del código:** 23a8c99, con EJ-N5.9 sin confirmar.
+- **Versión del código:** a9d26fc, con cambios locales sin commit.
 - **Entorno:** SDK 10.0.403; base: postgis/postgis:18-3.7.
-- **Fecha:** 2026-12-09 14:28 UTC.
-- **Suites leídas:** N5.9-Aceptacion, N4.11-Domain, N4.11-WebAPI, N4.11-Application; 101 resultados.
+- **Fecha:** 2026-12-09 23:35 UTC.
+- **Suites leídas:** N4.11-WebAPI, N4.11-Domain, N5.9-Aceptacion, N4.11-Application; 102 resultados.
 
 ## 2. Resultado por historia
 
@@ -23,8 +23,9 @@ Generado por `src/EJ-N5.9.Informe` desde la matriz y los resultados de la corrid
 
 | Caso | Nivel | Cubre | Prueba | Resultado |
 | --- | --- | --- | --- | --- |
-| TC-201 | integración: API y PostGIS | todo | `N4.11-WebAPI` · `Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200` | 1 pasó |
+| TC-201 | integración: API y PostGIS | parte: no mira lo consultado | `N4.11-WebAPI` · `Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200` | 1 pasó |
 | TC-201 | unitaria: Application | parte: no consulta lo guardado | `N4.11-Application` · `El_alta_valida_guarda_el_tramo_confirma_una_vez_y_devuelve_su_id` | 1 pasó |
+| TC-201 | integración: API y PostGIS | todo | `N5.9-Aceptacion` · `TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta` | 1 pasó |
 
 **HC-2.2 · cumple.** Dado que RN99990040 ya existe, cuando intento darlo de alta otra vez, entonces el sistema lo rechaza y dice que el código ya existe.
 

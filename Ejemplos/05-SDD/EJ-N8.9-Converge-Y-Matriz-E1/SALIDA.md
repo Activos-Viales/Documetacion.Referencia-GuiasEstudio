@@ -71,7 +71,7 @@ $ git diff --stat <EJ-N8.8> <EJ-N8.9> | tail -1
 
 ## 2. Lo que pasó dentro de la sesión
 
-- **20 llamadas a `dotnet`:** 4 `build`, 9 `test`, 3 para crear la migración inicial y 4 para consultar versiones o restaurar herramientas.
+- **19 llamadas a `dotnet` que llegaron a correr,** contadas en el registro de llamadas a `dotnet` de la corrida: 4 `build`, 7 `test`, 3 para crear la migración inicial y 5 para consultar versiones o restaurar herramientas. Salen de 17 órdenes de la sesión, porque dos traen dos llamadas cada una (`dotnet tool restore && dotnet tool run …` y `dotnet --list-runtimes; dotnet --list-sdks`). Otras 6 órdenes con `dotnet` las negó el permiso de la sesión y no corrieron (`sesiones/SK-8-implement.txt`, líneas 29, 32, 135, 137, 355 y 357).
 - **Un error de compilación, en el primer `build`:** `error CS0234: The type or namespace name 'Application' does not exist in the namespace 'Tramos.Application.Tramos'`, en `tests/EJ-N1.11.Tramos.Application.Tests/ReferenciasDeApplicationTests.cs`. El plan ponía las clases nuevas en un espacio `Tramos.<Capa>.Tramos`, y eso tapaba el nombre `Tramos` en las pruebas del esqueleto. El agente movió las clases al espacio de su capa y lo anotó en `plan.md`. El segundo `build` compiló.
 - **Ninguna corrida de pruebas tuvo una prueba en rojo,** salvo la provocada. Las corridas fueron creciendo de 11 a 102 pruebas, siempre en verde. El agente lo dice: en la historia 2, las reglas se escribieron junto con las de la historia 1, «y esas pruebas no se vieron fallar antes de que existiera el código».
 - **La falla provocada** (FR-016: una prueba que falla bloquea la integración), corrida por el agente con la variable vacía:
@@ -700,6 +700,6 @@ Dos cosas que mostró la corrida:
 ## 11. Lo que queda
 
 - **T066, T080 y T091** siguen sin marcar en `tasks.md`: piden levantar el sistema con `docker compose`, y las consignas no lo dejaban. El sistema se levantó con su `compose.yaml` en EJ-N8.17, desde cero, y el alta se probó ahí en un navegador. `tasks.md` es del agente: las marcas no se tocaron.
-- **Los hallazgos de analyze sobre el cambio** (sección 8.2) quedaron sin aplicar. Converge no los ve, porque comparan documentos entre sí y no el código con la spec. Por ejemplo, `tasks.md` todavía dice «`CA-1.1` a `CA-3.6`» y «24 criterios».
+- **Los hallazgos de analyze sobre el cambio** (sección 8.2) quedaron sin aplicar. Comparar los documentos entre sí es de analyze: converge compara el código con la spec, y no vuelve tarea un texto viejo de `tasks.md` ni lo corrige, aunque puede mencionarlo. En la vuelta 3 lo mencionó (sección 8.4, «Detalle de documentación»): `tasks.md` todavía dice «`CA-1.1` a `CA-3.6`» y «24 criterios», y el archivo quedó igual.
 - **Los 7 criterios sin mutante** (CA-1.1, CA-1.5, CA-2.12, CA-3.1, CA-3.2, CA-3.4 y CA-3.6) tienen prueba en verde, pero no se los vio fallar.
 - **Las listas de control** (`checklists/`) siguen como quedaron en la sección 4.

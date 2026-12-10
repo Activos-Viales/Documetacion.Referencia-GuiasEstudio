@@ -19,7 +19,7 @@ fecha: 2026-12-09
 | Qué | Cómo |
 | --- | --- |
 | Elegir el proveedor y el modelo | Con la configuración: `IA__Proveedor`, `IA__Endpoint` e `IA__Modelo`, sin recompilar |
-| Dónde se nombra un proveedor | En un solo archivo de Infrastructure, `DependencyInjection`; Domain, Application y la API no referencian ningún paquete de IA |
+| Dónde se nombra un proveedor | En un solo archivo por ejemplo: en EJ-N12.20, `DependencyInjection` de Infrastructure, que admite sólo el cliente guionado y `ollama`; en EJ-N12.25, `RaizDeIA.cs`, que suma Gemini y Claude. Domain, Application, la API y el programa que usa la raíz no referencian ningún paquete de un proveedor |
 | Si falta la configuración | La aplicación no arranca, y el mensaje dice qué variable falta |
 | Por omisión | El cliente guionado, sin red (`appsettings.json` de la API: `"Proveedor": "guion"`); para correr con un modelo, el servidor Ollama local |
 | Datos hacia un proveedor en la nube | Sólo los inventados de los ejemplos (ILUSTRATIVOS), nunca del organismo ni de personas |
@@ -47,9 +47,10 @@ fecha: 2026-12-09
 
 - `EJ-N12.20-Puerto-Extractor`: `ConOllama_ElModeloSaleDeLaConfiguracion`, `ConOllama_SinEndpoint_NoArranca`, `SinProveedor_NoArranca`, `Application_NoReferenciaIA`, `Domain_NoReferenciaIA`, `WebAPI_NoReferenciaIA`, `Infrastructure_EsLaQueReferenciaIA`.
 - `EJ-N12.22-Herramientas-Con-Aprobacion`: `Application_NoReferenciaIA`, `Infrastructure_EsLaQueReferenciaIA`.
+- `EJ-N12.25-Tres-Proveedores`: su `SALIDA.md`, paso 1 (las pruebas sin modelo, todas en verde, entre ellas las de `RaizDeIATests` y `ArquitecturaTests`), paso 5 (Gemini o Claude sin clave: no arranca, código 2) y paso 6 (un solo archivo nombra los adaptadores, `RaizDeIA.cs`). Aquí no se nombran una por una: ese paso 1 se corrió con la verbosidad mínima, que no lista los nombres.
 
 ## Fuentes
 
-- EJ-N12.20, `Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/` (`README.md` y `SALIDA.md`, SDK 10.0.403, 2026-12-09); EJ-N12.22, `Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/SALIDA.md`.
+- EJ-N12.20, `Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/` (`README.md` y `SALIDA.md`, SDK 10.0.403, 2026-12-09); EJ-N12.22, `Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/SALIDA.md`; EJ-N12.25, `Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/` (`src/EJ-N12.25.Proveedores/RaizDeIA.cs` y `SALIDA.md`, pasos 1, 5 y 6, 2026-12-09).
 - Google. *Gemini API Additional Terms of Service*, «Unpaid Services». https://aistudio.google.com/docs/terms, vigentes desde el 2026-03-23, consultadas el 2026-12-09.
 - Lab-Documentos, *Guía de integración de la capa de IA en .NET*, revisión `19fa5b9`: §12.4 ([L2612](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9b4edd788e3c94485f5fa160e2df16af5d/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2612)) y ADR-02, §14.3 ([L2980](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9b4edd788e3c94485f5fa160e2df16af5d/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2980)), consultada el 2026-12-09.

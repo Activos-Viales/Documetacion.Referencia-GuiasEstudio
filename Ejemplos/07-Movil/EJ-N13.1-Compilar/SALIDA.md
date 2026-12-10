@@ -8,6 +8,8 @@
 4. Diferencias entre la corrida y las órdenes del lector
 5. Observaciones
 6. Salida completa
+7. La app frente al framework: `diff`, `sha1sum` y `RunAOTCompilation`
+8. Volver de segundo plano, en un emulador
 
 ## 1. Qué se corrió
 
@@ -29,7 +31,7 @@ La app que crea la plantilla de UICascaron, recién generada y sin tocar, compil
 | 3. El contenido | `dotnet build src/guia-movil.Content -c Release`: «Compilación correcta», 0 advertencias, 0 errores, en 25 s. Deja `guia-movil.Content.dll` y la salida de Blazor en `bin/Release/net10.0/wwwroot` |
 | 4. El contenedor nativo | `dotnet build src/guia-movil.Shell -c Debug -p:RuntimeIdentifier=android-x64`: «Compilación correcta», 0 advertencias, 0 errores, en 4 min 22 s. Deja `com.uicascaron.guiamovil-Signed.apk` (49.439.236 bytes) en `bin/Debug/net10.0-android/android-x64/` |
 
-En Linux, `FcDestinos` vale `net10.0-android` cuando no se lo da (`src/…Shell/…Shell.csproj`, L29 de la plantilla): por eso el paso 4 no necesita `-f`. El APK de este paso no lleva semilla, claves ni la dirección de un canal: sirve para ver que el contenedor nativo compila, no para instalarlo (eso es `scripts/guion.sh apk`, en EJ-N13.7).
+En Linux, `FcDestinos` vale `net10.0-android` cuando no se lo da (`src/…Shell/…Shell.csproj`, L29 de la plantilla): por eso el paso 4 no necesita `-f`. El APK de este paso no lleva semilla, claves ni la dirección de un canal: sirve para ver que el contenedor nativo compila y, instalado, abre sin contenido (§8); el APK con semilla y claves es el de `scripts/guion.sh apk`, en EJ-N13.7.
 
 ## 3. Las órdenes
 
@@ -87,7 +89,7 @@ dotnet build src/guia-movil.Shell -c Debug -p:RuntimeIdentifier=android-x64
 
 ## 6. Salida completa
 
-La salida del guion de la corrida, entera y sin recortes. Cada bloque cierra con una línea `#####` que marca el paso. El paso de los paquetes muestra las últimas líneas de su registro, que tiene cinco en total.
+La salida del guion de la corrida, entera y sin recortes. Cada bloque cierra con una línea `#####` que marca el paso. El paso de los paquetes muestra las últimas líneas de su registro, que tiene cinco en total. Cada línea que empieza con `$` es la orden que corrió el guion, sin los filtros que recortan su salida (`| head`, `| tee` al registro) ni el manejo de errores: en la salida original el guion imprimía un rótulo abreviado en su lugar (por ejemplo, `grep VersionUICascaron/FcDestinos Directory.Build.props`), y los rótulos se reemplazaron por las órdenes el 2026-12-09, sin tocar ninguna línea de salida. El `nuget.config` de la app se editó antes de mostrarlo, como dice §4.
 
 ```text
 $ dotnet --version
@@ -103,7 +105,7 @@ $ java -version
 openjdk version "17.0.21.1" 2026-11-17
 
 ##### VERSIONES: leídas
-$ scripts/paquetes.sh salida/feed
+$ rm -rf salida/feed && bash scripts/paquetes.sh salida/feed > /app/logs/paquetes.log 2>&1; tail -6 /app/logs/paquetes.log; ls salida/feed
 salida/feed/UICascaron.Templates.0.1.3.nupkg
 salida/feed/UICascaron.Content.Kit.0.1.3.nupkg
 salida/feed/UICascaron.Core.0.1.3.nupkg
@@ -115,7 +117,7 @@ UICascaron.Templates.0.1.3.nupkg
 UICascaron.Tools.0.1.3.nupkg
 
 ##### PAQUETES: feed local armado desde v0.1.3
-$ dotnet new install UICascaron.Templates.0.1.3.nupkg
+$ dotnet new install salida/feed/UICascaron.Templates.0.1.3.nupkg
 Se instalarán los siguientes paquetes de plantillas:
    /work/salida/feed/UICascaron.Templates.0.1.3.nupkg
 
@@ -130,7 +132,7 @@ $ dotnet new uicascaron-app -n guia-movil
 La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
 
 
-$ find . -maxdepth 3 -not -path "./src/*/*" | sort
+$ find . -maxdepth 3 -not -path './src/*/*' | sort
 .
 ./claves
 ./claves/.gitkeep
@@ -186,19 +188,19 @@ Platforms
 Red
 Resources
 Sync
-$ grep ApplicationTitle/ApplicationId/TargetFrameworks src/guia-movil.Shell/guia-movil.Shell.csproj
+$ grep -nE 'ApplicationTitle|ApplicationId>|TargetFrameworks|PackageReference' src/guia-movil.Shell/guia-movil.Shell.csproj
 30:    <TargetFrameworks>$(FcDestinos)</TargetFrameworks>
 37:    <ApplicationTitle>guia-movil</ApplicationTitle>
 39:    <ApplicationId>com.uicascaron.guiamovil</ApplicationId>
 197:    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 199:    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(VersionEfCore)" />
 203:    <PackageReference Include="UICascaron.Core" Version="$(VersionUICascaron)" />
-$ grep Sdk/TargetFramework/PackageReference src/guia-movil.Content/guia-movil.Content.csproj
+$ grep -nE 'Project Sdk|TargetFramework|PackageReference' src/guia-movil.Content/guia-movil.Content.csproj
 1:<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 14:    <TargetFramework>net10.0</TargetFramework>
 82:    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(VersionAspNetCore)" />
 88:    <PackageReference Include="UICascaron.Content.Kit" Version="$(VersionUICascaron)" />
-$ grep VersionUICascaron/FcDestinos Directory.Build.props
+$ grep -nE 'VersionUICascaron|FcDestinos' Directory.Build.props
 42:    <VersionUICascaron>0.1.3</VersionUICascaron>
 $ cat global.json
 {
@@ -207,12 +209,12 @@ $ cat global.json
     "rollForward": "latestPatch"
   }
 }
-$ grep CONTENIDO/CASCARON scripts/guion.sh
+$ grep -nE '^(CONTENIDO|CASCARON)=' scripts/guion.sh
 91:CONTENIDO="${FC_CONTENIDO:-src/guia-movil.Content}"
 92:CASCARON="${FC_CASCARON:-src/guia-movil.Shell}"
 
 ##### NUEVA: app guia-movil creada con dotnet new uicascaron-app (0.1.3)
---- nuget.config (feed local, sin GitHub Packages)
+$ sed -n '/<configuration>/,$p' nuget.config
 <configuration>
   <packageSources>
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
@@ -254,9 +256,113 @@ $ ls -l src/guia-movil.Shell/bin/Debug/net10.0-android/android-x64/*.apk
 -rw-r--r-- 1 ubuntu ubuntu 49439236 dic  9 17:38 src/guia-movil.Shell/bin/Debug/net10.0-android/android-x64/com.uicascaron.guiamovil-Signed.apk
 
 ##### CASCARON: compilado
-$ ls ~/.nuget 2>/dev/null; ls /nuget/packages | grep -i uicascaron
+$ ls -d /nuget/packages/uicascaron.*/0.1.3
 /nuget/packages/uicascaron.content.kit/0.1.3
 /nuget/packages/uicascaron.core/0.1.3
 
 ##### FIN: salida 0
 ```
+
+## 7. La app frente al framework: `diff`, `sha1sum` y `RunAOTCompilation`
+
+Tres comprobaciones sobre la app `guia-movil` que dejó la corrida de §6, sin compilar nada: si `MauiProgram.cs` y el manifiesto de Android que genera la plantilla son los mismos archivos que los del framework en `v0.1.3`, y si el proyecto del contenido trae la compilación anticipada (AOT) apagada. Sólo usan `git`, `diff`, `sha1sum` y `grep`; corrieron fuera del contenedor, con git 2.47.3, el 2026-12-09. Los dos archivos de la app no se tocaron después de `dotnet new` (su fecha de modificación es la de la creación de la app).
+
+Las órdenes, como las corre el lector: las dos primeras desde la carpeta del repositorio del framework clonado, y las demás desde la carpeta de la app.
+
+```bash
+git show v0.1.3:Demo/src/UICascaron.Shell/MauiProgram.cs > /tmp/framework-MauiProgram.cs
+git show v0.1.3:Demo/src/UICascaron.Shell/Platforms/Android/AndroidManifest.xml > /tmp/framework-AndroidManifest.xml
+diff src/guia-movil.Shell/MauiProgram.cs /tmp/framework-MauiProgram.cs && echo iguales
+diff src/guia-movil.Shell/Platforms/Android/AndroidManifest.xml /tmp/framework-AndroidManifest.xml && echo iguales
+sha1sum src/guia-movil.Shell/MauiProgram.cs src/guia-movil.Shell/Platforms/Android/AndroidManifest.xml /tmp/framework-MauiProgram.cs /tmp/framework-AndroidManifest.xml
+grep -n RunAOTCompilation src/guia-movil.Content/guia-movil.Content.csproj
+```
+
+La salida, entera (la línea `rc` es el código de salida de cada orden):
+
+```text
+$ git show v0.1.3:Demo/src/UICascaron.Shell/MauiProgram.cs > /tmp/framework-MauiProgram.cs
+rc 0
+$ git show v0.1.3:Demo/src/UICascaron.Shell/Platforms/Android/AndroidManifest.xml > /tmp/framework-AndroidManifest.xml
+rc 0
+$ diff src/guia-movil.Shell/MauiProgram.cs /tmp/framework-MauiProgram.cs && echo iguales
+iguales
+rc 0
+$ diff src/guia-movil.Shell/Platforms/Android/AndroidManifest.xml /tmp/framework-AndroidManifest.xml && echo iguales
+iguales
+rc 0
+$ sha1sum src/guia-movil.Shell/MauiProgram.cs src/guia-movil.Shell/Platforms/Android/AndroidManifest.xml /tmp/framework-MauiProgram.cs /tmp/framework-AndroidManifest.xml
+79dd1399a2dcba7f2599a2fc51dee0f05bd3aa18  src/guia-movil.Shell/MauiProgram.cs
+63884359afe5691198568116d4e44f19615249ad  src/guia-movil.Shell/Platforms/Android/AndroidManifest.xml
+79dd1399a2dcba7f2599a2fc51dee0f05bd3aa18  /tmp/framework-MauiProgram.cs
+63884359afe5691198568116d4e44f19615249ad  /tmp/framework-AndroidManifest.xml
+$ grep -n RunAOTCompilation src/guia-movil.Content/guia-movil.Content.csproj
+20:    <RunAOTCompilation>false</RunAOTCompilation>
+rc 0
+```
+
+- **`MauiProgram.cs` y `AndroidManifest.xml`:** los de la app son los del framework en `v0.1.3`, byte por byte (`diff` sin diferencias y el mismo `sha1sum`). En el repositorio del framework, el manifiesto es el mismo archivo en `e63fe48` y en `v0.1.3` (blob `0fa7936`); `MauiProgram.cs` cambia entre las dos revisiones (blob `61d4822` en `e63fe48`, `03cbf20` en `v0.1.3`).
+- **`RunAOTCompilation`:** el proyecto del contenido de la app lo trae en `false`, en la L20, la misma línea que el contenido de la demo del framework en `v0.1.3` (`Demo/src/UICascaron.Content/UICascaron.Content.csproj`, L20).
+
+## 8. Volver de segundo plano, en un emulador
+
+El APK de §2, paso 4, instalado en un emulador de Android: la app se abre, pasa a segundo plano con la tecla de inicio y vuelve. Lo que se busca es la línea `app: reanudada`, que el contenedor nativo escribe en el registro cuando la ventana vuelve a primer plano (`App.cs` de la app, en el evento `Resumed` de la ventana).
+
+- **APK:** `com.uicascaron.guiamovil-Signed.apk` de §2 (49.439.236 bytes, `sha1sum` `764d789d75c92f2eca6bdfe9400380519539366d`), compilado en Debug para `android-x64`. No lleva semilla, claves ni la dirección de un canal (§2): la app abre en la pantalla «No hay contenido para mostrar», y eso basta para ver la vuelta.
+- **Emulador:** Android 13 (API 33), `x86_64`, WebView 109.0.5414.123, en un contenedor Docker con aceleración KVM, 3 CPU y 7 GB de memoria; 2026-12-09. `adb` habla con ese emulador.
+
+Las órdenes, como las corre el lector con el APK ya instalado (`adb install -r com.uicascaron.guiamovil-Signed.apk`):
+
+```bash
+adb shell am force-stop com.uicascaron.guiamovil
+adb shell am start -W -n "$(adb shell cmd package resolve-activity --brief com.uicascaron.guiamovil | tail -1 | tr -d '\r')"
+adb shell pidof com.uicascaron.guiamovil
+adb shell input keyevent KEYCODE_HOME
+adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'
+adb shell am start -n "$(adb shell cmd package resolve-activity --brief com.uicascaron.guiamovil | tail -1 | tr -d '\r')"
+adb shell pidof com.uicascaron.guiamovil
+adb logcat -d -v time -s FC:I
+```
+
+En la corrida hubo esperas entre las órdenes: 25 s después de abrir la app, 15 s en segundo plano y 10 s después de volver. El `logcat` se cortó desde la hora del arranque con `-T`, para no mezclar registros anteriores. Las horas del registro son las del emulador, en UTC. La salida completa, sin recortes:
+
+```text
+$ adb shell am force-stop com.uicascaron.guiamovil
+$ adb shell am start -W -n "$(adb shell cmd package resolve-activity --brief com.uicascaron.guiamovil | tail -1 | tr -d '\r')"
+Starting: Intent { cmp=com.uicascaron.guiamovil/crc64e0ba110cb841d8f3.MainActivity }
+Status: ok
+Activity: com.uicascaron.guiamovil/crc64e0ba110cb841d8f3.MainActivity
+TotalTime: 6455
+$ adb shell pidof com.uicascaron.guiamovil
+3713
+$ adb shell input keyevent KEYCODE_HOME
+$ adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'
+      topResumedActivity=ActivityRecord{fed41d8 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t8}
+$ adb shell am start -n "$(adb shell cmd package resolve-activity --brief com.uicascaron.guiamovil | tail -1 | tr -d '\r')"
+Warning: Activity not started, its current task has been brought to the front
+Starting: Intent { cmp=com.uicascaron.guiamovil/crc64e0ba110cb841d8f3.MainActivity }
+$ adb shell pidof com.uicascaron.guiamovil
+3713
+$ adb logcat -d -v time -T '<hora del arranque>' -s FC:I
+--------- beginning of main
+12-09 23:33:59.298 I/FC      ( 3713): t=3358ms arranque: pantalla visible
+12-09 23:34:00.366 I/FC      ( 3713): t=4432ms db: creada /data/user/0/com.uicascaron.guiamovil/files/cascaron.db con esquema 1
+12-09 23:34:00.470 I/FC      ( 3713): t=4535ms red: RedSinServidor (señal SistemaConRed; sistema con internet)
+12-09 23:34:00.757 I/FC      ( 3713): t=4822ms ERROR claves: sin clave pública embebida: FileNotFoundException: claves/publica-demo.pem
+12-09 23:34:00.775 I/FC      ( 3713): t=4841ms red: salud falla (HttpRequestException: Connection failure)
+12-09 23:34:00.898 I/FC      ( 3713): t=4964ms semilla: el APK no trae semilla (Demo/semilla/ estaba vacía al compilar)
+12-09 23:34:00.902 I/FC      ( 3713): t=4967ms arranque: SinContenidoSano 
+12-09 23:34:00.955 I/FC      ( 3713): t=5020ms pantalla EstadoTerminal: SinContenidoSano
+12-09 23:34:01.059 I/FC      ( 3713): t=5120ms canal: GET dev/puente-1/indice.json
+12-09 23:34:02.021 I/FC      ( 3713): t=6087ms red: llamada fallida (canal HttpRequestException)
+12-09 23:34:02.024 I/FC      ( 3713): t=6090ms consulta (ArranqueEnFrio): SinRed Ninguno — dev/puente-1/indice.json: Connection failure
+12-09 23:34:02.049 I/FC      ( 3713): t=6114ms red: salud falla (HttpRequestException: Connection failure)
+12-09 23:34:12.074 I/FC      ( 3713): t=16139ms red: salud falla (HttpRequestException: Connection failure)
+12-09 23:34:32.117 I/FC      ( 3713): t=36182ms red: salud falla (HttpRequestException: Connection failure)
+12-09 23:34:44.047 I/FC      ( 3713): t=48112ms app: reanudada
+12-09 23:34:44.921 I/FC      ( 3713): t=48986ms red: salud falla (HttpRequestException: Connection failure)
+```
+
+- **La vuelta:** `app: reanudada` aparece a los 48 s del inicio del proceso, después de la pausa en segundo plano, y el proceso es el mismo antes y después (`pidof` da 3713 las dos veces). No es un arranque en frío: `am start` avisa que la tarea «has been brought to the front». La línea siguiente, `red: salud falla`, llega 0,9 s después, fuera del ritmo de los chequeos anteriores (a los 6, 16 y 36 s): coincide con el chequeo de red que `App.cs` pide al volver (`IMonitorDeRed.Reevaluar()`).
+- **Sin consulta al canal al volver:** el registro no muestra una consulta después de `app: reanudada`. Es lo que pide el código de `App.cs`: la consulta en segundo plano corre sólo si hay una versión de contenido activa, y esta app no tiene ninguna.
+- **El bloqueo después de 5 minutos no se comprueba acá.** En `SesionDelUsuario.cs` de la app, `AlVolverAlFrente` sale sin hacer nada cuando la app no usa cuenta, y la de este ejemplo no la usa: el bloqueo al volver necesita una sesión con cuenta y el desbloqueo activado.

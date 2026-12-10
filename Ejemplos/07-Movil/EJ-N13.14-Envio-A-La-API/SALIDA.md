@@ -41,6 +41,14 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/rg:ro \
 | 6 | falla B: sin la búsqueda y sin el índice único | 1 | 5 de 10 fallan; con `curl`, el mismo envío dos veces da 201 y 201, y `GET /envios` lista dos registros con la misma clave |
 | 7 | se deshacen las fallas | 0 | `cmp` rc 0 en los dos archivos; 10 de 10 en verde |
 
+**Segunda corrida** (ver «Segunda corrida» al final):
+
+| Caso | Qué | Resultado |
+| --- | --- | --- |
+| README | la orden `docker run` del README, con el repositorio montado con escritura, y las órdenes del lector | 10 de 10; 201 «nuevo» y 200 «repetido»; un registro. En la carpeta del proyecto quedan `bin/`, `obj/` y `envios.db` (con el receptor en marcha, también `envios.db-shm` y `envios.db-wal`) |
+| token vencido | un token firmado con la misma clave, con `exp` una hora antes | 401, `WWW-Authenticate: Bearer error="invalid_token", error_description="The token expired at …"` |
+| token sin `sub` | un token válido, firmado con la misma clave, sin `sub` | 500: `InvalidOperationException: El token no trae «sub»: sin autor no se escribe.` El mismo token con `sub` da 200 |
+
 **La falla A, por dentro.** El registro de EF Core de esa corrida muestra, por cada `INSERT` repetido:
 
 ```text
@@ -54,7 +62,7 @@ El receptor captura esa excepción (`DbUpdateException`), lee lo que guardó el 
 
 ## La salida completa
 
-Las líneas `$` muestran cada orden. Las que imprime la función del guion pierden las comillas: los encabezados de `curl` van entre comillas, como en el README. `[rc n]` es el código de salida. Las salidas de `dotnet test` van filtradas a las líneas de cada prueba y al total. En el paso 5, las líneas `Failed executing DbCommand` son del registro de EF Core, no de las pruebas.
+Las líneas `$` muestran cada orden. Las que imprime la función del guion pierden las comillas: los encabezados de `curl` van entre comillas, como en el README. `[rc n]` es el código de salida. Las salidas de `dotnet test` van filtradas a las líneas de cada prueba y al total. En el paso 5, las líneas `Failed executing DbCommand` son del registro de EF Core, no de las pruebas. Las líneas `$` que terminan en «(del guion; no imprime)» son órdenes que el guion corrió sin mostrarlas: en el paso 4, la espera y el `kill`; en el paso 6, la base nueva, la espera y el `kill`. Se suman para que la salida tenga todas sus órdenes; no producen salida.
 
 ```text
 
@@ -139,6 +147,8 @@ $ TOKEN_SUR=$(dotnet user-jwts create --name agente.sur --output token)
 -- los claims del token (la parte del medio, decodificada):
 {"unique_name":"agente.norte","sub":"agente.norte","jti":"9b95f5f4","aud":"http://localhost:5080","nbf":1796839635,"exp":1804615635,"iat":1796839635,"iss":"dotnet-user-jwts"}
 $ dotnet run -c Release --no-build --launch-profile http &
+$ PID=$!   # (del guion; no imprime)
+$ for i in $(seq 1 60); do curl -sf http://localhost:5080/salud >/dev/null && break; sleep 1; done   # (del guion; no imprime)
 $ curl -s http://localhost:5080/salud
 {"estado":"ok"}[rc 0]
 
@@ -234,6 +244,7 @@ $ curl -s -o /dev/null -w %{http_code}\n http://localhost:5080/referencias/zonas
 $ curl -s http://localhost:5080/envios -H Authorization: Bearer $TOKEN
 [{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.200941+00:00","estado":"guardado"},{"clave":"8a1d4e7b-2c3f-4a5b-8c9d-0e1f2a3b4c5d","ruta":"respuestas","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:19.4652675+00:00","estado":"guardado"}][rc 0]
 
+$ kill $PID; wait $PID 2>/dev/null   # (del guion; no imprime)
 -- registro del receptor:
 Using launch settings from /tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/Properties/launchSettings.json...
 warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
@@ -317,6 +328,10 @@ Total tests: 10
      Passed: 5
      Failed: 5
 -- y con curl, sobre una base nueva:
+$ cd src/EJ-N13.14.Hallazgos.Receptor   # (del guion; no imprime)
+$ ConnectionStrings__Envios="Data Source=/tmp/falla.db" dotnet run -c Release --no-build --launch-profile http &   # (del guion; no imprime)
+$ PID=$!   # (del guion; no imprime)
+$ for i in $(seq 1 60); do curl -sf http://localhost:5080/salud >/dev/null && break; sleep 1; done   # (del guion; no imprime)
 $ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/acciones/hallazgos.alta -H Authorization: Bearer $TOKEN -H Content-Type: application/json -d @/tmp/w/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/pedidos/hallazgo.json
 201
 [rc 0]
@@ -325,6 +340,7 @@ $ curl -s -o /dev/null -w %{http_code}\n -X POST http://localhost:5080/acciones/
 [rc 0]
 $ curl -s http://localhost:5080/envios -H Authorization: Bearer $TOKEN
 [{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:36.5372509+00:00","estado":"guardado"},{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T18:07:36.8258462+00:00","estado":"guardado"}][rc 0]
+$ kill $PID; wait $PID 2>/dev/null   # (del guion; no imprime)
 
 
 =================== PASO 7 · se deshacen las fallas (18:07:37 UTC)
@@ -336,4 +352,136 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 3 s - Hallazgos.Receptor.Tests.dll (net10.0)
 Wed Dec  9 18:07:43 UTC 2026
 FIN
+```
+
+## Segunda corrida: el `docker run` del README, un token vencido y un token sin `sub`
+
+- **Fecha:** 2026-12-09, de 23:40:13 a 23:41:19 UTC (el README, el token sin `sub` y el primer intento del vencido) y de 23:50:59 a 23:51:39 UTC (el vencido).
+- **La orden del README, tal cual, salvo tres cosas.** Se corrió `docker run --rm -v "$PWD":/repo -w /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API --user "$(id -u):$(id -g)" -e HOME=/tmp mcr.microsoft.com/dotnet/sdk:10.0.403`, con el montaje con escritura. Las diferencias: sin `-it` (las órdenes las corre un guion, montado aparte en sólo lectura junto con el programa de firma); `$PWD` es una copia del repositorio con su misma estructura (`global.json`, los dos `Directory.Packages.props` y esta carpeta), para no escribir en el clon de trabajo; y un nombre de contenedor. Adentro, las órdenes son las del lector (U-N13.6, «Cómo se corre»), con las salidas filtradas a lo que importa.
+- **El token vencido.** `dotnet user-jwts create --not-before … --expires-on …` con fechas en formato `2026-12-09T21:51:03Z` responde «The date provided for '--not-before' could not be parsed» y no emite nada: en la primera corrida, la variable quedó vacía y el `curl` mandó un encabezado roto (400, sin cuerpo; no cuenta). Por eso el vencido se firmó aparte, con la clave que `dotnet user-jwts` dejó en los secretos de usuario de esa máquina de prueba (no se muestra), igual que el token sin `sub`: un programa de C# de diez líneas, `dotnet run firmar.cs`, que arma un JWT HS256 con el mismo emisor y la misma audiencia. Los controles: el token vigente de `user-jwts` da 200, y el firmado aparte con `sub` da 200. La firma aparte vale; lo único que cambia es lo que se prueba.
+- **Lo tapado:** los tokens no se imprimen; de los firmados aparte va la parte del medio, decodificada, sin la firma.
+
+```text
+pwd: /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API · usuario 1000:1000 · HOME=/tmp · 2026-12-09T23:40:13Z
+$ dotnet --version
+10.0.403
+[rc 0]
+$ dotnet restore EJ-N13.14-Envio-A-La-API.slnx 2>&1 | tail -3
+  Determining projects to restore...
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 18 sec).
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 17.99 sec).
+[rc 0]
+$ dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore 2>&1 | tail -5
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.05
+[rc 0]
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build 2>&1 | tail -3
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 8 s - Hallazgos.Receptor.Tests.dll (net10.0)
+[rc 0]
+$ cd src/EJ-N13.14.Hallazgos.Receptor
+[rc 0]
+$ TOKEN=$(dotnet user-jwts create --name agente.norte --output token)
+[rc 0] (token de 313 caracteres)
+$ dotnet run -c Release --no-build --launch-profile http &
+$ PID=$!
+$ for i in $(seq 1 60); do curl -sf http://localhost:5080/salud >/dev/null && break; sleep 1; done
+[a la vuelta 2, /salud contestó]
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Idempotency-Key: 3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01" -d @../../pedidos/hallazgo.json | grep -E "^HTTP|resultado|recibidoEl" ; echo
+HTTP/1.1 201 Created
+{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T23:40:51.7480979+00:00","estado":"nuevo"}
+
+[rc 0]
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Idempotency-Key: 3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01" -d @../../pedidos/hallazgo.json | grep -E "^HTTP|resultado|recibidoEl" ; echo
+HTTP/1.1 200 OK
+{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T23:40:51.7480979+00:00","estado":"repetido"}
+
+[rc 0]
+$ curl -s http://localhost:5080/envios -H "Authorization: Bearer $TOKEN"; echo
+[{"clave":"3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-09T23:40:51.7480979+00:00","estado":"guardado"}]
+[rc 0]
+
+== H7: un token vencido (emitido por user-jwts con vigencia en el pasado)
+$ VENCIDO=$(dotnet user-jwts create --name agente.norte --not-before 2026-12-09T21:40:51Z --expires-on 2026-12-09T22:40:51Z --output token)
+[rc 0] (251 caracteres)
+-- su vigencia (la parte del medio, decodificada, sólo nbf y exp):
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $VENCIDO" -H "Content-Type: application/json" -d @../../pedidos/hallazgo.json | grep -E "^HTTP|^WWW-Authenticate|^Content-Length"
+HTTP/1.1 400 Bad Request
+Content-Length: 0
+[rc 0]
+
+== H8: un token válido sin «sub», firmado con la misma clave de user-jwts (y su control, con «sub»)
+(clave de firma leída de la máquina de prueba: 44 caracteres; no se muestra)
+[firmar con-sub rc 0]
+[firmar sin-sub rc 0]
+-- la parte del medio de cada uno, decodificada:
+{"unique_name":"agente.norte","sub":"agente.norte","aud":"http://localhost:5080","iss":"dotnet-user-jwts","nbf":1796859618,"iat":1796859618,"exp":1796860278}
+{"unique_name":"agente.norte","aud":"http://localhost:5080","iss":"dotnet-user-jwts","nbf":1796859619,"iat":1796859619,"exp":1796860279}
+-- control, con «sub»:
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $CON" -H "Content-Type: application/json" -d @../../pedidos/hallazgo.json | grep -E "^HTTP|resultado"
+HTTP/1.1 200 OK
+[rc 0]
+-- sin «sub»:
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $SIN" -H "Content-Type: application/json" -d @../../pedidos/hallazgo.json | head -3
+HTTP/1.1 500 Internal Server Error
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 23:41:18 GMT
+[rc 0]
+$ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5080/envios -H "Authorization: Bearer $SIN"
+500
+[rc 0]
+-- lo que anotó el receptor:
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      System.InvalidOperationException: El token no trae «sub»: sin autor no se escribe.
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      System.InvalidOperationException: El token no trae «sub»: sin autor no se escribe.
+
+== H3: lo que quedó en la carpeta del proyecto, con el receptor en marcha y después de pararlo
+$ ls -la | grep -E "envios|bin|obj"
+drwxr-xr-x 3 ubuntu ubuntu  4096 Dec  9 23:40 bin
+-rw-r--r-- 1 ubuntu ubuntu  4096 Dec  9 23:40 envios.db
+-rw-r--r-- 1 ubuntu ubuntu 32768 Dec  9 23:40 envios.db-shm
+-rw-r--r-- 1 ubuntu ubuntu 28872 Dec  9 23:40 envios.db-wal
+drwxr-xr-x 3 ubuntu ubuntu  4096 Dec  9 23:40 obj
+[rc 0]
+$ kill $PID; wait $PID 2>/dev/null; true
+[rc 0]
+$ ls -la | grep -E "envios"
+-rw-r--r-- 1 ubuntu ubuntu 16384 Dec  9 23:41 envios.db
+[rc 0]
+$ git --version 2>/dev/null || echo "sin git en la imagen"
+git version 2.43.0
+[rc 0]
+FIN 2026-12-09T23:41:19Z
+```
+
+```text
+pwd: /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API · 2026-12-09T23:50:59Z
+$ cd src/EJ-N13.14.Hallazgos.Receptor
+[rc 0]
+(token vigente: 313 caracteres, 2 puntos)
+$ VENCIDO=$(dotnet user-jwts create --name agente.norte --not-before 2026-12-09T21:51:03Z --expires-on 2026-12-09T22:51:03Z --output token)
+[rc 0] stdout: 1 línea(s), 0 caracteres, 0 puntos; stderr: 252 bytes
+-- no tiene forma de JWT; lo que dijo:
+
+The date provided for '--not-before' could not be parsed. Dates must consist of a date and can include an optional timestamp.
+The date provided for '--expires-on' could not be parsed. Dates must consist of a date and can include an optional timestamp.
+[firmar vencido rc 0]
+-- la parte del medio del vencido firmado aparte, decodificada:
+{"unique_name":"agente.norte","sub":"agente.norte","aud":"http://localhost:5080","iss":"dotnet-user-jwts","nbf":1796853097,"iat":1796853097,"exp":1796856697}
+[/salud contestó a la vuelta 2]
+-- control: el token vigente
+$ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5080/envios -H "Authorization: Bearer $TOKEN"
+200
+[rc 0]
+-- el vencido firmado aparte (exp hace una hora, con «sub»)
+$ curl -s -i -X POST http://localhost:5080/acciones/hallazgos.alta -H "Authorization: Bearer $FIRMADO" -H "Content-Type: application/json" -d @../../pedidos/hallazgo.json | grep -E "^HTTP|^WWW-Authenticate"
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="invalid_token", error_description="The token expired at '12/09/2026 22:51:37'"
+[rc 0]
+FIN 2026-12-09T23:51:39Z
 ```

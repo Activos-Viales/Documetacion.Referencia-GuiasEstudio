@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | `criterios.psv` | Los diez criterios de HC-2 y HC-5, numerados por su orden en la historia (HC-2.3 es el tercero) | se copian de la historia; no se tocan para que algo pase |
 | `matriz.psv` | Una fila por prueba: criterio, caso (`TC-`), qué verifica, nivel, si cubre todo el «entonces» o qué le falta, suite y prueba | quien prueba, a mano |
-| `tests/EJ-N5.9.Aceptacion.Tests/` | Los casos que faltaban: TC-203, TC-206, TC-207 y TC-502, contra la API y PostGIS, con su historia, su criterio y su caso como propiedades de NUnit | quien prueba, a mano |
+| `tests/EJ-N5.9.Aceptacion.Tests/` | Los casos que faltaban: TC-201, TC-203, TC-206, TC-207 y TC-502, contra la API y PostGIS, con su historia, su criterio y su caso como propiedades de NUnit | quien prueba, a mano |
 | `src/EJ-N5.9.Informe/` | Lee los dos `.psv` y los `.trx` de la corrida, y escribe la matriz y el informe | herramienta de apoyo |
 | `correr-aceptacion.sh` | Corre las cuatro suites (un `.trx` por suite) y después el informe | — |
 | `compose.yaml`, `.env.example` | La base de las pruebas (PostGIS) y el SDK, juntos | — |
@@ -32,7 +32,7 @@
 Precondiciones: Docker con Compose; las imágenes `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7`. Desde esta carpeta:
 
 ```bash
-cp .env.example .env          # y poner una clave propia en POSTGRES_PASSWORD; UID_GID con `id -u`:`id -g`
+cp .env.example .env          # y poner una clave propia en POSTGRES_PASSWORD; UID_GID con `id -u`:`id -g`; VERSION_DEL_CODIGO con `git rev-parse --short HEAD`
 docker compose up -d db
 docker compose run --rm pruebas
 docker compose down -v
@@ -47,8 +47,8 @@ dotnet run --project src/EJ-N5.9.Informe -- --criterios criterios.psv --matriz m
 ```
 
 **Las fallas provocadas** (las tres están en `SALIDA.md`, con su salida):
-- **A. La matriz sin los casos nuevos:** `grep -v '| N5.9-Aceptacion |' matriz.psv > /tmp/matriz-cadena.psv` y el informe con `--matriz /tmp/matriz-cadena.psv` sobre los mismos `.trx`. Todo lo que corrió pasó, y las dos historias quedan sin aceptar.
-- **B. Un criterio sin caso:** `grep -v '^HC-5.4 ' matriz.psv > /tmp/matriz-sin-hc54.psv` y el informe con esa matriz.
+- **A. La matriz sin los casos nuevos:** `grep -v '| N5.9-Aceptacion |' matriz.psv > /tmp/matriz-cadena.psv`, `mkdir -p /tmp/A` (el informe no crea la carpeta de `--salida`) y el informe con `--matriz /tmp/matriz-cadena.psv --salida /tmp/A` sobre los mismos `.trx`. Todo lo que corrió pasó, y las dos historias quedan sin aceptar.
+- **B. Un criterio sin caso:** `grep -v '^HC-5.4 ' matriz.psv > /tmp/matriz-sin-hc54.psv`, `mkdir -p /tmp/B` y el informe con esa matriz.
 - **C. Una regla rota:** en una copia de EJ-N4.11, `Bacheo.Crear` sin la regla «el bacheo tiene que estar dentro del tramo», y la corrida entera.
 
 ## Lo que este ejemplo no hace

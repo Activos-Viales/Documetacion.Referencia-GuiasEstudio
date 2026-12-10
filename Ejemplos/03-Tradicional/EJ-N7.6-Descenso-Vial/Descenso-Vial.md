@@ -59,7 +59,7 @@ Cada paso trae seis campos, siempre en este orden:
 ## Paso 1 · Problema
 
 - **Pregunta:** ¿Qué problema queremos resolver?
-- **Respuesta en el caso:** el Plan de Trabajo lo dice así: «El organismo necesita reemplazar su sistema vigente, el SAER, por un sistema web propio, de código abierto y documentado, que pueda mantener sin depender de un proveedor» (§2.1). En la porción E1 → E2, el problema se vuelve concreto: el organismo necesita registrar sus tramos y los bacheos de cada tramo, con dos tipos de usuario, uno que consulta y otro que carga, y saber quién cargó cada dato y cuándo (caso de estudio dado, sección 1).
+- **Respuesta en el caso:** el Plan de Trabajo lo dice así: «El organismo necesita reemplazar su sistema vigente, el SAER, por un sistema web propio, de código abierto y documentado, que pueda mantener sin depender de un proveedor» (§1). En la porción E1 → E2, el problema se vuelve concreto: el organismo necesita registrar sus tramos y los bacheos de cada tramo, con dos tipos de usuario, uno que consulta y otro que carga, y saber quién cargó cada dato y cuándo (caso de estudio dado, sección 1).
 - **Qué no es:** la solución. El problema todavía no nombra pantallas, tablas ni tecnología.
 
   | Malo (es una solución) | Bueno (es una necesidad) |
@@ -92,7 +92,7 @@ Cada paso trae seis campos, siempre en este orden:
 ## Paso 3 · Product Goal
 
 - **Pregunta:** ¿Cuál es el gran objetivo del producto en esta etapa?
-- **Respuesta en el caso:** el objetivo general de la práctica: «Iniciar … el desarrollo del módulo de red vial e inventario del Sistema de Gestión de la Conservación Vial, que constituye la etapa base de su hoja de ruta» (Plan de Trabajo, §2.2). En forma corta (redacción de este ejemplo): iniciar el módulo de red vial e inventario, que es la etapa base.
+- **Respuesta en el caso:** el objetivo general de la práctica: «Iniciar … el desarrollo del módulo de red vial e inventario del Sistema de Gestión de la Conservación Vial, que constituye la etapa base de su hoja de ruta» (Plan de Trabajo, §2.2). El Plan lo escribe como objetivo de la práctica: iniciar es algo que hacen los practicantes, no un estado del producto. Leído como estado del producto, que es lo que pide la Scrum Guide, en forma corta (redacción de este ejemplo): el módulo de red vial e inventario de la etapa base, completo.
 
   La Scrum Guide lo define así: «The Product Goal describes a future state of the product which can serve as a target for the Scrum Team to plan against.» Y agrega: «They must fulfill (or abandon) one objective before taking on the next.»
 
@@ -227,7 +227,7 @@ La Scrum Guide describe el Sprint Backlog como «composed of the Sprint Goal (wh
 ## Fuentes
 
 - Marco de referencia (`01-Marco-De-Referencia/Marco-De-Referencia.md`), secciones 2 y 7, y caso de estudio dado (`01-Marco-De-Referencia/Caso-De-Estudio.md`, versión 0.2.0), secciones 1 y 3.
-- Plan de Trabajo de la PPS: §2.1, §2.2, §2.5, Tarea 1, Tarea 3, Tarea 4, Anexo B, Anexo D.1 y Anexo I (glosario).
+- Plan de Trabajo de la PPS: §1, §2.2, §2.5, Tarea 1, Tarea 3, Tarea 4, Anexo B, Anexo D.1 y Anexo I (glosario).
 - The Scrum Guide, versión «November 2020», https://scrumguides.org/scrum-guide.html (consultada el 2026-12-09; licencia CC BY-SA 4.0).
 - EJ-N7.2: la guía de estudio de Scrum del repositorio público hdcm-dev/Lab-Documentos, revisión `82b2fe1`, `Guides/Metodologia-Agiles/Scrum-Guide/Estudio-Guide.md`, «Paso 1 — Formalizar la Visión del producto».
 - Los ejemplos de la guía 3 EJ-N7.5, EJ-N7.7, EJ-N7.8, EJ-N7.9 y EJ-N7.10, y de la guía 2, EJ-N5.9, en `Ejemplos/`.

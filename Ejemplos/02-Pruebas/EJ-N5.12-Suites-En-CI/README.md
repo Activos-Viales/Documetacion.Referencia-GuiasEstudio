@@ -58,7 +58,7 @@ dotnet test EJ-N5.12-Suites-En-CI.slnx --filter "Category!=Base&Category!=E2E&Ca
 
 ## La falla provocada
 
-En una rama, en `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs`, cambiá `public bool EstaIncompleto => Codigo is null;` por `public bool EstaIncompleto => false;`. Corré la misma orden de arriba: termina en rojo, en el paso 4. Después, `git restore` sobre el archivo.
+En el árbol de trabajo, sin commit, en `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs`, cambiá `public bool EstaIncompleto => Codigo is null;` por `public bool EstaIncompleto => false;`. Corré la misma orden de arriba: termina en rojo, en el paso 4. Después, `git restore` sobre el archivo.
 
 ## Resultado esperado
 

@@ -4,7 +4,7 @@ El mismo caso de uso de EJ-N12.20 con cuatro clientes de chat elegidos por confi
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09 (hora de Argentina; las marcas de los registros van en UTC). Pasos 2 a 6, de 15:58:19 a 15:58:32; paso 7, de 16:02:57 a 16:05:26; pasos 1, 8 y 9, de 16:30:57 a 16:32:24.
+- **Fecha:** 2026-12-09 (hora de Argentina; las marcas de los registros van en UTC). Pasos 2 a 6, de 15:58:19 a 15:58:32; paso 7, de 16:02:57 a 16:05:26; pasos 8 y 9, de 16:30:57 a 16:32:24; paso 1, el cuarto caso del paso 3 y el modo de herramienta, de 20:31:39 a 20:32:09.
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); `dotnet --version` = `10.0.403`. Con `--user` y `HOME=/tmp`, 2 CPU y 4 GB, en una máquina Linux.
 - **Paquetes**, los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.AI` 10.11.0, `Microsoft.Extensions.AI.OpenAI` 10.11.0 (que trae `OpenAI` 2.14.0), `OllamaSharp` 5.5.0 y `Anthropic` 13.18.0; para las pruebas, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0.
 - **El servidor Ollama local:** el de `servidor-local/`, con `docker compose up -d` y los valores de `.env.example` (`ollama/ollama:0.40.11` y `nginx:1.27.5-alpine`, con los digest de su `SALIDA.md`), `qwen3.5:4b`, 4 CPU y 8 GB para el motor.
@@ -15,9 +15,9 @@ El mismo caso de uso de EJ-N12.20 con cuatro clientes de chat elegidos por confi
 
 | Paso | Qué | Resultado |
 | --- | --- | --- |
-| 1 | `dotnet test --filter "Category!=LLM"` | 16 pruebas, 16 pasan |
+| 1 | `dotnet test --filter "Category!=LLM"` | 19 pruebas, 19 pasan |
 | 2 | lo que arma cada adaptador para la propuesta | el esquema de la salida va en `format` (Ollama), en `response_format` (Gemini) y en `output_config.format` (Claude); la temperatura no viaja a Claude porque la raíz no la pone |
-| 3 | las mismas opciones a los tres, sin la raíz | Ollama lleva temperatura, `top_p` y `num_ctx`; Gemini, temperatura y `top_p`, y descarta `num_ctx`; el adaptador de Claude descarta las tres sin avisar |
+| 3 | las mismas opciones a los tres, sin la raíz | Ollama lleva temperatura, `top_p` y `num_ctx`; Gemini, temperatura y `top_p`, y descarta `num_ctx`; el adaptador de Claude descarta las tres sin avisar. Con una herramienta y el modo «tiene que llamar a alguna», el modo viaja como `"tool_choice":"required"` (Gemini) y `"tool_choice":{"type":"any"}` (Claude); el de Ollama no lo manda |
 | 4 | el programa con `IA__Proveedor=guion` | lista; faltan datos: área; rechazada por el tramo |
 | 5 | falla provocada: Gemini o Claude sin clave | no arranca: código 2 y el mensaje de lo que falta |
 | 6 | quién nombra los adaptadores | un solo archivo: `RaizDeIA.cs` |
@@ -38,12 +38,12 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp \
 ```text
 An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Domain/EJ-N12.20.Tramos.Domain.csproj (in 78 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Application/EJ-N12.20.Tramos.Application.csproj (in 17 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Infrastructure/EJ-N12.20.Tramos.Infrastructure.csproj (in 965 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proveedores/EJ-N12.25.Proveedores.csproj (in 4 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/tests/EJ-N12.25.Proveedores.Tests/EJ-N12.25.Proveedores.Tests.csproj (in 857 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proponer/EJ-N12.25.Proponer.csproj (in 9 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/tests/EJ-N12.25.Proveedores.Tests/EJ-N12.25.Proveedores.Tests.csproj (in 8.18 sec).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proveedores/EJ-N12.25.Proveedores.csproj (in 8.18 sec).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Infrastructure/EJ-N12.20.Tramos.Infrastructure.csproj (in 4 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proponer/EJ-N12.25.Proponer.csproj (in 4 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Application/EJ-N12.20.Tramos.Application.csproj (in 4 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Domain/EJ-N12.20.Tramos.Domain.csproj (in 3 ms).
   EJ-N12.20.Tramos.Domain -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
   EJ-N12.20.Tramos.Application -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
   EJ-N12.20.Tramos.Infrastructure -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
@@ -52,7 +52,8 @@ An issue was encountered verifying workloads. For more information, run "dotnet 
   EJ-N12.25.Proveedores.Tests -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/tests/EJ-N12.25.Proveedores.Tests/bin/Debug/net10.0/Tramos.Proveedores.Tests.dll
 Test run for /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/tests/EJ-N12.25.Proveedores.Tests/bin/Debug/net10.0/Tramos.Proveedores.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
-Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 1 s - Tramos.Proveedores.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    19, Skipped:     0, Total:    19, Duration: 615 ms - Tramos.Proveedores.Tests.dll (net10.0)
 (código de salida: 0)
 ```
 
@@ -118,7 +119,40 @@ viaja temperatura: False · top_p: False · num_ctx: False
 
 - Ollama lleva las tres.
 - El adaptador de OpenAI (Gemini) lleva temperatura y `top_p`, y descarta `num_ctx` sin error.
-- **El adaptador de Claude descarta la temperatura y `top_p` sin error ni aviso**, con `modelo-de-prueba` y también con `claude-haiku-4-5` (el cuarto caso de la prueba, que se sumó después de esta corrida y pasa en el paso 1). Si eso depende de la versión de `Anthropic` o del modelo, y si la API de Claude rechazaría esos valores, queda SIN VERIFICAR.
+- **El adaptador de Claude descarta la temperatura y `top_p` sin error ni aviso**, con `modelo-de-prueba` y también con un nombre de modelo de Claude, `claude-haiku-4-5`, el cuarto caso de la prueba:
+
+```text
+claude: POST https://api.anthropic.com/v1/messages
+cabeceras: anthropic-version, authorization, user-agent, x-stainless-arch, x-stainless-lang, x-stainless-os, x-stainless-package-version, x-stainless-retry-count, x-stainless-runtime, x-stainless-runtime-version, x-stainless-timeout
+{"max_tokens": 256, "messages": [{"role": "user", "content": [{"type": "text", "text": "Decí «listo»."}]}], "model": "claude-haiku-4-5"}
+viaja temperatura: False · top_p: False · num_ctx: False
+```
+
+  El pedido es el mismo que con `modelo-de-prueba`; sólo cambia `model`. Si eso depende de la versión de `Anthropic` o del modelo, y si la API de Claude rechazaría esos valores, queda SIN VERIFICAR.
+
+**El modo de herramienta.** `ModoDeHerramientaTests.LoQueHaceCadaAdaptadorConElModoDeHerramienta` declara una herramienta, `consultar_tramo`, y pone `ToolMode = ChatToolMode.RequireAny` (el modelo tiene que llamar a alguna herramienta). Nadie la ejecuta: la raíz no suma la invocación de funciones y el espía devuelve un texto fijo. Con el mismo `--logger "console;verbosity=detailed"`:
+
+```text
+ollama: POST http://localhost:11435/api/chat
+{"model":"modelo-de-prueba","messages":[{"role":"user","content":"¿Qué bacheos tiene el tramo RN99990020?"}],"options":{"num_predict":256},"stream":false,"think":false,"tools":[{"type":"function","function":{"name":"consultar_tramo","description":"Devuelve los bacheos de un tramo","parameters":{"type":"object","properties":{"codigoDeTramo":{"type":"string"}},"required":["codigoDeTramo"],"additionalProperties":false}}}],"CustomHeaders":{}}
+viaja la herramienta: True · tool_choice: no viaja
+```
+
+```text
+gemini: POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+{"messages":[{"role":"user","content":"¿Qué bacheos tiene el tramo RN99990020?"}],"model":"modelo-de-prueba","max_completion_tokens":256,"tools":[{"type":"function","function":{"description":"Devuelve los bacheos de un tramo","name":"consultar_tramo","parameters":{"type":"object","required":["codigoDeTramo"],"properties":{"codigoDeTramo":{"type":"string"}},"additionalProperties":false}}}],"tool_choice":"required"}
+viaja la herramienta: True · tool_choice: "required"
+```
+
+```text
+claude: POST https://api.anthropic.com/v1/messages
+{"max_tokens":256,"messages":[{"role":"user","content":[{"type":"text","text":"¿Qué bacheos tiene el tramo RN99990020?"}]}],"model":"modelo-de-prueba","tools":[{"name":"consultar_tramo","description":"Devuelve los bacheos de un tramo","input_schema":{"type":"object","properties":{"codigoDeTramo":{"type":"string"}},"required":["codigoDeTramo"],"additionalProperties":false}}],"tool_choice":{"type":"any"}}
+viaja la herramienta: True · tool_choice: {"type":"any"}
+```
+
+- La herramienta viaja con los tres, cada uno con su forma: `tools[].function` con `parameters` (Ollama y Gemini) y `tools[]` con `input_schema` (Claude).
+- **El modo «requerida» cambia de nombre:** `"tool_choice":"required"` en la forma de OpenAI (Gemini) y `"tool_choice":{"type":"any"}` en la API de Claude.
+- **El adaptador de Ollama no manda el modo, sin error ni aviso:** el pedido no trae `tool_choice` ni otro campo para eso. Qué hace cada proveedor con el modo que sí le llega queda SIN VERIFICAR: ningún pedido salió.
 
 ## 4. El programa con el guion
 

@@ -1,2 +1,2 @@
-# EJ-N11.11 · versión fija (temario §5.4.1, «Versiones»; PyPI, 2026-12-08)
+# EJ-N11.11 · versión fija (PyPI, 2026-12-08)
 openai-agents==0.26.2

@@ -12,6 +12,7 @@
 | `redactar-historia-de-usuario/references/datos-del-caso.md` | Los actores, el conjunto de ejemplo y las reglas que pueden rechazar un pedido. El agente lo lee sólo cuando usa la skill |
 | `verificar_skill.py` | Un verificador de la forma, escrito para este ejemplo, sólo con la biblioteca estándar de Python |
 | `falla/redactar-historia/SKILL.md` | Una skill con cuatro errores a propósito, para la falla provocada |
+| `falla/yaml-sin-comillas/SKILL.md` | La segunda falla: un valor de `description` con «: » sin comillas, que el verificador no detecta |
 | `SALIDA.md` | Las órdenes y lo que imprimieron |
 
 En un proyecto, la carpeta de la skill va en `.claude/skills/redactar-historia-de-usuario/` (para Claude Code) o donde la busque el agente que se use. El nombre de la carpeta tiene que ser igual al `name`.
@@ -34,6 +35,8 @@ docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE
   python verificar_skill.py falla/redactar-historia
 ```
 
+La segunda falla, igual, con `falla/yaml-sin-comillas`: el verificador la da por buena (ver «Lo que no se comprobó»).
+
 Con Python 3.13 instalado, alcanza con `python verificar_skill.py redactar-historia-de-usuario`. El verificador sale con 0 si la skill pasa y con 1 si no.
 
 ## Qué comprueba el verificador
@@ -45,4 +48,4 @@ La especificación remite a su herramienta de referencia, `skills-ref` (https://
 ## Lo que no se comprobó
 
 - **Que la skill sirva.** El verificador mira la forma: del cuerpo sólo lee los enlaces y cuenta las líneas. Un cuerpo que pidiera historias sin criterios no lo detectaría. Lo que hace la skill sólo se ve cuando un agente con un modelo la usa, y esa corrida no está en esta carpeta.
-- **El YAML completo.** El verificador lee sólo `clave: valor` y un mapa de un nivel, que es lo que usan estas skills. Un bloque de varias líneas (`|`, `>`) no lo lee y lo da por error, aunque sea YAML válido (SIN VERIFICAR: sale de leer el código, no de una corrida).
+- **El YAML completo.** El verificador lee sólo `clave: valor` y un mapa de un nivel, que es lo que usan estas skills. Parte cada línea en el primer «:», así que un valor con «: » sin comillas lo lee como texto y lo aprueba, aunque en YAML ese valor va entre comillas: `falla/yaml-sin-comillas` pasa con 0 errores (`SALIDA.md`, «La segunda falla»). Un bloque de varias líneas (`|`, `>`) no lo lee y lo da por error, aunque sea YAML válido (SIN VERIFICAR: sale de leer el código, no de una corrida).

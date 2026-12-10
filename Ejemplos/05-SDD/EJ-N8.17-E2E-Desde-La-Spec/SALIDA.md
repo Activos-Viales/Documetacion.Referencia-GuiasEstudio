@@ -35,6 +35,19 @@ panel       guias-sdd-e1-panel                           Up 3 seconds           
 
 La historia P1 de `specs/001-alta-tramo/spec.md` es «Dar de alta un tramo válido». La spec pide sus pruebas (FR-013 a FR-016), pero Spec Kit no tiene un paso propio de E2E: el escenario de la historia se toma tal cual y el caso se escribe a mano, con la forma de la guía 2 (U-N5.5, EJ-N5.11): llegar, actuar y verificar; cada control por su etiqueta y cada botón por su rol y su nombre; el navegador en otro contenedor; y antes de tocar nada, la espera del primer dibujo del circuito de Blazor. El caso es CA-1.1, palabra por palabra (está citado en el comentario de la clase). El código, en `a/tests/EJ-N8.17.Tramos.E2E/`.
 
+**Cómo se armó `a/`.** La base del caso (`E2EBase.cs`) y el proyecto de pruebas, que cambia sólo de nombre, se copian de EJ-N5.11, con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías. Desde la carpeta de EJ-N8.17:
+
+```bash
+O=../../02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/tests/EJ-N5.11.Tramos.E2E
+D=a/tests/EJ-N8.17.Tramos.E2E
+mkdir -p "$D"
+cp ../../../global.json ../../../Directory.Packages.props a/
+cp "$O/E2EBase.cs" "$D/"
+cp "$O/EJ-N5.11.Tramos.E2E.csproj" "$D/EJ-N8.17.Tramos.E2E.csproj"
+```
+
+Después, en `E2EBase.cs` cambian dos líneas y se quitan dos (el comentario que nombraba el panel de EJ-N4.10 y el informe de `ContarLoQueSeVeia`), y `AltaDeUnTramoValidoTests.cs` se escribe a mano. Estas órdenes se registraron después de la corrida: repetidas el 2026-12-09 sobre una copia del árbol, terminan con código 0, y `diff -r` contra `a/` difiere sólo en esas cuatro líneas de `E2EBase.cs` y en `AltaDeUnTramoValidoTests.cs`.
+
 ### 2.1 En verde
 
 ```text
@@ -366,6 +379,8 @@ Intenté probar sin sistema dos ramas más: la API que no responde y una URL mal
 
 No hice commit y no hay hooks de extensión registrados (`.specify/extensions.yml` no existe).
 ````
+
+**Una intervención durante la corrida.** Mientras implement corría, quien ejecutaba hizo un `git stash` en el repositorio, fuera de la sesión del agente: la línea del proyecto nuevo en `EJ-N1.11-Esqueleto.slnx` faltó cerca de 1 minuto, hasta el `git stash pop`. El informe del agente no lo menciona.
 
 ### 3.6 La batería contra el sistema, 1.ª corrida: la API no arrancó
 

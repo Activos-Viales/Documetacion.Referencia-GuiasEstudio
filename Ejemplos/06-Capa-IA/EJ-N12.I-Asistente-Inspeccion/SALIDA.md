@@ -39,8 +39,9 @@ docker compose -f base/Integracion/ID-1-Compromiso-Desde-Cero/compose.yaml -f co
 | 6. Imagen del panel, segunda vez | `publish` sin `--no-restore`: «Restored … EJ-N12.26.Tramos.Panel.csproj», y ahora `blazor.web.js` responde 200. |
 | 7. Navegador, corrida final | 12 OK, 0 fallas, salida 0, y 9 capturas (C). |
 | 8. `integracion.sh` | La API del ABM contra la base. La falla provocada: sin `DELETE`, la baja da 500 y el registro de la API dice `permission denied for table Tramos`. Con el permiso, 204 y después 404 (D). |
-| 9. `probar.sh` de ID-1 | Las mismas consultas y respuestas que en ID-1. El alta de RN99990040 da 422 porque ya la había hecho la consola (E). |
+| 9. `probar.sh` de ID-1 | Las mismas consultas que en ID-1, y cuatro respuestas distintas, cada una con su motivo: la ruta `RN9999` ya trae `RN99990040`, que dio de alta la consola; su alta da 422 y no 201; la consulta siguiente muestra el tramo de la consola (`NoPavimentada`, km 20 a 32) y no el de `probar.sh`; y el título del panel es «Inicio · Panel vial» y no «Home». `/capas`, la ruta `RN9998` vacía y el panel en 200 dan lo mismo. `probar.sh` imprime y no juzga: el veredicto sale de leer E al lado de la `SALIDA.md` de ID-1 en `95c5fdd`, §5. |
 | 10. `down` | Contenedores y red borrados. El volumen `guias-g6-id1_datos` queda, porque `down` va sin `-v`. |
+| 11. Sin archivo de claves | Aparte, con el sistema abajo: `up` se detiene antes de crear nada, con código 1. Con `--env-file` y sin el archivo, nombra el archivo que no encuentra; sin `--env-file`, las tres claves que faltan (I). |
 
 ## Lo que sirve a quien escribe
 
@@ -414,3 +415,21 @@ $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8181/_framework/blaz
  Network guias-g6-id1_default Removing 
  Network guias-g6-id1_default Removed 
 ```
+
+### I. Sin archivo de claves
+
+2026-12-09, 20:35 (hora de Argentina), con el sistema abajo y sin ningún archivo de claves. Las dos órdenes, desde esta carpeta, con el entorno vacío (`env -i`) para que ninguna variable del equipo complete las claves. La ruta absoluta del archivo se recorta con «…».
+
+```text
+$ docker compose -f base/Integracion/ID-1-Compromiso-Desde-Cero/compose.yaml -f compose.ia.yaml --env-file ../../../../viales.env up -d --wait
+couldn't find env file: …/viales.env
+(código de salida: 1)
+$ docker compose -f base/Integracion/ID-1-Compromiso-Desde-Cero/compose.yaml -f compose.ia.yaml up -d --wait
+error while interpolating services.api.environment.ConnectionStrings__Tramos: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+error while interpolating services.db.environment.POSTGRES_PASSWORD: required variable POSTGRES_PASSWORD is missing a value: falta POSTGRES_PASSWORD en el archivo de variables
+error while interpolating services.db.environment.TRAMOS_APP_CLAVE: required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables
+error while interpolating services.db.environment.TRAMOS_DUENIO_CLAVE: required variable TRAMOS_DUENIO_CLAVE is missing a value: falta TRAMOS_DUENIO_CLAVE en el archivo de variables
+(código de salida: 1)
+```
+
+En los dos casos no quedó ningún contenedor, red ni volumen del proyecto `guias-g6-id1`. La primera es la orden de `README.md`: si el archivo no está, Compose se detiene en el archivo y no dice qué clave falta. La segunda va sin `--env-file`, y en la carpeta del `compose.yaml` de ID-1 no hay ningún `.env` (sólo `.env.example`): las claves que nombra son las de los `${…:?…}` de ese `compose.yaml`.

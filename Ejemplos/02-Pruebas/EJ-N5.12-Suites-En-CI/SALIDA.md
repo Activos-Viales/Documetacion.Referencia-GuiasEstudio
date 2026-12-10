@@ -159,7 +159,7 @@ El filtro se ve en dos renglones. Con él, NUnit dice `Running selected tests` y
 
 ## 2. Rojo provocado: la regla del tramo rota a propósito
 
-En una rama, el cambio:
+En el árbol de trabajo, sin commit, el cambio:
 
 ```diff
 --- a/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs

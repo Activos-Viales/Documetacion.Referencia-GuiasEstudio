@@ -75,7 +75,7 @@ gantt
 Cuatro decisiones de forma, para copiarlas en el plan propio:
 - `dateFormat X` y `axisFormat %s`: mermaid no tiene una unidad «hora acumulada», así que cada hora se escribe como un segundo contado desde 0 y el eje muestra ese número. Es la misma forma que usa la Figura 2 del Plan. Una duración `8s` se lee «8 horas».
 - Cada hito lleva `milestone` y dura `0s`: es un instante, no un tramo de trabajo.
-- `after` dibuja la dependencia: el bacheo empieza `after ma`, el hito de A. Si el tramo llega tarde, la barra se corre sola.
+- `after` fija el inicio: la barra empieza donde termina lo que nombra. El bacheo empieza `after ma`, el hito de A; la dependencia se ve por la posición de la barra, no por una flecha, y se escribe en la tabla de dependencias (sección 5). Si el tramo llega tarde, la barra se corre sola.
 - `crit` marca la barra que decide el tercer contraste.
 
 ## 4. Los hitos
@@ -95,7 +95,7 @@ Las filas salen de la tabla de Encuentros del Plan (§2.5) y de los contrastes d
 
 ## 5. Las dependencias y los riesgos
 
-Ninguna de las dos cosas se ejecuta: se declaran al armar el plan y se vigilan en los hitos. Por eso no tienen barra propia en el gantt. Una dependencia aparece sólo como la flecha `after` de la tarea que espera.
+Ninguna de las dos cosas se ejecuta: se declaran al armar el plan y se vigilan en los hitos. Por eso no tienen barra propia en el gantt. Una dependencia aparece en él sólo como el `after` de la barra que espera: la barra empieza donde termina el hito ajeno, y la dependencia se ve por su posición, no por una flecha.
 
 **Lo que tiene que pasar antes para que la porción B avance:**
 

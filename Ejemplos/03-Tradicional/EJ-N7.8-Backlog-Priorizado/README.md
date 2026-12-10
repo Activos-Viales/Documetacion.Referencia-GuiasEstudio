@@ -40,8 +40,8 @@ Si movés un ítem del Bloque 3 arriba del Bloque 1, la orden 2 lo señala y ter
 1. Cada ítem tiene orden, lugar, incremento, refinamiento y dependencias.
 2. Los lugares son sólo cinco y van en orden: Compromiso, Bloque 1, Bloque 2, Bloque 3 y Horizonte.
 3. El compromiso es el 1.º incremento; los Bloques 1 y 2, el 2.º y el 3.º; el Bloque 3 y el horizonte no tienen incremento.
-4. Las historias del compromiso son HC-1 a HC-9, con criterios en el caso; las de los Bloques 1 y 2 sólo están listadas.
-5. Ninguna dependencia apunta hacia abajo.
+4. Las historias del compromiso son HC-1 a HC-9, con criterios en el caso; las de los Bloques 1 y 2 sólo están listadas, con su título. La tarea 2 del Plan pide además su criterio principal: aquí falta, y escribirlo es el ejercicio de T-N7.5.2.
+5. «Depende de» lleva sólo números de fila, y ninguna dependencia apunta hacia abajo.
 6. Los tipos de elemento siguen el orden del organismo, y el recorte se lee de abajo hacia arriba.
 7. Las citas del Plan de Trabajo y de la Scrum Guide son textuales.
 

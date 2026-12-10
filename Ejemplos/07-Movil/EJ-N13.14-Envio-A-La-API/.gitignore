@@ -1,0 +1,5 @@
+# La base que crea el receptor al arrancar (EnsureCreated) en la carpeta del proyecto, con los dos archivos
+# que SQLite usa mientras está abierta (modo WAL). Es un dato de cada corrida: no se versiona.
+envios.db
+envios.db-shm
+envios.db-wal

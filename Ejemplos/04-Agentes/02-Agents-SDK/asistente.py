@@ -69,9 +69,9 @@ def armar_agentes(inventario: Inventario) -> Agent:
     # reasoning_effort "none": sin eso, qwen3.5:4b gasta los tokens pensando y responde vacío.
     ajustes = ModelSettings(temperature=0, max_tokens=256, extra_body={"reasoning_effort": "none"})
 
-    # tool_choice="required": el registrador tiene que llamar a registrar_bacheo antes de contestar. Sin eso, el
-    # modelo contestó «Anoté un bacheo…» sin llamarla (SALIDA.md, corrida 1). Después de la primera llamada, el
-    # SDK vuelve el tool_choice a automático (reset_tool_choice), para no quedar en un bucle.
+    # tool_choice="required": el registrador tiene que llamar a registrar_bacheo antes de contestar. Solo no
+    # alcanzó (SALIDA.md, corrida 2): llamó con el filtro del handoff (corrida 3). Si hace falta junto al filtro,
+    # no se separó. Después de una llamada, el SDK vuelve el tool_choice a "auto" (reset_tool_choice).
     registrador = Agent(
         name="registrador",
         instructions=("Anotás bacheos. Para anotar, siempre llamás a registrar_bacheo: nunca digas que anotaste "

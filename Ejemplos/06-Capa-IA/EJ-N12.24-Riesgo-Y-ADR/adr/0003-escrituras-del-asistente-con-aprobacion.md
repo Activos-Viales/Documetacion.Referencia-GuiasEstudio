@@ -60,6 +60,8 @@ Reglas que van con la tabla:
 ## Fuentes
 
 - EJ-N12.22, `Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/` (`README.md` y `SALIDA.md`, SDK 10.0.403, 2026-12-09).
+- El caso de estudio de las guías (`01-Marco-De-Referencia/Caso-De-Estudio.md`, versión 0.2.0), «1. El problema y los actores», L54: «sabiendo siempre quién cargó qué y cuándo» (alternativa A).
+- El enunciado común de la guía 4, `Ejemplos/04-Agentes/00-Comun/ENUNCIADO.md`, «Las dos tareas»: la tarea 2, «Anotá un bacheo de 0,60 m² en el km 3,2 del mismo tramo.» («Contexto» y alternativa D).
 - OWASP. *LLM01:2025 Prompt Injection*, «Prevention and Mitigation Strategies»: «Enforce privilege control and least privilege access» y «Require human approval for high-risk actions». https://genai.owasp.org/llmrisk/llm01-prompt-injection/, consultada el 2026-12-09.
 - OWASP. *LLM06:2025 Excessive Agency*: «Excessive Agency is the vulnerability that enables damaging actions to be performed» a partir de salidas inesperadas, ambiguas o manipuladas del modelo; entre las defensas, «Require user approval» y «Complete mediation». https://genai.owasp.org/llmrisk/llm062025-excessive-agency/, consultada el 2026-12-09.
 - Microsoft. *ApprovalRequiredAIFunction Class*, `Microsoft.Extensions.AI.Abstractions` 10.11.0, «Remarks». https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.approvalrequiredaifunction, consultada el 2026-12-09.

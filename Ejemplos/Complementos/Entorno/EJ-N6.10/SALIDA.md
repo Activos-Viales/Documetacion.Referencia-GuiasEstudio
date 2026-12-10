@@ -8,6 +8,7 @@
 4. Lo que sirve a la escritura
 5. Salida completa
 6. Cómo se reproduce
+7. Corrida adicional: el caché de capas
 
 ## 1. Qué se corrió
 
@@ -420,3 +421,203 @@ bash Ejemplos/Complementos/Entorno/EJ-N6.10/correr.sh ../tramos-api.env
 ```
 
 Los Ids de imagen no se compararon entre construcciones: lo que hay que comparar son los tamaños, los mensajes y los códigos de salida.
+
+## 7. Corrida adicional: el caché de capas
+
+- **Fecha:** 2026-12-09, de las 20:42 a las 20:47 (UTC−3), con 2 CPU y 4 GB. Docker Engine 29.10.1; las mismas imágenes base de la §1.
+- **Qué se corrió:** tres construcciones seguidas de la imagen de la API con el `Dockerfile` de `api/`, sobre una copia del repositorio en la revisión `a9d26fc` (`git archive` de `global.json`, `Directory.Packages.props`, el `src/` de EJ-N3.16 y esta carpeta), fuera del clon: el cambio de prueba no toca el código de EJ-N3.16. Las imágenes llevan la etiqueta `guias-ent-a-cache:1` a `:3` para no pisar `tramos-api:0.1.0`, y se borraron al terminar.
+  - **A**, con el caché que había: `restore` salió del caché; el `COPY` del código y el `publish` se rehicieron. No se muestra.
+  - **B**, la misma construcción otra vez, sin cambios: todos los pasos dicen `CACHED`.
+  - **C**, después de agregar una línea de comentario al final de `Program.cs` de la API: los pasos 2 a 9 (`WORKDIR`, los `COPY` de `global.json`, `Directory.Packages.props` y los `.csproj`, y el `restore`) dicen `CACHED`; el `COPY` del código (10/11), el `publish` (11/11) y el `COPY --from=build` de la etapa final se rehacen. Los paquetes no se vuelven a bajar.
+- **Lo que no muestra:** el tiempo ahorrado: las tres corridas se hicieron con el equipo cargado, y los segundos no se comparan.
+
+```text
+### B. La misma construcción otra vez, sin cambios · 20:44:32
+$ docker build --progress=plain -f Ejemplos/Complementos/Entorno/EJ-N6.10/api/Dockerfile -t guias-ent-a-cache:2 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.08kB done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.403
+#2 DONE 0.1s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.14
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
+#5 ...
+
+#6 [build  1/11] FROM mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+#6 ...
+
+#5 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c 10.3s done
+#5 DONE 10.4s
+
+#6 [build  1/11] FROM mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e 15.6s done
+#6 DONE 15.6s
+
+#4 [internal] load build context
+#4 transferring context:
+#4 transferring context: 9.70kB 0.0s done
+#4 DONE 4.6s
+
+#7 [build 11/11] RUN dotnet publish Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj -c Release -o /app --no-restore
+#7 CACHED
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 CACHED
+
+#9 [build  3/11] COPY global.json Directory.Packages.props ./
+#9 CACHED
+
+#10 [build  2/11] WORKDIR /src
+#10 CACHED
+
+#11 [build  4/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj                 Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/
+#11 CACHED
+
+#12 [build  6/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/
+#12 CACHED
+
+#13 [build  8/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj                 Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/
+#13 CACHED
+
+#14 [build  9/11] RUN dotnet restore Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj
+#14 CACHED
+
+#15 [build 10/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/ Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/
+#15 CACHED
+
+#16 [build  5/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/EJ-N3.16.Tramos.Application.csproj       Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/
+#16 CACHED
+
+#17 [build  7/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj           Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/
+#17 CACHED
+
+#18 [stage-1 3/3] COPY --from=build /app .
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers 0.1s done
+#19 exporting manifest sha256:9ecb699d62b389ceb327d82b394741f52dbe0bfdb217b1fb76684ec421ebad4f
+#19 exporting manifest sha256:9ecb699d62b389ceb327d82b394741f52dbe0bfdb217b1fb76684ec421ebad4f 2.3s done
+#19 exporting config sha256:60e727f83d3b358bb9307594b1935309614e6aa103ecc2df0eb4ffafe4846723
+#19 exporting config sha256:60e727f83d3b358bb9307594b1935309614e6aa103ecc2df0eb4ffafe4846723 1.2s done
+#19 exporting attestation manifest sha256:45910ff93928f52c98b336d632e1c298b611ba3332cb0aa4e075bb0c47214e71
+#19 exporting attestation manifest sha256:45910ff93928f52c98b336d632e1c298b611ba3332cb0aa4e075bb0c47214e71 6.6s done
+#19 exporting manifest list sha256:890040c39b80ec66387f62213aa40a51fa6118c1f6da1919e65a27508d1ce88a
+#19 exporting manifest list sha256:890040c39b80ec66387f62213aa40a51fa6118c1f6da1919e65a27508d1ce88a 7.0s done
+#19 naming to docker.io/library/guias-ent-a-cache:2
+#19 naming to docker.io/library/guias-ent-a-cache:2 1.7s done
+#19 unpacking to docker.io/library/guias-ent-a-cache:2
+#19 unpacking to docker.io/library/guias-ent-a-cache:2 2.7s done
+#19 DONE 30.3s
+[rc 0]
+
+### C. Se cambia sólo un .cs y se construye otra vez · 20:45:46
+$ echo '// cambio de prueba: sólo el código' >> Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/Program.cs
+$ docker build --progress=plain -f Ejemplos/Complementos/Entorno/EJ-N6.10/api/Dockerfile -t guias-ent-a-cache:3 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 3.08kB done
+#1 DONE 2.8s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.14
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.403
+#3 DONE 5.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0.14
+#2 DONE 5.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
+#5 resolve mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c 4.7s done
+#5 DONE 5.3s
+
+#6 [build  1/11] FROM mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e 4.9s done
+#6 DONE 5.4s
+
+#4 [internal] load build context
+#4 transferring context: 11.43kB done
+#4 DONE 0.6s
+
+#7 [build  3/11] COPY global.json Directory.Packages.props ./
+#7 CACHED
+
+#8 [build  4/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/EJ-N3.16.Tramos.Domain.csproj                 Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/
+#8 CACHED
+
+#9 [build  6/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/EJ-N3.16.Tramos.Infrastructure.csproj Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/
+#9 CACHED
+
+#10 [build  7/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/EJ-N3.16.Tramos.Contracts.csproj           Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/
+#10 CACHED
+
+#11 [build  8/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj                 Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/
+#11 CACHED
+
+#12 [build  2/11] WORKDIR /src
+#12 CACHED
+
+#13 [build  5/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/EJ-N3.16.Tramos.Application.csproj       Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/
+#13 CACHED
+
+#14 [build  9/11] RUN dotnet restore Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj
+#14 CACHED
+
+#15 [build 10/11] COPY Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/ Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/
+#15 DONE 18.0s
+
+#16 [build 11/11] RUN dotnet publish Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/EJ-N3.16.Tramos.WebAPI.csproj -c Release -o /app --no-restore
+#16 24.00   EJ-N3.16.Tramos.Contracts -> /src/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Contracts/bin/Release/net10.0/Tramos.Contracts.dll
+#16 24.00   EJ-N3.16.Tramos.Domain -> /src/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/bin/Release/net10.0/Tramos.Domain.dll
+#16 27.15   EJ-N3.16.Tramos.Application -> /src/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Application/bin/Release/net10.0/Tramos.Application.dll
+#16 29.39   EJ-N3.16.Tramos.Infrastructure -> /src/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Infrastructure/bin/Release/net10.0/Tramos.Infrastructure.dll
+#16 39.36   EJ-N3.16.Tramos.WebAPI -> /src/Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/bin/Release/net10.0/Tramos.WebAPI.dll
+#16 39.47   EJ-N3.16.Tramos.WebAPI -> /app/
+#16 DONE 67.5s
+
+#17 [stage-1 2/3] WORKDIR /app
+#17 CACHED
+
+#18 [stage-1 3/3] COPY --from=build /app .
+#18 DONE 38.9s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 12.8s done
+#19 exporting manifest sha256:9890aa01f8f64ed78c1a798dce23d459a0684e4433bd36c26ad23a306cd41f13
+#19 exporting manifest sha256:9890aa01f8f64ed78c1a798dce23d459a0684e4433bd36c26ad23a306cd41f13 0.6s done
+#19 exporting config sha256:13d1b22656f6a5784604933cdad450c63dff152e6f747400a885ebdc54c3ae9d
+#19 exporting config sha256:13d1b22656f6a5784604933cdad450c63dff152e6f747400a885ebdc54c3ae9d 2.3s done
+#19 exporting attestation manifest sha256:baf6ea0b2b32b8812217e246c739dc283d2b0dd16d773fa0ba3654d61232e1cf
+#19 exporting attestation manifest sha256:baf6ea0b2b32b8812217e246c739dc283d2b0dd16d773fa0ba3654d61232e1cf 0.1s done
+#19 exporting manifest list sha256:01426d381610be33e3d3a8ff98043df2543bae1da88589de265d63111f75d837
+#19 exporting manifest list sha256:01426d381610be33e3d3a8ff98043df2543bae1da88589de265d63111f75d837 0.1s done
+#19 naming to docker.io/library/guias-ent-a-cache:3 0.0s done
+#19 unpacking to docker.io/library/guias-ent-a-cache:3
+#19 unpacking to docker.io/library/guias-ent-a-cache:3 0.2s done
+#19 DONE 18.6s
+[rc 0]
+```

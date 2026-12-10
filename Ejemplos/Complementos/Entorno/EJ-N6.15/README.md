@@ -49,7 +49,19 @@ En GitHub: con `ci.yml` copiado a `.github/workflows/`, cada PR que toque las ca
 
 ## La falla provocada
 
-En una rama, en `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/Persistence/Trazabilidad/AutorInterceptor.cs`, comentá la línea que anota el autor del alta (la 42), como haría alguien convencido de que «el alta ya la firma la base». Corré `ci.sh`: termina en rojo, en el paso 4. Después, `git restore` sobre el archivo.
+Desde la raíz del repositorio, en una rama de prueba:
+
+```bash
+git switch -c prueba/rojo
+```
+
+En `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/Persistence/Trazabilidad/AutorInterceptor.cs`, comentá la línea que anota el autor del alta (la 42), como haría alguien convencido de que «el alta ya la firma la base»; el cambio exacto está en `SALIDA.md` §2. Corré `ci.sh`: termina en rojo, en el paso 4. Para volver al verde y dejar la rama de prueba:
+
+```bash
+git restore Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/Persistence/Trazabilidad/AutorInterceptor.cs
+git switch main
+git branch -d prueba/rojo
+```
 
 ## Resultado esperado
 

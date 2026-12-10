@@ -21,8 +21,9 @@ Generada por `src/EJ-N5.9.Informe` desde `criterios.psv` y `matriz.psv`: no se e
 
 | Caso | Qué verifica | Nivel | Cubre | Prueba |
 | --- | --- | --- | --- | --- |
-| TC-201 | el alta válida responde 201 y la consulta de esa ubicación responde 200 | integración: API y PostGIS | todo | `N4.11-WebAPI` · `Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200` |
+| TC-201 | el alta válida responde 201 y la consulta de esa ubicación responde 200 | integración: API y PostGIS | parte: no mira lo consultado | `N4.11-WebAPI` · `Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200` |
 | TC-201 | el caso de uso guarda el tramo, confirma una vez y devuelve su id | unitaria: Application | parte: no consulta lo guardado | `N4.11-Application` · `El_alta_valida_guarda_el_tramo_confirma_una_vez_y_devuelve_su_id` |
+| TC-201 | 201, y la consulta de esa ubicación devuelve el código, la superficie y las progresivas del alta | integración: API y PostGIS | todo | `N5.9-Aceptacion` · `TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta` |
 
 **HC-2.2.** Dado que RN99990040 ya existe, cuando intento darlo de alta otra vez, entonces el sistema lo rechaza y dice que el código ya existe.
 

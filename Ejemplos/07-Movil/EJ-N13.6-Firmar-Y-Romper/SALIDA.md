@@ -47,8 +47,6 @@ Hace falta .NET 10 en tu máquina (para `dotnet new`), Docker (para compilar y p
 # 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
 export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
 export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
-dotnet nuget add source https://nuget.pkg.github.com/UICascaron-Framework/index.json \
-  --name uicascaron --username "$GITHUB_PACKAGES_USUARIO" --password "$GITHUB_PACKAGES_TOKEN" --store-password-in-clear-text
 
 # 2. La plantilla y la app
 dotnet new install UICascaron.Templates::0.1.3

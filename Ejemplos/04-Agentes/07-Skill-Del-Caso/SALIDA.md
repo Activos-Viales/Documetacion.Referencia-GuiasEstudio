@@ -93,6 +93,52 @@ $ python verificar_skill.py redactar-historia-de-usuario falla/redactar-historia
 2026-12-09T13:43:21+00:00
 ````
 
+## La segunda falla
+
+Un valor con «: » sin comillas. `falla/yaml-sin-comillas/SKILL.md` lleva `description: Redacta una historia de usuario del caso: rol, objetivo y criterios.` El verificador parte la línea en el primer «:», lee el resto como texto y la aprueba: la falla **no la detecta**. Es el límite que dice «Lo que no se comprobó».
+
+- **Fecha:** 2026-12-09, a las 20:51 (hora de Argentina; el contenedor imprime UTC, 23:51). El contenedor, con 2 CPU y 4 GB.
+- **Imagen y paquetes:** los de arriba (`python@sha256:168d3a5d…82a7`, Python 3.13.18, sin paquetes).
+- **Cómo:** la orden de arriba, con la carpeta montada en sólo lectura, y estas órdenes dentro del contenedor:
+
+````text
+2026-12-09T23:51:00+00:00
+$ python --version
+Python 3.13.18
+[rc=0]
+
+$ python verificar_skill.py falla/yaml-sin-comillas
+== falla/yaml-sin-comillas
+   name: yaml-sin-comillas
+   description: 68 caracteres (máximo 1024)
+   cuerpo: 4 líneas
+   archivos: SKILL.md
+   PASA (0 errores)
+[rc=0]
+
+$ python verificar_skill.py redactar-historia-de-usuario falla/yaml-sin-comillas
+== redactar-historia-de-usuario
+   name: redactar-historia-de-usuario
+   description: 379 caracteres (máximo 1024)
+   cuerpo: 43 líneas
+   archivos: SKILL.md, references/datos-del-caso.md
+   PASA (0 errores)
+== falla/yaml-sin-comillas
+   name: yaml-sin-comillas
+   description: 68 caracteres (máximo 1024)
+   cuerpo: 4 líneas
+   archivos: SKILL.md
+   PASA (0 errores)
+[rc=0]
+
+2026-12-09T23:51:01+00:00
+````
+
+| Qué | Resultado |
+| --- | --- |
+| `falla/yaml-sin-comillas` | PASA, 0 errores, sale con 0. `description`: 68 caracteres, el valor entero después del primer «:» |
+| Con la skill del caso | Sale con 0: las dos pasan |
+
 ## Lo que no se comprobó
 
 - Que un agente con un modelo siga la skill y escriba una historia como la del ejemplo de `SKILL.md`. Esa corrida no está aquí.

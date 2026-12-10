@@ -23,3 +23,11 @@ VALUES ('RN99990040', 20, 31.5, ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.3
 \echo 'SQLSTATE:' :SQLSTATE
 SELECT codigo, ST_SRID(geometria) AS srid_guardado FROM tramo WHERE codigo = 'RN99990040';
 DELETE FROM tramo WHERE codigo = 'RN99990040';
+
+\echo '== F5 · una línea en metros (como de 5348) sin sistema declarado (SRID 0)'
+INSERT INTO tramo (codigo, prog_inicio_km, prog_fin_km, geometria)
+VALUES ('RN99990040', 20, 31.5, ST_GeomFromText('LINESTRING(6460000 6170000, 6464500 6166700)'));
+\echo 'SQLSTATE:' :SQLSTATE
+SELECT codigo, ST_SRID(geometria) AS srid_guardado, ST_AsText(geometria) AS como_quedo
+FROM tramo WHERE codigo = 'RN99990040';
+DELETE FROM tramo WHERE codigo = 'RN99990040';

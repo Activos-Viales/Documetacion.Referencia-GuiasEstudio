@@ -54,7 +54,7 @@ abajo() {
   rm -f "$VARIABLES"
 }
 
-cd "$PRUEBAS" || { echo "ci.sh: no encuentro $PRUEBAS" >&2; exit 2; }
+cd "$PRUEBAS" || { echo "ci.sh: no encuentro $PRUEBAS" >&2; rm -f "$VARIABLES"; exit 66; }   # 66: falta la entrada (sysexits.h)
 trap abajo EXIT
 
 paso "0. Versiones"

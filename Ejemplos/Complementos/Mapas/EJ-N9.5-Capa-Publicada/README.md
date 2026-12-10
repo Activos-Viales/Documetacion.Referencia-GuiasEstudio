@@ -52,5 +52,5 @@ Pide las cuentas y los roles de EJ-N9.4 (`tramos_consulta`, `tramos_qgis`, `tram
 Las de EJ-N9.4: Docker Engine, `qgis/qgis:3.44.16-noble` y `postgis/postgis:18-3.7`, sin red. Las claves, en el mismo archivo fuera del repositorio:
 
 ```bash
-CLAVES=../../../../pruebas-mapas.env bash correr.sh
+CLAVES="$HOME/pruebas-mapas.env" bash correr.sh
 ```

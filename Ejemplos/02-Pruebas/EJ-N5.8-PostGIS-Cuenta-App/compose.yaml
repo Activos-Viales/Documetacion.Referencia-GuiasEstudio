@@ -1,7 +1,8 @@
 # EJ-N5.8 · Las pruebas de escritura contra PostGIS real, con la cuenta de la aplicación.
-# La base es la del sistema (mismas cuentas, misma imagen, mismo arranque que ID-1) con el esquema de EJ-N3.15, que ya
-# tiene la fecha y el autor del tramo. Se corre desde esta carpeta, con las claves en un archivo FUERA del repositorio
-# (copia de .env.example):
+# La base es la del sistema (misma imagen y mismo arranque que ID-1, con sus dos cuentas) con el esquema de EJ-N3.15,
+# que ya tiene la fecha y el autor del tramo. A las cuentas de ID-1 se suman los dos roles de la trazabilidad y
+# tramos_app dentro de tramos_aplicacion (db/20-cuentas.sh). Se corre desde esta carpeta, con las claves en un archivo
+# FUERA del repositorio (copia de .env.example):
 #   docker compose --env-file ../../../../pruebas.env up -d --wait db     # la base, vacía, migrada y sembrada
 #   docker compose --env-file ../../../../pruebas.env run --rm pruebas    # las pruebas, con la cuenta tramos_app
 #   docker compose --env-file ../../../../pruebas.env down -v             # todo abajo, también el volumen

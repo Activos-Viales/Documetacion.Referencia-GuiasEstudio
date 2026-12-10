@@ -30,4 +30,4 @@ Cada parte se anota con uno de los tres resultados del guion de EJ-N4.14: **sin 
 
 ## 5. Lo que esta prueba no es
 
-No es un guion automático: una prueba de punta a punta dice si el flujo hace lo que pide el criterio, y esta, si una persona lo puede usar. No es la prueba exploratoria del plan, en la que quien prueba busca fallas sin consigna fija. Y con un participante no da una tasa de la población: dice lo que le pasó a esa persona.
+No es un guion automático: una prueba de punta a punta dice si el flujo hace lo que pide el criterio, y esta, si una persona lo puede usar. No es la prueba exploratoria del Plan de Trabajo, un programa mínimo en una rama que no se integra, para reducir un riesgo. Y con un participante no da una tasa de la población: dice lo que le pasó a esa persona.

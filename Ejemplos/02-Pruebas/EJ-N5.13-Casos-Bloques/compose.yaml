@@ -46,7 +46,7 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
-      start_period: 180s                     # la base hace nueve pasos de inicio; con poca CPU tarda
+      start_period: 180s                     # la base hace siete pasos de inicio; con poca CPU tarda
       start_interval: 1s
     # Sin «ports»: la base no se publica en el equipo; las pruebas la alcanzan por la red del proyecto, como «db».
 

@@ -8,7 +8,8 @@ Las dos herramientas con aprobación, sin modelo: las pruebas, la API con el cli
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); `dotnet --version` = `10.0.403`. Con `--user` y `HOME=/tmp`, 2 CPU y 4 GB, en una máquina Linux x86_64.
 - **Paquetes**, los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.AI` 10.11.0, `OllamaSharp` 5.5.0, `Microsoft.AspNetCore.Mvc.Testing` 10.0.11, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0.
 - **Sin modelo:** todo corre con el proveedor `guion`. Ninguna prueba `[Category("LLM")]` se corrió: cómo usa un modelo de verdad estas herramientas queda SIN VERIFICAR.
-- **Cómo se corrió:** la carpeta del ejemplo, con `global.json` y `Directory.Packages.props`, se copió dentro del contenedor a `/tmp/repo`; por eso las rutas de la salida empiezan así. La API se levantó con `dotnet bin/Debug/net10.0/Tramos.WebAPI.dll` (ya compilada en el paso 1) y las órdenes `curl` se corrieron dentro del mismo contenedor, contra `http://127.0.0.1:8080`. Desde tu máquina, con la orden de `README.md`, son las mismas.
+- **Cómo se corrió:** la carpeta del ejemplo, con `global.json` y `Directory.Packages.props`, se copió dentro del contenedor a `/tmp/repo`; por eso las rutas de la salida empiezan así. La API se levantó con `dotnet bin/Debug/net10.0/Tramos.WebAPI.dll` (ya compilada en el paso 1) y las órdenes `curl` se corrieron dentro del mismo contenedor, contra `http://127.0.0.1:8080`.
+- **Con las órdenes de `README.md`,** el mismo día, de 23:32 a 23:46 UTC: el paso 1 con la raíz del repositorio montada, y el paso 2 con la API publicada en `127.0.0.1:8080` y las órdenes `curl` desde la máquina, afuera del contenedor. Están en «Con la orden de `README.md`» (paso 1) y en «Desde tu máquina» (paso 2). Las dos órdenes `docker run` llevaron, además, `--name` y límites de CPU y memoria. En esa corrida el guion ya tenía su último paso, el de las dos herramientas juntas, que ninguna de estas órdenes usa.
 - **Recortes:** en el paso 1 se quitaron las líneas en blanco y los registros de la API que imprimen las pruebas; en los pasos 3 y 4 se deja de cada prueba roja su mensaje, sin la traza.
 
 ## Resultado, paso por paso
@@ -82,6 +83,31 @@ Las 28, por nombre:
   Passed Consulta_VeSoloLaDeLectura [< 1 ms]
   Passed Consultar_SoloRecibeElTramo [< 1 ms]
   Passed ConTextoAjeno_NoSeOfreceLaDeEscritura [< 1 ms]
+```
+
+### Con la orden de `README.md`
+
+La orden de arriba, con la raíz del repositorio montada en `/repo`: las rutas empiezan con `/repo`, y `bin/` y `obj/` quedan en la carpeta del ejemplo. Pasan las mismas 28, con otros tiempos. Sin las líneas en blanco, los registros de la API ni el detalle de cada prueba:
+
+```text
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.WebAPI/EJ-N12.22.Tramos.WebAPI.csproj (in 4.07 sec).
+  Restored /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Infrastructure/EJ-N12.22.Tramos.Infrastructure.csproj (in 4.07 sec).
+  Restored /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Domain/EJ-N12.22.Tramos.Domain.csproj (in 2 ms).
+  Restored /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Application/EJ-N12.22.Tramos.Application.csproj (in 1 ms).
+  Restored /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/tests/EJ-N12.22.Tramos.Tests/EJ-N12.22.Tramos.Tests.csproj (in 3.87 sec).
+  EJ-N12.22.Tramos.Domain -> /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N12.22.Tramos.Application -> /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N12.22.Tramos.Infrastructure -> /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N12.22.Tramos.WebAPI -> /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/src/EJ-N12.22.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
+  EJ-N12.22.Tramos.Tests -> /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/tests/EJ-N12.22.Tramos.Tests/bin/Debug/net10.0/Tramos.Tests.dll
+Test run for /repo/Ejemplos/06-Capa-IA/EJ-N12.22-Herramientas-Con-Aprobacion/tests/EJ-N12.22.Tramos.Tests/bin/Debug/net10.0/Tramos.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Test Run Successful.
+Total tests: 28
+     Passed: 28
+ Total time: 2.7802 Seconds
 ```
 
 ## 2. La API con el guion
@@ -200,6 +226,20 @@ $ curl -s -H 'X-Usuario-Ejemplo: carga.ejemplo' 'http://127.0.0.1:8080/api/bache
 
 Al terminar, la API se detuvo con una señal de terminación: «Application is shutting down...», código de salida 0.
 
+### Desde tu máquina
+
+La API, con la orden de `README.md` («La API, con el guion»), y las mismas 18 órdenes `curl` de la a a la n, en el mismo orden, desde la máquina y no desde el contenedor. Las 18 respuestas fueron iguales a las de arriba, salvo el id y la fecha del bacheo nuevo, que salen del reloj y de un `Guid` nuevo: se compararon con `diff`, con el id y la fecha reemplazados. Las dos que cambian, g y h:
+
+```text
+$ curl -s -w ' [HTTP %{http_code}]' -H 'X-Usuario-Ejemplo: carga.ejemplo' -H 'Content-Type: application/json' -d '{"aprobar":true}' http://127.0.0.1:8080/api/asistente/aprobaciones/ficc_llamada-4
+{"texto":"La aplicación respondió: {\"exito\":true,\"mensaje\":\"Se registró el bacheo en RN99990020, km 3.2, 0.60 m², Detectado, con fecha 2026-12-09T23:44:43+00:00 y autor carga.ejemplo.\",\"id\":\"16374e57-9091-4054-a8a5-1eeb969e2da7\"}","pendiente":null} [HTTP 200]
+
+$ curl -s -H 'X-Usuario-Ejemplo: carga.ejemplo' 'http://127.0.0.1:8080/api/bacheos?tramo=RN99990020'
+[{"id":"3f2a7c10-0000-4000-8000-000000000001","codigoDeTramo":"RN99990020","progresivaKm":3.25,"areaM2":1.80,"estado":"Detectado","fechaAlta":"2026-11-02T09:15:00-03:00","autorAlta":"carga.ejemplo"},{"id":"3f2a7c10-0000-4000-8000-000000000002","codigoDeTramo":"RN99990020","progresivaKm":7.40,"areaM2":0.95,"estado":"Detectado","fechaAlta":"2026-11-05T11:40:00-03:00","autorAlta":"carga.ejemplo"},{"id":"3f2a7c10-0000-4000-8000-000000000003","codigoDeTramo":"RN99990020","progresivaKm":9.10,"areaM2":2.30,"estado":"Reparado","fechaAlta":"2026-10-20T08:05:00-03:00","autorAlta":"carga.ejemplo"},{"id":"16374e57-9091-4054-a8a5-1eeb969e2da7","codigoDeTramo":"RN99990020","progresivaKm":3.2,"areaM2":0.60,"estado":"Detectado","fechaAlta":"2026-12-09T23:44:43.7159932+00:00","autorAlta":"carga.ejemplo"}]
+```
+
+En j y n el inventario trae el mismo bacheo nuevo que en h. La API se detuvo con `docker stop`: «Application is shutting down...», código de salida 0.
+
 ## 3. Falla provocada: escribir sin aprobación
 
 Se reemplaza `src/EJ-N12.22.Tramos.Infrastructure/AI/HerramientasDelInspector.cs` por `falla/1-sin-aprobacion/HerramientasDelInspector.cs` y se corren las mismas pruebas:
@@ -276,5 +316,6 @@ La aprobación sigue y la persona aprobó, pero lo que aprobó decía «Autor: c
 ## Lo que no se corrió
 
 - **Con modelo:** `ConModeloTests` (`[Category("LLM")]`) y la API con `IA__Proveedor=ollama`. Si un modelo de verdad pide `defectos_abiertos` antes de anotar, si respeta «tal como la dijo la persona» y qué contesta después de un rechazo: SIN VERIFICAR.
+- **Las dos herramientas juntas:** el último paso del guion, «Fijate los bacheos y anotá uno de 0,60 m² en el km 3,2 del tramo RN99990020.», pide `defectos_abiertos` y `anotar_bacheo` en la misma respuesta. No se corrió contra la API: qué responde, con tramo en la conversación y sin él, es SIN VERIFICAR.
 - **El streaming:** la API no transmite por partes; el guion tampoco.
 - **Concurrencia:** dos pedidos a la vez del mismo usuario esperan su turno (`Conversacion.Turno`); no hay prueba que lo ejercite.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # La corrida de EJ-N12.26 dentro de mcr.microsoft.com/dotnet/sdk:10.0.403.
 # /repo = el repo, en sólo lectura; /trabajo = la salida. Se trabaja sobre una copia en /tmp/repo: la raíz
-# (global.json y Directory.Packages.props), EJ-N4.20 (Contracts y la biblioteca de componentes) y este ejemplo.
+# (global.json y Directory.Packages.props), EJ-N4.20 (Contracts y la biblioteca de componentes), EJ-N12.20, EJ-N12.25 y este ejemplo.
 set -u
 exec > /trabajo/sdk.txt 2>&1
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 HOME=/tmp
@@ -10,6 +10,8 @@ copiar(){ mkdir -p "/tmp/repo/$1"; tar -C "/repo/$1" --exclude=bin --exclude=obj
 echo "inicio: $(date -u +%FT%TZ)"
 mkdir -p /tmp/repo && cp /repo/global.json /repo/Directory.Packages.props /tmp/repo/
 copiar Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos
+copiar Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor   # el csproj del panel referencia la raíz de IA de EJ-N12.25
+copiar Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores   # (Consola:Redaccion=modelo); sin modelo no se usa, pero se compila
 copiar Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel
 E=/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel
 cd $E

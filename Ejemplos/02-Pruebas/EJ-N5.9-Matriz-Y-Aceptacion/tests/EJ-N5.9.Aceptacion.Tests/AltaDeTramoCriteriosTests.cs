@@ -15,6 +15,27 @@ namespace Aceptacion.Tests;
 [Property("Historia", "HC-2")]
 public class AltaDeTramoCriteriosTests : ApiConBase
 {
+    // HC-2.1: «… entonces queda registrado y puedo consultarlo». La consulta tiene que devolver lo que se dio de alta,
+    // no sólo responder 200.
+    [Test]
+    [Property("Criterio", "HC-2.1")]
+    [Property("Caso", "TC-201")]
+    public async Task TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta()
+    {
+        var (estado, respuesta, _) = await PedirAsync(HttpMethod.Post, "/api/tramos",
+            """{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}""");
+        Assert.That(estado, Is.EqualTo(HttpStatusCode.Created));
+
+        var (consulta, _, json) = await PedirAsync(HttpMethod.Get, respuesta.Headers.Location!.AbsolutePath);
+        Assert.That(consulta, Is.EqualTo(HttpStatusCode.OK));
+        using var documento = JsonDocument.Parse(json);
+        var tramo = documento.RootElement;
+        Assert.That(tramo.GetProperty("codigo").GetString(), Is.EqualTo("RN99990040"));
+        Assert.That(tramo.GetProperty("superficie").GetString(), Is.EqualTo("Pavimentada"));
+        Assert.That(tramo.GetProperty("progresivaOrigenKm").GetDecimal(), Is.EqualTo(20m));
+        Assert.That(tramo.GetProperty("progresivaDestinoKm").GetDecimal(), Is.EqualTo(31.5m));
+    }
+
     // HC-2.3: «… entonces el sistema lo rechaza y dice cuál es el formato esperado».
     [Test]
     [Property("Criterio", "HC-2.3")]

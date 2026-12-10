@@ -73,11 +73,11 @@ En la plantilla de historia de usuario de la guía 3, esta tabla llena el campo 
 
 **El cierre de la porción** no es de una capa, pero sin él la historia no está terminada:
 
-| Id | Tarea | Punto de terminado | Dónde lo enseña la guía |
-| --- | --- | --- | --- |
-| HC-2-t6 | Demostrar los seis criterios ante un compañero, con la matriz criterio → caso | 1 | Guía 2, T-N5.6.1 y T-N5.6.3 (EJ-N5.9) |
-| HC-2-t7 | Pedir la revisión del alta e integrarla en una rama corta; comprobar que el sistema levanta desde cero | 4 | Complemento de entorno, U-N6.1 (la rama y su revisión) y U-N6.5 (desde cero); en el caso, el arranque desde cero es HC-9 |
-| HC-2-t8 | Dejar al día el `README.md`, la documentación del alta y el registro de avance | 6 | — |
+| Id | Tarea | Está hecha cuando | Punto de terminado | Dónde lo enseña la guía |
+| --- | --- | --- | --- | --- |
+| HC-2-t6 | Demostrar los seis criterios ante un compañero, con la matriz criterio → caso | El compañero vio la demostración de los seis criterios, y cada uno tiene en la matriz un caso que pasa | 1 | Guía 2, T-N5.6.1 y T-N5.6.3 (EJ-N5.9) |
+| HC-2-t7 | Comprobar que el sistema levanta desde cero con el alta integrada. Cada tarea de t1 a t5 entró por su propia rama corta, con su revisión | Las cinco tareas están en la rama principal con su revisión aprobada, y el sistema levanta desde cero con el alta adentro | 4 | Complemento de entorno, U-N6.1 (T-N6.1.2: la rama corta y su revisión) y U-N6.5 (desde cero); en el caso, el arranque desde cero es HC-9 |
+| HC-2-t8 | Dejar al día el `README.md`, la documentación del alta y el registro de avance | El `README.md` y la documentación dicen cómo se da de alta un tramo, y el registro de avance anota HC-2 | 6 | Guía 3, T-N7.7.2 (EJ-N7.10: el registro de avance) |
 
 El punto 5, «Toda escritura que produce queda con fecha y autor», no tiene tarea aquí: lo pide otra historia del caso, HC-8 (etapa I4). Por eso, en la etapa I2, HC-2 puede quedar aceptada y todavía no terminada (guía 2, EJ-N5.9).
 

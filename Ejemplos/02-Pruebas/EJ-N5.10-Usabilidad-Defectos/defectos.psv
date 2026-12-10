@@ -1,7 +1,9 @@
 # El registro de defectos: una fila por defecto, con lo que se vio y su solución.
 # ILUSTRATIVO: DEF-001 a DEF-003 son las dudas que la revisión heurística de EJ-N4.14 anticipa (H2, H3 y H4),
-# escritas como si una sesión las hubiera observado; no describen lo que hace el panel. DEF-004 sale de una
-# corrida: es la falla provocada C de EJ-N5.9 (sin la regla del rango, la API guarda un bacheo en el km 13).
+# escritas como si una sesión en el panel integrado las hubiera observado (el bacheo en el tramo recién cargado,
+# RN99990040); no describen lo que hace el panel. DEF-004 sale de una corrida: es la falla provocada C de EJ-N5.9
+# (sin la regla del rango, la API guarda un bacheo en el km 13); su fecha, su origen y su responsable son
+# ILUSTRATIVOS.
 #
 # id            DEF-nnn, único y estable.
 # fecha         aaaa-mm-dd, el día en que se vio.

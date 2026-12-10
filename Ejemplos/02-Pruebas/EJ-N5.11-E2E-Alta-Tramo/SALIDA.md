@@ -9,11 +9,11 @@ La E2E del alta del tramo contra el sistema de EJ-N4.10 (la base, la API y el pa
   - `postgis/postgis:18-3.7` (`sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`);
   - `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); `dotnet --version` da 10.0.403, el que fija `global.json`;
   - `mcr.microsoft.com/playwright:v1.62.1-noble` (`sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e`): Node v24.18.1 y Chromium de la revisión 1234 (151.0.7922.34).
-- **Playwright:** el cliente es `Microsoft.Playwright` 1.62.0, el que trae `Microsoft.Playwright.NUnit` 1.62.0 de `Directory.Packages.props`. El servidor es `playwright@1.62.0`, que `npx` baja de npm al arrancar el contenedor del navegador, y usa el Chromium de la imagen: la revisión que pide (1234) es la que trae la imagen (paso 1). La documentación de Playwright pide la misma versión en las pruebas y en el servidor (https://playwright.dev/dotnet/docs/docker, «Remote connection»); la imagen es de la 1.62.1, y el servidor y el cliente, de la 1.62.0.
+- **Playwright:** el cliente es `Microsoft.Playwright` 1.62.0, el que trae `Microsoft.Playwright.NUnit` 1.62.0 de `Directory.Packages.props`. El servidor es `playwright@1.62.0`, que `npx` baja de npm al arrancar el contenedor del navegador, y usa el Chromium de la imagen: la revisión que pide (1234) es la que trae la imagen (paso 1). La documentación de Playwright pide la misma versión en las pruebas y en el servidor (https://playwright.dev/dotnet/docs/docker, «Remote connection»); la imagen es de la 1.62.1, y el servidor y el cliente, de la 1.62.0. Que la restauración resuelve el cliente en la 1.62.0 lo muestra `dotnet list package --include-transitive` (paso 7, corrido aparte el mismo día).
 - **Cómo:** con `compose.yaml` desde esta carpeta, el proyecto `guias-ej-n5-11` y la clave en un archivo fuera del repositorio. Se sumó un segundo archivo, también fuera del repositorio (`-f`), con dos cambios que no son del ejemplo:
   - límites de CPU y memoria por servicio, 2 CPU y 4 GB en total;
   - la base en memoria (`tmpfs` en `/var/lib/postgresql`) en lugar del volumen. Con el equipo muy cargado, el primer intento con el volumen se cortó en la inicialización: el servidor temporal no terminó de cerrarse en 60 s (`pg_ctl: server does not shut down`) y la base salió con 1. La SALIDA de EJ-N4.10 cuenta lo mismo y lo resolvió igual. El `compose.yaml` del ejemplo sigue con el volumen.
-- **Las órdenes** se escriben como las correría el lector, sin `--env-file` ni `-f`.
+- **Las órdenes** se escriben como las correría el lector, con `--env-file ../../../../e2e.env`, omitido en cada línea; el `-f` del segundo archivo no es del lector.
 - **`[rc=…]`** es el código de salida de la orden.
 - **Los intentos anteriores**, de 17:42 a 17:54 UTC: el primero es el `up` que se cortó en la base (arriba); el segundo, ya con la base en memoria, dio el mismo verde y el mismo rojo del código repetido. Su falla provocada no valió: `apagar-api` anotaba el número de proceso de la subshell y no el de la API, y la API siguió respondiendo («la API responde: 200»). Se corrigió `sistema.sh` (la función `servicio` y la espera en `apagar-api`), se bajó todo con `down -v` y se corrió de nuevo desde cero. Lo de abajo es esa segunda corrida.
 
@@ -28,6 +28,7 @@ La E2E del alta del tramo contra el sistema de EJ-N4.10 (la base, la API y el pa
 | 4 | **Rojo, la falla provocada:** la API apagada (`la API responde: 000`). La pantalla queda en `Indisponible`, con «No se pudo guardar: el servicio de tramos no responde…», y lo cargado sigue en el formulario | Failed: 1 |
 | 5 | Sin `E2E__Panel` ni `E2E__Navegador`, el caso queda ignorado; con el filtro `Category!=E2E`, no corre | Skipped: 1; ninguna prueba |
 | 6 | `down -v`: los contenedores, la red y el volumen, borrados | rc 0 |
+| 7 | Aparte (2026-12-09, de 20:31 a 20:40, hora de Argentina): `dotnet list package --include-transitive` del proyecto de la prueba, en una copia dentro del contenedor del SDK 10.0.403, con el `Directory.Packages.props` de la raíz: `Microsoft.Playwright.NUnit` 1.62.0 y, transitivo, `Microsoft.Playwright` 1.62.0 | rc 0 |
 
 En los dos rojos, el mensaje de Playwright dice qué esperaba y qué encontró (`'Exito'` contra `'ErrorDeEntrada'` o `'Indisponible'`), muestra el árbol accesible de la página en ese momento y la línea del caso que falló (`AltaDelTramoTests.cs:line 34`). La base del caso agrega lo que veía la persona: el estado y los avisos.
 
@@ -303,4 +304,49 @@ $ docker compose down -v
  Network guias-ej-n5-11_default Removed 
 [rc=0]
 2026-12-09T18:01:47Z
+```
+
+### 7. El cliente de Playwright que resuelve la restauración
+
+Aparte, sin base, sistema ni navegador: el contenedor `mcr.microsoft.com/dotnet/sdk:10.0.403`, con el repositorio de sólo lectura en `/repo`, y una copia en `/tmp/w` de `global.json`, `Directory.Packages.props` y esta carpeta (sin `bin/` ni `obj/`):
+
+```text
+2026-12-09T20:31:53-03:00
+$ dotnet --version
+10.0.403
+$ dotnet restore tests/EJ-N5.11.Tramos.E2E
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /tmp/w/Ejemplos/02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/tests/EJ-N5.11.Tramos.E2E/EJ-N5.11.Tramos.E2E.csproj (in 1.12 min).
+[rc=0]
+$ dotnet list tests/EJ-N5.11.Tramos.E2E package --include-transitive
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Project 'EJ-N5.11.Tramos.E2E' has the following package references
+   [net10.0]: 
+   Top-level Package                 Requested   Resolved
+   > Microsoft.NET.Test.Sdk          17.14.0     17.14.0 
+   > Microsoft.Playwright.NUnit      1.62.0      1.62.0  
+   > NUnit                           4.3.2       4.3.2   
+   > NUnit3TestAdapter               5.0.0       5.0.0   
+
+   Transitive Package                                         Resolved
+   > Microsoft.ApplicationInsights                            2.22.0  
+   > Microsoft.Bcl.AsyncInterfaces                            6.0.0   
+   > Microsoft.CodeCoverage                                   17.14.0 
+   > Microsoft.Playwright                                     1.62.0  
+   > Microsoft.Playwright.TestAdapter                         1.62.0  
+   > Microsoft.Testing.Extensions.Telemetry                   1.5.3   
+   > Microsoft.Testing.Extensions.TrxReport.Abstractions      1.5.3   
+   > Microsoft.Testing.Extensions.VSTestBridge                1.5.3   
+   > Microsoft.Testing.Platform                               1.5.3   
+   > Microsoft.Testing.Platform.MSBuild                       1.5.3   
+   > Microsoft.TestPlatform.ObjectModel                       17.14.0 
+   > Microsoft.TestPlatform.TestHost                          17.14.0 
+   > Newtonsoft.Json                                          13.0.3  
+   > System.ComponentModel.Annotations                        5.0.0   
+
+[rc=0]
+[rc=0]
+2026-12-09T20:40:12-03:00
 ```

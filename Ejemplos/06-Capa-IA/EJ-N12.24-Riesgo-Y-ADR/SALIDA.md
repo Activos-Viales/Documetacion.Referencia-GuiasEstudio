@@ -10,23 +10,25 @@ La verificación de `Ficha-De-Riesgo-Anotar-Bacheo.md` y de los dos ADR de `adr/
 - [Las fallas provocadas](#las-fallas-provocadas)
 - [Lo que mostró la verificación](#lo-que-mostró-la-verificación)
 - [Lo que no se verificó](#lo-que-no-se-verificó)
+- [La revisión de un compañero](#la-revisión-de-un-compañero)
 
 ## Qué se verificó
 
-- **Fecha:** 2026-12-09, 16:27 (hora de Argentina).
-- **Quién:** el ejecutor del capítulo U-N12.7, con asistencia de IA. La revisión de un compañero, con la misma orden, queda para la revisión del capítulo.
+- **Fecha:** 2026-12-09, 20:37 (hora de Argentina). La primera corrida, a las 16:27, dio la misma salida; esta va después de los cambios a «Fuentes» del ADR 0003 y a la decisión y las pruebas del ADR 0004.
+- **Quién:** verificación con asistencia de IA. La revisión de un compañero está al final, en [La revisión de un compañero](#la-revisión-de-un-compañero).
 - **Sin contenedor, sin SDK y sin modelo:** la verificación es un script de `bash` que lee archivos de texto. Las pruebas que nombran la ficha y los ADR no se volvieron a correr: se comprueba que existan en el código y que figuren como `Passed` en la `SALIDA.md` de su ejemplo (EJ-N12.22: 28 de 28, SDK 10.0.403; EJ-N12.20: 18 de 18, SDK 10.0.403; las dos del 2026-12-09).
 - **Herramientas:** GNU bash 5.2.37, GNU Awk 5.2.1, GNU sed 4.9 y GNU grep 3.11, en Linux, con `LANG=es_AR.UTF-8` (los caracteres de cada campo se cuentan como caracteres, no como bytes). En macOS, SIN VERIFICAR.
 - **Documentos verificados** (sha256):
   - `Ficha-De-Riesgo-Anotar-Bacheo.md`: `b5f2ebe98d9f12f4db2e3e201d965507cdfa2332617a6fc3300056aa09a0d1af`;
   - `Plantilla-Ficha-De-Riesgo.md`: `0d5eb420463b10240fb73f99f242bf42471d45bf6e60709717ff4f8113e733dc`;
   - `Plantilla-ADR.md`: `92c95a50e21aa13e7ee7598f99ff80e0982fa5fbe855341c56c5232ecb3c749a`;
-  - `adr/0003-escrituras-del-asistente-con-aprobacion.md`: `d4d0020044de2f03844801fd415e37b9b3db7048e64edff71ea7eddead35fd50`;
-  - `adr/0004-proveedor-por-configuracion.md`: `603506a7fbd848abe4c2ba2720c66be7944e05808e32f4dd61e86d65e7417566`;
+  - `adr/0003-escrituras-del-asistente-con-aprobacion.md`: `1b4999c33cff283c89fb8fc338f835e92a79e336688a1a024a3de5a11caf1d3a`;
+  - `adr/0004-proveedor-por-configuracion.md`: `51000d68479fdaeb9722b7a4421dbfb67732e504086f71cd25e52369ed3fcd5a`;
   - `verificar.sh`: `2963cb848b9fd7235acd2c4b70ca18a4852ee59c90882e1b6cc36de4589c4455`;
 - **Salidas que lee la verificación** (sha256):
   - `EJ-N12.22-Herramientas-Con-Aprobacion/SALIDA.md`: `59d9fd73e063f811be61e87cd485c5e44f33a85bcb526eade3766e6799556316`;
   - `EJ-N12.20-Puerto-Extractor/SALIDA.md`: `ce34db6153bfb53dee55d1d631d67a688ba0e292e87d2decd9bf61237de4eb05`;
+  - de EJ-N12.25, que el ADR 0004 cita por los pasos 1, 5 y 6 de su `SALIDA.md`, el script sólo comprueba que la carpeta exista: no nombra ninguna prueba de ese ejemplo;
 - **Las fuentes de la ficha y de los ADR, releídas el 2026-12-09:** la lista OWASP Top 10 for LLM Applications 2025 (https://genai.owasp.org/llm-top-10/), las páginas de LLM01:2025 y LLM06:2025, y las condiciones del nivel gratuito de Gemini (https://aistudio.google.com/docs/terms, «Effective March 23, 2026»). Las citas de los ADR son las de esas páginas en esa fecha.
 
 ## La orden
@@ -180,3 +182,12 @@ código de salida: 1
 - **Que las pruebas sigan pasando hoy:** el script lee la `SALIDA.md` de cada ejemplo, no corre `dotnet test`. Si cambia el código de EJ-N12.22, hay que volver a correr sus pruebas y su `SALIDA.md`.
 - **La conducta de un modelo de verdad ante un adjunto con una orden escondida:** la prueba con modelo de EJ-N12.22 no se corrió; la ficha lo dice en «Medición».
 - **Los adaptadores de Gemini y de Claude** que nombra el ADR 0004: sin la clave de cada pasante no se corren (EJ-N12.25).
+- **Las pruebas de EJ-N12.25 por nombre.** El ADR 0004 las cita por los pasos de su `SALIDA.md`, y el script no las busca. En una corrida del 2026-12-09, 20:28, con la verbosidad normal (`--logger "console;verbosity=normal"`, SDK 10.0.403), pasaron las 16 que tenía entonces; 12 eran casos de una prueba con parámetros, como `SinClave_NoArranca("gemini")`, y el control 5 busca el nombre seguido de un espacio o del fin de la línea, así que esos casos no los encontraría aunque la salida de EJ-N12.25 los listara.
+
+## La revisión de un compañero
+
+2026-12-09, con asistencia de IA, contra las listas de verificación de `Plantilla-Ficha-De-Riesgo.md` y `Plantilla-ADR.md`. Se volvieron a correr `verificar.sh` y las cuatro fallas provocadas: las salidas fueron las de arriba.
+
+- **La ficha:** pasan 8 de las 9 casillas: tres canales de texto ajeno y cinco controles, cada uno con su pieza de código; 14 pruebas sin modelo que figuran como `Passed`; la medición, SIN VERIFICAR; cinco puntos en «Lo que no cubre»; `verificar.sh`, sin fallas. Los controles responden a LLM01 y LLM06, y LLM05 está declarado. La casilla 1 queda observada: «Cómo se llena» pide dos fichas cuando hay una herramienta de lectura y una de escritura, y el ejemplo trae sólo la de escritura; la de `defectos_abiertos` queda para quien lee. Aprobada.
+- **ADR 0003:** la decisión es propia; A y B se descartan con corridas, C con una fuente y D con el enunciado; consecuencias, «Deja de valer si» y pruebas, completos; sobrevive al cambio de modelo. Observado: el contexto no anclaba la frase del caso ni la tarea 2. Aprobado. Después de la revisión, «Fuentes» suma las dos anclas.
+- **ADR 0004:** las condiciones de Gemini se citan con fecha, y las alternativas, con su motivo. Observado: las pruebas citadas, de EJ-N12.20 y EJ-N12.22, admiten sólo el cliente guionado y `ollama`, y no sostienen los tres proveedores; `verificar.sh` no lo ve. Después de la revisión, la fila «Dónde se nombra un proveedor» nombra los dos archivos, y las pruebas suman los pasos 1, 5 y 6 de EJ-N12.25. Esos dos cambios no volvieron a pasar por una revisión.

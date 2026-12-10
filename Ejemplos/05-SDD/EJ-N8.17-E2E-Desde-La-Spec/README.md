@@ -6,7 +6,7 @@
 
 **Qué muestra.**
 - **Parte a.** Spec Kit no tiene un paso propio de E2E. El escenario de la historia P1 de la spec («Dar de alta un tramo válido», CA-1.1) se toma tal cual, y el caso se escribe a mano con la forma de U-N5.5: llegar, actuar y verificar, en un navegador. Se ve en verde y, con la API apagada, en rojo.
-- **Parte b.** Una spec cuya funcionalidad es la batería E2E de una pantalla que ya existe («Nuevo tramo»): el ciclo entero de Spec Kit (specify, clarify, plan, tasks e implement), sin cambiar el sistema. La batería sale con 10 casos, que pasan contra el sistema. En la 1.ª corrida, con la API caída, la batería terminó en verde con todo omitido: está en `SALIDA.md`, sección 3.6.
+- **Parte b.** Una spec cuya funcionalidad es la batería E2E de una pantalla que ya existe («Nuevo tramo»): el ciclo entero de Spec Kit (specify, clarify, plan, tasks e implement), sin cambiar el sistema. La batería sale con 10 casos, que pasan contra el sistema. En la 1.ª corrida, la API terminó al arrancar con el código 139 (la causa no se buscó: SIN VERIFICAR) y, con la API caída, la batería terminó en verde con todo omitido: está en `SALIDA.md`, sección 3.6.
 
 **Qué hay en la carpeta.**
 
@@ -27,8 +27,8 @@ DC="docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml"
 export E2E_USUARIO="$(id -u):$(id -g)"
 $DC up -d --build --wait db api panel navegador
 $DC exec db psql -U tramos -d tramos -c "INSERT INTO rutas (codigo) VALUES ('RN9999');"
-E2E_FUENTE=../a $DC run --rm pruebas dotnet test tests/EJ-N8.17.Tramos.E2E    # parte a
-$DC run --rm pruebas dotnet test tests/EJ-N1.11.Tramos.E2E                    # parte b
+E2E_FUENTE=../a $DC run --rm pruebas dotnet test tests/EJ-N8.17.Tramos.E2E --logger "console;verbosity=normal"   # parte a
+$DC run --rm pruebas dotnet test tests/EJ-N1.11.Tramos.E2E --logger "console;verbosity=normal"                   # parte b
 $DC --profile pruebas down -v
 ```
 

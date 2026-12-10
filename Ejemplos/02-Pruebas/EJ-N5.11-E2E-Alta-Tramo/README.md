@@ -19,12 +19,12 @@
 
 La prueba le habla al navegador por `E2E__Navegador` (`ws://navegador:3000/`), y el navegador al panel por `E2E__Panel` (`http://sistema:5081/`). La consulta final va a la API, `E2E__Api`: la lista de tramos del panel todavía muestra datos de ejemplo. Sin esas variables, el caso queda ignorado, no falla. Su categoría es `E2E`: un paso que filtra `Category!=E2E` no lo corre.
 
-**Precondiciones.** Docker con Compose, y red para el primer restore de NuGet y para que `npx` baje el servidor de Playwright 1.62.0. La clave de la base va en un archivo fuera del repositorio, copia de `.env.example`.
+**Precondiciones.** Docker con Compose, y red en cada `up`, porque ningún contenedor guarda su caché en un volumen: el restore de NuGet vuelve a bajar los paquetes, y `npx` vuelve a bajar el servidor de Playwright 1.62.0. La clave de la base va en un archivo fuera del repositorio, copia de `.env.example`.
 
 **Cómo se corre** (desde esta carpeta):
 
 ```bash
-cp .env.example ../../../../e2e.env        # y completá POSTGRES_PASSWORD y E2E_USUARIO ($(id -u):$(id -g))
+cp .env.example ../../../../e2e.env        # y completá POSTGRES_PASSWORD y E2E_USUARIO: los números que dan id -u e id -g, por ejemplo 1000:1000
 docker compose --env-file ../../../../e2e.env up -d --wait
 docker compose --env-file ../../../../e2e.env exec sistema bash sistema.sh probar
 docker compose --env-file ../../../../e2e.env down -v

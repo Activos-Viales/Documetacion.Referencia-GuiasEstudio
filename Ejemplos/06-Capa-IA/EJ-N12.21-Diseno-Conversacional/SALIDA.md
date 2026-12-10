@@ -8,19 +8,20 @@ La verificación de `Mapa-Conversacional-Asistente-Vial.md` contra los criterios
 - [La orden](#la-orden)
 - [La salida](#la-salida)
 - [Las fallas provocadas](#las-fallas-provocadas)
+- [La revisión de un compañero](#la-revisión-de-un-compañero)
 - [Lo que mostró la verificación](#lo-que-mostró-la-verificación)
 - [Lo que no se verificó](#lo-que-no-se-verificó)
 
 ## Qué se verificó
 
-- **Fecha:** 2026-12-09, 15:3x (hora de Argentina).
-- **Quién:** el ejecutor del capítulo U-N12.2, con asistencia de IA. La revisión de un compañero, con la misma orden, queda para la revisión del capítulo.
+- **Fecha:** 2026-12-09, 21:13 (hora de Argentina), sobre el mapa corregido después de la revisión de un compañero (su sección, más abajo). La primera verificación, del mismo día a las 15:3x, daba lo mismo salvo el control 2: T-13 y T-14 figuraban *no se hará*.
+- **Quién:** la verificación se corrió con asistencia de IA; la revisión, la de un compañero que no escribió el mapa.
 - **Sin contenedor, sin SDK y sin modelo:** la verificación es un script de `bash` que lee archivos de texto.
 - **Documentos verificados** (sha256):
-  - `Mapa-Conversacional-Asistente-Vial.md`: `686cc318906fa8ba58a2d7cd0d56280de1ed0122fc66763838fbd1dd803461fe`;
+  - `Mapa-Conversacional-Asistente-Vial.md`: `3a3b61e43793cb4eab0b8b8a087c1feda08048029ca4edb7535e1c9b94eca02e`;
   - `Plantilla-Mapa-Conversacional.md`: `f89317546b4ae66618fdcb4e4038b2be19a5e78b3de2fda85fd0a2d2e6b69ac5`;
   - `verificar.sh`: `fea71abcb57abe5311eecc7ae6a38ef19231d631fe0c450bda24cb4c2dba0f2a`.
-- **Contra qué:** los criterios de terminado de la plantilla y las páginas `@page` de `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Components/Pages/`, tal como están en el commit `aa7a889` de este repositorio.
+- **Contra qué:** los criterios de terminado de la plantilla y las páginas `@page` de `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Components/Pages/`, sin cambios desde el commit `73a6603` de este repositorio.
 - **Herramientas:** GNU bash 5.2.37, GNU Awk 5.2.1, GNU sed 4.9 y GNU grep 3.11, en Linux. En macOS, SIN VERIFICAR.
 - **Los ocho controles de `verificar.sh`:**
   1. cuántas filas tiene cada tabla;
@@ -64,8 +65,8 @@ T-09: 1 intención(es)
 T-10: 1 intención(es)
 T-11: 1 intención(es)
 T-12: no se hará (va a no promesas)
-T-13: no se hará (va a no promesas)
-T-14: no se hará (va a no promesas)
+T-13: 1 intención(es)
+T-14: 1 intención(es)
 == 3. Toda intención del anillo 1 tiene destino o herramienta
 I-01: H-01, D-01
 I-02: H-02, D-02
@@ -169,9 +170,22 @@ código de salida: 1
 - **B.** El control 6 marca la pregunta con dos filas. La batería sigue por debajo del 20 % sin fila única (1 de 24), pero cada pregunta con dos filas es una falla: el criterio del 20 % es el de la plantilla para dar el mapa por terminado, y la falla dice dónde está el hueco.
 - **C.** El control 8 marca el destino que nombra una pantalla inexistente, comparando con las páginas del panel y no con el propio mapa.
 
+## La revisión de un compañero
+
+- **Fecha:** 2026-12-09. **Quién:** un compañero que no escribió el mapa, con asistencia de IA.
+- **Contra qué:** los criterios de terminado de las tablas de `Plantilla-Mapa-Conversacional.md`, el caso de estudio (las historias, el diccionario v1, las etapas y la matriz nivel × operación) y el panel de EJ-N4.20.
+- **La orden, repetida** sobre el mapa de entonces: los mismos sha256, `sin fallas` y código de salida 0.
+
+Lo que encontró, y cómo quedó el mapa:
+1. **T-13 y T-14 estaban marcadas *no se hará*, y el caso les pone fecha.** Ver los tramos en un mapa llega con el Bloque 1 (etapas del caso, I6), y la matriz (sección 6) deja que el nivel 2 corrija la ruta y el código de un tramo en los Bloques 1 y 2. Las dos pasaron a *con fecha*, con esa fuente. T-13 se suma a I-02, que dice que el panel todavía no tiene el mapa, y T-14 ya estaba en I-15. Por eso el control 2 cambia: las dos tienen ahora una intención.
+2. **«Superficie del bache» no es un falso amigo.** El diccionario pone la superficie en el tramo y el área en el bacheo, pero con «del bache» el sentido es uno solo, y el propio panel describe el área como «Superficie del daño, en metros cuadrados» (`Bacheo.cs`, en EJ-N4.20). Quedó como sinónimo cercano en G-10, que se contesta con el área y dice la diferencia; el falso amigo es «superficie» suelta, sin decir de qué (G-06). B-06 la pone a prueba.
+3. **Dos filas discutibles.** I-20 no prometía «cualquier dato de quien cargó», pero saber quién cargó un tramo y cuándo es una tarea *con fecha* (T-10, historia HC-8): ahora la fila dice «otro dato de contacto». I-21 (priorizar) va afuera por el paso 0 de la prueba de anillo, aunque la matriz prevé el nivel 3, de priorización: ese nivel no tiene funciones en esta versión, y no hay destino al que derivar.
+
+Lo que la revisión no cambia: las tablas siguen sin cumplir su terminado en lo que dice «Lo que mostró la verificación», y la lista de no promesas sigue sin la aprobación de quien decide sobre el producto.
+
 ## Lo que mostró la verificación
 
-- El mapa cumple los controles 1 a 8: 14 tareas (tres *no se hará*), 21 intenciones, 14 términos, 12 destinos, 4 herramientas y 24 preguntas, todas con una sola fila.
+- El mapa cumple los controles 1 a 8: 14 tareas (cinco *con fecha* y una *no se hará*), 21 intenciones, 14 términos, 12 destinos, 4 herramientas y 24 preguntas, todas con una sola fila.
 - La batería cubre los cuatro anillos (13 preguntas del 1, 4 del 2, 4 del 3 y 3 de afuera) y tiene dos preguntas de «no sé» (B-23 y B-24).
 - Los tres destinos *pendientes* (D-06 a D-08) no aparecen en ninguna respuesta.
 - **Lo que todavía no está terminado,** y la verificación lo deja a la vista sin marcarlo como falla: 15 de los 21 sinónimos tienen fuente «diseño, a confirmar», y el criterio de la plantilla pide una fuente real; las cuatro herramientas están *pendientes*, porque el asistente no existe todavía; la frecuencia del inventario es una estimación.

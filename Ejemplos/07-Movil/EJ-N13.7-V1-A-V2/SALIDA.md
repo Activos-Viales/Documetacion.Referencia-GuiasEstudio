@@ -8,6 +8,7 @@
 4. Diferencias entre la corrida y las órdenes del lector
 5. Hallazgos (para UICascaron)
 6. Salida (con extractos en 6.1 y 6.3)
+7. Corrida con la plantilla 0.1.3: de v1 a v2 y la vuelta atrás
 
 ## 1. Qué se corrió
 
@@ -29,7 +30,7 @@ La app que crea la plantilla de UICascaron, con su contenido v1 dentro del APK (
 | 3b. Diagnóstico | La pantalla «Diagnóstico» del cascarón, en «Actualizador»: «current / previous: 1.0.0+local / —» y «En staging: 1.1.0+local» | `capturas/3-v2-en-staging.png` |
 | 4. Tercer arranque | «actualizador: activada 1.1.0+local (desde staging)», «puente Listo(1.1.0+local)» y «consulta (ArranqueEnFrio): AlDia». La pantalla dice «Contenido 1.1.0+local» y muestra la novedad | `capturas/4-v2.png` |
 
-Después del paso 4, la versión anterior queda guardada para volver atrás, según el diseño del actualizador. Lo que muestra «current / previous» después del cambio no se capturó: SIN VERIFICAR.
+Después del paso 4, la versión anterior queda guardada para volver atrás, según el diseño del actualizador. En esta corrida, la de la `v0.1.2`, «current / previous» después del cambio no se capturó; la corrida con la `v0.1.3` lo muestra: «current / previous: 1.1.0+local / 1.0.0+local» (§7, `capturas/0.1.3-2-v2-current-previous.png`).
 
 ## 3. Las órdenes
 
@@ -38,7 +39,7 @@ Después del paso 4, la versión anterior queda guardada para volver atrás, seg
 Hace falta Docker, `adb` y un emulador Android (API 33, x86_64) que llegue a tu máquina por un nombre. `<HOST>` es ese nombre; en Android va el nombre completo, porque Android no aplica dominios de búsqueda.
 
 ```bash
-# 1. Acceso a los paquetes de UICascaron (GitHub Packages pide un token con read:packages aunque sean públicos)
+# 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
 export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
 export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
 
@@ -121,6 +122,7 @@ adb logcat -d -v time | grep -E 'I/FC|FC-MARCA|AndroidRuntime'
   Por eso la app se llama `GuiaMovil`. Otra salida, sin probar: definir `FC_CONTENIDO` y `FC_CASCARON`.
 - **H2. La barra del cascarón dice «UICascaron»**, no el nombre de la app (texto de la barra: «UICascaron · contenido 1.1.0+local»; en pantalla, «UICasc…»).
 - **H3. `guion.sh servir` no anda en la app de plantilla:** compila `tools/UICascaron.Receptor`, que la app no trae (lectura del guion, no se corrió). Por eso el paso 5 usa el receptor del repositorio del framework.
+- **H4. Con la plantilla 0.1.3, `publicar sin-listo` avisa «Listo» igual.** Ver §7.5: falla conocida de la 0.1.3, que se corrige en la 0.1.4; mientras tanto, el rodeo de §7.3.
 - **La 0.1.2 pasó por el emulador:** la app de la plantilla 0.1.2 arrancó, llegó a «Listo» y a «En línea». La receta de UICascaron decía que hasta ahora sólo la 0.1.1 había pasado por él.
 
 ## 6. Salida (con extractos en 6.1 y 6.3)
@@ -513,4 +515,461 @@ salida 0
 12-09 05:24:00.755 I/chromium( 7107): [INFO:CONSOLE(84)] "FC-MARCA primer-render contenido=1.1.0+local perf.now=6436ms", source: https://<ip>/_content/UICascaron.Content.Kit/js/puente.js (84)
 12-09 05:24:00.839 I/FC      ( 7107): t=23799ms puente Listo(1.1.0+local)
 12-09 05:24:00.889 I/FC      ( 7107): t=23850ms FC-MARCA primer-render contenido=1.1.0+local tpr=23716ms (leída por el cascarón)
+```
+
+## 7. Corrida con la plantilla 0.1.3: de v1 a v2 y la vuelta atrás
+
+La misma app, hecha con la plantilla `v0.1.3`, hace otra vez el recorrido de v1 a v2 y sigue con la vuelta atrás: una versión 1.2.0 que se dibuja y no avisa «Listo» queda como fallida, y el teléfono vuelve a la anterior. Esta sección se armó con los registros de esa corrida (los guiones y sus salidas, el registro del teléfono de cada arranque, los volcados de la pantalla «Diagnóstico» y las capturas); no se volvió a correr. El nombre del servidor va como `<HOST>`.
+
+### 7.1 Qué se corrió
+
+- **UICascaron:** etiqueta `v0.1.3` (commit `c7b7ff4`) del repo público `UICascaron-Framework/UICascaron`, con `Demo/` exportada con `git archive`. Paquetes `UICascaron.Core`, `UICascaron.Content.Kit`, `UICascaron.Tools` y `UICascaron.Templates` 0.1.3, armados con `Demo/scripts/paquetes.sh` en un feed local. La caché NuGet de la corrida no tenía ninguna versión 0.1.3 de UICascaron antes de empezar.
+- **SDK y compilación:** la misma imagen que en §1, `fc-demo-build:f327f6144f9b`: la receta `Demo/contenedor/Dockerfile` de `v0.1.3` da la misma huella (`sha256sum`, primeros 12 caracteres).
+- **Emulador:** Android 13, API 33, x86_64 (`google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009`), WebView `com.google.android.webview` 109.0.5414.123.
+- **App:** `GuiaMovil`, paquete `com.ejemplo.guiamovil`, cascarón 1.0.0 (build 1), puente 1.4.0. APK de Debug, `android-x64`, 53.166.976 bytes.
+- **Receptor:** el del framework en `v0.1.3`, compilado en el mismo paso que la app, con el certificado de demostración de la app.
+- **Fecha:** 2026-12-09, de 17:32 a 18:12 UTC (el reloj del registro del teléfono también va en UTC).
+
+### 7.2 Resultado, paso por paso
+
+| Paso | Qué pasa | Captura |
+| --- | --- | --- |
+| 1. Primer arranque | «actualizador: activada la semilla 1.0.0+local», «puente Listo(1.0.0+local)». La barra dice «GuiaM…»: el nombre de la app (§5, H2, resuelto en la 0.1.3) | `capturas/0.1.3-1-v1.png` |
+| 2. Se publica v2 | `publicar v2`, `firmar` y `verificar`: el índice ofrece `[1.0.0+local, 1.1.0+local]`; verificación OK | — |
+| 3. Segundo arranque | «consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.1.0+local preparada; se activa en el próximo arranque en frío» | — |
+| 4. Tercer arranque y Diagnóstico | «actualizador: activada 1.1.0+local (desde staging)». En «Diagnóstico», «Actualizador»: «current / previous: 1.1.0+local / 1.0.0+local» | `capturas/0.1.3-2-v2-current-previous.png` |
+| 5. `publicar sin-listo`, sin el rodeo | Se publica 1.2.0, se baja y se activa, y avisa «Listo» igual: «puente Listo(1.2.0+local)», sin vuelta atrás (§7.5, H4) | — |
+| 6. Volver a empezar | Se aparta el paquete 1.2.0, se vuelve a firmar el índice con 1.0.0 y 1.1.0, se reinstala la app y dos arranques la llevan otra vez a 1.1.0 | — |
+| 7. El rodeo y `publicar sin-listo` | Con el `#if` en `MainLayout.razor`, se publica la 1.2.0 que no avisa «Listo»: el índice ofrece `[1.0.0+local, 1.1.0+local, 1.2.0+local]`; verificación OK | — |
+| 8. Arranque 1 | Se muestra 1.1.0; «1.2.0+local preparada» | — |
+| 9. Arranque 2 | «activada 1.2.0+local (desde staging)», «retención: borrada 1.0.0+local», «consulta del arranque en frío (sin Listo a los 10 s)»: se dibuja, y no avisa | `capturas/0.1.3-3-sin-listo-activa.png` |
+| 10. Arranque 3 | «1.2.0+local sigue pendiente de Listo (1 de 2 cargas sin Listo); se reintenta» | — |
+| 11. Arranque 4 | «rollback: 1.2.0+local empezó a cargar 2 veces sin confirmar Listo; queda como fallida», «vuelve a previous 1.1.0+local», «puente Listo(1.1.0+local)», «Rechazado FallidaLocal» | `capturas/0.1.3-4-vuelve-a-1.1.0.png` |
+| 12. Diagnóstico | «current / previous: 1.1.0+local / —» y «Fallidas en este teléfono: 1.2.0+local» | `capturas/0.1.3-5-fallida-current-previous.png` |
+
+### 7.3 Las órdenes, como las corre el lector
+
+Lo mismo que en §3, con la plantilla `v0.1.3`, el `chmod` que esa plantilla pide y el receptor de la `v0.1.3`. Después, la versión 2 de §3 y la vuelta atrás.
+
+```bash
+# 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
+export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
+export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
+
+# 2. La app, con la plantilla 0.1.3. El nombre, sin guion (§5, H1)
+dotnet new install UICascaron.Templates::0.1.3
+dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+cd GuiaMovil
+chmod +x scripts/guion.sh scripts/contenedor.sh scripts/imagen.sh   # la plantilla 0.1.3 los deja sin permiso de ejecución
+
+# 3. Claves, contenido v1, índice firmado, semilla y verificación
+scripts/guion.sh claves
+scripts/guion.sh publicar v1
+scripts/guion.sh firmar
+scripts/guion.sh semilla
+scripts/guion.sh verificar
+
+# 4. Certificado de demostración y APK para el emulador
+HOST=<HOST>
+FC_TLS_DNS=$HOST scripts/guion.sh tls --forzar
+FC_RID=android-x64 FC_URL_CANAL=https://$HOST:8099 scripts/guion.sh apk
+
+# 5. El receptor didáctico, del repositorio del framework en v0.1.3
+git clone --branch v0.1.3 https://github.com/UICascaron-Framework/UICascaron.git ../UICascaron
+( cd ../UICascaron/Demo && scripts/contenedor.sh dotnet build tools/UICascaron.Receptor -c Release )
+docker run -d --rm --name receptor-guiamovil -u "$(id -u):$(id -g)" -e HOME=/tmp/home \
+  -e ASPNETCORE_Kestrel__Certificates__Default__Path=/app/claves/tls/receptor.crt \
+  -e ASPNETCORE_Kestrel__Certificates__Default__KeyPath=/app/claves/tls/receptor.key \
+  -v "$PWD/../UICascaron/Demo":/work:ro -v "$PWD":/app -w /app -p 8099:8099 \
+  "$(../UICascaron/Demo/scripts/imagen.sh)" \
+  dotnet /work/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll \
+  --urls https://0.0.0.0:8099 --canal salida/canal --datos salida/receptor --referencias referencias
+
+# 6. Instalar y abrir
+adb install -r src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil-Signed.apk
+adb shell am start -W -n "$(adb shell cmd package resolve-activity --brief com.ejemplo.guiamovil | tail -1 | tr -d '\r')"
+
+# 7. La versión 2: la línea de §3 en src/GuiaMovil.Content/Pages/Inicio.razor, y con el receptor encendido
+scripts/guion.sh publicar v2
+scripts/guion.sh firmar
+scripts/guion.sh verificar
+# dos arranques en frío (abajo): en el segundo se activa 1.1.0; después, «Diagnóstico»
+
+# 8. El rodeo, ANTES de publicar la variante: el cambio de abajo en src/GuiaMovil.Content/Layout/MainLayout.razor
+#    (falla conocida de la 0.1.3, que se corrige en la 0.1.4; este rodeo se quita al subir a la 0.1.4)
+
+# 9. La variante defectuosa a propósito: 1.2.0, que se dibuja y no avisa «Listo»
+scripts/guion.sh publicar sin-listo
+scripts/guion.sh firmar
+scripts/guion.sh verificar
+# cuatro arranques en frío (abajo); después, «Diagnóstico»
+```
+
+Cada arranque, en frío, con las órdenes de §3:
+
+```bash
+adb shell am force-stop com.ejemplo.guiamovil
+adb shell am start -W -n "$(adb shell cmd package resolve-activity --brief com.ejemplo.guiamovil | tail -1 | tr -d '\r')"
+sleep 45
+adb exec-out screencap -p > captura.png
+adb logcat -d -v time | grep -E 'I/FC|FC-MARCA|AndroidRuntime'
+```
+
+«Diagnóstico» es el botón de la barra superior; la sección «Actualizador» está más abajo, deslizando la pantalla.
+
+**El rodeo** (falla conocida de la 0.1.3, que se corrige en la 0.1.4; este rodeo se quita al subir a la 0.1.4). En `src/GuiaMovil.Content/Layout/MainLayout.razor`, que viene de la plantilla, el aviso de «Listo» queda dentro de la misma condición que usa el paquete:
+
+```diff
+     protected override async Task OnAfterRenderAsync(bool firstRender)
+     {
+         // P2 — «Listo(version)» va después del PRIMER render con contenido real, no al cargar el script:
+         // lo que se quiere saber es que el contenido llegó a dibujarse. Sólo se avisa una vez.
++#if !CONTENIDO_SIN_LISTO
+         if (Sesion.Estado != EstadoDelPuente.Conectando) await Sesion.AvisarListoAsync();
++#endif
+     }
+```
+
+Las versiones v1 y v2 no definen `CONTENIDO_SIN_LISTO` y no cambian; sólo `publicar sin-listo` la define.
+
+### 7.4 Diferencias entre la corrida y las órdenes del lector
+
+- **Los paquetes:** como en §4, un feed local armado desde `v0.1.3` y el `nuget.config` de la app con el feed `local` y sin la fuente `uicascaron` ni sus credenciales. Los pasos 1 y 2 con token quedan **SIN VERIFICAR**.
+- **Dónde corre .NET:** todo `dotnet` corrió dentro de `fc-demo-build`, y el guion de la app con `FC_CONTENEDOR=env` y como `bash scripts/guion.sh …`: por eso la corrida no necesitó el `chmod` (que la plantilla 0.1.3 deja los guiones sin permiso está registrado en `EJ-N13.6-Firmar-Y-Romper/SALIDA.md` §5, H1).
+- **El receptor:** el de `v0.1.3`, compilado junto con la app, en el puerto 8131 de la máquina en lugar del 8099; el certificado lleva el nombre corto y el completo del servidor (`FC_TLS_DNS` con los dos).
+- **La versión 2 y el rodeo** se escribieron con un guion de Python que inserta las mismas líneas de §3 y de §7.3.
+- **La espera** de cada arranque fue de 50 segundos, no de 45, y `adb` fue el del contenedor del emulador.
+- **El primer `publicar sin-listo`, sin el rodeo** (paso 5 de §7.2), y la vuelta a empezar (paso 6) no son órdenes del lector: muestran H4. Para volver a empezar se apartó el paquete 1.2.0 de `salida/canal/dev/puente-1/paquetes/`, se volvió a firmar el índice, que quedó con 1.0.0 y 1.1.0, y se reinstaló la app, porque el teléfono ya había visto esa 1.2.0. Reutilizar la versión 1.2.0 sólo vale así, con el teléfono reinstalado: en un canal real, la versión siguiente es otra.
+- **«Diagnóstico»** se leyó con `uiautomator dump`, además de la captura.
+
+### 7.5 Hallazgo H4 (para UICascaron): `publicar sin-listo` avisa «Listo» igual
+
+`scripts/guion.sh publicar sin-listo` compila el contenido con `-p:ContenidoSinListo=true`, y el proyecto de contenido de la app define con eso la constante `CONTENIDO_SIN_LISTO`. Pero el `#if !CONTENIDO_SIN_LISTO` que corta el aviso está en `BridgeSession.cs`, dentro del paquete `UICascaron.Content.Kit` (`Demo/src/UICascaron.Content.Kit/Bridge/BridgeSession.cs` en `v0.1.3`, L122-L125), que llega compilado: la constante de la app no le llega. En la corrida sin el rodeo, la 1.2.0 se activó y avisó: «puente Listo(1.2.0+local)» y «consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)». Es una falla conocida de la 0.1.3, que se corrige en la 0.1.4. Mientras tanto, el rodeo de §7.3 pone el mismo corte en el código de la app; se quita al subir a la 0.1.4.
+
+### 7.6 Salida
+
+> **Extracto.** Los guiones de la corrida guardaron su salida (7.6.1 a 7.6.3). Del registro del teléfono va, de cada arranque, sólo lo que cuenta el recorrido: las líneas `I/FC` con `actualizador`, `consulta (`, `Listo(`, `semilla: contenido`, `ContenidoListo`, `carga iniciada` y `sin Listo a los 10 s`. No van las líneas que la herramienta de la corrida agregó al principio y al final de cada guion.
+
+#### 7.6.1 Paquetes, app, canal v1 y APK
+
+```text
+UICascaron.Content.Kit.0.1.3.nupkg UICascaron.Core.0.1.3.nupkg UICascaron.Templates.0.1.3.nupkg UICascaron.Tools.0.1.3.nupkg 
+##### PAQUETES: feed local armado desde v0.1.3
+
+##### RECEPTOR: compilado
+   /work/salida/feed/UICascaron.Templates.0.1.3.nupkg
+UICascaron.Templates@0.1.3 instaló correctamente las siguientes plantillas:
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+
+
+##### NUEVA: app GuiaMovil creada con dotnet new uicascaron-app --prefijo com.ejemplo (plantilla 0.1.3)
+    <ApplicationTitle>GuiaMovil</ApplicationTitle>
+    <ApplicationId>com.ejemplo.guiamovil</ApplicationId>
+--- nuget.config (feed local, sin GitHub Packages)
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  De dónde salen los paquetes de UICascaron. Mientras el framework esté en 0.x se publican en GitHub Packages, que
+  pide un token con «read:packages» también para paquetes públicos: guardalo en la variable GITHUB_PACKAGES_TOKEN y tu
+  usuario de GitHub en GITHUB_PACKAGES_USUARIO (nunca en este archivo). scripts/contenedor.sh las pasa al contenedor.
+  Para probar un cambio del framework sin publicarlo, agregá el feed local que arma scripts/paquetes.sh del framework.
+-->
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="local" value="feed-local" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+    <packageSource key="local"><package pattern="UICascaron.*" /></packageSource>
+  </packageSourceMapping>
+</configuration>
+guion.sh de la app admite FC_CONTENEDOR=env
+$ FC_CONTENEDOR=env scripts/guion.sh claves
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzbghnxQI5EmlgkfA6OsPwcI7A2VrEh00pcPE6UBgtMmel9hvN9tSECiwRgXljPL1jVrTkkRYdJFhs/0p+CoP0w==
+  huella sha256 del SPKI:   05b374e01379b6442efeb327d71325bc470240a37c9665522c0fc10fdc8a3b14
+$ FC_CONTENEDOR=env scripts/guion.sh publicar v1
+  GuiaMovil.Content (Blazor output) -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /app/GuiaMovil/salida/publicacion/contenido-1.0.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.0.0.zip
+  archivos: 49 (9844798 B sin comprimir), zip: 3804910 B
+  sha256: ea8b84fdab2b0f3ae97b78088d6eece57c6070136494060b3460cad6d18d9491
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+$ FC_CONTENEDOR=env scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-09 17:32Z · expires 2027-01-08 17:32Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+$ FC_CONTENEDOR=env scripts/guion.sh semilla
+
+== semilla: salida/canal/dev/puente-1 → semilla/
+semilla/.gitkeep
+semilla/indice.json
+semilla/indice.json.sig
+semilla/paquetes/contenido-1.0.0.zip
+$ FC_CONTENEDOR=env scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-08, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+##### CANAL: v1 publicada, índice firmado, semilla y verificación
+$ FC_TLS_DNS=<HOST> scripts/guion.sh tls --forzar
+subject=CN = receptor-didactico
+X509v3 Subject Alternative Name: 
+    DNS:localhost, IP Address:127.0.0.1, DNS:<host-corto>, DNS:<HOST>
+notAfter=Jan  8 17:33:05 2027 GMT
+  Recompilá el APK («apk») para que lleve esta CA.
+$ FC_RID=android-x64 FC_URL_CANAL=https://<HOST>:<puerto> scripts/guion.sh apk
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:05:17.77
+-rw-r--r-- 1 ubuntu ubuntu 53166976 dic  9 17:38 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil-Signed.apk
+-rw-r--r-- 1 ubuntu ubuntu 53166976 dic  9 17:38 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil-Signed.apk
+
+##### APK: compilado
+```
+
+#### 7.6.2 La versión 2, el primer `sin-listo`, volver a firmar y el `sin-listo` con el rodeo
+
+```text
+--- el cambio en src/GuiaMovil.Content/Pages/Inicio.razor
+17:<p class="fc-novedad" data-testid="novedad-v2"><strong>Novedad de la versión 2:</strong> esta línea llegó por el canal, firmada, sin pasar por la tienda.</p>
+$ scripts/guion.sh publicar v2
+  GuiaMovil.Content (Blazor output) -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /app/GuiaMovil/salida/publicacion/contenido-1.1.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.1.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.1.0.zip
+  archivos: 49 (9844798 B sin comprimir), zip: 3805019 B
+  sha256: b1442210808c2c3d68687d32aeda1887d659d2278870ab2c1ab2e466647b6542
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+$ scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (758 B) firmado con demo-2026
+  emitido 2026-12-09 17:53Z · expires 2027-01-08 17:53Z
+  contenido: [1.0.0+local, 1.1.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+$ scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-08, 2 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+##### V2: publicada y firmada
+```
+
+El primer `publicar sin-listo`, sin el rodeo:
+
+```text
+$ scripts/guion.sh publicar sin-listo
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /app/GuiaMovil/salida/publicacion/contenido-1.2.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.2.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.2.0.zip
+  archivos: 49 (9844798 B sin comprimir), zip: 3805025 B
+  sha256: 131596e4351dc0ab447691bbe9ca78f53d3b5b6a57330df6a6830af64349ba92
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+$ scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (995 B) firmado con demo-2026
+  emitido 2026-12-09 18:01Z · expires 2027-01-08 18:01Z
+  contenido: [1.0.0+local, 1.1.0+local, 1.2.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+$ scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-08, 3 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+##### SINLISTO: publicada y firmada
+```
+
+Volver a firmar, con el paquete 1.2.0 apartado:
+
+```text
+$ scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (758 B) firmado con demo-2026
+  emitido 2026-12-09 18:05Z · expires 2027-01-08 18:05Z
+  contenido: [1.0.0+local, 1.1.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+$ scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-08, 2 contenido(s) y 0 definición(es) con size y sha256 correctos.
+```
+
+`publicar sin-listo`, con el rodeo:
+
+```text
+$ scripts/guion.sh publicar sin-listo
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /app/GuiaMovil/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /app/GuiaMovil/salida/publicacion/contenido-1.2.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.2.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.2.0.zip
+  archivos: 49 (9844798 B sin comprimir), zip: 3804962 B
+  sha256: f99cdac18b2c76fb6f616f53e87dd810f6a26774eb5e3a054218d68dcd54d367
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+$ scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (995 B) firmado con demo-2026
+  emitido 2026-12-09 18:08Z · expires 2027-01-08 18:08Z
+  contenido: [1.0.0+local, 1.1.0+local, 1.2.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+$ scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-08, 3 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+##### SINLISTO: publicada y firmada
+```
+
+#### 7.6.3 El teléfono, arranque por arranque
+
+Primer arranque (v1), segundo (llega v2) y tercero (v2):
+
+```text
+12-09 17:43:03.137 I/FC      ( 6964): t=10436ms semilla: contenido 1.0.0+local, 0 definición(es)
+12-09 17:43:09.255 I/FC      ( 6964): t=16554ms actualizador: activada la semilla 1.0.0+local
+12-09 17:43:09.257 I/FC      ( 6964): t=16556ms arranque: ContenidoListo 1.0.0+local
+12-09 17:43:21.841 I/FC      ( 6964): t=29140ms contenido: carga iniciada (1.0.0+local)
+12-09 17:43:22.217 I/FC      ( 6964): t=29517ms contenido: consulta del arranque en frío (sin Listo a los 10 s)
+12-09 17:43:22.356 I/FC      ( 6964): t=29656ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.0.0+local)
+12-09 17:43:24.688 I/FC      ( 6964): t=31987ms puente Listo(1.0.0+local)
+---
+12-09 17:54:16.446 I/FC      ( 7511): t=3823ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 17:54:16.447 I/FC      ( 7511): t=3824ms arranque: ContenidoListo 1.0.0+local
+12-09 17:54:21.122 I/FC      ( 7511): t=8500ms contenido: carga iniciada (1.0.0+local)
+12-09 17:54:23.359 I/FC      ( 7511): t=10736ms puente Listo(1.0.0+local)
+12-09 17:54:24.361 I/FC      ( 7511): t=11739ms consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.1.0+local preparada; se activa en el próximo arranque en frío
+---
+12-09 17:55:27.910 I/FC      ( 7664): t=5073ms actualizador: activada 1.1.0+local (desde staging)
+12-09 17:55:27.925 I/FC      ( 7664): t=5088ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 17:55:27.930 I/FC      ( 7664): t=5092ms arranque: ContenidoListo 1.1.0+local
+12-09 17:55:35.648 I/FC      ( 7664): t=12810ms contenido: carga iniciada (1.1.0+local)
+12-09 17:55:38.101 I/FC      ( 7664): t=15264ms puente Listo(1.1.0+local)
+12-09 17:55:38.249 I/FC      ( 7664): t=15412ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.1.0+local)
+```
+
+«Diagnóstico» después del tercero (`capturas/0.1.3-2-v2-current-previous.png`):
+
+```text
+Diagnóstico
+Huella del contrato: a7d26a0e44950ba5f6bb9be626a1a6de7334225d06ad4bbd2aa8c9b31761143d
+Actualizador
+current / previous: 1.1.0+local / 1.0.0+local
+Marca «pendiente»: no (el contenido avisó Listo)
+En staging: nada (se activa en el próximo arranque en frío)
+Fallidas en este teléfono: ninguna
+Última consulta exitosa: 2026-12-09 17:55:38
+Última consulta: 17:55:38 AlDia Ninguno — contenido: al día (1.1.0+local)
+Semilla del APK: revisada para 1.0.0+1@1796837993758; no se cargó en este arranque
+```
+
+El 1.2.0 sin el rodeo: arranque que lo activa (avisa «Listo»):
+
+```text
+12-09 18:03:32.616 I/FC      ( 8131): t=6509ms actualizador: activada 1.2.0+local (desde staging)
+12-09 18:03:32.616 I/FC      ( 8131): t=6510ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:03:32.616 I/FC      ( 8131): t=6510ms actualizador: retención: borrada 1.0.0+local
+12-09 18:03:32.619 I/FC      ( 8131): t=6512ms arranque: ContenidoListo 1.2.0+local
+12-09 18:03:44.406 I/FC      ( 8131): t=18300ms contenido: carga iniciada (1.2.0+local)
+12-09 18:03:46.343 I/FC      ( 8131): t=20236ms puente Listo(1.2.0+local)
+12-09 18:03:46.487 I/FC      ( 8131): t=20380ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)
+```
+
+Después de reinstalar: dos arranques hasta 1.1.0:
+
+```text
+12-09 18:06:46.950 I/FC      ( 8669): t=7737ms semilla: contenido 1.0.0+local, 0 definición(es)
+12-09 18:06:50.338 I/FC      ( 8669): t=11126ms actualizador: activada la semilla 1.0.0+local
+12-09 18:06:50.339 I/FC      ( 8669): t=11127ms arranque: ContenidoListo 1.0.0+local
+12-09 18:06:56.503 I/FC      ( 8669): t=17290ms contenido: carga iniciada (1.0.0+local)
+12-09 18:06:58.884 I/FC      ( 8669): t=19672ms puente Listo(1.0.0+local)
+12-09 18:07:00.225 I/FC      ( 8669): t=21013ms consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.1.0+local preparada; se activa en el próximo arranque en frío
+---
+12-09 18:07:43.410 I/FC      ( 9417): t=5578ms actualizador: activada 1.1.0+local (desde staging)
+12-09 18:07:43.414 I/FC      ( 9417): t=5582ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:07:43.417 I/FC      ( 9417): t=5585ms arranque: ContenidoListo 1.1.0+local
+12-09 18:07:55.555 I/FC      ( 9417): t=17723ms contenido: carga iniciada (1.1.0+local)
+12-09 18:07:57.564 I/FC      ( 9417): t=19731ms puente Listo(1.1.0+local)
+12-09 18:07:57.712 I/FC      ( 9417): t=19880ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.1.0+local)
+```
+
+Con el rodeo, los arranques 1 a 4:
+
+```text
+12-09 18:09:16.814 I/FC      ( 9599): t=3981ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:09:16.815 I/FC      ( 9599): t=3982ms arranque: ContenidoListo 1.1.0+local
+12-09 18:09:26.697 I/FC      ( 9599): t=13864ms contenido: carga iniciada (1.1.0+local)
+12-09 18:09:28.992 I/FC      ( 9599): t=16159ms puente Listo(1.1.0+local)
+12-09 18:09:30.133 I/FC      ( 9599): t=17300ms consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.2.0+local preparada; se activa en el próximo arranque en frío
+---
+12-09 18:10:14.383 I/FC      ( 9753): t=3790ms actualizador: activada 1.2.0+local (desde staging)
+12-09 18:10:14.383 I/FC      ( 9753): t=3791ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:10:14.383 I/FC      ( 9753): t=3791ms actualizador: retención: borrada 1.0.0+local
+12-09 18:10:14.384 I/FC      ( 9753): t=3792ms arranque: ContenidoListo 1.2.0+local
+12-09 18:10:26.472 I/FC      ( 9753): t=15879ms contenido: carga iniciada (1.2.0+local)
+12-09 18:10:29.811 I/FC      ( 9753): t=19218ms contenido: consulta del arranque en frío (sin Listo a los 10 s)
+12-09 18:10:29.914 I/FC      ( 9753): t=19322ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)
+---
+12-09 18:11:13.400 I/FC      ( 9902): t=5403ms actualizador: 1.2.0+local sigue pendiente de Listo (1 de 2 cargas sin Listo); se reintenta
+12-09 18:11:13.406 I/FC      ( 9902): t=5409ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:11:13.409 I/FC      ( 9902): t=5413ms arranque: ContenidoListo 1.2.0+local
+12-09 18:11:27.551 I/FC      ( 9902): t=19555ms contenido: carga iniciada (1.2.0+local)
+12-09 18:11:30.722 I/FC      ( 9902): t=22726ms contenido: consulta del arranque en frío (sin Listo a los 10 s)
+12-09 18:11:30.810 I/FC      ( 9902): t=22813ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)
+---
+12-09 18:12:08.575 I/FC      (10046): t=3947ms actualizador: rollback: 1.2.0+local empezó a cargar 2 veces sin confirmar Listo; queda como fallida
+12-09 18:12:08.576 I/FC      (10046): t=3948ms actualizador: vuelve a previous 1.1.0+local
+12-09 18:12:08.576 I/FC      (10046): t=3948ms actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga
+12-09 18:12:08.576 I/FC      (10046): t=3948ms actualizador: retención: borrada 1.2.0+local
+12-09 18:12:08.577 I/FC      (10046): t=3949ms arranque: ContenidoListo 1.1.0+local
+12-09 18:12:14.094 I/FC      (10046): t=9466ms contenido: carga iniciada (1.1.0+local)
+12-09 18:12:16.174 I/FC      (10046): t=11546ms puente Listo(1.1.0+local)
+12-09 18:12:16.343 I/FC      (10046): t=11715ms consulta (ArranqueEnFrio): Rechazado FallidaLocal — contenido: 1.2.0+local ya falló en este teléfono; no se reinstala
+```
+
+«Diagnóstico» después de la vuelta atrás (`capturas/0.1.3-5-fallida-current-previous.png`):
+
+```text
+Diagnóstico
+Huella del contrato: a7d26a0e44950ba5f6bb9be626a1a6de7334225d06ad4bbd2aa8c9b31761143d
+Actualizador
+current / previous: 1.1.0+local / —
+Marca «pendiente»: no (el contenido avisó Listo)
+En staging: nada (se activa en el próximo arranque en frío)
+Fallidas en este teléfono: 1.2.0+local
+Última consulta exitosa: 2026-12-09 18:12:16
+Última consulta: 18:12:16 Rechazado FallidaLocal — contenido: 1.2.0+local ya falló en este teléfono; no se reinstala
 ```

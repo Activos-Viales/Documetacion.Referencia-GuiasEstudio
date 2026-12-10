@@ -32,6 +32,7 @@ FROM tramo WHERE codigo = 'RN99990030';
 \echo '== 5 · el km 3,25 del bacheo, ubicado sobre el dibujo de dos maneras'
 -- a) como fracción del rango de progresivas: 3,25 / 12,5 del dibujo
 -- b) como distancia sobre el dibujo: 3.250 m medidos desde el inicio de la línea
+-- La última columna mide lo mismo que la anterior, pero sobre geometry: en el plano de los grados, sin pasar a metros.
 WITH t AS (
     SELECT geometria, prog_inicio_km, prog_fin_km, ST_Length(geometria::geography) AS largo_m
     FROM tramo WHERE codigo = 'RN99990020'
@@ -44,7 +45,8 @@ SELECT round(((b.progresiva_km - t.prog_inicio_km) / (t.prog_fin_km - t.prog_ini
        ST_AsText(ST_LineInterpolatePoint(t.geometria, b.progresiva_km * 1000 / t.largo_m), 5)                                                AS punto_b,
        round(ST_Distance(ST_LineInterpolatePoint(t.geometria, ((b.progresiva_km - t.prog_inicio_km) / (t.prog_fin_km - t.prog_inicio_km))::float8)::geography,
                          ST_LineInterpolatePoint(t.geometria, b.progresiva_km * 1000 / t.largo_m)::geography)::numeric, 1)                  AS distancia_a_b_m,
-       round(ST_Distance(b.punto_dibujado::geography, t.geometria::geography)::numeric, 1)                                                 AS punto_dibujado_a_la_linea_m
+       round(ST_Distance(b.punto_dibujado::geography, t.geometria::geography)::numeric, 1)                                                 AS punto_dibujado_a_la_linea_m,
+       ST_Distance(b.punto_dibujado, t.geometria)                                                                                          AS punto_dibujado_a_la_linea_en_geometry
 FROM t, b;
 
 \echo '== 6 · «a menos de 20»: en 4326 el 20 son grados; con geography, metros'

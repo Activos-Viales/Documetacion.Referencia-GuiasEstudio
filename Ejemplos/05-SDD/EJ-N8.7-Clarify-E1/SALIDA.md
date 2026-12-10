@@ -116,6 +116,16 @@ No hay `.specify/extensions.yml`, así que no corrió ningún hook.
 
 ## 3. Lo que cambió
 
+En el repositorio de trabajo, cada paso quedó en su commit. Las órdenes, desde la raíz del repo (los mensajes son ILUSTRATIVOS):
+
+```bash
+git add -A && git commit -m "SK-2: spec del alta de tramo"   # después de /speckit-specify (EJ-N8.6)
+git add -A && git commit -m "SK-3: clarify"                   # después de /speckit-clarify (este ejemplo)
+git diff --stat HEAD~1 HEAD
+```
+
+Comprobación del 2026-12-09, 20:33: en un repositorio nuevo, un commit con el árbol de EJ-N8.6 y otro con el de esta carpeta, los dos sin `README.md` ni `SALIDA.md` (y sin `version-mala/` ni `respuestas-clarify.md`), dan la misma salida:
+
 ```text
 $ git diff --stat HEAD~1 HEAD
  specs/001-alta-tramo/checklists/requirements.md |   6 +-

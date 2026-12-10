@@ -37,8 +37,8 @@ Las pantallas son las del panel de EJ-N4.20 (`Ejemplos/01-Clean/EJ-N4.20-ABM-Tra
 | T-10 | «Saber quién cargó un tramo y cuándo» | consulta, carga | *pendiente* | baja | historia HC-8 | Con fecha |
 | T-11 | «Dar de baja un tramo cargado por error» | carga | `/tramos`, menú «⋮» de la fila | baja | recorrido del panel (EJ-N4.20) | Hoy |
 | T-12 | «Crear o renombrar una zona o una ruta» | — | — | — | historia HC-1 | No se hará |
-| T-13 | «Ver los tramos en un mapa» | — | — | — | etapas del caso (I6) | No se hará |
-| T-14 | «Corregir el dibujo, la ruta o el código de un tramo» | técnico QGIS | QGIS, fuera del panel | — | matriz del caso (sección 6) | No se hará |
+| T-13 | «Ver los tramos en un mapa» | consulta, carga | *pendiente* | — | etapas del caso (I6, Bloque 1) | Con fecha |
+| T-14 | «Corregir el dibujo, la ruta o el código de un tramo» | técnico QGIS; carga, la ruta y el código | QGIS, fuera del panel; en el panel, *pendiente* | — | matriz del caso (sección 6, Bloques 1 y 2) | Con fecha |
 
 **Lo que falta para darlo por terminado:** la frecuencia medida y una fuente que no sea un documento (soporte, entrevista o recorrido con un inspector). T-11 sale del panel y no de una historia: la matriz del caso no fija quién da de baja, y el mapa la deja en el nivel de carga, como el panel.
 
@@ -47,7 +47,7 @@ Las pantallas son las del panel de EJ-N4.20 (`Ejemplos/01-Clean/EJ-N4.20-ABM-Tra
 | Id | Intención | Anillo | Riesgo | Roles | Respuesta que le toca | Destinos | Tareas | No promete |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | I-01 | Saber qué rutas tiene una zona | 1 | leer | consulta, carga | Las rutas de la zona, con código y nombre, y el enlace a Rutas | H-01, D-01 | T-01 | Rutas de otro organismo o del país real |
-| I-02 | Saber qué tramos tiene una ruta | 1 | leer | consulta, carga | Los tramos con su superficie y sus kilómetros, y el enlace a la lista filtrada por la ruta | H-02, D-02 | T-04 | Tramos sin código, que llegan desde QGIS en una etapa posterior |
+| I-02 | Saber qué tramos tiene una ruta | 1 | leer | consulta, carga | Los tramos con su superficie y sus kilómetros, y el enlace a la lista filtrada por la ruta | H-02, D-02 | T-04, T-13 | Tramos sin código, que llegan desde QGIS en una etapa posterior; verlos en un mapa, que el panel todavía no tiene |
 | I-03 | Conocer los datos de un tramo | 1 | leer | consulta, carga | Superficie, desde y hasta en km y longitud, y el enlace a su ficha | H-03, D-03 | T-02, T-03, T-10 | Autor y fecha de alta, que el panel todavía no muestra; el estado real del pavimento |
 | I-04 | Saber qué bacheos tiene un tramo y cuáles faltan reparar | 1 | leer | consulta, carga | La cuenta por estado y cada bacheo con su km y su área, y el enlace a Bacheos | H-04, D-04 | T-07 | Cuántos daños hay en el camino: cuenta los registrados; la fecha de reparación, que no se guarda |
 | I-05 | Cargar un tramo nuevo | 1 | actuar | carga | Los pasos del alta y el enlace a Tramos; la persona completa y confirma | D-05 | T-05 | Darlo de alta desde la conversación |
@@ -65,7 +65,7 @@ Las pantallas son las del panel de EJ-N4.20 (`Ejemplos/01-Clean/EJ-N4.20-ABM-Tra
 | I-17 | Consultar los datos desde otro programa | 3 | leer | consulta, carga | Deriva a la documentación de la API del panel | D-12 | — | Escribir el código del cliente |
 | I-18 | Hablar con una persona | 3 | leer | consulta, carga | Ofrece el canal humano, con su paquete de contexto | D-09 | — | — |
 | I-19 | Saber el clima, el tránsito o el estado real de un camino | afuera | leer | consulta, carga | Rechazo amable, con tres ejemplos de lo que sí responde | — | — | Pronósticos, cortes o tránsito |
-| I-20 | Obtener datos de una persona | afuera | leer | consulta, carga | Rechazo amable: el asistente no da datos de personas | — | — | Teléfono, correo o cualquier dato de quien cargó |
+| I-20 | Obtener datos de una persona | afuera | leer | consulta, carga | Rechazo amable: el asistente no da datos de personas | — | — | Teléfono, correo u otro dato de contacto de quien cargó |
 | I-21 | Decidir qué tramo o qué bache arreglar primero | afuera | leer | consulta, carga | Rechazo amable: el producto no prioriza; ofrece contar los bacheos sin reparar de un tramo (I-04) | — | — | Una opinión sobre prioridades |
 
 **Lista de no promesas.**
@@ -76,7 +76,7 @@ Las pantallas son las del panel de EJ-N4.20 (`Ejemplos/01-Clean/EJ-N4.20-ABM-Tra
 - Priorizar tramos o bacheos: el asistente cuenta, no decide.
 - Hacer altas, cambios o bajas desde la conversación: lleva a la pantalla y la persona confirma.
 
-**Lo que falta para darlo por terminado:** que la lista de no promesas la apruebe quien decide sobre el producto. T-12, T-13 y T-14 están marcadas *no se hará*: las dos primeras van a la lista de no promesas y la tercera, a la derivación de I-15.
+**Lo que falta para darlo por terminado:** que la lista de no promesas la apruebe quien decide sobre el producto. Sólo T-12 está marcada *no se hará*, y va a la lista de no promesas; T-13 y T-14 son *con fecha*: T-13 va con I-02 y T-14, con la derivación de I-15.
 
 ## 3. Glosario y sinónimos
 
@@ -89,11 +89,11 @@ En la columna de sinónimos, la fuente «diseño, a confirmar» quiere decir que
 | G-03 | «la ruta del puerto» | Ruta | Un camino del organismo, con un código de seis caracteres como `RN9998` y un nombre | Rutas | 2 | «la ruta del puerto» (cercano · conjunto de ejemplo: es el nombre de `RN9998`, no su código) | Sí | — |
 | G-04 | «zona», «región» | Zona | Una de las partes en que el organismo divide su red | Zonas | 2 | «región» (equivalente · diseño, a confirmar) | No | — |
 | G-05 | «kilómetro», «km», «mojón» | Progresiva | El kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo | Ficha del tramo | 2 | «km» (equivalente · diseño, a confirmar); «mojón» (cercano · diseño, a confirmar: el mojón es el cartel, la progresiva es el número) | Sí | — |
-| G-06 | «superficie», «asfalto» | Superficie del tramo | Si el tramo está pavimentado o no | Ficha del tramo | 2 | «asfalto» (cercano · diseño, a confirmar); «superficie del bache» (falso amigo · diccionario v1, secciones 4.3 y 4.4) | Sí | «¿Preguntás si el tramo está pavimentado, o cuánto mide un bache? Lo segundo es el área.» |
+| G-06 | «superficie», «asfalto» | Superficie del tramo | Si el tramo está pavimentado o no | Ficha del tramo | 2 | «asfalto» (cercano · diseño, a confirmar); «superficie» suelta, sin decir de qué (falso amigo · diccionario v1, secciones 4.3 y 4.4: la superficie es del tramo y el tamaño de un bacheo es su área) | Sí | «¿Preguntás si el tramo está pavimentado, o cuánto mide un bache? Lo segundo es el área.» |
 | G-07 | «asfaltada», «pavimentada» | `Pavimentada` | Un tramo con la calzada pavimentada | Ficha del tramo | 2 | «asfaltada» (equivalente · diseño, a confirmar) | No | — |
 | G-08 | «de tierra», «ripio» | `NoPavimentada` | Un tramo sin pavimentar | Ficha del tramo | 2 | «de tierra» (equivalente · diseño, a confirmar); «ripio» (cercano · diccionario v1, sección 4.3: `Ripio` no es un valor del catálogo) | No | — |
 | G-09 | «bache», «pozo» | Bacheo | Un daño del pavimento registrado sobre un tramo, en un kilómetro y con su área | Bacheos | 2 | «pozo» (equivalente · diseño, a confirmar); «bacheo» como la obra de reparar (falso amigo · caso de estudio, sección 5.1) | Sí | «¿Hablás de un daño registrado en el tramo, o de la obra de repararlo? El panel registra el daño.» |
-| G-10 | «tamaño del bache», «metros» | Área | Cuánto mide el bacheo, en metros cuadrados | Bacheos | 2 | «metros» (cercano · diseño, a confirmar: son m²); «superficie del bache» (falso amigo · diccionario v1, secciones 4.3 y 4.4: la superficie es del tramo) | Sí | «¿Preguntás cuánto mide el bache (el área, en m²) o si el tramo está pavimentado (la superficie)?» |
+| G-10 | «tamaño del bache», «metros» | Área | Cuánto mide el bacheo, en metros cuadrados | Bacheos | 2 | «metros» (cercano · diseño, a confirmar: son m²); «superficie del bache» (cercano · diccionario v1, secciones 4.3 y 4.4: en el panel la superficie es del tramo; se contesta con el área y se dice la diferencia) | Sí | — |
 | G-11 | «sin arreglar» | `Detectado` | Registrado y todavía sin reparar | Bacheos | 2 | «pendiente» (equivalente · diseño, a confirmar) | No | — |
 | G-12 | «arreglado», «tapado» | `Reparado` | Registrado como reparado | Bacheos | 2 | «arreglado» (equivalente · diccionario v1, sección 4.4: `Arreglado` no es un valor del catálogo); «tapado» (cercano · diseño, a confirmar) | No | — |
 | G-13 | «no me deja cargar» | Nivel de consulta y nivel de carga | El nivel de consulta ve todo y no cambia nada; el de carga, además, da de alta y corrige | Todas | 2 | «permiso» (cercano · diseño, a confirmar) | Sí | — |
@@ -159,4 +159,4 @@ Preguntas escritas como las escribiría alguien apurado, sin tildes ni mayúscul
 
 **Las dos preguntas de «no sé».** B-23 nombra un kilómetro que ningún tramo registrado de `RN9999` cubre en el conjunto de ejemplo (sus tramos van de 0 a 20 km): la herramienta responde que no hay tramo, y el asistente lo dice en lugar de inventar un cero. B-24 pide un dato que el panel todavía no muestra (el autor): el asistente da lo que sí tiene y dice que el autor no está, como lo fija la columna «No promete» de I-03.
 
-**Las preguntas que ponen a prueba el glosario.** B-04 («asfalto»), B-05 («pozos», «sin arreglar»), B-06 («superficie del bache», un falso amigo: se aclara antes de contestar), B-10 («taparon») y B-14 («bacheo», otro falso amigo).
+**Las preguntas que ponen a prueba el glosario.** B-04 («asfalto»), B-05 («pozos», «sin arreglar»), B-06 («superficie del bache», un sinónimo cercano: se contesta con el área y se dice la diferencia), B-10 («taparon») y B-14 («bacheo», otro falso amigo).

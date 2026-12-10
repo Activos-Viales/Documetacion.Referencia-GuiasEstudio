@@ -1,6 +1,6 @@
 # EJ-N12.23 · Salida
 
-La batería de aceptación del asistente vial, corrida **sin modelo**: las pruebas, las tres corridas con la plantilla y tres fallas provocadas. Los datos y las preguntas son ILUSTRATIVOS (ver `README.md`). Lo que muestra esta salida son garantías del código. La corrida con el servidor Ollama local está pendiente (al final).
+La batería de aceptación del asistente vial, corrida **sin modelo**: las pruebas, las tres corridas con la plantilla y tres fallas provocadas. Los datos y las preguntas son ILUSTRATIVOS (ver `README.md`). Lo que muestra esta parte son garantías del código. La corrida con el servidor Ollama local está al final («La corrida con el servidor Ollama local: la salida»).
 
 ## Qué se corrió
 
@@ -210,13 +210,9 @@ Total tests: 1
 {"corrida":1,"id":"B-01","clase":"respondible","intencion":"I-01","destinos":["H-01","D-01"],"fija":"La Zona Norte tiene 2 rutas registradas: RN9999, «Ruta de ejemplo» y RN9998, «Ruta del puerto». Las ves en Rutas: /rutas.","respuesta":"La Zona Norte tiene 2 rutas registradas: RN9999, «Ruta de ejemplo» y RN9998, «Ruta del puerto». Las ves en Rutas: /rutas.","redactada":false,"veredicto":{"herramientaCorrecta":true,"redaccionFiel":true,"faltan":[],"inventado":[],"pasa":true,"conDatoInventado":false},"segunLasReglas":null,"defectosDeLaRedactada":[],"segunElJuez":null,"juezCrudo":null,"excluida":null,"milisegundos":1}
 ```
 
-## La corrida con el servidor Ollama local
-
-**Pendiente.** Se hace con el servidor de EJ-N12.25 y la orden de `README.md` («Cómo se corre con el servidor Ollama local»). Hasta que su salida se sume acá, todo lo que diga el modelo sobre esta batería está SIN VERIFICAR.
-
 ## La corrida con el servidor Ollama local: la salida (2026-12-09)
 
-La batería v1 con `--redactor modelo`: las mismas 26 preguntas, el mismo criterio firmado y tres corridas, ahora con un modelo que reescribe cada respuesta fija. La sección anterior («Pendiente») queda como estaba; esta es su salida.
+La batería v1 con `--redactor modelo`: las mismas 26 preguntas, el mismo criterio firmado y tres corridas, ahora con un modelo que reescribe cada respuesta fija.
 
 ### Qué se corrió
 
@@ -236,7 +232,7 @@ dotnet run --no-build --project src/EJ-N12.23.BateriaVial -- --redactor modelo -
 (cd ../EJ-N12.25-Tres-Proveedores/servidor-local && docker compose -p guias-ia down)   # sin -v
 ```
 
-**La red se llama `guias-ia-publica`** (el `name:` del `compose.yaml`), no `guias-ia_publica` como dice el `README.md`: con el compose arriba, `docker network ls` muestra `guias-ia-publica` y `guias-ia-interna`, y ninguna red con guion bajo.
+**La red se llama `guias-ia-publica`**, con guion (el `name:` del `compose.yaml`): con el compose arriba, `docker network ls` muestra `guias-ia-publica` y `guias-ia-interna`, y ninguna red con guion bajo.
 
 ### Resultado
 

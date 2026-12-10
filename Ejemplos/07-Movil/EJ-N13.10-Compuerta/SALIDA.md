@@ -22,9 +22,9 @@ Los ejercicios 2 a 4 de la guía del framework (`Developer-Guide.md`, L286-L340,
 - **UICascaron:** commit `e63fe48` (`e63fe48b4c1180ab682072d0063acd50c38a1a72`) del repo público `UICascaron-Framework/UICascaron`. En la etiqueta `v0.1.3` (`c7b7ff4`), `Demo/etapas/` (los tres parches y su `README.md`), `ci-local.sh`, `imagen.sh` y `contenedor/Dockerfile` son iguales (`git diff --stat e63fe48 c7b7ff4` sobre esas rutas: sin cambios). `contenedor.sh` suma en `v0.1.3` el paso del token de GitHub Packages, que la demo no usa. Las pruebas sí cambian (`Demo/tests`: 5 archivos), así que los totales de la 0.1.3 pueden ser otros: no se corrió.
 - **Imagen de compilación:** `fc-demo-build:f327f6144f9b`, id `sha256:46289915b34c4cc100063ad91b528d0d3bb1b073f49d1c7b382994e80506704d`. La etiqueta es la huella de la receta: los primeros 12 caracteres del `sha256sum` de `Demo/contenedor/Dockerfile` en `e63fe48` dan `f327f6144f9b` (`Demo/scripts/imagen.sh`, L12).
 - **Dentro de la imagen:** SDK 10.0.400 (lo imprime la compuerta); `git` está; `patch` no está.
-- **Fuera de la imagen:** GNU `patch`, para aplicar y deshacer los parches.
+- **Fuera de la imagen:** GNU `patch`, para aplicar y deshacer los parches (versión 2.8, en la corrida de una sola copia de §6).
 - **Recursos del contenedor:** 2 CPU y 4 GB de memoria.
-- **Fecha:** 2026-12-09, de 18:12:14 a 18:15:32 UTC.
+- **Fecha:** 2026-12-09, de 18:12:14 a 18:15:32 UTC. La corrida de una sola copia (§6, «Una sola copia») es del mismo día, a las 23:41 UTC, sólo con `git`, `patch` y `diff`.
 
 ## 2. Resultado, corrida por corrida
 
@@ -72,9 +72,16 @@ scripts/ci-local.sh
 patch -R -p1 < etapas/error-de-compilacion-en-el-cascaron.patch
 rm -f src/UICascaron.Shell/App.cs.orig
 
+# Después de deshacer: tu copia contra una copia limpia del mismo commit
+mkdir -p ~/verde
+git -C ~/UICascaron archive e63fe48 Demo | tar -x -C ~/verde --strip-components=1
+diff -rq ~/verde/src ~/compuerta/src -x bin -x obj
+
 # 6. La compuerta completa en verde
 scripts/ci-local.sh
 ```
+
+En `git -C`, poné la ruta de tu clon del paso 1. Si el código quedó igual, `diff -rq` no nombra ningún archivo.
 
 `scripts/ci-local.sh` corre cada paso dentro de la imagen con `scripts/contenedor.sh`, que monta la demo en `/work` y guarda la caché NuGet en el volumen Docker `fc-nuget` (lo crea si falta). Al terminar se pueden borrar `salida/`, `bin/` y `obj/`, y el volumen con `docker volume rm fc-nuget`.
 
@@ -117,7 +124,7 @@ echo "fin $(date -Iseconds)"
 - **Dónde corre la compuerta.** El lector corre `scripts/ci-local.sh` en su máquina: el paso 0 corre ahí y los pasos 1 a 6, dentro de la imagen, con `contenedor.sh`. En la corrida, `ci-local.sh` corrió dentro de la misma imagen: como ahí hay `dotnet` (`ci-local.sh`, L113), corre los mismos pasos sin levantar otro contenedor. El paso 0 da lo mismo en los dos casos, porque la copia no es un repositorio git: «base vacía».
 - **La caché NuGet** fue una carpeta propia montada en `/nuget`, no el volumen `fc-nuget`.
 - **Los parches** se aplicaron fuera del contenedor, porque la imagen no trae `patch`. El lector los aplica en su máquina, igual.
-- **Cuatro copias en lugar de una.** El lector aplica y deshace los parches sobre la misma copia. La corrida usó una copia por caso. Que `patch -R` deja el código como el verde se comprobó con `diff -rq` después de las corridas (§2).
+- **Cuatro copias en lugar de una.** El lector aplica y deshace los parches sobre la misma copia. La corrida usó una copia por caso. Que `patch -R` deja el código como el verde se comprobó con `diff -rq` después de las corridas (§2). La secuencia del lector sobre una sola copia, con `patch`, `patch -R`, `rm -f` y la comparación con una copia limpia, se corrió aparte y sin la compuerta entre parche y parche (§6, «Una sola copia»): lo que se comprobó es el código, no los rojos.
 - **La corrida 5** (verde completo) no está en la guía del framework: se sumó para comparar el paso 6 con y sin el parche del cascarón.
 
 ## 5. Hallazgos (para UICascaron)
@@ -532,4 +539,69 @@ patching file src/UICascaron.Shell/App.cs
 Hunk #1 succeeded at 17 (offset 2 lines).
 $ diff -rq verde/src rojo-cascaron/src -x bin -x obj
 Sólo en rojo-cascaron/src/UICascaron.Shell: App.cs.orig
+```
+
+### Una sola copia: aplicar, deshacer y comparar (fuera del contenedor)
+
+Las órdenes del lector de §3, pasos 1, 3, 4 y 5, y la comparación del final, sobre una sola copia, sin `scripts/ci-local.sh` entre parche y parche (eso pide Docker; lo que se mira acá es el código). El clon del paso 1 es uno local del mismo repositorio, en `~/UICascaron`, y `~` es una carpeta de prueba. Se suman órdenes que el lector no necesita: `patch --version`; el `ls` y el `cmp`, que muestran qué guarda `App.cs.orig` después de aplicar, y el `grep`, que muestra qué guarda después de deshacer. La comparación corre dos veces: antes del `rm -f` (la contraprueba: `diff -rq` nombra `App.cs.orig`) y después, como la escribe el lector.
+
+```text
+$ patch --version | head -1
+GNU patch 2.8
+[rc 0]
+$ git -C ~/UICascaron rev-parse e63fe48
+e63fe48b4c1180ab682072d0063acd50c38a1a72
+[rc 0]
+$ mkdir -p ~/compuerta
+[rc 0]
+$ git -C ~/UICascaron archive e63fe48 Demo | tar -x -C ~/compuerta --strip-components=1
+[rc 0]
+$ cd ~/compuerta
+[rc 0]
+## 3. validador
+$ patch -p1 < etapas/M-validador-largo-minimo.patch
+patching file src/UICascaron.Core/Definiciones/DefinicionValidator.cs
+[rc 0]
+$ patch -R -p1 < etapas/M-validador-largo-minimo.patch
+patching file src/UICascaron.Core/Definiciones/DefinicionValidator.cs
+[rc 0]
+## 4. aviso
+$ patch -p1 < etapas/aviso-promovido-a-error.patch
+patching file src/UICascaron.Core/Contracts/VersionSemantica.cs
+[rc 0]
+$ patch -R -p1 < etapas/aviso-promovido-a-error.patch
+patching file src/UICascaron.Core/Contracts/VersionSemantica.cs
+[rc 0]
+## 5. cascarón
+$ patch -p1 < etapas/error-de-compilacion-en-el-cascaron.patch
+patching file src/UICascaron.Shell/App.cs
+Hunk #1 succeeded at 17 (offset 2 lines).
+[rc 0]
+$ ls src/UICascaron.Shell/ | grep -c "App.cs.orig"
+1
+[rc 0]
+$ git -C ~/UICascaron show e63fe48:Demo/src/UICascaron.Shell/App.cs | cmp - src/UICascaron.Shell/App.cs.orig
+[rc 0]
+$ patch -R -p1 < etapas/error-de-compilacion-en-el-cascaron.patch
+patching file src/UICascaron.Shell/App.cs
+Hunk #1 succeeded at 17 (offset 2 lines).
+[rc 0]
+$ grep -c errorDeCompilacion src/UICascaron.Shell/App.cs.orig
+1
+[rc 0]
+## contraprueba: antes del rm -f, diff -rq contra una copia limpia
+$ mkdir -p ~/verde
+[rc 0]
+$ git -C ~/UICascaron archive e63fe48 Demo | tar -x -C ~/verde --strip-components=1
+[rc 0]
+$ diff -rq ~/verde/src ~/compuerta/src -x bin -x obj
+Sólo en ~/compuerta/src/UICascaron.Shell: App.cs.orig
+[rc 1]
+## el final del punto 1, como lo escribe el lector
+$ rm -f src/UICascaron.Shell/App.cs.orig
+[rc 0]
+$ diff -rq ~/verde/src ~/compuerta/src -x bin -x obj
+[rc 0]
+$ diff -rq ~/verde ~/compuerta -x bin -x obj
+[rc 0]
 ```

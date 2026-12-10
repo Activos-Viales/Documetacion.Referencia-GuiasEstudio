@@ -33,7 +33,7 @@ dotnet test tests/MovilidadUrbana.UnitTests/MovilidadUrbana.UnitTests.csproj \
   --filter "FullyQualifiedName~MovilidadUrbana.UnitTests.Arquitectura" --logger "console;verbosity=normal"
 ```
 
-Las dos fallas provocadas y la vuelta al original están en `SALIDA.md`, con sus órdenes.
+Las tres fallas provocadas y la vuelta al original están en `SALIDA.md`, con sus órdenes.
 
 **Resultado esperado.** Las 7 pruebas en verde. Con `Application` nombrando Infrastructure, compila y `Application_SinInfrastructure` queda en rojo; con el dominio nombrando el SDK de IA, compila y quedan en rojo `Domain_SinDependenciasDeIa` y `SdkDeIa_SoloEnInfrastructureAIyRaiz`. De vuelta al original, las 7 en verde.
 

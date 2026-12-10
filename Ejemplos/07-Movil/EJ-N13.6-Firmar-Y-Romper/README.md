@@ -11,7 +11,7 @@ Es un ejemplo E\*: se adapta del ejercicio 6 de `Developer-Guide.md` del framewo
 **Qué hay en esta carpeta.**
 - `SALIDA.md`: las órdenes, la salida completa, las versiones y las diferencias entre la corrida y las órdenes del lector.
 
-No hay `src/` ni `tests/`: la app la genera la plantilla y en este ejemplo no se escribe código a mano.
+No hay `src/` ni `tests/`: la app la genera la plantilla. El único código a mano es el guion de Python de tres líneas del paso 5, que rompe un byte del paquete; está completo en `SALIDA.md` §3.
 
 **Cómo se corre.** `SALIDA.md` §3. Hace falta .NET 10 en tu máquina para `dotnet new`, Docker para la compilación y un token de GitHub con `read:packages` para bajar los paquetes de UICascaron, aunque sean públicos. Las claves que genera son de demostración: no sirven para publicar nada real.
 

@@ -24,10 +24,11 @@ COPY ${ABM}/EJ-N4.20.Componentes/      ${ABM}/EJ-N4.20.Componentes/
 COPY ${IA}/EJ-N12.20-Puerto-Extractor/src/   ${IA}/EJ-N12.20-Puerto-Extractor/src/
 COPY ${IA}/EJ-N12.25-Tres-Proveedores/src/   ${IA}/EJ-N12.25-Tres-Proveedores/src/
 COPY ${IA}/EJ-N12.26-Consola-Panel/src/      ${IA}/EJ-N12.26-Consola-Panel/src/
-# Sin --no-restore, a diferencia de la API: el restore de arriba vio sólo los .csproj, sin ningún .razor, y no sumó el
-# paquete que trae _framework/blazor.web.js. Con --no-restore la imagen se construye igual, pero el navegador recibe
-# 404 por ese guion y la página nunca pasa a interactiva (la falla de la primera corrida, en SALIDA.md). Este restore
-# ya encuentra los paquetes en el caché de la capa anterior: sólo suma el que faltaba.
+# Sin --no-restore, a diferencia de la API. Con --no-restore la imagen se construye igual, pero el navegador recibe 404
+# por _framework/blazor.web.js y la página nunca pasa a interactiva (la primera corrida, en SALIDA.md, G).
+# Lo medido: después del restore de arriba, que corre con sólo los .csproj, obj/project.assets.json del panel no nombraba
+# Microsoft.AspNetCore.App.Internal.Assets; el restore de este publish vuelve a restaurar sólo el proyecto del panel
+# («7 of 8 projects are up-to-date for restore») y el guion responde 200. Por qué el primero no lo sumó no se averiguó.
 RUN dotnet publish ${IA}/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Tramos.Panel/EJ-N12.26.Tramos.Panel.csproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.14

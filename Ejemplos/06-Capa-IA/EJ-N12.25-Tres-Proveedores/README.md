@@ -18,7 +18,7 @@ El mismo caso de uso de EJ-N12.20 («de este texto, ¿qué bacheo se quiere anot
 - `src/EJ-N12.25.Proveedores/RaizDeIA.cs`: la raíz de composición. **Es el único archivo que nombra los adaptadores** (una prueba lo verifica, y también un `grep`). Debajo de cada adaptador fija lo que viaja: el tope de tokens para los tres, la temperatura para Ollama y Gemini, `num_ctx` y el razonamiento apagado sólo para Ollama.
 - `src/EJ-N12.25.Proveedores/OpcionesDeProveedor.cs`: la sección `IA` de la configuración, y la validación que frena el arranque si falta un dato.
 - `src/EJ-N12.25.Proponer/`: un programa de línea de órdenes que corre el caso de uso con tres pedidos y muestra, para cada uno, la propuesta del modelo y lo que decidieron las reglas. No referencia ningún paquete de proveedor.
-- `tests/EJ-N12.25.Proveedores.Tests/`: sin red, qué pedido arma cada adaptador (`QueViajaTests`), la elección por configuración (`RaizDeIATests`) y la regla de dependencia (`ArquitecturaTests`). Con modelo, `ConModeloTests`, con las categorías `LLM` y `Ollama`, `Gemini` o `Claude`.
+- `tests/EJ-N12.25.Proveedores.Tests/`: sin red, qué pedido arma cada adaptador (`QueViajaTests`) y qué hace cada uno con el modo de herramienta (`ModoDeHerramientaTests`), la elección por configuración (`RaizDeIATests`) y la regla de dependencia (`ArquitecturaTests`). Con modelo, `ConModeloTests`, con las categorías `LLM` y `Ollama`, `Gemini` o `Claude`.
 - `servidor-local/`: el servidor Ollama local en contenedores (su propio `README.md`). Levantalo antes de correr con `ollama`.
 
 Parte de EJ-N12.20 **sin tocarlo**: usa su caso de uso (`ProponerBacheoDesdeTexto`), su puerto (`IExtractorDeBacheo`), su adaptador del puerto (`ExtractorDeBacheo`) y su guion, por referencia de proyecto.

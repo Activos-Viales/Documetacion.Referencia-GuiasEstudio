@@ -50,8 +50,8 @@ EJ-N9.5 levanta la misma base con estos archivos, por su ruta.
 ## Cómo se corre
 
 ```bash
-cp .env.example ../../../../pruebas-mapas.env     # fuera del repositorio; completá las claves
-CLAVES=../../../../pruebas-mapas.env bash correr.sh
+cp .env.example "$HOME/pruebas-mapas.env"     # fuera del repositorio; completá las claves
+CLAVES="$HOME/pruebas-mapas.env" bash correr.sh
 ```
 
 Sin `CLAVES`, `correr.sh` inventa claves para esa corrida y no las muestra. Al terminar para la base y no queda ningún contenedor ni volumen.

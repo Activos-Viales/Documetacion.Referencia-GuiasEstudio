@@ -76,7 +76,7 @@ Con el servidor de EJ-N12.25 levantado (`docker compose -p guias-ia up -d` desde
 
 ```bash
 docker run --rm -it -v "$PWD/../../..":/repo -w /repo/Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial \
-  --user "$(id -u):$(id -g)" -e HOME=/tmp --network guias-ia_publica \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp --network guias-ia-publica \
   -e IA__Endpoint=http://guias-ia-gateway -e IA__Modelo=qwen3.5:4b \
   mcr.microsoft.com/dotnet/sdk:10.0.403 \
   dotnet run --project src/EJ-N12.23.BateriaVial -- --redactor modelo --registro /tmp/registro
@@ -84,7 +84,7 @@ docker run --rm -it -v "$PWD/../../..":/repo -w /repo/Ejemplos/06-Capa-IA/EJ-N12
 
 Si corrés `dotnet` en tu máquina, la dirección es `http://localhost:11435`. Antes del primer pedido, el programa pregunta al servidor su versión y si tiene el modelo, y anota el digest en el rótulo; si no responde, sale con 4 y no mide nada. En CPU, el servidor da unos pocos tokens por segundo: 78 pedidos cortos pueden tardar más de media hora.
 
-La red `guias-ia_publica` y el nombre `guias-ia-gateway` salen del `compose.yaml` de EJ-N12.25. **Esta corrida no está hecha todavía:** lo que diga el modelo está SIN VERIFICAR hasta que su salida se sume a `SALIDA.md`.
+La red `guias-ia-publica`, con guion, y el nombre `guias-ia-gateway` salen del `compose.yaml` de EJ-N12.25. **La corrida del 2026-12-09** (`qwen3.5:4b`, servidor Ollama local, en CPU) está en `SALIDA.md`, «La corrida con el servidor Ollama local: la salida»: pasaron 17, 16 y 17 de 26, y el veredicto es NO ACEPTADA. Esa corrida copió el repositorio a `/tmp/w` dentro del contenedor; la orden de arriba, con la carpeta montada, está SIN VERIFICAR en esa forma.
 
 ## Qué afirma cada corrida, y qué no
 

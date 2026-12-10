@@ -9,6 +9,8 @@
 5. Diferencias entre la corrida y las órdenes del lector
 6. Hallazgos (para UICascaron)
 7. Salida completa
+8. La foto «No disponible», de cerca
+9. Dos búsquedas con `git grep`
 
 ## 1. Qué se corrió
 
@@ -51,6 +53,7 @@ Las capturas de `v0.1.3`, cada una con su `.txt` de tres líneas (qué muestra, 
 | `11-red-sin-conexion.png`, `12-red-sin-servidor.png`, `13-red-reconexion.png` | El aviso de red: sin conexión, sin servidor y de vuelta en línea |
 | `21-…` a `25-…` | La sesión: sin cuenta, activa, bloqueada, vencida y cerrada conservando lo pendiente |
 | `26a-…` a `28-…` | El login tradicional: vacío, clave oculta y visible, errores, ingreso y bloqueo |
+| `14-formulario-camara-no-disponible.png` | El último paso del formulario: «Foto (opcional)», «No disponible» y el motivo. No es del recorrido: sale de `camara-no-disponible.mjs` (§8) |
 
 Todas dicen en su `.txt`: «puente SIMULADO (Testing/puente-simulado.js) … NO es el cascarón ni el teléfono».
 
@@ -462,3 +465,62 @@ OK    Login tradicional: sin errores de consola ()
   FALLA sobre JSON-RPC 2.0 con v=1.2.0 e id
   FALLA Login tradicional: sin desbloqueo activado no hay «Bloquear»
 ```
+
+## 8. La foto «No disponible», de cerca
+
+El recorrido comprueba que el último paso del formulario tiene el bloque de la foto («OK    Formulario: capacidad opcional camera.capture explicada en el último paso», §7), pero no lo captura ni lee su texto. Esta corrida lo hace con `camara-no-disponible.mjs`, de esta carpeta: abre el contenido v1 con el mismo puente simulado (su catálogo por defecto es `device.info`, `network.status` y `auth.session`, sin `camera.capture`), completa el paso 1 como `recorrido.mjs`, llega al paso 2 e imprime el texto del bloque `capacidad-camara`. Deja `capturas/14-formulario-camara-no-disponible.png` con su `.txt`.
+
+La orden, como la corre el lector, desde la carpeta del repositorio clonado y después de `probar-en-navegador.sh` en `v0.1.3` (que deja publicado el contenido v1 en `Demo/salida/contenido-navegador/v1` y crea el volumen `fc-npm`):
+
+```bash
+docker run --rm --ipc=host -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+  -e PLAYWRIGHT_CORE=/npm/node_modules/playwright-core \
+  -e V1=/trabajo/v1/wwwroot -e SIM=/pruebas/puente-simulado.js -e DEFINICIONES=/definiciones -e SALIDA=/capturas \
+  -v fc-npm:/npm \
+  -v "$PWD/Demo/src/UICascaron.Content/Testing":/pruebas:ro \
+  -v "$PWD/Demo/definiciones":/definiciones:ro \
+  -v "$PWD/Demo/salida/contenido-navegador":/trabajo:ro \
+  -v "$PWD/Demo/salida/contenido-navegador/capturas":/capturas \
+  -v "<carpeta-de-este-ejemplo>/camara-no-disponible.mjs":/guia/camara-no-disponible.mjs:ro \
+  mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e \
+  node /guia/camara-no-disponible.mjs
+```
+
+En la corrida, el contenido v1 fue el que publicó el paso 1 de `v0.1.3` de este mismo ejemplo (§7) y `playwright-core` 1.62.1 estaba en una carpeta propia montada en `/npm`, como en §5. La misma imagen, por su digest; 2 CPU y 4 GB de memoria; 2026-12-09. Salida completa, código 0:
+
+```text
+catálogo del puente simulado (config.catalogo): device.info,network.status,auth.session
+texto de [data-testid=capacidad-camara]:
+Foto (opcional)
+No disponible: Esta versión de la app no trae «camera.capture». La función aparece cuando una versión de la app (por tienda) la incorpore.
+captura /capturas/14-formulario-camara-no-disponible.png
+```
+
+El texto es el motivo que arma `BridgeSession` cuando una capacidad está declarada como opcional y el catálogo no la trae. Lo que se ve es el contenido con el puente simulado, no el teléfono.
+
+## 9. Dos búsquedas con `git grep`
+
+Si el código de la demo usa `BlazorWebView` (el control de Blazor Hybrid) y si alguna pantalla del contenido declara un modo de render. Sólo `git`, sin contenedor: git 2.47.3, sobre el repositorio clonado, en las dos revisiones de §1; 2026-12-09. En `git grep`, salir con código 1 quiere decir que no encontró nada.
+
+```bash
+git grep -n 'BlazorWebView' e63fe48 -- Demo/src
+git grep -n 'rendermode' e63fe48 -- Demo/src/UICascaron.Content
+```
+
+Salida completa (la línea `rc` es el código de salida de cada orden):
+
+```text
+$ git grep -n 'BlazorWebView' e63fe48 -- Demo/src
+rc 1
+$ git grep -n 'rendermode' e63fe48 -- Demo/src/UICascaron.Content
+rc 1
+$ git grep -n 'BlazorWebView' v0.1.3 -- Demo/src
+rc 1
+$ git grep -n 'rendermode' v0.1.3 -- Demo/src/UICascaron.Content
+rc 1
+$ git grep -n -i 'rendermode' e63fe48 -- Demo/src/UICascaron.Content
+rc 1
+```
+
+Ninguna de las cinco imprime una línea: la demo no usa `BlazorWebView` y ninguna pantalla del contenido declara un modo de render, tampoco sin distinguir mayúsculas (`-i`, que cubre también `RenderMode`).

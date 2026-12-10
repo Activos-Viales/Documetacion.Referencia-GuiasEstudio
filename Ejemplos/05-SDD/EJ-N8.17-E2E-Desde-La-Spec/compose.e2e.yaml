@@ -3,8 +3,8 @@
 # Desde la carpeta b/:
 #   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml up -d --build --wait db api panel navegador
 #   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml exec db psql -U tramos -d tramos -c "INSERT INTO rutas (codigo) VALUES ('RN9999');"
-#   parte a: E2E_FUENTE=../a docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N8.17.Tramos.E2E
-#   parte b:                 docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N1.11.Tramos.E2E
+#   parte a: E2E_FUENTE=../a docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N8.17.Tramos.E2E --logger "console;verbosity=normal"
+#   parte b:                 docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N1.11.Tramos.E2E --logger "console;verbosity=normal"
 #   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml --profile pruebas down -v
 # E2E_FUENTE es la carpeta que se monta en el contenedor de pruebas (por omisión, b/). E2E_USUARIO, el usuario que corre
 # el navegador y las pruebas (por omisión 1000:1000; conviene el de quien corre, «$(id -u):$(id -g)»).

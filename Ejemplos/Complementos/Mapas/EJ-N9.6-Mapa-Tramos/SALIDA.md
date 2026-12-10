@@ -29,7 +29,7 @@ docker run --rm -it --network none -v "$PWD":/repo -v /tmp/pw:/pw:ro -w /repo/Ej
 ```
 
 - **Red:** sólo para el restore de NuGet y `npm install`/`npm ci`. El navegador corrió con `--network none`: ningún pedido podía salir de la computadora. **Volúmenes:** ninguno. **Base:** ninguna.
-- **Las fallas provocadas** cambian un archivo; el `diff` muestra el cambio, y se deshizo copiando el original de vuelta (`diff` y `cmp` sin diferencias al final). F1 pasa de un contenedor al otro la capa con X e Y al revés: la de `dotnet run` con el cambio, copiada como `mapa-capa/fixture/.capa-invertida.geojson`; la batería la usa en lugar del fixture y después se borra.
+- **Las fallas provocadas** cambian un archivo; el `diff` muestra el cambio, y se deshizo copiando el original de vuelta (`diff` y `cmp` sin diferencias al final). F1 pasa de un contenedor al otro la capa con X e Y al revés. La batería lee siempre `fixture/capa.geojson`: en los apartados 1 y 2, la capa que escribió `dotnet run` con el cambio se puso en lugar de `fixture/capa.geojson` (el `head` del apartado 2 la muestra) y después se restituyó el original (el `cmp` final); esas copias no quedaron registradas. El apartado 4 registra el lado .NET con las órdenes de la guía: `dotnet run` escribe la capa invertida aparte, en `mapa-capa/fixture/.capa-invertida.geojson`.
 - El archivo de bloqueo lo generó una vez `npm install`, antes de todo; desde ahí, sólo `npm ci`.
 - **La costura** no se volvió a construir: su `dist/` es la de su propia corrida (`ls -l` y `sha256sum` al comienzo del apartado 2).
 
@@ -51,7 +51,7 @@ docker run --rm -it --network none -v "$PWD":/repo -v /tmp/pw:/pw:ro -w /repo/Ej
 
 ## Lo que sirve a quien escribe
 
-- **El orden de las posiciones** es la falla que no hace ruido: con X e Y al revés el GeoJSON es válido, el mapa no da error y el tramo cae en otro lugar. Lo atrapan dos cosas que miran el dato: la prueba del orden en C# y el límite de la provincia en la batería. RFC 7946 §3.1.1: «The first two elements are longitude and latitude, or easting and northing, precisely in that order»; §4: «The coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system», y el miembro `crs` «has been removed from this version of the specification»; §12: «The media type for GeoJSON text is "application/geo+json"» (https://www.rfc-editor.org/rfc/rfc7946, abierta el 2026-12-09).
+- **El orden de las posiciones** es la falla que no hace ruido: con X e Y al revés el GeoJSON es válido, el mapa no da error y el tramo cae en otro lugar. Lo atrapan dos cosas que miran el dato: la prueba del orden en C# y el límite de la provincia en la batería. RFC 7946 §3.1.1: «The first two elements are longitude and latitude, or easting and northing, precisely in that order»; §4: «The coordinate reference system for all GeoJSON coordinates is a geographic coordinate reference system», y lo que se quitó fue declarar otro: «the use of alternative coordinate reference systems was specified in [GJ2008], but it has been removed from this version of the specification»; Apéndice B.1: «the "crs" member of [GJ2008] is no longer used»; §12: «The media type for GeoJSON text is "application/geo+json"» (https://www.rfc-editor.org/rfc/rfc7946, abierta el 2026-12-09).
 - **Se mide en un SRC, se entrega en otro:** la capa sale en 4326; una línea en 5348 (el SRC de medición heredado de EJ-N2.10, ILUSTRATIVO) no se entrega.
 - **El fondo no carga y el mapa sigue sirviendo:** sin teselas, la capa se ve igual y la atribución queda. Leaflet pidió 12 teselas para esa vista (zoom 12).
 - **La compuerta, medida dos veces.** En el texto, la primera versión de la prueba buscaba la palabra «openstreetmap» y falló con 2: son comentarios de Leaflet que la dan como ejemplo de atribución. Se busca el servidor (`tile.openstreetmap.org`) y la plantilla (`{z}`). Lo que la cierra es el navegador: cuenta cada pedido que sale de la página.
@@ -125,7 +125,8 @@ $ head -c 900 mapa-capa/fixture/capa.geojson
         ]
       },
       "properties": {
-        "tipo":rc: 0
+        "tipo":
+rc: 0
 
 $ dotnet test EJ-N9.6-Mapa-Tramos.slnx --logger console;verbosity=detailed
   Determining projects to restore...
@@ -524,7 +525,8 @@ $ npm install --prefix /pw --no-save --no-audit --no-fund playwright-core@1.62.1
 
 up to date in 742ms
 rc: 0
-2026-12-09T16:34:02+00:00```
+2026-12-09T16:34:02+00:00
+```
 
 ### 3 · El navegador, sin red
 
@@ -596,4 +598,76 @@ total 92
 -rw-r--r-- 1 ubuntu ubuntu 31316 Dec  9 16:34 2-fondo-cortado.png
 -rw-r--r-- 1 ubuntu ubuntu 30447 Dec  9 16:34 3-sin-bacheos.png
 rc: 0
-2026-12-09T16:34:20+00:00```
+2026-12-09T16:34:20+00:00
+```
+
+### 4 · F1 de punta a punta con las órdenes de la guía, lado .NET
+
+Se volvió a correr el 2026-12-09, de 20:47:52 a 20:48:11, hora de Argentina, en `mcr.microsoft.com/dotnet/sdk:10.0.403` (el mismo digest), desde la carpeta del ejemplo, con el contenedor del apartado 1 y red sólo para el restore. El cambio del paso 2 se hizo con `sed` (el mismo `diff` del apartado 1). Al final, el código vuelve al original y las cinco pruebas pasan. El lado Node de estas órdenes (las copias, `npm test` y la vuelta atrás) no se volvió a correr: queda SIN VERIFICAR, y lo que registra de ese lado es el apartado 2. La capa invertida se borró.
+
+```text
+2026-12-09T23:47:52+00:00
+
+$ dotnet --version
+10.0.403
+rc: 0
+
+######## F1 de punta a punta, lado .NET: la capa invertida, aparte
+
+$ cp src/EJ-N9.6.Capa/CapaGeoJson.cs /tmp/CapaGeoJson.cs.orig
+rc: 0
+
+$ sed -i '82{h;d};83G' src/EJ-N9.6.Capa/CapaGeoJson.cs
+rc: 0
+
+$ diff /tmp/CapaGeoJson.cs.orig src/EJ-N9.6.Capa/CapaGeoJson.cs
+82d81
+<         w.WriteNumberValue(c.X);
+83a83
+>         w.WriteNumberValue(c.X);
+rc: 1
+
+$ dotnet run --project src/EJ-N9.6.Capa -- mapa-capa/fixture/.capa-invertida.geojson
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+application/geo+json: 3 tramos y 2 bacheos en mapa-capa/fixture/.capa-invertida.geojson
+rc: 0
+
+$ head -c 300 mapa-capa/fixture/.capa-invertida.geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -34.6,
+            -58.4
+          ],
+          [
+            -34.62,
+            -58.35
+          ]
+        ]
+      },
+ 
+rc: 0
+
+######## se vuelve atrás el cambio del paso 2
+
+$ cp /tmp/CapaGeoJson.cs.orig src/EJ-N9.6.Capa/CapaGeoJson.cs
+rc: 0
+
+$ diff /tmp/CapaGeoJson.cs.orig src/EJ-N9.6.Capa/CapaGeoJson.cs
+rc: 0
+
+$ dotnet test EJ-N9.6-Mapa-Tramos.slnx | tail -n 5
+  EJ-N9.6.Capa.Tests -> /repo/Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/tests/EJ-N9.6.Capa.Tests/bin/Debug/net10.0/Tramos.Capa.Tests.dll
+Test run for /repo/Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/tests/EJ-N9.6.Capa.Tests/bin/Debug/net10.0/Tramos.Capa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     5, Skipped:     0, Total:     5, Duration: 113 ms - Tramos.Capa.Tests.dll (net10.0)
+rc: 0
+2026-12-09T23:48:11+00:00
+```

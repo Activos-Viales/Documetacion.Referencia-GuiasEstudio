@@ -13,6 +13,8 @@ Lo que se prueba: las pruebas de EJ-N5.8 (guía 2, U-N5.4) sobre el código de E
 
 La corrida en GitHub Actions (`ci.yml` en `.github/workflows/`, la pestaña Actions y el PR) se captura con la publicación del repositorio.
 
+Repetición del 2026-12-09, 20:42 a 20:52, en un clon del repositorio (revisión `a9d26fc`, con el código de EJ-N5.8 y EJ-N3.15 igual al de `8c097dc`), con el `ci.sh` de hoy y las órdenes de git de §2: mismo resultado. Verde: 10 de 10, `CI: VERDE` y 0. Rojo: las mismas 7 de 10 en rojo, `CI: ROJO en el paso 4 (pruebas)` y 4. El `ci.sh` de hoy sólo cambia la línea que sale cuando falta la carpeta de las pruebas (ahora con 66), que en estas corridas no se ejecuta; las salidas de §1 y §2 son las de la primera corrida.
+
 ## 1. Verde: sin cambios
 
 Desde la raíz del repositorio:
@@ -137,7 +139,17 @@ Resultado: 10 pruebas en verde, la variante opcional con Testcontainers ignorada
 
 ## 2. Rojo provocado: un cambio que «parece inocente» en el interceptor del autor
 
-En una rama, el cambio de alguien convencido de que el alta ya la firma la base:
+Desde la raíz del repositorio, en una rama de prueba:
+
+```bash
+git switch -c prueba/rojo
+```
+
+```text
+Cambiado a nueva rama 'prueba/rojo'
+```
+
+En el editor, el cambio de alguien convencido de que el alta ya la firma la base:
 
 ```diff
 --- Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/Persistence/Trazabilidad/AutorInterceptor.cs	2026-12-09 08:29:32.781825241 -0300
@@ -702,7 +714,20 @@ CI: ROJO en el paso 4 (pruebas)
 
 Resultado: compila sin errores ni avisos (el paso 3 queda en verde) y el paso 4 queda en rojo: 7 de 10 pruebas fallan, todas por la misma causa, la columna `AutorDelAlta` en nulo (`23502`, la base no la acepta). Fallan las tres que empiezan con un alta por el caso de uso (el tramo, la modificación y el bacheo) y las cuatro de lo que la cuenta de la aplicación no puede, en su preparación (`OneTimeSetUp`), que también da de alta un tramo por el caso de uso. Pasan la de la cuenta, que sólo lee, y las dos que escriben con SQL directo, sin pasar por el interceptor. `ci.sh` dice `CI: ROJO en el paso 4 (pruebas)` y sale con 4: en GitHub, ese código pone el PR en rojo.
 
-Para volver al verde: `git restore` sobre `AutorInterceptor.cs`.
+Para volver al verde y dejar la rama de prueba:
+
+```bash
+git restore Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/Persistence/Trazabilidad/AutorInterceptor.cs
+git switch main
+git branch -d prueba/rojo
+```
+
+```text
+Cambiado a rama 'main'
+Eliminada la rama prueba/rojo (era a632426).
+```
+
+`git restore` no dice nada; `git branch -d` borra la rama porque no tiene commits propios (el número es el del commit de `main` en que se creó: en cada clon, el suyo). Estas órdenes de git y su salida son las de la repetición del 2026-12-09 (20:42 a 20:52).
 
 ## 3. Lo que queda encendido
 

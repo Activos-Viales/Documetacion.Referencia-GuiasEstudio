@@ -6,7 +6,7 @@ El descenso vial (`Descenso-Vial.md`) verificado contra su lista: los seis campo
 
 ## Qué se verificó
 
-- **Fecha:** 2026-12-09 (la hora exacta es la primera línea de la salida completa).
+- **Fecha:** 2026-12-09 (la hora exacta es la primera línea de la salida completa). Es la segunda verificación: la primera, a las 14:39, era de una versión anterior del documento; esta se rehízo después de corregir la sección del Plan que cita el paso 1 (§1) y la forma corta del paso 3.
 - **Quién:** el autor del ejemplo, con asistencia de IA.
 - **Documento verificado:** `Descenso-Vial.md`, con el `sha256` que imprime la primera orden. Si el archivo cambia, esta verificación deja de valer y se vuelve a hacer.
 - **Dónde:** una copia del documento en una carpeta de trabajo, junto a `fuentes/`: copias locales del caso de estudio dado (versión 0.2.0), del marco de referencia, de la guía de estudio de Scrum de hdcm-dev/Lab-Documentos (revisión `82b2fe1`), del texto de la Scrum Guide (https://scrumguides.org/scrum-guide.html, bajada el 2026-12-09) y del Plan de Trabajo de la práctica profesional supervisada (PPS), que no está en este repositorio.
@@ -53,9 +53,9 @@ print(f'citas: {len(citas)}; encontradas: {ok}; no encontradas: {len(citas)-ok}'
 Lo que imprimió cada orden, tal cual. Cada orden empieza con `$` y termina con su código de salida (`[rc=…]`). La primera línea es la hora de inicio.
 
 ````text
-2026-12-09T14:39:34-03:00
+2026-12-09T20:29:27-03:00
 $ sha256sum Descenso-Vial.md
-c1d6e05f2d29d344a5c91c4516181a1560283b7d0b63fac2e64550e29b3d7370  Descenso-Vial.md
+9ba8b9d2010dde5e0dab4f90034784e1a90947be55092324e20a9045d5a7db21  Descenso-Vial.md
 [rc=0]
 
 $ grep -n '^## ' Descenso-Vial.md
@@ -181,6 +181,6 @@ citas: 36; encontradas: 26; no encontradas: 10
 [rc=0]
 
 $ wc -m Descenso-Vial.md
-19836 Descenso-Vial.md
+20016 Descenso-Vial.md
 [rc=0]
 ````

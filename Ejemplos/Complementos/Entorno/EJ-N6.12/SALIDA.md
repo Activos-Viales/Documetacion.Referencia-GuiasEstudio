@@ -69,6 +69,47 @@ $ docker compose --env-file "$ENVF" exec -T db pg_dump -U postgres -Fc tramos > 
 $ docker compose --env-file "$ENVF" exec -T db psql -X -U postgres -d tramos -c "\dt" -c "\dp" > "$RESP/permisos-antes.txt"; wc -l < "$RESP/permisos-antes.txt"
 40
 [rc=0]
+-- el archivo $RESP/permisos-antes.txt de esta corrida (10:37:02), tal como quedó; el guion lo escribe y no lo muestra:
+                      List of tables
+  Schema  |         Name          | Type  |     Owner     
+----------+-----------------------+-------+---------------
+ public   | Bacheos               | table | tramos_duenio
+ public   | Rutas                 | table | tramos_duenio
+ public   | Tramos                | table | tramos_duenio
+ public   | Zonas                 | table | tramos_duenio
+ public   | __EFMigrationsHistory | table | tramos_duenio
+ public   | spatial_ref_sys       | table | postgres
+ topology | layer                 | table | postgres
+ topology | topology              | table | postgres
+(8 rows)
+
+                                                 Access privileges
+  Schema  |         Name          |   Type   |          Access privileges           | Column privileges | Policies 
+----------+-----------------------+----------+--------------------------------------+-------------------+----------
+ public   | Bacheos               | table    | tramos_duenio=arwdDxtm/tramos_duenio+|                   | 
+          |                       |          | tramos_app=r/tramos_duenio           |                   | 
+ public   | Rutas                 | table    | tramos_duenio=arwdDxtm/tramos_duenio+|                   | 
+          |                       |          | tramos_app=r/tramos_duenio           |                   | 
+ public   | Tramos                | table    | tramos_duenio=arwdDxtm/tramos_duenio+|                   | 
+          |                       |          | tramos_app=arw/tramos_duenio         |                   | 
+ public   | Zonas                 | table    | tramos_duenio=arwdDxtm/tramos_duenio+|                   | 
+          |                       |          | tramos_app=r/tramos_duenio           |                   | 
+ public   | __EFMigrationsHistory | table    | tramos_duenio=arwdDxtm/tramos_duenio+|                   | 
+          |                       |          | tramos_app=r/tramos_duenio           |                   | 
+ public   | geography_columns     | view     | postgres=arwdDxtm/postgres          +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+ public   | geometry_columns      | view     | postgres=arwdDxtm/postgres          +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+ public   | spatial_ref_sys       | table    | postgres=arwdDxtm/postgres          +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+ topology | layer                 | table    | postgres=arwdDxtm/postgres          +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+ topology | topology              | table    | postgres=arwdDxtm/postgres          +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+ topology | topology_id_seq       | sequence | postgres=rwU/postgres               +|                   | 
+          |                       |          | =r/postgres                          |                   | 
+(11 rows)
+
 
 ### 2. ¿Sirve? Se prueba antes de necesitarlo: se restaura en una base de prueba del mismo servicio
 $ docker compose --env-file "$ENVF" exec -T db createdb -U postgres -O tramos_duenio tramos_prueba

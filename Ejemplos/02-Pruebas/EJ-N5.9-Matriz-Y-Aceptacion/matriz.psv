@@ -9,8 +9,9 @@
 # prueba    el nombre del método; argumento, un trozo de los argumentos para elegir un solo TestCase.
 #
 # criterio | caso | qué verifica | nivel | cubre | suite | prueba | argumento
-HC-2.1 | TC-201 | el alta válida responde 201 y la consulta de esa ubicación responde 200 | integración: API y PostGIS | todo | N4.11-WebAPI | Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200 |
+HC-2.1 | TC-201 | el alta válida responde 201 y la consulta de esa ubicación responde 200 | integración: API y PostGIS | parte: no mira lo consultado | N4.11-WebAPI | Alta_valida_201_con_la_ubicacion_y_la_consulta_de_esa_ubicacion_200 |
 HC-2.1 | TC-201 | el caso de uso guarda el tramo, confirma una vez y devuelve su id | unitaria: Application | parte: no consulta lo guardado | N4.11-Application | El_alta_valida_guarda_el_tramo_confirma_una_vez_y_devuelve_su_id |
+HC-2.1 | TC-201 | 201, y la consulta de esa ubicación devuelve el código, la superficie y las progresivas del alta | integración: API y PostGIS | todo | N5.9-Aceptacion | TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta |
 HC-2.2 | TC-202 | el mismo código otra vez: 422 con «Ya existe un tramo con el código RN99990040.» y un solo tramo en la base | integración: API y PostGIS | todo | N4.11-WebAPI | El_mismo_codigo_otra_vez_422_lo_rechaza_el_caso_de_uso |
 HC-2.2 | TC-202 | el caso de uso rechaza el código repetido y no guarda | unitaria: Application | todo | N4.11-Application | El_alta_con_un_codigo_que_ya_existe_se_rechaza_y_no_guarda_nada |
 HC-2.3 | TC-203 | RX12: el dominio lo rechaza | unitaria: Domain | parte: no mira el mensaje | N4.11-Domain | Un_codigo_con_otro_formato_se_rechaza | "RX12"

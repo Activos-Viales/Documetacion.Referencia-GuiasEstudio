@@ -1,9 +1,9 @@
 # EJ-N12.21 · El diseño conversacional del asistente vial, antes del código
 
 **Qué demuestra.** Cómo se decide, sin escribir una línea de código, qué contesta un asistente, qué deriva y qué rechaza. Es el mapa conversacional del asistente de inspección, el que vive dentro del panel de tramos de la guía 1:
-- el **inventario** de lo que hace el inspector y dónde lo hace hoy (14 tareas, tres de ellas *no se hará*);
+- el **inventario** de lo que hace el inspector y dónde lo hace hoy (14 tareas, cinco *con fecha* y una *no se hará*);
 - el **mapa de anillos**: 21 intenciones, cada una con su anillo, su riesgo, sus roles, la respuesta que le toca y lo que no promete, más la lista de no promesas;
-- el **glosario** con los sinónimos de quien recién empieza, incluidos tres falsos amigos («superficie del bache», «bacheo» como obra y el nombre de una ruta en lugar de su código);
+- el **glosario** con los sinónimos de quien recién empieza, incluidos dos falsos amigos («superficie» suelta, sin decir de qué, y «bacheo» como obra);
 - el **catálogo cerrado de destinos y herramientas**: 12 destinos y 4 herramientas, con los argumentos que arma el código;
 - una **batería inicial** de 24 preguntas literales, cada una apuntando a una sola fila, con preguntas de «no sé» y de «afuera».
 
