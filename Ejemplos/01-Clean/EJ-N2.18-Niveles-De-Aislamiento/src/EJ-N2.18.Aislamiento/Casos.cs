@@ -58,7 +58,8 @@ public class Casos(string cadena)
         await using var tx = await a.Database.BeginTransactionAsync(nivel);
         Console.WriteLine($"  A abre su transacción; la base dice: transaction_isolation = {await NivelEnLaBaseAsync(a)}");
 
-        // AsNoTracking: una consulta con seguimiento devolvería el objeto que el contexto ya sigue, con los valores
+        // AsNoTracking: con esta proyección a string no cambia nada, porque una proyección sin entidades no se sigue.
+        // Leer el Tramo entero con seguimiento sí devolvería el objeto que el contexto ya sigue, con los valores
         // de la primera lectura, y escondería lo que hace la base.
         var primera = await a.Tramos.AsNoTracking().Where(t => t.Codigo == Codigo).Select(t => t.Estado).SingleAsync();
         Console.WriteLine($"  A lee el estado: {primera}");

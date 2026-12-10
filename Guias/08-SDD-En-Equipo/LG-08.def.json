@@ -869,9 +869,10 @@
        "t": "nota",
        "id": "N-PLAN",
        "lineas": [
-        "En un repositorio privado, CODEOWNERS y el ruleset piden un plan pago de GitHub."
+        "En un repositorio privado, CODEOWNERS y el ruleset piden un plan pago de GitHub.",
+        "El ruleset de esta guía apunta sólo a la rama por defecto: los PR contra la rama de la spec entran sin regla, también con plan pago, y se revisan por acuerdo del equipo (Inf.)."
        ],
-       "ancla": "Trazado §6, «Notas», y §5, «El aviso de plan»; T-N14.6.4; GE-F03; GE-F06"
+       "ancla": "Trazado §6, «Notas», y §5, «El aviso de plan»; T-N14.6.4; T-N14.6.1; GE-F03; GE-F06"
       },
       {
        "t": "remisiones",
@@ -940,7 +941,7 @@
     "lineas": [
      "Un estudio controlado de equipos: en lo buscado no aparece.",
      "Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el proyecto Spec Kit, los mantenedores.",
-     "SDD dentro de Scrum: una lectura de esta guía, sin probar; se leyó un solo analista, y en parte."
+     "SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo analista."
     ],
     "ancla": "Trazado §6, zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
    }

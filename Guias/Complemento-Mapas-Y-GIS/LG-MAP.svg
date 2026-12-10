@@ -70,11 +70,11 @@
 <text x="1630.0" y="624.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Ejemplo del caso</tspan></text>
 <text x="1652.0" y="659.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«¿Qué uso para dibujar los tramos sobre un fondo de calles</tspan></text>
 <text x="1652.0" y="685.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">en el navegador?» → una API de mapas</tspan></text>
-<text x="1652.0" y="713.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: ART, T-N9.1.1</tspan></text>
+<text x="1652.0" y="713.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: temario, T-N9.1.1</tspan></text>
 <rect x="1630.0" y="636.4" width="6.0" height="81.2" fill="#BDBDBD"/>
 <text x="1652.0" y="752.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«¿Con qué cruzo la red con las escuelas de un</tspan></text>
 <text x="1652.0" y="778.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">departamento?» → un GIS</tspan></text>
-<text x="1652.0" y="807.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: ART, T-N9.1.2</tspan></text>
+<text x="1652.0" y="807.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: temario, T-N9.1.2</tspan></text>
 <rect x="1630.0" y="729.6" width="6.0" height="81.2" fill="#BDBDBD"/>
 <rect x="1630.0" y="834.8" width="720.0" height="115.2" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.2"/>
 <text x="1644.0" y="871.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Dos cosas que se confunden</tspan></text>
@@ -162,7 +162,7 @@
 <text x="1630.0" y="1361.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Ejemplo del caso</tspan></text>
 <text x="1652.0" y="1395.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«¿Por qué el largo de mi tramo dio 0,02?» → se midió en</tspan></text>
 <text x="1652.0" y="1422.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">grados, sin un SRC métrico declarado</tspan></text>
-<text x="1652.0" y="1450.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: ART, T-N9.2.3; la cifra es ILUSTRATIVA</tspan></text>
+<text x="1652.0" y="1450.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: temario, T-N9.2.3; la cifra es ILUSTRATIVA</tspan></text>
 <rect x="1630.0" y="1373.2" width="6.0" height="81.2" fill="#BDBDBD"/>
 <text x="1630.0" y="1495.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">El tramo </tspan><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">RN99990020</tspan><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111"> · ILUSTRATIVO</tspan></text>
 <rect x="1630.0" y="1504.8" width="720.0" height="210.0" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.2"/>
@@ -187,7 +187,7 @@
 <text x="1630.0" y="1773.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">geometría: la línea entera, con sus vértices (el dato</tspan></text>
 <text x="1630.0" y="1800.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">cartográfico)</tspan></text>
 <text x="1630.0" y="1842.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Una geometría sin SRC o un largo sin unidad no pasan</tspan></text>
-<text x="1630.0" y="1869.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">la revisión (ART §5.8.2)</tspan></text>
+<text x="1630.0" y="1869.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">la revisión (temario, N9)</tspan></text>
 <rect x="1630.0" y="1878.8" width="345.0" height="103.2" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.2"/>
 <rect x="1630.0" y="1878.8" width="6.0" height="103.2" fill="#BDBDBD"/>
 <text x="1648.0" y="1913.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Malo:</tspan></text>
@@ -199,7 +199,7 @@
 <text x="2023.0" y="1939.9" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">largo = 6.400 m, con el</tspan></text>
 <text x="2023.0" y="1966.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">SRC declarado</tspan></text>
 <text x="1630.0" y="2008.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">cifras ILUSTRATIVAS</tspan></text>
-<text x="1630.0" y="2051.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Un tipo de geometría por capa (ART, T-N9.2.1)</tspan></text>
+<text x="1630.0" y="2051.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Un tipo de geometría por capa (temario, T-N9.2.1)</tspan></text>
 <rect x="1630.0" y="2060.8" width="345.0" height="103.2" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.2"/>
 <rect x="1630.0" y="2060.8" width="6.0" height="103.2" fill="#BDBDBD"/>
 <text x="1648.0" y="2095.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Malo:</tspan></text>
@@ -314,9 +314,9 @@
 <rect x="1630.0" y="2499.2" width="6.0" height="81.2" fill="#BDBDBD"/>
 <text x="1652.0" y="2615.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«¿Quién frena una geometría fuera de la provincia si QGIS</tspan></text>
 <text x="1652.0" y="2641.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">escribe directo?» → la regla en la base</tspan></text>
-<text x="1652.0" y="2669.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: ART, T-N9.3.4</tspan></text>
+<text x="1652.0" y="2669.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: temario, T-N9.3.4</tspan></text>
 <rect x="1630.0" y="2592.4" width="6.0" height="81.2" fill="#BDBDBD"/>
-<text x="1630.0" y="2720.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Quien consulta ve lo mismo que el mapa (ART,</tspan></text>
+<text x="1630.0" y="2720.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Quien consulta ve lo mismo que el mapa (temario,</tspan></text>
 <text x="1630.0" y="2746.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">T-N9.3.3)</tspan></text>
 <rect x="1630.0" y="2756.4" width="345.0" height="103.2" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.2"/>
 <rect x="1630.0" y="2756.4" width="6.0" height="103.2" fill="#BDBDBD"/>
@@ -425,7 +425,7 @@
 <text x="1630.0" y="3803.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#3F3F3F">Ejemplo del caso</tspan></text>
 <text x="1652.0" y="3837.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«¿Cómo oculto los bacheos sin pedir otra vez los datos?» →</tspan></text>
 <text x="1652.0" y="3863.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">con el filtro de la capa GeoJSON</tspan></text>
-<text x="1652.0" y="3892.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: ART, T-N9.4.2</tspan></text>
+<text x="1652.0" y="3892.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">fuente: temario, T-N9.4.2</tspan></text>
 <rect x="1630.0" y="3814.8" width="6.0" height="81.2" fill="#BDBDBD"/>
 <text x="1652.0" y="3930.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Quien consulta abre el panel y ve el tramo RN99990020</tspan></text>
 <text x="1652.0" y="3957.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">sobre las calles, con © OpenStreetMap en una esquina»</tspan></text>
@@ -561,9 +561,9 @@
 <text x="50.0" y="5731.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Cómo se lee:</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111"> cada paso es un capítulo, en el orden de la guía · a la izquierda, su pregunta y sus temas (con el id en chico) · en el</tspan></text>
 <text x="50.0" y="5758.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">centro, la caja gris del artefacto que deja y la flecha al siguiente · a la derecha, el ejemplo del caso, las notas «qué no es», malo frente</tspan></text>
 <text x="50.0" y="5784.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">a bueno y las remisiones (→)</tspan></text>
-<text x="50.0" y="5819.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Marcas:</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111"> borde y flecha punteados = opcional · «…» ILUSTRATIVO = ejemplo que no sale de una fuente · «fuente:» = la línea de </tspan><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">ART</tspan></text>
-<text x="50.0" y="5845.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">de donde sale · el código del tramo es ILUSTRATIVO · PROPUESTA = criterio propio de esta guía · SIN VERIFICAR = la fuente no se</tspan></text>
-<text x="50.0" y="5871.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">abrió</tspan></text>
+<text x="50.0" y="5819.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Marcas:</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111"> borde y flecha punteados = opcional · «…» ILUSTRATIVO = ejemplo que no sale de una fuente · «fuente:» = la línea del</tspan></text>
+<text x="50.0" y="5845.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">temario de donde sale · el código del tramo es ILUSTRATIVO · PROPUESTA = criterio propio de esta guía · SIN VERIFICAR = la fuente no</tspan></text>
+<text x="50.0" y="5871.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">se abrió</tspan></text>
 <text x="50.0" y="5906.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Siglas:</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111"> API: interfaz de programación · GIS o SIG: sistema de información geográfica · SRC: sistema de referencia de coordenadas ·</tspan></text>
 <text x="50.0" y="5932.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">OSM: OpenStreetMap · KML y KMZ: archivos de geometrías · PPS: práctica profesional supervisada · RL: ruta de lectura · E1–E6:</tspan></text>
 <text x="50.0" y="5959.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">escenarios del caso · ADR: registro de decisión · DoD: definición de terminado · estudio de factibilidad: el documento del proyecto</tspan></text>

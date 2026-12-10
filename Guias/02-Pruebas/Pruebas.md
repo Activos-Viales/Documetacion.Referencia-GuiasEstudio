@@ -938,7 +938,7 @@ El `grep` muestra `28:    public bool EstaIncompleto => Codigo is null;` y vuelv
 
 La cadena de la guía 1 ya trae una prueba de la misma regla, `Crear_sin_codigo_da_un_tramo_incompleto`, entre las pruebas del dominio que acompañan a `Tramo` desde EJ-N1.12. EJ-N5.7 la toma aparte para mirarla con los ojos de esta guía: una sola regla, una entrada, una salida y el rojo provocado.
 
-**EJ-N5.1 (E).** Demuestra cómo se eligen los casos de una regla: los bordes. Precondiciones: ninguna para leerlo. Resultado esperado, según `TUA` §3.1: seis casos para la regla del nombre de una localidad, que exige al menos tres caracteres después de recortar los espacios. Son el válido, el válido que parece inválido (con espacios), el corto, el corto disfrazado de largo (con espacios), el vacío y el nulo; cada uno «tiene un motivo» (`TUA` §3.1). Usa `[TestCase(..., ExpectedResult = ...)]` de NUnit: una línea por caso, y la prueba devuelve el valor que se compara. Dónde: Lab-E2E.WebBlazor (repositorio público), `tests/MovilidadUrbana.UnitTests/LocalidadRulesTests.cs`, líneas 13 a 19, revisión `59399ba` (último cambio del archivo, `946d023`). Según el registro del laboratorio, 49 casos de reglas corrieron en 25 ms el 2026-09-12 (`TUA` §2.1), y el mensaje del commit `946d023` (2026-09-18) repite «49+13+18 unitarias/API/VM». Aquí no se volvió a correr: el recuento queda SIN VERIFICAR en `59399ba`.
+**EJ-N5.1 (E).** Demuestra cómo se eligen los casos de una regla: los bordes. Precondiciones: ninguna para leerlo. Resultado esperado, según `TUA` §3.1: seis casos para la regla del nombre de una localidad, que exige al menos tres caracteres después de recortar los espacios. Son el válido, el válido que parece inválido (con espacios), el corto, el corto disfrazado de largo (con espacios), el vacío y el nulo; cada uno «tiene un motivo» (`TUA` §3.1). Usa `[TestCase(..., ExpectedResult = ...)]` de NUnit: una línea por caso, y la prueba devuelve el valor que se compara. Dónde: Lab-E2E.WebBlazor (repositorio público), `tests/MovilidadUrbana.UnitTests/LocalidadRulesTests.cs`, líneas 13 a 19, revisión `59399ba` (último cambio del archivo, `946d023`). Según el registro del laboratorio, 49 casos de reglas corrieron en 25 ms el 2026-09-12 (`TUA` §2.1), y el mensaje del commit `946d023` (2026-09-18) repite «49+13+18 unitarias/API/VM». Aquí no se volvió a correr, pero el recuento se puede contar en el código: en `59399ba`, los dos archivos de `tests/MovilidadUrbana.UnitTests/` declaran 49 casos, 46 `[TestCase]` y 3 `[Test]` sin argumentos (leídos con `git show 59399ba:<archivo>`), los mismos que en la revisión anterior a `946d023`.
 
 #### 5. Preguntas guía
 
@@ -1107,7 +1107,7 @@ Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration:
 
 Las órdenes de su falla provocada (se quita del handler la regla del código repetido) están en el paso 3 de esa `SALIDA.md`. Con la regla quitada, el fake guarda el segundo tramo sin quejarse, y falla `El_alta_con_un_codigo_que_ya_existe_se_rechaza_y_no_guarda_nada` con `Expected: <Tramos.Domain.DomainException> But was: null`; las otras siete siguen en verde. El fake no protege la regla: sólo le da al caso de uso algo que funciona, y la regla tiene que estar en el handler.
 
-**EJ-N5.5 (E).** Demuestra dobles de la plataforma en un cliente móvil: `FakeNavigationService` y `FakeAlertService`, dos clases de pocas líneas escritas a mano, sin biblioteca. Precondiciones: ninguna para leerlo. Resultado esperado: el mismo `FakeNavigationService` hace de spy y el `FakeAlertService` hace de stub, según la prueba. Dónde: Lab-E2E.WebBlazor (repositorio público), `tests/MovilidadUrbana.MAUI.Tests/TestEnvironment.cs`, líneas 55 a 71, revisión `59399ba` (último cambio del archivo, `946d023`); las pruebas que los usan, en `tests/MovilidadUrbana.MAUI.Tests/LocalidadEditorViewModelTests.cs`, misma revisión. Según el registro del laboratorio, sus 18 casos de ViewModel pasaron el 2026-09-12 (`PAN` §4.2; el mismo «18» está en el mensaje de `946d023`). No se volvió a correr: el recuento queda SIN VERIFICAR en `59399ba`.
+**EJ-N5.5 (E).** Demuestra dobles de la plataforma en un cliente móvil: `FakeNavigationService` y `FakeAlertService`, dos clases de pocas líneas escritas a mano, sin biblioteca. Precondiciones: ninguna para leerlo. Resultado esperado: el mismo `FakeNavigationService` hace de spy y el `FakeAlertService` hace de stub, según la prueba. Dónde: Lab-E2E.WebBlazor (repositorio público), `tests/MovilidadUrbana.MAUI.Tests/TestEnvironment.cs`, líneas 55 a 71, revisión `59399ba` (último cambio del archivo, `946d023`); las pruebas que los usan, en `tests/MovilidadUrbana.MAUI.Tests/LocalidadEditorViewModelTests.cs`, misma revisión. Según el registro del laboratorio, sus 18 casos de ViewModel pasaron el 2026-09-12 (`PAN` §4.2; el mismo «18» está en el mensaje de `946d023`). No se volvió a correr, pero el recuento se puede contar en el código: en `59399ba`, los tres archivos de pruebas de `tests/MovilidadUrbana.MAUI.Tests/` declaran 18 `[Test]` (7 en `EncuestaViewModelTests.cs`, 6 en `LocalidadEditorViewModelTests.cs` y 5 en `LocalidadesViewModelTests.cs`; leídos con `git show`), los mismos que en la revisión anterior a `946d023`.
 
 Cómo leerlo:
 - **Spy.** `FakeNavigationService` anota cuántas veces se volvió atrás, en `GoBackCount`. La prueba del formulario inválido afirma `Assert.That(_entorno.Navegador.GoBackCount, Is.Zero)` (`LocalidadEditorViewModelTests.cs`, línea 27): la promesa es «no vuelve a la lista», y es una llamada que no ocurrió.
@@ -1858,7 +1858,7 @@ Marca PPS: esencial (con la cuenta de la aplicación) · complementario (las dem
 
 **Ejemplo base: EJ-N5.8, las pruebas de escritura contra PostGIS real con la cuenta de la aplicación.** Atraviesa el capítulo: [T-N5.4.1](#t-n5-4-1) usa sus cuentas y lo que la cuenta no puede hacer, [T-N5.4.2](#t-n5-4-2) sus escrituras del tramo y del bacheo, y [T-N5.4.3](#t-n5-4-3) su `compose.yaml` y la variante con Testcontainers.
 
-**EJ-N5.8 (AC, construido, con `SALIDA.md`).** Demuestra lo que sólo la base sabe de la fecha y del autor, probado contra PostgreSQL con PostGIS y con la cuenta con que escribe la aplicación, `tramos_app`: la fecha la pone el reloj de la base aunque quien escribe mande otra; una modificación no reescribe el autor ni la fecha del alta; el bacheo se da de alta colgado de su tramo; la cuenta no puede borrar, ni apagar el disparador, ni actuar como la dueña de las tablas; y un límite: con esa cuenta, la base guarda el autor que le mandan. Las pruebas escriben como la API (con el caso de uso del alta, el interceptor del autor y el contexto de EF Core de EJ-N3.15, sin HTTP) y leen después la fila con SQL. En EJ-N2.11 la cuenta de la aplicación se llamaba `app_tramos`; aquí lleva el nombre del sistema del caso con Compose, `tramos_app` ([T-N6.5.1](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-1)). Precondiciones: Docker con Compose; las imágenes `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`; la base dice PostgreSQL 18.7 y PostGIS 3.7.0) y `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); el repositorio de guías entero, porque las pruebas usan por su ruta el código de EJ-N3.15 y el conjunto de datos de EJ-N2.12; y un archivo con las claves fuera del clon, copia de `.env.example`. Los paquetes salen del `Directory.Packages.props` de la raíz: NUnit 4.3.2, NUnit3TestAdapter 5.0.0, Microsoft.NET.Test.Sdk 17.14.0, EF Core 10.0.12 con Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3 (por EJ-N3.15) y Testcontainers.PostgreSql 4.17.0 (sólo la variante opcional). Corrió con Docker 29.10.1 y Compose v5.8.1. Resultado esperado, medido: con `tramos_app`, 10 de 10 en verde y la variante opcional ignorada (`Skipped`) (paso 5 de su `SALIDA.md`); con la cuenta de administración, 5 de 10 en rojo (paso 7c); con `tramos_app` sin su rol, 5 de 10 en rojo (paso 8). Dónde: `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/`, con su `SALIDA.md` (corrida del 2026-12-09); el código de EJ-N3.15 y los datos de EJ-N2.12, en la revisión `dbde341`.
+**EJ-N5.8 (AC, construido, con `SALIDA.md`).** Demuestra lo que sólo la base sabe de la fecha y del autor, probado contra PostgreSQL con PostGIS y con la cuenta con que escribe la aplicación, `tramos_app`: la fecha la pone el reloj de la base aunque quien escribe mande otra; una modificación no reescribe el autor ni la fecha del alta; el bacheo se da de alta colgado de su tramo; la cuenta no puede borrar, ni apagar el disparador, ni actuar como la dueña de las tablas; y un límite: con esa cuenta, la base guarda el autor que le mandan. Las pruebas escriben como la API (con el caso de uso del alta, el interceptor del autor y el contexto de EF Core de EJ-N3.15, sin HTTP) y leen después la fila con SQL. En EJ-N2.11 la cuenta de la aplicación se llamaba `app_tramos`; aquí lleva el nombre del sistema del caso con Compose, `tramos_app` ([T-N6.5.1](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-1)). Precondiciones: Docker con Compose; las imágenes `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`; la base dice PostgreSQL 18.7 y PostGIS 3.7.0) y `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); el repositorio de guías entero, porque las pruebas usan por su ruta el código de EJ-N3.15 y el conjunto de datos de EJ-N2.12; y un archivo con las claves fuera del clon, copia de `.env.example`. Los paquetes salen del `Directory.Packages.props` de la raíz: NUnit 4.3.2, NUnit3TestAdapter 5.0.0, Microsoft.NET.Test.Sdk 17.14.0, EF Core 10.0.12 con Npgsql.EntityFrameworkCore.PostgreSQL 10.0.3 (por EJ-N3.15) y Testcontainers.PostgreSql 4.17.0 (sólo la variante opcional). Corrió con Docker 29.10.1 y Compose v5.8.1. Resultado esperado, medido: con `tramos_app`, 10 de 10 en verde y la variante opcional ignorada (`Skipped`) (paso 5 de su `SALIDA.md`); con la cuenta de administración, 5 de 10 en rojo (paso 7c); con `tramos_app` sin su rol, 5 de 10 en rojo (paso 8). Dónde: `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/`, con su `SALIDA.md` (corrida del 2026-12-09); el código de EJ-N3.15 y los datos de EJ-N2.12, en la revisión `00047e9`.
 
 No es una copia de la cadena de la guía 1. De dónde sale cada pieza:
 
@@ -2268,21 +2268,21 @@ La prueba no se conforma con «dio error»: exige el código `42501`. Una tabla 
 
 La primera prueba de la clase de escrituras, `La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion` (el archivo entero va en [T-N5.4.2](#t-n5-4-2)), le pregunta a la base con qué cuenta entró y falla si es superusuario, si no está en `tramos_aplicacion` o si puede actuar como `tramos_duenio`. Es la que dice qué pasó cuando las demás dan resultados raros.
 
-**La corrida en verde.** El paso 5 de `SALIDA.md`, con lo que importa a este tema:
+**La corrida en verde.** El paso 12b de `SALIDA.md`, con lo que importa a este tema:
 
 ```text
 $ docker compose --env-file ../../../../pruebas.env run --rm pruebas
 […]
    NUnit3TestExecutor discovered 10 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
-La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
+La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
   Skipped La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [7 ms]
 […]
-  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [12 ms]
+  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [10 ms]
   Standard Output Messages:
  Cuenta: tramos_app; superusuario: False; en tramos_aplicacion: True; en tramos_duenio: False
  PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
 […]
-  Passed No_borra_un_tramo [12 ms]
+  Passed No_borra_un_tramo [22 ms]
   Standard Output Messages:
  DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → SqlState 42501: permission denied for table Tramos
 
@@ -2292,19 +2292,19 @@ La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp:
  DELETE FROM "Bacheos" → SqlState 42501: permission denied for table Bacheos
 
 
-  Passed No_apaga_el_disparador_de_la_fecha_y_del_autor [1 ms]
+  Passed No_apaga_el_disparador_de_la_fecha_y_del_autor [< 1 ms]
   Standard Output Messages:
  ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → SqlState 42501: must be owner of table Tramos
 
 
-  Passed No_actua_como_la_duenia_de_las_tablas [2 ms]
+  Passed No_actua_como_la_duenia_de_las_tablas [< 1 ms]
   Standard Output Messages:
  SET ROLE tramos_duenio → SqlState 42501: permission denied to set role "tramos_duenio"
 […]
 Test Run Successful.
 Total tests: 10
      Passed: 10
- Total time: 4.9910 Seconds
+ Total time: 4.7751 Seconds
 [rc=0]
 ```
 
@@ -3029,14 +3029,14 @@ La corrida en verde (paso 6), cuatro de las 19; los mensajes de `23514` y `23505
 […]
   Passed La_capa_publicada_no_muestra_la_baja_y_la_tabla_si [6 ms]
   Standard Output Messages:
- SELECT count(*) FROM capa_tramos WHERE "Codigo" = 'RN99980110' → 0
- SELECT count(*) FROM "Tramos" WHERE "Codigo" = 'RN99980110' → 1
+ SELECT count(*) FROM capa_tramos WHERE "Codigo" = 'RN99980510' → 0
+ SELECT count(*) FROM "Tramos" WHERE "Codigo" = 'RN99980510' → 1
 […]
   Passed No_apaga_la_regla_de_la_provincia [< 1 ms]
   Standard Output Messages:
  ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Provincia" → SqlState 42501: must be owner of table Tramos
 […]
-  Passed La_aplicacion_no_pisa_la_linea_que_corrigio_QGIS [6 ms]
+  Passed La_aplicacion_no_pisa_la_linea_que_corrigio_QGIS [4 ms]
   Standard Output Messages:
  UPDATE "Tramos" SET "Geometria" = ST_GeomFromText('LINESTRING(-58.44 -34.5, -58.41 -34.56)', 4326) WHERE "Codigo" = 'RN99990310' → SqlState 42501: permission denied for table Tramos
  SELECT ST_AsText("Geometria") FROM "Tramos" WHERE "Codigo" = 'RN99990310' → LINESTRING(-58.45 -34.5,-58.42 -34.55)
@@ -3264,7 +3264,7 @@ Lo que decide el aislamiento, línea por línea:
 - **El repositorio en sólo lectura y `--artifacts-path /tmp/artefactos`:** la compilación deja `bin/` y `obj/` dentro del contenedor, y el repositorio queda como estaba.
 - **`depends_on` con `service_healthy`:** las pruebas esperan a que la base esté lista, no sólo corriendo ([T-N6.5.2](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-2)).
 
-**Las variables.** `.env.example`, completo. Las claves van en un `.env` que no se versiona; en este ejemplo, una copia fuera del clon, como dice el archivo. Los valores de ejemplo son ILUSTRATIVOS. Las líneas `${…:?falta …}` de `compose.yaml` llevan el mensaje para cuando una clave falta; la corrida tuvo las tres, así que ese mensaje no se vio (SIN VERIFICAR).
+**Las variables.** `.env.example`, completo. Las claves van en un `.env` que no se versiona; en este ejemplo, una copia fuera del clon, como dice el archivo. Los valores de ejemplo son ILUSTRATIVOS. Las líneas `${…:?falta …}` de `compose.yaml` llevan el mensaje para cuando una clave falta. Con un archivo de variables sin `TRAMOS_APP_CLAVE`, `up` sale con 1 antes de crear nada y dice `required variable TRAMOS_APP_CLAVE is missing a value: falta TRAMOS_APP_CLAVE en el archivo de variables`, una vez por la base y otra por la cadena de conexión de las pruebas (`SALIDA.md`, paso 12a).
 
 ```text
 # Plantilla de las variables de EJ-N5.8. Copiala FUERA del repositorio (por ejemplo, a ../../../../pruebas.env,
@@ -3459,7 +3459,7 @@ Si en tu computadora la base tarda más que la espera, se amplía `start_period`
 
 ```csharp
 // ConTestcontainers/BaseDeUnSoloUsoTests.cs (fragmento)
-[Explicit("Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.")]
+[Explicit("Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.")]
 [Category("Testcontainers")]
 public class BaseDeUnSoloUsoTests
 {
@@ -3480,11 +3480,11 @@ public class BaseDeUnSoloUsoTests
             .Build();
 ```
 
-Compila con el resto, y `dotnet test` sin filtro no la corre: `[Explicit]` la deja afuera. En la corrida del paso 5:
+Compila con el resto, y `dotnet test` sin filtro no la corre: `[Explicit]` la deja afuera. En la corrida del paso 12b, con el motivo de hoy:
 
 ```text
    NUnit3TestExecutor discovered 10 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
-La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
+La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
   Skipped La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [7 ms]
 ```
 
@@ -3498,7 +3498,7 @@ docker run --rm --user "$(id -u):$(id -g)" --group-add "$(getent group docker | 
   --filter "Category=Testcontainers" --logger "console;verbosity=detailed"
 ```
 
-Con Docker en tu computadora y sin contenedor, la orden equivalente es `dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --filter "Category=Testcontainers"`, desde la carpeta del ejemplo; así no se corrió (SIN VERIFICAR). La salida, de `SALIDA-Testcontainers.md`, con los contenedores de Testcontainers antes, al terminar y diez segundos después (`[fin]` cierra cada lista):
+Con Docker en tu computadora y sin contenedor, la orden equivalente es `dotnet test EJ-N5.8-PostGIS-Cuenta-App.slnx --filter "Category=Testcontainers"`, desde la carpeta del ejemplo; así no se corrió (SIN VERIFICAR). Lo que pasa sin acceso a Docker sí se corrió: la misma orden, sin el socket ni el grupo `docker`, termina en rojo (`[rc=1]`, `Failed: 1`) con `OneTimeSetUp: DotNet.Testcontainers.Builders.DockerUnavailableException : Docker is either not running or misconfigured.` y `Failed to connect to Docker endpoint at 'unix:///var/run/docker.sock'` (`SALIDA-Testcontainers.md`, «Falla provocada»). No se saltea: falla, y por eso la CI la deja afuera con su categoría ([U-N5.8](#u-n5-8)). La salida, de `SALIDA-Testcontainers.md`, con los contenedores de Testcontainers antes, al terminar y diez segundos después (`[fin]` cierra cada lista):
 
 ```text
 $ docker ps -a --filter label=org.testcontainers (antes)
@@ -3523,7 +3523,7 @@ $ docker ps -a --filter label=org.testcontainers (segunda mirada)
 [fin]
 ```
 
-Se lee así. El filtro por categoría elige la prueba aunque lleve `[Explicit]` («Explicit run»). La base que levantó la prueba, con `postgis/postgis:18-3.7`, corrió los guiones de `db/`, y la cuenta de la aplicación entró en su rol. La página del módulo de PostgreSQL de Testcontainers muestra la imagen `postgres:15.1` («`new PostgreSqlBuilder("postgres:15.1").Build()`») y no nombra PostGIS (se buscó «postgis» en la página entera); la corrida muestra que la imagen de PostGIS del proyecto también sirve. Al terminar, la base ya no estaba y quedaba Ryuk, el contenedor auxiliar de Testcontainers, que según su documentación borra lo que quedó: «After the tests are finished — whether they are successful or not — Moby Ryuk will take care of the remaining Docker resources and removes them». Diez segundos después se había ido solo. Su imagen es la que pide `Testcontainers` 4.17.0, `testcontainers/ryuk:0.14.0` (digest `sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0`): una imagen más que la del proyecto. El motivo de `[Explicit]` y el comentario del archivo todavía dicen «sin corrida»; la corrida está en `SALIDA-Testcontainers.md`.
+Se lee así. El filtro por categoría elige la prueba aunque lleve `[Explicit]` («Explicit run»). La base que levantó la prueba, con `postgis/postgis:18-3.7`, corrió los guiones de `db/`, y la cuenta de la aplicación entró en su rol. La página del módulo de PostgreSQL de Testcontainers muestra la imagen `postgres:15.1` («`new PostgreSqlBuilder("postgres:15.1").Build()`») y no nombra PostGIS (se buscó «postgis» en la página entera); la corrida muestra que la imagen de PostGIS del proyecto también sirve. Al terminar, la base ya no estaba y quedaba Ryuk, el contenedor auxiliar de Testcontainers, que según su documentación borra lo que quedó: «After the tests are finished — whether they are successful or not — Moby Ryuk will take care of the remaining Docker resources and removes them». Diez segundos después se había ido solo. Su imagen es la que pide `Testcontainers` 4.17.0, `testcontainers/ryuk:0.14.0` (digest `sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0`): una imagen más que la del proyecto. El motivo de `[Explicit]` y el comentario del archivo dicen que la variante pide acceso a Docker, y el comentario remite a esta corrida, en `SALIDA-Testcontainers.md`.
 
 | | Base del Compose (esencial) | Testcontainers (opcional) |
 | --- | --- | --- |
@@ -3531,7 +3531,7 @@ Se lee así. El filtro por categoría elige la prueba aunque lleve `[Explicit]` 
 | Cuándo se tira | `down -v`, al terminar | al terminar la clase; y Ryuk, si queda algo |
 | Qué base es | la del sistema: mismas cuentas, esquema, imagen y espera | la misma imagen y los mismos guiones, copiados al contenedor |
 | Qué pide | Docker con Compose | que la prueba maneje Docker; la imagen de Ryuk |
-| Estado en esta guía | corrida: 10 de 10 y dos fallas provocadas | corrida: 1 de 1, sin falla provocada |
+| Estado en esta guía | corrida: 10 de 10 y dos fallas provocadas | corrida: 1 de 1; falla provocada: sin acceso a Docker, en rojo |
 
 Las versiones: PostgreSQL 18.7 con PostGIS 3.7.0, de la imagen fija `postgis/postgis:18-3.7`. La versión 19 de PostgreSQL salió el 2026-11-19, según el sitio de PostgreSQL; esta guía no la corrió, y que Npgsql 10.0.3 la soporte está SIN VERIFICAR. La etiqueta fija evita que una corrida reciba otra versión sin que nadie lo decida.
 
@@ -3779,7 +3779,7 @@ El sistema es el de EJ-N4.10 sin cambios: la base, la API y el panel se compilan
 
 Ningún puerto se publica en el equipo: los tres se hablan por la red del proyecto.
 
-El navegador corre en otro contenedor, así que la prueba no lo lanza: se conecta a él. La documentación de Playwright lo pide con una condición: «When running tests remotely, ensure the Playwright version in your tests matches the version running in the Docker container» (Playwright para .NET, «Docker», «Remote Connection»). Por eso el servidor es el 1.62.0 (`SALIDA.md`, paso 1, muestra `"version": "1.62.0"`). El cliente es el paquete Microsoft.Playwright, que llega con Microsoft.Playwright.NUnit 1.62.0: su ficha de nuget.org declara «Microsoft.Playwright (>= 1.62.0)», y NuGet elige, de un rango así, la versión más baja que lo cumple (regla «Lowest applicable version», documentación de NuGet). La restauración lo resuelve así: `dotnet list package --include-transitive` muestra `Microsoft.Playwright` 1.62.0 entre los paquetes transitivos (`SALIDA.md`, paso 7). La imagen es la de la 1.62.1, y su Chromium es la revisión que pide la 1.62.0, la 1234 (`SALIDA.md`, paso 1).
+El navegador corre en otro contenedor, así que la prueba no lo lanza: se conecta a él. La documentación de Playwright lo pide con una condición: «When running tests remotely, ensure the Playwright version in your tests matches the version running in the Docker container» (Playwright para .NET, «Docker», «Remote Connection»). Por eso el servidor es el 1.62.0 (`SALIDA.md`, paso 1, muestra `"version": "1.62.0"`). El cliente es el paquete Microsoft.Playwright, que llega con Microsoft.Playwright.NUnit 1.62.0: su ficha de nuget.org declara «Microsoft.Playwright (>= 1.62.0)», y NuGet elige, de un rango así, la versión más baja que lo cumple (regla «Lowest applicable version», documentación de NuGet). La restauración lo resuelve así: `dotnet list package --include-transitive` muestra `Microsoft.Playwright` 1.62.0 entre los paquetes transitivos (`SALIDA.md`, paso 7). La imagen es la de la 1.62.1, y trae la revisión 1234 de Chromium, la que pide la 1.62.0 (`SALIDA.md`, paso 1).
 
 La promesa dice «al recargar la consulta», pero la lista de tramos del panel de EJ-N4.10 todavía muestra datos de ejemplo: la pantalla lo anuncia con la marca «datos de ejemplo». Por eso la última verificación le pregunta a la API (`GET api/tramos?ruta=RN9999`). Es una concesión, y conviene verla como tal: esa línea comprueba que el tramo llegó a la base, no que la persona lo vea en su lista. Criterio de esta guía: cuando la lista lea de la API, la verificación vuelve a la pantalla.
 
@@ -3917,7 +3917,7 @@ Lo que veía la persona: estado «Indisponible».
 But was: 'Indisponible'
 ```
 
-Los dos rojos dicen cosas distintas. El de la API apagada es el que la evaluación de la unidad pide: el caso que daba verde se vio fallar cuando la promesa no se cumplió. El mensaje dice qué esperaba y qué encontró, y la `SALIDA.md` muestra además el árbol accesible de la página en ese momento (la página como la recibe un lector de pantalla: cada elemento con su rol y su nombre), con el aviso bajo el rol `alert`. Los dos rojos caen en la misma línea, la del testigo `data-estado`: la consulta a la API, la última verificación, nunca se vio fallar, y que detecte un tramo que no llegó a la base queda SIN VERIFICAR. El rojo del código repetido no es un defecto del sistema. El caso usa siempre el mismo código, y la base no se volvió a sembrar entre una corrida y otra: es estado compartido entre corridas, la segunda causa del catálogo de [T-N5.5.4](#t-n5-5-4), y desaparece con `down -v` y otro `up`. De lo que EJ-N4.10 no veía sin navegador, este caso tampoco comprueba el foco ni lo que anuncia un lector de pantalla: mira el estado, el texto y el rol del aviso.
+Los dos rojos dicen cosas distintas. El de la API apagada es el que la evaluación de la unidad pide: el caso que daba verde se vio fallar cuando la promesa no se cumplió. El mensaje dice qué esperaba y qué encontró, y la `SALIDA.md` muestra además el árbol accesible de la página en ese momento (la página como la recibe un lector de pantalla: cada elemento con su rol y su nombre), con el aviso bajo el rol `alert`. Los dos rojos caen en la misma línea, la del testigo `data-estado`. La consulta a la API, la última verificación, se vio fallar en otra corrida: con el caso de uso de EJ-N4.10 sin `ConfirmarAsync` (en una copia), la pantalla quedó en `Exito` con «Tramo RN99990040 guardado.», y el caso cayó en la consulta, «Expected: exactly one item equal to …RN99990040… But was: 0 matching items», con 0 filas de ese código en la base (`SALIDA.md`, corrida del 2026-12-10, paso 3). Todo lo que veía la persona decía que se guardó; sólo la consulta lo desmintió. El rojo del código repetido no es un defecto del sistema. El caso usa siempre el mismo código, y la base no se volvió a sembrar entre una corrida y otra: es estado compartido entre corridas, la segunda causa del catálogo de [T-N5.5.4](#t-n5-5-4), y desaparece con `down -v` y otro `up`. De lo que EJ-N4.10 no veía sin navegador, este caso tampoco comprueba el foco ni lo que anuncia un lector de pantalla: mira el estado, el texto y el rol del aviso.
 
 Frente a la lista de verificación de la parte 7, el caso cumple tres casillas: la promesa sale del primer criterio de HC-2; ningún borde de la regla se prueba por la pantalla; y se lo vio fallar. Dos quedan a medias, y conviene saber por qué. «Tiene llegar, actuar y verificar, y verifica lo que la persona ve»: tiene las tres partes, pero de lo que ve la persona verifica sólo el aviso; el testigo y la consulta a la API son las dos concesiones de arriba. «Si la promesa es "queda registrado", el caso recarga»: no recarga la pantalla, porque la lista muestra datos de ejemplo; consulta a la API. Y una no la cumple: ninguna aserción mira en la pantalla lo que no tenía que pasar, como que no aparezca un aviso de error.
 
@@ -4195,7 +4195,7 @@ public abstract class E2EBase : PageTest
 }
 ```
 
-`AbrirAsync` espera el primer dibujo del circuito. El panel de EJ-N4.10 no publica un testigo como el del laboratorio, así que la base mira el circuito mismo; por qué hace falta esperarlo es de la parte 2 de esta sección. Tres piezas del código, para quien no las vio: el circuito viaja por un **WebSocket**, una conexión que queda abierta entre el navegador y el servidor ([U-N4.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-1)); sus mensajes van en **MessagePack**, un formato binario, por eso `Texto` busca el nombre dentro de los bytes; y un **`TaskCompletionSource`** es una tarea que el código completa a mano, aquí cuando llega el mensaje, y que `WaitAsync` espera con un tiempo máximo. Esa espera es un recurso de este ejemplo, no el camino de la guía. Se apoya en un nombre interno de ASP.NET Core: «JS.RenderBatch» lo envía la clase `RemoteRenderer`, declarada `internal` (dotnet/aspnetcore, rama `release/10.0`, `src/Components/Server/src/Circuits/RemoteRenderer.cs`), sin contrato público, así que una versión nueva puede cambiarlo sin aviso. Además espera que el mensaje llegue, no que el navegador lo haya aplicado. El camino de la guía es el testigo que publica la vista, el de EJ-N5.3, arriba. Que el caso falle sin esa espera queda SIN VERIFICAR: no se lo corrió sin ella.
+`AbrirAsync` espera el primer dibujo del circuito. El panel de EJ-N4.10 no publica un testigo como el del laboratorio, así que la base mira el circuito mismo; por qué hace falta esperarlo es de la parte 2 de esta sección. Tres piezas del código, para quien no las vio: el circuito viaja por un **WebSocket**, una conexión que queda abierta entre el navegador y el servidor ([U-N4.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-1)); sus mensajes van en **MessagePack**, un formato binario, por eso `Texto` busca el nombre dentro de los bytes; y un **`TaskCompletionSource`** es una tarea que el código completa a mano, aquí cuando llega el mensaje, y que `WaitAsync` espera con un tiempo máximo. Esa espera es un recurso de este ejemplo, no el camino de la guía. Se apoya en un nombre interno de ASP.NET Core: «JS.RenderBatch» lo envía la clase `RemoteRenderer`, declarada `internal` (dotnet/aspnetcore, rama `release/10.0`, `src/Components/Server/src/Circuits/RemoteRenderer.cs`), sin contrato público, así que una versión nueva puede cambiarlo sin aviso. Además espera que el mensaje llegue, no que el navegador lo haya aplicado. El camino de la guía es el testigo que publica la vista, el de EJ-N5.3, arriba. Sin esa espera (la línea de `WaitAsync` borrada en una copia), el caso falló 4 de 5 veces: la pantalla quedó en `ErrorDeEntrada` porque se perdió un dato ya escrito, el código («El código de tramo es obligatorio.») o la superficie; la quinta pasó (`SALIDA.md` de EJ-N5.11, corrida del 2026-12-10, paso 2). Una corrida en verde sin la espera no prueba que sobre.
 
 **Lo que ya se vio en un navegador en la cadena.** En la guía 1, EJ-N4.4 (el aviso de reconexión) se corrió en Chromium con la imagen `mcr.microsoft.com/playwright:v1.62.1-noble`: con el servidor detenido, un clic en «Sumar» no cambió nada, y al volver otro proceso la página se recargó con los datos de antes («Hay 3 tramos»), porque lo que vivía en la memoria del circuito se perdió (`Ejemplos/01-Clean/EJ-N4.4-Aviso-De-Reconexion/SALIDA.md`, «En un navegador», bloque 3). Es la misma ventana que el testigo cubre: un clic sin circuito no deja rastro.
 
@@ -4203,7 +4203,7 @@ public abstract class E2EBase : PageTest
 
 **Diagnosticar un caso en rojo,** del paso más barato al más caro (`E2G`, §7.10):
 1. Leer el mensaje: Playwright dice qué localizador esperaba, qué encontró y cuánto esperó.
-2. Correr sólo ese caso. Si pasa solo y falla en grupo, es estado compartido o paralelismo. `E2G` (§7.10) da la orden así, para una máquina con el SDK 10; esta guía no la corrió (SIN VERIFICAR), y en `59399ba` un caso de `MovilidadUrbana.ApiWeb.Tests` tiene el mismo nombre, así que conviene correrla desde la carpeta del proyecto E2E:
+2. Correr sólo ese caso. Si pasa solo y falla en grupo, es estado compartido o paralelismo. `E2G` (§7.10) da la orden así, para una máquina con el SDK 10. En `59399ba` un caso de `MovilidadUrbana.ApiWeb.Tests` tiene el mismo nombre, así que conviene correrla desde la carpeta del proyecto E2E, `tests/MovilidadUrbana.E2ETests/`. Corrida así, con el SDK 10.0.403, eligió ese caso solo y lo dio en verde: «Total tests: 1», «Passed: 1», en 29,6 s con la publicación de la aplicación (`Ejemplos/02-Pruebas/EJ-N5.3-E2E-Laboratorio/SALIDA.md`, corrida del 2026-12-10):
 
 ```bash
 dotnet test --filter "FullyQualifiedName~RechazaElAltaConCamposInvalidos"
@@ -6716,7 +6716,7 @@ La forma general de una prueba de arquitectura, según lo que mira (la plantilla
 **Fuentes.**
 - `SRS`: *Software Requirements Specification*, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/20-Analisis/SRS.md`, en el repositorio público https://github.com/hdcm-dev/Lab-Documentos, revisión `82b2fe1`; `TPL` y *Test-Guide* (ver [T-N5.7.1](#t-n5-7-1)).
 - Lab-E2E.WebBlazor, repositorio público https://github.com/hdcm-dev/Lab-E2E.WebBlazor, en `1f02f40`: `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` y `docs/adr/0003-capas.md` (consultados el 2026-12-09).
-- En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.14-Prueba-De-Arquitectura/` (`README.md` y `SALIDA.md`, corrida del 2026-12-09) y `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/` (`SALIDA.md` y `tests/`), revisión `b2428a1`; `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/`, para el listado de RNF-01.
+- En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.14-Prueba-De-Arquitectura/` (`README.md` y `SALIDA.md`, corrida del 2026-12-09) y `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/` (`SALIDA.md` y `tests/`), revisión `aa7a889`; `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/`, para el listado de RNF-01.
 
 <a id="u-n5-8"></a>
 ## U-N5.8 Prueba en CI y como verificación de la spec
@@ -6743,9 +6743,9 @@ Marca PPS: opcional (la parte de CI, condicionado: CI si se provee) · sin fuent
 - **Estado:** AC. La parte de CI está construida y corrida en el equipo el 2026-12-09: un verde, un rojo provocado y una corrida de sólo unitarias. La corrida en GitHub se captura con la publicación del repositorio de guías. La parte de la matriz (criterio de la spec → prueba), compartida con EJ-N8.9: está en EJ-N8.9 (AC, guía 5), corrido el 2026-12-09, y se presenta en [U-N8.4](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4).
 - **Qué demuestra:** que un solo paso de pruebas corre dos suites, las unitarias (sin base) y las que piden PostgreSQL con PostGIS; que las separa la categoría de NUnit, no el guion; y que una regla rota a propósito deja el paso en rojo con el nombre de la prueba que la encontró, mientras la otra suite sigue en verde.
 - **Precondiciones:** Docker con Compose; no hace falta .NET en el equipo, porque compila y prueba el contenedor del SDK. Acceso a Docker Hub, a mcr.microsoft.com y a nuget.org la primera vez; unos 4 GB de memoria libres. El repositorio de guías entero: EJ-N5.12 no tiene código propio, nombra por su ruta los proyectos de pruebas de EJ-N5.7 y de EJ-N5.8 y usa el `ci.sh` de EJ-N6.15.
-- **Resultado esperado:** sin cambios, 10 pruebas con base y 3 unitarias en verde, `CI: VERDE` y código 0; con la regla rota, `Un_tramo_sin_codigo_esta_incompleto` en rojo, `CI: ROJO en el paso 4 (pruebas)` y código 4; sólo unitarias, 3 en verde y código 0.
-- **Dónde:** `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/` del repositorio de guías, con `README.md`, `EJ-N5.12-Suites-En-CI.slnx`, `compose.suites.yaml` y `SALIDA.md` (corrida del 2026-12-09).
-- **SIN VERIFICAR:** las corridas de EJ-N5.12 que muestra este capítulo son de cuando EJ-N5.7 tenía tres pruebas. Hoy tiene dos ([T-N5.2.1](#t-n5-2-1)): ya no está `Un_tramo_sin_codigo_no_tiene_ruta`, la que pasaba siempre. Con dos, las unitarias pasan de 3 a 2, y la corrida que lo muestre está pendiente; el falso verde de [T-N5.8.2](#t-n5-8-2) se apoya en la corrida anterior.
+- **Resultado esperado:** sin cambios, 10 pruebas con base y 2 unitarias en verde, `CI: VERDE` y código 0; con la regla rota, `Un_tramo_sin_codigo_esta_incompleto` en rojo y la otra unitaria en verde, `CI: ROJO en el paso 4 (pruebas)` y código 4; sólo unitarias, 2 en verde y código 0.
+- **Dónde:** `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/` del repositorio de guías, con `README.md`, `EJ-N5.12-Suites-En-CI.slnx`, `compose.suites.yaml` y `SALIDA.md` (corridas del 2026-12-09 y del 2026-12-10).
+- **Las corridas:** las que muestra este capítulo son las del 2026-12-10 (`SALIDA.md` §5), con EJ-N5.7 de dos pruebas ([T-N5.2.1](#t-n5-2-1)). Las del 2026-12-09 (§1 a §3) quedan en `SALIDA.md` como lo que pasó: EJ-N5.7 tenía entonces una tercera prueba, `Un_tramo_sin_codigo_no_tiene_ruta`, que pasaba siempre, y [T-N5.8.2](#t-n5-8-2) usa ese rojo para mostrar un falso verde.
 - **Entorno de las salidas de este capítulo:** el de EJ-N6.15. Docker Engine 29.10.1 y Docker Compose v5.8.1; `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, que dice PostgreSQL 18.7 y PostGIS 3.7.0; `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; paquetes del `Directory.Packages.props` de la raíz: NUnit 4.3.2, NUnit3TestAdapter 5.0.0 y Microsoft.NET.Test.Sdk 17.14.0. Desde aquí se dice «el entorno de EJ-N5.12».
 
 ```mermaid
@@ -6878,7 +6878,7 @@ COMPOSE_FILE=compose.yaml:../EJ-N5.12-Suites-En-CI/compose.suites.yaml \
 echo $?
 ```
 
-El tramo del paso 4 (la salida completa, con los pasos 0 a 5, está en `SALIDA.md` §1):
+El tramo del paso 4 (la salida completa, con los pasos 0 a 5, está en `SALIDA.md` §5a):
 
 ```text
 ==> 4. Correr las pruebas contra la base
@@ -6891,26 +6891,25 @@ Running selected tests in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug
 Test Run Successful.
 Total tests: 10
      Passed: 10
- Total time: 2.4852 Seconds
+ Total time: 5.1718 Seconds
 Test run for /tmp/artefactos/bin/EJ-N5.7.Tramos.Domain.UnitTests/debug/Tramos.Domain.UnitTests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 NUnit Adapter 5.0.0.0: Test execution started
 Running selected tests in /tmp/artefactos/bin/EJ-N5.7.Tramos.Domain.UnitTests/debug/Tramos.Domain.UnitTests.dll
-   NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Un_tramo_con_codigo_no_esta_incompleto [15 ms]
+  Passed Un_tramo_con_codigo_no_esta_incompleto [172 ms]
   Passed Un_tramo_sin_codigo_esta_incompleto [< 1 ms]
-  Passed Un_tramo_sin_codigo_no_tiene_ruta [< 1 ms]
 
 Test Run Successful.
-Total tests: 3
-     Passed: 3
- Total time: 0.5965 Seconds
+Total tests: 2
+     Passed: 2
+ Total time: 0.7635 Seconds
 CI: VERDE
 ```
 
 Y el último renglón, después del paso 5, es `0`. Qué leer en esta salida:
-- **Dos suites, dos `Test run for`.** Corrió el proyecto con base (`Total tests: 10`) y el unitario (`Total tests: 3`). En el paso 3, la compilación muestra los seis proyectos: los dos de pruebas y los cuatro que referencian.
+- **Dos suites, dos `Test run for`.** Corrió el proyecto con base (`Total tests: 10`) y el unitario (`Total tests: 2`). En el paso 3, la compilación muestra los seis proyectos: los dos de pruebas y los cuatro que referencian.
 - **El filtro llegó.** `Running selected tests` y `discovered 10 of 10`. La misma suite, en la salida de EJ-N6.15, sin el filtro, dice `Running all tests in …`, `discovered 10 of 11` y muestra la variante de Testcontainers como `Skipped`. Con el filtro, esa variante no se descubre: no aparece ni como salteada.
 - **Nada salteado.** Ninguna línea `Skipped`. Si la variable `ConnectionStrings__TramosPruebas` no llegara, las 10 de base quedarían `Skipped` y el paso podría terminar sin rojo ([U-N5.3](#u-n5-3)): por eso se leen los totales, no sólo `CI: VERDE`.
 
@@ -6925,18 +6924,19 @@ docker run --rm -v "$PWD":/repo:ro -w /repo/Ejemplos/02-Pruebas/EJ-N5.12-Suites-
 echo $?
 ```
 
-El tramo que importa (la salida completa está en `SALIDA.md` §3):
+El tramo que importa (la salida completa está en `SALIDA.md` §5c):
 
 ```text
-No test matches the given testcase filter `Category!=Base&Category!=E2E&Category!=Testcontainers` in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 4 ms - Tramos.Domain.UnitTests.dll (net10.0)
 …
-Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 8 ms - Tramos.Domain.UnitTests.dll (net10.0)
+No test matches the given testcase filter `Category!=Base&Category!=E2E&Category!=Testcontainers` in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+
 0
 ```
 
-En el proyecto con base ninguna prueba coincide con el filtro; en el unitario, 3 en verde. El filtro con `Base` agregado es el de la CI más una exclusión: las suites son las mismas, y lo que cambia es cuántas corren.
+En el proyecto con base ninguna prueba coincide con el filtro; en el unitario, 2 en verde. Los dos proyectos se prueban en paralelo, y el orden de sus líneas cambia de una corrida a otra. El filtro con `Base` agregado es el de la CI más una exclusión: las suites son las mismas, y lo que cambia es cuántas corren.
 
-**La suite E2E.** EJ-N5.11 ([T-N5.5.1](#t-n5-5-1)) tiene su prueba de navegador con `[Category("E2E")]`, pero su proyecto no está en la solución de las suites: necesita el sistema levantado y el navegador, que este paso no tiene. Si se sumara, el filtro la dejaría afuera; eso es lo que dice el filtro, sin una corrida que lo muestre (SIN VERIFICAR). Su lugar es otro paso, o un trabajo aparte, como en EJ-N6.13.
+**La suite E2E.** EJ-N5.11 ([T-N5.5.1](#t-n5-5-1)) tiene su prueba de navegador con `[Category("E2E")]`, pero su proyecto no está en la solución de las suites: necesita el sistema levantado y el navegador, que este paso no tiene. Si se sumara, el filtro la dejaría afuera, y una corrida lo muestra: con una solución que suma el proyecto de EJ-N5.11, sin base ni navegador y con el filtro de arriba, `dotnet test` dice `No test matches the given testcase filter `Category!=Base&Category!=E2E&Category!=Testcontainers` in /tmp/artefactos/bin/EJ-N5.11.Tramos.E2E/debug/Tramos.E2E.dll` y sale con 0, aunque el proyecto tiene una prueba, `ElTramoGuardadoSigueEnLaConsulta` (`SALIDA.md` §6). Su lugar es otro paso, o un trabajo aparte, como en EJ-N6.13.
 
 **EJ-N6.13 (E, contraste).** El `ci.yml` de Lab-E2E.WebBlazor, repositorio público, en la revisión `1f02f40` (el paso de abajo es igual en `59399ba`), separa las suites por proyecto y por paso: un paso «Pruebas unitarias», otro «Pruebas de la API», otro para los ViewModel de Android, y las E2E en un trabajo que depende del primero. El paso de las unitarias:
 
@@ -7009,7 +7009,7 @@ Qué se buscó para decir que no separa por categoría en la CI: en las revision
 - [ ] La corrida en rojo provocado nombra la prueba que falla ([T-N5.8.2](#t-n5-8-2)).
 - [ ] El filtro `paths` del workflow incluye las carpetas de las que dependen las suites.
 
-**Fuentes.** EJ-N5.12, `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/` del repositorio de guías (`README.md`, `EJ-N5.12-Suites-En-CI.slnx`, `compose.suites.yaml` y `SALIDA.md` §1 y §3); EJ-N6.15, `Ejemplos/Complementos/Entorno/EJ-N6.15/` (`ci.sh`, `ci.yml` y `SALIDA.md` §1); EJ-N5.8, `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/` (`compose.yaml` y `tests/…/BaseDeLaPrueba.cs`); EJ-N5.11, `Ejemplos/02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/tests/EJ-N5.11.Tramos.E2E/AltaDelTramoTests.cs`. Lab-E2E.WebBlazor, repositorio público ([github.com/hdcm-dev/Lab-E2E.WebBlazor](https://github.com/hdcm-dev/Lab-E2E.WebBlazor)), revisiones `59399ba` y `1f02f40`: `.github/workflows/ci.yml`. Lab-Documentos, repositorio público ([github.com/hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos)), revisión `82b2fe1`: `Guides/Testing/Lab-E2E.WebBlazor-Guides/E2E-Guide/Beginner-Guide.md` §8.3 y §8.4. Consultadas el 2026-12-09: [Microsoft Learn, *Run selected unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/selective-unit-tests) (actualizada el 2026-11-06); [NUnit, *Category*](https://docs.nunit.org/articles/nunit/writing-tests/attributes/category.html); [Microsoft Learn, *Use environment variables in a build*](https://learn.microsoft.com/visualstudio/msbuild/how-to-use-environment-variables-in-a-build); [microsoft/vstest, `src/Microsoft.TestPlatform.Build/Microsoft.TestPlatform.targets`, revisión `7ab575f`](https://github.com/microsoft/vstest/blob/7ab575f499a19faa2b96fcaa2610c7e38cd29eca/src/Microsoft.TestPlatform.Build/Microsoft.TestPlatform.targets#L54) (líneas 54 y 91).
+**Fuentes.** EJ-N5.12, `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/` del repositorio de guías (`README.md`, `EJ-N5.12-Suites-En-CI.slnx`, `compose.suites.yaml` y `SALIDA.md` §1, §3, §5 y §6); EJ-N6.15, `Ejemplos/Complementos/Entorno/EJ-N6.15/` (`ci.sh`, `ci.yml` y `SALIDA.md` §1); EJ-N5.8, `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/` (`compose.yaml` y `tests/…/BaseDeLaPrueba.cs`); EJ-N5.11, `Ejemplos/02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/tests/EJ-N5.11.Tramos.E2E/AltaDelTramoTests.cs`. Lab-E2E.WebBlazor, repositorio público ([github.com/hdcm-dev/Lab-E2E.WebBlazor](https://github.com/hdcm-dev/Lab-E2E.WebBlazor)), revisiones `59399ba` y `1f02f40`: `.github/workflows/ci.yml`. Lab-Documentos, repositorio público ([github.com/hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos)), revisión `82b2fe1`: `Guides/Testing/Lab-E2E.WebBlazor-Guides/E2E-Guide/Beginner-Guide.md` §8.3 y §8.4. Consultadas el 2026-12-09: [Microsoft Learn, *Run selected unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/selective-unit-tests) (actualizada el 2026-11-06); [NUnit, *Category*](https://docs.nunit.org/articles/nunit/writing-tests/attributes/category.html); [Microsoft Learn, *Use environment variables in a build*](https://learn.microsoft.com/visualstudio/msbuild/how-to-use-environment-variables-in-a-build); [microsoft/vstest, `src/Microsoft.TestPlatform.Build/Microsoft.TestPlatform.targets`, revisión `7ab575f`](https://github.com/microsoft/vstest/blob/7ab575f499a19faa2b96fcaa2610c7e38cd29eca/src/Microsoft.TestPlatform.Build/Microsoft.TestPlatform.targets#L54) (líneas 54 y 91).
 
 <a id="t-n5-8-2"></a>
 ### T-N5.8.2 Pruebas generadas con IA
@@ -7047,7 +7047,7 @@ El artefacto de esta sección es la prueba aceptada con su rojo registrado: el c
 
 El paso del caso conducido es el de [T-N5.8.1](#t-n5-8-1), con una pregunta más: antes de aceptar una prueba en la suite, ¿la vimos en rojo? Entra la suite en verde; sale la misma suite con el rojo de cada prueba registrado.
 
-**EJ-N5.12, la corrida 2 (ver la apertura).** Demuestra el procedimiento sobre la unitaria `Un_tramo_sin_codigo_esta_incompleto` de EJ-N5.7. No corre ningún modelo de IA: el procedimiento es el mismo venga la prueba de donde venga, y lo que cambia con una prueba generada es que no se puede saltear.
+**EJ-N5.12, el rojo provocado (corrida 5b; ver la apertura).** Demuestra el procedimiento sobre la unitaria `Un_tramo_sin_codigo_esta_incompleto` de EJ-N5.7. No corre ningún modelo de IA: el procedimiento es el mismo venga la prueba de donde venga, y lo que cambia con una prueba generada es que no se puede saltear.
 
 **Paso 1: romper la regla que la prueba dice proteger.** La prueba dice «un tramo sin código está incompleto». La regla vive en el `Tramo` del dominio (EJ-N3.16), que es el que usan las unitarias de EJ-N5.7. Se cambia una línea en el árbol de trabajo, sin commit (el paso 4 la repone):
 
@@ -7082,13 +7082,13 @@ COMPOSE_FILE=compose.yaml:../EJ-N5.12-Suites-En-CI/compose.suites.yaml \
 echo $?
 ```
 
-El tramo de la suite unitaria (la salida completa está en `SALIDA.md` §2; la corrida se hizo sobre una copia del repositorio, con las mismas rutas y órdenes):
+El tramo de la suite unitaria (la salida completa está en `SALIDA.md` §5b; la corrida se hizo sobre una copia del repositorio, con las mismas rutas y órdenes):
 
 ```text
-NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed Un_tramo_con_codigo_no_esta_incompleto [3 ms]
-  Failed Un_tramo_sin_codigo_esta_incompleto [15 ms]
+  Passed Un_tramo_con_codigo_no_esta_incompleto [4 ms]
+  Failed Un_tramo_sin_codigo_esta_incompleto [18 ms]
   Error Message:
      Assert.That(tramo.EstaIncompleto, Is.True)
   Expected: True
@@ -7097,13 +7097,11 @@ NUnit Adapter 5.0.0.0: Test execution complete
   Stack Trace:
      at Tramos.Domain.UnitTests.TramoIncompletoTests.Un_tramo_sin_codigo_esta_incompleto() in /repo/Ejemplos/02-Pruebas/EJ-N5.7-Tramo-Incompleto/tests/EJ-N5.7.Tramos.Domain.UnitTests/TramoIncompletoTests.cs:line 19
 …
-  Passed Un_tramo_sin_codigo_no_tiene_ruta [< 1 ms]
-
-Test Run Failed.
-Total tests: 3
-     Passed: 2
+Total tests: 2
+     Passed: 1
      Failed: 1
- Total time: 0.6562 Seconds
+Test Run Failed.
+ Total time: 0.5247 Seconds
 CI: ROJO en el paso 4 (pruebas)
 ```
 
@@ -7112,7 +7110,7 @@ Y el último renglón, después del paso 5, es `4`.
 **Paso 3: leer el rojo.** Tres preguntas, y las tres tienen respuesta en la salida:
 - *¿Falla la prueba que dice proteger esa regla?* Sí: `Un_tramo_sin_codigo_esta_incompleto`, y sólo ésa.
 - *¿Falla por la razón de su nombre?* Sí: `Expected: True` y `But was: False` sobre `tramo.EstaIncompleto`. No es una excepción ni un error de compilación.
-- *¿El resto de la suite sigue en verde?* Sí, y cada verde se lee. Las 10 con base (`Total tests: 10`, `Passed: 10`) no usan el `Domain` de EJ-N3.16. `Un_tramo_con_codigo_no_esta_incompleto` mira el otro lado de la regla: con código, la regla rota da lo mismo que la buena. Y `Un_tramo_sin_codigo_no_tiene_ruta` sigue en verde por otra razón: no mira la regla, nunca se la vio en rojo y pasa siempre ([T-N5.2.1](#t-n5-2-1)). Es un falso verde real, en la misma suite (SIN VERIFICAR con la EJ-N5.7 de hoy: ver la apertura). La falla dice qué suite la encontró.
+- *¿El resto de la suite sigue en verde?* Sí, y cada verde se lee. Las 10 con base (`Total tests: 10`, `Passed: 10`) no usan el `Domain` de EJ-N3.16. `Un_tramo_con_codigo_no_esta_incompleto` mira el otro lado de la regla: con código, la regla rota da lo mismo que la buena. En la primera corrida (`SALIDA.md` §2), EJ-N5.7 tenía una tercera prueba, `Un_tramo_sin_codigo_no_tiene_ruta`, y siguió en verde con la regla rota por otra razón: no miraba la regla, nunca se la había visto en rojo y pasaba siempre. Era un falso verde real, en la misma suite, y por eso salió de EJ-N5.7 ([T-N5.2.1](#t-n5-2-1)). La falla dice qué suite la encontró.
 
 El paso 4 terminó en rojo, `ci.sh` dijo `CI: ROJO en el paso 4 (pruebas)` y salió con 4: con la protección de la rama de [T-N6.6.1](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-6-1), ese código bloquearía el merge. En GitHub, SIN VERIFICAR: se captura con la publicación del repositorio.
 
@@ -7122,13 +7120,13 @@ El paso 4 terminó en rojo, `ci.sh` dijo `CI: ROJO en el paso 4 (pruebas)` y sal
 git restore Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs
 ```
 
-El árbol queda como en la corrida 1 (`SALIDA.md` §1), la del verde de [T-N5.8.1](#t-n5-8-1): 10 con base, 3 unitarias, `CI: VERDE` y `0`. La orden del paso 2 es la que lo comprueba; para este ejemplo no se hizo una corrida aparte.
+El árbol queda como en la corrida 5a (`SALIDA.md` §5a), la del verde de [T-N5.8.1](#t-n5-8-1): 10 con base, 2 unitarias, `CI: VERDE` y `0`. La orden del paso 2 es la que lo comprueba; después del `git restore` no se hizo una corrida aparte.
 
 **Qué se registra al aceptar la prueba.** El cambio que la puso en rojo (el `diff` del paso 1), el mensaje (`Expected: True`, `But was: False`) y la fecha. Si la prueba la generó un asistente, también la herramienta, el modelo y su versión, porque la generación no es determinista: la misma pregunta puede dar otra prueba mañana. El cambio, el mensaje y la fecha van en la celda «Vista en rojo» de la plantilla del caso de prueba de esta guía ([T-N5.6.1](#t-n5-6-1)); quién la escribió y, si fue un asistente, la herramienta, el modelo y la versión, en la celda «Origen».
 
 #### 5. Preguntas guía
 
-- En la corrida 2, con la regla rota, `Un_tramo_sin_codigo_no_tiene_ruta` siguió en verde. Si un asistente te la hubiera propuesto para la regla del tramo incompleto, ¿la aceptarías? ¿Qué regla protege, si protege alguna?
+- En la primera corrida con la regla rota (`SALIDA.md` §2), `Un_tramo_sin_codigo_no_tiene_ruta` siguió en verde. Si un asistente te la hubiera propuesto para la regla del tramo incompleto, ¿la aceptarías? ¿Qué regla protege, si protege alguna?
   *Pista:* la tercera pregunta del paso 3, y la parte 2 de [T-N5.2.1](#t-n5-2-1): «¿Cómo sé que mi prueba prueba algo?».
 - Un asistente te propone esta prueba para la regla del tramo incompleto: `Assert.That(tramo.EstaIncompleto, Is.EqualTo(tramo.EstaIncompleto))`. (ILUSTRATIVO: no se corrió; es un caso para pensar). Si pasara en verde, ¿qué cambio de la regla la pondría en rojo?
   *Pista:* el segundo bloque de la parte 2, «falso verde», y el paso 3 de la parte 4.
@@ -7170,9 +7168,9 @@ El árbol queda como en la corrida 1 (`SALIDA.md` §1), la del verde de [T-N5.8.
 | Regla que protege | ¿Qué regla dice su nombre? | Un tramo sin código está incompleto |
 | Cambio que la pone en rojo | ¿Qué línea cambiaste, y compila? | `EstaIncompleto => false;` en `Tramo.cs` de EJ-N3.16; compila |
 | Rojo visto | ¿Qué dijo la salida? | `Expected: True`, `But was: False`; `CI: ROJO en el paso 4 (pruebas)`, código 4 |
-| Lo demás de la suite | ¿Qué siguió en verde? | Las otras dos unitarias y las 10 con base; de las dos, `Un_tramo_sin_codigo_no_tiene_ruta` pasa porque no mira la regla ([T-N5.2.1](#t-n5-2-1)) |
+| Lo demás de la suite | ¿Qué siguió en verde? | La otra unitaria, `Un_tramo_con_codigo_no_esta_incompleto`, que mira el otro lado de la regla, y las 10 con base (`SALIDA.md` §5b). En la primera corrida (§2), también `Un_tramo_sin_codigo_no_tiene_ruta`, que pasaba porque no miraba la regla y salió de EJ-N5.7 ([T-N5.2.1](#t-n5-2-1)) |
 | Origen | ¿Quién la escribió: una persona, o qué herramienta, modelo y versión, y cuándo? | La de EJ-N5.7 ([T-N5.2.1](#t-n5-2-1)); en esta guía no se generó ninguna prueba con un modelo |
-| Vuelta al verde | ¿Se repuso la regla y se corrió otra vez? | `git restore` y la corrida 1 de EJ-N5.12 |
+| Vuelta al verde | ¿Se repuso la regla y se corrió otra vez? | `git restore` y la corrida 5a de EJ-N5.12 |
 
 **Lista de verificación.**
 - [ ] La prueba se vio en rojo con un cambio chico, que compila, en la regla que nombra.
@@ -7181,4 +7179,4 @@ El árbol queda como en la corrida 1 (`SALIDA.md` §1), la del verde de [T-N5.8.
 - [ ] La regla se repuso y la suite volvió al verde.
 - [ ] Si la generó un asistente, quedaron la herramienta, el modelo, la versión y la fecha.
 
-**Fuentes.** EJ-N5.12, `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/SALIDA.md` §2 (corrida del 2026-12-09); EJ-N5.7, `Ejemplos/02-Pruebas/EJ-N5.7-Tramo-Incompleto/tests/EJ-N5.7.Tramos.Domain.UnitTests/TramoIncompletoTests.cs`; EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs`, del repositorio de guías.
+**Fuentes.** EJ-N5.12, `Ejemplos/02-Pruebas/EJ-N5.12-Suites-En-CI/SALIDA.md` §2 (corrida del 2026-12-09) y §5b (2026-12-10); EJ-N5.7, `Ejemplos/02-Pruebas/EJ-N5.7-Tramo-Incompleto/tests/EJ-N5.7.Tramos.Domain.UnitTests/TramoIncompletoTests.cs`; EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.Domain/Tramo.cs`, del repositorio de guías.

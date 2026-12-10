@@ -11,7 +11,7 @@ last_review: 2026-12-10
 audience: ["practicante que ya usa un asistente de chat y va a construir con agentes"]
 prerequisites: ["C# básico (guía 1, U-N1.0)", "caso de uso (guía 1, U-N1.5) para T-N11.4.3", "Python básico (externo)"]
 sdk_validado: "Python 3.13.18; Node.js 26.14.0; servidor Ollama local 0.40.11; modelo qwen3.5:4b"
-traces: [U-N11.1, U-N11.2, U-N11.3, U-N11.4, U-N11.5, U-N11.6, T-N11.1.1, T-N11.1.2, T-N11.2.1, T-N11.2.2, T-N11.2.3, T-N11.3.1, T-N11.3.2, T-N11.3.3, T-N11.4.1, T-N11.4.2, T-N11.4.3, T-N11.5.1, T-N11.5.2, T-N11.5.3, T-N11.6.1, T-N11.6.2, T-N11.6.3, EJ-N11.12, EJ-N12.8, EJ-N12.11, EJ-N11.1, EJ-N12.12, EJ-N11.2, EJ-N11.8, EJ-N11.15, EJ-N12.13, EJ-N11.10, EJ-N11.9, EJ-N11.11, EJ-N12.14, EJ-N11.13, EJ-N11.14, EJ-N11.16]
+traces: [U-N11.1, U-N11.2, U-N11.3, U-N11.4, U-N11.5, U-N11.6, T-N11.1.1, T-N11.1.2, T-N11.2.1, T-N11.2.2, T-N11.2.3, T-N11.3.1, T-N11.3.2, T-N11.3.3, T-N11.3.4, T-N11.4.1, T-N11.4.2, T-N11.4.3, T-N11.5.1, T-N11.5.2, T-N11.5.3, T-N11.6.1, T-N11.6.2, T-N11.6.3, EJ-N11.12, EJ-N12.8, EJ-N12.11, EJ-N11.1, EJ-N12.12, EJ-N11.2, EJ-N11.8, EJ-N11.15, EJ-N12.13, EJ-N11.17, EJ-N11.10, EJ-N11.9, EJ-N11.11, EJ-N12.14, EJ-N11.13, EJ-N11.14, EJ-N11.16]
 related: [Guias/05-Desarrollo-Con-SDD/, Guias/06-Capa-IA/, Ejemplos/04-Agentes/]
 guia: 4
 nucleos: [N11]
@@ -34,6 +34,7 @@ escenarios: [E1, E2, E7]
   - [T-N11.3.1 Skill](#t-n11-3-1)
   - [T-N11.3.2 Memoria](#t-n11-3-2)
   - [T-N11.3.3 Elegir el mecanismo](#t-n11-3-3)
+  - [T-N11.3.4 El prompt estructurado](#t-n11-3-4)
 - [U-N11.4 Frameworks para construir agentes con código](#u-n11-4)
   - [T-N11.4.1 LangChain (con LangGraph)](#t-n11-4-1)
   - [T-N11.4.2 Agents SDK](#t-n11-4-2)
@@ -225,6 +226,8 @@ La corrida de EJ-N12.8, en [T-N11.1.2](#t-n11-1-2), se marca con la misma lista.
   Pista: parte 2, la tabla de cuándo entra cada cosa.
 - Un compañero te pasa su lista del contexto con una fila «todo el proyecto». ¿Qué le pedís que corrija?
   Pista: parte 6, el segundo par, y la parte 7.
+- En la tarea 2, ¿de dónde sacó el modelo el código del tramo, y qué lo prueba en el registro?
+  Pista: parte 4, «Del mismo tramo», y la fila «Mensajes».
 - ¿Cuándo no aplica? Cuando no hay modelo: si una función común resuelve la tarea, no hay contexto que armar. Es el escalón −1, «función sin modelo», de la escalera de agencia de la guía de la capa de IA de Lab-Documentos (en adelante, `AIL`; §4.2, L812), que se retoma en [T-N11.2.1](#t-n11-2-1).
 
 #### 6. Criterios de calidad
@@ -1134,11 +1137,11 @@ flowchart LR
 
 Marca PPS: sin fuente en el Plan
 
-**Qué es.** En [U-N11.2](#u-n11-2) el agente decide el próximo paso; pero cada sesión nueva empieza sin nada, y el practicante termina repitiendo en cada pedido cómo se redacta una historia del caso, con qué orden se compila o que nunca se toca la base real. Este capítulo enseña a escribir eso una sola vez, en el lugar que corresponde: el procedimiento que se sigue cuando la tarea lo pide va en una skill; lo que el agente tiene que saber en todas las sesiones, en el archivo de memoria del proyecto; lo que tiene que cumplirse siempre, aunque el modelo opine otra cosa, en un mecanismo que no depende del modelo. El agente de código que se usa como ejemplo es Claude Code, porque sus fuentes son públicas y están en Lab-Documentos; los conceptos valen para cualquier otro.
+**Qué es.** En [U-N11.2](#u-n11-2) el agente decide el próximo paso; pero cada sesión nueva empieza sin nada, y el practicante termina repitiendo en cada pedido cómo se redacta una historia del caso, con qué orden se compila o que nunca se toca la base real. Este capítulo enseña a escribir eso una sola vez, en el lugar que corresponde: el procedimiento que se sigue cuando la tarea lo pide va en una skill; lo que el agente tiene que saber en todas las sesiones, en el archivo de memoria del proyecto; lo que tiene que cumplirse siempre, aunque el modelo opine otra cosa, en un mecanismo que no depende del modelo; y el pedido que se repite con la misma forma, en un prompt estructurado, un archivo con argumentos que se invoca por su nombre. El agente de código que se usa como ejemplo es Claude Code, porque sus fuentes son públicas y están en Lab-Documentos; los conceptos valen para cualquier otro.
 
 **Para quién.** El practicante que trabaja con un agente de código sobre el repositorio del caso, en el escenario E7, el que va «del problema a las tareas del equipo» antes de escribir código (marco, [§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios)): redactar historias, ordenar el trabajo, dejar las reglas del equipo por escrito. Lo necesita quien va a la guía 5 (desarrollo con SDD), que usa skills, memoria y subagentes en cada paso, y quien va a la guía 6. Si la PPS toma la línea C, este capítulo se lee antes de [U-N8.0](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0) (guía 5).
 
-**Qué deja.** Escribir un `SKILL.md` que cumple la especificación pública de Agent Skills y lo prueba con un verificador; escribir el archivo de memoria del proyecto (`CLAUDE.md`) del repositorio; y, para un comportamiento dado, elegir el mecanismo y dar el motivo. Se comprueba con los dos archivos dentro del repositorio, al día, que es el punto 6 de la definición de terminado del Plan de Trabajo de la PPS, «documentación y registro de avance al día», y con la skill pasando el verificador de EJ-N11.8 ([T-N11.3.1](#t-n11-3-1), parte 4).
+**Qué deja.** Escribir un `SKILL.md` que cumple la especificación pública de Agent Skills y lo prueba con un verificador; escribir el archivo de memoria del proyecto (`CLAUDE.md`) del repositorio; y, para un comportamiento dado, elegir el mecanismo y dar el motivo; escribir un prompt estructurado y ver qué texto le llega al agente con sus argumentos y con uno de menos (EJ-N11.17, [T-N11.3.4](#t-n11-3-4), parte 4). Se comprueba con los dos archivos dentro del repositorio, al día, que es el punto 6 de la definición de terminado del Plan de Trabajo de la PPS, «documentación y registro de avance al día», y con la skill pasando el verificador de EJ-N11.8 ([T-N11.3.1](#t-n11-3-1), parte 4).
 
 **Qué hay que saber antes.**
 - [U-N11.1](#u-n11-1) (esta guía, «Modelo, contexto y herramienta»): qué es el contexto, qué es una herramienta y qué es un agente de código, el programa que ejecuta al modelo.
@@ -1146,7 +1149,7 @@ Marca PPS: sin fuente en el Plan
 - Las historias de usuario con «dado, cuando, entonces»: se dan hechas en `Caso-De-Estudio.md` §3; se aprenden en la guía 3, [U-N7.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3). EJ-N11.8 redacta una.
 - Leer un archivo YAML simple (`clave: valor`) y correr una orden en una terminal: se da por sabido.
 
-**Temas.** [T-N11.3.1 Skill](#t-n11-3-1) · [T-N11.3.2 Memoria](#t-n11-3-2) · [T-N11.3.3 Elegir el mecanismo](#t-n11-3-3)
+**Temas.** [T-N11.3.1 Skill](#t-n11-3-1) · [T-N11.3.2 Memoria](#t-n11-3-2) · [T-N11.3.3 Elegir el mecanismo](#t-n11-3-3) · [T-N11.3.4 El prompt estructurado](#t-n11-3-4)
 
 **Fuentes del capítulo.** Dos guías del repositorio público Lab-Documentos, en la revisión `19fa5b9`, se citan desde aquí por sigla: `Guides/IA/Claude-Guide/Metodologias-Guide.md` (en adelante, CG-MET) y `Guides/IA/Claude-Guide/General-Guide.md` (CG-GEN). La guía de la capa de IA del mismo repositorio, `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md`, se cita como `AIL`, y sus ejemplos, `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Examples/`, como `AIX/`. Las páginas oficiales van en la parte 7 de cada sección, con su fecha. Lo que se dice de Claude Code es lo que describe su página oficial; la versión de referencia de estas guías es Claude Code 2.1.332, del canal `stable` (npm, 2026-12-08).
 
@@ -1842,6 +1845,294 @@ docker run --rm -u 1000:1000 -e HOME=/tmp -v "$PWD/Examples":/src -w /src/13-Ser
 - [ ] Cada fila dice dónde queda escrito el mecanismo.
 
 **Fuentes.** EJ-N12.13, `AIX/13-Servidor-Y-Cliente-MCP/README.md` (L7-L23, L29-L64, L111), Lab-Documentos @ `19fa5b9`. Lab-Documentos, `19fa5b9`: CG-GEN §3 (L207-L235) y §10.1 (L792-L793); CG-MET §6 (L242); `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md` (L18, L4635, L4776) y `AIX/Directory.Packages.props`. Consultadas el 2026-12-09: [Model Context Protocol, *What is the Model Context Protocol (MCP)?*](https://modelcontextprotocol.io/docs/getting-started/intro); [Claude Code, *How Claude remembers your project*](https://code.claude.com/docs/en/memory) (ver [T-N11.3.2](#t-n11-3-2)).
+
+<a id="t-n11-3-4"></a>
+### T-N11.3.4 El prompt estructurado
+
+Marca PPS: sin fuente en el Plan · Escenarios: E7 · Ejemplos: EJ-N11.17 (AC, construido y corrido)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A escribir una sola vez, en un archivo, un pedido que se le hace al agente siempre con la misma forma: un rol, un contexto, una tarea, un formato de la salida y los argumentos que cambian de una vez a otra. También, cómo se le pasan esos argumentos, qué texto le llega al agente, qué pasa si uno no viene y quién puede invocarlo en tres agentes de código.
+
+**Qué se necesita.** [T-N11.3.1](#t-n11-3-1), para la skill y el encabezado YAML; [T-N11.3.3](#t-n11-3-3), para la regla escrita en el prompt de una tarea. Para correr el ejemplo, Docker o Python 3.13.
+
+Entre el pedido que se escribe en el chat y la skill hay un escalón intermedio: el prompt estructurado, un archivo Markdown suelto que se guarda en el repositorio y se invoca por su nombre, con argumentos. Sirve para el pedido que se repite igual y cambia en dos o tres datos: resumir las inspecciones de un tramo, preparar el pedido de cambios de una rama, revisar una historia contra la lista del equipo. Le sirve al practicante, que deja de redactarlo de nuevo, y al equipo, que lo versiona y lo usa igual. La guía 5 lo encuentra empaquetado en cada paso de Spec Kit ([U-N8.0](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0)). La sección termina con EJ-N11.17, que lo arma sin modelo y muestra el texto exacto que le llegaría al agente.
+
+#### 2. Definición
+
+**Un pedido que se le hace al agente todas las semanas, con el mismo rol, el mismo formato y sólo dos datos que cambian, ¿cómo se escribe una vez para no redactarlo cada vez?**
+
+**Respuesta: con un prompt estructurado: un archivo Markdown, fuera de una skill, con un rol, un contexto, una tarea, el formato de la salida y los argumentos que recibe, que se invoca por su nombre.**
+
+Las cinco partes son criterio de esta guía, no de un agente de código: el cuerpo es texto Markdown libre. Cada parte responde una pregunta que, si queda sin escribir, el modelo contesta por su cuenta: el **rol**, desde dónde mira («un inspector vial»); el **contexto**, qué datos tiene y qué hace cuando falta uno; la **tarea**, qué se pide, con los huecos de los argumentos; el **formato de la salida**, la forma exacta de la respuesta; los **argumentos**, qué datos cambian de una vez a otra, declarados en el encabezado. Resuelve el problema del pedido que se repite: escrito a mano, cada vez sale un poco distinto, y la respuesta también.
+
+**Qué no es:** no es el pedido suelto, la «regla en el prompt» de [T-N11.3.3](#t-n11-3-3), que se escribe para esa tarea y se pierde con ella: el prompt estructurado tiene forma fija y se guarda para volver a usarlo. Tampoco es la skill de [T-N11.3.1](#t-n11-3-1): la skill es una carpeta con un `SKILL.md` y sus archivos de apoyo (`references/`, `scripts/`), y el prompt estructurado es un solo archivo, sin carpeta. La página de Claude Code lo dice así: «Prefer a skill for new work, since skills also support supporting files». Esa es la diferencia que queda: en Claude Code, desde que los comandos se fusionaron con las skills, los dos se invocan igual (tercer bloque).
+
+**Si el mismo pedido sirve para cualquier tramo y cualquier fecha, ¿cómo se dejan esos datos como huecos que se llenan al invocarlo, y qué pasa si la persona se olvida de uno?**
+
+**Respuesta: con marcadores en el texto, que el agente de código reemplaza por lo que la persona escribe después del nombre, antes de mandarle el texto al modelo.**
+
+En Claude Code, los marcadores son tres: `$ARGUMENTS`, todo lo escrito tal cual; `$N` (o `$ARGUMENTS[N]`), el argumento N contando desde 0; y `$nombre`, un argumento declarado en el campo `arguments` del encabezado, que «Accepts a space-separated string or a YAML list. Names map to argument positions in order». Los argumentos se separan como en una consola: «wrap multi-word values in quotes to pass them as a single argument», así que `"Ruta 12 km 30" 2026-11-30` son dos argumentos y no cinco. Si se pasan argumentos y ningún marcador recibe uno, «Claude Code appends `ARGUMENTS: <your input>` to the end of the skill content». El campo `argument-hint` es la «Hint shown during autocomplete to indicate expected arguments».
+
+Lo que pasa si falta uno lo dice la misma página: «An indexed placeholder with no corresponding argument, such as `$2` when only one argument was passed, stays in the content unchanged. A named placeholder from the `arguments` frontmatter with no matching argument expands to an empty string». En la parte leída de esa página, la de los argumentos, no se describe ningún rechazo ni ninguna pregunta a la persona: de esa regla se deduce que el texto se arma con el hueco, y no se comprobó con Claude Code (parte 4). Codex usa `$1` a `$9`, `$ARGUMENTS` y nombres en mayúsculas con `NOMBRE=valor`. Ojo con los indexados: en Codex, «`$1` through `$9` expand from space-separated arguments», así que `$1` es el primer argumento; en Claude Code, que cuenta desde 0, `$1` es el segundo. Un prompt que pasa de un agente al otro con `$1` cambia de dato sin aviso; los marcadores con nombre no tienen ese problema. Sobre el que falta, la página de Codex dice «Supply required arguments» y, en su ejemplo, «skip either argument when you don’t need it», pero no dice cuáles son obligatorios ni qué le llega al modelo cuando uno no viene (en la página leída, la de los prompts personalizados). GitHub Copilot en VS Code usa `${input:nombre}`, y de esos marcadores su página dice: «Most language models understand this syntax and will prompt for these inputs»: según la página, el dato lo pide el modelo, no el agente de código.
+
+**Qué no es:** no es el parámetro de una herramienta ([T-N11.1.2](#t-n11-1-2)). El parámetro tiene un tipo y el código lo recibe y puede rechazarlo; el marcador es un reemplazo de texto, y lo que llega al modelo es una frase, con el dato o sin él. Si el pedido necesita que un dato venga sí o sí, eso no lo garantiza el marcador: lo garantiza un control fuera del modelo, como el de EJ-N11.17 (parte 4).
+
+**Un pedido guardado, ¿lo corre sólo la persona que escribe su nombre, o también el modelo cuando cree que corresponde?**
+
+**Respuesta: depende del agente de código: en Claude Code, los dos, salvo que el encabezado lo impida con `disable-model-invocation: true`; en Codex, sólo la persona; en Copilot, la página dice que lo invoca la persona a mano, y no dice si el modelo puede.**
+
+La documentación de Claude Code, consultada el 2026-12-10, dice: «Custom commands have been merged into skills. Your existing `.claude/commands/` files keep working. Claude can invoke them without you typing the command». El archivo `.claude/commands/deploy.md` crea la orden `/deploy`, la misma que crearía la skill `.claude/skills/deploy/SKILL.md`; si existen los dos, gana la skill. Para que el modelo no lo corra solo: «`disable-model-invocation: true`: Claude can't invoke the skill on its own. Use this for workflows with side effects or that you want to control timing». La tabla resume lo leído en las tres páginas oficiales (parte 7):
+
+| Agente de código | Dónde va el archivo | Quién lo invoca | Argumentos |
+| --- | --- | --- | --- |
+| Claude Code | `.claude/commands/<nombre>.md`, en el repositorio; se invoca con `/<nombre>` | La persona; también el modelo, salvo con `disable-model-invocation: true` | `$ARGUMENTS`, `$N`, `$nombre`; el indexado que falta queda literal y el nombrado, vacío |
+| Codex | `~/.codex/prompts/<nombre>.md`, en la computadora de quien lo usa: «they're not shared through your repository»; se invoca con `/prompts:<nombre>` | Sólo la persona: «Custom prompts require explicit invocation» | `$1` a `$9` (`$1` es el primero, no el segundo como en Claude Code), `$ARGUMENTS`, `$NOMBRE` con `NOMBRE=valor`; la página leída no dice qué pasa con uno que falta |
+| GitHub Copilot en VS Code | `.github/prompts/<nombre>.prompt.md`, en el repositorio | La persona: «you invoke prompt files manually in chat»; la página leída no dice si el modelo puede invocarlo | `${input:nombre}` o `${input:nombre:texto de ayuda}`; según la página, la mayoría de los modelos pide el dato |
+
+Las tres páginas muestran el mismo movimiento: el prompt estructurado se está acercando a la skill. Claude Code fusionó los comandos con las skills; Codex dice «Custom prompts are deprecated. Use skills for reusable instructions»; y VS Code avisa que el *Local harness*, el modo en el que corren los *prompt files*, «is deprecated and will be removed in February 2027». Por eso esta guía escribe el prompt estructurado con la forma que la skill acepta (el encabezado YAML y un cuerpo Markdown). En Claude Code, el archivo de comando acepta el mismo encabezado «except `name` and `paths`», y pasarlo a skill es moverlo, no reescribirlo: «convert the command to a skill. For example, move `.claude/commands/deploy.md` to `.claude/skills/deploy/SKILL.md`. The folder name becomes the command, so you still type `/deploy`».
+
+**Qué no es:** no es la elección por descripción de la skill ([T-N11.3.1](#t-n11-3-1), parte 2), aunque en Claude Code ahora se parezcan: lo que se decide aquí es si el modelo puede correrlo sin que la persona lo pida, y para un pedido con efectos (mandar un mensaje, publicar) la respuesta de esta guía es que no.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E1, E2 | Sólo como dato: el prompt de EJ-N11.17 resume las inspecciones de un tramo, con los tramos de E1 y los baches que registra E2. Recorrer E1 y E2 con un asistente de consola es de [U-N11.4](#u-n11-4) | — |
+| E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+| E7 | El equipo guarda como prompts estructurados los pedidos que repite al partir el trabajo (resumir lo relevado, revisar una historia contra la lista del equipo), con el formato de la salida fijo, y los versiona con el repositorio | C1, abajo |
+
+En C1, el contexto del método (marco, [§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)), cambia quién escribe el prompt. Con el desarrollo tradicional (línea B), el equipo lo escribe a mano, como EJ-N11.17. Con SDD (línea C), Spec Kit trae cada paso del ciclo empaquetado, lo instala `specify init`, y la guía 5 lo usa sin escribirlo ([U-N8.0](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0)). Con Claude Code llega como skill, en `.claude/skills/speckit-<comando>/SKILL.md`, con su carpeta; lo que se aprende aquí (las cinco partes y los marcadores) sirve para leerla.
+
+#### 4. Ejemplos concretos
+
+**EJ-N11.17 (AC, construido y corrido).** Demuestra un prompt estructurado del caso, `resumir-inspeccion`, con su encabezado y sus cinco partes; cómo se le pasan los argumentos y qué texto le llega al agente; quién puede invocarlo; y la falla provocada, un argumento que falta. Corre sin modelo, con un cliente guionado (un programa que hace lo que el agente de código hace antes de llamar al modelo y muestra el resultado, sin llamarlo). Precondiciones: el entorno de EJ-N11.8 ([T-N11.3.1](#t-n11-3-1), parte 4): Docker con la imagen `python:3.13.18-slim`, o Python 3.13 instalado; sin paquetes y sin modelo. Resultado esperado: con los dos argumentos, el texto se arma, el control del ejemplo pasa y la orden sale con 0; sin la fecha, el control no pasa y sale con 1; si lo pidiera el modelo, otro control del ejemplo lo bloquea y sale con 2. Dónde: `Ejemplos/04-Agentes/09-Prompt-Estructurado/`, con `README.md` y `SALIDA.md` (corrida del 2026-12-10). Todos los datos son ILUSTRATIVOS.
+
+La carpeta:
+
+```text
+09-Prompt-Estructurado/
+├── prompts/
+│   └── resumir-inspeccion.md
+├── cliente_guionado.py
+├── corrida.sh
+├── README.md
+└── SALIDA.md
+```
+
+**El archivo que se escribe a mano: `prompts/resumir-inspeccion.md`.** En un proyecto con Claude Code va en `.claude/commands/resumir-inspeccion.md` y se invoca con `/resumir-inspeccion "Ruta 12 km 30" 2026-11-30`. `argument-hint` va entre comillas porque `[tramo] [fecha …]` sin comillas no es YAML válido, y un encabezado roto no da error: la página de Claude Code dice «If the YAML between the markers doesn't parse, the skill still loads with no fields set». Se perderían `disable-model-invocation` y `arguments`; por las reglas de la parte 2, el modelo podría pedirlo y `$tramo` dejaría de ser un marcador (deducción de la página, no comprobada con Claude Code).
+
+```markdown
+---
+description: Resume las inspecciones de un tramo en una fecha y separa los baches que piden obra de los que piden seguimiento.
+argument-hint: "[tramo] [fecha AAAA-MM-DD]"
+arguments: [tramo, fecha]
+disable-model-invocation: true
+---
+
+## Rol
+
+Sos un inspector vial con experiencia en el mantenimiento de calzadas. Respondés en español, con frases cortas, y no inventás datos.
+
+## Contexto
+
+Trabajás sobre el inventario vial del caso de estudio; los datos son ILUSTRATIVOS. Cada inspección tiene un tramo, una fecha, los baches que se vieron, con su severidad (leve, media o grave), y quién inspeccionó. Si un dato no está en el inventario, escribís «sin dato».
+
+## Tarea
+
+Resumí las inspecciones del tramo $tramo hechas el $fecha. Los baches graves piden obra; los medios, seguimiento; los leves no se listan.
+
+## Formato de la salida
+
+1. Una línea de título: «Tramo <tramo> · <fecha>».
+2. Una tabla con las columnas Bache, Severidad y Qué pide.
+3. Una línea final con la cantidad de baches graves.
+
+Nada más fuera de esos tres elementos.
+```
+
+Tres decisiones del archivo. La tarea usa los marcadores con nombre (`$tramo`, `$fecha`) y no los indexados (`$0`, `$1`): se leen mejor, y el nombre dice qué falta cuando falta. El contexto dice qué hacer con un dato ausente («sin dato»), porque el modelo, si no se le dice, completa. Y `disable-model-invocation: true`, porque el resumen lo pide la persona cuando tiene la fecha: el modelo no tiene de dónde sacarla.
+
+**El cliente guionado: `cliente_guionado.py`.** Se escribió para este ejemplo, sólo con la biblioteca estándar de Python, y sigue las reglas de reemplazo de la documentación de Claude Code (parte 2, segundo bloque). La función que reemplaza los marcadores:
+
+```python
+def expandir(cuerpo, nombres, crudo):
+    """Reemplaza los marcadores. Devuelve el texto y lo que pasó con cada uno."""
+    args = shlex.split(crudo)
+    recibio = False
+    faltan = []
+
+    def reemplazar(m):
+        nonlocal recibio
+        marca = m.group(1)
+        if marca == "ARGUMENTS":
+            recibio = True
+            return crudo
+        indice = m.group(2) or m.group(3)
+        if indice is not None:
+            n = int(indice)
+            if n < len(args):
+                recibio = True
+                return args[n]
+            faltan.append(f"${marca} (posición {n}: queda el texto literal)")
+            return m.group(0)
+        if marca in nombres:
+            recibio = True  # un marcador con nombre cuenta aunque quede vacío
+            n = nombres.index(marca)
+            if n < len(args):
+                return args[n]
+            faltan.append(f"${marca} (posición {n}: queda vacío)")
+            return ""
+        return m.group(0)  # un $algo que no es marcador no se toca
+
+    patron = re.compile(r"\$(ARGUMENTS\[(\d+)\]|ARGUMENTS|(\d+)|[A-Za-z_][A-Za-z0-9_]*)")
+    texto = patron.sub(reemplazar, cuerpo)
+    if crudo.strip() and not recibio:
+        texto = texto.rstrip("\n") + f"\n\nARGUMENTS: {crudo}\n"
+    return texto, args, faltan
+# … (la lectura del encabezado, el bloqueo del modelo y el control, en el archivo)
+```
+
+`shlex.split` separa los argumentos como una consola: lo que va entre comillas es uno solo. El control del final (si `faltan` no está vacía, sale con 1) es de este ejemplo, no del agente de código.
+
+**Paso 1: las tres corridas.** Desde la carpeta `09-Prompt-Estructurado/`, con la carpeta montada en sólo lectura:
+
+```bash
+docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+  -v "$PWD":/ej:ro -w /ej python:3.13.18-slim \
+  sh corrida.sh
+```
+
+`corrida.sh` corre el cliente tres veces. Con Python 3.13 instalado, una sola corrida es `python cliente_guionado.py prompts/resumir-inspeccion.md --argumentos '"Ruta 12 km 30" 2026-11-30'`: `--argumentos` es lo que la persona escribe después del nombre, tal cual, y `--quien modelo` simula que lo invoca el modelo. La primera corrida es la persona con los dos argumentos. Lo que imprimió, tal como lo registra `SALIDA.md` (la línea `[rc=…]` la agrega `corrida.sh`: es el código de salida):
+
+```text
+$ python cliente_guionado.py prompts/resumir-inspeccion.md --argumentos '"Ruta 12 km 30" 2026-11-30'
+Archivo: prompts/resumir-inspeccion.md
+Orden: /resumir-inspeccion "Ruta 12 km 30" 2026-11-30
+Quién invoca: persona
+  description: Resume las inspecciones de un tramo en una fecha y separa los baches que piden obra de los que piden seguimiento.
+  argument-hint: [tramo] [fecha AAAA-MM-DD]
+  arguments: ['tramo', 'fecha']
+  disable-model-invocation: true
+Argumentos separados: ['Ruta 12 km 30', '2026-11-30']
+  $tramo = «Ruta 12 km 30»
+  $fecha = «2026-11-30»
+----- texto que le llega al agente -----
+## Rol
+…
+## Tarea
+
+Resumí las inspecciones del tramo Ruta 12 km 30 hechas el 2026-11-30. Los baches graves piden obra; los medios, seguimiento; los leves no se listan.
+…
+----- fin del texto -----
+Caracteres: 815
+CONTROL DEL EJEMPLO: PASA (todos los argumentos vinieron).
+[rc=0]
+```
+
+Las comillas hicieron de «Ruta 12 km 30» un solo argumento. El cliente le pasa al agente el cuerpo, sin el encabezado, con 815 caracteres; el rol, el contexto y el formato llegan iguales al archivo (los `…` son de esta sección; el texto entero está en `SALIDA.md`).
+
+**Paso 2: la falla provocada, sin la fecha.** La misma orden con `--argumentos '"Ruta 12 km 30"'`:
+
+```text
+Argumentos separados: ['Ruta 12 km 30']
+  $tramo = «Ruta 12 km 30»
+  $fecha = «» (no vino)
+----- texto que le llega al agente -----
+…
+Resumí las inspecciones del tramo Ruta 12 km 30 hechas el . Los baches graves piden obra; los medios, seguimiento; los leves no se listan.
+…
+----- fin del texto -----
+Caracteres: 805
+CONTROL DEL EJEMPLO: NO PASA. Falta:
+  - $fecha (posición 1: queda vacío)
+Según su documentación, Claude Code mandaría este texto igual.
+[rc=1]
+```
+
+`$fecha` es un marcador con nombre, así que queda vacío, como dice la documentación, y la tarea queda «hechas el .». El rechazo es el control de este ejemplo. Lo que haría el agente real con ese texto (preguntar la fecha, suponer una o resumir todas) queda SIN VERIFICAR: esa corrida necesita un modelo y no está en la carpeta.
+
+**Paso 3: si el modelo lo pidiera.** La orden con `--quien modelo` y los dos argumentos:
+
+```text
+Quién invoca: modelo
+…
+BLOQUEADO: disable-model-invocation: true. Sólo la persona lo corre, escribiendo /resumir-inspeccion.
+No se armó ningún texto para el modelo.
+[rc=2]
+```
+
+El bloqueo y el rc 2 son un control de este ejemplo, como el rc 1. Según la página, en Claude Code ni siquiera se llega a ese punto: con `disable-model-invocation: true`, su tabla dice que Claude lo invoca «Not on its own» y que queda la «Description not in context, full skill loads when invoked»; el modelo no tiene la descripción a la vista para pedirlo. No se corrió Claude Code: eso queda SIN VERIFICAR.
+
+**Lo que no se comprobó.** Que Claude Code arme el mismo texto: el cliente sigue la documentación, pero no se corrió Claude Code, y en especial que al modelo le llegue sólo el cuerpo, sin el encabezado, queda SIN VERIFICAR. Que el modelo respete el formato de la salida: el prompt lo pide, y sólo una corrida con modelo lo muestra. El cliente lee el YAML que usa este archivo (`clave: valor` en una línea, una lista `[a, b]` y un texto entre comillas), no cualquier YAML.
+
+#### 5. Preguntas guía
+
+- El equipo pide cada lunes «la lista de los bacheos pendientes de una zona, ordenados por fecha». Escribí el prompt estructurado: el encabezado, con sus argumentos, y las cinco partes. ¿Qué dato tiene que ser argumento y cuál va fijo en el contexto?
+  *Pista:* parte 2, el primer bloque (las cinco partes); parte 4, el archivo de EJ-N11.17 y sus tres decisiones; parte 7, la plantilla.
+- En Claude Code, un compañero escribe en la tarea «del tramo $0 hechas el $1» y se olvida la fecha. ¿Qué texto le llega al modelo, y en qué cambia frente a `$fecha`?
+  *Pista:* parte 2, el segundo bloque, la cita sobre el marcador que falta; parte 4, el código de `expandir`.
+- Tu prompt estructurado publica un mensaje en el canal del equipo. En Claude Code, ¿quién puede correrlo hoy, y qué línea agregás para que sólo lo corra la persona?
+  *Pista:* parte 2, el tercer bloque, la cita de la fusión y la de `disable-model-invocation`; parte 4, el paso 3.
+- El prompt de un compañero pasa el control de EJ-N11.17 con los dos argumentos. ¿Qué te falta para decir que el prompt sirve?
+  *Pista:* parte 4, «Lo que no se comprobó».
+- El pedido creció: ahora necesita el diccionario de datos y una lista de severidades que el modelo consulta a veces. ¿Sigue siendo un prompt estructurado, o ya es una skill?
+  *Pista:* parte 2, el «qué no es» del primer bloque; [T-N11.3.1](#t-n11-3-1), parte 2, la carga progresiva.
+- ¿Cuándo no aplica?
+  *Pista:* parte 2, el «qué no es» del primer bloque (el pedido que no se repite); [T-N11.3.3](#t-n11-3-3), parte 2, la regla de qué mecanismo garantiza qué.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «Resumí las inspecciones de la Ruta 12 del 30 de noviembre», guardado así | «Resumí las inspecciones del tramo $tramo hechas el $fecha», con `arguments: [tramo, fecha]` |
+| Sin formato de la salida: cada vez vuelve una forma distinta | El formato numerado, con «Nada más fuera de esos tres elementos» |
+| El contexto no dice qué hacer si falta un dato | «Si un dato no está en el inventario, escribís «sin dato»» |
+| `$0` y `$1` en un pedido de dos datos con significado | `$tramo` y `$fecha`: el nombre dice qué falta |
+| Un prompt de Codex copiado a Claude Code con `$1` y `$2` sin cambiarlos | Cada indexado se baja en uno (`$0` y `$1`), o mejor, se pasan a nombres declarados en `arguments` |
+| Un pedido con efectos que el modelo puede correr solo | `disable-model-invocation: true` en Claude Code |
+| «El prompt anda: lo armé y no dio error» | «El texto se arma con todos los argumentos; la respuesta se prueba con un agente y un modelo, y se registra con su fecha» |
+
+**Antipatrones.**
+- **Confiar en el marcador para un dato obligatorio.** El agente de código manda el texto con el hueco; si el dato no puede faltar, hace falta un control que no dependa del modelo.
+- **El prompt estructurado como regla de siempre.** Lo que tiene que valer en toda sesión va en el `CLAUDE.md` o en un hook ([T-N11.3.3](#t-n11-3-3)), no en un pedido que alguien tiene que acordarse de invocar.
+- **Crecer el archivo hasta que sea una skill sin carpeta.** Si necesita archivos de apoyo, ya es una skill ([T-N11.3.1](#t-n11-3-1)).
+- **Datos reales en el contexto.** El contexto lo lee el modelo cada vez: va con datos del conjunto de ejemplo, marcados ILUSTRATIVOS.
+
+**Puntos clave.**
+- Un prompt estructurado es un archivo: rol, contexto, tarea, formato de la salida y argumentos.
+- Lo que lo separa de la skill es la carpeta con `SKILL.md`; en Claude Code, la invocación ya es la misma.
+- El marcador que falta no frena el pedido: en Claude Code, el nombrado queda vacío y el indexado, literal.
+- Quién puede invocarlo depende del agente; en Claude Code, se cierra con `disable-model-invocation: true`.
+- El texto que llega al agente se comprueba sin modelo; la respuesta, sólo con un modelo.
+
+#### 7. Anexo
+
+**El prompt estructurado** (el artefacto del tema; no tiene archivo propio, se comenta aquí). Los campos del encabezado son los de la documentación de Claude Code; las cinco partes del cuerpo, criterio de esta guía.
+
+| Campo | Pregunta que lo completa | Regla |
+| --- | --- | --- |
+| Nombre del archivo | ¿Con qué orden lo va a invocar la persona? | `.claude/commands/<nombre>.md` crea `/<nombre>`; si hay una skill con el mismo nombre, gana la skill |
+| `description` | ¿Qué hace, en una frase? | Dos caras: sin `disable-model-invocation`, «Claude uses this to decide when to apply the skill»; con `true`, «Description not in context», y el modelo no la usa |
+| `argument-hint` | ¿Qué escribe la persona después del nombre? | Se muestra al autocompletar; entre comillas si lleva corchetes: si el YAML no se lee, el archivo carga «with no fields set», sin aviso |
+| `arguments` | ¿Qué datos cambian de una vez a otra, y en qué orden? | Una lista YAML o nombres separados por espacio; se asignan por posición |
+| `disable-model-invocation` | ¿Puede el modelo correrlo sin que la persona lo pida? | `true` si tiene efectos o si el modelo no tiene los datos |
+| Rol | ¿Desde dónde mira el modelo, y en qué idioma y tono responde? | Criterio de esta guía |
+| Contexto | ¿Qué datos tiene, y qué hace si falta uno? | Criterio de esta guía |
+| Tarea | ¿Qué se pide, con qué marcadores? | Cada marcador es un argumento declarado |
+| Formato de la salida | ¿Qué forma exacta tiene la respuesta, y qué no va? | Criterio de esta guía |
+
+**Lista de verificación.**
+- [ ] Es un solo archivo, sin archivos de apoyo; si los necesita, es una skill.
+- [ ] Cada dato que cambia es un argumento declarado y tiene su marcador en la tarea.
+- [ ] El contexto dice qué hacer con un dato ausente.
+- [ ] El formato de la salida es exacto y dice qué no va.
+- [ ] Si tiene efectos, el modelo no puede invocarlo solo.
+- [ ] El texto armado se miró con todos los argumentos y con uno de menos.
+- [ ] Ningún dato real; los del ejemplo van ILUSTRATIVOS.
+
+**Fuentes.** EJ-N11.17, `Ejemplos/04-Agentes/09-Prompt-Estructurado/` (`README.md` y `SALIDA.md`, corrida del 2026-12-10). Consultadas el 2026-12-10: [Claude Code, *Extend Claude with skills*](https://code.claude.com/docs/en/skills) (la fusión de los comandos y el paso de comando a skill, los marcadores, el encabezado que no se lee, `description`, `arguments`, `argument-hint` y `disable-model-invocation`); [Codex, prompts personalizados](https://learn.chatgpt.com/docs/custom-prompts); [Visual Studio Code, archivos de prompt de GitHub Copilot](https://code.visualstudio.com/docs/copilot/customization/prompt-files). Gemini CLI y otros agentes de código no se consultaron.
 
 <a id="u-n11-4"></a>
 ## U-N11.4 Frameworks para construir agentes con código

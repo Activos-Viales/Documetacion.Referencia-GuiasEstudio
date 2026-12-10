@@ -319,7 +319,7 @@ class Pizarra:
                 ty = self.texto(partir(b['texto'], 'sans', 'n', px, w - 2 * pad), x0 + pad, ty + 2, px, cont=b['id'], rol='sdd')
                 ty = self.etiqueta('REM-' + b['id'], b['remite'], x0 + pad, ty + 8, w - 2 * pad, padre=b['id'])
                 # 2.1: sin «alinear_con» la caja es una nota de contraste,
-                # con borde lleno y sin la bajada desde la pastilla.
+                # con borde lleno y sin la bajada desde la pastilla
                 puente = bool(b.get('alinear_con'))
                 self.caja(b['id'], (x0, y, x1, ty + pad), C['fondo'], C['gris_texto'], 1.4, trazos=puente)
                 if puente:

@@ -59,7 +59,7 @@ La tabla describe la rama, que es la carpeta en I5. La columna «La usa» dice e
 
 ## Los incrementos
 
-ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una y qué unidades de las guías reúne está en la sección 5 del marco de referencia <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos -->; aquí va, por incremento, lo que se ve en el código o en los documentos y cómo se comprueba. La teoría está en cada tema, que se nombra por su id.
+ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una y qué unidades de las guías reúne está en la sección 5 del marco de referencia; aquí va, por incremento, lo que se ve en el código o en los documentos y cómo se comprueba. La teoría está en cada tema, que se nombra por su id.
 
 ### I0 · Del problema a la lista, sin código
 
@@ -67,7 +67,7 @@ ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una 
 
 **Qué demuestra.** Que antes de escribir una línea de la aplicación el equipo sabe qué construir, en qué orden y con qué criterio de terminado. Es el escenario E7, «Del problema a las tareas del equipo» (marco, sección 2). I0 no es una porción vertical, que atraviesa todas las capas: es su preparación. Por eso no se levanta nada y no hay una `SALIDA.md` de I0. Lo que se comprueba es que cada pieza exista y que su propia salida diga lo que esta sección afirma.
 
-**Qué junta.** Las cuatro primeras piezas son del caso de estudio dado (versión 0.2.0), que se lee como un documento: I0 no cierra ninguna historia, las escribe <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-etapas -->. Los ejemplos van por su carpeta.
+**Qué junta.** Las cuatro primeras piezas son del caso de estudio dado (versión 0.2.0), que se lee como un documento: I0 no cierra ninguna historia, las escribe. Los ejemplos van por su carpeta.
 
 | Pieza | Qué es | Dónde | La enseña |
 | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ git switch -                                              # de vuelta a la rama
 
 **Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I2.md` de esta carpeta. La de I1 es `SALIDA-I1.md`, y la de EJ-N6.11, `SALIDA.md`. **Etiqueta de git:** `id1-i2`. Las imágenes de esta etapa llevan la etiqueta `i2` (`ETIQUETA_ID1=i2` en `.env.example`): `tramos-api:i2` y `tramos-panel:i2`.
 
-**Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+**Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo. En concreto:
 - la entidad `Tramo` lleva sus reglas adentro, y el alta y la modificación son casos de uso de `Application`; las dos cosas se prueban sin base;
 - la base nace una sola vez, con el volumen vacío: sus dos cuentas, el esquema de las migraciones y el conjunto de datos de ejemplo;
 - la API da de alta, modifica y consulta tramos en PostgreSQL con PostGIS, y rechaza sin guardar nada lo que el diccionario no admite;
@@ -354,7 +354,7 @@ Los cuatro puntos, y las condiciones que el caso suma:
 
 **Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I3.md`. **Etiqueta de git:** `id1-i3`. Las imágenes de esta etapa llevan la etiqueta `i3` (`ETIQUETA_ID1=i3`): `tramos-api:i3` y `tramos-panel:i3`.
 
-**Qué demuestra.** Que la segunda porción no empieza de cero: el bacheo reusa la fila que dejó el tramo y el mismo patrón, del dominio a la pantalla, con la API probada antes que la pantalla. Es el escenario E2, «Alta de un bacheo sobre un tramo» (marco, sección 2), y cierra las historias HC-5 y HC-6 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+**Qué demuestra.** Que la segunda porción no empieza de cero: el bacheo reusa la fila que dejó el tramo y el mismo patrón, del dominio a la pantalla, con la API probada antes que la pantalla. Es el escenario E2, «Alta de un bacheo sobre un tramo» (marco, sección 2), y cierra las historias HC-5 y HC-6 del caso de estudio. En concreto:
 - el bacheo cuelga de un tramo que existe, y sus reglas (la progresiva dentro del tramo, el área mayor que cero, el estado) viven en el centro: en `Domain` y en el caso de uso de `Application`, y se prueban sin base;
 - la API da de alta, consulta y modifica bacheos en PostgreSQL con PostGIS, y lo que el diccionario no admite lo rechaza sin guardar nada, con un 422 que nombra el dato que falló (`"dato": "progresivaKm"`, `"areaM2"`, `"tramo"` o `"estado"`);
 - la modificación son dos operaciones: corregir el área y marcar el bacheo reparado. Uno ya reparado no se marca reparado otra vez;
@@ -441,9 +441,9 @@ Los cuatro puntos, y lo que el caso suma:
 
 **Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I4.md`. **Etiqueta de git:** `id1-i4`. Las imágenes de esta etapa llevan la etiqueta `i4` (`ETIQUETA_ID1=i4`): `tramos-api:i4` y `tramos-panel:i4`.
 
-**Qué demuestra.** Que lo que cada persona puede hacer lo decide el servidor, y que nadie puede registrar a nombre de otro. Es la porción C del compromiso, sobre el tramo y el bacheo de E1 y E2, y cierra las historias HC-7 y HC-8 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+**Qué demuestra.** Que lo que cada persona puede hacer lo decide el servidor, y que nadie puede registrar a nombre de otro. Es la porción C del compromiso, sobre el tramo y el bacheo de E1 y E2, y cierra las historias HC-7 y HC-8 del caso de estudio. En concreto:
 - **el ingreso.** La API emite la sesión, una cookie cifrada, y el panel la pide a través de ella. Sin sesión, la API responde 401 y el panel manda a ingresar;
-- **los niveles 1 y 2 como políticas.** Cada operación de la API tiene la política que le da la matriz nivel × operación del caso <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-matriz -->: el nivel 1, consulta, lee (200) y no escribe (403); el nivel 2, carga, lee y escribe. Un 403 no deja filas;
+- **los niveles 1 y 2 como políticas.** Cada operación de la API tiene la política que le da la matriz nivel × operación del caso: el nivel 1, consulta, lee (200) y no escribe (403); el nivel 2, carga, lee y escribe. Un 403 no deja filas;
 - **el autor y la fecha.** En el tramo y en el bacheo, el alta y la modificación guardan el nombre de la cuenta de la sesión y la fecha que pone la base. Un autor que venga en el cuerpo del pedido no cuenta, y la modificación no reescribe al autor del alta;
 - **la trazabilidad, sólo con sesión.** El autor es un dato personal: no entra en la respuesta de la consulta, que no cambia, y se lee en una dirección aparte, `GET /api/tramos/{id}/trazabilidad` o `GET /api/bacheos/{id}/trazabilidad`, que sin sesión responde 401;
 - **una sola sesión para dos servicios.** El anillo de claves es el juego de claves con que ASP.NET Core cifra la cookie de la sesión: sólo quien tiene las mismas claves puede leerla (U-N3.3). La API y el panel salen de la solución de ID-1 y comparten el anillo de claves en un volumen del compose, `claves`: la cookie emitida a través del panel vale en la API, y la API reiniciada acepta la cookie de antes;
@@ -533,7 +533,7 @@ Los puntos y las cláusulas:
 
 **Estado:** construido y compilado el 2026-12-09, y corrido desde cero el 2026-12-10 (`SALIDA-I5.md`). La primera corrida, de la 01:01, dejó en rojo la prueba del recorrido de HC-9, que leía el id del cuerpo del 201 (la API lo manda en `Location`). Corregida la prueba, la corrida de las 04:54, cada cosa sobre su base nueva, da `probar.sh` con 96 bien y 0 mal y, en la aceptación, **las 309 pruebas en verde**: HC-1 a HC-6 aceptadas, y HC-9.2 y HC-1.1 cumplen. El informe sale con 1 por cuatro criterios que la matriz no cubre entera, ninguno por una prueba en rojo: HC-7.3 no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales. PdC-1 corrió desde un clon limpio, con `DesdeCero` 5 de 5 (su `SALIDA.md`). Por esos cuatro criterios, el punto 1 del terminado sigue sin cumplirse entero. **Etiqueta de git:** `id1-i5`. Las imágenes de esta etapa llevan la etiqueta `i5` (`ETIQUETA_ID1=i5`).
 
-**Qué demuestra, cuando corra.** Que el sistema no depende de la máquina de nadie: con un clon limpio y contenedores, la base se crea, se migra y se siembra sin pasos a mano, y todo lo que el compromiso pide funciona sobre ese sistema recién levantado. Es el escenario E4, «Desde cero en otra computadora» (marco, sección 2), y cierra la historia HC-9 del caso de estudio, más lo que le faltaba a HC-1: la consulta de zonas y rutas por la API <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. Lo que esta etapa suma:
+**Qué demuestra, cuando corra.** Que el sistema no depende de la máquina de nadie: con un clon limpio y contenedores, la base se crea, se migra y se siembra sin pasos a mano, y todo lo que el compromiso pide funciona sobre ese sistema recién levantado. Es el escenario E4, «Desde cero en otra computadora» (marco, sección 2), y cierra la historia HC-9 del caso de estudio, más lo que le faltaba a HC-1: la consulta de zonas y rutas por la API. Lo que esta etapa suma:
 - **el catálogo v1 por la migración.** Las tablas del catálogo (tipos de activo, superficie y estado del bacheo), con sus filas y las claves foráneas del tramo y del bacheo hacia ellas, llegan con la migración `CatalogoV1`, que compila por su ruta el catálogo de EJ-N2.I (que lo trae de EJ-N2.9). Así la semilla del catálogo viaja con el esquema. La red de ejemplo (zonas, rutas, tramos y el bacheo) sigue en el `sembrar.sql` de EJ-N4.20: llevarla también a la migración chocaría con esa siembra y con el disparador del autor;
 - **la consulta de zonas y rutas por la API** (HC-1), con código propio, porque ningún ejemplo la tiene: un controlador con cinco lecturas (las zonas, una zona, las rutas de una zona, las rutas y una ruta) y su política, que sigue la matriz. Crear, cambiar o borrar una zona o una ruta no existe: el verbo responde 405, «método no permitido», porque la dirección existe para leer y no para escribir;
 - **la aceptación del compromiso.** `aceptacion/criterios.psv` copia, sin cambiarlos, los criterios de HC-1 a HC-9 del caso, más un requisito que ninguna historia nombra y el Plan pide: la dirección de las dependencias entre capas (RNF-M). `aceptacion/matriz.psv` le pone a cada criterio los casos que lo prueban, y dice si cubren todo su «entonces» o sólo una parte. `pruebas/aceptacion.sh` corre todas las pruebas y, con la herramienta de EJ-N5.9, compilada por su ruta, arma la matriz y el informe de aceptación con el veredicto de cada criterio;

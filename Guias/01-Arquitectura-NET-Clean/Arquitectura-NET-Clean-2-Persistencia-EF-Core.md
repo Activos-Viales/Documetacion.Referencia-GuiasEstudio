@@ -11,7 +11,7 @@ last_review: 2026-12-10
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
-traces: [U-N2.1, U-N2.7, U-N2.2, U-N2.3, U-N2.8, U-N2.4, U-N2.5, U-N2.6, U-N2.9, T-N2.1.4, T-N2.1.1, T-N2.1.2, T-N2.7.1, T-N2.7.2, T-N2.1.3, T-N2.1.5, T-N2.2.1, T-N2.2.2, T-N2.2.3, T-N2.7.3, T-N2.7.4, T-N2.7.5, T-N2.3.1, T-N2.3.2, T-N2.3.3, T-N2.3.4, T-N2.8.1, T-N2.8.2, T-N2.8.3, T-N2.4.1, T-N2.4.2, T-N2.4.3, T-N2.5.1, T-N2.5.2, T-N2.6.1, T-N2.6.2, T-N2.9.1, T-N2.9.2, T-N2.9.3, EJ-N2.7, EJ-N2.1, EJ-N2.14, EJ-N1.3, EJ-N2.2, EJ-N2.3, EJ-N2.6, EJ-N2.10, EJ-N2.15, EJ-N2.8, EJ-N2.5, EJ-N2.13, EJ-N2.4, EJ-N2.16, EJ-N2.9, EJ-N2.11, EJ-N3.15, EJ-N2.12, EJ-N2.I, EJ-N2.17]
+traces: [U-N2.1, U-N2.7, U-N2.2, U-N2.3, U-N2.8, U-N2.4, U-N2.5, U-N2.6, U-N2.9, T-N2.1.4, T-N2.1.1, T-N2.1.2, T-N2.7.1, T-N2.7.2, T-N2.1.3, T-N2.1.5, T-N2.2.1, T-N2.2.2, T-N2.2.3, T-N2.7.3, T-N2.7.4, T-N2.7.5, T-N2.3.1, T-N2.3.2, T-N2.3.3, T-N2.3.4, T-N2.8.1, T-N2.8.2, T-N2.8.3, T-N2.4.1, T-N2.4.2, T-N2.4.3, T-N2.5.1, T-N2.5.2, T-N2.6.1, T-N2.6.2, T-N2.9.1, T-N2.9.2, T-N2.9.3, T-N2.9.4, EJ-N2.7, EJ-N2.1, EJ-N2.14, EJ-N1.3, EJ-N2.2, EJ-N2.3, EJ-N2.6, EJ-N2.10, EJ-N2.15, EJ-N2.8, EJ-N2.5, EJ-N2.13, EJ-N2.4, EJ-N2.16, EJ-N2.9, EJ-N2.11, EJ-N3.15, EJ-N2.12, EJ-N2.I, EJ-N2.17, EJ-N2.18]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1
 nucleos: [N2]
@@ -64,6 +64,7 @@ escenarios: [E1, E2, E3, E4, E5, E6, E7]
   - [T-N2.9.1 El DAO tradicional](#t-n2-9-1)
   - [T-N2.9.2 La transacción propagada](#t-n2-9-2)
   - [T-N2.9.3 Tres lugares para la atomicidad](#t-n2-9-3)
+  - [T-N2.9.4 Niveles de aislamiento](#t-n2-9-4)
 
 <a id="u-n2-1"></a>
 ## U-N2.1 Modelo relacional, mapeo, confirmación, repositorio y consulta
@@ -1990,7 +1991,7 @@ services.AddDbContext<TramosDbContext>(opciones => opciones.UseNpgsql(cadenaDeCo
 - [ ] La cadena no está en ningún archivo del repositorio.
 
 **Fuentes.**
-- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md` (segunda parte, 2026-12-09); revisión `aa7a889`: `Directory.Packages.props`.
+- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md` (segunda parte, 2026-12-09); revisión `73a6603`: `Directory.Packages.props`.
 - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`DependencyInjection.cs`, `Program.cs`), revisión `aa7a889`.
 - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Pruebas-de-API.md` y, del laboratorio de la guía de arquitectura, `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs`.
 - Microsoft Learn, [*NuGet Package Dependency Resolution*](https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution), «Lowest applicable version», consultada el 2026-12-09.
@@ -2729,7 +2730,7 @@ Las filas 1 a 3 del anexo de mapeos ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF
 
 **Fuentes.**
 - Microsoft Learn, [*Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships), consultada el 2026-12-09, y [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/).
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (revisión `aa7a889`) y `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `aa7a889`), con sus `SALIDA.md` del 2026-12-09.
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (revisión `883da15`) y `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`), con sus `SALIDA.md` del 2026-12-09.
 - `Caso-De-Estudio.md`, diccionario v1, §4.4 (bacheo).
 
 <a id="t-n2-7-4"></a>
@@ -3504,7 +3505,7 @@ La migración no tiene plantilla propia en la guía: la genera la herramienta. L
 **Fuentes.**
 - Microsoft Learn, [*Migrations Overview - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/) y [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) (las dos con `updated_at` 2026-08-11), consultadas el 2026-12-09.
 - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Arquitectura/Organizacion-Estilo-Patrones-Codigo/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md`.
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` (`SALIDA.md`, segunda parte; revisión `aa7a889`).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión `264647b`) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` (`SALIDA.md`, segunda parte; revisión `aa7a889`).
 
 <a id="t-n2-3-2"></a>
 ### T-N2.3.2 Historial, script idempotente y *bundle*
@@ -3910,7 +3911,7 @@ En EF Core, la migración es una clase de C#, y la cabecera va con `//` arriba d
 
 **Fuentes.**
 - Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying).
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, paso 7 (2026-12-09; revisión `aa7a889`), y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 (revisión `aa7a889`).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, paso 7 (2026-12-09; revisión `264647b`), y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 (revisión `aa7a889`).
 
 <a id="u-n2-8"></a>
 ## U-N2.8 Herramientas de EF Core: la CLI `dotnet ef`, el *scaffold* y el registro del SQL
@@ -4618,7 +4619,7 @@ var opciones = new DbContextOptionsBuilder<TramosDbContext>()
 **Fuentes.**
 - Microsoft Learn, [*Simple logging - EF Core*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging), consultada el 2026-12-09.
 - Microsoft Learn, [*Collection expressions*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions), consultada el 2026-12-09.
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, paso 12, 2026-12-09; revisión `883da15`); `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/SALIDA.md`, paso 4, revisión `883da15`.
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, paso 12, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/SALIDA.md`, paso 4, revisión `883da15`.
 
 <a id="u-n2-4"></a>
 ## U-N2.4 Catálogo y semilla repetible
@@ -5315,7 +5316,7 @@ El catálogo no tiene un archivo de plantilla en la guía; lo que se completa es
 **Fuentes.**
 - Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding), «Limitations of model managed data».
 - PostgreSQL 18, [*Constraints*](https://www.postgresql.org/docs/18/ddl-constraints.html) («Foreign Keys») y [*PostgreSQL Error Codes*](https://www.postgresql.org/docs/18/errcodes-appendix.html) (clase 23), consultadas el 2026-12-09.
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `aa7a889`); `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §4.4, §5).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`); `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §4.4, §5).
 
 <a id="t-n2-4-3"></a>
 ### T-N2.4.3 Datos iniciales de la red
@@ -6895,11 +6896,11 @@ Plantilla del guion de restauración (sin archivo propio en la guía). Las órde
 
 Marca PPS: opcional (el Plan de Trabajo de la PPS no lo necesita, como las transacciones explícitas de [T-N2.1.3](#t-n2-1-3); el temario de las guías)
 
-**Qué es.** El alta de un bacheo puede escribir en dos tablas: el bacheo nuevo y un cambio en su tramo. Si la segunda escritura falla, la base puede quedar a medias: el bacheo registrado y el tramo sin cambiar. Con EF Core, una sola llamada a `SaveChangesAsync` evita eso sin que se vea cómo ([T-N2.1.3](#t-n2-1-3)). Este capítulo escribe la misma alta sin ORM, con el SQL a mano, para que se vea quién abre la transacción, quién la pasa y quién la confirma, y compara tres lugares donde puede vivir esa garantía: el contexto de EF, el servicio y la base.
+**Qué es.** El alta de un bacheo puede escribir en dos tablas: el bacheo nuevo y un cambio en su tramo. Si la segunda escritura falla, la base puede quedar a medias: el bacheo registrado y el tramo sin cambiar. Con EF Core, una sola llamada a `SaveChangesAsync` evita eso sin que se vea cómo ([T-N2.1.3](#t-n2-1-3)). Este capítulo escribe la misma alta sin ORM, con el SQL a mano, para que se vea quién abre la transacción, quién la pasa y quién la confirma, y compara tres lugares donde puede vivir esa garantía: el contexto de EF, el servicio y la base. Cierra con dos transacciones al mismo tiempo: qué ve una de lo que escribe y confirma la otra, según el nivel de aislamiento que pidió.
 
 **Para quién.** Quien ya escribió la porción del bacheo (E2) con EF Core y va a encontrarse con código de acceso a datos escrito a mano: un sistema anterior, un ejemplo de internet, o QGIS escribiendo en la misma base. Sirve con el método tradicional y con SDD (C1). Es opcional para la PPS: la guía enseña EF Core, y este capítulo es el contraste que explica qué hace EF por vos. E1 a E7 son los escenarios del caso y C1 a C5, los contextos que cambian la respuesta; los define el marco de referencia ([escenarios](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios), [contextos](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)).
 
-**Qué deja.** Escribir la misma alta de dos tablas con un DAO sobre Npgsql que recibe la transacción y con EF Core, provocar un fallo en la segunda escritura y explicar, con la captura de la base, qué quedó y quién lo decidió. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla», en la parte que toca a la base: la integración contra PostgreSQL con PostGIS que muestra qué queda tras cada variante. Y con una pregunta de identificación: dada una firma con la transacción como parámetro, decir quién la abre y quién la confirma (el temario de las guías).
+**Qué deja.** Escribir la misma alta de dos tablas con un DAO sobre Npgsql que recibe la transacción y con EF Core, provocar un fallo en la segunda escritura y explicar, con la captura de la base, qué quedó y quién lo decidió. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla», en la parte que toca a la base: la integración contra PostgreSQL con PostGIS que muestra qué queda tras cada variante. Y con una pregunta de identificación: dada una firma con la transacción como parámetro, decir quién la abre y quién la confirma (el temario de las guías). Del último tema, [T-N2.9.4](#t-n2-9-4), deja explicar con una corrida de dos sesiones qué ve cada una según el nivel que pidió, y atrapar el 40001 de SERIALIZABLE para correr la transacción entera de nuevo.
 
 **Qué hay que saber antes.**
 - [U-N2.7](#u-n2-7) (guía 1, EF Core): el contexto y su vida ([T-N2.7.1](#t-n2-7-1)) y el seguimiento de cambios ([T-N2.7.2](#t-n2-7-2)).
@@ -6909,7 +6910,7 @@ Marca PPS: opcional (el Plan de Trabajo de la PPS no lo necesita, como las trans
 - Leer un `INSERT` y un `UPDATE` de SQL: se da por sabido; ninguna unidad del temario enseña SQL desde cero (deuda anotada para el temario).
 - La historia HC-5 (alta de un bacheo) y el diccionario de datos v1, filas del tramo y del bacheo: se dan hechos en `Caso-De-Estudio.md` (§3.2, §4.3 y §4.4).
 
-**Ejemplo base: EJ-N2.17, la misma alta en siete variantes.** Atraviesa las tres secciones; cada una lo nombra por id y usa sus variantes.
+**Ejemplo base: EJ-N2.17, la misma alta en siete variantes.** Atraviesa las tres primeras secciones; cada una lo nombra por id y usa sus variantes. La cuarta, [T-N2.9.4](#t-n2-9-4), usa su propio ejemplo, EJ-N2.18, con dos sesiones contra la misma base.
 - **Estado:** AC, construido y con salida capturada.
 - **Qué demuestra:** la misma alta de dos tablas, escrita con un DAO y con EF Core, con un fallo provocado en la segunda escritura, y lo que queda en la base después de cada variante. El alta registra un bacheo en un tramo **incompleto** (sin código) y, en el mismo acto, lo completa: le pone su código y, con él, su ruta. Son dos escrituras: el `INSERT` del bacheo y el `UPDATE` del tramo.
 - **Precondiciones:** el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; los paquetes de `Directory.Packages.props` de la raíz del repo (`Microsoft.EntityFrameworkCore` y `Microsoft.EntityFrameworkCore.Relational` 10.0.12, `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; `Npgsql` 10.0.3 llega con el proveedor); una base PostgreSQL vacía (la corrida usó `postgis/postgis:18-3.7`, PostgreSQL 18.7). El programa borra y vuelve a crear sus cuatro tablas: no se corre contra una base con datos.
@@ -6950,7 +6951,7 @@ Las flechas dicen quién le habla a quién en cada variante; el ejemplo es un so
 
 **El cambio de estado del tramo.** La ficha del temario pide «alta de un bacheo y cambio de estado de su tramo» (el temario de las guías). El diccionario de datos v1 no le da al tramo un campo de estado; el único estado que nombra es «incompleto», un tramo sin código, que sólo puede llegar desde QGIS (`Caso-De-Estudio.md` §4.3, fila «Código»). El ejemplo usa ese: el cambio de estado es completar el tramo. La historia que completa tramos es de los Bloques 1 y 2 y todavía no está escrita (`Caso-De-Estudio.md` §8): aquí se usa sólo como segunda escritura, y sus datos son ILUSTRATIVOS. El fallo, en cambio, lo da una regla del diccionario: el código del tramo no se repite, y la base lo hace cumplir con su índice único.
 
-**Temas.** [T-N2.9.1 El DAO tradicional](#t-n2-9-1) · [T-N2.9.2 La transacción propagada](#t-n2-9-2) · [T-N2.9.3 Tres lugares para la atomicidad](#t-n2-9-3)
+**Temas.** [T-N2.9.1 El DAO tradicional](#t-n2-9-1) · [T-N2.9.2 La transacción propagada](#t-n2-9-2) · [T-N2.9.3 Tres lugares para la atomicidad](#t-n2-9-3) · [T-N2.9.4 Niveles de aislamiento](#t-n2-9-4)
 
 <a id="t-n2-9-1"></a>
 ### T-N2.9.1 El DAO tradicional
@@ -7541,7 +7542,7 @@ Resultado de C con el código libre (`SALIDA.md`, «Salida completa»; se omite 
     [EF Core]  Committed transaction.
 ```
 
-El registro va en una línea por evento, y esa opción pega el SQL sin espacio en los saltos de línea (`")VALUES`, `@p6WHERE`): es el efecto del registro, no el SQL que se mandó (`SALIDA.md`, «Lo que se lee en la salida»). `isolation level 'ReadCommitted'` es el nivel de aislamiento con que EF abrió la transacción: cuánto ve de lo que otras transacciones cambian al mismo tiempo. «Read Committed is the default isolation level in PostgreSQL» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1). Este capítulo no lo cambia, y ninguna unidad del temario enseña los niveles (deuda anotada para el temario).
+El registro va en una línea por evento, y esa opción pega el SQL sin espacio en los saltos de línea (`")VALUES`, `@p6WHERE`): es el efecto del registro, no el SQL que se mandó (`SALIDA.md`, «Lo que se lee en la salida»). `isolation level 'ReadCommitted'` es el nivel de aislamiento con que EF abrió la transacción: cuánto ve de lo que otras transacciones cambian al mismo tiempo. «Read Committed is the default isolation level in PostgreSQL» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1). Este capítulo no lo cambia; los niveles los enseña [T-N2.9.4](#t-n2-9-4).
 
 Resultado con el código repetido `RN99990020`, para C y para C-1:
 
@@ -7699,3 +7700,562 @@ Plantilla comentada de la tabla de tres lugares, para un alta de varias escritur
 - [ ] Si el lugar es la base, están anotadas las reglas repetidas en el dominio.
 
 **Fuentes.** [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html); [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1; PostgreSQL 18, PL/pgSQL: [*Overview*](https://www.postgresql.org/docs/18/plpgsql-overview.html), [*Structure*](https://www.postgresql.org/docs/18/plpgsql-structure.html), [*Declarations*](https://www.postgresql.org/docs/18/plpgsql-declarations.html), [*Basic Statements*](https://www.postgresql.org/docs/18/plpgsql-statements.html), [*Errors and Messages*](https://www.postgresql.org/docs/18/plpgsql-errors-and-messages.html) y [*Transaction Management*](https://www.postgresql.org/docs/18/plpgsql-transactions.html); [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions); todas consultadas el 2026-12-09; EJ-N2.17, `SALIDA.md` y `src/EJ-N2.17.Contraste/Base/esquema.sql`; `Caso-De-Estudio.md` §8.
+
+<a id="t-n2-9-4"></a>
+### T-N2.9.4 Niveles de aislamiento
+
+Marca PPS: opcional · Escenarios: E2 · Ejemplos: EJ-N2.18 (AC, con salida capturada)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A decir qué ve una transacción de lo que otra escribe y confirma mientras ella sigue abierta, a pedir con EF Core el nivel que hace falta y a reconocer, en una corrida con dos sesiones, la lectura no repetible y el fallo de serialización.
+
+**Qué se necesita.** [T-N2.9.3](#t-n2-9-3), donde el registro de EF ya mostró `isolation level 'ReadCommitted'`, y la transacción explícita de [T-N2.1.3](#t-n2-1-3). Para correr el ejemplo, una base PostgreSQL vacía.
+
+Las tres secciones anteriores miraron una sola alta: si queda entera o no queda. Esta mira dos al mismo tiempo. Mientras tu transacción está abierta, otra puede confirmar cambios en las mismas tablas, y la pregunta es cuánto de eso ves. La base lo decide según el nivel que pidió tu transacción. El ejemplo lo muestra con dos sesiones que alternan sus pasos en un orden fijo: con el nivel por defecto, una segunda lectura ve lo que la otra confirmó; con uno más estricto, no; y sólo el más estricto impide que dos altas, correctas cada una por su lado, juntas rompan una regla.
+
+#### 2. Definición
+
+**Mientras mi transacción está abierta, otra confirma un cambio en una fila que ya leí. Si la vuelvo a leer, ¿veo el cambio?**
+
+**Respuesta: depende del nivel de aislamiento que pidió mi transacción: con READ COMMITTED, sí; con REPEATABLE READ, no.**
+
+Un **nivel de aislamiento** es la regla con que la base decide qué ve una transacción de lo que escriben las demás al mismo tiempo. El estándar SQL define cuatro, y PostgreSQL implementa tres distintos: «In PostgreSQL, you can request any of the four standard transaction isolation levels, but internally only three distinct isolation levels are implemented» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2). Los dos de esta pregunta:
+- **READ COMMITTED**, el nivel por defecto («Read Committed is the default isolation level in PostgreSQL», §13.2.1): cada consulta «sees only data committed before the query began». Dos consultas de la misma transacción pueden ver cosas distintas, y eso es una **lectura no repetible**: «A transaction re-reads data it has previously read and finds that data has been modified by another transaction (that committed since the initial read)» (§13.2).
+- **REPEATABLE READ**: la transacción entera «only sees data committed before the transaction began» (§13.2.2). Todas sus consultas leen la misma foto de la base, y la foto se toma con la primera orden que no abre ni cierra la transacción: «sees a snapshot as of the start of the first non-transaction-control statement in the transaction» (§13.2.2). En el ejemplo esa orden es la consulta a `current_setting('transaction_isolation')`, que A corre antes de que B cambie nada.
+
+Resuelve una pregunta que la atomicidad no responde: con qué datos se tomó una decisión. Si un caso de uso lee el estado del tramo, decide con él y lo vuelve a leer, con READ COMMITTED puede encontrar otro valor en el medio. **Qué no es:** la atomicidad de [T-N2.9.3](#t-n2-9-3). La atomicidad dice que lo que escribe mi transacción queda entero o no queda; el aislamiento dice qué veo de lo que escriben las otras. Tampoco es la espera de [T-N2.9.2](#t-n2-9-2) (fila E3), cuando dos transacciones quieren cambiar la misma fila y la segunda espera a la primera. Leer no hizo esperar a nadie en el ejemplo: en `lectura-rr`, B cambió la fila que A había leído, con la transacción de A abierta, y siguió; el programa corre las dos sesiones en un solo hilo, y si B hubiera esperado a A no habría terminado.
+
+**Dos altas leen lo mismo, cada una decide con eso que lo suyo cumple una regla, y cada una escribe una fila distinta. ¿Quién evita que, juntas, rompan la regla?**
+
+**Respuesta: sólo el nivel SERIALIZABLE: la base deja confirmar a una y a la otra le rechaza la confirmación con un fallo de serialización, SQLSTATE 40001, y hay que volver a correrla entera.**
+
+Lo que se rompe así se llama **anomalía de serialización**: «The result of successfully committing a group of transactions is inconsistent with all possible orderings of running those transactions one at a time» (§13.2). Con SERIALIZABLE, la base sigue qué leyó cada transacción y qué escribieron las otras, y si el resultado no coincide con ningún orden de una después de la otra, cancela una. El código que recibe el programa es siempre el mismo: «serialization failures (which always return with an SQLSTATE value of '40001')» (§13.2.3). El SQLSTATE es el código de cinco caracteres con que PostgreSQL informa un error, el `SqlState` de [T-N1.4.3](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-4-3); el 23505 de la clave repetida de [T-N2.9.1](#t-n2-9-1) es otro. La salida es reintentar: «However, like the Repeatable Read level, applications using this level must be prepared to retry transactions due to serialization failures» (§13.2.3). Para REPEATABLE READ, la misma página pide abortar y correr «the whole transaction from the beginning» (§13.2.2); el ejemplo reintenta así también con SERIALIZABLE. **Qué no es:** REPEATABLE READ. En PostgreSQL ese nivel ya evita la lectura no repetible y la fantasma, pero no esta anomalía: «prevents all of the phenomena described in Table 13.1 except for serialization anomalies» (§13.2.2), y la misma sección advierte: «Attempts to enforce business rules by transactions running at this isolation level are not likely to work correctly without careful use of explicit locks to block conflicting transactions». Tampoco es un 23505: una restricción de la tabla rechaza un valor en cualquier orden; aquí cada fila es válida sola, y lo que se rompe es la suma.
+
+La tabla 13.1 de la página, traducida:
+
+| Nivel | Lectura sucia | Lectura no repetible | Lectura fantasma | Anomalía de serialización |
+| --- | --- | --- | --- | --- |
+| Read uncommitted | permitida, pero no en PostgreSQL | posible | posible | posible |
+| Read committed | no | posible | posible | posible |
+| Repeatable read | no | no | permitida, pero no en PostgreSQL | posible |
+| Serializable | no | no | no | no |
+
+Una **lectura sucia** es ver lo que otra transacción escribió y todavía no confirmó; una **lectura fantasma**, que una consulta con condición devuelva otro conjunto de filas porque otra transacción confirmó filas que la cumplen (§13.2). El ejemplo corre la columna de la lectura no repetible y la de la anomalía; las otras dos no se corrieron.
+
+**Cómo lo pide EF Core.** Con la sobrecarga de `BeginTransactionAsync` que recibe un `System.Data.IsolationLevel`: «Asynchronously starts a new transaction with a given IsolationLevel» ([Microsoft Learn, `BeginTransactionAsync`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.relationaldatabasefacadeextensions.begintransactionasync?view=efcore-10.0)), del paquete `Microsoft.EntityFrameworkCore.Relational`. La página de transacciones de EF Core ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Controlling transactions») muestra la llamada sin argumentos, la de [T-N2.1.3](#t-n2-1-3); el único nivel que aparece en esa página es `IsolationLevel.ReadCommitted` dentro de `TransactionOptions`, en «Using System.Transactions», la transacción de ambiente, que este ejemplo no usa. En la base, el nivel también se fija con una orden: «To set the transaction isolation level of a transaction, use the command SET TRANSACTION» (§13.2); el ejemplo no la usa.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E1 | El alta de un tramo no lee nada para decidir lo que escribe, y el código repetido lo rechaza el índice único en cualquier orden: el nivel por defecto alcanza (criterio de esta guía; no se corrió) | — |
+| E2 | Un alta de bacheo que lee antes de decidir (un cupo, el estado del tramo) mientras otra alta escribe en el mismo tramo: es el caso del ejemplo. El cupo de 10 m² es una regla ILUSTRATIVA, propia del ejemplo; el caso de estudio no la tiene | C1: ver el párrafo de abajo |
+| E3 | QGIS escribe con su propia conexión: para la aplicación es otra transacción, y lo que la aplicación ve de esas escrituras lo decide el nivel de su propia transacción. El ejemplo no lo corre con QGIS: las dos sesiones son del mismo programa | C5: el tramo incompleto es el dato que llega por QGIS |
+| E4 | El nivel por defecto es de la base, no del programa: la corrida lo leyó con `SHOW default_transaction_isolation` y dio `read committed` en `postgis/postgis:18-3.7`. Es el valor por defecto del parámetro `default_transaction_isolation`: «The default is "read committed"» ([PostgreSQL 18, *Client Connection Defaults*](https://www.postgresql.org/docs/18/runtime-config-client.html)). Vale salvo que la configuración de la base lo cambie, y por eso el programa lo lee | C3 |
+| E5 a E7 · No aplica | E5 tiene su propia base local en el teléfono; E6 es de la extensión `X`; E7 decide qué construir antes del código | — |
+
+En C1: con el método tradicional (B), el practicante corre los cinco casos y anota, para cada uno, qué leyó cada sesión y qué quedó en la base; con SDD (C), la especificación de un alta que lee antes de decidir nombra el nivel que pide, y la tarea pide la corrida con dos sesiones como evidencia (criterio de esta guía).
+
+#### 4. Ejemplos concretos
+
+**EJ-N2.18 (AC, con salida capturada).**
+- **Qué demuestra:** dos sesiones, A y B, contra el mismo PostgreSQL, en cinco casos: la lectura repetida con READ COMMITTED y con REPEATABLE READ (`lectura-rc`, `lectura-rr`), y un cupo de bacheo con los tres niveles (`cupo-rc`, `cupo-rr`, `cupo-ser`). Cada sesión es un `DbContext` con su propia conexión; cada transacción se abre con `BeginTransactionAsync(IsolationLevel)`, y dentro de ella el programa le pregunta a la base con qué nivel quedó (`current_setting('transaction_isolation')`): lo que se muestra es lo que dice la base, no sólo lo que pidió el programa.
+- **Precondiciones:** las versiones de EJ-N2.17 ([apertura](#u-n2-9)): el SDK 10.0.403, EF Core 10.0.12 y `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3, con `Npgsql` 10.0.3; sin paquetes nuevos. Una base PostgreSQL vacía: la corrida usó `postgis/postgis:18-3.7`, PostgreSQL 18.7, sin usar PostGIS. El programa crea sus dos tablas si no existen y en cada caso las vacía y las vuelve a sembrar: no se corre contra una base con datos.
+- **Resultado esperado** (medido en su `SALIDA.md`): la tabla de los cinco casos, al final de esta parte.
+- **Dónde:** `Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/` del repo de guías, con su `README.md` y su `SALIDA.md`, capturada el 2026-12-10 con el SDK 10.0.403 y PostgreSQL 18.7.
+
+No es una porción de la cadena: es una consola con un tramo (código y estado) y un bacheo (tramo y área), y sus datos son ILUSTRATIVOS. Los pasos de A y B se alternan en un orden fijo, escrito en el código, sin hilos ni esperas, así que la corrida se repite igual. Los tres archivos de `src/EJ-N2.18.Aislamiento/` se escriben a mano; el `.csproj` sólo referencia `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Relational` y `Npgsql.EntityFrameworkCore.PostgreSQL`, con las versiones de la raíz del repo.
+
+El modelo y el contexto. Cada instancia del contexto abre su propia conexión, así que dos instancias son dos sesiones de la base. `LogTo` filtra el registro de EF a los eventos de transacción y a las órdenes que fallan, con el nombre de la sesión adelante:
+
+```csharp
+// src/EJ-N2.18.Aislamiento/Modelo.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+
+namespace Aislamiento;
+
+/// <summary>
+/// El tramo, reducido a lo que el ejemplo necesita: su código y el estado del último relevamiento.
+/// </summary>
+public class Tramo
+{
+    public Guid Id { get; set; }
+    public string Codigo { get; set; } = "";
+    public string Estado { get; set; } = "";
+}
+
+/// <summary>
+/// Un bacheo de la jornada en un tramo, reducido a su área.
+/// </summary>
+public class Bacheo
+{
+    public Guid Id { get; set; }
+    public Guid TramoId { get; set; }
+    public decimal AreaM2 { get; set; }
+}
+
+/// <summary>
+/// El contexto de una sesión. Cada instancia abre su propia conexión: dos instancias son dos sesiones de la base.
+/// Registra en la consola, con el nombre de la sesión, sólo los eventos de transacción de EF y las órdenes que fallan.
+/// </summary>
+public class AislamientoDbContext(string cadena, string sesion) : DbContext
+{
+    public DbSet<Tramo> Tramos => Set<Tramo>();
+    public DbSet<Bacheo> Bacheos => Set<Bacheo>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder opciones) => opciones
+        .UseNpgsql(cadena)
+        .LogTo(mensaje => Console.WriteLine($"    [{sesion} · EF] {mensaje.Trim()}"),
+            (evento, _) => evento.Id == RelationalEventId.TransactionStarted.Id
+                        || evento.Id == RelationalEventId.TransactionCommitted.Id
+                        || evento.Id == RelationalEventId.TransactionRolledBack.Id
+                        || evento.Id == RelationalEventId.CommandError.Id,
+            DbContextLoggerOptions.SingleLine);
+
+    protected override void OnModelCreating(ModelBuilder modelo)
+    {
+        modelo.Entity<Tramo>(e =>
+        {
+            e.ToTable("Tramos");
+            e.Property(t => t.Codigo).HasMaxLength(10);
+            e.Property(t => t.Estado).HasMaxLength(10);
+            e.HasIndex(t => t.Codigo).IsUnique();
+        });
+        modelo.Entity<Bacheo>(e =>
+        {
+            e.ToTable("Bacheos");
+            e.Property(b => b.AreaM2).HasPrecision(7, 2);
+            e.HasOne<Tramo>().WithMany().HasForeignKey(b => b.TramoId);
+        });
+    }
+}
+```
+
+Los casos. `LecturaAsync` hace la lectura repetida; `CupoAsync` corre el cupo y, si B recibe un 40001, lo vuelve a correr entero; `IntentoAsync` fija el orden de los pasos: A lee, B lee, A escribe, B escribe, A confirma, B confirma.
+
+```csharp
+// src/EJ-N2.18.Aislamiento/Casos.cs
+using System.Data;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+
+namespace Aislamiento;
+
+/// <summary>
+/// Los casos del ejemplo. Cada uno siembra los mismos datos, abre dos sesiones (A y B) y alterna sus pasos en un
+/// orden fijo, escrito en el código: no hay hilos ni esperas, así que la corrida se repite igual cada vez.
+/// </summary>
+public class Casos(string cadena)
+{
+    const string Codigo = "RN99990020";
+    const decimal CupoM2 = 10m;      // el cupo de bacheo del tramo en la jornada (regla ILUSTRATIVA del ejemplo)
+    const decimal PedidoM2 = 4m;     // lo que pide registrar cada sesión
+
+    AislamientoDbContext Sesion(string nombre) => new(cadena, nombre);
+
+    /// <summary>
+    /// Crea las tablas si la base está vacía (EnsureCreated: el ejemplo no usa migraciones). Si ya existen, no hace
+    /// nada: cada caso vacía las tablas y siembra de nuevo.
+    /// </summary>
+    public async Task CrearEsquemaAsync()
+    {
+        await using var ctx = Sesion("esquema");
+        await ctx.Database.EnsureCreatedAsync();
+    }
+
+    /// <summary>Vacía las tablas y siembra un tramo «Regular» con un bacheo de 4 m² ya registrado.</summary>
+    async Task<Guid> SembrarAsync()
+    {
+        await using var ctx = Sesion("siembra");
+        await ctx.Bacheos.ExecuteDeleteAsync();
+        await ctx.Tramos.ExecuteDeleteAsync();
+        var tramo = new Tramo { Id = Guid.NewGuid(), Codigo = Codigo, Estado = "Regular" };
+        ctx.Tramos.Add(tramo);
+        ctx.Bacheos.Add(new Bacheo { Id = Guid.NewGuid(), TramoId = tramo.Id, AreaM2 = 4m });
+        await ctx.SaveChangesAsync();
+        Console.WriteLine($"  Datos: el tramo {Codigo} en estado «Regular», con 4 m² de bacheo ya registrados; cupo {CupoM2} m².");
+        return tramo.Id;
+    }
+
+    /// <summary>El nivel que la base dice tener dentro de la transacción abierta (no el que pidió EF).</summary>
+    static async Task<string> NivelEnLaBaseAsync(AislamientoDbContext ctx) =>
+        (await ctx.Database
+            .SqlQueryRaw<string>("SELECT current_setting('transaction_isolation') AS \"Value\"")
+            .ToListAsync())[0];
+
+    // ------------------------------------------------------------------------------------------------------------
+    // Lectura: A lee el estado del tramo dos veces; entre las dos lecturas, B lo cambia y confirma.
+    // ------------------------------------------------------------------------------------------------------------
+    public async Task LecturaAsync(IsolationLevel nivel)
+    {
+        await SembrarAsync();
+        await using var a = Sesion("A");
+        await using var b = Sesion("B");
+
+        await using var tx = await a.Database.BeginTransactionAsync(nivel);
+        Console.WriteLine($"  A abre su transacción; la base dice: transaction_isolation = {await NivelEnLaBaseAsync(a)}");
+
+        // AsNoTracking: una consulta con seguimiento devolvería el objeto que el contexto ya sigue, con los valores
+        // de la primera lectura, y escondería lo que hace la base.
+        var primera = await a.Tramos.AsNoTracking().Where(t => t.Codigo == Codigo).Select(t => t.Estado).SingleAsync();
+        Console.WriteLine($"  A lee el estado: {primera}");
+
+        var tramo = await b.Tramos.SingleAsync(t => t.Codigo == Codigo);
+        tramo.Estado = "Malo";
+        await b.SaveChangesAsync();
+        Console.WriteLine("  B cambia el estado a «Malo» con un SaveChangesAsync, sin transacción propia: la base lo confirma al terminar la orden");
+
+        var segunda = await a.Tramos.AsNoTracking().Where(t => t.Codigo == Codigo).Select(t => t.Estado).SingleAsync();
+        Console.WriteLine($"  A vuelve a leer, en la misma transacción: {segunda}");
+        Console.WriteLine(primera == segunda
+            ? "  => A leyó lo mismo las dos veces: no ve lo que B confirmó después de que A empezó"
+            : "  => lectura no repetible: la misma consulta, en la misma transacción, dio otro resultado");
+
+        await tx.CommitAsync();
+        var despues = await a.Tramos.AsNoTracking().Where(t => t.Codigo == Codigo).Select(t => t.Estado).SingleAsync();
+        Console.WriteLine($"  A confirma; una lectura nueva, fuera de la transacción, ve: {despues}");
+    }
+
+    // ------------------------------------------------------------------------------------------------------------
+    // Cupo: A y B leen cuánto bacheo tiene el tramo, ven que entran 4 m² más, y cada una registra los suyos.
+    // Ninguna escribe la fila que lee la otra: no hay bloqueo de filas que las separe.
+    // ------------------------------------------------------------------------------------------------------------
+    public async Task CupoAsync(IsolationLevel nivel)
+    {
+        var tramoId = await SembrarAsync();
+        var fallo = await IntentoAsync(tramoId, nivel, "B");
+        if (fallo is not null)
+        {
+            Console.WriteLine($"  B atrapa el {fallo} y vuelve a empezar: contexto nuevo, transacción nueva, lectura nueva");
+            await using var b2 = Sesion("B, 2.º intento");
+            await using var tx = await b2.Database.BeginTransactionAsync(nivel);
+            var suma = await b2.Bacheos.Where(x => x.TramoId == tramoId).SumAsync(x => x.AreaM2);
+            Console.WriteLine($"  B (2.º intento) lee: {suma} m² registrados; {suma} + {PedidoM2} = {suma + PedidoM2}");
+            if (suma + PedidoM2 > CupoM2)
+            {
+                Console.WriteLine($"  B (2.º intento) no registra: se pasaría del cupo de {CupoM2} m²");
+                await tx.RollbackAsync();
+            }
+            else
+            {
+                b2.Bacheos.Add(new Bacheo { Id = Guid.NewGuid(), TramoId = tramoId, AreaM2 = PedidoM2 });
+                await b2.SaveChangesAsync();
+                await tx.CommitAsync();
+            }
+        }
+
+        await using var control = Sesion("control");
+        var total = await control.Bacheos.Where(x => x.TramoId == tramoId).SumAsync(x => x.AreaM2);
+        var filas = await control.Bacheos.CountAsync(x => x.TramoId == tramoId);
+        Console.WriteLine($"  Quedó en la base: {filas} bacheos, {total} m² (cupo {CupoM2} m²)"
+                          + (total > CupoM2 ? " => SE PASÓ DEL CUPO" : " => dentro del cupo"));
+    }
+
+    /// <summary>
+    /// Los pasos de A y B, en este orden: A lee, B lee, A escribe, B escribe, A confirma, B confirma.
+    /// Devuelve la descripción del fallo de serialización de B, o null si B confirmó.
+    /// </summary>
+    async Task<string?> IntentoAsync(Guid tramoId, IsolationLevel nivel, string nombreB)
+    {
+        await using var a = Sesion("A");
+        await using var b = Sesion(nombreB);
+        await using var txA = await a.Database.BeginTransactionAsync(nivel);
+        await using var txB = await b.Database.BeginTransactionAsync(nivel);
+        Console.WriteLine($"  A y B abren sus transacciones; la base dice: A = {await NivelEnLaBaseAsync(a)}, B = {await NivelEnLaBaseAsync(b)}");
+
+        var sumaA = await a.Bacheos.Where(x => x.TramoId == tramoId).SumAsync(x => x.AreaM2);
+        Console.WriteLine($"  A lee: {sumaA} m² registrados; {sumaA} + {PedidoM2} = {sumaA + PedidoM2}: {Entra(sumaA)}");
+        var sumaB = await b.Bacheos.Where(x => x.TramoId == tramoId).SumAsync(x => x.AreaM2);
+        Console.WriteLine($"  B lee: {sumaB} m² registrados; {sumaB} + {PedidoM2} = {sumaB + PedidoM2}: {Entra(sumaB)}");
+
+        a.Bacheos.Add(new Bacheo { Id = Guid.NewGuid(), TramoId = tramoId, AreaM2 = PedidoM2 });
+        await a.SaveChangesAsync();
+        Console.WriteLine($"  A registra {PedidoM2} m² (SaveChangesAsync)");
+
+        string? fallo = await PasoAsync("B registra 4 m² (SaveChangesAsync)", async () =>
+        {
+            b.Bacheos.Add(new Bacheo { Id = Guid.NewGuid(), TramoId = tramoId, AreaM2 = PedidoM2 });
+            await b.SaveChangesAsync();
+        });
+
+        await txA.CommitAsync();
+        Console.WriteLine("  A confirma");
+
+        fallo ??= await PasoAsync("B confirma", () => txB.CommitAsync());
+        return fallo;
+    }
+
+    static string Entra(decimal suma) => suma + PedidoM2 <= CupoM2 ? $"entra en el cupo de {CupoM2} m²" : "no entra";
+
+    /// <summary>Corre un paso de B; si la base lo rechaza con 40001, lo muestra y devuelve el fallo.</summary>
+    static async Task<string?> PasoAsync(string descripcion, Func<Task> paso)
+    {
+        try
+        {
+            await paso();
+            Console.WriteLine($"  {descripcion}");
+            return null;
+        }
+        catch (Exception ex) when (FalloDeSerializacion(ex) is { } pg)
+        {
+            Console.WriteLine($"  {descripcion}: FALLA ({ex.GetType().Name})");
+            Console.WriteLine($"    SQLSTATE {pg.SqlState}: {pg.MessageText}");
+            if (pg.Detail is not null) Console.WriteLine($"    Detalle: {pg.Detail}");
+            if (pg.Hint is not null) Console.WriteLine($"    Sugerencia: {pg.Hint}");
+            return $"SQLSTATE {pg.SqlState}";
+        }
+    }
+
+    /// <summary>El PostgresException con SQLSTATE 40001 (serialization_failure), suelto o envuelto por EF.</summary>
+    static PostgresException? FalloDeSerializacion(Exception? ex)
+    {
+        for (; ex is not null; ex = ex.InnerException)
+            if (ex is PostgresException { SqlState: PostgresErrorCodes.SerializationFailure } pg)
+                return pg;
+        return null;
+    }
+}
+```
+
+El programa: lee la cadena de conexión, muestra las versiones y el nivel por defecto de la base, y corre los casos pedidos.
+
+```csharp
+// src/EJ-N2.18.Aislamiento/Program.cs
+using System.Data;
+using Aislamiento;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+
+// EJ-N2.18 · Niveles de aislamiento: qué ve una transacción de lo que escribe otra.
+// Dos sesiones, A y B (dos DbContext, cada uno con su conexión), contra el mismo PostgreSQL. Cada transacción se abre
+// con BeginTransactionAsync(IsolationLevel), y la base dice con qué nivel quedó.
+//   - lectura-rc, lectura-rr: A lee el estado de un tramo, B lo cambia y confirma, A vuelve a leer.
+//   - cupo-rc, cupo-rr, cupo-ser: A y B leen cuánto bacheo hay, ven que entra el suyo y cada una lo registra.
+// Uso: dotnet run -- [casos]    (sin casos, corren todos, en este orden)
+
+var cadena = Environment.GetEnvironmentVariable("ConnectionStrings__Aislamiento")
+             ?? throw new InvalidOperationException("Falta la variable ConnectionStrings__Aislamiento.");
+// El detalle de los errores de la base (el «Detail» de PostgreSQL): Npgsql lo oculta si no se lo pide.
+cadena = new NpgsqlConnectionStringBuilder(cadena) { IncludeErrorDetail = true }.ConnectionString;
+
+var casos = new Casos(cadena);
+var lista = new (string Nombre, string Titulo, Func<Task> Correr)[]
+{
+    ("lectura-rc", "Lectura con READ COMMITTED",  () => casos.LecturaAsync(IsolationLevel.ReadCommitted)),
+    ("lectura-rr", "Lectura con REPEATABLE READ", () => casos.LecturaAsync(IsolationLevel.RepeatableRead)),
+    ("cupo-rc",    "Cupo con READ COMMITTED",     () => casos.CupoAsync(IsolationLevel.ReadCommitted)),
+    ("cupo-rr",    "Cupo con REPEATABLE READ",    () => casos.CupoAsync(IsolationLevel.RepeatableRead)),
+    ("cupo-ser",   "Cupo con SERIALIZABLE",       () => casos.CupoAsync(IsolationLevel.Serializable)),
+};
+var pedidos = args.Select(a => a.ToLowerInvariant()).ToHashSet();
+
+Console.WriteLine($"Npgsql {typeof(NpgsqlConnection).Assembly.GetName().Version}, " +
+                  $"EF Core {typeof(DbContext).Assembly.GetName().Version}");
+await using (var fuente = NpgsqlDataSource.Create(cadena))
+{
+    await using var version = fuente.CreateCommand("SELECT version()");
+    Console.WriteLine($"Base: {await version.ExecuteScalarAsync()}");
+    await using var porDefecto = fuente.CreateCommand("SHOW default_transaction_isolation");
+    Console.WriteLine($"Nivel por defecto de la base: {await porDefecto.ExecuteScalarAsync()}");
+}
+await casos.CrearEsquemaAsync();
+Console.WriteLine("Esquema creado: Tramos y Bacheos.");
+
+foreach (var (nombre, titulo, correr) in lista)
+{
+    if (pedidos.Count > 0 && !pedidos.Contains(nombre)) continue;
+    Console.WriteLine();
+    Console.WriteLine($"== {nombre} · {titulo} ==");
+    await correr();
+}
+```
+
+Las lecturas de A van con `AsNoTracking()`, la consulta sin seguimiento de [T-N2.1.5](#t-n2-1-5); el seguimiento es de [T-N2.7.2](#t-n2-7-2). En este código, según la documentación, no cambia nada: las dos lecturas son proyecciones a `string` (`.Select(t => t.Estado)`), y una proyección sin entidades no se sigue: «If the result set doesn't contain any entity types, then no tracking is done» ([Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), «Tracking and custom projections»). El comentario de `LecturaAsync` vale para otra lectura: la del `Tramo` entero. Con seguimiento, la segunda consulta devolvería el objeto que el contexto ya sigue, y «EF Core doesn't overwrite current and original values of the entity's properties in the entry with the database values» (misma página): A vería «Regular» también con READ COMMITTED, y eso escondería lo que hace la base. El ejemplo no corrió ni la lectura sin `AsNoTracking()` ni la del `Tramo` entero: las dos quedan SIN VERIFICAR en esta guía.
+
+Para correrlo (`SALIDA.md`, «Qué se corrió»), desde la raíz del repo de guías se abren dos contenedores, la base y el SDK, como en [T-N2.9.1](#t-n2-9-1); las órdenes que siguen al primer bloque se escriben adentro del segundo:
+
+```bash
+# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
+docker run -d --rm --name ej-n2-18-pg -e POSTGRES_PASSWORD=guias -e POSTGRES_DB=aislamiento \
+  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
+docker exec ej-n2-18-pg pg_isready -h 127.0.0.1 -U postgres -d aislamiento   # hasta que diga «accepting connections»
+
+# el SDK, en la red de la base: la ve en localhost:5432
+docker run --rm -it --network container:ej-n2-18-pg -v "$PWD":/repo \
+  -w /repo/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  -e "ConnectionStrings__Aislamiento=Host=localhost;Port=5432;Database=aislamiento;Username=postgres;Password=guias" \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
+
+# al terminar
+docker stop ej-n2-18-pg
+```
+
+Adentro del SDK, desde la carpeta del ejemplo:
+
+```bash
+dotnet build EJ-N2.18-Niveles-De-Aislamiento.slnx
+dotnet run --no-build --project src/EJ-N2.18.Aislamiento              # los cinco casos
+dotnet run --no-build --project src/EJ-N2.18.Aislamiento -- cupo-ser  # sólo los casos que se nombran
+```
+
+El usuario y la clave son los del contenedor de prueba, ILUSTRATIVOS. Al arrancar, el programa muestra las versiones y `Nivel por defecto de la base: read committed` (`SALIDA.md`, «Salida completa»).
+
+Las dos lecturas. Las líneas `[A · EF]` son el registro de EF; las demás, las escribe el programa:
+
+```text
+== lectura-rc · Lectura con READ COMMITTED ==
+    [siembra · EF] Began transaction with isolation level 'ReadCommitted'.
+    [siembra · EF] Committed transaction.
+  Datos: el tramo RN99990020 en estado «Regular», con 4 m² de bacheo ya registrados; cupo 10 m².
+    [A · EF] Began transaction with isolation level 'ReadCommitted'.
+  A abre su transacción; la base dice: transaction_isolation = read committed
+  A lee el estado: Regular
+  B cambia el estado a «Malo» con un SaveChangesAsync, sin transacción propia: la base lo confirma al terminar la orden
+  A vuelve a leer, en la misma transacción: Malo
+  => lectura no repetible: la misma consulta, en la misma transacción, dio otro resultado
+    [A · EF] Committed transaction.
+  A confirma; una lectura nueva, fuera de la transacción, ve: Malo
+
+== lectura-rr · Lectura con REPEATABLE READ ==
+    [siembra · EF] Began transaction with isolation level 'ReadCommitted'.
+    [siembra · EF] Committed transaction.
+  Datos: el tramo RN99990020 en estado «Regular», con 4 m² de bacheo ya registrados; cupo 10 m².
+    [A · EF] Began transaction with isolation level 'RepeatableRead'.
+  A abre su transacción; la base dice: transaction_isolation = repeatable read
+  A lee el estado: Regular
+  B cambia el estado a «Malo» con un SaveChangesAsync, sin transacción propia: la base lo confirma al terminar la orden
+  A vuelve a leer, en la misma transacción: Regular
+  => A leyó lo mismo las dos veces: no ve lo que B confirmó después de que A empezó
+    [A · EF] Committed transaction.
+  A confirma; una lectura nueva, fuera de la transacción, ve: Malo
+```
+
+Con READ COMMITTED, la segunda consulta de A vio lo que B confirmó entre las dos. Con REPEATABLE READ, A siguió viendo la foto del comienzo de su transacción, y sólo una lectura nueva, después de confirmar, vio «Malo». El `SaveChangesAsync` de B es una sola orden, y EF no abrió transacción para ella: no hay ningún «Began transaction» de B. Es el comportamiento por defecto que [T-N2.9.3](#t-n2-9-3) cita para la variante C-1.
+
+El orden de los pasos de `cupo-ser`, el que fija `IntentoAsync`, con lo que respondió la base en la corrida:
+
+```mermaid
+sequenceDiagram
+  participant A as Sesión A
+  participant PG as PostgreSQL 18.7
+  participant B as Sesión B
+  A->>PG: BeginTransactionAsync(Serializable)
+  B->>PG: BeginTransactionAsync(Serializable)
+  A->>PG: SUM(AreaM2) del tramo
+  PG-->>A: 4.00 m²
+  B->>PG: SUM(AreaM2) del tramo
+  PG-->>B: 4.00 m²
+  A->>PG: INSERT de 4 m² (SaveChangesAsync)
+  B->>PG: INSERT de 4 m² (SaveChangesAsync)
+  A->>PG: COMMIT
+  PG-->>A: confirmada
+  B->>PG: COMMIT
+  PG-->>B: SQLSTATE 40001
+  Note over B: 2.º intento, con contexto, transacción y lectura nuevos
+  B->>PG: SUM(AreaM2) del tramo
+  PG-->>B: 8.00 m²
+  B->>PG: ROLLBACK (8 + 4 no entra en el cupo)
+```
+
+El cupo con SERIALIZABLE. `cupo-rc` y `cupo-rr` siguen los mismos pasos hasta «B registra 4 m²», y ahí las dos sesiones confirman y la última línea dice «3 bacheos, 12.00 m² (cupo 10 m²) => SE PASÓ DEL CUPO»; están enteros en `SALIDA.md`:
+
+```text
+== cupo-ser · Cupo con SERIALIZABLE ==
+    [siembra · EF] Began transaction with isolation level 'ReadCommitted'.
+    [siembra · EF] Committed transaction.
+  Datos: el tramo RN99990020 en estado «Regular», con 4 m² de bacheo ya registrados; cupo 10 m².
+    [A · EF] Began transaction with isolation level 'Serializable'.
+    [B · EF] Began transaction with isolation level 'Serializable'.
+  A y B abren sus transacciones; la base dice: A = serializable, B = serializable
+  A lee: 4.00 m² registrados; 4.00 + 4 = 8.00: entra en el cupo de 10 m²
+  B lee: 4.00 m² registrados; 4.00 + 4 = 8.00: entra en el cupo de 10 m²
+  A registra 4 m² (SaveChangesAsync)
+  B registra 4 m² (SaveChangesAsync)
+    [A · EF] Committed transaction.
+  A confirma
+  B confirma: FALLA (PostgresException)
+    SQLSTATE 40001: could not serialize access due to read/write dependencies among transactions
+    Detalle: Reason code: Canceled on identification as a pivot, during commit attempt.
+    Sugerencia: The transaction might succeed if retried.
+  B atrapa el SQLSTATE 40001 y vuelve a empezar: contexto nuevo, transacción nueva, lectura nueva
+    [B, 2.º intento · EF] Began transaction with isolation level 'Serializable'.
+  B (2.º intento) lee: 8.00 m² registrados; 8.00 + 4 = 12.00
+  B (2.º intento) no registra: se pasaría del cupo de 10 m²
+    [B, 2.º intento · EF] Rolled back transaction.
+  Quedó en la base: 2 bacheos, 8.00 m² (cupo 10 m²) => dentro del cupo
+```
+
+| Caso | Nivel que pidió EF y que dijo la base | Qué pasó |
+| --- | --- | --- |
+| `lectura-rc` | `ReadCommitted` / `read committed` | A leyó «Regular» y, en la misma transacción, «Malo»: **lectura no repetible** |
+| `lectura-rr` | `RepeatableRead` / `repeatable read` | A leyó «Regular» las dos veces; después de confirmar, una lectura nueva vio «Malo» |
+| `cupo-rc` | `ReadCommitted` / `read committed` | A y B confirmaron: 3 bacheos, 12 m², **más que el cupo de 10** |
+| `cupo-rr` | `RepeatableRead` / `repeatable read` | lo mismo: 12 m² |
+| `cupo-ser` | `Serializable` / `serializable` | A confirmó; **B falló al confirmar con SQLSTATE 40001**. En el reintento leyó 8 m² y no registró: 2 bacheos, 8 m² |
+
+Lo que se lee en la salida (cada punto dice de dónde sale):
+- **En `cupo-rr` cada sesión leyó una sola vez, con su foto,** y aun así se pasó del cupo. Ninguna escribe la fila que lee la otra: cada una agrega un bacheo y suma los que había, y decidió con una suma que la otra estaba por cambiar (`README.md`, «En los casos de cupo…», y la salida de `cupo-rr` en `SALIDA.md`, «Salida completa»).
+- **Dónde falla B:** con SERIALIZABLE, el `INSERT` de B (su `SaveChangesAsync`) pasó, y la base lo rechazó en el `COMMIT`, con el detalle «Canceled on identification as a pivot, during commit attempt» y la sugerencia «The transaction might succeed if retried» (`SALIDA.md`, «Lo que se lee en la salida»).
+- **El tipo de la excepción:** el 40001 llegó como `PostgresException`, la excepción de Npgsql, desde `CommitAsync`, sin envolver en `DbUpdateException` (`SALIDA.md`, «Lo que se lee en la salida»). Un `catch` que espere sólo `DbUpdateException`, como el 23505 de [T-N2.9.3](#t-n2-9-3), que salió de `SaveChangesAsync`, no lo atrapa. Por eso `FalloDeSerializacion`, en `Casos.cs`, recorre la excepción y sus internas: así sirve en los dos lugares. Que el 40001 aparezca alguna vez en `SaveChangesAsync`, envuelto, no se corrió: SIN VERIFICAR.
+- **El reintento es del programa, no de EF:** B empieza de nuevo, con otro contexto, otra transacción y otra lectura (`SALIDA.md`, «Lo que se lee en la salida»). EF no lo hace solo con una transacción abierta a mano: «Manually controlling transactions in this way is incompatible with implicitly invoked retrying execution strategies» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Controlling transactions»). La otra vía es una estrategia de reintento que envuelve la transacción entera: con una transacción abierta a mano, la página de EF pide usar «the execution strategy returned by 'DbContext.Database.CreateExecutionStrategy()' to execute all the operations in the transaction as a retriable unit» ([Microsoft Learn, *Connection Resiliency*](https://learn.microsoft.com/en-us/ef/core/miscellaneous/connection-resiliency), «Execution strategies and transactions»), y Npgsql 10.0.3 cuenta el 40001 entre los errores transitorios (`PostgresException.IsTransient`, caso `SerializationFailure`, [fuente v10.0.3](https://github.com/npgsql/npgsql/blob/v10.0.3/src/Npgsql/PostgresException.cs)). Que esa estrategia reintente el 40001 de `cupo-ser` no se corrió: SIN VERIFICAR.
+- **La segunda corrida** de `cupo-ser`, sobre la misma base, dio lo mismo (`SALIDA.md`, «Salida completa», la corrida con `-- cupo-ser`).
+
+Lo que el ejemplo no corre, y queda SIN VERIFICAR en esta guía: la lectura sucia y la fantasma; dos transacciones REPEATABLE READ que cambian la misma fila, donde la página también anuncia fallos de serialización («Applications using this level must be prepared to retry transactions due to serialization failures», §13.2.2); y la salida que la página nombra para hacer cumplir reglas con REPEATABLE READ, los bloqueos explícitos.
+
+Dónde: EJ-N2.18, `Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/`, `SALIDA.md`, los cinco casos, la tabla «Resultado» y la segunda corrida de `cupo-ser`; SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7, 2026-12-10.
+
+#### 5. Preguntas guía
+
+- En `lectura-rc`, ¿qué consulta de A vio el cambio de B, y por qué la misma consulta en `lectura-rr` no lo vio?
+  *Pista:* las dos citas de la primera pregunta de la [parte 2](#t-n2-9-4), y las salidas de las dos lecturas en la parte 4.
+- En `cupo-rr` cada sesión leyó una sola vez y aun así quedaron 12 m². ¿Qué no evita REPEATABLE READ, y qué nivel lo evita?
+  *Pista:* el «Qué no es» de la segunda pregunta de la [parte 2](#t-n2-9-4) y la tabla 13.1; el primer punto de «Lo que se lee en la salida», en la parte 4.
+- Si el servicio del alta atrapa sólo `DbUpdateException`, ¿atrapa el 40001 de `cupo-ser`? ¿De qué llamada sale, y qué hay que repetir?
+  *Pista:* el tercer y el cuarto punto de «Lo que se lee en la salida», en la [parte 4](#t-n2-9-4), y `CupoAsync` en `Casos.cs`.
+- Si quitás `AsNoTracking()` de las lecturas de A, ¿cambia la corrida? ¿Y si A leyera el `Tramo` entero, con seguimiento, en vez de su estado?
+  *Pista:* el párrafo que sigue al código, en la [parte 4](#t-n2-9-4); la consulta sin seguimiento, en [T-N2.1.5](#t-n2-1-5). La segunda pregunta no está corrida: se responde cambiando la proyección por `SingleAsync(t => t.Codigo == Codigo)` sin `AsNoTracking()` y corriendo `lectura-rc`.
+- Mirando sólo el registro de EF, ¿sabés con qué nivel quedó la transacción en la base? ¿Qué agrega la línea «la base dice»?
+  *Pista:* «Qué demuestra», en la [parte 4](#t-n2-9-4), y `NivelEnLaBaseAsync` en `Casos.cs`.
+- ¿Cuándo no aplica? Cuando el alta no lee nada para decidir lo que escribe, cuando la regla la hace cumplir una restricción de la tabla, que rechaza en cualquier orden, y cuando nadie más escribe esas tablas al mismo tiempo.
+  *Pista:* la fila E1 de la [parte 3](#t-n2-9-4) y el último «Qué no es» de la parte 2.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «Está en una transacción, así que no le afecta lo que hagan los demás» | La transacción da la atomicidad; qué ve de los demás lo dice su nivel, y se nombra |
+| Controlar un cupo leyendo una suma con READ COMMITTED o REPEATABLE READ (`cupo-rc`, `cupo-rr`) | SERIALIZABLE con el reintento ante el 40001 (`cupo-ser`) |
+| Pasar a SERIALIZABLE sin escribir el reintento | Atrapar el 40001 y correr la transacción entera de nuevo: contexto, transacción y lectura nuevos |
+| Probar el nivel con una sola sesión, o leyendo entidades con seguimiento | Dos sesiones, lecturas que no devuelven una entidad ya seguida (una proyección o `AsNoTracking()`) y el nivel leído en la base |
+
+**Antipatrones.** Reintentar sólo el `CommitAsync` que falló, con el mismo contexto y lo que ya se leyó; dar por aplicado el nivel pedido sin preguntárselo a la base; subir todo a SERIALIZABLE por las dudas, cuando seguir las dependencias tiene su costo: «The monitoring of read/write dependencies has a cost, as does the restart of transactions which are terminated with a serialization failure» (§13.2.3).
+
+**Puntos clave.**
+- La atomicidad es lo mío entero o nada; el aislamiento, cuánto veo de lo de otros.
+- READ COMMITTED, el de PostgreSQL por defecto: cada consulta ve lo confirmado hasta que empieza.
+- REPEATABLE READ: una sola foto por transacción, tomada con su primera consulta, pero dos altas pueden romper juntas una regla.
+- SERIALIZABLE lo impide con un 40001 que el programa atrapa y reintenta entero.
+
+#### 7. Anexo
+
+Plantilla comentada de la ficha de nivel, una por caso de uso que lee antes de escribir:
+
+| Campo | Pregunta que lo completa |
+| --- | --- |
+| Caso de uso | ¿Qué lee para decidir, y qué escribe con eso? |
+| Quién más escribe | ¿Qué otra transacción puede cambiar lo que leí mientras la mía está abierta: otra alta, QGIS? |
+| Riesgo | ¿Es una lectura no repetible (vuelvo a leer lo mismo) o una regla que cumplen dos altas por separado y no juntas? |
+| Nivel pedido | ¿Qué `IsolationLevel` pasa a `BeginTransactionAsync`, y con qué motivo? |
+| Comprobación | ¿Qué dice `current_setting('transaction_isolation')` dentro de la transacción? ¿Qué corrida con dos sesiones lo muestra? |
+| Ante el 40001 | ¿Dónde se atrapa (`SaveChangesAsync` o `CommitAsync`), cuántas veces se reintenta y qué se hace al agotar los intentos? |
+
+**Lista de verificación.**
+- [ ] El caso de uso que lee antes de escribir nombra su nivel.
+- [ ] El nivel se leyó en la base, no sólo en el registro de EF.
+- [ ] Con SERIALIZABLE, el reintento corre la transacción entera, con un contexto nuevo.
+- [ ] La corrida con dos sesiones no lee entidades ya seguidas: proyecta o usa `AsNoTracking()`.
+
+**Fuentes.** [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2 (tabla 13.1), §13.2.1, §13.2.2 y §13.2.3; [PostgreSQL 18, *Client Connection Defaults*](https://www.postgresql.org/docs/18/runtime-config-client.html), `default_transaction_isolation`; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Controlling transactions» y «Using System.Transactions»; [Microsoft Learn, `RelationalDatabaseFacadeExtensions.BeginTransactionAsync`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.relationaldatabasefacadeextensions.begintransactionasync?view=efcore-10.0), la sobrecarga con `IsolationLevel`; [Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), «Tracking and custom projections»; [Microsoft Learn, *Connection Resiliency*](https://learn.microsoft.com/en-us/ef/core/miscellaneous/connection-resiliency), «Execution strategies and transactions»; [Npgsql v10.0.3, `PostgresException.cs`](https://github.com/npgsql/npgsql/blob/v10.0.3/src/Npgsql/PostgresException.cs), `IsTransient`; todas consultadas el 2026-12-10; EJ-N2.18, `README.md` y `SALIDA.md`.

@@ -213,8 +213,8 @@
 <text x="64" y="2306.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">(máquina virtual).</text>
 <text x="64" y="2350.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.2</text>
 <text x="64" y="2381.7" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Imagen de PostGIS</text>
-<text x="64" y="2413.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Basada en la imagen oficial de postgres; trae PostGIS. La versión la decide</text>
-<text x="64" y="2443.6" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">la mesa de escritura (SIN VERIFICAR).</text>
+<text x="64" y="2413.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Basada en la imagen oficial de postgres; trae PostGIS. Versión fija:</text>
+<text x="64" y="2443.6" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">postgis/postgis:18-3.7.</text>
 <text x="64" y="2487.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.3</text>
 <text x="64" y="2519" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Volumen y bind mount</text>
 <text x="64" y="2550.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">El volumen sobrevive al contenedor · no es la capa escribible del</text>

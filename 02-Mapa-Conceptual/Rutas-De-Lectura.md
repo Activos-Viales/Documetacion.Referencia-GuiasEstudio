@@ -16,7 +16,7 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 
 ## 1. Cómo se lee este documento
 
-**Las guías.** Son siete, más dos complementos que varias guías usan:
+**Las guías.** Son ocho, más dos complementos que varias guías usan:
 
 | Guía | Título | De qué trata |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 | 5 | SDD (Spec Kit) | Desarrollo guiado por especificaciones (SDD, *spec-driven development*) con un agente de código |
 | 6 | Capa de IA y aplicaciones conversacionales | Un modelo de IA dentro de la aplicación de la guía 1 |
 | 7 | Aplicaciones móviles con UICascaron | La aplicación de captura en campo, que funciona sin señal |
+| 8 | SDD en equipo | El ciclo de la guía 5 llevado a varias personas sobre el mismo repositorio |
 | Complemento | Entorno, contenedores, Git y CI | Git, contenedores, el entorno fijado, el sistema completo con Compose y la integración continua (CI) |
 | Complemento | Mapas y GIS | Mapas, geometría, PostGIS, QGIS y el mapa del panel |
 
@@ -41,6 +42,7 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 | U-N8 | Guía 5 |
 | U-N12 | Guía 6 |
 | U-N13 | Guía 7 |
+| U-N14 | Guía 8 |
 | U-N6 | Complemento de Entorno |
 | U-N9 | Complemento de Mapas |
 
@@ -66,8 +68,8 @@ flowchart TD
 
 | Ruta | Para quién | Recorrido, en orden |
 | --- | --- | --- |
-| RL-1 | Quien empieza | El caso → guías 1, 2 y 3; después, 4 y 5 si va a trabajar con SDD |
-| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | Guías 1, 2, 4 y 5 |
+| RL-1 | Quien empieza | El caso → guías 1, 2 y 3; después, 4 y 5 si va a trabajar con SDD, y 8 si trabaja en equipo con SDD |
+| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | Guías 1, 2, 4 y 5; y 8, si trabaja en equipo con SDD |
 | RL-3 | Quien integra IA en la aplicación | Guías 1, 2, 4 y 6, más [U-N7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3) de la guía 3 antes de [U-N12.2](../Guias/06-Capa-IA/Capa-IA.md#u-n12-2) |
 | RL-4 | El practicante de la PPS | La que fija su Plan de Trabajo, por tramos de horas (§6) |
 | RL-5 | Quien consulta un tema suelto | Por pregunta, desde [`Preguntas-De-Consulta.md`](Preguntas-De-Consulta.md), hasta la sección dueña del tema |
@@ -270,7 +272,7 @@ El caso crece por etapas, de I0 a I7, que el [marco de referencia](../01-Marco-D
 1. **Complemento de Entorno, primera parte, y guía 1,** como en los pasos 2 y 3 de RL-1.
 2. **Complemento de Entorno, segunda parte, y guía 2,** como en los pasos 4 y 5 de RL-1. Acá el complemento de Entorno va entero, de [U-N6.1](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-1) a [U-N6.6](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-6), porque [U-N13.5](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-5) y [U-N13.7](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-7) lo piden.
 3. **Complemento de Mapas:** [U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5) (el mapa en el campo y la proximidad), con lo que pide antes: [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) → [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2), y de [U-N9.4](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4) sólo lo conceptual ([T-N9.4.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-1), [T-N9.4.3](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-3) y [T-N9.4.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-5)). Construir el mapa de [U-N9.4](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4) no hace falta para leer [U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5).
-4. **Guía 7, entera.** Su capítulo de integración, [U-N13.8](#u-n13-8), se apoya en otras guías según cómo trabaje el equipo: con la línea tradicional, en [U-N7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3) y [U-N7.5](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-5) de la guía 3; con SDD, en [U-N8.2](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2) a [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4) de la guía 5. Allí cada una va con un resumen de una o dos líneas y su enlace: la seguís si trabajás de esa manera.
+4. **Guía 7, entera.** Su capítulo de integración, U-N13.8 (A CONSTRUIR), se apoya en otras guías según cómo trabaje el equipo: con la línea tradicional, en [U-N7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3) y [U-N7.5](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-5) de la guía 3; con SDD, en [U-N8.2](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2) a [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4) de la guía 5. Allí cada una va con un resumen de una o dos líneas y su enlace: la seguís si trabajás de esa manera.
 
 En la PPS, la guía 7 es opcional: la captura sin señal queda fuera del compromiso de 60 horas (§6.7).
 

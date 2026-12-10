@@ -1,10 +1,6 @@
 {
  "id": "LG-03",
  "version": "2.2",
- "fuentes": {
-  "trazado": "../../Bitacoras-Redaccion/Guias/03-Desarrollo-Tradicional/Trazado.md",
-  "art": "../../../ARTIFACTs/Tematrio-Descripcion-Contenido-Metologias.md"
- },
  "lienzo": {
   "ancho": 2400,
   "margen": 40,

@@ -3623,7 +3623,7 @@ En C1 hay diferencia, y es una inferencia de esta guía (Inf.). En la línea tra
 
 #### 4. Ejemplos concretos
 
-**EJ-N14.6 (AC).** Demuestra cómo quedan repartidas E1 y E2 con la convención, y cómo se ve el mismo trabajo repartido «de palabra». Precondiciones: haber leído [T-N14.2.2](#t-n14-2-2); para la comprobación, Python 3, sin paquetes (la salida registrada es de Python 3.13.5, en Linux; en Windows no se probó). Resultado esperado: la tabla buena no tiene faltas; la mala tiene nueve. Dónde: `Ejemplos/08-SDD-En-Equipo/EJ-N14.6-Reparto-E1-E2/`, con `README.md`, `reparto.md`, `reparto-malo.md`, `comprobar.py` y `SALIDA.md`. Tiene dos partes:
+**EJ-N14.6 (AC).** Demuestra cómo quedan repartidas E1 y E2 con la convención, y cómo se ve el mismo trabajo repartido «de palabra». Precondiciones: haber leído [T-N14.2.2](#t-n14-2-2); para la comprobación, Python 3, sin paquetes (la salida registrada es de Python 3.13.18, en Linux, `SALIDA.md` §6; en Windows no se probó). Resultado esperado: la tabla buena no tiene faltas; la mala tiene nueve. Dónde: `Ejemplos/08-SDD-En-Equipo/EJ-N14.6-Reparto-E1-E2/`, con `README.md`, `reparto.md`, `reparto-malo.md`, `comprobar.py` y `SALIDA.md`. Tiene dos partes:
 - **(a) La tabla de reparto,** que es la de esta sección. Está escrita y comprobada.
 - **(b) La corrida de la numeración,** que es de [T-N14.5.2](#t-n14-5-2). Corrió el 10/12/2026, y su salida está en el mismo `SALIDA.md`, §5.
 
@@ -3640,7 +3640,7 @@ Estado: las dos specs repartidas. El PR de E1 está abierto; E2 espera a #12 y t
 
 | Spec | Carpeta | Dueño | Issue padre | Rama | PR | Revisa | Espera a |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Alta y consulta de un tramo con su superficie (E1) | `specs/001-alta-tramo` | Ana | #12 | `001-alta-tramo` | #24 | Bruno | — |
+| Alta y consulta de un tramo con su superficie (E1) | `specs/001-alta-tramo` | Ana | #12 | `001-alta-tramo` | #24 | Bruno y Carla | — |
 | Alta de un bacheo sobre un tramo que ya existe (E2) | `specs/002-alta-bacheo` | Bruno | #15 | `002-alta-bacheo` | — | Ana | #12 |
 
 ## Los issues de tarea
@@ -3657,6 +3657,7 @@ Sólo las tareas que el dueño le da a otra persona. Las demás siguen en el `ta
 - **Una fila, una spec.** Ana lleva la del alta de tramo y Bruno la del bacheo. Cada una tiene su issue y su rama, y la de E1 ya tiene su PR; ninguna de esas cosas se repite en la otra fila.
 - **La rama se llama como la carpeta.** `001-alta-tramo` en los dos lugares.
 - **Cada uno revisa al otro.** GitHub no deja que el autor apruebe su propio PR: «Pull request authors cannot approve their own pull requests». Con dos personas, la revisión cruzada es la única que hay ([T-N14.6.3](#t-n14-6-3)). Eso no quiere decir que GitHub impida fusionar sin revisión: que la exija depende de las reglas de la rama y del plan que tenga la cuenta ([T-N14.6.4](#t-n14-6-4)). Donde no la exige, que nadie fusione lo suyo sin que el otro lo revise es convención de la guía.
+- **E1 lleva dos personas que revisan.** El alta de tramo toca el esquema de tramos, y con la regla del Plan de Trabajo de la PPS un cambio así lo revisan dos personas, una de ellas el referente del tema ([T-N14.6.3](#t-n14-6-3)). Por eso su fila dice «Bruno y Carla». La comprobación mira cada nombre: «OK     specs/001-alta-tramo: revisan Bruno y Carla, que no son quien la lleva» (`SALIDA.md` §6).
 - **E2 espera a E1.** El bacheo se cuelga de un tramo que ya existe. Mientras espera, Bruno puede abrir su spec, aclararla y planificar, que no piden el código de Ana; implementar sí pide la tabla de tramos que deja E1 (Inf., sobre el caso de estudio). En GitHub, esa espera es la dependencia «bloqueado por» de [T-N14.2.2](#t-n14-2-2).
 - **Los números `001` y `002` no salen solos.** Si Bruno abre su spec antes de que la de Ana esté fusionada, y ninguno subió su rama, recibe también el `001`: es lo que dio la parte (b) de EJ-N14.6, con la numeración secuencial ([T-N14.5.2](#t-n14-5-2)). En el caso, la carpeta y la rama de cada spec se fijan en esta tabla, al repartir.
 - **La columna «PR» se llena al final.** Mientras la spec está en curso, lleva una raya, como la de E2. La comprobación lo avisa: «AVISO  specs/002-alta-bacheo: todavía no tiene PR» (`SALIDA.md`).
@@ -4789,7 +4790,7 @@ El artefacto que deja esta sección es una revisión enviada, con su decisión. 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
 | --- | --- | --- |
 | E7 | Cada trabajo repartido tiene una segunda mirada antes de entrar, y el equipo sabe quién se la da | C1: abajo |
-| E1 | Bruno revisa el PR `#24`. Toca el esquema de tramos: con la regla del Plan, lleva una segunda persona | — |
+| E1 | Bruno y Carla revisan el PR `#24`. Toca el esquema de tramos: con la regla del Plan, lleva una segunda persona, Carla, que figura en la fila de E1 de la tabla de reparto ([T-N14.5.1](#t-n14-5-1)) | — |
 | E2 | Ana revisa el PR `#25`. Es el ejemplo de la parte 4 | — |
 | E3 a E6 · No aplica | La guía 8 trabaja E7, con E1 y E2 como las dos funcionalidades que se reparten | — |
 

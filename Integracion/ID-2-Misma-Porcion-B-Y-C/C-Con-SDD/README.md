@@ -25,9 +25,9 @@ Los datos (zonas, rutas, códigos, progresivas) son ILUSTRATIVO: inventados, el 
 
 ## Las siglas
 
-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo que ya existe.
-- **HC-1 a HC-9** son las historias del caso (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->.
-- **SDD** es el desarrollo guiado por especificaciones, la línea C del marco (sección 7). **Spec Kit** es la herramienta de GitHub que lo implementa en la guía 5; sus pasos se nombran SK-0 a SK-9 <!-- etapa 6: enlace a T-N8.1.3 -->.
+- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo que ya existe.
+- **HC-1 a HC-9** son las historias del caso (caso de estudio, sección 3).
+- **SDD** es el desarrollo guiado por especificaciones, la línea C del marco (sección 7). **Spec Kit** es la herramienta de GitHub que lo implementa en la guía 5; sus pasos se nombran SK-0 a SK-9.
 - **Spec** es la carpeta `specs/NNN-…/` de una funcionalidad: `spec.md` (qué), `plan.md` (cómo), `tasks.md` (las tareas) y sus anexos.
 - **Converge** (SK-9) compara el código con la spec, el plan y las tareas; si encuentra una diferencia, agrega una tarea. «Converged» quiere decir que no agregó ninguna.
 

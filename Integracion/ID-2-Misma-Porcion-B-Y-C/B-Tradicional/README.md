@@ -22,8 +22,8 @@ Los datos de todas las piezas (zonas, rutas, códigos, progresivas) son ILUSTRAT
 
 ## Las siglas
 
-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: «Alta de un tramo con superficie y consulta de sólo lectura». E2: «Alta de un activo (bacheo) con valores de catálogo», que usa el tramo que dejó E1.
-- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->. Un criterio se nombra por su historia y su orden: HC-2.1 es el primero de HC-2.
+- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: «Alta de un tramo con superficie y consulta de sólo lectura». E2: «Alta de un activo (bacheo) con valores de catálogo», que usa el tramo que dejó E1.
+- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3). Un criterio se nombra por su historia y su orden: HC-2.1 es el primero de HC-2.
 - **ÉP-1** es una épica del caso, «Red vial e inventario». Una épica es un objetivo del producto que no cabe en un período y se parte en historias: ÉP-1 agrupa HC-1 a HC-6 ([EJ-N7.6](../../../Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/)).
 - **Líneas A, B y C** (marco, sección 7): A es la arquitectura Clean de la guía 1; B, el desarrollo tradicional con Scrum de la guía 3; C, el desarrollo guiado por especificaciones de la guía 5. B y C construyen la misma arquitectura: difieren en el camino de la historia al código.
 - **ID-1** es la integración del caso: una sola aplicación que crece por incrementos (I1, I2…), con una etiqueta de git por incremento. Está en [`../../ID-1-Compromiso-Desde-Cero/`](../../ID-1-Compromiso-Desde-Cero/).

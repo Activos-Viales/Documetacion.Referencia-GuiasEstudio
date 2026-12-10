@@ -22,10 +22,10 @@ Los datos de todas las piezas (zonas, rutas, códigos, progresivas) son ILUSTRAT
 
 ## Las siglas
 
-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo.
-- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->.
+- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo.
+- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3).
 - **Líneas B y C** (marco, sección 7): B es el desarrollo tradicional con Scrum de la guía 3; C, el desarrollo guiado por especificaciones con Spec Kit de la guía 5. Las dos construyen la misma arquitectura de la guía 1.
-- **Spec Kit** es la herramienta de GitHub que usa la guía 5, fijada en la versión 1.4.9. Sus pasos se nombran SK-0 a SK-9: SK-2 es `/speckit-specify`, SK-3 `/speckit-clarify`, SK-8 `/speckit-implement` y SK-9 `/speckit-converge` <!-- etapa 6: enlace a T-N8.1.3 -->.
+- **Spec Kit** es la herramienta de GitHub que usa la guía 5, fijada en la versión 1.4.9. Sus pasos se nombran SK-0 a SK-9: SK-2 es `/speckit-specify`, SK-3 `/speckit-clarify`, SK-8 `/speckit-implement` y SK-9 `/speckit-converge`.
 - **Converge** compara el código con la spec, el plan y las tareas, y agrega tareas si encuentra diferencias. «Converged» quiere decir que no agregó ninguna.
 - **Mutante:** una copia del código con un cambio chico hecho a propósito, para ver qué pruebas fallan con él (EJ-N8.9, sección 10).
 - **∥** en las tablas: dos pasos que corrieron a la vez; «85 ∥ 337» son sus duraciones.
@@ -45,7 +45,7 @@ Los datos de todas las piezas (zonas, rutas, códigos, progresivas) son ILUSTRAT
 | **Punto de partida** | Las historias del caso con sus criterios: HC-2 con seis y HC-3 con tres ([EJ-N7.7](../../Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/)) | Una frase de la funcionalidad, escrita antes de la sesión ([EJ-N8.6](../../Ejemplos/05-SDD/EJ-N8.6-Spec-E1/)) |
 | **Artefactos del método** | El descenso del problema al compromiso (EJ-N7.6); las historias (EJ-N7.7); el ítem en la lista (EJ-N7.8); las tareas por capa, sólo de HC-2: cinco por capa y tres de cierre (EJ-N7.9); la matriz criterio → caso y el informe de aceptación (EJ-N5.9); la integración por rama corta (EJ-N6.3) | La constitución, nueve principios (EJ-N8.5); `spec.md`, que nace en EJ-N8.6 y queda con tres historias y 28 criterios; dos vueltas de clarify, integradas en la spec (EJ-N8.7 y EJ-N8.8, sección 1); `plan.md`, `research.md`, `data-model.md`, el contrato y `quickstart.md`; el checklist; `tasks.md`; dos informes de analyze (EJ-N8.8); la matriz criterio → prueba con mutantes (EJ-N8.9) |
 | **Tareas** | Ocho, escritas a mano, para HC-2. HC-3 no tiene tareas escritas | 91 en `tasks.md`, del agente: 80 de tasks, T081 de converge y las del cambio de E2. 88 marcadas; T066, T080 y T091 sin marcar: piden levantar contenedores |
-| **Lo que falta del método** | El pull request revisado: la `SALIDA.md` de EJ-N6.3 dice que «se captura con la publicación del repo de guías» | La revisión firmada que enseña la guía 5 <!-- etapa 6: enlace a T-N8.4.3 -->: `grep -i firmad` en `C-Con-SDD/` y en EJ-N8.9 sólo trae «token firmado» y textos de plantillas. En lo buscado no aparece como archivo |
+| **Lo que falta del método** | El pull request revisado: la `SALIDA.md` de EJ-N6.3 dice que «se captura con la publicación del repo de guías» | La revisión firmada que enseña la guía 5: `grep -i firmad` en `C-Con-SDD/` y en EJ-N8.9 sólo trae «token firmado» y textos de plantillas. En lo buscado no aparece como archivo |
 | **Pruebas en verde** | 138 en la solución, 53 contra PostGIS y 34 de 34 en `pruebas/probar.sh` con el sistema levantado (`SALIDA-I2.md` de ID-1, en la etiqueta) | 118 de 118 contra PostGIS (EJ-N8.9, sección 9). En `id2c-i2` no se volvieron a correr: `SALIDA-I2.md` de C lo dice |
 | **Criterios con prueba** | La matriz de EJ-N5.9, por caso escrito a mano | 28 de 28 por nombre de método (`CA_x_y_…`); con un mutante por criterio, 21 se vieron en rojo y 7 no tienen mutante (EJ-N8.9, sección 10) |
 | **Tiempo declarado** | **No se midió para comparar.** Lo que quedó registrado: el código de E1 (EJ-N4.20) entró al repositorio el 9/12 a las 09:11, y las historias y las tareas (EJ-N7.7 y EJ-N7.9) a las 15:23 (`git log --diff-filter=A`); la integración en ID-1 corrió de 16:03 a 16:05 y de 16:16 a 16:22 (`SALIDA-I2.md`, «Fecha»), y la etiqueta es de las 16:33 | **3.651 s de reloj** (60 min 51 s) en doce sesiones del agente, de specify al segundo converge, contando el checklist y las tareas, que corrieron a la vez, una sola vez. Aparte: 114 s para iniciar Spec Kit y escribir la constitución, y 622 s para el cambio de E2. El detalle, [abajo](#los-tiempos-de-c-paso-por-paso) |
@@ -93,7 +93,7 @@ Una comparación de métodos cambia un solo eje, el proceso, y declara los demá
 
 ## Tabla 2 · C a mano frente a C con Spec Kit
 
-En la guía 4 se escriben a mano una skill, un agente y el archivo de memoria del proyecto <!-- etapa 6: enlaces a T-N11.2.1, T-N11.3.1 y T-N11.3.2 -->. Spec Kit trae esas mismas ideas empaquetadas, una por paso del ciclo. La tabla dice dónde queda cada pieza en `C-Con-SDD/`. Es una correspondencia, no una aplicación: nadie construyó C a mano para compararla.
+En la guía 4 se escriben a mano una skill, un agente y el archivo de memoria del proyecto. Spec Kit trae esas mismas ideas empaquetadas, una por paso del ciclo. La tabla dice dónde queda cada pieza en `C-Con-SDD/`. Es una correspondencia, no una aplicación: nadie construyó C a mano para compararla.
 
 | Pieza (guía 4) | A mano, en la guía 4 | En C, con Spec Kit 1.4.9 |
 | --- | --- | --- |

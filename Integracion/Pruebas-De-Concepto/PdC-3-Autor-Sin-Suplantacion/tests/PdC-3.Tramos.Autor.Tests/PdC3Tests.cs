@@ -21,7 +21,7 @@ public class ElModeloMalo : AutorDelCompromisoTests
 }
 
 /// <summary>
-/// La prueba débil, la que según NI §6 pasaría un modelo malo: «el autor no está vacío». Corre contra el modelo malo y
+/// La prueba débil, la que pasaría un modelo malo: «el autor no está vacío». Corre contra el modelo malo y
 /// pasa, aunque el tramo quedó a nombre de otra persona. Está aquí para que se vea por qué no alcanza.
 /// </summary>
 [Category("Base")]

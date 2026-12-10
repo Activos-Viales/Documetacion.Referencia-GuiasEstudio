@@ -21,7 +21,7 @@ En los casos de cupo, ninguna sesión escribe la fila que lee la otra, así que 
 - `Casos.cs`: la siembra, los dos casos de lectura y los de cupo, y el reintento de B ante el 40001.
 - `Program.cs`: la versión de la base, su nivel por defecto y la lista de casos.
 
-**Una trampa de EF Core.** Las lecturas de A van con `AsNoTracking()`. Con seguimiento, la segunda consulta le devolvería el mismo objeto que el contexto ya sigue, con los valores de la primera lectura, y no mostraría lo que hace la base.
+**Una trampa de EF Core.** Las lecturas de A van con `AsNoTracking()`, pero aquí no cambia nada: son proyecciones a `string` (`.Select(t => t.Estado)`), y una proyección sin entidades no se sigue. La trampa está en leer el `Tramo` entero con seguimiento: la segunda consulta le devolvería el mismo objeto que el contexto ya sigue, con los valores de la primera lectura, y no mostraría lo que hace la base. Ni la lectura sin `AsNoTracking()` ni la del `Tramo` entero se corrieron: SIN VERIFICAR.
 
 **Datos.** Un tramo `RN99990020` en estado «Regular», con un bacheo de 4 m². Son ILUSTRATIVOS. Antes de cada caso se vacían las dos tablas y se vuelven a sembrar.
 

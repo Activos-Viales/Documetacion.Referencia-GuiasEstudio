@@ -2,9 +2,6 @@
  "id": "LG-01",
  "version": "2.1",
  "forma": "pizarra",
- "fuentes": {
-  "molde": "../LC-00-Conjunto/insumos/mapa-simple-referencia.png"
- },
  "lienzo": {
   "ancho": 2400,
   "margen": 40,
@@ -1516,6 +1513,11 @@
        "T-N2.9.3",
        "Tres lugares para la atomicidad",
        "El contexto, el servicio o la base · no es una recomendación: la guía enseña EF Core."
+      ],
+      [
+       "T-N2.9.4",
+       "Niveles de aislamiento",
+       "Qué ve una transacción de lo que otra escribe y confirma mientras ella sigue abierta · no es la atomicidad."
       ]
      ]
     }

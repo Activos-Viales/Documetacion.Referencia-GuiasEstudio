@@ -327,9 +327,9 @@ class Pizarra:
         return h, r
 
     def b_recuadro(self, b, bid, x, y, w, padre, dibujar, alto_forzado):
-        """Recuadro: una caja con su rótulo arriba que contiene
-        bloques encadenados con flecha. El gateway va dentro de «Tu máquina»,
-        como en el boceto del concepto."""
+        """Recuadro (2.1.3): una caja con su rótulo arriba que contiene bloques
+        encadenados con flecha: el gateway va dentro de «Tu máquina», como en el
+        boceto del concepto."""
         pad, sep = 14, 44
         caja = b.get('caja', 'anillo')
         wi = w - 2 * pad

@@ -3,8 +3,7 @@
   "id": "LG-06",
   "version": "2.2",
   "forma": "pizarra",
-  "fecha": "2026-12-08",
-  "fuente_de_contenido": "ART 2.1.1 (N12 sin cambios respecto de la 2.1), §5.6.1 (N12); CDF §3.1 y §7.1-§7.2 (anillos y ciclo de la frontera)"
+  "fecha": "2026-12-08"
  },
  "lienzo": {
   "ancho": 2400,
@@ -619,7 +618,7 @@
       "«Como inspector quiero preguntar desde cualquier pantalla del panel por el estado del tramo.»",
       "Un criterio de aceptación por cada estado de la tabla."
      ],
-     "marca": "ILUSTRATIVO · la historia de ART §5.6.1, con la metodología B"
+     "marca": "ILUSTRATIVO · la historia del temario (N12), con la metodología B"
     },
     {
      "tipo": "nota",

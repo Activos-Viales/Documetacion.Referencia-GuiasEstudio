@@ -154,7 +154,7 @@
       {
        "id": "T-N6.2.2",
        "titulo": "Imagen de PostGIS",
-       "es": "Basada en la imagen oficial de postgres; trae PostGIS. La versión la decide la mesa de escritura (SIN VERIFICAR)."
+       "es": "Basada en la imagen oficial de postgres; trae PostGIS. Versión fija: postgis/postgis:18-3.7."
       },
       {
        "id": "T-N6.2.3",

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="5341" viewBox="0 0 2400 5341">
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="5417" viewBox="0 0 2400 5417">
 <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111111"/></marker></defs>
-<rect x="0" y="0" width="2400" height="5341" fill="#FFFFFF"/>
+<rect x="0" y="0" width="2400" height="5417" fill="#FFFFFF"/>
 <rect x="40" y="449.2" width="1180" height="81.2" rx="3" fill="#EBEBEB" id="C-SK"/>
 <rect x="40" y="540.4" width="1180" height="109.8" rx="3" fill="#EBEBEB" id="C-GH"/>
 <rect x="40" y="660.2" width="1180" height="109.8" rx="3" fill="#EBEBEB" stroke="#111111" stroke-width="2" id="C-EQ"/>
@@ -53,15 +53,15 @@
 <rect x="42" y="4698.7" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
 <rect x="920" y="4427.7" width="480" height="258.8" rx="3" fill="#EBEBEB" id="A-FUSION"/>
 <rect x="1502" y="4460.3" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
-<rect x="1500" y="4592.7" width="860" height="95.2" rx="4" fill="#F2F2F2" id="N-PLAN"/>
-<rect x="1735.2" y="4703.9" width="139.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="4863.7" width="1180" height="129.1" rx="4" fill="#F2F2F2" id="Z-CONVENCION"/>
-<rect x="194.2" y="5008.8" width="542.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="746.6" y="5008.8" width="469.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="5055.4" width="500.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="550.8" y="5055.4" width="242.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="1280" y="4863.7" width="1080" height="218.9" rx="4" fill="#F2F2F2" id="Z-NO-SE-SABE"/>
-<rect x="1600" y="5158" width="760" height="59.2" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="2" id="ROTULO"/>
+<rect x="1500" y="4592.7" width="860" height="183" rx="4" fill="#F2F2F2" id="N-PLAN"/>
+<rect x="1735.2" y="4791.7" width="139.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="4940.1" width="1180" height="129.1" rx="4" fill="#F2F2F2" id="Z-CONVENCION"/>
+<rect x="194.2" y="5085.2" width="542.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="746.6" y="5085.2" width="469.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="5131.8" width="500.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="550.8" y="5131.8" width="242.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1280" y="4940.1" width="1080" height="218.9" rx="4" fill="#F2F2F2" id="Z-NO-SE-SABE"/>
+<rect x="1600" y="5234.4" width="760" height="59.2" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="2" id="ROTULO"/>
 <polyline points="40,377.4 2360,377.4" fill="none" stroke="#111111" stroke-width="1.5"/>
 <polyline points="1280,547 2360,547" fill="none" stroke="#AFAFAF" stroke-width="1"/>
 <polyline points="1280,612.2 2360,612.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
@@ -103,8 +103,8 @@
 <polyline points="1160,3849.6 1160,4060.1" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
 <polyline points="1160,4263.7 1160,4425.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
 <polyline points="1402,3717.2 1428,3717.2 1428,2889.4 1402,2889.4" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
-<polyline points="40,4791.9 2360,4791.9" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="40,5134 2360,5134" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,4868.3 2360,4868.3" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,5210.4 2360,5210.4" fill="none" stroke="#111111" stroke-width="1.5"/>
 <text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 8 · C en equipo: el recorrido de un requerimiento</text>
 <text x="40" y="145.8" font-family="DejaVu Sans" font-size="30" fill="#111111">Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias</text>
 <text x="40" y="184.8" font-family="DejaVu Sans" font-size="30" fill="#111111">personas, cada una con su agente, sobre el mismo repositorio.</text>
@@ -379,27 +379,30 @@
 <text x="1520" y="4570.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
 <text x="1518" y="4634.7" font-family="DejaVu Sans" font-size="22" fill="#111111">En un repositorio privado, CODEOWNERS y el ruleset piden un plan</text>
 <text x="1518" y="4663.3" font-family="DejaVu Sans" font-size="22" fill="#111111">pago de GitHub.</text>
-<text x="1500" y="4730.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La CI en cada PR:</text>
-<text x="1747.2" y="4730.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno</text>
-<text x="40" y="4841.9" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Lo que es de esta guía, y lo que no se sabe</text>
-<text x="58" y="4904.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">★ Convención de esta guía · T-N14.5.1</text>
-<text x="58" y="4939.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Una spec = un issue padre, una rama, un PR y un dueño con su agente. No la prescriben Spec Kit ni</text>
-<text x="58" y="4968.2" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub. No está probada con un equipo.</text>
-<text x="40" y="5035.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee con:</text>
-<text x="206.2" y="5035.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 5 y LG-05E: el ciclo, en los pasos 4 y 5</text>
-<text x="758.6" y="5035.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno: la rama, el PR básico y la CI</text>
-<text x="52" y="5082.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3: la historia, el backlog y el Sprint</text>
-<text x="562.8" y="5082.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: el agente</text>
-<text x="1298" y="4904.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que no se sabe · T-N14.7.2 y T-N14.1.3</text>
-<text x="1298" y="4939.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Un estudio controlado de equipos: en lo buscado no aparece.</text>
-<text x="1298" y="4970.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el</text>
-<text x="1298" y="4998.8" font-family="DejaVu Sans" font-size="22" fill="#111111">proyecto Spec Kit, los mantenedores.</text>
-<text x="1298" y="5029.4" font-family="DejaVu Sans" font-size="22" fill="#111111">SDD dentro de Scrum: una lectura de esta guía, sin probar; se leyó un solo analista, y en</text>
-<text x="1298" y="5058" font-family="DejaVu Sans" font-size="22" fill="#111111">parte.</text>
-<text x="40" y="5180" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó</text>
-<text x="40" y="5208.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs</text>
-<text x="40" y="5237.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">(issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su</text>
-<text x="40" y="5265.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una</text>
-<text x="40" y="5294.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.</text>
-<text x="1618" y="5196" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.0 · pizarra · borrador · 2026-12-09</text>
+<text x="1518" y="4693.9" font-family="DejaVu Sans" font-size="22" fill="#111111">El ruleset de esta guía apunta sólo a la rama por defecto: los PR contra</text>
+<text x="1518" y="4722.5" font-family="DejaVu Sans" font-size="22" fill="#111111">la rama de la spec entran sin regla, también con plan pago, y se revisan</text>
+<text x="1518" y="4751.1" font-family="DejaVu Sans" font-size="22" fill="#111111">por acuerdo del equipo (Inf.).</text>
+<text x="1500" y="4818.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La CI en cada PR:</text>
+<text x="1747.2" y="4818.7" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno</text>
+<text x="40" y="4918.3" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Lo que es de esta guía, y lo que no se sabe</text>
+<text x="58" y="4981.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">★ Convención de esta guía · T-N14.5.1</text>
+<text x="58" y="5016" font-family="DejaVu Sans" font-size="22" fill="#111111">Una spec = un issue padre, una rama, un PR y un dueño con su agente. No la prescriben Spec Kit ni</text>
+<text x="58" y="5044.6" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub. No está probada con un equipo.</text>
+<text x="40" y="5112.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee con:</text>
+<text x="206.2" y="5112.2" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 5 y LG-05E: el ciclo, en los pasos 4 y 5</text>
+<text x="758.6" y="5112.2" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno: la rama, el PR básico y la CI</text>
+<text x="52" y="5158.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3: la historia, el backlog y el Sprint</text>
+<text x="562.8" y="5158.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: el agente</text>
+<text x="1298" y="4981.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que no se sabe · T-N14.7.2 y T-N14.1.3</text>
+<text x="1298" y="5016" font-family="DejaVu Sans" font-size="22" fill="#111111">Un estudio controlado de equipos: en lo buscado no aparece.</text>
+<text x="1298" y="5046.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el</text>
+<text x="1298" y="5075.2" font-family="DejaVu Sans" font-size="22" fill="#111111">proyecto Spec Kit, los mantenedores.</text>
+<text x="1298" y="5105.8" font-family="DejaVu Sans" font-size="22" fill="#111111">SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo</text>
+<text x="1298" y="5134.4" font-family="DejaVu Sans" font-size="22" fill="#111111">analista.</text>
+<text x="40" y="5256.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó</text>
+<text x="40" y="5285" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs</text>
+<text x="40" y="5313.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">(issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su</text>
+<text x="40" y="5342.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una</text>
+<text x="40" y="5370.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.</text>
+<text x="1618" y="5272.4" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.0 · pizarra · borrador · 2026-12-09</text>
 </svg>

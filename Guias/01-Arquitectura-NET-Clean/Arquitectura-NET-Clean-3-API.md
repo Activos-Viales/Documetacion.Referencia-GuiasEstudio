@@ -11,7 +11,7 @@ last_review: 2026-12-10
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
-traces: [U-N3.1, U-N3.2, U-N3.3, U-N3.4, U-N3.5, U-N3.6, U-N3.7, T-N3.1.1, T-N3.1.2, T-N3.1.3, T-N3.1.4, T-N3.1.5, T-N3.2.1, T-N3.2.2, T-N3.2.3, T-N3.2.4, T-N3.3.1, T-N3.3.2, T-N3.3.3, T-N3.4.1, T-N3.4.2, T-N3.4.3, T-N3.4.4, T-N3.4.5, T-N3.5.1, T-N3.5.2, T-N3.5.3, T-N3.6.1, T-N3.6.2, EJ-N3.3, EJ-N3.2, EJ-N3.1, EJ-N1.20, EJ-N3.16, EJ-N3.6, EJ-N3.5, EJ-N3.4, EJ-N3.9, EJ-N3.8, EJ-N3.7, EJ-N3.11, EJ-N1.22, EJ-N3.10, EJ-N3.12, EJ-N4.12, EJ-N3.14, EJ-N3.13, EJ-N3.15, EJ-N2.11]
+traces: [U-N3.1, U-N3.2, U-N3.3, U-N3.4, U-N3.5, U-N3.6, U-N3.7, T-N3.1.1, T-N3.1.2, T-N3.1.3, T-N3.1.4, T-N3.1.5, T-N3.2.1, T-N3.2.2, T-N3.2.3, T-N3.2.4, T-N3.3.1, T-N3.3.2, T-N3.3.3, T-N3.4.1, T-N3.4.2, T-N3.4.3, T-N3.4.4, T-N3.4.5, T-N3.5.1, T-N3.5.2, T-N3.5.3, T-N3.6.1, T-N3.6.2, EJ-N3.3, EJ-N3.2, EJ-N1.20, EJ-N3.16, EJ-N3.6, EJ-N3.5, EJ-N3.9, EJ-N3.8, EJ-N3.11, EJ-N1.22, EJ-N3.12, EJ-N4.12, EJ-N3.14, EJ-N3.15, EJ-N2.11]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1
 nucleos: [N3]
@@ -206,7 +206,7 @@ Plantilla comentada de una fila de la tabla de operaciones de un recurso, la que
 <a id="t-n3-1-2"></a>
 ### T-N3.1.2 Endpoint con controladores
 
-Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.3 (AC, construido); EJ-N3.2 (E\*: código existente, salida capturada); EJ-N3.1 (Ext pendiente: todavía no está publicado en su fuente; ver la parte 4); EJ-N1.20 (AC, construido; de [U-N1.10](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10): ver la parte 4)
+Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.3 (AC, construido); EJ-N3.2 (E\*: código existente, salida capturada); EJ-N1.20 (AC, construido; de [U-N1.10](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10): ver la parte 4)
 
 #### 1. Resumen ejecutivo
 
@@ -493,8 +493,6 @@ El 201 no trae cuerpo: lo que se creó se lee en la dirección de `Location`. El
 
 **EJ-N3.2 (E\*: código existente, salida capturada).** Demuestra una API con controladores, existente y pública, que publica el ABM completo de localidades (alta, consulta, modificación y baja) y no tiene autenticación: es el contraste de la API del tramo, que la guía protege después ([U-N3.3](#u-n3-3)). Precondiciones: Docker y conexión para el restore; el código del repositorio público `hdcm-dev/Lab-E2E.WebBlazor`, carpeta `src/MovilidadUrbana.ApiWeb/`, con sus propias versiones de paquetes (EF Core Sqlite 10.0.11, `Microsoft.AspNetCore.OpenApi` 10.0.11 y `Scalar.AspNetCore` 2.17.3). Resultado esperado: 200, 201 con `Location`, 400, 404, 200 en `PUT`, 204 en `DELETE` y 404 al borrar otra vez; ninguna coincidencia de `Authentication`, `Authorization` ni `Authorize` en `Program.cs` ni en los controladores. Dónde: el código, `src/MovilidadUrbana.ApiWeb/` en la revisión `1f02f40` del repositorio de origen (`LocalidadesController.cs:L11-L77`; `Program.cs:L22` y `L45`, `AddControllers()` y `MapControllers()`); la salida, `Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad/SALIDA.md`, revisión `264647b` del repo de guías (SDK 10.0.403, 2026-12-09; la carpeta no copia el código: lo monta en sólo lectura). Qué mirar al leerlo: `LocalidadesController` recibe `LocalidadRequest`, llama a un servicio y responde con `LocalidadDto`; las reglas están en el servicio y en el dominio, no en el controlador. Para leer, no para copiar: en la modificación el controlador consulta él mismo el repositorio para saber si la localidad existe (`L60`), una decisión que en el tramo es del caso de uso. Y la regla de negocio rota (la localidad repetida) responde 400, no 422: es la diferencia que discute [T-N3.1.3](#t-n3-1-3).
 
-**EJ-N3.1 (Ext pendiente; ruta y revisión: A CONSTRUIR, al publicarse).** Un controlador con el ABM de productos y sus capturas con `curl`, todavía sin publicar en el repositorio público del laboratorio: el lector no lo puede abrir, y queda SIN VERIFICAR hasta que se publique. Este tema no depende de él: la forma del ABM la muestra EJ-N3.2, y la respuesta 403, [U-N3.4](#u-n3-4).
-
 **EJ-N1.20 (AC, construido; de [U-N1.10](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10)).** Demuestra qué hace cada línea del `Program.cs` de la API del tramo, en qué mitad va ([T-N1.10.2](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-2)) y si su lugar importa; y que nada de eso es una opinión: cada línea que el comentario discute se borró o se movió, y se corrió. Se lee al cerrar el capítulo, después de [T-N3.1.5](#t-n3-1-5), porque es la carpeta completa de EJ-N3.16, el último paso de la cadena del tramo, todavía sin identidad ([U-N3.3](#u-n3-3)): su `Program.cs` ya registra la consulta por Id. Lo único nuevo son los comentarios. Sin ellos, el archivo es el de EJ-N3.16 línea por línea, y por eso lo que se aprende acá vale para EJ-N3.16. Precondiciones: las de EJ-N3.3. Resultado esperado: compila con 0 avisos y 0 errores; los mismos números que EJ-N3.16, 74 pruebas en verde sin base y 112 con base; y cada cambio provocado da lo que dice su comentario. Dónde: `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/` y su `SALIDA.md` (SDK 10.0.403 y `postgis/postgis:18-3.7`, 2026-12-09).
 
 Antes de leer los comentarios, escribí vos el `Program.cs` que pide [U-N1.10](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10): partí del de EJ-N3.3 que está más arriba, sumale la línea de la consulta por Id de [T-N3.1.5](#t-n3-1-5) y anotá al lado de cada línea en qué mitad va y qué pasa si se borra o se mueve. Lo comprobás sin adivinar: el código, con el `diff` de más abajo, poniendo tu archivo en lugar del segundo (sin salida, si es igual); tus respuestas, con la tabla de lo que se provocó. Después compará con el archivo comentado, que está entero en `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/src/EJ-N1.20.Tramos.WebAPI/Program.cs`, en el repositorio de guías. Es el `Program.cs` de EJ-N3.16 con un comentario por línea, en tres partes: los `using`, con lo que trae cada capa; los registros en `builder.Services`, todos antes de `builder.Build()`; y la tubería de `app`, en su orden. Qué hace cada línea, y por qué en esa mitad, es de [T-N1.10.2](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-2).
@@ -663,7 +661,7 @@ public async Task<IActionResult> Alta(       // ¿Con qué nombre del negocio se
 - [ ] El alta responde 201 con `Location`, y una prueba lo afirma.
 - [ ] Hay una prueba por código de respuesta, con el pedido y la respuesta impresos.
 
-**Fuentes.** Microsoft Learn, *Create web APIs with ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. Spring, *Annotated Controllers*, Spring Framework 7.1.0, https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. Lab-E2E.WebBlazor (público), revisión `1f02f40`, `src/MovilidadUrbana.ApiWeb/`, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/1f02f40/src/MovilidadUrbana.ApiWeb, consultada el 2026-12-09. Microsoft Learn, *Dependency injection into controllers in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), «Controllers as services», https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Routing in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`, revisión `264647b`; EJ-N3.2, `Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad/SALIDA.md`, revisión `b2428a1`; EJ-N1.20, `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md`.
+**Fuentes.** Microsoft Learn, *Create web APIs with ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. Spring, *Annotated Controllers*, Spring Framework 7.1.0, https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. Lab-E2E.WebBlazor (público), revisión `1f02f40`, `src/MovilidadUrbana.ApiWeb/`, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/1f02f40/src/MovilidadUrbana.ApiWeb, consultada el 2026-12-09. Microsoft Learn, *Dependency injection into controllers in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), «Controllers as services», https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Routing in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`, revisión `b2428a1`; EJ-N3.2, `Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad/SALIDA.md`, revisión `264647b`; EJ-N1.20, `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md`.
 
 <a id="t-n3-1-3"></a>
 ### T-N3.1.3 Validación, códigos y ProblemDetails
@@ -1417,14 +1415,14 @@ Marca PPS: esencial · [T-N3.2.4](#t-n3-2-4), sin fuente en el Plan
 - **Qué suma a EJ-N3.16:** el contrato escrito primero (`contrato/tramos-v1.openapi.json`); `AddOpenApi` y `MapOpenApi`; Scalar; dos transformers que declaran el esquema Bearer y, en cada operación, el requisito y el 401; la autenticación con token y la política de respaldo; los códigos de cada acción en el controlador; y las pruebas del contrato.
 - **Paquetes:** `Microsoft.AspNetCore.OpenApi` 10.0.16, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Scalar.AspNetCore` 3.4.4, las estables vigentes de nuget.org (los dos de Microsoft, en la línea 10.0; Scalar tiene su propia numeración), publicadas el 2026-12-08 (`Directory.Packages.props` de la raíz del repositorio de guías). NuGet resolvió `Microsoft.OpenApi` 2.13.0 (`SALIDA.md`, «Qué se corrió»).
 - **Resultado esperado, medido:** 79 pruebas en verde sin base y 119 con base; tres fallas provocadas en rojo (sin `MapOpenApi`, un campo del Response renombrado, sin la política de respaldo).
-- **Dónde:** `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-09), en la revisión `b2428a1`.
+- **Dónde:** `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-09), en la revisión `00047e9`.
 
 **Temas.** [T-N3.2.1 OpenAPI nativo de .NET 10](#t-n3-2-1) · [T-N3.2.2 Seguridad declarada](#t-n3-2-2) · [T-N3.2.3 El contrato en B y en C](#t-n3-2-3) · [T-N3.2.4 Esquema Bearer en Scalar](#t-n3-2-4)
 
 <a id="t-n3-2-1"></a>
 ### T-N3.2.1 OpenAPI nativo de .NET 10
 
-Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido: el ejemplo base); EJ-N3.5 (E: código existente en el laboratorio público, salida del 2026-12-09); EJ-N3.4 (Ext pendiente: todavía no está publicado en su fuente; ver la parte 4)
+Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido: el ejemplo base); EJ-N3.5 (E: código existente en el laboratorio público, salida del 2026-12-09)
 
 #### 1. Resumen ejecutivo
 
@@ -2008,8 +2006,6 @@ Total tests: 2
 
 Aquí la dirección que falta da **404**: el laboratorio no tiene política de respaldo. Es la diferencia con EJ-N3.6, medida en los dos.
 
-**EJ-N3.4 (Ext pendiente; ruta y revisión: A CONSTRUIR, al publicarse).** Una captura del documento y de la página de Scalar de una API con token, todavía sin publicar en el repositorio público del laboratorio: el lector no la puede abrir, y queda SIN VERIFICAR hasta que se publique. Este tema no depende de ella: lo que mostraba (el documento, el esquema Bearer y la página de Scalar) lo cubre EJ-N3.6, medido.
-
 #### 5. Preguntas guía
 
 - ¿Lista el documento cada operación del tramo con sus códigos? ¿Falta alguno de los que la acción puede responder?
@@ -2062,7 +2058,7 @@ Plantilla comentada de la tabla «qué publica la API», la que el practicante a
 <a id="t-n3-2-2"></a>
 ### T-N3.2.2 Seguridad declarada
 
-Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido; ver la apertura); EJ-N3.4 (Ext pendiente: todavía no está publicado en su fuente; ver [T-N3.2.1](#t-n3-2-1))
+Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido; ver la apertura)
 
 #### 1. Resumen ejecutivo
 
@@ -2786,7 +2782,7 @@ Plantilla comentada de una diferencia aceptada, como las listas de la prueba:
 <a id="t-n3-2-4"></a>
 ### T-N3.2.4 Esquema Bearer en Scalar
 
-Marca PPS: sin fuente en el Plan · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido; ver la apertura); EJ-N3.4 (Ext pendiente: todavía no está publicado en su fuente; ver [T-N3.2.1](#t-n3-2-1))
+Marca PPS: sin fuente en el Plan · Escenarios: E1, E2 · Ejemplos: EJ-N3.6 (AC, construido; ver la apertura)
 
 #### 1. Resumen ejecutivo
 
@@ -2802,7 +2798,7 @@ El Plan de Trabajo pide la API documentada con OpenAPI, pero no dice cómo se id
 
 **Respuesta: con una página de prueba que lee el documento, como Scalar, que ofrece el esquema de seguridad declarado para pegar el token y mandar el pedido con él.**
 
-Resuelve probar la API sin escribir un cliente. En EJ-N3.6, Scalar se sirve en `/scalar/v1`, sin token, y su configuración nombra el esquema preferido, `Bearer` (parte 4). **Qué no es:** el documento. Scalar es una de las interfaces que «must be added separately» ([T-N3.2.1](#t-n3-2-1)); si el documento falta, la página se sigue sirviendo igual (la falla provocada de [T-N3.2.1](#t-n3-2-1)). Tampoco es un cliente aparte, como Postman, que se instala en la computadora de quien prueba y se arma por su cuenta: Scalar lo sirve la misma API y lee el documento que ella publica. Que la página muestre el campo del token y mande `Authorization: Bearer …` no se vio en un navegador: SIN VERIFICAR en esta corrida.
+Resuelve probar la API sin escribir un cliente. En EJ-N3.6, Scalar se sirve en `/scalar/v1`, sin token, y su configuración nombra el esquema preferido, `Bearer` (parte 4). **Qué no es:** el documento. Scalar es una de las interfaces que «must be added separately» ([T-N3.2.1](#t-n3-2-1)); si el documento falta, la página se sigue sirviendo igual (la falla provocada de [T-N3.2.1](#t-n3-2-1)). Tampoco es un cliente aparte, como Postman, que se instala en la computadora de quien prueba y se arma por su cuenta: Scalar lo sirve la misma API y lee el documento que ella publica. En Chromium, la página muestra el esquema Bearer con un campo «Bearer Token», y desde su cliente manda `Authorization: Bearer <el token pegado>` (`SALIDA.md` de EJ-N3.6, «Corrida del 2026-12-10: Scalar en un navegador»).
 
 **¿Qué le dice el documento a quien llama sobre cómo presentar la credencial?**
 
@@ -3035,9 +3031,7 @@ La página de Scalar, sin token, y dos tokens que la API rechaza (mismo paso):
 
 Cómo se lee: la página es HTML, apunta al documento y ofrece `Bearer`; un token vencido y uno firmado con otra clave dan 401, y el encabezado `WWW-Authenticate` dice por qué. Las horas y los identificadores cambian en cada corrida.
 
-Para verlo en un navegador: `dotnet run --project src/EJ-N3.6.Tramos.WebAPI` y abrir `http://localhost:5071/scalar/v1` (`README.md` del ejemplo). Para probar una operación desde allí hace falta un token firmado con la clave que reciba la API (`Autenticacion__ClaveDeFirma`). Esa prueba en el navegador no se capturó: SIN VERIFICAR.
-
-**EJ-N3.4 (Ext pendiente).** Ver [T-N3.2.1](#t-n3-2-1), parte 4: su captura no está en un repositorio público, y lo que mostraba lo cubre EJ-N3.6.
+Para verlo en un navegador: `dotnet run --project src/EJ-N3.6.Tramos.WebAPI` y abrir `http://localhost:5071/scalar/v1` (`README.md` del ejemplo). Para probar una operación desde allí hace falta un token firmado con la clave que reciba la API (`Autenticacion__ClaveDeFirma`). En Chromium, desde el cliente de la página, `GET /api/tramos?ruta=RN9999` sin token sale con `Authorization: Bearer` (la palabra sola) y la API responde 401; con un token de prueba pegado en «Bearer Token», responde 200 con `RN99990020` y `RN99990030` (`SALIDA.md` de EJ-N3.6, «Corrida del 2026-12-10: Scalar en un navegador», y las capturas `capturas/n3.6-3-sin-token.png` y `capturas/n3.6-4-con-token.png`).
 
 #### 5. Preguntas guía
 
@@ -3112,7 +3106,7 @@ Marca PPS: esencial · el token Bearer (JWT) de la API, sin fuente en el Plan
 - **Qué suma:** las cuentas (`CuentasDbContext`, en el esquema `identidad`, con su migración `Cuentas`); Identity, la cookie de sesión y el anillo de claves compartido en la API; el ingreso, la sesión y la salida como endpoints de la API; el primer administrador; la cookie como esquema de seguridad del documento OpenAPI; en el panel, la misma cookie, la página de ingreso, el reenvío de la cookie y el usuario de la sesión en el menú.
 - **Paquetes:** `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.12, la versión de EF Core del repositorio (la [10.0.16](https://www.nuget.org/packages/Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.16), vigente en nuget.org el 2026-12-09, pide EF Core Relational 10.0.16 entre sus dependencias, y el repositorio fija 10.0.12); `Microsoft.AspNetCore.OpenApi` 10.0.16, como en EJ-N3.6. La cookie, Data Protection y `SignInManager` vienen con el framework (`Directory.Packages.props` de la raíz del repositorio de guías).
 - **Resultado esperado, medido:** 122 pruebas en verde sin base (y 49 ignoradas, las de base) y 171 con base; dos fallas provocadas (la API sin el evento del 401, y el panel con otro directorio de claves).
-- **Dónde:** `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-09), en la revisión `aa7a889`.
+- **Dónde:** `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-09), en la revisión `00047e9`.
 
 **Temas.** [T-N3.3.1 Autenticación frente a autorización](#t-n3-3-1) · [T-N3.3.2 Cookie y token Bearer](#t-n3-3-2) · [T-N3.3.3 Sistema de identidad de la plataforma](#t-n3-3-3)
 
@@ -3184,7 +3178,7 @@ En C1 no hay diferencia de método: con B o con C, el 401 y el 403 son los mismo
 
 #### 4. Ejemplos concretos
 
-**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa el `Program.cs` de la API y las pruebas del ingreso. Precondiciones: las de la apertura. Resultado esperado: sin cookie, 401 con `application/problem+json` y sin `Location`; con la cookie del ingreso, 200; con una cookie alterada, 401; sin el evento `OnRedirectToLogin`, la prueba del 401 en rojo. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 5, 6 y 7.1), en la revisión `aa7a889`.
+**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa el `Program.cs` de la API y las pruebas del ingreso. Precondiciones: las de la apertura. Resultado esperado: sin cookie, 401 con `application/problem+json` y sin `Location`; con la cookie del ingreso, 200; con una cookie alterada, 401; sin el evento `OnRedirectToLogin`, la prueba del 401 en rojo. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 5, 6 y 7.1), en la revisión `00047e9`.
 
 **`src/EJ-N3.9.Tramos.WebAPI/Program.cs`**, completo. Respecto de EJ-N3.6 cambian el anillo de claves, la identidad, la cookie con sus dos eventos, el esquema del documento y el primer administrador; la política de respaldo ya estaba. Las líneas del anillo de claves se explican en [T-N3.3.2](#t-n3-3-2), y las de Identity y el primer administrador, en [T-N3.3.3](#t-n3-3-3).
 
@@ -3630,10 +3624,21 @@ Assert.That(respuesta.Headers.Location, Is.Null)
   But was:  <http://localhost/Account/Login?ReturnUrl=%2Fapi%2Ftramos%3Fruta%3DRN9999>
 ```
 
-La orden que la pone en rojo (`SALIDA.md`, paso 6; la salida no trae la que la deshace):
+La orden que la pone en rojo (`SALIDA.md`, paso 6):
 
 ```bash
 dotnet test tests/EJ-N3.9.Tramos.WebAPI.Tests --filter "FullyQualifiedName~Sin_cookie_la_consulta_responde_401_y_no_redirige" --logger "console;verbosity=normal" -v q
+```
+
+Las que la provocan y la deshacen (`SALIDA.md`, paso 10.1): `cp` guarda el archivo, `sed` borra el bloque del evento y el mismo `cp`, al revés, lo devuelve; el `diff` sin salida y la prueba otra vez en verde lo confirman:
+
+```bash
+cp src/EJ-N3.9.Tramos.WebAPI/Program.cs /tmp/Program.cs.orig
+sed -i '/opciones.Events.OnRedirectToLogin/,/};/d' src/EJ-N3.9.Tramos.WebAPI/Program.cs
+dotnet test tests/EJ-N3.9.Tramos.WebAPI.Tests --filter FullyQualifiedName~Sin_cookie_la_consulta_responde_401_y_no_redirige   # rc 1
+cp /tmp/Program.cs.orig src/EJ-N3.9.Tramos.WebAPI/Program.cs
+diff /tmp/Program.cs.orig src/EJ-N3.9.Tramos.WebAPI/Program.cs   # rc 0, sin salida
+dotnet test tests/EJ-N3.9.Tramos.WebAPI.Tests --filter FullyQualifiedName~Sin_cookie_la_consulta_responde_401_y_no_redirige   # rc 0: 1 de 1 en verde
 ```
 
 Por qué importa si el código ya es 401: el encabezado le dice a quien llama que vaya a una página que no existe, y un cliente que sigue redirecciones la va a pedir. Con el evento, sale sólo el código.
@@ -3720,7 +3725,7 @@ Transfer-Encoding: chunked
 <a id="t-n3-3-2"></a>
 ### T-N3.3.2 Cookie y token Bearer
 
-Marca PPS: la cookie del panel, esencial; el token Bearer, sin fuente en el Plan · Escenarios: E1, E2 · Ejemplos: EJ-N3.9 (AC, construido; ver la apertura); EJ-N3.8 (E: código existente en el laboratorio público, salida del 2026-12-09; el «malo»); EJ-N3.6 (AC, de [U-N3.2](#u-n3-2): el token de prueba); EJ-N3.7 (Ext pendiente: todavía no está publicado en su fuente)
+Marca PPS: la cookie del panel, esencial; el token Bearer, sin fuente en el Plan · Escenarios: E1, E2 · Ejemplos: EJ-N3.9 (AC, construido; ver la apertura); EJ-N3.8 (E: código existente en el laboratorio público, salida del 2026-12-09; el «malo»); EJ-N3.6 (AC, de [U-N3.2](#u-n3-2): el token de prueba)
 
 #### 1. Resumen ejecutivo
 
@@ -3766,7 +3771,7 @@ En EJ-N3.9 alcanza con el nombre: `GET /api/cuentas/sesion` devuelve `{"usuario"
 
 **Respuesta: un token Bearer, una credencial que el programa manda en el encabezado `Authorization: Bearer <token>`; en ASP.NET Core suele ser un JWT, un token firmado que lleva adentro sus *claims* y su vencimiento.**
 
-«A JWT is a self-contained token that encapsulates information for an API resource or a client. The client that requests the JWT can request data from an API resource by using the Authorization header and a bearer token» (*Configure JWT bearer authentication*). La API lo valida sin consultar a nadie: firma, emisor, audiencia y vencimiento. Es la forma de EJ-N3.6, donde el token lo firma la prueba ([T-N3.2.4](#t-n3-2-4)), y lo medido allí muestra lo que pasa con un token vencido y con uno firmado con otra clave (parte 4). Nivel: sin fuente en el Plan de Trabajo, que no nombra JWT; en los ejemplos, el panel no lo usa. **Qué no es:** un token que el proyecto fabrica a partir del usuario y la clave. Microsoft lo desaconseja: «You should **NOT** create an access token from a username/password request», y para una aplicación web: «Only a secure HTTP only cookie is shared on the client browser» (*Configure JWT bearer authentication*). Por eso EJ-N3.7, que emite el token desde un servicio propio con usuario y clave, se cita para ver el token por dentro y no como modelo.
+«A JWT is a self-contained token that encapsulates information for an API resource or a client. The client that requests the JWT can request data from an API resource by using the Authorization header and a bearer token» (*Configure JWT bearer authentication*). La API lo valida sin consultar a nadie: firma, emisor, audiencia y vencimiento. Es la forma de EJ-N3.6, donde el token lo firma la prueba ([T-N3.2.4](#t-n3-2-4)), y lo medido allí muestra lo que pasa con un token vencido y con uno firmado con otra clave (parte 4). Nivel: sin fuente en el Plan de Trabajo, que no nombra JWT; en los ejemplos, el panel no lo usa. **Qué no es:** un token que el proyecto fabrica a partir del usuario y la clave. Microsoft lo desaconseja: «You should **NOT** create an access token from a username/password request», y para una aplicación web: «Only a secure HTTP only cookie is shared on the client browser» (*Configure JWT bearer authentication*).
 
 **¿Qué pasa con una credencial copiada después de que la persona salió?**
 
@@ -3808,7 +3813,7 @@ En C1 no hay diferencia: la cookie es la misma con B y con C. Con C, la spec pue
 
 #### 4. Ejemplos concretos
 
-**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa la parte del panel: la constante compartida, el `Program.cs` del panel, el reenvío, los endpoints del ingreso y la salida, y el documento que declara la cookie. Precondiciones: las de la apertura. Resultado esperado: sin cookie, el panel manda a `/ingreso`; con la cookie, 200 y la API reconoce a la persona; con otro directorio de claves, el panel no lee la cookie; después de la salida, una copia de la cookie sigue valiendo en la API. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 5 y 7), en la revisión `aa7a889`.
+**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa la parte del panel: la constante compartida, el `Program.cs` del panel, el reenvío, los endpoints del ingreso y la salida, y el documento que declara la cookie. Precondiciones: las de la apertura. Resultado esperado: sin cookie, el panel manda a `/ingreso`; con la cookie, 200 y la API reconoce a la persona; con otro directorio de claves, el panel no lee la cookie; después de la salida, una copia de la cookie sigue valiendo en la API. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 5 y 7), en la revisión `00047e9`.
 
 **`src/EJ-N3.9.Tramos.Contracts/Cuentas/Sesion.cs`**, completo: lo que el panel y la API acuerdan. Va en `Contracts` porque es el único proyecto que los dos referencian.
 
@@ -4362,6 +4367,26 @@ HTTP/1.1 200 OK
 [rc=0]
 ```
 
+La falla del 7.7 no cambia ningún archivo: se deshace deteniendo el panel y arrancándolo otra vez con el directorio de la API. Con las órdenes completas (`SALIDA.md`, paso 10.2), después del ingreso de 7.3 y 7.4:
+
+```text
+$ kill $PANEL
+(el panel dejó de responder a los 1 s)
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/otras-claves Api__Direccion=http://localhost:5071/ dotnet run --project src/EJ-N3.9.Tramos.Panel --no-launch-profile --urls http://localhost:5256 &
+$ PANEL=$!
+$ curl -s -i -b sesion.txt http://localhost:5256/ | grep -E '^HTTP|^Location|sesion-en-la-api'
+HTTP/1.1 302 Found
+Location: http://localhost:5256/ingreso?ReturnUrl=%2F
+[rc=0]
+$ kill $PANEL
+$ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/claves Api__Direccion=http://localhost:5071/ dotnet run --project src/EJ-N3.9.Tramos.Panel --no-launch-profile --urls http://localhost:5256 &
+$ PANEL=$!
+$ curl -s -i -b sesion.txt http://localhost:5256/ | grep -E '^HTTP|^Location|sesion-en-la-api'
+HTTP/1.1 200 OK
+        <p id="sesion-en-la-api">La API te reconoce como &#xAB;admin&#xBB;.</p></div></div>
+[rc=0]
+```
+
 **El reenvío desde el circuito, medido aparte** (`SALIDA.md`, paso 8). El inicio llama a la API mientras se dibuja en el servidor, dentro del pedido del navegador (paso 7.5). Para ver qué pasa con el circuito ya abierto, una página de prueba con `@rendermode InteractiveServer`, que no queda en el ejemplo, llamó a `GET /api/cuentas/sesion` desde el evento de un botón, en Chromium:
 
 ```text
@@ -4446,8 +4471,6 @@ Qué se toma de él y qué no. Se toma lo mismo que hace EJ-N3.9: el ingreso es 
 ```
 
 Dos diferencias con la cookie, medidas: el 401 del token lleva `WWW-Authenticate: Bearer` con el motivo; y el token no viaja solo, lo pone en el encabezado el programa que llama.
-
-**EJ-N3.7 (Ext pendiente; nivel: sin fuente en el Plan; ruta y revisión: A CONSTRUIR, al publicarse).** Todavía no está publicado en el repositorio público del laboratorio, así que nada de lo que sigue se puede comprobar hoy: queda SIN VERIFICAR para el lector hasta que se publique. Tal como se lo describe aquí, es la solución `RestApiJwt` del laboratorio Lab-Documentos: un servicio que comprueba usuario y clave y emite los tokens, una API que los valida y una consola que pide el token, llama y lo renueva cuando vence. Se cita para ver el token por dentro: sus *claims*, su vencimiento y la renovación. Su topología, con el emisor en otro programa, se ubica en [U-N3.7](#u-n3-7). No es un modelo para el panel: emite el token desde un pedido con usuario y clave, lo que Microsoft desaconseja (parte 2).
 
 #### 5. Preguntas guía
 
@@ -4596,7 +4619,7 @@ Términos de apoyo: sistema de identidad, cuenta, hash de la clave, política de
 
 #### 4. Ejemplos concretos
 
-**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa las cuentas, su registro, el ingreso de la API, el primer administrador y la página de ingreso del panel. Precondiciones: las de la apertura, con la base y las dos migraciones. Resultado esperado: el primer arranque crea `admin` y lo registra; una clave que no cumple la política no crea la cuenta; un ingreso equivocado da 401 sin cookie y sin decir qué falló; el ingreso correcto da la cookie. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 2, 5, 7.3, 7.4 y 7.9), en la revisión `aa7a889`.
+**EJ-N3.9 (AC, construido; ver la apertura).** Esta sección usa las cuentas, su registro, el ingreso de la API, el primer administrador y la página de ingreso del panel. Precondiciones: las de la apertura, con la base y las dos migraciones. Resultado esperado: el primer arranque crea `admin` y lo registra; una clave que no cumple la política no crea la cuenta; un ingreso equivocado da 401 sin cookie y sin decir qué falló; el ingreso correcto da la cookie. Dónde: `Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/`, `SALIDA.md` (pasos 2, 5, 7.3, 7.4 y 7.9), en la revisión `00047e9`.
 
 **El paquete.** En el proyecto de Infrastructure (la versión, en `Directory.Packages.props`):
 
@@ -5133,7 +5156,7 @@ Marca PPS: esencial (los niveles 1 y 2, «comprobados en el servidor») · compl
 <a id="t-n3-4-1"></a>
 ### T-N3.4.1 `[Authorize]`, roles y políticas
 
-Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.11 (AC, construido; ver la apertura); EJ-N1.22, su tercer caso (AC, con `SALIDA.md`; viene de [T-N1.10.7](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-7)); EJ-N3.10 (Ext pendiente: existe en el laboratorio, todavía sin publicar)
+Marca PPS: esencial · Escenarios: E1, E2 · Ejemplos: EJ-N3.11 (AC, construido; ver la apertura); EJ-N1.22, su tercer caso (AC, con `SALIDA.md`; viene de [T-N1.10.7](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-7))
 
 #### 1. Resumen ejecutivo
 
@@ -5730,8 +5753,6 @@ cp /tmp/Program.cs.original src/EJ-N3.11.Tramos.WebAPI/Program.cs
 ```
 
 Diez de catorce en rojo: todo lo que pide política responde 401, aun a las cuentas con nivel; el nivel 2 no da de alta y el nivel 1 recibe 401 en lugar de 403. Las cuatro en verde son las tres de quien no se identificó, que esperan 401, y la del formato del rechazo (parte 6). Development no avisa: compila con 0 errores.
-
-**EJ-N3.10 (Ext pendiente; ruta y revisión: A CONSTRUIR, al publicarse).** Es el controlador de productos de la solución `RestApiJwt` del laboratorio Lab-Documentos: lectura para cualquier autenticado (`[Authorize] // lectura: cualquier usuario autenticado`) y escritura con una política que exige el rol `Admin` (`[Authorize(Policy = Policies.ProductsWrite)] // escritura: exige rol Admin (si no, 403)`), registrada con `AddAuthorizationBuilder().AddPolicy(Policies.ProductsWrite, policy => policy.RequireRole(Roles.Admin))`, con una captura de `curl` donde un lector recibe 403 al crear. Todavía no está publicado en el repositorio público del laboratorio, así que nada de esto se puede comprobar hoy: queda SIN VERIFICAR para el lector hasta que se publique. Se cita porque tiene la misma forma que EJ-N3.11 (lectura frente a escritura = nivel 1 frente a nivel 2) en otro dominio y con token Bearer en lugar de cookie.
 
 #### 5. Preguntas guía
 
@@ -7217,7 +7238,7 @@ Marca PPS: esencial (la cadena de conexión: «Contraseñas fuera del repo») ·
 <a id="t-n3-5-1"></a>
 ### T-N3.5.1 Qué es un secreto
 
-Marca PPS: esencial · la parte de los tokens, sin fuente en el Plan · Escenarios: E1, E2, E3, E4, E7 · Ejemplos: EJ-N3.14 (AC, construido; ver la apertura); EJ-N3.8 (E, el «malo»; ver [T-N3.3.2](#t-n3-3-2)); EJ-N3.13 (Ext pendiente; sin fuente en el Plan)
+Marca PPS: esencial · la parte de los tokens, sin fuente en el Plan · Escenarios: E1, E2, E3, E4, E7 · Ejemplos: EJ-N3.14 (AC, construido; ver la apertura); EJ-N3.8 (E, el «malo»; ver [T-N3.3.2](#t-n3-3-2))
 
 #### 1. Resumen ejecutivo
 
@@ -7298,8 +7319,6 @@ $ grep -n Admitido src/WebBlazor.Login/Services/IdentityService.cs
 ```
 
 Es un laboratorio, y lo dice: una sola credencial fija para mostrar el ingreso. Como modelo para el caso es el «malo»: quien lee el repositorio público ingresa. Y la prueba de EJ-N3.14 no lo detectaría, porque no lee código C#: hace falta la búsqueda del paso 7.1 o la revisión de un compañero.
-
-**EJ-N3.13 (Ext pendiente; nivel: sin fuente en el Plan; ruta y revisión: A CONSTRUIR, al publicarse).** Todavía no está publicado en el repositorio público del laboratorio Lab-Documentos, así que nada de lo que sigue se puede comprobar hoy: queda SIN VERIFICAR para el lector hasta que se publique. Tal como se lo describe aquí, es la misma solución `RestApiJwt` de EJ-N3.7 ([T-N3.3.2](#t-n3-3-2)): un servicio que emite tokens y una API que los valida, con la clave de firma en el `appsettings.json` de cada uno, marcada con el prefijo `SOLO-DESARROLLO-…` para que nadie la tome por buena. Se cita para ver qué se simplifica en un laboratorio y qué no: la clave queda en un archivo versionado, pero con una marca que avisa, y las dos aplicaciones se niegan a arrancar si falta o es corta ([T-N3.5.3](#t-n3-5-3)). En el caso, la marca no alcanza: la clave sale del archivo.
 
 #### 5. Preguntas guía
 
@@ -7764,7 +7783,7 @@ $ cp (el original) src/EJ-N3.14.Tramos.WebAPI/appsettings.Development.json   # s
 <a id="t-n3-5-3"></a>
 ### T-N3.5.3 Opciones tipadas
 
-Marca PPS: la cadena de conexión, esencial; la clase de opciones de la clave de firma, sin fuente en el Plan · Escenarios: E1, E2, E4 · Ejemplos: EJ-N3.14 (AC, construido; ver la apertura); EJ-N3.13 (Ext pendiente; sin fuente en el Plan; ver [T-N3.5.1](#t-n3-5-1))
+Marca PPS: la cadena de conexión, esencial; la clase de opciones de la clave de firma, sin fuente en el Plan · Escenarios: E1, E2, E4 · Ejemplos: EJ-N3.14 (AC, construido; ver la apertura)
 
 #### 1. Resumen ejecutivo
 
@@ -7772,7 +7791,7 @@ Marca PPS: la cadena de conexión, esencial; la clase de opciones de la clave de
 
 **Qué se necesita.** [T-N3.5.2](#t-n3-5-2) (de dónde sale la cadena) y la registración de servicios de [U-N1.3](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-3).
 
-Con los secretos fuera del repositorio aparece un problema nuevo: en una computadora recién clonada falta un valor, y la aplicación tiene que decirlo. Si nadie lo valida, el error sale tarde y lejos, la primera vez que algo usa ese valor. El patrón de opciones reúne los valores de una sección en una clase; su validación al arrancar hace que la aplicación no arranque sin ellos y diga qué falta. Esta sección lo muestra con la cadena de conexión de EJ-N3.14, la parte esencial. La clase de opciones de una clave de firma (`JwtOptions`, en EJ-N3.13) es la misma idea, sin fuente en el Plan.
+Con los secretos fuera del repositorio aparece un problema nuevo: en una computadora recién clonada falta un valor, y la aplicación tiene que decirlo. Si nadie lo valida, el error sale tarde y lejos, la primera vez que algo usa ese valor. El patrón de opciones reúne los valores de una sección en una clase; su validación al arrancar hace que la aplicación no arranque sin ellos y diga qué falta. Esta sección lo muestra con la cadena de conexión de EJ-N3.14, la parte esencial. La clase de opciones de una clave de firma es la misma idea, sin fuente en el Plan.
 
 #### 2. Definición
 
@@ -7954,8 +7973,6 @@ rc=0
 ```
 
 Los pasos 7.4 y 7.5, con la API arrancada fuera de desarrollo y en «otra computadora», están en [T-N3.5.2](#t-n3-5-2): el mismo mensaje, ahora en el registro de la API.
-
-**EJ-N3.13 (Ext pendiente; sin fuente en el Plan; ver [T-N3.5.1](#t-n3-5-1)).** Lo que usa esta sección, tal como se lo describe y SIN VERIFICAR hasta que se publique: su clase `JwtOptions` lleva el emisor, la audiencia, la clave de firma y la vida del token, con `[Required]` y, en la clave, `[MinLength(32)]`; y se registra con `AddOptions<JwtOptions>().Bind(…).ValidateDataAnnotations().ValidateOnStart()`, de modo que si falta la clave o es corta, el servicio no arranca. Es la misma forma que `OpcionesDeLaBase`, con una regla más sobre el largo de la clave.
 
 #### 5. Preguntas guía
 
@@ -8826,13 +8843,13 @@ La tabla de las identidades por vía (la de la parte 4) es el artefacto de esta 
 <a id="u-n3-7"></a>
 ## U-N3.7 Lo que no hace falta todavía
 
-Marca PPS: opcional · Escenarios: sin escenario propio · Ejemplos: EJ-N3.7 (Ext pendiente: todavía no está publicado en su fuente; se usa sólo su topología; ver [T-N3.3.2](#t-n3-3-2))
+Marca PPS: opcional · Escenarios: sin escenario propio · Ejemplos: ninguno
 
 **Qué es.** Al terminar [U-N3.3](#u-n3-3) y [U-N3.4](#u-n3-4), la persona ingresa al panel, la API sabe quién llama y cada nivel hace sólo lo que le toca. Mientras se construye eso van a aparecer otros nombres: OAuth 2.0, OpenID Connect, API key, servidor de autenticación, servicio a servicio, mTLS, BFF y la autenticación en una app de teléfono. Esta unidad no enseña a construir ninguno. Es una tabla para reconocerlos: qué problema resuelve cada uno, con qué pieza de esta guía se confunde y qué tendría que pedir el Plan para que hiciera falta.
 
 **Para quién.** El practicante de cualquier perfil, y sobre todo el del perfil C (acceso y trazabilidad), que ya leyó [U-N3.3](#u-n3-3) y [U-N3.4](#u-n3-4) y quiere ubicar esos nombres cuando los encuentra en la documentación de ASP.NET Core, en un tutorial o en otro proyecto. Es de lectura opcional: el compromiso de 60 h del Plan de Trabajo de la PPS no nombra ninguno de estos mecanismos y ninguna unidad de la guía la tiene como prerrequisito. No tiene escenario propio: ninguno de los escenarios E1 a E7 del marco de referencia ([escenarios](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios)) usa estos mecanismos, y E5, la carga sin señal, entra por la guía 7 (la fila de MAUI).
 
-**Qué deja.** Completar, para los ocho mecanismos, la tabla «qué problema resuelve / por qué aquí no», con la frase del Plan que haría falta para pedir cada uno, y ubicar en ella la topología de EJ-N3.7. No tiene evaluación en el compromiso de la PPS: el lector se comprueba solo con las preguntas guía del final.
+**Qué deja.** Completar, para los ocho mecanismos, la tabla «qué problema resuelve / por qué aquí no», con la frase del Plan que haría falta para pedir cada uno, y ubicar en ella un emisor de tokens que corre en otro programa que la API. No tiene evaluación en el compromiso de la PPS: el lector se comprueba solo con las preguntas guía del final.
 
 **Qué hay que saber antes.**
 - [U-N3.3](#u-n3-3) (guía 1, «Autenticación»), sobre todo [T-N3.3.1](#t-n3-3-1), autenticación frente a autorización, y [T-N3.3.2](#t-n3-3-2), cookie y token Bearer.
@@ -8886,7 +8903,7 @@ En el caso, el panel pasa por la API: la misma negativa que recibe un usuario de
 | **OAuth 2.0** | Que una aplicación de terceros obtenga un acceso limitado a un servicio HTTP en nombre de una persona, sin recibir su contraseña: «enables a third-party application to obtain limited access to an HTTP service» (RFC 6749, «Abstract»). La guía de organización y estilo de API REST de Lab-Documentos, en su tema «Autenticación y autorización» (`TAUTH` en las fuentes), lo resume así: no es «un mecanismo de autenticación sino un marco de delegación de autorización» (`TAUTH`) | No es el ingreso del panel con usuario y contraseña ([U-N3.3](#u-n3-3)) ni los niveles de [U-N3.4](#u-n3-4): allí el servidor decide qué puede hacer una identidad propia; OAuth reparte el permiso de actuar en nombre de otro. Tampoco es «usar un token Bearer»: Bearer es la forma de mandar un token en la cabecera (RFC 6750, según `TAUTH`, L70), y el token de prueba de [T-N3.2.4](#t-n3-2-4) no sale de ningún flujo OAuth | Criterio de esta guía: «una aplicación de otra organización consulta o carga tramos en nombre de un usuario del organismo» | El Plan sólo nombra al panel y a la API, con usuarios del sistema de identidad de la plataforma. No hay una aplicación de terceros que necesite actuar en nombre de nadie |
 | **OpenID Connect** (OIDC) | Que una aplicación acepte un ingreso que hizo otro servicio, a menudo de otra organización, y sepa así quién es la persona: es «a simple identity layer on top of the OAuth 2.0 protocol» que permite a los clientes «verify the identity of the End-User based on the authentication performed by an Authorization Server» (OpenID Connect Core 1.0, «Abstract») | No es OAuth 2.0 a secas: OAuth entrega un permiso para la API; OIDC agrega quién es la persona. No es el sistema de identidad de [T-N3.3.3](#t-n3-3-3): en esta guía las cuentas se guardan dentro de la propia aplicación (criterio de esta guía; qué sistema concreto usa está SIN VERIFICAR y lo trata [T-N3.3.3](#t-n3-3-3)) | Criterio de esta guía: «los usuarios ingresan con la cuenta que ya tienen en el organismo, la misma de sus otros sistemas» (ingreso único) | El Plan no lo pide: los usuarios del panel ingresan «con el sistema de identidad de la plataforma», sin una cuenta de otra organización, y hay una sola aplicación. El nivel 4 se crea en el primer arranque, por datos iniciales (`Caso-De-Estudio.md` §6) |
 | **API key** | Que una aplicación se identifique con una cadena que el servidor le entregó: «Identifica a la **aplicación** llamante, no al usuario final» (`TAUTH`). Esa guía la recomienda «solo para acceso de servicio a servicio con permisos gruesos, con rotación prevista desde el diseño» (`TAUTH`) | No es la contraseña de una persona ni reemplaza el nivel: con una clave por aplicación, todas las altas llevarían el mismo autor, y HC-8 pide el nombre de cuenta de quien cargó ([U-N3.6](#u-n3-6)) | Criterio de esta guía: «otro sistema del organismo lee los tramos por la API», con permisos de lectura y sin persona detrás | En el compromiso no hay integraciones. QGIS, que es el otro programa que toca los datos, va contra la base con su cuenta y no por la API (`Caso-De-Estudio.md` §6) |
-| **Servidor de autenticación independiente** | Sacar la emisión de tokens a un servicio propio, aparte de la aplicación, para que varias aplicaciones de la misma organización confíen en las mismas cuentas: es una decisión de despliegue propia, no un ingreso que hace otro. OAuth lo prevé: «The authorization server may be the same server as the resource server or a separate entity» (RFC 6749, §1.1) | No es separar el código en proyectos: en esta guía el ingreso vive dentro de la aplicación (criterio de esta guía; ver [T-N3.3.3](#t-n3-3-3)). Tampoco es OpenID Connect: aquí las cuentas siguen siendo del organismo, y el servicio lo levanta y lo opera el mismo equipo. Y no basta con poner el emisor en otro programa para tener un proveedor de identidad: ver «Dónde cae EJ-N3.7», más abajo | Criterio de esta guía: «el organismo levanta su propio servicio de cuentas, aparte del panel, para el panel y otras aplicaciones suyas» | Hay una sola aplicación. Un servicio más es una pieza más que levantar desde cero en otra computadora (E4, HC-9) y que tiene que estar en pie para que alguien pueda ingresar (criterio de esta guía) |
+| **Servidor de autenticación independiente** | Sacar la emisión de tokens a un servicio propio, aparte de la aplicación, para que varias aplicaciones de la misma organización confíen en las mismas cuentas: es una decisión de despliegue propia, no un ingreso que hace otro. OAuth lo prevé: «The authorization server may be the same server as the resource server or a separate entity» (RFC 6749, §1.1) | No es separar el código en proyectos: en esta guía el ingreso vive dentro de la aplicación (criterio de esta guía; ver [T-N3.3.3](#t-n3-3-3)). Tampoco es OpenID Connect: aquí las cuentas siguen siendo del organismo, y el servicio lo levanta y lo opera el mismo equipo. Y no basta con poner el emisor en otro programa para tener un proveedor de identidad: ver «Un emisor de tokens en otro programa», más abajo | Criterio de esta guía: «el organismo levanta su propio servicio de cuentas, aparte del panel, para el panel y otras aplicaciones suyas» | Hay una sola aplicación. Un servicio más es una pieza más que levantar desde cero en otra computadora (E4, HC-9) y que tiene que estar en pie para que alguien pueda ingresar (criterio de esta guía) |
 | **Servicio a servicio** (Client Credentials) | Que un programa sin persona detrás pida un token con sus propias credenciales, para recursos que le pertenecen: «using only its client credentials […] when the client is requesting access to the protected resources under its control» (RFC 6749, §4.4). «Client Credentials elimina al usuario del cuadro» (`TAUTH`) | No es el panel llamando a la API: el panel llama en nombre de la persona que ingresó. Si el panel usara una credencial propia de servicio, la API vería siempre al panel, y el nivel y el autor de cada pedido se perderían (HC-7 y HC-8) | Criterio de esta guía: «un proceso automático importa o exporta tramos todas las noches» | En el compromiso, toda escritura tiene una persona detrás, con su nivel y su nombre como autor (HC-7, HC-8); el Plan no prevé procesos sin persona |
 | **mTLS** (TLS mutuo) | Que el servidor también compruebe el certificado del cliente, y así la identidad quede probada antes de que exista el pedido HTTP: «además de que el cliente verifique el certificado del servidor, el servidor verifica el del cliente» (`TAUTH`) | No es el HTTPS común, en el que sólo el servidor muestra su certificado. Tampoco identifica a una persona: identifica a un programa o a una máquina | Criterio de esta guía: «la contraparte exige certificados», o pocos servicios conocidos que se hablan entre sí. `TAUTH` (L115) lo ubica allí: «con un número acotado de servicios» y «cuando la contraparte lo exige» | No hay contraparte externa. El costo es operativo y «no es menor: emisión, distribución, rotación y revocación de certificados para cada cliente» (`TAUTH`) |
 | **BFF** (*Backend for Frontend*) | Que una aplicación que corre en el navegador no guarde tokens: un componente del servidor se encarga de OAuth y de las llamadas a la API, y el navegador sólo lleva una cookie de sesión. La aplicación «relies on a backend component to handle all OAuth responsibilities and API interactions» (RFC 10017, §6.1) | No es, sin más, el «BFF» de diseño de APIs, que la guía de API REST de Lab-Documentos define como «una API diseñada para un cliente concreto» (`TEM-ARQ`, L140): mismo nombre, otro foco. El BFF de OAuth es una forma de ese patrón, centrada en dónde se guardan los tokens. Tampoco es un servidor más delante del panel | Criterio de esta guía: «el panel se escribe como aplicación que corre en el navegador», por ejemplo con Blazor WebAssembly o con React, y llama a una API que pide tokens | El panel es Blazor Interactive Server: su C# corre en el servidor y el navegador sólo mantiene la conexión. En el caso, el panel llama a la API desde el servidor con la cookie de quien ingresó ([U-N3.3](#u-n3-3)): la cookie queda en el navegador, la llamada sale del servidor y no hay token que esconder. La misma guía de API REST, en su tema «Consumo desde Blazor y MAUI» (`TEM-CONSUMO`), lo dice para ese modo cuando sí hay token: «El token de acceso nunca llega al navegador» (L123). Criterio de esta guía: el panel ya tiene la forma que el BFF busca |
@@ -8894,21 +8911,9 @@ En el caso, el panel pasa por la API: la misma negativa que recibe un usuario de
 
 Cinco filas son de la misma familia, y conviene saberlo para no contarlas dos veces: OpenID Connect se apoya en OAuth 2.0; Client Credentials es uno de los flujos de OAuth 2.0 (RFC 6749, §4.4); el BFF es una forma de guardar del lado del servidor los tokens de OAuth; y la app de teléfono, en producción, ingresa con OAuth 2.0 (la guía 7 lo trata en [T-N13.6.5](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-5)). Si alguna vez entra una de ellas, lo más probable es que entre la familia.
 
-**Dónde cae EJ-N3.7**
+**Un emisor de tokens en otro programa**
 
-EJ-N3.7 es la solución `RestApiJwt` del laboratorio Lab-Documentos, con tres programas, cada uno en su proceso: `RestApiJwt.Auth`, que comprueba usuario y contraseña y emite los tokens; `RestApiJwt.Api`, la API de productos que los valida; y `RestApiJwt.Client`, una consola que pide el token, llama a la API y lo renueva cuando vence. [T-N3.3.2](#t-n3-3-2) toma de él el token, sus datos (*claims*) y el vencimiento; aquí sólo interesa su topología.
-
-```mermaid
-flowchart LR
-    C["RestApiJwt.Client<br/>(consola)"] -- "usuario y contraseña" --> AU["RestApiJwt.Auth<br/>emite tokens"]
-    AU -- "token de acceso y de renovación" --> C
-    C -- "Authorization: Bearer" --> API["RestApiJwt.Api<br/>valida el token"]
-    AU -. "la misma clave de firma, en la configuración de los dos" .- API
-```
-
-Por su forma, cae en la fila del servidor de autenticación independiente: el emisor está en otro programa que la API. Por su protocolo, no: el emisor expone sus propias direcciones (`/auth/token`, `/auth/refresh`, `/auth/revoke` y `/auth/validate`), no las de OAuth 2.0 ni las de OpenID Connect, y la API valida los tokens con la misma clave de firma que tiene el emisor en su configuración. Criterio de esta guía: es un ejemplo para ver el token por dentro, no un proveedor de identidad; un proveedor de verdad publica sus claves y sus direcciones para que cualquier API confíe en él sin compartir un secreto.
-
-EJ-N3.7 es Ext pendiente: ruta y revisión A CONSTRUIR, al publicarse en el repositorio público del laboratorio. Hasta entonces, lo que esta unidad dice de sus tres programas y de la clave compartida queda SIN VERIFICAR para el lector.
+Por su forma, un programa que sólo comprueba usuario y contraseña y emite los tokens, aparte de la API que los valida, cae en la fila del servidor de autenticación independiente: OAuth prevé que el servidor de autorización sea «a separate entity» (RFC 6749, §1.1). Por su protocolo, no: si el emisor expone sus propias direcciones, no las de OAuth 2.0 ni las de OpenID Connect, y la API valida los tokens con la misma clave de firma que tiene el emisor en su configuración, es un emisor aparte y no un proveedor de identidad. Criterio de esta guía: un proveedor de verdad publica sus claves y sus direcciones para que cualquier API confíe en él sin compartir un secreto. La guía no tiene un ejemplo publicado con esta forma: hasta que lo tenga, la distinción no se ve en código y queda SIN VERIFICAR para el lector.
 
 **Preguntas guía**
 
@@ -8916,8 +8921,8 @@ EJ-N3.7 es Ext pendiente: ruta y revisión A CONSTRUIR, al publicarse en el repo
   *Pista:* la columna «Qué problema resuelve» de «La tabla de reconocimiento», más arriba, y para el Plan, «El criterio que ordena la tabla».
 - ¿Qué problema resuelve cada uno, y qué frase del Plan haría falta para pedirlo? Si no podés escribir la frase, el mecanismo es sobreingeniería en este caso.
   *Pista:* las columnas «Frase del Plan que haría falta» y «Por qué en el caso todavía no» de la tabla, con el criterio del párrafo que la ordena.
-- ¿Qué ejemplo existente usa uno de estos mecanismos? EJ-N3.7, sólo por su forma: decí en qué fila cae y por qué no es un proveedor de identidad.
-  *Pista:* «Dónde cae EJ-N3.7», separando su forma de su protocolo, y la fila del servidor de autenticación independiente.
+- Un programa aparte emite los tokens y la API los valida con la misma clave de firma: ¿en qué fila cae por su forma, y por qué no es un proveedor de identidad?
+  *Pista:* «Un emisor de tokens en otro programa», separando su forma de su protocolo, y la fila del servidor de autenticación independiente.
 - ¿Qué pasa con el autor del alta (HC-8) si el panel llama a la API con una API key o con Client Credentials?
   *Pista:* la columna «Qué no es» de las filas API key y Servicio a servicio, y de dónde sale el autor en [U-N3.6](#u-n3-6).
 - ¿Cuándo no aplica esta tabla? Cuando la frase aparece. Con la carga desde el celular (etapa 5 del Plan) o con un cliente que necesite tokens propios, el mecanismo deja de ser opcional, y la decisión va en un ADR, el registro de decisión de arquitectura ([T-N1.7.2](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-2)), con el problema observado y la alternativa descartada.

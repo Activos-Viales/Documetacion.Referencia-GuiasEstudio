@@ -24,7 +24,7 @@ Los datos son ILUSTRATIVO: el conjunto de ejemplo del caso. Las claves de B son 
 | `C-Con-SDD/` en `id2c-i1` y EJ-N1.11 | El eje del esqueleto | Igual, sin contenedores |
 | EJ-N3.6 | El contrato OpenAPI del tramo, `contrato/tramos-v1.openapi.json` | Por su ruta en el clon |
 
-**Temas.** T-N8.1.1 (tradicional frente a SDD, en la guía 5) <!-- etapa 6: enlace a T-N8.1.1 --> y U-N3.2 (el contrato OpenAPI, en la guía 1) <!-- etapa 6: enlace a U-N3.2 -->. La teoría está en esos temas; acá sólo va la prueba.
+**Temas.** T-N8.1.1 (tradicional frente a SDD, en la guía 5) y U-N3.2 (el contrato OpenAPI, en la guía 1). La teoría está en esos temas; acá sólo va la prueba.
 
 **Qué hay en esta carpeta.**
 

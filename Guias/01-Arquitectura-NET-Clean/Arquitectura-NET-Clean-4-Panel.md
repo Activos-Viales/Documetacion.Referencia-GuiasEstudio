@@ -11,7 +11,7 @@ last_review: 2026-12-10
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
-traces: [U-N4.1, U-N4.9, U-N4.2, U-N4.3, U-N4.4, U-N4.5, U-N4.6, U-N4.10, U-N4.7, U-N4.8, T-N4.1.1, T-N4.1.2, T-N4.9.1, T-N4.9.2, T-N4.9.3, T-N4.2.1, T-N4.2.2, T-N4.2.3, T-N4.3.1, T-N4.3.2, T-N4.3.3, T-N4.3.4, T-N4.3.5, T-N4.4.1, T-N4.4.2, T-N4.4.3, T-N4.4.4, T-N4.4.5, T-N4.4.6, T-N4.5.1, T-N4.5.2, T-N4.6.1, T-N4.10.1, T-N4.10.2, T-N4.10.3, T-N4.10.4, T-N4.7.1, T-N4.7.2, T-N4.7.3, T-N4.7.4, T-N4.8.1, T-N4.8.2, T-N4.8.3, EJ-N4.1, EJ-N4.2, EJ-N4.4, EJ-N4.19, EJ-N4.9, EJ-N4.10, EJ-N4.3, EJ-N4.5, EJ-N4.11, EJ-N4.20, EJ-N4.12, EJ-N4.6, EJ-N4.13, EJ-N4.7, EJ-N4.8, EJ-N4.18, EJ-N4.21, EJ-N4.14, EJ-N4.16, EJ-N4.15, EJ-N13.12]
+traces: [U-N4.1, U-N4.9, U-N4.2, U-N4.3, U-N4.4, U-N4.5, U-N4.6, U-N4.10, U-N4.7, U-N4.8, T-N4.1.1, T-N4.1.2, T-N4.9.1, T-N4.9.2, T-N4.9.3, T-N4.2.1, T-N4.2.2, T-N4.2.3, T-N4.3.1, T-N4.3.2, T-N4.3.3, T-N4.3.4, T-N4.3.5, T-N4.4.1, T-N4.4.2, T-N4.4.3, T-N4.4.4, T-N4.4.5, T-N4.4.6, T-N4.5.1, T-N4.5.2, T-N4.6.1, T-N4.10.1, T-N4.10.2, T-N4.10.3, T-N4.10.4, T-N4.7.1, T-N4.7.2, T-N4.7.3, T-N4.7.4, T-N4.8.1, T-N4.8.2, T-N4.8.3, H-1, EJ-N4.1, EJ-N4.2, EJ-N4.4, EJ-N4.19, EJ-N4.9, EJ-N4.10, EJ-N4.3, EJ-N4.5, EJ-N4.11, EJ-N4.20, EJ-N4.12, EJ-N4.6, EJ-N4.13, EJ-N4.7, EJ-N4.8, EJ-N4.18, EJ-N4.21, EJ-N4.14, EJ-N4.16, EJ-N4.15, EJ-N13.12]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Ejemplos/01-Clean/]
 guia: 1
 nucleos: [N4]
@@ -850,10 +850,10 @@ Marca PPS: esencial (Plan de Trabajo de la PPS, §2.3, «Compromiso», y §2.4, 
 **Ejemplo base: EJ-N4.19 (AC, con `SALIDA.md`: compilación, pruebas, el panel corriendo, seis fallas provocadas y un recorrido en un navegador, corridos el 2026-12-09).** Atraviesa las tres secciones del capítulo. Cada una lo nombra por su id y muestra en su parte 4 los archivos que enseña.
 - **Qué demuestra.** Lo que queda a la vista en todas las pantallas del panel y cómo se llega a cada sección, sin que ninguna pantalla escriba CSS: la barra superior con la marca, el menú horizontal y el menú de usuario, con el tema; el menú lateral de dos niveles, con el ítem activo calculado por la ruta y el cajón; la página en cuatro zonas; y una hoja mínima propia en tres archivos.
 - **Precondiciones.** El SDK 10.0.403 (o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`), con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; red para el primer restore. No pide base ni navegador. Es una copia del último paso de la cadena de código de la guía 1, EJ-N3.16 (cierre de [U-N3.1](Arquitectura-NET-Clean-3-API.md#u-n3-1)), con el prefijo cambiado: las seis capas y sus pruebas vienen iguales, y sólo crecen el panel (`src/EJ-N4.19.Tramos.Panel`) y su proyecto de pruebas (`tests/EJ-N4.19.Tramos.Panel.Tests`). El panel sigue referenciando sólo `Contracts`, como en el esqueleto de punta a punta del incremento I1 ([incrementos](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos)).
-- **Resultado esperado.** El de la corrida del 2026-12-09: la solución compila con 0 avisos y 0 errores; pasan 109 pruebas sin base (45 del dominio, 10 de aplicación, 17 de infraestructura, 2 de la API y 35 del panel); el panel responde 200 en sus siete rutas y 404 en `/no-existe`; las seis fallas provocadas dan código de salida 1, cada una con la prueba que la ataja.
-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+- **Resultado esperado.** El de la corrida del 2026-12-09: la solución compila con 0 avisos y 0 errores (en la del 2026-12-10, con 2 avisos `NU1903` de `Microsoft.Extensions.Validation` 10.0.13 en el proyecto de pruebas del panel: una vulnerabilidad publicada del paquete fijado en `Directory.Packages.props`, no un cambio de este ejemplo, y esta guía no cambia la versión fijada); pasan 109 pruebas sin base (45 del dominio, 10 de aplicación, 17 de infraestructura, 2 de la API y 35 del panel); el panel responde 200 en sus siete rutas y 404 en `/no-existe`; las seis fallas provocadas dan código de salida 1, cada una con la prueba que la ataja.
+- **Dónde.** `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `00047e9`.
 - **Datos.** Los del conjunto de ejemplo de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md) §3.1, escritos a mano en `Datos/DatosDeEjemplo.cs`: dos zonas, tres rutas, los tramos `RN99990020` y `RN99990030` y un bacheo. Son ILUSTRATIVOS. El cascarón todavía no llama a la API, pero los tramos ya tienen la forma de `TramoResponse`, el contrato que publica ([T-N3.1.5](Arquitectura-NET-Clean-3-API.md#t-n3-1-5)).
-- **En un navegador.** La imagen del SDK no trae navegador; el recorrido se hizo aparte, con Chromium (imagen `mcr.microsoft.com/playwright:v1.62.1-noble`), sobre el panel publicado (`SALIDA.md`, «En un navegador», con capturas en `capturas/`). Se comprobó el menú anclado a 992 px y el cajón a 991 px, el menú horizontal oculto desde 1024 px, el tema elegido después de una recarga y de la navegación mejorada, el foco visible al recorrer con Tab y el menú horizontal con el teclado. También se comprobó lo que pasa al seguir un enlace con la navegación mejorada: la barra cierra sus menús y el menú lateral mueve el ítem activo. La fuente oficial no lo garantiza: los manejadores de `LocationChanged` «are typically invoked», y pide que la lógica de la aplicación «not rely on invoking a location changing handler, as there's no guarantee of the handler executing» ([Microsoft Learn, *ASP.NET Core Blazor navigation*](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0), «Enhanced navigation and form handling»); en la corrida, corrieron. La misma corrida mostró un defecto: el botón del cajón se ve también con el menú anclado, a 1280 y a 992 px, porque en `panel.css` la regla `.icon-btn` anula a `.topbar__menu { display: none; }` ([T-N4.9.2](#t-n4-9-2)). Quedan SIN VERIFICAR el parpadeo del tema, que no se filmó, y lo que anuncia un lector de pantalla.
+- **En un navegador.** La imagen del SDK no trae navegador; el recorrido se hizo aparte, con Chromium (imagen `mcr.microsoft.com/playwright:v1.62.1-noble`), sobre el panel publicado (`SALIDA.md`, «En un navegador», con capturas en `capturas/`). Se comprobó el menú anclado a 992 px y el cajón a 991 px, el menú horizontal oculto desde 1024 px, el tema elegido después de una recarga y de la navegación mejorada, el foco visible al recorrer con Tab y el menú horizontal con el teclado. También se comprobó lo que pasa al seguir un enlace con la navegación mejorada: la barra cierra sus menús y el menú lateral mueve el ítem activo. La fuente oficial no lo garantiza: los manejadores de `LocationChanged` «are typically invoked», y pide que la lógica de la aplicación «not rely on invoking a location changing handler, as there's no guarantee of the handler executing» ([Microsoft Learn, *ASP.NET Core Blazor navigation*](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0), «Enhanced navigation and form handling»); en la corrida, corrieron. La misma corrida mostró un defecto: el botón del cajón se veía también con el menú anclado, a 1280 y a 992 px, porque en `panel.css` la regla `.icon-btn` anulaba a `.topbar__menu { display: none; }`. En la corrida del 2026-12-10, con esa regla después de `.icon-btn`, el botón se oculta a 1280 y a 992 px y aparece a 991 px ([T-N4.9.2](#t-n4-9-2)); esa corrida también cambió el modal de reconexión de la plantilla por el aviso de EJ-N4.4 y lo vio aparecer con el servidor congelado (`SALIDA.md`, «Corrida del 2026-12-10», bloque 9). Quedan SIN VERIFICAR el parpadeo del tema, que no se filmó, y lo que anuncia un lector de pantalla.
 
 Así se reparte el trabajo entre los archivos del panel:
 
@@ -941,7 +941,7 @@ En C1, la barra es la misma con B o con C. Cambia por dónde entra su forma. Con
 
 #### 4. Ejemplos concretos
 
-**EJ-N4.19 (AC, ver la [apertura](#u-n4-9)).** De este ejemplo, la sección usa la barra, los dos menús y el tema. Se escriben a mano ocho archivos: el proyecto del panel y sus `using` comunes; el documento, `App.razor`, que viene de la plantilla y cambia el `<head>`; el JavaScript del tema; los dos archivos de tokens; el componente de la barra y el menú; y sus pruebas con bUnit, con su proyecto. `Program.cs`, `Routes.razor` y el aviso de reconexión (`ReconnectModal.razor`, con su CSS y su JavaScript) son los de la plantilla, sin cambios (README del ejemplo). Los demás archivos escritos a mano están en la carpeta del ejemplo y se muestran en la sección que los usa, o se nombran con su ruta: `src/EJ-N4.19.Tramos.Panel/Datos/DatosDeEjemplo.cs`, los datos ILUSTRATIVOS de la apertura, y `…/Datos/Formato.cs`, que da formato a las progresivas.
+**EJ-N4.19 (AC, ver la [apertura](#u-n4-9)).** De este ejemplo, la sección usa la barra, los dos menús y el tema. Se escriben a mano ocho archivos: el proyecto del panel y sus `using` comunes; el documento, `App.razor`, que viene de la plantilla y cambia el `<head>`; el JavaScript del tema; los dos archivos de tokens; el componente de la barra y el menú; y sus pruebas con bUnit, con su proyecto. `Program.cs` y `Routes.razor` son los de la plantilla, sin cambios (README del ejemplo); el aviso de reconexión es el de EJ-N4.4, en lugar del modal de la plantilla (más abajo, con los tokens). Los demás archivos escritos a mano están en la carpeta del ejemplo y se muestran en la sección que los usa, o se nombran con su ruta: `src/EJ-N4.19.Tramos.Panel/Datos/DatosDeEjemplo.cs`, los datos ILUSTRATIVOS de la apertura, y `…/Datos/Formato.cs`, que da formato a las progresivas.
 
 El proyecto del panel, `src/EJ-N4.19.Tramos.Panel/EJ-N4.19.Tramos.Panel.csproj`. Referencia sólo a `Contracts`, como en el esqueleto de punta a punta. `RootNamespace` y `AssemblyName` le sacan el prefijo del ejemplo al espacio de nombres (`Tramos.Panel`). `BlazorDisableThrowNavigationException` cambia la forma en que Blazor informa una navegación pedida desde el servidor; este ejemplo no la ejercita, y su efecto queda SIN VERIFICAR aquí. No trae paquetes: todo lo que usa viene con el SDK web.
 
@@ -1005,7 +1005,8 @@ El documento, `src/EJ-N4.19.Tramos.Panel/Components/App.razor`. Lo que cambia re
 
 <body>
     <Routes />
-    <ReconnectModal />
+    @* El aviso de reconexión de EJ-N4.4 en lugar del modal de la plantilla. *@
+    <AvisoDeReconexion />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 
@@ -1060,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 ```
 
-Los tokens, `src/EJ-N4.19.Tramos.Panel/wwwroot/css/tokens.css`, y la marca, `…/css/marca.css`. Son los dos únicos archivos del panel escritos a mano con colores. La excepción es la hoja aislada del aviso de reconexión, `Components/Layout/ReconnectModal.razor.css`, que viene de la plantilla y trae sus propios colores (`white`, `rgba(…)`, `#6b9ed2`); el ejemplo no la tocó, y por eso el cascarón todavía muestra el modal de la plantilla, en inglés, y no el aviso de EJ-N4.4 que pide [T-N4.1.1](#t-n4-1-1) (SIN VERIFICAR hasta que se cambie y se corra). Los valores son neutros, de ejemplo, no medidos.
+Los tokens, `src/EJ-N4.19.Tramos.Panel/wwwroot/css/tokens.css`, y la marca, `…/css/marca.css`. Son los dos únicos archivos del panel con colores. El aviso de reconexión es el de EJ-N4.4 que pide [T-N4.1.1](#t-n4-1-1), en lugar del modal de la plantilla: `Components/Layout/AvisoDeReconexion.razor` y su JavaScript, iguales a los de EJ-N4.4, y su hoja aislada, que toma los colores de estos tokens (`--warning`, `--warning-tint` y `--ink`). En Chromium, con el servidor congelado, el aviso aparece abajo con un solo texto, «La reconexión falló. Volvemos a intentar en 0 segundos.», en una región `status`, y se oculta al volver el circuito (`SALIDA.md`, «Corrida del 2026-12-10», bloque 9, y la captura `capturas/n4.19-10-aviso-reconectando.png`). Los valores son neutros, de ejemplo, no medidos.
 
 ```css
 /* Los tokens del panel: la única fuente de color, forma, sombra y movimiento.
@@ -1639,7 +1640,7 @@ Resuelve dos cosas. La agrupación: «Red vial» junta Zonas, Rutas y Tramos, y 
 
 **Respuesta: se vuelve un cajón: debajo de 992 px de ancho se oculta, lo abre un botón de la barra y lo cierran el fondo oscuro o la navegación; desde 992 px queda anclado a la izquierda.**
 
-Resuelve que en una pantalla angosta la página no quede apretada contra el menú, sin perder la navegación. En EJ-N4.19 la regla está en `panel.css`, con el punto de corte `@media (max-width: 991.98px)`. Debajo de los 1024 px se oculta además el menú horizontal de la barra, y el cajón queda como único camino. El número 992 es criterio del material: lo toma de la forma del sistema de diseño del panel, que dejó el menú anclado porque, como cajón en todos los anchos, la navegación no se veía nunca. En Chromium, a 992 px el menú está anclado y a 991 px es un cajón cerrado; a 1025 px el menú horizontal se ve y a 1024 px no (`SALIDA.md`, «En un navegador», bloque 6). Pero el botón del cajón se ve también a 992 y a 1280 px, con el menú anclado: en `panel.css`, `.topbar__menu { display: none; }` queda anulada por la regla `.icon-btn`, que viene después con la misma especificidad. Es un defecto del ejemplo. Lo que sí está medido es el estado: el botón abre el cajón y cambia su `aria-expanded`, el fondo lo cierra, y al navegar se cierra y se abre el grupo de la sección nueva (`El_cajon_abre_con_el_boton_y_cierra_con_el_fondo` y `Al_navegar_se_cierra_el_cajon_y_se_abre_el_grupo_de_la_seccion`, paso 4). Lo de «al navegar» lo midió bUnit, que avisa el cambio de ruta con un `NavigationManager` de prueba. En un navegador, con la navegación mejorada, la fuente oficial dice que los manejadores de `LocationChanged` «are typically invoked» y que no hay garantía de que corran ([Microsoft Learn, *ASP.NET Core Blazor navigation*](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0), «Enhanced navigation and form handling»). De ese aviso dependen `AlNavegar` y el ítem activo del `NavLink`, que está dentro del componente interactivo, después de seguir un enlace. En Chromium corrieron: al seguir un enlace desde el cajón, el cajón se cerró y el ítem activo pasó a la sección nueva (bloques 4 y 7). Que corran siempre, la fuente no lo garantiza. Lo medido es el estado con que cada página llega del servidor. Sin Bootstrap (una biblioteca de CSS y JavaScript muy usada) ni JavaScript de menús: el cajón es un campo `bool` del componente y una clase `is-open`. **Qué no es:** un cajón en todos los anchos, que obliga a abrir el menú para saber dónde se está. Tampoco es un menú que se encoge hasta dejar sólo íconos sin rótulo.
+Resuelve que en una pantalla angosta la página no quede apretada contra el menú, sin perder la navegación. En EJ-N4.19 la regla está en `panel.css`, con el punto de corte `@media (max-width: 991.98px)`. Debajo de los 1024 px se oculta además el menú horizontal de la barra, y el cajón queda como único camino. El número 992 es criterio del material: lo toma de la forma del sistema de diseño del panel, que dejó el menú anclado porque, como cajón en todos los anchos, la navegación no se veía nunca. En Chromium, a 992 px el menú está anclado y a 991 px es un cajón cerrado; a 1025 px el menú horizontal se ve y a 1024 px no (`SALIDA.md`, «En un navegador», bloque 6). El botón del cajón se oculta a 992 y a 1280 px, con el menú anclado, y aparece a 991 px: en `panel.css`, `.topbar__menu { display: none; }` va después de `.icon-btn`, que tiene la misma especificidad (`SALIDA.md`, «Corrida del 2026-12-10»; en la corrida anterior iba antes, y el botón se veía). Lo que sí está medido es el estado: el botón abre el cajón y cambia su `aria-expanded`, el fondo lo cierra, y al navegar se cierra y se abre el grupo de la sección nueva (`El_cajon_abre_con_el_boton_y_cierra_con_el_fondo` y `Al_navegar_se_cierra_el_cajon_y_se_abre_el_grupo_de_la_seccion`, paso 4). Lo de «al navegar» lo midió bUnit, que avisa el cambio de ruta con un `NavigationManager` de prueba. En un navegador, con la navegación mejorada, la fuente oficial dice que los manejadores de `LocationChanged` «are typically invoked» y que no hay garantía de que corran ([Microsoft Learn, *ASP.NET Core Blazor navigation*](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0), «Enhanced navigation and form handling»). De ese aviso dependen `AlNavegar` y el ítem activo del `NavLink`, que está dentro del componente interactivo, después de seguir un enlace. En Chromium corrieron: al seguir un enlace desde el cajón, el cajón se cerró y el ítem activo pasó a la sección nueva (bloques 4 y 7). Que corran siempre, la fuente no lo garantiza. Lo medido es el estado con que cada página llega del servidor. Sin Bootstrap (una biblioteca de CSS y JavaScript muy usada) ni JavaScript de menús: el cajón es un campo `bool` del componente y una clase `is-open`. **Qué no es:** un cajón en todos los anchos, que obliga a abrir el menú para saber dónde se está. Tampoco es un menú que se encoge hasta dejar sólo íconos sin rótulo.
 
 ```mermaid
 sequenceDiagram
@@ -1964,7 +1965,7 @@ Las reglas de `panel.css` del menú lateral y del cajón (el archivo completo es
 - El ítem activo lo calcula `NavLink` por la ruta; la comparación por prefijo es la que marca la sección en sus páginas de detalle.
 - Dos niveles, un solo mapa: una sección nueva se agrega en un lugar.
 - El grupo del ítem activo llega abierto.
-- Anclado desde 992 px, cajón debajo; medido en Chromium. El botón del cajón, que debería ocultarse con el menú anclado, se ve: es un defecto de `panel.css`.
+- Anclado desde 992 px, cajón debajo; medido en Chromium. El botón del cajón se oculta con el menú anclado (1280 y 992 px) y aparece a 991 px, porque en `panel.css` la regla `.topbar__menu { display: none; }` va después de `.icon-btn`.
 
 #### 7. Anexo
 
@@ -2245,9 +2246,9 @@ public partial class HojaTests
         Assert.That(hallazgos, Is.Empty, "ni <style> ni style= en un componente");
     }
 
-    // Las hojas que no son de la pantalla: los dos archivos de tokens, donde viven los colores, y la hoja
-    // aislada del modal de reconexión, que viene así de la plantilla de .NET y no se toca.
-    private static readonly string[] HojasConColores = ["tokens.css", "marca.css", "ReconnectModal.razor.css"];
+    // Las hojas que no son de la pantalla: los dos archivos de tokens, donde viven los colores. La hoja aislada del
+    // aviso de reconexión (AvisoDeReconexion.razor.css) no está en la lista: usa var(--…), como panel.css.
+    private static readonly string[] HojasConColores = ["tokens.css", "marca.css"];
 
     private static IEnumerable<(string Ruta, string[] Lineas)> HojasDelPanel() =>
         Fuentes.Archivos("*.css").Where(a => !HojasConColores.Contains(Path.GetFileName(a.Ruta)));
@@ -2331,7 +2332,7 @@ public partial class HojaTests
 }
 ```
 
-La primera versión de estas pruebas tenía dos huecos. La de colores miraba sólo los `.razor` y `panel.css`, y buscaba colores en hexadecimal y con `rgb`/`hsl`, no los que tienen nombre, como `white` o `red`: una hoja aislada nueva con un color pasaba. Y ninguna prueba miraba el foco visible. Las de arriba los cierran. La prueba de colores lee todas las hojas del panel salvo los tokens, la marca y `ReconnectModal.razor.css`, que viene de la plantilla, y reconoce los colores con nombre con la lista de `System.Drawing.Color`. La cuarta prueba pide `:focus-visible` en enlaces y botones, y ningún `outline: none` ni `outline: 0`. Dos fallas provocadas lo muestran (`SALIDA.md`, pasos 9 y 10): una hoja aislada nueva, `ListaDeTramos.razor.css`, con `h2 { color: teal; }`, y una regla que borra el contorno del foco:
+La primera versión de estas pruebas tenía dos huecos. La de colores miraba sólo los `.razor` y `panel.css`, y buscaba colores en hexadecimal y con `rgb`/`hsl`, no los que tienen nombre, como `white` o `red`: una hoja aislada nueva con un color pasaba. Y ninguna prueba miraba el foco visible. Las de arriba los cierran. La prueba de colores lee todas las hojas del panel salvo los tokens y la marca, también la del aviso de reconexión, y reconoce los colores con nombre con la lista de `System.Drawing.Color`. La cuarta prueba pide `:focus-visible` en enlaces y botones, y ningún `outline: none` ni `outline: 0`. Dos fallas provocadas lo muestran (`SALIDA.md`, pasos 9 y 10): una hoja aislada nueva, `ListaDeTramos.razor.css`, con `h2 { color: teal; }`, y una regla que borra el contorno del foco:
 
 ```text
 $ grep -rn -E '#[0-9a-fA-F]{3,8}|rgb|hsl' src/EJ-N4.19.Tramos.Panel/Components/Pages/ListaDeTramos.razor.css
@@ -3336,7 +3337,7 @@ La guía de UX de Lab-Documentos pone ahí el límite: «El mensaje de error es 
 
 **Respuesta: porque la API lo dice: el rechazo publica el mensaje bajo el nombre del campo del pedido, en `errors`, con la misma forma que el 400.**
 
-Resuelve el mensaje en su lugar sin que el panel repita la regla ni busque palabras en el texto. En [T-N3.1.3](Arquitectura-NET-Clean-3-API.md#t-n3-1-3) el 422 traía el mensaje sólo en `detail`, sin campo; con eso, el panel sólo podía ponerlo arriba, lejos del dato. Para este capítulo, la excepción del dominio lleva el campo que rompió la regla, y el controlador lo publica en `errors` (parte 4). EJ-N4.11 y EJ-N4.20 usan otra forma del mismo 422, con el campo en `Extensions["dato"]` ([T-N4.3.2](#t-n4-3-2)); unificarlas queda pendiente de una corrida. Microsoft documenta, para los formularios de Blazor, que un mensaje asociado a un campo va a ese campo: «Validation results that identify a member are associated with that field. Results without a member name are associated with the model and appear in a validation summary rather than a field's `ValidationMessage` component» (`MS-FV`, «When validation runs»). La pantalla hace lo mismo con lo que manda la API. **Qué no es:** validar en el panel. El panel no sabe que la ruta `RN1234` no existe; sólo sabe que la API dijo que el campo `Codigo` rompió una regla, y con qué texto.
+Resuelve el mensaje en su lugar sin que el panel repita la regla ni busque palabras en el texto. En [T-N3.1.3](Arquitectura-NET-Clean-3-API.md#t-n3-1-3) el 422 traía el mensaje sólo en `detail`, sin campo; con eso, el panel sólo podía ponerlo arriba, lejos del dato. Para este capítulo, la excepción del dominio lleva el campo que rompió la regla, y el controlador lo publica en `errors` (parte 4). EJ-N4.11 y EJ-N4.20 usan otra forma del mismo 422, con el campo en `Extensions["dato"]` ([T-N4.3.2](#t-n4-3-2)). El código no da un criterio para elegir: en los tres ejemplos el 422 sale de la misma excepción del dominio, con el campo que rompió la regla, y la validación del modelo es el 400, con `errors`. Las dos formas son una deuda de esta versión de la guía. Unificarlas queda para la siguiente, y arrastra a lo que lee `dato`: EJ-N4.11, EJ-N4.20, EJ-N5.9, EJ-N12.26 y la API y las pruebas de ID-1. Microsoft documenta, para los formularios de Blazor, que un mensaje asociado a un campo va a ese campo: «Validation results that identify a member are associated with that field. Results without a member name are associated with the model and appear in a validation summary rather than a field's `ValidationMessage` component» (`MS-FV`, «When validation runs»). La pantalla hace lo mismo con lo que manda la API. **Qué no es:** validar en el panel. El panel no sabe que la ruta `RN1234` no existe; sólo sabe que la API dijo que el campo `Codigo` rompió una regla, y con qué texto.
 
 **¿Qué pasa con el texto que manda el framework cuando al pedido le falta un dato?**
 
@@ -3654,8 +3655,8 @@ Dos límites, para no buscar lo que no está. **La modificación del bacheo** (H
 **Ejemplo base: EJ-N4.20 (AC), el ABM de tramos.** Lo usan las cinco secciones; cada una muestra los archivos que le tocan.
 - **Qué demuestra.** La lista, el alta, la modificación y la baja de tramos en el panel, sobre la API por loopback (la dirección `127.0.0.1`, que apunta al mismo equipo): el orden, el filtro, la página y su tamaño viven en la dirección y la base corta la página; los dos vacíos («todavía no hay tramos» y «ningún tramo coincide con el filtro») son estados distintos; el alta va en dos pasos con el `Wizard`; el rechazo del servidor queda en el modal, debajo de su campo, con lo escrito intacto; el acuse sale del resultado y la lista se vuelve a leer; la baja pasa por la guarda del `Dialog`, que nombra el tramo. Tres fallas provocadas: el acuse puesto antes de llamar a la API, cambiar el orden sin volver a la página 1 y el filtro escrito en LINQ sobre el código.
 - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y PostgreSQL con PostGIS en la imagen `postgis/postgis:18-3.7`, con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías. Es la solución completa en este paso: una copia del último eslabón de la cadena de código de la guía 1 (EJ-N3.16, [T-N3.1.5](Arquitectura-NET-Clean-3-API.md#t-n3-1-5)) con el panel de EJ-N4.19 ([U-N4.9](#u-n4-9)) y la biblioteca de EJ-N4.13 ([T-N4.4.5](#t-n4-4-5)), con el prefijo `EJ-N4.20.` en cada proyecto. El panel referencia sólo `Contracts` y la biblioteca: no ve Application ni Domain. Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones de `Directory.Packages.props`.
-- **Resultado esperado.** El de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 191 pruebas en verde sin la API en marcha (50 del dominio, 15 de Application, 39 de Infrastructure, 33 de la API y 54 del panel), y 5 más del panel contra la API de verdad; cada falla provocada deja en rojo las pruebas que la miran (partes 4 de [T-N4.3.2](#t-n4-3-2), [T-N4.3.4](#t-n4-3-4) y [T-N4.3.5](#t-n4-3-5)).
-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, con `README.md`, `sembrar.sql` y `SALIDA.md` (corrida del 2026-12-09, PostgreSQL 18.7 y PostGIS 3.7.0); revisión `aa7a889`.
+- **Resultado esperado.** El de la corrida del 2026-12-10 (`SALIDA.md`, tercera corrida): build con 0 errores y 2 avisos `NU1903` de `Microsoft.Extensions.Validation` 10.0.13, que llega a los proyectos de pruebas por bUnit: una vulnerabilidad publicada del paquete fijado, no del ejemplo, y esta guía no cambia la versión fijada (en la corrida del 2026-12-09, 0 avisos); 191 pruebas en verde sin la API en marcha (50 del dominio, 15 de Application, 39 de Infrastructure, 33 de la API y 54 del panel); de las 5 del panel contra la API de verdad, 3 en verde en la tanda: el alta válida falla en la tanda y sola pasa (paso 8, más abajo); cada falla provocada deja en rojo las pruebas que la miran (partes 4 de [T-N4.3.2](#t-n4-3-2), [T-N4.3.4](#t-n4-3-4) y [T-N4.3.5](#t-n4-3-5)).
+- **Dónde.** `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, con `README.md`, `sembrar.sql` y `SALIDA.md` (corrida del 2026-12-09, PostgreSQL 18.7 y PostGIS 3.7.0); revisión `00047e9`.
 - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco al abrir el modal, el anuncio del acuse por un lector de pantalla, F5 apretado por una persona); las pruebas miran el HTML que manda el servidor (`curl`) y el que dibuja bUnit.
 - **La imagen de PostGIS, por su digest:** `postgis/postgis:18-3.7` es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (creada el 2026-12-07), leído con `docker image inspect` el 2026-12-09 sobre la imagen local con esa etiqueta, la que usó la segunda corrida de EJ-N4.11 y EJ-N4.20 (sus `SALIDA.md`, pasos 14 y 15).
 - **Los datos.** Los del conjunto de ejemplo del caso (las rutas `RN9999` y `RN9998`, los tramos `RN99990020` y `RN99990030`, el bacheo del km 3,25), más 21 tramos de `RN9998` (`RN99980010` a `RN99980210`, de 5 en 5 km) para tener tres páginas: ILUSTRATIVO.
@@ -3682,6 +3683,18 @@ dotnet build EJ-N4.20-ABM-Tramos.slnx
 dotnet test EJ-N4.20-ABM-Tramos.slnx --filter Category\!=Api
 ```
 
+Las 5 pruebas de la categoría `Api` (paso 8) piden la base migrada y sembrada, y la API en marcha; las páginas del paso 10, el panel. Dentro del SDK (`SALIDA.md`, pasos 16 y 17):
+
+```bash
+dotnet ef database update --project src/EJ-N4.20.Tramos.Infrastructure --startup-project src/EJ-N4.20.Tramos.WebAPI
+# la semilla (arriba), y después:
+dotnet run --project src/EJ-N4.20.Tramos.WebAPI --urls http://127.0.0.1:5080 &
+Api__BaseUrl=http://127.0.0.1:5080/ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter Category=Api --logger "console;verbosity=detailed"
+dotnet run --project src/EJ-N4.20.Tramos.Panel --urls http://127.0.0.1:5081 &
+curl -s -o /tmp/p.html -w '%{http_code} /tramos?page=3&size=10&orden=codigo\n' 'http://127.0.0.1:5081/tramos?page=3&size=10&orden=codigo'
+```
+
+Las otras cuatro direcciones del paso 10 se piden igual: `/tramos?page=1&size=10&orden=-codigo&q=rn9999`, `/tramos?q=zz`, `/tramos?page=abc&size=7&orden=nombre` y `/tramos/8f1c2a3e-0000-4000-8000-000000000020`. Las pruebas escriben en la base: para repetirlas, la base se vacía y se siembra otra vez. En la corrida del 2026-12-10 pasaron 3 de 5: `El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube` no encuentra `#alta-codigo` cuando corre en la tanda, justo después de `El_alta_con_una_ruta_que_no_existe…`, y sola pasa («Tramo RN99990040 guardado.»); `La_pagina_3_la_corta_la_API…` falla porque espera el tramo de ese alta (paso 16).
 
 El segundo ejemplo del capítulo, **EJ-N4.11 (AC), el alta de un bacheo**, se presenta en [T-N4.3.1](#t-n4-3-1) y lo usan también [T-N4.3.3](#t-n4-3-3) y [T-N4.3.5](#t-n4-3-5). **EJ-N4.12 (AC)**, la vista de consulta de sólo lectura del tramo con el estado «sin permiso», es de este capítulo en el temario, pero pide el ingreso: se construye con [U-N4.5](#u-n4-5) y se presenta allí.
 
@@ -4894,6 +4907,17 @@ Failed: 3
 
 El mensaje sugiere traer los tramos a la memoria (`ToList`) y filtrar ahí. Sería volver al filtro de EJ-N4.5: con la lista paginada, la base mandaría todos los tramos para quedarse con diez. La salida que eligió el ejemplo es la otra que el mensaje ofrece, «rewrite the query»: una sola condición en SQL, con parámetro, y el resto en LINQ.
 
+Cómo se provoca y cómo se deshace (`SALIDA.md`, paso 18): `cp` guarda el archivo antes del cambio y lo devuelve después; el `diff` sin salida y las 5 pruebas en verde lo confirman.
+
+```bash
+cp src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs /tmp/ConsultaDeTramos.cs.orig
+sed -i 's#_context.Tramos.FromSql(.*LIKE {patron}""");#_context.Tramos.Where(t => t.Codigo!.Valor.Contains(consulta.Texto.Trim().ToUpperInvariant()));#' src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+dotnet test tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj --filter FullyQualifiedName~PaginaDeTramosTests   # rc 1: 3 de 5 en rojo
+cp /tmp/ConsultaDeTramos.cs.orig src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs
+diff -u /tmp/ConsultaDeTramos.cs.orig src/EJ-N4.20.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeTramos.cs   # rc 0
+dotnet test tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj --filter FullyQualifiedName~PaginaDeTramosTests   # rc 0: 5 de 5
+```
+
 #### 5. Preguntas guía
 
 - ¿Qué estado muestra la grilla cuando el filtro no encuentra nada, y qué acción ofrece? ¿Y cuando no hay ningún tramo cargado?
@@ -6071,6 +6095,17 @@ Failed: 2
 
 Nada se rompe a la vista: la página 3 del orden descendente existe y tiene tramos. Por eso la regla necesita su prueba.
 
+Cómo se provoca y cómo se deshace (`SALIDA.md`, paso 18): `cp` guarda el archivo antes del cambio y lo devuelve después; el `diff` sin salida y las pruebas en verde lo confirman.
+
+```bash
+cp src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs /tmp/EstadoDeLaLista.cs.orig
+sed -i 's/this with { Orden = orden, Page = 1 }/this with { Orden = orden }/' src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~EstadoDeLaListaTests|FullyQualifiedName~La_pagina_3'   # rc 1: 2 en rojo
+cp /tmp/EstadoDeLaLista.cs.orig src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs
+diff -u /tmp/EstadoDeLaLista.cs.orig src/EJ-N4.20.Tramos.Panel/Datos/EstadoDeLaLista.cs   # rc 0
+dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter 'FullyQualifiedName~EstadoDeLaListaTests|FullyQualifiedName~La_pagina_3'   # rc 0: 9 en verde y 1 ignorada (la de la categoría Api, sin API)
+```
+
 #### 5. Preguntas guía
 
 - ¿Qué parámetros tiene que llevar la dirección para que otra persona vea exactamente la misma parte de la lista? ¿Y cuál no hace falta, porque tiene un valor por omisión?
@@ -6291,7 +6326,7 @@ Con un 422 del destino, el mensaje queda en el modal, debajo del destino, con lo
                          <p class="form__error" id="alta-destino-error">La progresiva de destino tiene que ser mayor que la de origen.</p></div>
 ```
 
-Contra la API de verdad, por loopback (paso 8):
+Contra la API de verdad, por loopback (paso 8, corrida del 2026-12-09; en la del 2026-12-10, el alta válida no encontró `#alta-codigo` en la tanda y sola pasó: ver la apertura):
 
 ```text
   Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [1 s]
@@ -6338,6 +6373,17 @@ Failed: 1
 ```
 
 Con un 201 la falla no se ve: el acuse sale igual, sólo que antes. La única prueba que la detecta es la del rechazo.
+
+Cómo se provoca y cómo se deshace (`SALIDA.md`, paso 18): `cp` guarda el archivo antes del cambio y lo devuelve después; el `diff` sin salida y las 13 pruebas en verde lo confirman.
+
+```bash
+cp src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor /tmp/AbmDeTramos.razor.orig
+sed -i '/var resultado = await Api.AltaAsync(pedido);/i\        acuse = "Tramo guardado.";' src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~AbmDeTramosTests   # rc 1: 1 de 13 en rojo
+cp /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor
+diff -u /tmp/AbmDeTramos.razor.orig src/EJ-N4.20.Tramos.Panel/Components/Abm/AbmDeTramos.razor   # rc 0
+dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~AbmDeTramosTests   # rc 0: 13 de 13
+```
 
 **EJ-N4.11 (AC, ver [T-N4.3.1](#t-n4-3-1)): el acuse desde la lista del servidor.** El formulario no da el acuse: con el 201 va a la lista con el Id nuevo, y la lista lo busca entre los bacheos que devolvió la API (completa, se escribe a mano):
 
@@ -6794,10 +6840,10 @@ La página del alta, en el panel, que concede o niega el cambio de paso:
             }
         </WizardStep>
         <WizardStep Number="2">
-            <label for="inicio">Progresiva de inicio (km)</label>
-            <input id="inicio" type="number" step="0.001" @bind="_alta.ProgresivaInicio" />
-            <label for="fin">Progresiva de fin (km)</label>
-            <input id="fin" type="number" step="0.001" @bind="_alta.ProgresivaFin" />
+            <label for="origen">Progresiva de origen (km)</label>
+            <input id="origen" type="number" step="0.001" @bind="_alta.ProgresivaOrigenKm" />
+            <label for="destino">Progresiva de destino (km)</label>
+            <input id="destino" type="number" step="0.001" @bind="_alta.ProgresivaDestinoKm" />
         </WizardStep>
         <WizardStep Number="3">
             <label for="superficie">Superficie</label>
@@ -6839,14 +6885,14 @@ else
         _enCurso = true;
         await Task.Delay(500); // ILUSTRATIVO: aquí iría la llamada a la API.
         _enCurso = false;
-        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaInicio} a {_alta.ProgresivaFin}, {_alta.Superficie}. Este ejemplo no llama a la API.";
+        _resumen = $"Datos listos para enviar: {_alta.Codigo}, km {_alta.ProgresivaOrigenKm} a {_alta.ProgresivaDestinoKm}, {_alta.Superficie}. Este ejemplo no llama a la API.";
     }
 
     private sealed class AltaEnPasos
     {
         public string Codigo { get; set; } = string.Empty;
-        public decimal ProgresivaInicio { get; set; }
-        public decimal ProgresivaFin { get; set; }
+        public decimal ProgresivaOrigenKm { get; set; }
+        public decimal ProgresivaDestinoKm { get; set; }
         public string Superficie { get; set; } = "Pavimentada";
     }
 }
@@ -7440,7 +7486,7 @@ Resuelve la repetición y el tema. En EJ-N4.13 la captura pone `data-theme="dark
 
 **Respuesta: midiendo la relación de contraste del par; para texto normal, el piso es 4,5:1.**
 
-Resuelve el texto que no se lee. WCAG 2.2, criterio 1.4.3 (nivel AA): «The visual presentation of text and images of text has a contrast ratio of at least 4.5:1», con una excepción: «Large-scale text and images of large-scale text have a contrast ratio of at least 3:1», donde grande es «at least 18 point or 14 point bold» (`WCAG22`). Medido con `contraste.cs` en EJ-N4.7: en el laboratorio, `--color-text-tertiary` (`#8A8A82`) da 3,48:1 sobre blanco y 3,08:1 sobre su fondo secundario, y en `Componentes.css` se usa en 5 reglas como color de texto y en 1 como relleno de una serie de gráfico, `.mq-serie-6` (`SALIDA.md` de EJ-N4.7, pasos 10 y 11). Para ese relleno no rige el 1.4.3 sino el 1.4.11, el de lo que no es texto: «at least 3:1 against adjacent color(s)» (`WCAG22`). En EJ-N4.13 los 7 pares medidos pasan en los dos temas; el menor, 6,61:1 (`SALIDA.md`, paso 9). Qué texto pinta cada regla del laboratorio, y de qué tamaño, no se midió. **Qué no es:** «está en los tokens, entonces está bien». Tener tokens ordena los valores; no los vuelve legibles.
+Resuelve el texto que no se lee. WCAG 2.2, criterio 1.4.3 (nivel AA): «The visual presentation of text and images of text has a contrast ratio of at least 4.5:1», con una excepción: «Large-scale text and images of large-scale text have a contrast ratio of at least 3:1», donde grande es «at least 18 point or 14 point bold» (`WCAG22`). Medido con `contraste.cs` en EJ-N4.7: en el laboratorio, `--color-text-tertiary` (`#8A8A82`) da 3,48:1 sobre blanco y 3,08:1 sobre su fondo secundario, y en `Componentes.css` se usa en 5 reglas como color de texto y en 1 como relleno de una serie de gráfico, `.mq-serie-6` (`SALIDA.md` de EJ-N4.7, pasos 10 y 11). Para ese relleno no rige el 1.4.3 sino el 1.4.11, el de lo que no es texto: «at least 3:1 against adjacent color(s)» (`WCAG22`). En EJ-N4.13 los 7 pares medidos pasan en los dos temas; el menor, 6,61:1, el de `--ink-soft` sobre `--primario-tint` en el tema oscuro (`SALIDA.md`, pasos 9 y 20: «--ink-soft #B5C4BF sobre --primario-tint #1F3A48: 6.61:1, pasa 4,5:1»). Qué texto pinta cada regla del laboratorio, y de qué tamaño, no se midió. **Qué no es:** «está en los tokens, entonces está bien». Tener tokens ordena los valores; no los vuelve legibles.
 
 **¿Cómo se decide qué queda arriba cuando dos piezas se superponen (la barra, un menú, la consola, un modal)?**
 
@@ -8385,7 +8431,7 @@ El estado en curso no se ve en el HTML del servidor (pide clics en el circuito);
 
 La prueba está en `tests/EJ-N4.13.Componentes.Tests/WizardTests.cs` y se escribe con bUnit ([T-N5.5.2](../02-Pruebas/Pruebas.md#t-n5-5-2)). En `AltaDeTramo` el acto en curso es una espera de medio segundo, ILUSTRATIVA: no hay API.
 
-**EJ-N4.20 (AC, ver la apertura de [U-N4.3](#u-n4-3)).** El ABM de tramos sobre la API. Aquí se usa lo que toca a las acciones: el orden de la fila, la baja aparte con su guarda, la baja que el servidor rechaza y el alta en curso. El componente `AbmDeTramos.razor` va entero en la parte 4 de [T-N4.3.2](#t-n4-3-2); de la fila importa esto (`AbmDeTramos.razor:L97-L112`): «ver» es un enlace (`<a href="tramos/{id}">`), porque lleva a otra dirección; «editar» y «⋮» son botones de ícono, cada uno con su rótulo accesible, escrito en el marcado como `aria-label="Editar el tramo @nombre"` y `aria-label="Más acciones del tramo @nombre"`, donde `@nombre` es el código del tramo (L89); y «Dar de baja» es un botón con `role="menuitem"` dentro del panel del menú, que lleva `hidden` mientras está cerrado. La corrida mide sólo el rótulo de «ver» («Ver el tramo RN99990020», en la prueba de abajo). Dónde: `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, revisión `aa7a889`, `SALIDA.md`, pasos 4, 8 y 10.
+**EJ-N4.20 (AC, ver la apertura de [U-N4.3](#u-n4-3)).** El ABM de tramos sobre la API. Aquí se usa lo que toca a las acciones: el orden de la fila, la baja aparte con su guarda, la baja que el servidor rechaza y el alta en curso. El componente `AbmDeTramos.razor` va entero en la parte 4 de [T-N4.3.2](#t-n4-3-2); de la fila importa esto (`AbmDeTramos.razor:L97-L112`): «ver» es un enlace (`<a href="tramos/{id}">`), porque lleva a otra dirección; «editar» y «⋮» son botones de ícono, cada uno con su rótulo accesible, escrito en el marcado como `aria-label="Editar el tramo @nombre"` y `aria-label="Más acciones del tramo @nombre"`, donde `@nombre` es el código del tramo (L89); y «Dar de baja» es un botón con `role="menuitem"` dentro del panel del menú, que lleva `hidden` mientras está cerrado. La corrida mide sólo el rótulo de «ver» («Ver el tramo RN99990020», en la prueba de abajo). Dónde: `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, revisión `00047e9`, `SALIDA.md`, pasos 4, 8 y 10.
 
 El orden lo mide una prueba del panel escrita con bUnit, que dibuja el ABM sin navegador contra una API falsa (un doble de prueba, [T-N5.2.2](../02-Pruebas/Pruebas.md#t-n5-2-2)) y lee, en la primera fila, cada elemento que tiene `data-accion`, un atributo `data-` que el ejemplo pone en cada acción para que la prueba la encuentre sin depender del texto ni del estilo (fragmento de `tests/EJ-N4.20.Tramos.Panel.Tests/AbmDeTramosTests.cs`; `Dibujar()` es el ayudante del mismo archivo que dibuja el componente):
 
@@ -8436,7 +8482,14 @@ pagina_tramos_page_3_size_10_orden_codigo.html
   fila: RN99990020 | Pavimentada | 0 km | 12,5 km | (menú «⋮»: Dar de baja, oculto)
 ```
 
-El «⋮» es lo que las prácticas de ARIA del W3C llaman *menu button* (botón de menú), el término para buscarlo: «A menu button is a button that opens a menu as described in the Menu and Menubar Pattern» (`APG-BOTON-MENU`). Con el teclado, el patrón pide más que `aria-haspopup`: «Enter: opens the menu and places focus on the first menu item», y dentro del menú, Escape tiene que «Close the menu that contains focus and return focus to the element or context» desde el que se abrió (`APG-MENU`). El menú de la fila de EJ-N4.20 no mueve el foco ni atiende teclas, y ninguna corrida lo probó con el teclado: SIN VERIFICAR.
+El «⋮» es lo que las prácticas de ARIA del W3C llaman *menu button* (botón de menú), el término para buscarlo: «A menu button is a button that opens a menu as described in the Menu and Menubar Pattern» (`APG-BOTON-MENU`). Con el teclado, el patrón pide más que `aria-haspopup`: «Enter: opens the menu and places focus on the first menu item», y dentro del menú, Escape tiene que «Close the menu that contains focus and return focus to the element or context» desde el que se abrió (`APG-MENU`). El menú de la fila de EJ-N4.20 no atiende teclas, y medido con el teclado en Chromium (`SALIDA.md` de EJ-N4.20, paso 20) cumple sólo la primera mitad. Enter lo abre, porque «⋮» es un `<button>` y la tecla vale como clic (`aria-expanded="true"`), pero el foco se queda en «⋮» y no pasa a «Dar de baja». Escape no lo cierra; se cierra con otro Enter:
+
+```text
+  antes, con el foco en «⋮»: aria-expanded=false; menú oculto; foco en button[data-accion=mas]
+  después de Enter: aria-expanded=true; menú visible; foco en button[data-accion=mas]
+  después de Escape: aria-expanded=true; menú visible; foco en button[data-accion=mas]
+  después de otro Enter: aria-expanded=false; menú oculto; foco en button[data-accion=mas]
+```
 
 Al elegir «Dar de baja», la guarda nombra el tramo: «¿Dar de baja el tramo RN99990030?», con «Cancelar» en `btn--secundario` y «Dar de baja» en `btn--danger` (paso 4; el diálogo es el de [T-N4.4.2](#t-n4-4-2)). Contra la API de verdad (paso 8):
 
@@ -8516,7 +8569,7 @@ El artefacto es la tabla de acciones de una pantalla, que no tiene archivo de pl
 - `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
 - W3C WAI, *ARIA Authoring Practices Guide: Menu Button Pattern* (`APG-BOTON-MENU`), https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/ (consultada el 2026-12-09): «About This Pattern», «Keyboard Interaction».
 - W3C WAI, *ARIA Authoring Practices Guide: Menu and Menubar Pattern* (`APG-MENU`), https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ (consultada el 2026-12-09): «Keyboard Interaction», Escape.
-- `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/SALIDA.md` del repositorio de guías, revisión `aa7a889` (corrida del 2026-12-09; las imágenes, las de la apertura de [U-N4.3](#u-n4-3)).
+- `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/SALIDA.md` del repositorio de guías, revisión `00047e9` (corrida del 2026-12-09; las imágenes, las de la apertura de [U-N4.3](#u-n4-3)).
 
 <a id="u-n4-5"></a>
 ## U-N4.5 Ingreso y vista por nivel

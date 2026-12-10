@@ -101,6 +101,7 @@ Para un marco que no estudiaste, a partir de su ejemplo. Cada celda, con la ruta
 - **La velocidad.** Los tiempos de cada `SALIDA.md` son de un modelo chico en CPU, en una máquina compartida, y cada marco hace un número distinto de llamadas: no se comparan entre filas.
 - **La calidad con otro modelo.** Todas las corridas usan `qwen3.5:4b` en el servidor Ollama local, con el razonamiento apagado y un tope de 256 tokens. Con otro modelo, las fallas pueden ser otras.
 - **El Claude Agent SDK.** Se menciona en T-N11.4.2, sin ejemplo ni fila.
+- **El prompt estructurado.** No es un marco: es un archivo que se escribe una vez y se reusa, en [`09-Prompt-Estructurado/`](09-Prompt-Estructurado/README.md) (EJ-N11.17, T-N11.3.4), sin fila.
 - **Los marcos de organizar, resolviendo las tareas.** Piden una sesión con un agente de código y un modelo; no se corrió ninguna.
 
 ## Cotejo

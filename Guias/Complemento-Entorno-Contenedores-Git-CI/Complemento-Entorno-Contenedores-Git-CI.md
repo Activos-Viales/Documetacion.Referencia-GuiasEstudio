@@ -204,9 +204,13 @@ Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.3/` del repositorio de guías (`REA
 #### 5. Preguntas guía
 
 - Abrís el repositorio y un archivo tiene una línea que no entendés: ¿con qué orden sabés quién la escribió y en qué commit, y qué leés después?
+  *Pista:* parte 2, el tercer bloque; parte 4, la salida de `git blame` del paso 5.
 - Te pasan un repositorio con un solo commit que dice «cambios» y 40 archivos: ¿qué no vas a poder responder dentro de un mes?
+  *Pista:* parte 2, el segundo y el tercer bloque, y la primera fila de la parte 6.
 - ¿Qué tendría que estar en la historia para que una persona que clona el repositorio en otra computadora no necesite preguntarte nada?
+  *Pista:* parte 4, el paso 1, los diez archivos del commit inicial; parte 3, la fila E4.
 - ¿Cuándo no aplica? Para guardar los datos de la base: eso es un respaldo ([U-N2.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-6)), no un commit.
+  *Pista:* parte 2, el «qué no es» del segundo bloque, y la última fila de la parte 6.
 
 #### 6. Criterios de calidad
 
@@ -326,9 +330,13 @@ git branch -d feature/2-acceso-postgresql
 #### 5. Preguntas guía
 
 - Tu tarea va a llevar unas 20 horas: ¿cómo la partís para que cada rama respete las 8 h del Plan, y qué integra cada parte?
+  *Pista:* parte 1, el límite de tamaño del Plan; parte 3, la fila E7, y la última fila de la parte 6.
 - Te piden revisar un PR que toca el esquema de la base: ¿cuántos revisores necesita según el Plan, y qué mirás antes de aprobar?
+  *Pista:* parte 1, la revisión que pide el Plan, y el campo «Revisores» de la plantilla del anexo.
 - Una rama lleva diez días abierta: ¿qué riesgo corre, y qué hacés con ella?
+  *Pista:* parte 1, los 7 días corridos; parte 2, el «qué no es» del segundo bloque, y la primera fila de la parte 6.
 - ¿Cuándo no aplica? En la prueba exploratoria: el Plan de Trabajo la acota a «≤ 4 h en rama sin integrar». Esa rama no entra a `main`: lo que se aprende de ella entra después, como un cambio nuevo, con su propia rama corta.
+  *Pista:* parte 6, los antipatrones: integrar la prueba exploratoria.
 
 #### 6. Criterios de calidad
 
@@ -489,9 +497,13 @@ hint: "git config advice.addIgnoredFile false"
 #### 5. Preguntas guía
 
 - ¿Qué archivo de este cambio no debería estar en el repositorio? Mirá `git status --short` antes de cada commit y respondé por cada línea.
+  *Pista:* parte 4, la salida de `git status --short --ignored` y de `git check-ignore`; el anexo, la pregunta de cada patrón.
 - Encontrás `Password=…` en un `appsettings.json` que ya está en `main`: ¿qué hacés primero, y por qué agregar el archivo a `.gitignore` no alcanza?
+  *Pista:* parte 2, el «qué no es» del segundo bloque, y la última fila de la parte 6.
 - Un compañero nuevo clona y la aplicación dice que falta una variable: ¿dónde tendría que encontrar qué variables hacen falta?
+  *Pista:* parte 2, el primer bloque, `.env.example`; parte 3, la fila E4.
 - ¿Cuándo no aplica? A los valores que no son secretos ni dependen de cada computadora, como el nombre de la base del ejemplo: pueden ir en el repositorio. La regla es para lo que, filtrado, deja entrar a alguien.
+  *Pista:* parte 2, el primer bloque: qué lleva `.env.example` además de la clave vacía.
 
 #### 6. Criterios de calidad
 
@@ -650,9 +662,13 @@ Resultado capturado: `git diff --stat` muestra 3 líneas en `THIRD-PARTY-NOTICES
 #### 5. Preguntas guía
 
 - ¿Qué componente nuevo de este cambio va al archivo de avisos de terceros? Respondé con la salida de `dotnet list … --include-transitive`, no de memoria.
+  *Pista:* parte 4, la rama que agrega un componente y su lista con `--include-transitive`; la última fila de la parte 6.
 - Te pasan un repositorio sin `LICENSE`: ¿qué puede hacer el organismo con ese código, y qué le falta saber?
+  *Pista:* parte 2, el primer y el segundo bloque.
 - Un compañero agrega una biblioteca de JavaScript al panel: ¿dónde verificás su licencia, y en qué rama entra su fila?
+  *Pista:* parte 2, el cuarto bloque, y la primera fila de la parte 6.
 - ¿Cuándo no aplica? A las herramientas que no se entregan, como git, el editor o QGIS: se usan para construir y no van en el archivo de avisos.
+  *Pista:* parte 2, el «qué no es» del segundo bloque; parte 3, la fila E3, E5, E6.
 
 #### 6. Criterios de calidad
 
@@ -745,7 +761,7 @@ Resuelve que el programa no dependa de lo que tiene instalado cada computadora. 
 
 «An image is a package of everything a container needs to start», e «Images are immutable. Once built, an image never changes»: diez contenedores creados desde la misma imagen «start from exactly the same files» ([docs.docker.com, *What is an image?*](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/), 2026-12-09). **Qué no es:**
 - **El contenedor.** La imagen es el molde y no corre. El contenedor es el proceso que se crea desde ella, y se puede borrar sin tocar la imagen.
-- **La etiqueta.** La etiqueta es el nombre que se escribe después de los dos puntos: `18-3.7` en `postgis/postgis:18-3.7`. La guía de entorno de Lab-Documentos la define como «Nombre legible que apunta a una imagen», y avisa que «Es mutable: el publicador la mueve» (`GEN:L1353`). La imagen no cambia, pero la etiqueta puede pasar a apuntar a otra imagen. Qué se hace con eso está en [T-N6.3.4](#t-n6-3-4).
+- **La etiqueta.** La etiqueta es el nombre que se escribe después de los dos puntos: `18-3.7` en `postgis/postgis:18-3.7`. La guía de entorno de Lab-Documentos la define como «Nombre legible que apunta a una imagen», y avisa que «Es mutable: el publicador la mueve». La imagen no cambia, pero la etiqueta puede pasar a apuntar a otra imagen. Qué se hace con eso está en [T-N6.3.4](#t-n6-3-4).
 
 **¿Qué puede seguir distinto entre dos equipos aunque los dos usen la misma imagen?**
 
@@ -824,9 +840,13 @@ Dónde: `N5X/e1-que-fija-el-contenedor/` (`experimento.sh` y `fuente/`) y `N5X/s
 #### 5. Preguntas guía
 
 - Te dicen «usá Docker y queda todo igual»: ¿qué dos cosas pueden seguir distintas entre tu equipo y el de tu compañero, aunque los dos usen la misma imagen?
+  *Pista:* parte 2, el tercer bloque; parte 4, los bloques 2 y 3 de la salida de EJ-N6.4.
 - ¿Qué nombre exacto de imagen les pasás a tus compañeros para que bajen la misma base? (sigue en [T-N6.2.2](#t-n6-2-2))
+  *Pista:* parte 2, el segundo bloque; el nombre con su etiqueta, en la parte 2 de T-N6.2.2.
 - Un compañero dice que el contenedor es «una máquina virtual liviana»: ¿qué pregunta le hacés sobre el kernel para mostrarle la diferencia?
+  *Pista:* parte 2, el primer bloque y su diagrama del kernel.
 - ¿Cuándo no aplica? Cuando lo que hay que correr necesita un kernel distinto del que tiene el anfitrión: el contenedor comparte el del anfitrión, y ahí hace falta una VM (criterio de esta guía, que se deduce de la cita de la parte 2).
+  *Pista:* parte 2, el primer bloque, la cita de Docker y el diagrama del kernel.
 
 #### 6. Criterios de calidad
 
@@ -890,7 +910,7 @@ La página de la imagen lo dice así: «This image is based on the official `pos
 
 Lo que trae esa etiqueta no se supone, se mide. En EJ-N6.6, `SELECT version()` dio PostgreSQL 18.7 y `SELECT postgis_lib_version()` dio 3.7.0. **Qué no es:**
 - **Una etiqueta sin versión, como `latest`.** La regla de las guías es versión fija, con su fuente y su fecha ([temario](../../00-Temario/), §3.1, «Versiones»).
-- **El digest.** El digest es la huella `sha256:` del manifiesto de la imagen, la descripción de su contenido: «el mismo digest es siempre el mismo manifiesto» (`GEN:L1354`). EJ-N6.6 corrió con `18-3.7` apuntando a `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, una imagen creada el 2026-12-07. Si la etiqueta se mueve, el digest cambia. Qué hacer con eso es de [T-N6.3.4](#t-n6-3-4), un tema opcional.
+- **El digest.** El digest es la huella `sha256:` del manifiesto de la imagen, la descripción de su contenido: «el mismo digest es siempre el mismo manifiesto». EJ-N6.6 corrió con `18-3.7` apuntando a `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, una imagen creada el 2026-12-07. Si la etiqueta se mueve, el digest cambia. Qué hacer con eso es de [T-N6.3.4](#t-n6-3-4), un tema opcional.
 
 ¿Por qué la 18 y no la 19? Docker Hub también publica `19-3.7` ([lista de etiquetas de `postgis/postgis`](https://hub.docker.com/r/postgis/postgis/tags): actualizada el 2026-12-07, consultada el 2026-12-09). Pero la guía 1 usa el proveedor de .NET para PostgreSQL `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3 (`Directory.Packages.props:L21` del repositorio de guías), y que ese proveedor soporte PostgreSQL 19 está SIN VERIFICAR. Por eso las guías fijan la 18 (criterio de esta guía).
 
@@ -966,7 +986,7 @@ CREATE TABLE tramo (
 );
 
 INSERT INTO tramo (codigo, superficie, geom)
-VALUES ('RN-0001-A', 'asfalto',
+VALUES ('RN99990040', 'Pavimentada',
         ST_GeomFromText('LINESTRING(-58.4000 -34.6000, -58.3500 -34.6200)', 4326));
 
 SELECT id, codigo, superficie, ST_AsText(geom) AS geom,
@@ -974,9 +994,9 @@ SELECT id, codigo, superficie, ST_AsText(geom) AS geom,
 FROM tramo;
 ```
 
-La tabla `tramo` es la mínima para el ejemplo, no el esquema del caso: ése lo arma la guía 1. El tramo `RN-0001-A` y su línea son ILUSTRATIVO, inventados. `4326` es el sistema de referencia de coordenadas (SRC) de latitud y longitud; el SRC es de [T-N9.2.3](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-2-3).
+La tabla `tramo` es la mínima para el ejemplo, no el esquema del caso: ése lo arma la guía 1. El tramo lleva un código y una superficie del caso, `RN99990040` y `Pavimentada`; el tramo y su línea son ILUSTRATIVO, inventados. `4326` es el sistema de referencia de coordenadas (SRC) de latitud y longitud; el SRC es de [T-N9.2.3](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-2-3).
 
-Resultado del contenedor A, en extracto (la salida completa está en `SALIDA.md`, §5):
+Resultado del contenedor A, en extracto (la salida completa está en `SALIDA.md`, §8):
 
 ```text
 PGDATA=/var/lib/postgresql/18/docker
@@ -1008,14 +1028,18 @@ POSTGIS_VERSION=3.7.0+dfsg-2.pgdg13+1
 
 La versión no se toma del nombre de la etiqueta: se lee de `version()` y de `postgis_lib_version()`. La primera vez que se corre en un equipo, el guion también baja la imagen, y Docker imprime la línea `Digest: sha256:…` con la que la bajó.
 
-Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/` del repositorio de guías (`correr.sh`, `paso.sh`, `crear.sql`, `leer.sql` y `SALIDA.md`). Se corrió el 2026-12-09 sobre la revisión `883da15`, y está en la revisión `883da15` del repositorio de guías.
+Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/` del repositorio de guías (`correr.sh`, `paso.sh`, `crear.sql`, `leer.sql` y `SALIDA.md`). Se corrió el 2026-12-09 sobre la revisión `79d501f`, y está en la revisión `329bfb0` del repositorio de guías. Se corrió otra vez el 2026-12-10, con el tramo del caso (`SALIDA.md`, §8).
 
 #### 5. Preguntas guía
 
 - ¿Qué etiqueta escribís, y con qué dos consultas comprobás qué PostgreSQL y qué PostGIS trae?
+  *Pista:* parte 2, el segundo bloque; parte 4, `version()` y `postgis_lib_version()` del contenedor A.
 - Te pasan una configuración con `postgis/postgis:latest`: ¿qué le pedís que cambie, y por qué?
+  *Pista:* parte 2, el «qué no es» del segundo bloque, y la primera fila de la parte 6.
 - ¿Por qué las guías usan la 18 y no la 19, si las dos están publicadas?
+  *Pista:* parte 2, el párrafo «¿Por qué la 18 y no la 19?».
 - ¿Cuándo no aplica? Cuando la base ya existe y la administra otro, como el servidor del organismo. Ahí no se elige la imagen: se usa la versión que hay y se comprueba con las mismas dos consultas.
+  *Pista:* parte 2, el segundo bloque, y la segunda fila de la parte 6.
 
 #### 6. Criterios de calidad
 
@@ -1085,7 +1109,7 @@ Un contenedor se borra seguido: para cambiar de versión, para empezar de nuevo 
 
 **Respuesta: con un bind mount, que monta una carpeta del anfitrión dentro del contenedor.**
 
-Es el «Montaje de una carpeta del host en el contenedor; ambos ven y escriben los mismos archivos» (`GEN:L1355`). En EJ-N6.6, `-v "$DIR":/ej:ro` monta la carpeta del ejemplo en `/ej`, sólo para lectura (`:ro`, *read only*): así el contenedor lee el SQL sin poder cambiarlo. **Qué no es:** un volumen. Los bind mounts «are dependent on the directory structure and OS of the host machine», mientras que el volumen «is completely managed by Docker» (docs.docker.com, *Volumes*, 2026-12-09). Por eso la base va en un volumen y el código en un bind mount (criterio de esta guía).
+Es el «Montaje de una carpeta del host en el contenedor; ambos ven y escriben los mismos archivos». En EJ-N6.6, `-v "$DIR":/ej:ro` monta la carpeta del ejemplo en `/ej`, sólo para lectura (`:ro`, *read only*): así el contenedor lee el SQL sin poder cambiarlo. **Qué no es:** un volumen. Los bind mounts «are dependent on the directory structure and OS of the host machine», mientras que el volumen «is completely managed by Docker» (docs.docker.com, *Volumes*, 2026-12-09). Por eso la base va en un volumen y el código en un bind mount (criterio de esta guía).
 
 **¿De quién queda, en mi computadora, lo que el contenedor escribe en una carpeta montada?**
 
@@ -1148,7 +1172,7 @@ docker run --rm --name guias-ej-n6-6-b --network none \
   "$IMAGEN" bash /ej/paso.sh leer
 ```
 
-Resultado de las etapas 3 y 4, en extracto (`SALIDA.md`, §5):
+Resultado de las etapas 3 y 4, en extracto (`SALIDA.md`, §8):
 
 ```text
 ### 3 · el contenedor A ya no existe; el volumen sí
@@ -1159,9 +1183,9 @@ local     guias-ej-n6-6
 ### 4 · contenedor B, nuevo, con el mismo volumen (sin contraseña ni base: ya existen)
 PGDATA=/var/lib/postgresql/18/docker
 datos previos en PGDATA: sí (PG_VERSION 18)
- id |  codigo   | superficie |                 geom                  | metros 
-----+-----------+------------+---------------------------------------+--------
-  1 | RN-0001-A | asfalto    | LINESTRING(-58.4 -34.6,-58.35 -34.62) |   5094
+ id |   codigo   | superficie  |                 geom                  | metros 
+----+------------+-------------+---------------------------------------+--------
+  1 | RN99990040 | Pavimentada | LINESTRING(-58.4 -34.6,-58.35 -34.62) |   5094
 (1 row)
 
 rc de psql: 0
@@ -1181,7 +1205,7 @@ rc de psql: 3
 
 Lo que no muestra: las órdenes para una base que queda corriendo. Están en la parte 7, con su corrida.
 
-Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/SALIDA.md` del repositorio de guías, §2 y §3 (corrido el 2026-12-09; revisión `883da15`).
+Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/SALIDA.md` del repositorio de guías, §2 y §3 (corrido el 2026-12-09; revisión `329bfb0`), y §8, la corrida con el tramo del caso (2026-12-10).
 
 **EJ-N6.5 (E).** Demuestra de quién queda lo que el contenedor escribe en un bind mount. Precondiciones: un anfitrión Linux nativo con Docker. En Docker Desktop sobre Windows o macOS no se probó (`N5X/README.md:L55`). El guion monta una carpeta temporal y escribe en ella dos veces: primero como root, que es lo que hace la imagen si no se le dice otra cosa, y después con `--user`. Se corre desde `N5X/`:
 
@@ -1212,10 +1236,15 @@ Dónde: `N5X/e4-uid-en-bind-mount/experimento.sh` y `N5X/salidas/E5-4-uid-en-bin
 #### 5. Preguntas guía
 
 - ¿Qué orden borra los datos de la base de verdad, y cuál borra sólo el contenedor?
+  *Pista:* parte 2, el primer bloque; parte 6, la última fila y el primer punto clave.
 - Un compañero dice «recreé el contenedor y perdí los datos»: ¿qué buscás primero en su orden `docker run`? (si hay `-v` y adónde apunta)
+  *Pista:* parte 4, la falla provocada (C y D sin `-v`), y la primera fila de la parte 6.
 - ¿Por qué montás el código con un bind mount y la base con un volumen nombrado?
+  *Pista:* parte 2, el primer y el segundo bloque.
 - Después de compilar en un contenedor no podés borrar la carpeta `obj/`: ¿qué faltó en la orden?
+  *Pista:* parte 2, el tercer bloque, y la salida de EJ-N6.5 en la parte 4.
 - ¿Cuándo no aplica? Cuando se quiere, a propósito, una base vacía: la prueba en un contenedor limpio de la guía 1 ([U-N2.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-6)) arranca sin el volumen de trabajo.
+  *Pista:* parte 3, la fila E4, y la falla provocada de la parte 4.
 
 #### 6. Criterios de calidad
 
@@ -1339,14 +1368,18 @@ Docker Compose version v5.8.1
 
 `Server` es el motor y `Client` es la orden `docker`. Pueden tener versiones distintas, y conviene anotar las dos.
 
-Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/SALIDA.md`, §5, etapa 0, en el repositorio de guías (2026-12-09).
+Dónde: `Ejemplos/Complementos/Entorno/EJ-N6.6/SALIDA.md`, §8, etapa 0, en el repositorio de guías (2026-12-10; la etapa 0 de §5 da lo mismo).
 
 #### 5. Preguntas guía
 
 - En tu equipo, ¿qué motor corre, con qué versión, y con qué orden lo mostrás?
+  *Pista:* parte 2, el primer bloque, y las dos órdenes de la parte 4.
 - Un compañero con Windows va a instalar «Docker»: ¿qué le preguntás antes de que instale nada?
+  *Pista:* parte 2, el tercer bloque, y la fila E4 de la parte 3.
 - ¿Por qué no alcanza con decir «uso Docker» para saber si la licencia está permitida?
+  *Pista:* parte 2, la lista que sigue al primer bloque y el segundo bloque.
 - ¿Cuándo no aplica? Cuando el organismo ya fija el motor de sus equipos. Ahí el practicante usa ése y comprueba la versión con las mismas dos órdenes.
+  *Pista:* parte 4, las dos órdenes y su resultado; parte 6, la segunda fila.
 
 #### 6. Criterios de calidad
 
@@ -1419,7 +1452,7 @@ Marca PPS: esencial · Escenarios: E4 · Ejemplos: ninguno (remite a EJ-N6.4, de
 
 **Respuesta: las capas del entorno, seis, apiladas desde los bytes del archivo fuente hasta el registro de cómo se construyó.**
 
-Resuelve dónde buscar cuando el mismo commit da resultados distintos. La guía de entorno del laboratorio las ordena así: 1, bytes del fuente (codificación y fin de línea); 2, herramientas de compilación, el *toolchain* (el SDK, el compilador y el runtime, el programa que ejecuta la aplicación ya compilada); 3, el grafo de dependencias (los paquetes, con sus versiones exactas); 4, el sistema operativo y la imagen base; 5, el proceso de build (órdenes, opciones, rutas, fecha); 6, metadatos y procedencia (qué se registró de las otras cinco) (`GEN` §3.2, L288-L300). **Qué no es:** una lista de programas instalados. Cada capa «consume a la anterior, y la falla de una capa inferior no se arregla en una superior» (`GEN:L290`): un SDK nuevo no arregla un archivo guardado en una codificación que el compilador no lee.
+Resuelve dónde buscar cuando el mismo commit da resultados distintos. La guía de entorno del laboratorio las ordena así: 1, bytes del fuente (codificación y fin de línea); 2, herramientas de compilación, el *toolchain* (el SDK, el compilador y el runtime, el programa que ejecuta la aplicación ya compilada); 3, el grafo de dependencias (los paquetes, con sus versiones exactas); 4, el sistema operativo y la imagen base; 5, el proceso de build (órdenes, opciones, rutas, fecha); 6, metadatos y procedencia (qué se registró de las otras cinco) (`GEN` §3.2, L288-L300). **Qué no es:** una lista de programas instalados. Cada capa «consume a la anterior, y la falla de una capa inferior no se arregla en una superior»: un SDK nuevo no arregla un archivo guardado en una codificación que el compilador no lee.
 
 **¿Qué capa deja de valer cuando todo corre dentro de un contenedor?**
 
@@ -1456,8 +1489,11 @@ En C1 no hay diferencia de contenido entre el desarrollo tradicional (línea B) 
 #### 5. Preguntas guía
 
 - Tu compañero clona el repositorio y el build le falla; a vos no. ¿Qué capa revisás primero, y qué archivo del repositorio la declara?
+  *Pista:* parte 2, el primer bloque y su diagrama, con el archivo de cada capa; parte 3, la fila E4.
 - Alguien propone «pasemos todo a contenedores y listo». ¿Qué capa sigue abierta aunque lo hagan?
+  *Pista:* parte 2, el segundo bloque.
 - ¿Cuándo no aplica? Cuando una sola persona trabaja en una sola computadora y nadie más va a compilar el código: no hay un segundo entorno con el cual coincidir. En el caso de estudio eso nunca pasa, porque E4 exige otra computadora.
+  *Pista:* parte 1, el «en mi máquina anda»; parte 3, la fila E4.
 
 #### 6. Criterios de calidad
 
@@ -1512,13 +1548,13 @@ El Plan de Trabajo de la PPS pide, en la tarea 5 del entorno, «versiones fijada
 
 **Respuesta: por el `global.json`, un archivo en la raíz que fija la versión del SDK y qué hacer si no está.**
 
-Resuelve que tres personas compilen con el mismo SDK. Microsoft: «The *global.json* file allows you to define which .NET SDK version is used when you run .NET CLI commands» ([Microsoft Learn, *global.json overview*](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json), consultado el 2026-12-09). El campo `rollForward` dice cuánto se tolera: con `latestPatch`, usa «the latest installed patch level that matches the requested major, minor, and feature band with a patch level that's greater than or equal to the specified value. If not found, fails»; con `disable`, «an exact match is required» (misma página). **Qué no es:** la versión del runtime con que corre la aplicación; eso lo dice `TargetFramework` en cada proyecto, y «Selecting the .NET SDK version is independent from specifying the runtime version a project targets» (misma página). Tampoco es «misma imagen»: con `global.json` el repositorio promete «mismo SDK», que para desarrollar alcanza (`GEN:L1549`).
+Resuelve que tres personas compilen con el mismo SDK. Microsoft: «The *global.json* file allows you to define which .NET SDK version is used when you run .NET CLI commands» ([Microsoft Learn, *global.json overview*](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json), consultado el 2026-12-09). El campo `rollForward` dice cuánto se tolera: con `latestPatch`, usa «the latest installed patch level that matches the requested major, minor, and feature band with a patch level that's greater than or equal to the specified value. If not found, fails»; con `disable`, «an exact match is required» (misma página). **Qué no es:** la versión del runtime con que corre la aplicación; eso lo dice `TargetFramework` en cada proyecto, y «Selecting the .NET SDK version is independent from specifying the runtime version a project targets» (misma página). Tampoco es «misma imagen»: con `global.json` el repositorio promete «mismo SDK», que para desarrollar alcanza.
 
 **¿Qué nombre de imagen tiene que escribir el repositorio para que todos bajen la misma versión del programa?**
 
 **Respuesta: la etiqueta con la versión más específica que el publicador ofrece, elegida a propósito, como `mcr.microsoft.com/dotnet/sdk:10.0.403` o `postgis/postgis:18-3.7`; nunca `latest`.**
 
-Resuelve la capa 4 en lo que el caso promete. El grano lo pone el publicador: el SDK de .NET publica una etiqueta por parche, y PostGIS no publica nada más fino que `18-3.7` (en Docker Hub, consultado el 2026-12-09, sólo `18-3.7`, `18-3.7-alpine` y candidatas `3.7.0rcN`); esa etiqueta trajo PostgreSQL 18.7 y PostGIS 3.7.0 (`EJ-N6.6/SALIDA.md:L20`). La etiqueta es un nombre legible que apunta a una imagen, y «es mutable: el publicador la mueve» (`GEN:L1353`). **Qué no es:** el digest. Una etiqueta «fija» como `8.0.425` «garantiza la versión de .NET, pero se rehace ante cambios de la base» (`GEN:L1537`); para «misma imagen» hace falta el digest, que es opcional y se ve en [T-N6.3.4](#t-n6-3-4).
+Resuelve la capa 4 en lo que el caso promete. El grano lo pone el publicador: el SDK de .NET publica una etiqueta por parche, y PostGIS no publica nada más fino que `18-3.7` (en Docker Hub, consultado el 2026-12-09, sólo `18-3.7`, `18-3.7-alpine` y candidatas `3.7.0rcN`); esa etiqueta trajo PostgreSQL 18.7 y PostGIS 3.7.0 (`EJ-N6.6/SALIDA.md:L20`). La etiqueta es un nombre legible que apunta a una imagen, y «es mutable: el publicador la mueve». **Qué no es:** el digest. Una etiqueta «fija» como `8.0.425` «garantiza la versión de .NET, pero se rehace ante cambios de la base»; para «misma imagen» hace falta el digest, que es opcional y se ve en [T-N6.3.4](#t-n6-3-4).
 
 **¿Qué archivo decide con qué fin de línea llega cada archivo de texto a cada computadora, sin depender de cómo esté configurado git en ella?**
 
@@ -1631,9 +1667,13 @@ Dónde: `N5X/` = `Guides/Metodologia-Entorno-Desarrollo/Examples/N5-entornos-en-
 #### 5. Preguntas guía
 
 - ¿Qué archivo del repositorio dice con qué SDK se compila, y qué tiene que ver tu compañero si no tiene ese SDK?
+  *Pista:* parte 2, el primer bloque; parte 4, el `global.json` con `latestPatch` y el error de EJ-N6.17.
 - ¿Qué cambia si tu compañero usa Windows? ¿Qué archivo lo resuelve sin que él toque su configuración?
+  *Pista:* parte 2, el tercer bloque, y la parte A de EJ-N6.7 en la parte 4.
 - Te pasan un `global.json` con `"rollForward": "latestMajor"`. ¿Fija el SDK? ¿Qué le preguntarías al autor?
+  *Pista:* parte 4, el párrafo que sigue al `global.json`, y el campo `rollForward` del anexo.
 - ¿Cuándo no aplica? Un `global.json` no hace falta en un experimento suelto que sólo vos vas a compilar; en el repositorio del caso, que compilan otros, siempre aplica.
+  *Pista:* parte 1, las tres decisiones que viajan con el clon, y la primera fila de la parte 6.
 
 #### 6. Criterios de calidad
 
@@ -1701,13 +1741,13 @@ Un editor puede trabajar «dentro» de un contenedor: el código se edita en la 
 
 **Respuesta: con un devcontainer, un contenedor de desarrollo definido por un archivo `devcontainer.json` del repositorio.**
 
-Resuelve no instalar el SDK en la computadora: el editor o una CLI se conectan al contenedor «para editar, compilar y depurar» (`GEN:L1356`). La especificación es abierta: «An open specification for enriching containers with development specific content and settings» ([containers.dev](https://containers.dev/), consultado el 2026-12-09). **Qué no es:** la imagen de la aplicación ([U-N6.4](#u-n6-4)), que corre el sistema sin SDK; el devcontainer es para quien programa.
+Resuelve no instalar el SDK en la computadora: el editor o una CLI se conectan al contenedor «para editar, compilar y depurar». La especificación es abierta: «An open specification for enriching containers with development specific content and settings» ([containers.dev](https://containers.dev/), consultado el 2026-12-09). **Qué no es:** la imagen de la aplicación ([U-N6.4](#u-n6-4)), que corre el sistema sin SDK; el devcontainer es para quien programa.
 
 **¿Qué sigue sin fijar aunque todo el equipo trabaje dentro del mismo contenedor de desarrollo?**
 
 **Respuesta: los bytes del código, los paquetes, el proceso de build de quien no lo usa y la procedencia. Lo que fija depende de cómo nombra la imagen: con digest, la capa 4 y el SDK que trae; con etiqueta con versión, el SDK; con etiqueta flotante (`sdk:10.0`), nada estable.**
 
-Lo dice la guía de entorno: «La 4 y la parte de la 2 que trae la imagen, **sólo** por digest […]. Quedan abiertas la 1, la 3, la 5 para las estaciones que no lo usan, y la 6»; un `.cs` en cp1252 «falla igual adentro» (`GEN:L1531`). **Qué no es:** la solución a todo. La señal de alarma es «una regla que sólo se cumple "si usás el devcontainer"» (`GEN:L1540`): lo que tiene que ser idéntico lo declara el repositorio (`global.json`, `.gitattributes`), con o sin contenedor.
+Lo dice la guía de entorno: «La 4 y la parte de la 2 que trae la imagen, **sólo** por digest […]. Quedan abiertas la 1, la 3, la 5 para las estaciones que no lo usan, y la 6»; un `.cs` en cp1252 «falla igual adentro». **Qué no es:** la solución a todo. La señal de alarma es «una regla que sólo se cumple "si usás el devcontainer"»: lo que tiene que ser idéntico lo declara el repositorio (`global.json`, `.gitattributes`), con o sin contenedor.
 
 #### 3. Aplicación por escenario
 
@@ -1734,8 +1774,11 @@ Resultado esperado de la lectura: poder decir que, con una etiqueta flotante y s
 #### 5. Preguntas guía
 
 - Te proponen un devcontainer para el caso. ¿Qué capas fija, y qué archivo tiene que seguir en el repositorio aunque lo adopten?
+  *Pista:* parte 2, el segundo bloque, y la primera fila de la parte 6.
 - Leé un `devcontainer.json`: ¿con qué etiqueta baja la imagen, y la acompaña un `global.json`?
-- ¿Cuándo no aplica? Cuando la regla del equipo sólo se cumpliría «si usás el devcontainer» (`GEN:L1540`), o cuando pide privilegios o hardware que el caso no necesita.
+  *Pista:* parte 4, la etiqueta flotante y los archivos de capa 1 y 2 de EJ-N6.8.
+- ¿Cuándo no aplica? Cuando la regla del equipo sólo se cumpliría «si usás el devcontainer», o cuando pide privilegios o hardware que el caso no necesita.
+  *Pista:* parte 2, el «qué no es» del segundo bloque, y los privilegios de EJ-N6.8 en la parte 4.
 
 #### 6. Criterios de calidad
 
@@ -1804,13 +1847,13 @@ Una etiqueta es un nombre, y el publicador puede hacer que ese nombre apunte a o
 
 **Respuesta: el digest, el resumen criptográfico (`sha256:…`) del contenido de la imagen.**
 
-Resuelve «misma imagen». Docker: «A Docker image digest is a unique, cryptographic identifier (SHA-256 hash) representing the content of a Docker image», y «Unlike tags, which can be reused or changed, a digest is immutable» ([docs.docker.com, *Image digests*](https://docs.docker.com/dhi/core-concepts/digests/), consultado el 2026-12-09). **Qué no es:** una etiqueta con versión: `sdk:8.0.425` «garantiza la versión de .NET, pero se rehace ante cambios de la base» (`GEN:L1537`).
+Resuelve «misma imagen». Docker: «A Docker image digest is a unique, cryptographic identifier (SHA-256 hash) representing the content of a Docker image», y «Unlike tags, which can be reused or changed, a digest is immutable» ([docs.docker.com, *Image digests*](https://docs.docker.com/dhi/core-concepts/digests/), consultado el 2026-12-09). **Qué no es:** una etiqueta con versión: `sdk:8.0.425` «garantiza la versión de .NET, pero se rehace ante cambios de la base».
 
 **¿Qué se pierde al nombrar la imagen por su contenido?**
 
 **Respuesta: los parches automáticos: el digest no se mueve, y por eso tampoco recibe las correcciones que el publicador suma a la etiqueta.**
 
-Resuelve cuándo usarlo. El laboratorio lo resume: «El digest no se mueve y por eso tampoco recibe esos parches» (`N5X/README.md:L12`). La guía de entorno lo pide en «toda imagen que el repo nombra para construir lo publicado», con un bot que proponga el digest nuevo (`GEN:L1534`), y para desarrollar dice que «alcanza "mismo SDK"» (`GEN:L1549`). **Qué no es:** lo que el practicante necesita para desarrollar el caso. Si la instalación en el organismo cuenta como «lo publicado» depende del entorno de destino, que el Plan de Trabajo de la PPS deja «a confirmar»: hasta entonces, opcional.
+Resuelve cuándo usarlo. El laboratorio lo resume: «El digest no se mueve y por eso tampoco recibe esos parches» (`N5X/README.md:L12`). La guía de entorno lo pide en «toda imagen que el repo nombra para construir lo publicado», con un bot que proponga el digest nuevo, y para desarrollar dice que «alcanza "mismo SDK"». **Qué no es:** lo que el practicante necesita para desarrollar el caso. Si la instalación en el organismo cuenta como «lo publicado» depende del entorno de destino, que el Plan de Trabajo de la PPS deja «a confirmar»: hasta entonces, opcional.
 
 #### 3. Aplicación por escenario
 
@@ -1853,7 +1896,7 @@ remota: openssl 3.0.22-1~deb12u1
 FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:78235e09001f52b6592c458ac010775ebac6725422e80cd0c1650590f67b2743
 ```
 
-Cómo se lee: la etiqueta `8.0` y la «fija» `8.0.425` apuntan hoy al mismo digest, distinto del que se había bajado; el SDK es el mismo (8.0.425), pero cambiaron OpenSSL, Perl, PCRE2, expat y tzdata (la sección 3 entera lista nueve paquetes). La forma `repo:etiqueta@sha256:…` deja la etiqueta como «referencia humana» y «manda el digest» (`GEN:L1407`). Las versiones (`sdk:8.0`, 8.0.425) son las de aquella corrida, de octubre de 2026; .NET 8 ya salió de soporte y el repositorio del caso usa el SDK 10.0.403 (`GEN` A.3, L2619).
+Cómo se lee: la etiqueta `8.0` y la «fija» `8.0.425` apuntan hoy al mismo digest, distinto del que se había bajado; el SDK es el mismo (8.0.425), pero cambiaron OpenSSL, Perl, PCRE2, expat y tzdata (la sección 3 entera lista nueve paquetes). La forma `repo:etiqueta@sha256:…` deja la etiqueta como «referencia humana» y «manda el digest». Las versiones (`sdk:8.0`, 8.0.425) son las de aquella corrida, de octubre de 2026; .NET 8 ya salió de soporte y el repositorio del caso usa el SDK 10.0.403 (`GEN` A.3, L2619).
 
 Para el caso, la prueba propia la deja EJ-N6.6 ([T-N6.2.2](#t-n6-2-2)): su `SALIDA.md` registra que `postgis/postgis:18-3.7` se corrió con el digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, de una imagen creada el 2026-12-07T16:54:38Z (`EJ-N6.6/SALIDA.md:L20`, `L131` y `L251`). Docker Hub da para esa etiqueta una última actualización el 2026-12-07T16:55:41Z (consultado el 2026-12-09), un minuto después de creada la imagen que bajó el ejemplo. Lo que sigue SIN VERIFICAR es si antes apuntaba a otro digest; eso lo dirá una corrida posterior que compare con este.
 
@@ -1862,8 +1905,11 @@ Dónde: `N5X/e2-etiqueta-vs-digest/` y `N5X/salidas/E5-2-etiqueta-vs-digest.txt`
 #### 5. Preguntas guía
 
 - Tu compose dice `postgis/postgis:18-3.7` y el de tu compañero también. ¿Están usando la misma imagen? ¿Cómo lo comprobás?
+  *Pista:* parte 2, el primer bloque; parte 4, la sección 1 de EJ-N6.16 y el digest que registra EJ-N6.6.
 - Alguien fija todas las imágenes por digest y no las toca en cinco meses. ¿Qué gana y qué pierde?
-- ¿Cuándo no aplica? Para desarrollar el caso: con etiqueta con versión y `global.json` alcanza «mismo SDK» (`GEN:L1549`). Aplica cuando hay que entregar exactamente la imagen que se probó.
+  *Pista:* parte 2, el segundo bloque, y la última fila de la parte 6.
+- ¿Cuándo no aplica? Para desarrollar el caso: con etiqueta con versión y `global.json` alcanza «mismo SDK». Aplica cuando hay que entregar exactamente la imagen que se probó.
+  *Pista:* parte 1, para qué alcanza la etiqueta con versión; parte 3, la fila E4.
 
 #### 6. Criterios de calidad
 
@@ -1930,7 +1976,7 @@ Marca PPS: esencial, los dos temas
 - **Qué demuestra:** las imágenes `tramos-api:0.1.0` y `tramos-panel:0.1.0`, cada una con un Dockerfile de dos etapas; que en la imagen final no hay SDK; que la cadena de conexión no está en la imagen y llega al correr, con un archivo de variables que vive fuera del repositorio.
 - **Precondiciones:** Docker Engine con BuildKit, el constructor que Docker usa por omisión; las imágenes `mcr.microsoft.com/dotnet/sdk:10.0.403` y `mcr.microsoft.com/dotnet/aspnet:10.0.14`; acceso a nuget.org para bajar los paquetes; `curl`. El código que se empaqueta es el de EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/src/`, el último paso de la cadena de la guía 1. No se copia: el Dockerfile lo toma por su ruta en el repositorio.
 - **Resultado esperado:** dos imágenes de unos 350 MB, contra 1,29 GB del SDK; `dotnet build` dentro de la imagen final responde «No .NET SDKs were found»; sin la variable, la API responde 500 en el primer pedido que usa la base; con la variable, la misma imagen la recibe y busca el servidor `db`.
-- **Dónde:** `Ejemplos/Complementos/Entorno/EJ-N6.10/`, con su `README.md`, `correr.sh` y `SALIDA.md` (corrida del 2026-12-09). Los dos Dockerfiles y sus `.dockerignore` se transcriben como están en la revisión `fa24733`; después ID-1 les sumó el argumento `PREFIJO` y líneas a la lista de permitidos (revisión `fa24733`). Los pasos llevan los números de `SALIDA.md`: 1 a 5 y 8 en T-N6.4.1, 6 y 7 en T-N6.4.2.
+- **Dónde:** `Ejemplos/Complementos/Entorno/EJ-N6.10/`, con su `README.md`, `correr.sh` y `SALIDA.md` (corrida del 2026-12-09). Los dos Dockerfiles y sus `.dockerignore` se transcriben como están en la revisión `95c5fdd`; después ID-1 les sumó el argumento `PREFIJO` y líneas a la lista de permitidos (revisión `73400dc`). Los pasos llevan los números de `SALIDA.md`: 1 a 5 y 8 en T-N6.4.1, 6 y 7 en T-N6.4.2.
 - **Entorno de las salidas de este capítulo** (el digest, la huella que identifica el contenido exacto de una imagen, es de [T-N6.3.4](#t-n6-3-4)): Docker Engine 29.10.1 (Compose v5.8.1 está, pero no se usa aquí); `sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`, el SDK del `global.json` de la raíz; `aspnet:10.0.14`, digest `sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c`, el runtime que trae ese SDK; los paquetes, con las versiones de `Directory.Packages.props` (EF Core 10.0.12, Npgsql 10.0.3). Desde aquí se dice «las de EJ-N6.10».
 
 **Temas.** [T-N6.4.1 Dockerfile multi-stage](#t-n6-4-1) · [T-N6.4.2 Configuración por variables](#t-n6-4-2)
@@ -2504,11 +2550,11 @@ Marca PPS: esencial ([T-N6.5.1](#t-n6-5-1), [T-N6.5.2](#t-n6-5-2), [T-N6.5.4](#t
 - Leer un guion corto de `bash` (variables, `&&`, redirección con `>` y `<`): se da por sabido; ninguna unidad del temario lo enseña.
 
 **Ejemplo base: EJ-N6.11, el sistema del caso con Compose (la primera parte de la integración ID-1).** Atraviesa el capítulo: [T-N6.5.1](#t-n6-5-1) usa su `compose.yaml`, [T-N6.5.2](#t-n6-5-2) su falla provocada, [T-N6.5.3](#t-n6-5-3) su servicio y su volumen (con EJ-N6.12) y [T-N6.5.4](#t-n6-5-4) su guía de instalación. ID-1 es la integración que junta los ejemplos del caso en una sola aplicación y crece de etapa en etapa ([integraciones](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-integraciones)).
-- **Estado:** AC, integración. Primera parte construida y corrida el 2026-12-09. Las etapas siguientes se suman a la misma carpeta sin reescribirla: la identidad (etapa I4) ya está construida, con la etiqueta `id1-i4`; «desde cero en otra computadora» (etapa I5) está construida y se corrió desde cero el 2026-12-10, con un clon limpio en el mismo equipo (PdC-1): `probar.sh` da 96 de 96, y la aceptación no da el compromiso por cumplido, porque la prueba del recorrido de HC-9 falla (`SALIDA-I5.md` de ID-1).
+- **Estado:** AC, integración. Primera parte construida y corrida el 2026-12-09. Las etapas siguientes se suman a la misma carpeta sin reescribirla: la identidad (etapa I4) ya está construida, con la etiqueta `id1-i4`; «desde cero en otra computadora» (etapa I5) está construida y se corrió desde cero el 2026-12-10, con un clon limpio en el mismo equipo (PdC-1): `probar.sh` da 96 de 96, y en la aceptación las 309 pruebas quedan en verde; el informe no da el compromiso por cumplido por cuatro criterios que la matriz no cubre entera: HC-7.3 no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales (`SALIDA-I5.md` de ID-1).
 - **Qué demuestra:** que con el repositorio y un archivo de claves, `docker compose up` levanta tres servicios, `db`, `api` y `panel`; que la base nace con sus cuentas, su esquema y las zonas y rutas de ejemplo; que la API no arranca hasta que la base está lista; que las claves no están en el repositorio ni en las imágenes.
 - **Precondiciones:** Docker Engine con el complemento Compose; la imagen `postgis/postgis:18-3.7` y las dos imágenes de .NET de EJ-N6.10, que `build` baja la primera vez; salida a internet para los paquetes de NuGet; `curl`; los puertos 8080 y 8081 libres (o los que fije el archivo de variables). El código de la API y del panel es el de EJ-N3.16, el último paso de la cadena de la guía 1, y las zonas y rutas son las de EJ-N2.12: los dos se toman por su ruta en el repositorio, sin copiarlos.
 - **Resultado esperado:** `up -d --wait` termina con código 0; la base figura `healthy`; `POST /api/tramos` responde 201 y la consulta de la ruta trae el tramo; el panel responde 200. Con la falla provocada, la API responde 500 hasta que la base acepta conexiones.
-- **Dónde:** `Integracion/ID-1-Compromiso-Desde-Cero/` del repositorio de guías, con `README.md`, `compose.yaml`, `.env.example`, `db/`, `pruebas/`, `INSTALACION.md`, `THIRD-PARTY-NOTICES.md` y `SALIDA.md` (corridas del 2026-12-09), en la revisión `dbde341`. Después la carpeta siguió creciendo con ID-1: lo que este capítulo transcribe es lo de esa revisión, y el `README.md` de la carpeta explica cómo leerla.
+- **Dónde:** `Integracion/ID-1-Compromiso-Desde-Cero/` del repositorio de guías, con `README.md`, `compose.yaml`, `.env.example`, `db/`, `pruebas/`, `INSTALACION.md`, `THIRD-PARTY-NOTICES.md` y `SALIDA.md` (corridas del 2026-12-09), en la revisión `95c5fdd`. Después la carpeta siguió creciendo con ID-1: lo que este capítulo transcribe es lo de esa revisión, y el `README.md` de la carpeta explica cómo leerla.
 - **Entorno de las salidas de este capítulo:** Docker Engine 29.10.1 y Docker Compose v5.8.1; `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (el digest es la huella del contenido exacto de la imagen, [T-N6.3.4](#t-n6-3-4)), con PostgreSQL 18.7 y PostGIS 3.7.0; las imágenes de la API y del panel, construidas con `sdk:10.0.403` y `aspnet:10.0.14` (las de EJ-N6.10). Es la misma imagen de PostGIS, con el mismo digest, que midió EJ-N6.6: la etiqueta no cambió de contenido entre las dos corridas. Desde aquí se dice «las de EJ-N6.11».
 
 ```mermaid
@@ -3829,7 +3875,7 @@ Marca PPS: opcional (condicionado: CI si se provee); sube a complementario si el
 - **Qué demuestra:** que la CI es un guion de pasos fijos que una máquina corre sola, y cuyo código de salida decide verde o rojo; que esos pasos son los mismos en tu equipo y en GitHub (`ci.yml` llama a `ci.sh`); y que un cambio que compila sin avisos queda en rojo cuando rompe lo que la base exige.
 - **Precondiciones:** Docker con Compose; no hace falta .NET en el equipo, porque compila y prueba el contenedor del SDK. Acceso a Docker Hub, a mcr.microsoft.com y a nuget.org la primera vez; unos 4 GB de memoria libres. Las pruebas son las de EJ-N5.8 sobre el código de EJ-N3.15, tomadas por su ruta en el repositorio, sin copiarlas.
 - **Resultado esperado:** sin cambios, `CI: VERDE` y código 0; con la falla provocada, `CI: ROJO en el paso 4 (pruebas)` y código 4. Al final no queda ningún contenedor ni volumen del proyecto `guias-ci`.
-- **Dónde:** `Ejemplos/Complementos/Entorno/EJ-N6.15/` del repositorio de guías, con `README.md`, `ci.sh`, `ci.yml` y `SALIDA.md`; lo que se prueba está en la revisión `fa24733`.
+- **Dónde:** `Ejemplos/Complementos/Entorno/EJ-N6.15/` del repositorio de guías, con `README.md`, `ci.sh`, `ci.yml` y `SALIDA.md`; lo que se prueba está en la revisión `00047e9`.
 - **Entorno de las salidas de este capítulo:** Docker Engine 29.10.1 y Docker Compose v5.8.1; `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (el mismo de EJ-N6.11), con PostgreSQL 18.7 y PostGIS 3.7.0; `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`. Desde aquí se dice «las de EJ-N6.15».
 
 ```mermaid
@@ -4165,7 +4211,7 @@ La documentación de GitHub es tajante: «You must store workflow files in the `
 
 **Respuesta: la clave `on`, con sus eventos (`pull_request`, `push`) y, en cada uno, un filtro de ramas o de rutas.**
 
-`pull_request` corre en cada PR y en cada push a la rama del PR; `push` con `branches: [main]` corre al integrar en `main`. El filtro de rutas, `paths`, acota qué archivos cuentan: «If at least one path matches a pattern in the `paths` filter, the workflow runs» (*Workflow syntax for GitHub Actions*). EJ-N6.15 lista las carpetas de las que dependen sus pruebas: EJ-N5.8, EJ-N3.15, los datos de EJ-N2.12, su propia carpeta, `Directory.Packages.props`, `global.json` y el propio `ci.yml`. Resuelve no gastar una corrida de varios minutos por un cambio en una guía. **Qué no es:** `branches`, que filtra ramas y no archivos; en `pull_request`, filtra la rama de destino (`GitHub-Action-Guide.md:L521`). Y el filtro de rutas tiene un riesgo propio: «Un filtro de rutas incompleto no produce una corrida en rojo: produce una corrida que no existe» (`GitHub-Action-Guide.md:L530-L531`). Si mañana las pruebas leen otra carpeta y nadie la suma a `paths`, un cambio en esa carpeta entra sin verificar. Y el filtro choca con la protección de la rama ([T-N6.6.1](#t-n6-6-1), parte 2): «If a workflow is skipped due to path filtering, branch filtering, or a commit message, then checks associated with that workflow will remain in a "Pending" state. A pull request that requires those checks to be successful will be blocked from merging» (*Workflow syntax for GitHub Actions*, «Example: Including paths»). Con el `ci.yml` de EJ-N6.15 tal como está, si la protección de `main` exige su check, un PR que sólo cambia una guía queda bloqueado. Qué es un check obligatorio y cómo lo exige un ruleset es de [T-N14.6.4](../08-SDD-En-Equipo/SDD-En-Equipo.md#t-n14-6-4) (guía 8). Hay dos salidas: el filtro sólo en `push`, o un trabajo de resumen sin filtro, que es el único check obligatorio. EJ-N6.13 hace las dos: `paths-ignore` sólo en `push` y un trabajo `ci-ok` con `if: always()` (parte 4).
+`pull_request` corre en cada PR y en cada push a la rama del PR; `push` con `branches: [main]` corre al integrar en `main`. El filtro de rutas, `paths`, acota qué archivos cuentan: «If at least one path matches a pattern in the `paths` filter, the workflow runs» (*Workflow syntax for GitHub Actions*). EJ-N6.15 lista las carpetas de las que dependen sus pruebas: EJ-N5.8, EJ-N3.15, los datos de EJ-N2.12, su propia carpeta, `Directory.Packages.props`, `global.json` y el propio `ci.yml`. Resuelve no gastar una corrida de varios minutos por un cambio en una guía. **Qué no es:** `branches`, que filtra ramas y no archivos; en `pull_request`, filtra la rama de destino (`GitHub-Action-Guide.md:L521`). Y el filtro de rutas tiene un riesgo propio: «Un filtro de rutas incompleto no produce una corrida en rojo: produce una corrida que no existe» (`GitHub-Action-Guide.md:L530-L531`). Si mañana las pruebas leen otra carpeta y nadie la suma a `paths`, un cambio en esa carpeta entra sin verificar. Y el filtro choca con la protección de la rama ([T-N6.6.1](#t-n6-6-1), parte 2): «If a workflow is skipped due to path filtering, branch filtering, or a commit message, then checks associated with that workflow will remain in a "Pending" state. A pull request that requires those checks to be successful will be blocked from merging» (*Workflow syntax for GitHub Actions*, «Example: Including paths»). Qué es un check obligatorio y cómo lo exige un ruleset es de [T-N14.6.4](../08-SDD-En-Equipo/SDD-En-Equipo.md#t-n14-6-4) (guía 8). Hay dos salidas: el filtro sólo en `push`, o un trabajo de resumen sin filtro, que es el único check obligatorio. EJ-N6.13 hace las dos: `paths-ignore` sólo en `push` y un trabajo `ci-ok` con `if: always()` (parte 4). EJ-N6.15 toma la primera: su `ci.yml` no lleva `paths` en `pull_request`, así que corre en todo PR, y un PR que sólo cambia una guía también da el check; el filtro queda en `push`, al integrar en `main`. Que GitHub se comporte así con este archivo está SIN VERIFICAR hasta la publicación del repositorio de guías: `ci.sh` no lee `ci.yml`, y correrlo en el equipo no prueba el filtro.
 
 **¿En qué máquina corren los pasos, y qué hay en ella cuando empiezan?**
 
@@ -4202,18 +4248,11 @@ Un trabajo (`job`) es un conjunto de pasos que corren en la misma máquina. La d
 name: CI · pruebas con base                   # el nombre que se ve en la pestaña Actions y en el PR
 
 on:                                           # cuándo corre
-  pull_request:                               # en cada PR (y en cada push a la rama del PR)...
-    paths:                                    # ...pero sólo si el cambio toca algo de lo que se prueba
-      - "Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/**"
-      - "Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/**"
-      - "Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/**"
-      - "Ejemplos/Complementos/Entorno/EJ-N6.15/**"
-      - "Directory.Packages.props"
-      - "global.json"
-      - ".github/workflows/ci.yml"
-  push:                                       # y al integrar en main, con el mismo filtro
+  pull_request:                               # en cada PR (y en cada push a la rama del PR), sin filtro de rutas:
+                                              # si la protección de main exige este check, todo PR tiene que darlo
+  push:                                       # y al integrar en main...
     branches: [main]
-    paths:
+    paths:                                    # ...sólo si el cambio toca algo de lo que se prueba
       - "Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/**"
       - "Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/**"
       - "Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/**"
@@ -4356,14 +4395,14 @@ EJ-N6.13 acepta `success|skipped` (`L178`); EJ-N6.14 sólo `success`. En EJ-N6.1
 
 #### 7. Anexo
 
-**El workflow, comentado.** El `ci.yml` de EJ-N6.15 es la plantilla (el modelo de la guía de Lab-Documentos es su §5, `GitHub-Action-Guide.md:L463` en adelante). Tiene un límite: lleva `paths` en `pull_request`, y si la protección de `main` exige su check, un PR que sólo cambia una guía queda bloqueado ([T-N6.6.2](#t-n6-6-2), parte 2; el check obligatorio, en [T-N14.6.4](../08-SDD-En-Equipo/SDD-En-Equipo.md#t-n14-6-4)). Cada clave, con la pregunta que la decide:
+**El workflow, comentado.** El `ci.yml` de EJ-N6.15 es la plantilla (el modelo de la guía de Lab-Documentos es su §5, `GitHub-Action-Guide.md:L463` en adelante). Lleva `paths` sólo en `push`: en `pull_request` corre en todo PR, para que un PR que sólo cambia una guía no quede bloqueado si la protección de `main` exige su check ([T-N6.6.2](#t-n6-6-2), parte 2; el check obligatorio, en [T-N14.6.4](../08-SDD-En-Equipo/SDD-En-Equipo.md#t-n14-6-4)). En GitHub, SIN VERIFICAR hasta la publicación. Cada clave, con la pregunta que la decide:
 
 | Clave | Pregunta que la completa | En EJ-N6.15 |
 | --- | --- | --- |
 | `name` | ¿Cómo se reconoce la corrida en la pestaña Actions y en el PR? | `CI · pruebas con base` |
-| `on.pull_request` | ¿Se verifica cada PR? | sí |
+| `on.pull_request` | ¿Se verifica cada PR? | sí, todos, sin filtro de rutas |
 | `on.push.branches` | ¿Se verifica también lo integrado, y en qué ramas? | `main` |
-| `on.*.paths` | ¿Qué archivos, si cambian, piden una corrida? | EJ-N5.8, EJ-N3.15, los datos de EJ-N2.12, EJ-N6.15, `Directory.Packages.props`, `global.json`, el propio workflow |
+| `on.push.paths` | ¿Qué archivos, si cambian, piden una corrida al integrar en `main`? | EJ-N5.8, EJ-N3.15, los datos de EJ-N2.12, EJ-N6.15, `Directory.Packages.props`, `global.json`, el propio workflow |
 | `permissions` | ¿Qué puede hacer el token del trabajo en el repositorio? | `contents: read` |
 | `jobs.<id>` | ¿Cuántos trabajos, y con qué nombre? | uno, `pruebas` |
 | `runs-on` | ¿En qué máquina? | `ubuntu-latest` |

@@ -2695,7 +2695,7 @@ La fila del 1.º cita el Plan; las del 2.º y el 3.º lo siguen casi palabra por
 
 En la fila del 3.º, «C» es el practicante del perfil C (acceso y trazabilidad; [Marco de referencia, §4](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-actores)), que en el Plan tiene horas propias en ese bloque; no es la línea C. Con el 2.º y el 3.º incremento y su aceptación, a las 136 h (C: 140 h), la etapa base queda completa.
 
-**EJ-N5.9 (AC, guía 2: ver [T-N5.6.3](../02-Pruebas/Pruebas.md#t-n5-6-3)).** Los seis puntos aplicados a dos historias, con la evidencia que hay en el repositorio. Demuestra la evaluación de esta unidad, «los seis puntos sobre un ítem», hecha de verdad sobre HC-2 (el alta del tramo) y HC-5 (el alta del bacheo). Precondiciones: la matriz criterio → caso y la corrida de aceptación de la guía 2. Resultado: su `Definicion-De-Terminado.md` concluye que «Las dos historias quedan **aceptadas** y **no terminadas**»: qué falta, punto por punto, está en [8.4](#g3-pruebas-4). Por la regla de la parte 2, en ese paso del ejemplo ninguna de las dos entra todavía al incremento. Dónde: `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Definicion-De-Terminado.md`, en este repositorio, en `8c097dc`.
+**EJ-N5.9 (AC, guía 2: ver [T-N5.6.3](../02-Pruebas/Pruebas.md#t-n5-6-3)).** Los seis puntos aplicados a dos historias, con la evidencia que hay en el repositorio. Demuestra la evaluación de esta unidad, «los seis puntos sobre un ítem», hecha de verdad sobre HC-2 (el alta del tramo) y HC-5 (el alta del bacheo). Precondiciones: la matriz criterio → caso y la corrida de aceptación de la guía 2. Resultado: su `Definicion-De-Terminado.md` concluye que «Las dos historias quedan **aceptadas** y **no terminadas**»: qué falta, punto por punto, está en [8.4](#g3-pruebas-4). Por la regla de la parte 2, en ese paso del ejemplo ninguna de las dos entra todavía al incremento. Dónde: `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Definicion-De-Terminado.md`, en este repositorio, en `00047e9`.
 
 #### 5. Preguntas guía
 
@@ -4040,11 +4040,11 @@ Marca PPS: esencial (la de T-N5.6.1) · complementario (la de T-N5.6.2) · Escen
 
 | Criterio | Caso que cubre todo el «entonces» | Nivel | Resultado en el informe | Vista en rojo |
 | --- | --- | --- | --- | --- |
-| HC-2.1 | TC-201 | integración: API y PostGIS | pasó | sí, en la guía 1 (EJ-N3.3) |
+| HC-2.1 | TC-201, con una prueba nueva de EJ-N5.9 | integración: API y PostGIS | pasó | no; la de la guía 1 (EJ-N3.3) sí, pero cubre una parte |
 | HC-2.2 | TC-202 | integración: API y PostGIS; unitaria de Application | pasó | sí, en la guía 1 (EJ-N1.13 y EJ-N3.3) |
-| HC-2.3 | TC-203, con una prueba nueva de EJ-N5.9 | integración: API y PostGIS | pasó | no, en las salidas leídas |
-| HC-2.4 | TC-205, el destino igual al origen | unitaria: Domain | pasó | no, en las salidas leídas |
-| HC-2.5 | TC-206 y TC-207, con pruebas nuevas de EJ-N5.9 | integración: API y PostGIS | pasó | no, en las salidas leídas |
+| HC-2.3 | TC-203, con una prueba nueva de EJ-N5.9 | integración: API y PostGIS | pasó | sí, en la guía 2 (EJ-N5.9, falla D1) |
+| HC-2.4 | TC-205, el destino igual al origen | unitaria: Domain | pasó | sí, en la guía 2 (EJ-N5.9, falla D2) |
+| HC-2.5 | TC-206 y TC-207, con pruebas nuevas de EJ-N5.9 | integración: API y PostGIS | pasó | sí, en la guía 2 (EJ-N5.9, fallas D3 y D4) |
 | HC-2.6 | TC-208 | integración: API y PostGIS; unitaria de Application | pasó | sí, en la guía 1 (EJ-N1.17 y EJ-N3.3) |
 
 La última columna dice si la prueba que cubre todo se vio fallar alguna vez en las `SALIDA.md` de los ejemplos; por qué importa está en [8.4](#g3-pruebas-4).
@@ -4057,7 +4057,7 @@ Cuando el pedido llega sin historia escrita, los criterios hay que deducirlos an
 
 **Para comprobarlo.** Completá el campo «Casos que demuestran cada criterio» de HC-5 (cuatro criterios). *Pista:* `Informe-De-Aceptacion.md` de EJ-N5.9, sección 3, los bloques HC-5.1 a HC-5.4; tomá sólo las filas que dicen «todo».
 
-**Fuentes.** En este repositorio: `Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/` (`Historias-Tramo-Bacheo.md`; `SALIDA.md`, «Falla provocada A»); `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/` (`Informe-De-Aceptacion.md`, corrida del 2026-12-09, en `8c097dc`). *Test Cases* de Lab-Documentos, en el repositorio público `hdcm-dev/Lab-Documentos`, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/60-Desarrollo/Test-Cases.md`, en `82b2fe1`, consultado el 2026-12-09, por [T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1).
+**Fuentes.** En este repositorio: `Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/` (`Historias-Tramo-Bacheo.md`; `SALIDA.md`, «Falla provocada A»); `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/` (`Informe-De-Aceptacion.md`, corrida del 2026-12-10, en `00047e9`). *Test Cases* de Lab-Documentos, en el repositorio público `hdcm-dev/Lab-Documentos`, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/60-Desarrollo/Test-Cases.md`, en `82b2fe1`, consultado el 2026-12-09, por [T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1).
 
 <a id="g3-pruebas-2"></a>
 ### 8.2 Qué prueba lleva cada tarea
@@ -4084,7 +4084,7 @@ La tabla de 8.1 lo confirma desde el otro lado: los seis criterios de HC-2 queda
 
 **Para comprobarlo.** ¿Qué prueba lleva la tarea de HC-5 que comprueba que el bacheo cae dentro del tramo, y en qué capa vive esa regla? *Pista:* la fila E2 de la parte 3 de [T-N5.1.4](../02-Pruebas/Pruebas.md#t-n5-1-4).
 
-**Fuentes.** En este repositorio: `Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md`, secciones 3 y 4; `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Informe-De-Aceptacion.md`, «Suites leídas», en `8c097dc`.
+**Fuentes.** En este repositorio: `Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md`, secciones 3 y 4; `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Informe-De-Aceptacion.md`, «Suites leídas», en `00047e9`.
 
 <a id="g3-pruebas-3"></a>
 ### 8.3 El plan de pruebas de la línea
@@ -4122,7 +4122,7 @@ Marca PPS: esencial (la de T-N5.2.1, T-N5.6.3 y T-N5.6.4) · Escenarios: E7, E1,
 
 **Resumen.** Dos controles cierran la historia. El primero: una prueba en verde no demuestra nada hasta que se la vio fallar, rompiendo a propósito lo que verifica; la plantilla del caso de prueba ([T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1), anexo) lo pide en su campo «Vista en rojo», que enseña [U-N5.2](../02-Pruebas/Pruebas.md#u-n5-2). El segundo: una historia **aceptada** cumple sus criterios; una historia **terminada** cumple, además, los seis puntos de la definición de terminado del Plan, que [T-N5.6.3](../02-Pruebas/Pruebas.md#t-n5-6-3) cita enteros. Sólo el punto 1 habla de los criterios.
 
-**Aplicación a la porción.** *Ver fallar.* En la corrida de EJ-N5.9, la prueba que se vio fallar es la de HC-5: sin la regla del rango del bacheo, la API acepta el km 13 y fallan los casos de TC-502 (falla provocada C). En HC-2, las pruebas que cubren HC-2.1, HC-2.2 y HC-2.6 se vieron fallar en la guía 1 (la última columna de [8.1](#g3-pruebas-1)). Las de HC-2.3, HC-2.4 y HC-2.5 (TC-203, TC-205, TC-206 y TC-207) no tienen vista en rojo en las salidas leídas: SIN VERIFICAR. Por el criterio de la guía 2, «Cada prueba que cubre todo se vio fallar alguna vez» ([T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1), lista de control), esos tres criterios quedan aceptados por el informe, pero sin la falla vista. TC-203 es el ejercicio de abajo.
+**Aplicación a la porción.** *Ver fallar.* En la corrida de EJ-N5.9, la prueba que se vio fallar es la de HC-5: sin la regla del rango del bacheo, la API acepta el km 13 y fallan los casos de TC-502 (falla provocada C). En HC-2, las pruebas que cubren HC-2.2 y HC-2.6 se vieron fallar en la guía 1 (la última columna de [8.1](#g3-pruebas-1)); la prueba nueva de TC-201, la que cubre todo HC-2.1, todavía no. Las de HC-2.3, HC-2.4 y HC-2.5 (TC-203, TC-205, TC-206 y TC-207) se vieron fallar en la falla provocada D de EJ-N5.9, un cambio de una línea por caso en una copia (`SALIDA.md`, corrida del 2026-12-10). Sin «RN, RH o RI» en el mensaje, TC-203 falla y las dos pruebas de la cadena que cubren una parte siguen en verde, porque no miran el mensaje; con `<` en lugar de `<=`, falla TC-205 y TC-204 sigue en verde; sin `[Required]` en la progresiva de destino, o sin el catálogo de superficies, TC-206 y TC-207 fallan con un 500 en lugar del 400. Así se cumple, para cinco de los seis criterios, el de la guía 2: «Cada prueba que cubre todo se vio fallar alguna vez» ([T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1), lista de control). La parte «sin guardar nada» de TC-206 y TC-207 no se vio fallar sola: el 500 corta el caso antes. TC-203 es el ejercicio de abajo: la falla D1 es una respuesta.
 
 *Cerrar.* El campo «Estado frente al terminado» de HC-2, leído de `Definicion-De-Terminado.md` de EJ-N5.9 y cruzado con las tareas de cierre de EJ-N7.9:
 
@@ -4143,4 +4143,4 @@ La demostración del punto 1 no es la del Encuentro 3. La del punto 1 es de una 
 
 **Para comprobarlo.** ¿Qué cambio de una línea pondría en rojo TC-203, y qué tendría que decir la prueba al fallar? *Pista:* el campo «Vista en rojo» de `Plantilla-Caso-De-Prueba.md` ([T-N5.6.1](../02-Pruebas/Pruebas.md#t-n5-6-1)), y la falla C de [T-N5.6.3](../02-Pruebas/Pruebas.md#t-n5-6-3) como modelo. ¿Cuándo no aplica la lista de terminado? *Pista:* a qué se aplica, según la primera línea de la definición en [T-N5.6.3](../02-Pruebas/Pruebas.md#t-n5-6-3), y qué es TT-1, el esqueleto ([T-N7.4.1](#t-n7-4-1)).
 
-**Fuentes.** En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/` (`Definicion-De-Terminado.md`; `SALIDA.md`, paso 5), en `8c097dc`; `Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md`, sección 3.
+**Fuentes.** En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/` (`Definicion-De-Terminado.md`; `SALIDA.md`, paso 5), en `00047e9`; `Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md`, sección 3.

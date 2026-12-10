@@ -146,8 +146,8 @@ Cada lámina lleva, en la carpeta de su guía, el PNG (también en versión para
 <a id="rg-falta"></a>
 ## 8. Lo que todavía no está
 
-- **La parte 2 de la guía 7:** U-N13.8, la integración de la app de captura con la API de la guía 1. Las remisiones a ella todavía no tienen destino.
-- **Tres temas sin escribir** que el temario 2.1.3 ya nombra: T-N2.9.4 (niveles de aislamiento), T-N11.3.4 (el prompt estructurado) y T-N13.4.4 (cámara, audio y GPS en el puente).
+- **La parte 2 de la guía 7:** U-N13.8, la integración de la app de captura con la API de la guía 1. Las remisiones a ella van sin enlace, con «A CONSTRUIR».
+- **Un tema sin escribir** que el temario 2.1.3 ya nombra: T-N13.4.4 (cámara, audio y GPS en el puente), de la parte 2 de la guía 7.
 - **Plantillas:** la de ADR de la guía 1 y las de `CLAUDE.md`, agente y skill de la guía 4.
 - **La integración:** la aceptación de I5 en verde, I6 e I7 de ID-1, las specs pendientes de la línea C de ID-2 y la etapa I7 de ID-3.
 - **Los ejemplos marcados A CONSTRUIR** en el catálogo de [`Ejemplos/`](Ejemplos/README.md) y en el [temario](00-Temario/README.md).

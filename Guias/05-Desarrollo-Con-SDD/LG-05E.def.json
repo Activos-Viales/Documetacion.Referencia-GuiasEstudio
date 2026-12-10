@@ -1266,20 +1266,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/command_init.py:384",
-      "busca": [
-       "specify init my-project"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/command_init.py:388",
-      "busca": [
-       "specify init --here"
-      ]
-     }
-    ],
     "glosa": "La raíz del repo: la crea specify init, o se usa la carpeta actual con --here",
     "marca": "ILUSTRATIVO"
    },
@@ -1290,32 +1276,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/integrations/claude/__init__.py:62",
-      "busca": [
-       ".claude/skills"
-      ]
-     },
-     {
-      "ref": "SK:docs/integrations/claude.md:22",
-      "busca": [
-       ".claude/skills/"
-      ]
-     },
-     {
-      "ref": "SK:docs/upgrade.md:106",
-      "busca": [
-       ".github/skills/"
-      ]
-     },
-     {
-      "ref": "SK:docs/upgrade.md:383",
-      "busca": [
-       ".gemini/commands/"
-      ]
-     }
-    ],
     "glosa": "Los comandos del agente, como skills de Claude Code. Otro agente usa su carpeta: .github/skills/, .gemini/commands/…"
    },
    {
@@ -1325,41 +1285,11 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:docs/integrations/claude.md:22",
-      "busca": [
-       "speckit-<command>/SKILL.md"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/integrations/claude/__init__.py:65",
-      "busca": [
-       "\"/SKILL.md\""
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "una skill por comando",
       "sk": [
        "SK-0"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands",
-        "busca": [
-         "constitution.md",
-         "specify.md",
-         "clarify.md",
-         "plan.md",
-         "checklist.md",
-         "tasks.md",
-         "analyze.md",
-         "implement.md",
-         "converge.md"
-        ]
-       }
       ],
       "detalle": "constitution · specify · clarify · plan · checklist · tasks · analyze · implement · converge",
       "descriptiva": true
@@ -1373,20 +1303,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:447",
-      "busca": [
-       "\".specify\""
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:595",
-      "busca": [
-       "\".specify\""
-      ]
-     }
-    ],
     "glosa": "Lo que Spec Kit deja en el repo"
    },
    {
@@ -1395,14 +1311,6 @@
     "nombre": "memory/",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/command_init.py:231",
-      "busca": [
-       "\"memory\""
-      ]
-     }
     ],
     "glosa": "La memoria del proyecto"
    },
@@ -1414,40 +1322,12 @@
      "SK-0",
      "SK-1"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/command_init.py:231",
-      "busca": [
-       "\"constitution.md\""
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/constitution.md:127",
-      "busca": [
-       ".specify/memory/constitution.md"
-      ]
-     }
-    ],
     "glosa": "Init la copia de la plantilla; constitution la completa",
     "partes": [
      {
       "texto": "Core Principles",
       "sk": [
        "SK-1"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/constitution-template.md:4",
-        "busca": [
-         "## Core Principles"
-        ]
-       },
-       {
-        "ref": "SK:templates/constitution-template.md:26",
-        "busca": [
-         "[PRINCIPLE_5_NAME]"
-        ]
-       }
       ],
       "detalle": "cinco principios con nombre, del I al V"
      },
@@ -1456,45 +1336,12 @@
       "sk": [
        "SK-1"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/constitution-template.md:32",
-        "busca": [
-         "## [SECTION_2_NAME]",
-         "Additional Constraints"
-        ]
-       },
-       {
-        "ref": "SK:templates/constitution-template.md:38",
-        "busca": [
-         "## [SECTION_3_NAME]",
-         "Development Workflow"
-        ]
-       }
-      ],
       "detalle": "dos secciones a elegir; p. ej., Additional Constraints y Development Workflow"
      },
      {
       "texto": "Governance",
       "sk": [
        "SK-1"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/constitution-template.md:44",
-        "busca": [
-         "## Governance",
-         "Amendments"
-        ]
-       },
-       {
-        "ref": "SK:templates/constitution-template.md:49",
-        "busca": [
-         "**Version**",
-         "**Ratified**",
-         "**Last Amended**"
-        ]
-       }
       ],
       "detalle": "las reglas para enmendarla; al pie, Version · Ratified · Last Amended"
      }
@@ -1507,29 +1354,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/presets/_manager.py:35",
-      "busca": [
-       ".constitution-template.json"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/presets/_manager.py:141",
-      "busca": [
-       "_CONSTITUTION_PROVENANCE_FILE",
-       "\"sha256\"",
-       "\"source\""
-      ]
-     },
-     {
-      "ref": "SK:docs/presets/api.md:292",
-      "busca": [
-       ".specify/memory/.constitution-template.json",
-       "constitution provenance"
-      ]
-     }
-    ],
     "glosa": "De qué plantilla salió constitution.md, y su huella"
    },
    {
@@ -1539,14 +1363,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:447",
-      "busca": [
-       "\"templates\""
-      ]
-     }
-    ],
     "glosa": "Las plantillas que usan los comandos"
    },
    {
@@ -1555,14 +1371,6 @@
     "nombre": "spec-template.md",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates",
-      "busca": [
-       "spec-template.md"
-      ]
-     }
     ]
    },
    {
@@ -1571,14 +1379,6 @@
     "nombre": "plan-template.md",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates",
-      "busca": [
-       "plan-template.md"
-      ]
-     }
     ]
    },
    {
@@ -1587,14 +1387,6 @@
     "nombre": "tasks-template.md",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates",
-      "busca": [
-       "tasks-template.md"
-      ]
-     }
     ]
    },
    {
@@ -1603,14 +1395,6 @@
     "nombre": "checklist-template.md",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates",
-      "busca": [
-       "checklist-template.md"
-      ]
-     }
     ]
    },
    {
@@ -1619,14 +1403,6 @@
     "nombre": "constitution-template.md",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates",
-      "busca": [
-       "constitution-template.md"
-      ]
-     }
     ]
    },
    {
@@ -1636,20 +1412,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:595",
-      "busca": [
-       "\"scripts\""
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:488",
-      "busca": [
-       "\"bash\" if script_type == \"sh\" else \"powershell\""
-      ]
-     }
-    ],
     "glosa": "Los scripts que corren los comandos; o powershell/, según la opción --script"
    },
    {
@@ -1658,14 +1420,6 @@
     "nombre": "create-new-feature.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "create-new-feature.sh"
-      ]
-     }
     ]
    },
    {
@@ -1674,14 +1428,6 @@
     "nombre": "setup-plan.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "setup-plan.sh"
-      ]
-     }
     ]
    },
    {
@@ -1690,14 +1436,6 @@
     "nombre": "setup-tasks.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "setup-tasks.sh"
-      ]
-     }
     ]
    },
    {
@@ -1706,14 +1444,6 @@
     "nombre": "check-prerequisites.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "check-prerequisites.sh"
-      ]
-     }
     ]
    },
    {
@@ -1722,14 +1452,6 @@
     "nombre": "common.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "common.sh"
-      ]
-     }
     ]
    },
    {
@@ -1738,14 +1460,6 @@
     "nombre": "resolve-template.sh",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:scripts/bash",
-      "busca": [
-       "resolve-template.sh"
-      ]
-     }
     ]
    },
    {
@@ -1755,27 +1469,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:604",
-      "busca": [
-       "markdown_sections.py",
-       "sources.append(section_engine)"
-      ]
-     },
-     {
-      "ref": "SK:scripts/bash/common.sh:642",
-      "busca": [
-       "markdown_sections.py"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/markdown_sections.py:1",
-      "busca": [
-       "Bounded Markdown section replacement"
-      ]
-     }
-    ],
     "glosa": "Reemplaza secciones de Markdown; lo usa common.sh"
    },
    {
@@ -1784,14 +1477,6 @@
     "nombre": "workflows/speckit/",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/command_init.py:878",
-      "busca": [
-       "\"workflows\" / \"speckit\""
-      ]
-     }
     ]
    },
    {
@@ -1800,21 +1485,6 @@
     "nombre": "workflow.yml",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/command_init.py:883",
-      "busca": [
-       "workflow.yml"
-      ]
-     },
-     {
-      "ref": "SK:workflows/speckit/workflow.yml:7",
-      "busca": [
-       "specify → plan → tasks → implement",
-       "review gates"
-      ]
-     }
     ],
     "glosa": "El ciclo specify → plan → tasks → implement, con compuertas de revisión, para correrlo desde el CLI"
    },
@@ -1825,22 +1495,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/workflows/catalog/_domain.py:80",
-      "busca": [
-       ".specify/workflows/workflow-registry.json",
-       "registry of installed workflows"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/command_init.py:892",
-      "busca": [
-       "wf_registry.add",
-       "\"speckit\""
-      ]
-     }
-    ],
     "glosa": "Los workflows instalados: init anota speckit"
    },
    {
@@ -1850,15 +1504,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/integrations/manifest.py:182",
-      "busca": [
-       "\"integrations\"",
-       "manifest JSON"
-      ]
-     }
-    ],
     "glosa": "Manifiestos: lo que instaló el agente y lo compartido"
    },
    {
@@ -1867,26 +1512,6 @@
     "nombre": "claude.manifest.json",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/integrations/manifest.py:182",
-      "busca": [
-       "{self.key}.manifest.json"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/integrations/manifest.py:148",
-      "busca": [
-       "Tracks files installed by a single integration"
-      ]
-     },
-     {
-      "ref": "SK:tests/integrations/test_integration_claude.py:229",
-      "busca": [
-       "claude.manifest.json"
-      ]
-     }
     ]
    },
    {
@@ -1895,22 +1520,6 @@
     "nombre": "speckit.manifest.json",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:124",
-      "busca": [
-       "speckit.manifest.json",
-       "shared infrastructure manifest"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:717",
-      "busca": [
-       "speckit.manifest.json",
-       "not the per-integration manifest"
-      ]
-     }
     ]
    },
    {
@@ -1919,27 +1528,6 @@
     "nombre": "integration.json",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/integration_state.py:13",
-      "busca": [
-       ".specify/integration.json"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/workflows/engine.py:1480",
-      "busca": [
-       "default integration key"
-      ]
-     },
-     {
-      "ref": "SK:docs/upgrade.md:132",
-      "busca": [
-       ".specify/integration.json",
-       "installed_integrations"
-      ]
-     }
     ],
     "glosa": "El agente por defecto y los instalados"
    },
@@ -1950,23 +1538,6 @@
     "sk": [
      "SK-0"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/_init_options.py:9",
-      "busca": [
-       ".specify/init-options.json"
-      ]
-     },
-     {
-      "ref": "SK:src/specify_cli/command_init.py:913",
-      "busca": [
-       "\"integration\"",
-       "\"script\"",
-       "\"feature_numbering\"",
-       "\"speckit_version\""
-      ]
-     }
-    ],
     "glosa": "Lo que se eligió en init: el agente, los scripts, la numeración y la versión"
    },
    {
@@ -1975,22 +1546,6 @@
     "nombre": ".gitignore",
     "sk": [
      "SK-0"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:src/specify_cli/shared_infra.py:716",
-      "busca": [
-       "\".gitignore\"",
-       "machine-local state"
-      ]
-     },
-     {
-      "ref": "SK:docs/overview/core.md:91",
-      "busca": [
-       "managed `.specify/.gitignore`",
-       "feature.json"
-      ]
-     }
     ],
     "glosa": "Deja fuera de git lo de cada máquina: feature.json"
    },
@@ -2001,20 +1556,6 @@
     "sk": [
      "SK-2"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:104",
-      "busca": [
-       ".specify/feature.json"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/specify.md:112",
-      "busca": [
-       "locate the feature directory"
-      ]
-     }
-    ],
     "glosa": "Dónde está la funcionalidad en curso, para los pasos que siguen"
    },
    {
@@ -2024,14 +1565,6 @@
     "sk": [
      "SK-2"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:86",
-      "busca": [
-       "specs/"
-      ]
-     }
-    ],
     "glosa": "Una carpeta por funcionalidad"
    },
    {
@@ -2040,21 +1573,6 @@
     "nombre": "001-alta-de-tramo/",
     "sk": [
      "SK-2"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:93",
-      "busca": [
-       "NNN",
-       "3-digit"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/specify.md:68",
-      "busca": [
-       "2-4 word short name"
-      ]
-     }
     ],
     "glosa": "NNN-nombre: un número de tres cifras y un nombre corto",
     "marca": "ILUSTRATIVO"
@@ -2067,36 +1585,11 @@
      "SK-2",
      "SK-3"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:101",
-      "busca": [
-       "spec.md"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/clarify.md:208",
-      "busca": [
-       "Write the updated spec"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "Feature Branch · Created · Status · Input",
       "sk": [
        "SK-2"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/spec-template.md:5",
-        "busca": [
-         "**Feature Branch**",
-         "**Created**",
-         "**Status**",
-         "**Input**"
-        ]
-       }
       ],
       "detalle": "la cabecera; Input es la descripción que recibió specify"
      },
@@ -2105,60 +1598,12 @@
       "sk": [
        "SK-2"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/spec-template.md:11",
-        "busca": [
-         "## User Scenarios & Testing"
-        ]
-       },
-       {
-        "ref": "SK:templates/spec-template.md:26",
-        "busca": [
-         "### User Story 1",
-         "Priority: P1"
-        ]
-       },
-       {
-        "ref": "SK:templates/spec-template.md:55",
-        "busca": [
-         "Priority: P3"
-        ]
-       },
-       {
-        "ref": "SK:templates/spec-template.md:71",
-        "busca": [
-         "### Edge Cases"
-        ]
-       }
-      ],
       "detalle": "User Story 1 a 3, con prioridad P1 a P3 · Edge Cases"
      },
      {
       "texto": "Requirements",
       "sk": [
        "SK-2"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/spec-template.md:81",
-        "busca": [
-         "## Requirements"
-        ]
-       },
-       {
-        "ref": "SK:templates/spec-template.md:89",
-        "busca": [
-         "### Functional Requirements",
-         "FR-001"
-        ]
-       },
-       {
-        "ref": "SK:templates/spec-template.md:101",
-        "busca": [
-         "### Key Entities"
-        ]
-       }
       ],
       "detalle": "Functional Requirements (FR-001…) · Key Entities"
      },
@@ -2167,51 +1612,18 @@
       "sk": [
        "SK-2"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/spec-template.md:110",
-        "busca": [
-         "## Success Criteria",
-         "### Measurable Outcomes",
-         "SC-001"
-        ]
-       }
-      ],
       "detalle": "Measurable Outcomes (SC-001…)"
      },
      {
       "texto": "Assumptions",
       "sk": [
        "SK-2"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/spec-template.md:120",
-        "busca": [
-         "## Assumptions"
-        ]
-       }
       ]
      },
      {
       "texto": "Clarifications",
       "sk": [
        "SK-3"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/clarify.md:185",
-        "busca": [
-         "## Clarifications",
-         "### Session YYYY-MM-DD"
-        ]
-       },
-       {
-        "ref": "SK:templates/commands/clarify.md:201",
-        "busca": [
-         "one bullet per accepted answer"
-        ]
-       }
       ],
       "detalle": "Session AAAA-MM-DD: una línea por respuesta; la agrega clarify"
      }
@@ -2224,20 +1636,6 @@
     "sk": [
      "SK-2",
      "SK-5"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:150",
-      "busca": [
-       "checklists/"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/checklist.md:140",
-      "busca": [
-       "checklists/"
-      ]
-     }
     ]
    },
    {
@@ -2248,42 +1646,12 @@
      "SK-2",
      "SK-3"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/specify.md:150",
-      "busca": [
-       "checklists/requirements.md"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/clarify.md:210",
-      "busca": [
-       "checklists/requirements.md"
-      ]
-     }
-    ],
     "glosa": "La revisión de la spec: specify la crea y clarify la repasa",
     "partes": [
      {
       "texto": "Content Quality · Requirement Completeness · Feature Readiness · Notes",
       "sk": [
        "SK-2"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/specify.md:162",
-        "busca": [
-         "## Content Quality",
-         "## Requirement Completeness"
-        ]
-       },
-       {
-        "ref": "SK:templates/commands/specify.md:180",
-        "busca": [
-         "## Feature Readiness",
-         "## Notes"
-        ]
-       }
       ]
      }
     ]
@@ -2295,45 +1663,12 @@
     "sk": [
      "SK-5"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/checklist.md:142",
-      "busca": [
-       "ux.md",
-       "api.md",
-       "security.md",
-       "[domain].md"
-      ]
-     }
-    ],
     "glosa": "p. ej., ux.md, api.md, security.md: uno por tema",
     "partes": [
      {
       "texto": "[Category 1] · [Category 2] · Notes",
       "sk": [
        "SK-5"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/checklist-template.md:27",
-        "busca": [
-         "## [Category 1]",
-         "CHK001",
-         "## [Category 2]"
-        ]
-       },
-       {
-        "ref": "SK:templates/checklist-template.md:37",
-        "busca": [
-         "## Notes"
-        ]
-       },
-       {
-        "ref": "SK:templates/commands/checklist.md:139",
-        "busca": [
-         "Unit Tests for Requirements"
-        ]
-       }
       ],
       "detalle": "ítems CHK001…: «pruebas unitarias» de los requisitos, no del código"
      }
@@ -2346,57 +1681,17 @@
     "sk": [
      "SK-4"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:51",
-      "busca": [
-       "plan.md"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/plan.md:64",
-      "busca": [
-       "Load IMPL_PLAN template"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "Summary",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/plan-template.md:9",
-        "busca": [
-         "## Summary"
-        ]
-       }
       ]
      },
      {
       "texto": "Technical Context",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/plan-template.md:13",
-        "busca": [
-         "## Technical Context"
-        ]
-       },
-       {
-        "ref": "SK:templates/plan-template.md:25",
-        "busca": [
-         "**Language/Version**",
-         "**Primary Dependencies**",
-         "**Storage**",
-         "**Testing**",
-         "**Target Platform**"
-        ]
-       }
       ],
       "detalle": "Language/Version · Primary Dependencies · Storage · Testing · Target Platform…"
      },
@@ -2405,16 +1700,6 @@
       "sk": [
        "SK-4"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/plan-template.md:40",
-        "busca": [
-         "## Constitution Check",
-         "Must pass before Phase 0 research",
-         "Re-check after Phase 1"
-        ]
-       }
-      ],
       "detalle": "la compuerta: antes de la fase 0, y de nuevo después de la 1"
      },
      {
@@ -2422,37 +1707,12 @@
       "sk": [
        "SK-4"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/plan-template.md:47",
-        "busca": [
-         "## Project Structure",
-         "### Documentation"
-        ]
-       },
-       {
-        "ref": "SK:templates/plan-template.md:64",
-        "busca": [
-         "### Source Code",
-         "src/"
-        ]
-       }
-      ],
       "detalle": "Documentation (esta carpeta) · Source Code: la forma de src/ y tests/"
      },
      {
       "texto": "Complexity Tracking",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/plan-template.md:107",
-        "busca": [
-         "## Complexity Tracking",
-         "Fill ONLY if Constitution Check has violations"
-        ]
-       }
       ],
       "detalle": "sólo si hay que justificar algo que la constitución no deja"
      }
@@ -2465,43 +1725,11 @@
     "sk": [
      "SK-4"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:52",
-      "busca": [
-       "research.md",
-       "Phase 0"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/plan.md:130",
-      "busca": [
-       "research.md"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "Decision · Rationale · Alternatives considered",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/plan.md:130",
-        "busca": [
-         "research.md",
-         "Decision:",
-         "Rationale:",
-         "Alternatives considered:"
-        ]
-       },
-       {
-        "ref": "SK:templates/commands/plan.md:124",
-        "busca": [
-         "For each unknown in Technical Context"
-        ]
-       }
       ],
       "detalle": "una entrada por cada incógnita: la fase 0"
      }
@@ -2514,37 +1742,11 @@
     "sk": [
      "SK-4"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:53",
-      "busca": [
-       "data-model.md",
-       "Phase 1"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/plan.md:141",
-      "busca": [
-       "data-model.md"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "entidades: nombre, campos y relaciones",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/plan.md:142",
-        "busca": [
-         "data-model.md",
-         "Entity name, fields, relationships",
-         "Validation rules",
-         "State transitions"
-        ]
-       }
       ],
       "detalle": "reglas de validación · cambios de estado (fase 1)",
       "descriptiva": true
@@ -2558,35 +1760,11 @@
     "sk": [
      "SK-4"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:54",
-      "busca": [
-       "quickstart.md",
-       "Phase 1"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/plan.md:152",
-      "busca": [
-       "quickstart.md"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "escenarios de validación",
       "sk": [
        "SK-4"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/plan.md:153",
-        "busca": [
-         "quickstart.md",
-         "Include prerequisites, setup commands, test/run commands, and expected outcomes"
-        ]
-       }
       ],
       "detalle": "prerrequisitos · preparación · órdenes de prueba y de ejecución · resultados esperados",
       "descriptiva": true
@@ -2600,22 +1778,6 @@
     "sk": [
      "SK-4"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:55",
-      "busca": [
-       "contracts/",
-       "Phase 1"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/plan.md:148",
-      "busca": [
-       "Define interface contracts",
-       "Skip if project is purely internal"
-      ]
-     }
-    ],
     "glosa": "Las interfaces que el sistema expone (una API, las órdenes de un CLI…); no va si el proyecto es interno"
    },
    {
@@ -2627,48 +1789,11 @@
      "SK-8",
      "SK-9"
     ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/plan-template.md:56",
-      "busca": [
-       "tasks.md"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/tasks.md:83",
-      "busca": [
-       "Generate tasks.md"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/implement.md:169",
-      "busca": [
-       "tasks file"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/converge.md:210",
-      "busca": [
-       "Phase N: Convergence"
-      ]
-     }
-    ],
     "partes": [
      {
       "texto": "Format · Path Conventions",
       "sk": [
        "SK-6"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/tasks-template.md:18",
-        "busca": [
-         "## Format: `[ID] [P?] [Story] Description`",
-         "**[P]**",
-         "US1",
-         "## Path Conventions"
-        ]
-       }
       ],
       "detalle": "[ID] [P?] [Story] Description: [P], en paralelo; [Story], US1, US2…"
      },
@@ -2676,15 +1801,6 @@
       "texto": "Phase 1: Setup · Phase 2: Foundational",
       "sk": [
        "SK-6"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/tasks-template.md:53",
-        "busca": [
-         "## Phase 1: Setup",
-         "## Phase 2: Foundational"
-        ]
-       }
       ]
      },
      {
@@ -2692,73 +1808,18 @@
       "sk": [
        "SK-6"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/tasks-template.md:77",
-        "busca": [
-         "## Phase 3: User Story 1"
-        ]
-       },
-       {
-        "ref": "SK:templates/tasks-template.md:86",
-        "busca": [
-         "### Tests for User Story 1 (OPTIONAL",
-         "### Implementation for User Story 1"
-        ]
-       },
-       {
-        "ref": "SK:templates/tasks-template.md:103",
-        "busca": [
-         "## Phase 4: User Story 2"
-        ]
-       }
-      ],
       "detalle": "una fase por historia: Tests for User Story 1 (OPTIONAL: sólo si se piden) · Implementation for User Story 1"
      },
      {
       "texto": "Phase N: Polish & Cross-Cutting Concerns",
       "sk": [
        "SK-6"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/tasks-template.md:150",
-        "busca": [
-         "## Phase N: Polish & Cross-Cutting Concerns"
-        ]
-       }
       ]
      },
      {
       "texto": "Dependencies & Execution Order · Parallel Example · Implementation Strategy · Notes",
       "sk": [
        "SK-6"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/tasks-template.md:163",
-        "busca": [
-         "## Dependencies & Execution Order"
-        ]
-       },
-       {
-        "ref": "SK:templates/tasks-template.md:199",
-        "busca": [
-         "## Parallel Example"
-        ]
-       },
-       {
-        "ref": "SK:templates/tasks-template.md:213",
-        "busca": [
-         "## Implementation Strategy"
-        ]
-       },
-       {
-        "ref": "SK:templates/tasks-template.md:244",
-        "busca": [
-         "## Notes"
-        ]
-       }
       ]
      },
      {
@@ -2766,34 +1827,12 @@
       "sk": [
        "SK-8"
       ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/implement.md:169",
-        "busca": [
-         "mark the task off as [X]"
-        ]
-       }
-      ],
       "descriptiva": true
      },
      {
       "texto": "Phase N: Convergence",
       "sk": [
        "SK-9"
-      ],
-      "fuentes": [
-       {
-        "ref": "SK:templates/commands/converge.md:210",
-        "busca": [
-         "## Phase N: Convergence"
-        ]
-       },
-       {
-        "ref": "SK:templates/commands/converge.md:82",
-        "busca": [
-         "byte-for-byte unchanged"
-        ]
-       }
       ],
       "detalle": "las tareas que faltan, al final; si no falta nada, no la escribe"
      }
@@ -2806,26 +1845,6 @@
     "sk": [
      "SK-8"
     ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "\"/src/\""
-      ]
-     },
-     {
-      "ref": "SK:templates/plan-template.md:69",
-      "busca": [
-       "src/"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/implement.md:149",
-      "busca": [
-       "Execute implementation following the task plan"
-      ]
-     }
-    ],
     "glosa": "El código, por capas: las del esqueleto de la guía 1. La forma la fija plan.md (Project Structure)",
     "marca": "ILUSTRATIVO",
     "marca_hijos": true
@@ -2836,14 +1855,6 @@
     "nombre": "Tramos.Domain/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Domain.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2852,14 +1863,6 @@
     "nombre": "Tramos.Application/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Application.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2868,14 +1871,6 @@
     "nombre": "Tramos.Infrastructure/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Infrastructure.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2884,14 +1879,6 @@
     "nombre": "Tramos.Contracts/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Contracts.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2900,14 +1887,6 @@
     "nombre": "Tramos.WebAPI/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.WebAPI.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2916,14 +1895,6 @@
     "nombre": "Tramos.Panel/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Panel.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2932,26 +1903,6 @@
     "nombre": "tests/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "\"/tests/\""
-      ]
-     },
-     {
-      "ref": "SK:templates/tasks-template.md:12",
-      "busca": [
-       "Tests are OPTIONAL - only include them if explicitly requested"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/implement.md:149",
-      "busca": [
-       "Execute implementation following the task plan"
-      ]
-     }
     ],
     "glosa": "Las pruebas, sólo si la spec las pide: entonces tasks.md trae sus tareas",
     "marca": "ILUSTRATIVO",
@@ -2963,14 +1914,6 @@
     "nombre": "Tramos.Domain.Tests/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Domain.Tests.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2979,14 +1922,6 @@
     "nombre": "Tramos.Application.Tests/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Application.Tests.csproj"
-      ]
-     }
     ]
    },
    {
@@ -2995,14 +1930,6 @@
     "nombre": "Tramos.Infrastructure.Tests/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.Infrastructure.Tests.csproj"
-      ]
-     }
     ]
    },
    {
@@ -3011,14 +1938,6 @@
     "nombre": "Tramos.WebAPI.Tests/",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "EJ-N1.11.Tramos.WebAPI.Tests.csproj"
-      ]
-     }
     ]
    },
    {
@@ -3027,20 +1946,6 @@
     "nombre": "Tramos.slnx",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "RG:Ejemplos/01-Clean/EJ-N1.11-Esqueleto/EJ-N1.11-Esqueleto.slnx",
-      "busca": [
-       "<Solution>"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/implement.md:149",
-      "busca": [
-       "Execute implementation"
-      ]
-     }
     ],
     "glosa": "La solución, con los proyectos de src/ y de tests/",
     "marca": "ILUSTRATIVO"
@@ -3051,15 +1956,6 @@
     "nombre": ".gitignore",
     "sk": [
      "SK-8"
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/implement.md:103",
-      "busca": [
-       ".gitignore",
-       "git repo"
-      ]
-     }
     ],
     "glosa": "Implement la crea o la revisa, según la tecnología del proyecto"
    }
@@ -3073,20 +1969,6 @@
      "Analyze (SK-7) no escribe: el informe sale en el chat («Output a Markdown report (no file writes)», analyze.md).",
      "Clarify (SK-3) completa spec.md y repasa requirements.md. Converge (SK-9) sólo agrega la fase Convergence al final de tasks.md.",
      "Cada nombre sale del repo de Spec Kit en la etiqueta v1.4.9 (las plantillas, los comandos y el código de specify init), salvo lo ILUSTRATIVO."
-    ],
-    "fuentes": [
-     {
-      "ref": "SK:templates/commands/analyze.md:177",
-      "busca": [
-       "no file writes"
-      ]
-     },
-     {
-      "ref": "SK:templates/commands/converge.md:73",
-      "busca": [
-       "only** write is appending"
-      ]
-     }
     ]
    }
   ],

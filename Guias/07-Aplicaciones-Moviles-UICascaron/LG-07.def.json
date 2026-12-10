@@ -3,9 +3,6 @@
  "version": "2.0",
  "fecha": "2026-12-08",
  "rotulo": "LG-07 2.0 · pizarra · 2026-12-08",
- "fuentes": {
-  "uicascaron": "UICascaron en e63fe48: Demo/src/UICascaron.Content/declaracion-del-contenido.json, Demo/src/UICascaron.Shell/MauiProgram.cs:L24-L52"
- },
  "lienzo": {
   "ancho": 2400,
   "margen": 40,

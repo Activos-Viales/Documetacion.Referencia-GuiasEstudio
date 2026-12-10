@@ -4,7 +4,7 @@ El `Program.cs` de la API del tramo, comentado línea por línea, sobre la carpe
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor). Los pasos 2 y 7 se volvieron a correr en la fase 1324, el 2026-12-09 de 11:16:35 a 11:16:42 (14:16:35 a 14:16:42 UTC), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores): el 2, después de corregir los comentarios de `Program.cs`; el 7, para mostrar la orden que quita la variable (`unset ConnectionStrings__Tramos`).
+- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor). Los pasos 2 y 7 se volvieron a correr el 2026-12-09 de 11:16:35 a 11:16:42 (14:16:35 a 14:16:42 UTC), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores): el 2, después de corregir los comentarios de `Program.cs`; el 7, para mostrar la orden que quita la variable (`unset ConnectionStrings__Tramos`).
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; `dotnet --version` da 10.0.403) y `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`). Digests leídos con `docker image inspect`.
 - **Paquetes y herramienta:** los de EJ-N3.16, de `Directory.Packages.props` en la raíz del repo, y `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json`. Nada nuevo.
 - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben adentro del segundo):
@@ -115,7 +115,7 @@ Time Elapsed 00:00:21.18
 
 
 ### 2. El código es el de EJ-N3.16: sin los comentarios, los dos Program.cs son iguales
-(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:35, hora de Argentina, después de corregir los comentarios de `Program.cs`.)
+(Vuelto a correr el 2026-12-09 a las 11:16:35, hora de Argentina, después de corregir los comentarios de `Program.cs`.)
 
 $ diff <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' ../EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/Program.cs) <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' src/EJ-N1.20.Tramos.WebAPI/Program.cs)
 [rc=0]
@@ -359,7 +359,7 @@ info: Microsoft.Hosting.Lifetime[0]
 
 
 ### 7. Sin la cadena de conexión: arranca, y el error sale con el primer pedido que usa la base
-(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:36, hora de Argentina, con la orden que quita la variable. El registro va sin las líneas de la pila, las que empiezan con `at`.)
+(Vuelto a correr el 2026-12-09 a las 11:16:36, hora de Argentina, con la orden que quita la variable. El registro va sin las líneas de la pila, las que empiezan con `at`.)
 
 $ unset ConnectionStrings__Tramos
 [rc=0]

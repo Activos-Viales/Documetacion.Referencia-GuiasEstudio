@@ -449,9 +449,18 @@
      "remisiones": [
       "→ guía 6, T-N12.5.2 (caso de uso como herramienta)"
      ]
+    },
+    {
+     "id": "T-N11.3.4",
+     "titulo": "El prompt estructurado",
+     "es": "Prompt estructurado: un archivo Markdown, fuera de una skill, con un rol, un contexto, una tarea, el formato de la salida y los argumentos que recibe, que se invoca por su nombre.",
+     "noes": "No es la skill: es un solo archivo, sin carpeta. Tampoco el pedido suelto.",
+     "remisiones": [
+      "→ guía 5, U-N8.0 (cada paso de Spec Kit)"
+     ]
     }
    ],
-   "ejemplos": "Ejemplos: EJ-N11.2, una skill escrita · EJ-N11.8, una skill propia del caso · EJ-N12.13, servidor y cliente MCP.",
+   "ejemplos": "Ejemplos: EJ-N11.2, una skill escrita · EJ-N11.8, una skill propia del caso · EJ-N12.13, servidor y cliente MCP · EJ-N11.17, un prompt estructurado.",
    "remisiones": [],
    "artefactos": [
     {

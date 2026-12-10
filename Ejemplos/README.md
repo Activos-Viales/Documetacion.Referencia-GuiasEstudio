@@ -33,6 +33,7 @@ El catálogo de los ejemplos puntuales: cada uno demuestra un tema de una guía 
 | `05-SDD/` | 5 · Desarrollo con SDD |
 | `06-Capa-IA/` | 6 · Capa de IA y aplicaciones conversacionales |
 | `07-Movil/` | 7 · Aplicaciones móviles con UICascaron |
+| `08-SDD-En-Equipo/` | 8 · SDD en equipo |
 | `Complementos/` | Complementos: entorno, contenedores, Git y CI; mapas y GIS |
 
 ## Catálogo

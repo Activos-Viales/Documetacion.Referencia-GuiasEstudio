@@ -2676,7 +2676,7 @@ Marca PPS: sin fuente en el Plan
 **Ejemplo base: EJ-N12.26 (AC), la consola en el panel.** Atraviesa el capítulo: cada sección usa una parte.
 - **Qué demuestra.** La consola montada una sola vez en el layout del panel de EJ-N4.20, con sus seis piezas, sus diez estados (una prueba de componente y una captura a 1280, 768 y 390 px por estado), sus tres superficies sobre el mismo elemento, el teclado, el foco y el anuncio, y el destino «Revisar y registrar», que abre el alta del panel con los campos puestos. Tres fallas provocadas: el texto como HTML crudo, en [T-N12.9.5](#t-n12-9-5); lo provisional que queda al detener, en [T-N12.9.2](#t-n12-9-2); y el menú de sesión debajo de la consola, en [T-N12.9.3](#t-n12-9-3), que cuenta también una falla que nadie buscó, la de la barra.
 - **Precondiciones.** El panel de EJ-N4.20 de la guía 1 (`Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/`), del que se referencian, sin copiarlos, los contratos y la biblioteca de componentes; la raíz de IA de EJ-N12.25 y el puerto de EJ-N12.20 (`Ejemplos/06-Capa-IA/`), que el panel referencia aunque corra sin modelo; el SDK que fija el `global.json` de la raíz (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para las capturas, la imagen `mcr.microsoft.com/playwright:v1.62.1-noble`. Para la corrida con modelo, además, el servidor Ollama local de EJ-N12.25 ([T-N12.3.5](#t-n12-3-5)).
-- **Resultado esperado.** Sin modelo: compilación sin avisos, 18 pruebas en verde (11 de estados y 7 de reglas), y en el navegador «fallas: 0» con código de salida 0. Cada falla provocada termina con una prueba en rojo, con su mensaje.
+- **Resultado esperado.** Sin modelo: compilación con 0 errores y 2 avisos `NU1903` en el proyecto de pruebas (`Microsoft.Extensions.Validation` 10.0.13 tiene una vulnerabilidad conocida de severidad alta, GHSA-rqwp-67g9-2w53; esta guía no cambia la versión fijada), 18 pruebas en verde (11 de estados y 7 de reglas), y en el navegador «fallas: 0» con código de salida 0. Cada falla provocada termina con una prueba en rojo, con su mensaje.
 - **Dónde.** `Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/`: `src/EJ-N12.26.Consola/` (la consola, una biblioteca Razor que no conoce el panel), `src/EJ-N12.26.Tramos.Panel/` (el panel con la consola), `tests/EJ-N12.26.Consola.Tests/`, `corrida/` y `capturas/` (40 capturas sin modelo, más la de la primera corrida, y 8 con modelo), `README.md` y `SALIDA.md` (las corridas del 2026-12-09: sin modelo, secciones A a C; con modelo, D a F). El panel de `src/EJ-N12.26.Tramos.Panel/` está copiado de EJ-N4.20 en el commit `e22d41d` del repositorio de guías.
 - **Los datos son ILUSTRATIVOS:** las rutas, los tramos, las progresivas y los baches son los del conjunto de ejemplo del panel, inventados.
 
@@ -3248,9 +3248,9 @@ El proyecto del panel referencia la consola, los contratos y la biblioteca de EJ
 La prueba de la pieza 4 con una respuesta fija: el texto, el destino que sale del catálogo y el rótulo (`SALIDA.md`, paso A3):
 
 ```text
-  Passed E04_Respuesta_lleva_rotulo_de_origen_enlaces_del_catalogo_y_anuncia_solo_el_resumen [11 ms]
+  Passed E04_Respuesta_lleva_rotulo_de_origen_enlaces_del_catalogo_y_anuncia_solo_el_resumen [12 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.0816878+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.2858150+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
 ```
 
 **La corrida con modelo: el rótulo es lo único que avisa.** La misma consola, con `qwen3.5:4b` en el servidor Ollama local de EJ-N12.25 (`ollama/ollama:0.40.11`, en CPU, temperatura 0,2 y tope de 120 tokens), redactó dos veces las dos preguntas redactables, «¿Qué es una progresiva?» y «¿Qué es un bacheo?», a 1280 y a 390 px. Las ocho redacciones pasaron `EsValida`, porque ninguna trae cifras ni códigos, y se mostraron con «Redactado con IA: verificá». La respuesta fija de «bacheo», tal como la registró la segunda vuelta (`SALIDA.md`, E):
@@ -4049,7 +4049,7 @@ Para correrlas, desde la carpeta del ejemplo: `dotnet test EJ-N12.26-Consola-Pan
 ```text
 Total tests: 18
      Passed: 18
- Total time: 2.9122 Seconds
+ Total time: 2.7299 Seconds
 ```
 
 **Falla provocada 2: lo provisional queda.** El guion del SDK cambia, en la rama de «Detener», la respuesta fija por el texto que se venía acumulando, corre las pruebas y deshace el cambio (`corrida/sdk.sh`):
@@ -4069,7 +4069,7 @@ La prueba del estado «redactando» falla, con lo que había llegado hasta ese m
 ```text
 ################ 7. Falla provocada 2: al detener, queda lo provisional en lugar de la respuesta fija
 165:            turno.Texto = texto.ToString();
-  Failed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [505 ms]
+  Failed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [449 ms]
   Expected string length 69 but was 15. Strings differ at index 0.
   Expected: "Progresiva: el kilómetro de la ruta donde empieza o termina u..."
   But was:  "Una progresiva "
@@ -4508,7 +4508,7 @@ Las capturas: `capturas/n12.26-11-menu-de-sesion-1280.png` (y a 768 y 390), con 
 - [ ] Con la consola abierta, el menú de sesión se abre y queda arriba, en los tres anchos.
 - [ ] La consola empieza debajo de la barra, medida en el navegador.
 
-**Fuentes.** EJ-N12.26: `Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/` (`SALIDA.md`, A4, A5, B y C; `capturas/navegador.mjs`). EJ-N4.20 (guía 1): `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/wwwroot/componentes.css`, en el commit `e22d41d`. MDN Web Docs, «Stacking context», https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context, y «aria-modal», https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal. Consultados el 2026-12-09.
+**Fuentes.** EJ-N12.26: `Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/` (`SALIDA.md`, A4, A5, B y C; `capturas/navegador.mjs`). EJ-N4.20 (guía 1): `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/wwwroot/componentes.css`, en el commit `00047e9`. MDN Web Docs, «Stacking context», https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context, y «aria-modal», https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal. Consultados el 2026-12-09.
 
 <a id="t-n12-9-4"></a>
 ### T-N12.9.4 Teclado, foco y anuncio
@@ -5244,7 +5244,7 @@ public class ReglasDeLaConsolaTests
         Assert.That(cut.Find("[data-texto]").TextContent, Is.EqualTo("Bacheo: un daño del pavimento registrado sobre un tramo."));
         Assert.That(cut.Find("[data-aviso]").TextContent, Is.EqualTo("La redacción no pasó la verificación; esta es la respuesta fija."));
         Assert.That(cut.Find("[data-origen]").TextContent.Trim(), Is.EqualTo("Respuesta fija"));
-        Assert.That(cut.Markup, Does.Not.Contain("340"), "nada de lo provisional queda");
+        Assert.That(cut.Find("article").TextContent, Does.Not.Contain("340"), "nada de lo provisional queda");
     }
 
     [Test]
@@ -5343,7 +5343,7 @@ La tarjeta de «Revisar y registrar» que dibuja la prueba (`SALIDA.md`, paso A3
 ```text
   Passed Revisar_y_registrar_abre_el_alta_del_panel_con_los_datos_que_armo_el_codigo [4 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:08.0358429+00:00">18:54</time>
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:50.2033633+00:00">07:51</time>
          <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
 ```
 
@@ -5365,10 +5365,10 @@ La prueba falla: la marca se volvió un enlace y dejó de verse como texto (`SAL
 ```text
 ################ 6. Falla provocada 1: el texto de la respuesta como HTML crudo (MarkupString)
 11:    <p class="@(Turno.Fallo ? "consola__texto consola__texto--error" : "consola__texto")" data-texto>@((MarkupString)Turno.Texto)</p>
-  Failed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [17 ms]
+  Failed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [19 ms]
   Expected: String containing "<a href="https://ejemplo.test/robar">"
   But was:  "Mirá acá o en /admin."
-Failed!  - Failed:     1, Passed:    17, Skipped:     0, Total:    18, Duration: 1 s - Consola.Tests.dll (net10.0)
+Failed!  - Failed:     1, Passed:    17, Skipped:     0, Total:    18, Duration: 2 s - Consola.Tests.dll (net10.0)
 [rc=1]
 ```
 

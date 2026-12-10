@@ -1,6 +1,5 @@
 {
  "version": "2.0",
- "fuentes": {},
  "lienzo": {
   "ancho": 2400,
   "margen": 50,
@@ -120,11 +119,11 @@
    "ejemplos": [
     {
      "t": "«¿Qué uso para dibujar los tramos sobre un fondo de calles en el navegador?» → una API de mapas",
-     "fuente": "ART, T-N9.1.1"
+     "fuente": "temario, T-N9.1.1"
     },
     {
      "t": "«¿Con qué cruzo la red con las escuelas de un departamento?» → un GIS",
-     "fuente": "ART, T-N9.1.2"
+     "fuente": "temario, T-N9.1.2"
     }
    ],
    "notas": [
@@ -227,13 +226,13 @@
    "ejemplos": [
     {
      "t": "«¿Por qué el largo de mi tramo dio 0,02?» → se midió en grados, sin un SRC métrico declarado",
-     "fuente": "ART, T-N9.2.3; la cifra es ILUSTRATIVA"
+     "fuente": "temario, T-N9.2.3; la cifra es ILUSTRATIVA"
     }
    ],
    "malobueno": [
     {
      "id": "MB-SRC",
-     "criterio": "Una geometría sin SRC o un largo sin unidad no pasan la revisión (ART §5.8.2)",
+     "criterio": "Una geometría sin SRC o un largo sin unidad no pasan la revisión (temario, N9)",
      "malo": [
       "largo = 0,02, sin unidad ni SRC"
      ],
@@ -244,7 +243,7 @@
     },
     {
      "id": "MB-TIPO",
-     "criterio": "Un tipo de geometría por capa (ART, T-N9.2.1)",
+     "criterio": "Un tipo de geometría por capa (temario, T-N9.2.1)",
      "malo": [
       "puntos y líneas",
       "en la misma capa"
@@ -376,13 +375,13 @@
     },
     {
      "t": "«¿Quién frena una geometría fuera de la provincia si QGIS escribe directo?» → la regla en la base",
-     "fuente": "ART, T-N9.3.4"
+     "fuente": "temario, T-N9.3.4"
     }
    ],
    "malobueno": [
     {
      "id": "MB-CAPA",
-     "criterio": "Quien consulta ve lo mismo que el mapa (ART, T-N9.3.3)",
+     "criterio": "Quien consulta ve lo mismo que el mapa (temario, T-N9.3.3)",
      "malo": [
       "la tabla entera,",
       "con las bajas"
@@ -507,7 +506,7 @@
    "ejemplos": [
     {
      "t": "«¿Cómo oculto los bacheos sin pedir otra vez los datos?» → con el filtro de la capa GeoJSON",
-     "fuente": "ART, T-N9.4.2"
+     "fuente": "temario, T-N9.4.2"
     },
     {
      "t": "«Quien consulta abre el panel y ve el tramo RN99990020 sobre las calles, con © OpenStreetMap en una esquina»",
@@ -653,7 +652,7 @@
  "pie": {
   "leyenda": [
    "**Cómo se lee:** cada paso es un capítulo, en el orden de la guía · a la izquierda, su pregunta y sus temas (con el id en chico) · en el centro, la caja gris del artefacto que deja y la flecha al siguiente · a la derecha, el ejemplo del caso, las notas «qué no es», malo frente a bueno y las remisiones (→)",
-   "**Marcas:** borde y flecha punteados = opcional · «…» ILUSTRATIVO = ejemplo que no sale de una fuente · «fuente:» = la línea de `ART` de donde sale · el código del tramo es ILUSTRATIVO · PROPUESTA = criterio propio de esta guía · SIN VERIFICAR = la fuente no se abrió",
+   "**Marcas:** borde y flecha punteados = opcional · «…» ILUSTRATIVO = ejemplo que no sale de una fuente · «fuente:» = la línea del temario de donde sale · el código del tramo es ILUSTRATIVO · PROPUESTA = criterio propio de esta guía · SIN VERIFICAR = la fuente no se abrió",
    "**Siglas:** API: interfaz de programación · GIS o SIG: sistema de información geográfica · SRC: sistema de referencia de coordenadas · OSM: OpenStreetMap · KML y KMZ: archivos de geometrías · PPS: práctica profesional supervisada · RL: ruta de lectura · E1–E6: escenarios del caso · ADR: registro de decisión · DoD: definición de terminado · estudio de factibilidad: el documento del proyecto cuyas secciones (A, C) son registros de decisión · BSD 2-Clause: la licencia libre de Leaflet · Etapa 2: lo que va después de la etapa base · bundle JS: el JavaScript empaquetado que se sirve al navegador · costura: el punto donde el dato de C# cruza al mapa (guía 1, U-N4.10) · EJ-N9.I: el ejemplo integrador, el tramo de punta a punta"
   ],
   "rotulo": "LG-MAP 2.0 · pizarra · 2026-12-08"

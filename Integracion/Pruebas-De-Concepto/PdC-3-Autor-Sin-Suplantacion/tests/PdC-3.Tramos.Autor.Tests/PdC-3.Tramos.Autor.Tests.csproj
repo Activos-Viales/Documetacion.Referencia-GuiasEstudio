@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    PdC-3 · Autor sin suplantación (NI §6; ART §7; HC-8). Compone, por su ruta y sin copiarlas, las pruebas del autor de
+    PdC-3 · Autor sin suplantación (HC-8). Compone, por su ruta y sin copiarlas, las pruebas del autor de
     ID-1 en I4 (AutorDelCompromisoTests, con su base ApiConBase) contra la API de ID-1, y les suma tres cosas propias:
     el modelo malo (una API que toma el autor del cuerpo), la prueba débil (la columna del autor no vacía) y el nivel 1
     que manda un autor falso. Ver ModeloMalo.cs, PdC3Tests.cs y pruebas/probar.sh.

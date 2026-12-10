@@ -7,6 +7,19 @@ Lo que entra en cada versión del material, por guía. La versión del material 
 
 Primera versión de las guías: ocho guías y dos complementos, en estado «borrador», escritos sobre la versión 2.1.3 del temario (98 unidades y 342 temas). Cada guía entra con su documento, su lámina con la fuente y el generador, sus plantillas y sus ejemplos corridos, con la salida capturada. Lo que no se corrió va marcado «A CONSTRUIR» o «SIN VERIFICAR».
 
+<a id="cl-0-1-0-revision"></a>
+### Antes de la revisión
+
+Lo que cambió en esta versión desde su primera entrega, para quien ya la había empezado a leer:
+
+- **Dos temas del temario 2.1.3, escritos:** [T-N2.9.4](Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-9-4) (niveles de aislamiento), con [EJ-N2.18](Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/), y [T-N11.3.4](Guias/04-Agentes/Agentes.md#t-n11-3-4) (el prompt estructurado), con [EJ-N11.17](Ejemplos/04-Agentes/09-Prompt-Estructurado/). La LG-01 y la LG-04 los suman, y el glosario trae «serialización» y los términos de los niveles de aislamiento.
+- **Las láminas dicen lo mismo que sus capítulos:** la LG-08 sigue a U-N14.1 y U-N14.6, y los rótulos de las láminas nombran el temario y los capítulos, no documentos de trabajo.
+- **Los capítulos dicen lo que dan las salidas:** los dos avisos `NU1903` de la guía 6, y la compuerta de la guía 7 (EJ-N13.10), que hoy da rojo por dos dependencias con aviso de seguridad y no por el código del lector.
+- **ID-1, en I5:** las 309 pruebas pasan; la aceptación sale con 1 porque cuatro criterios quedan parciales en la matriz, y el [README de ID-1](Integracion/ID-1-Compromiso-Desde-Cero/README.md) los nombra.
+- **El mapa conceptual:** U-N13.8, de la parte 2 de la guía 7, va sin enlace y con «A CONSTRUIR»; las guías son ocho, y RL-1 suma la guía 8.
+- **El [temario](00-Temario/README.md):** sin los restos de las notas de trabajo, como los números de renglón de las fuentes o la puntuación suelta que dejaban.
+- **Las revisiones de los ejemplos:** cada «revisión» citada en las guías 1 y 2 es la última de la carpeta que la precede, y no la de la carpeta vecina. Donde el texto dice sobre qué revisión se corrió o se transcribió algo (el complemento de entorno y el anexo de mapeos de la guía 1), queda esa revisión.
+
 <a id="cl-0-1-0-guias"></a>
 ### Por guía
 
@@ -33,7 +46,7 @@ Las cuentas de ejemplos son carpetas en `Ejemplos/`; algunos ejemplos viven en l
 - [`02-Mapa-Conceptual/`](02-Mapa-Conceptual/README.md#mc-que-es): la lámina del conjunto (LC-00), «estoy acá → qué aplico», las preguntas de consulta, las rutas de lectura RL-1 a RL-6, el mapa simple y el mapa de la estructura SDD.
 - [`03-Metodos-Y-Marcos/`](03-Metodos-Y-Marcos/README.md): la línea tradicional frente a SDD, con sus dos tablas de consulta.
 - [`Anexos/`](Anexos/Glosario.md): el glosario común y las listas de verificación de las guías 2 y 5.
-- [`Integracion/`](Integracion/ID-1-Compromiso-Desde-Cero/README.md): ID-1 (el compromiso desde cero, I0 a I5), ID-2 (la misma porción con B y con C, y su comparación), ID-3 (el tramo en el mapa sobre el sistema del caso) y las pruebas de concepto PdC-1 a PdC-6. **La aceptación de I5 queda en rojo:** la prueba del recorrido lee el id del cuerpo de la respuesta 201 y la API lo devuelve en `Location` ([`SALIDA-I5.md`](Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md)).
+- [`Integracion/`](Integracion/ID-1-Compromiso-Desde-Cero/README.md): ID-1 (el compromiso desde cero, I0 a I5), ID-2 (la misma porción con B y con C, y su comparación), ID-3 (el tramo en el mapa sobre el sistema del caso) y las pruebas de concepto PdC-1 a PdC-6. **En I5, las 309 pruebas pasan y la aceptación sale con 1:** cuatro criterios quedan parciales en la matriz ([`SALIDA-I5.md`](Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md)).
 - [`Presentaciones/Presentacion-001/`](Presentaciones/Presentacion-001/Guion.md): el guion, las láminas y el instructivo de Jira, para quien presenta el material.
 - [`tools/laminas/`](tools/laminas/): el generador de cada lámina.
 
@@ -41,6 +54,6 @@ Las cuentas de ejemplos son carpetas en `Ejemplos/`; algunos ejemplos viven en l
 ### Lo que no entra en esta versión
 
 - La parte 2 de la guía 7, U-N13.8: la integración de la app de captura con la API de la guía 1.
-- Tres temas del temario 2.1.3 sin escribir: T-N2.9.4 (niveles de aislamiento), T-N11.3.4 (el prompt estructurado) y T-N13.4.4 (cámara, audio y GPS).
+- Un tema del temario 2.1.3 sin escribir: T-N13.4.4 (cámara, audio y GPS), de la parte 2 de la guía 7.
 - La plantilla de ADR de la guía 1 y las de `CLAUDE.md`, agente y skill de la guía 4.
 - En la integración: I6 e I7 de ID-1, las specs de los niveles y el autor y del sistema desde cero en la línea C de ID-2, y la etapa I7 de ID-3.

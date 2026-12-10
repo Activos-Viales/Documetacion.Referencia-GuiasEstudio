@@ -15,12 +15,12 @@
 
 ## Qué demuestra
 
-Que un tramo cargado por la aplicación del caso puede recibir su línea desde QGIS y aparecer en el mapa del panel, sin que nadie cargue el mapa a mano y sin perder quién hizo cada cosa. Junta dos escenarios del caso de estudio (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios -->:
+Que un tramo cargado por la aplicación del caso puede recibir su línea desde QGIS y aparecer en el mapa del panel, sin que nadie cargue el mapa a mano y sin perder quién hizo cada cosa. Junta dos escenarios del caso de estudio (marco de referencia, sección 2):
 
 - **E1, «Alta de un tramo con superficie y consulta de sólo lectura».** La persona de carga da de alta el tramo por la API, y la persona de consulta lo ve sin poder cambiarlo.
 - **E3, «Edición de geometría desde QGIS con cuenta propia».** El técnico dibuja la línea del tramo desde QGIS, con su propia cuenta, y queda registrado quién la cambió y cuándo.
 
-Es la etapa I6 del caso, el Bloque 1: geometría, mapa y QGIS con autor (marco, sección 5) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos -->. En concreto, `pruebas/probar.sh` sigue un tramo, `RN99990040`, de punta a punta:
+Es la etapa I6 del caso, el Bloque 1: geometría, mapa y QGIS con autor (marco, sección 5). En concreto, `pruebas/probar.sh` sigue un tramo, `RN99990040`, de punta a punta:
 
 1. **E1 · el alta, sin dibujo.** La persona de carga lo da de alta por la API y lo modifica. El tramo nace sin línea, y la capa publicada no lo trae.
 2. **La línea es del técnico.** La cuenta con que escribe la API intenta dibujarla por SQL, y la base se lo niega (`permission denied`).
@@ -117,7 +117,7 @@ Nada se copió: cada pieza se usa por su ruta, montada en el contenedor o compil
 
 ## De la historia a la prueba
 
-ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14 <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias-i6 -->. Criterio por criterio, contra `SALIDA.md`:
+ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14. Criterio por criterio, contra `SALIDA.md`:
 
 | Historia | Criterio | En ID-3 | Dónde se ve |
 | --- | --- | --- | --- |
