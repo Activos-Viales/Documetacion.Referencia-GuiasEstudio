@@ -14,7 +14,7 @@
 - **Fecha:** 2026-12-09 (hora de Argentina), de 20:29 a 20:56. Docker Engine 29.10.1.
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, con la herramienta `dotnet-ef` 10.0.12 del manifiesto de la raíz.
 - **Código:** la solución de I4 más lo de I5: el catálogo v1 de EJ-N2.I por su ruta, con sus claves foráneas y la migración `CatalogoV1`; la consulta de zonas y rutas (HC-1); las pruebas de I5 y los casos de aceptación de EJ-N5.9, por su ruta.
-- **Pasos:** (1) generar la migración `CatalogoV1` y volver a generar `db/esquema.sql` y `db/cuentas.sql`; (2) compilar la solución y correr las pruebas que no piden base; (3) dentro del sistema levantado, la compilación de `pruebas/aceptacion.sh` y sus tres primeras suites.
+- **Pasos:** (1) generar la migración `CatalogoV1` y volver a generar `db/esquema.sql` y `db/cuentas.sql`; (2) compilar la solución y correr las pruebas que no piden base; (3) en el contenedor de pruebas del compose, la compilación de `pruebas/aceptacion.sh` y sus tres primeras suites. El `build` y el `up` de esa corrida no están capturados: esta salida no muestra el sistema levantado.
 
 ## 2. Resultado
 
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 1 | `dotnet ef migrations add CatalogoV1` | La migración y su instantánea; `esquema.sql` pasa de 250 a 363 líneas, todas agregadas (las tres tablas del catálogo, sus filas y las dos claves foráneas). `cuentas.sql`, igual |
 | 2 | Las pruebas sin base, primera vuelta | Domain 57, Application 31, Panel 69 y WebAPI 11 verdes; Infrastructure, 18 verdes y 3 rojas (abajo) |
-| 3 | `dotnet build` de la solución, dentro del sistema | 0 advertencias, 0 errores |
+| 3 | `dotnet build` de la solución, en el contenedor de pruebas | 0 advertencias, 0 errores |
 | 3 | Las suites sin base de la aceptación | Domain 57, Application 31 e Infrastructure 13, verdes |
 
 **Las tres rojas del paso 2** son de `ModeloSinBaseTests` de EJ-N4.20: describen su modelo, de cuatro entidades y una clave foránea por entidad (`Salen_cuatro_entidades_del_diccionario` y las dos que toman «la» clave foránea del tramo y del bacheo con `Single`). Con el catálogo, el modelo de ID-1 tiene siete tablas, y el tramo y el bacheo tienen, cada uno, una clave más. Desde I5 esa clase no se compila en ID-1; la reemplaza `ModeloDeI5Tests`, que mira el modelo con el catálogo. En el paso 3 las 13 de Infrastructure son las 11 que quedan de EJ-N4.20 y de I4, más las 3 de `ModeloDeI5Tests`, menos las de `ModeloSinBaseTests`: `MigracionesDeI5Tests` (las cinco migraciones en orden, la semilla del catálogo en el modelo, las dos claves foráneas, la trazabilidad y el modelo sin cambios pendientes) está entre ellas.
@@ -83,7 +83,7 @@ Passed!  - Failed:     0, Passed:    69, Skipped:     0, Total:    69, Duration:
 Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 853 ms - Tramos.WebAPI.Tests.dll (net10.0)
 ```
 
-### 3. la aceptación, dentro del sistema, hasta donde llegó · 20:53
+### 3. la aceptación, en el contenedor de pruebas, hasta donde llegó · 20:53
 
 ```text
 $ dotnet build ID-1-Compromiso-Desde-Cero.slnx

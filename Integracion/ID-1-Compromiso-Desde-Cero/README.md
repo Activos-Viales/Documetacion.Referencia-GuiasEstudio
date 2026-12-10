@@ -2,7 +2,7 @@
 
 **Qué es.** La integración del caso de estudio: una sola aplicación, la del compromiso, que crece por incrementos, de I0 a I7, y en cada uno junta lo que enseñan las guías. Cada incremento con código queda en una etiqueta de git y tiene su salida. La carpeta, tal como está en la rama, es la del último incremento construido.
 
-**Estado:** I0, I1 e I2, construidos y corridos el 2026-12-09. A CONSTRUIR: los incrementos siguientes, entre ellos la identidad (I4) y «desde cero en otra computadora» (I5), que suman a esta carpeta sin reescribirla.
+**Estado:** I0 a I4, construidos y corridos el 2026-12-09. I5, construido y compilado el mismo día, con sus pruebas sin base en verde; el sistema desde cero, la aceptación y PdC-1, pendientes de corrida (ver su sección). A CONSTRUIR: I6 e I7, que suman a esta carpeta sin reescribirla.
 
 ## Los estados de la carpeta
 
@@ -13,37 +13,49 @@ Antes de I1, esta carpeta fue EJ-N6.11, el ejemplo de U-N6.5 de la guía de Ento
 | EJ-N6.11, antes de I1 | El commit `95c5fdd` | EJ-N3.16 | Los Dockerfile de EJ-N6.10 | El `sql/datos.sql` de EJ-N2.12 | `SALIDA.md` |
 | I1 · El esqueleto | La etiqueta `id1-i1` | EJ-N1.11 | Los Dockerfile de EJ-N6.10, con `EJ` y `PREFIJO` | Ninguno: la base tiene sólo sus cuentas | `SALIDA-I1.md` |
 | I2 · La porción A | La etiqueta `id1-i2` | EJ-N4.20 | Los de `imagenes/` | El `sembrar.sql` de EJ-N4.20 | `SALIDA-I2.md` |
+| I3 · La porción B | La etiqueta `id1-i3` | Los proyectos de `src/` y `tests/`: EJ-N4.20 y EJ-N4.11 por su ruta, más la modificación del bacheo | Los de `imagenes/`, etiqueta `i3` | El `sembrar.sql` de EJ-N4.20 | `SALIDA-I3.md` |
+| I4 · La porción C | La etiqueta `id1-i4` | Lo de I3, más EJ-N3.15 y EJ-N4.12 por su ruta: el ingreso, los niveles y el autor | Los de `imagenes/`, etiqueta `i4`, con el anillo de claves en un volumen | El mismo, cargado como la dueña (`db/50-datos.sh`) | `SALIDA-I4.md` |
+| I5 · El cierre desde cero | La etiqueta `id1-i5` y la rama | Lo de I4, más el catálogo v1 de EJ-N2.I, la consulta de zonas y rutas y la aceptación de EJ-N5.9 | Los de `imagenes/`, etiqueta `i5` | El catálogo, por la migración; la red de ejemplo, como en I4 | `SALIDA-I5.md`, parcial |
 
-I0 no tiene estado propio, porque no agrega archivos (ver su sección). En las etiquetas `id1-i1` e `id1-i2`, la salida de I1 se llama `SALIDA.md`, y la de EJ-N6.11 no está: se lee en `95c5fdd` o en la rama.
+I0 no tiene estado propio, porque no agrega archivos (ver su sección). En las etiquetas `id1-i1` e `id1-i2`, la salida de I1 se llama `SALIDA.md`, y la de EJ-N6.11 no está: se lee en `95c5fdd` o en la rama. Desde `id1-i3`, cada salida tiene su archivo, `SALIDA-I1.md` a `SALIDA-I5.md`, y `SALIDA.md` es la de EJ-N6.11.
+
+La documentación de I3 a I5 está en la rama, no en sus etiquetas: este `README.md`, las secciones 7 y 8 de `INSTALACION.md` y los `README.md` de PdC-1 y PdC-3. En `id1-i3`, `id1-i4` e `id1-i5`, el `README.md` todavía describe I2. Las órdenes de cada etapa se leen en la rama y se corren con la carpeta en su etiqueta.
 
 Las órdenes de cada estado se corren con la carpeta en ese estado. Desde la raíz del clon, con los cambios propios guardados antes:
 
 ```bash
-git switch --detach id1-i1     # o id1-i2, o 95c5fdd para EJ-N6.11
+git switch --detach id1-i1     # o id1-i2 … id1-i5, o 95c5fdd para EJ-N6.11
 # … las órdenes de la sección de ese estado …
 git switch -                   # de vuelta a la rama
 ```
 
 ## Qué hay en la carpeta
 
+La tabla describe la rama, que es la carpeta en I5. La columna «La usa» dice en qué estados está cada archivo; en una etiqueta anterior, el archivo dice lo de ese estado.
+
 | Ruta | Qué es | La usa |
 | --- | --- | --- |
-| `compose.yaml` | Los servicios, el volumen nombrado y el arranque ordenado. Cambia en cada estado | Todos |
-| `.env.example` | La plantilla de las variables, sin claves. Su copia con claves va fuera del repositorio | Todos |
+| `compose.yaml` | Los servicios, los volúmenes nombrados y el arranque ordenado. Desde I4, dos volúmenes: `datos`, la base, y `claves`, el anillo de claves de la sesión, que comparten la API y el panel | Todos; cambia en cada estado |
+| `.env.example` | La plantilla de las variables, sin claves. Su copia con claves va fuera del repositorio. Desde I4 suma la clave de las cuentas de prueba y, opcional, la primera cuenta de administración | Todos |
 | `.gitignore` | Por si alguien deja la copia con claves en esta carpeta: no entra | Todos |
-| `ID-1-Compromiso-Desde-Cero.slnx` | La solución: los proyectos del paso de la cadena, por su ruta | I1, I2 |
-| `db/20-cuentas.sh` | Las cuentas `tramos_duenio` y `tramos_app`, con las claves del entorno del servicio | Todos |
-| `db/30-esquema.sh` | El esquema, aplicado como la dueña, y los permisos de la API | EJ-N6.11, I2 |
-| `db/esquema.sql` | El script idempotente de las migraciones de EJ-N3.16, generado con `dotnet ef` y sin editar | EJ-N6.11, I2 |
-| `db/generar-esquema.sh` | Lo que vuelve a generar `db/esquema.sql`, dentro del contenedor del SDK | EJ-N6.11 |
-| `imagenes/api/`, `imagenes/panel/` | Los Dockerfile de la API y del panel de EJ-N4.20, con su lista de permitidos | I2 |
-| `pruebas/compilar.sh` | Compila la solución y corre las pruebas que no piden base ni API | I1, I2 |
+| `ID-1-Compromiso-Desde-Cero.slnx` | La solución. En I1 e I2 lista los proyectos del paso de la cadena, por su ruta; desde I3, los proyectos de `src/` y `tests/` | I1 a I5 |
+| `Directory.Build.props` | Las carpetas de los ejemplos que la solución compila por su ruta, nombradas una sola vez | I3 a I5 |
+| `src/`, `tests/` | Los proyectos de ID-1: cada `.csproj` dice qué archivos toma de qué ejemplo. Aquí viven sólo los archivos que juntan dos ejemplos y lo que ningún ejemplo tiene | I3 a I5 |
+| `db/20-cuentas.sh` | Las cuentas `tramos_duenio` y `tramos_app`, con las claves del entorno del servicio; desde I4, también los dos roles de la trazabilidad | Todos |
+| `db/30-esquema.sh` | El esquema, aplicado como la dueña, y los permisos de la API | EJ-N6.11, I2 a I5 |
+| `db/esquema.sql`, `db/cuentas.sql` | Los scripts idempotentes de las migraciones, generados con `dotnet ef` y sin editar: el del caso (cuatro migraciones en I4, cinco en I5) y, desde I4, el de las cuentas | EJ-N6.11, I2 a I5 |
+| `db/generar-esquema.sh` | Lo que vuelve a generar los dos scripts, dentro del contenedor del SDK | EJ-N6.11, I4, I5 |
+| `db/50-datos.sh` | Carga el conjunto de datos de ejemplo como la dueña de las tablas, para que lo sembrado tenga autor | I4, I5 |
+| `imagenes/api/`, `imagenes/panel/` | Los Dockerfile de la API y del panel, con su lista de permitidos | I2 a I5 |
+| `pruebas/compilar.sh` | Compila la solución y corre las pruebas que no piden base ni API | I1 a I5 |
 | `pruebas/probar.sh` | Las pruebas del sistema levantado. Cambia en cada estado | Todos |
 | `pruebas/sin-espera.yaml` | La falla provocada del arranque ordenado (T-N6.5.2) | EJ-N6.11 |
-| `pruebas/integracion.yaml`, `pruebas/integracion.sh` | Las pruebas de integración contra el PostGIS del sistema levantado | I2 |
-| `INSTALACION.md` | La guía de instalación: lo que lee quien instala sin los practicantes al lado | EJ-N6.11 |
+| `pruebas/integracion.yaml`, `pruebas/integracion.sh` | Las pruebas de integración contra el PostGIS del sistema levantado | I2 a I5 |
+| `pruebas/cuentas-de-prueba.yaml` | Pone la API en el entorno de desarrollo para que cree las cuentas de prueba, «consulta» y «carga». No es para un sistema en uso | I4, I5 |
+| `pruebas/aceptacion.sh`, `aceptacion/criterios.psv`, `aceptacion/matriz.psv` | La aceptación del compromiso: los criterios de HC-1 a HC-9, la matriz criterio → caso y el guion que corre todas las pruebas y arma el informe | I5 |
+| `INSTALACION.md` | La guía de instalación: lo que lee quien instala sin los practicantes al lado. Las secciones 1 a 6 son las de EJ-N6.11; la 7 suma las cuentas de prueba de I4, y la 8, los pasos desde cero de I5 | EJ-N6.11; I4; I5 |
 | `THIRD-PARTY-NOTICES.md` | Los avisos de terceros de lo que este sistema usa y entrega | Todos; no cambia |
-| `SALIDA.md`, `SALIDA-I1.md`, `SALIDA-I2.md` | Las salidas de EJ-N6.11, de I1 y de I2 | Cada estado, la suya |
+| `SALIDA.md`, `SALIDA-I1.md` a `SALIDA-I5.md` | Las salidas de EJ-N6.11 y de cada incremento. La de I5 es parcial | Cada estado, la suya |
 
 ## Los incrementos
 
@@ -337,3 +349,265 @@ Los cuatro puntos, y las condiciones que el caso suma:
 **La carpeta en esta etapa.** En la etiqueta `id1-i2`, I2 usa `ID-1-Compromiso-Desde-Cero.slnx`, `compose.yaml`, `.env.example`, `.gitignore`, `db/20-cuentas.sh`, `db/30-esquema.sh`, `db/esquema.sql`, `imagenes/api/` e `imagenes/panel/`, `pruebas/compilar.sh`, `pruebas/probar.sh`, `pruebas/integracion.yaml`, `pruebas/integracion.sh` y `SALIDA-I2.md`. No usa `db/generar-esquema.sh`, porque el esquema no cambió desde EJ-N3.16, ni `pruebas/sin-espera.yaml`, la falla provocada del arranque ordenado, que esta corrida no repitió. La sección «Antes de I1» describe la carpeta como la dejó EJ-N6.11. Las tres diferencias con I2 son estas: aquel código es el de EJ-N3.16, que en I2 es el de EJ-N4.20; aquellas imágenes salen de los Dockerfile de EJ-N6.10, que en I2 son los de `imagenes/`; y aquellos datos son el `sql/datos.sql` de EJ-N2.12, que en I2 es el `sembrar.sql` de EJ-N4.20. `INSTALACION.md` y `THIRD-PARTY-NOTICES.md` no cambian en esta etapa.
 
 **Lo que I2 no muestra.** Las cinco diferencias de arriba. Tampoco muestra las escrituras hechas desde la pantalla contra esta API: `curl` ve el HTML que manda el panel, pero no maneja sus formularios. El alta y la modificación desde el panel están probadas en las 54 pruebas del panel, contra una API falsa (paso 1), y contra la API de verdad en la salida de EJ-N4.20, no en esta. No se abrió ningún navegador. Y el sistema no se levantó en otra computadora: eso es de I5.
+
+### I3 · La porción B: el bacheo sobre el tramo
+
+**Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I3.md`. **Etiqueta de git:** `id1-i3`. Las imágenes de esta etapa llevan la etiqueta `i3` (`ETIQUETA_ID1=i3`): `tramos-api:i3` y `tramos-panel:i3`.
+
+**Qué demuestra.** Que la segunda porción no empieza de cero: el bacheo reusa la fila que dejó el tramo y el mismo patrón, del dominio a la pantalla, con la API probada antes que la pantalla. Es el escenario E2, «Alta de un bacheo sobre un tramo» (marco, sección 2), y cierra las historias HC-5 y HC-6 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+- el bacheo cuelga de un tramo que existe, y sus reglas (la progresiva dentro del tramo, el área mayor que cero, el estado) viven en el centro: en `Domain` y en el caso de uso de `Application`, y se prueban sin base;
+- la API da de alta, consulta y modifica bacheos en PostgreSQL con PostGIS, y lo que el diccionario no admite lo rechaza sin guardar nada, con un 422 que nombra el dato que falló (`"dato": "progresivaKm"`, `"areaM2"`, `"tramo"` o `"estado"`);
+- la modificación son dos operaciones: corregir el área y marcar el bacheo reparado. Uno ya reparado no se marca reparado otra vez;
+- el panel lista los bacheos, muestra su detalle y trae el formulario del alta, todo leyendo de la API;
+- la cuenta de la API puede dar de alta y modificar bacheos, y no puede borrarlos.
+
+**Cómo se compone, sin copiar.** Desde esta etapa, la solución tiene proyectos propios en `src/` y `tests/`, y cada `.csproj` compila por su ruta los archivos de dos ejemplos de la guía 1: el ABM del tramo (EJ-N4.20) y el alta del bacheo (EJ-N4.11), que trae las reglas del bacheo de EJ-N2.14 con las precisiones del diccionario. `Directory.Build.props` nombra las dos carpetas una sola vez. ¿Por qué no listar en la solución los `.csproj` de los dos ejemplos, como en I2? Porque cada ejemplo trae sus propias capas, de `Domain` al panel, con los mismos tipos: con los dos, `Tramo` existiría dos veces. En la carpeta viven sólo los archivos que juntan los dos ejemplos (los dos puertos, los dos repositorios, el `Program.cs` de la API y el del panel) y lo que ningún ejemplo tiene todavía: la modificación del bacheo (HC-6), con su caso de uso, sus dos direcciones en la API, su pantalla y sus pruebas. Un archivo es la excepción: `ListaDeBacheos.razor` es el de EJ-N4.11 con un cambio, el enlace al detalle de cada bacheo, y lo dice en su cabecera.
+
+Las direcciones nuevas de la API son `PUT /api/bacheos/{id}/area`, que corrige el área, y `POST /api/bacheos/{id}/reparacion`, que marca el bacheo reparado. Las dos responden 204 si cambian algo, 404 si el bacheo no existe y 422 si una regla lo impide; sin área, 400, porque lo rechaza el contrato antes de llegar al caso de uso.
+
+La teoría está en cada tema: la relación entre el bacheo y el tramo, y el seguimiento de cambios, en U-N2.7; el catálogo, en U-N2.4; el formulario que anticipa y el centro que decide, en U-N4.3 (T-N4.3.1 y T-N4.3.3); cómo se escriben las historias HC-5 y HC-6, en la guía 3, U-N7.3.
+
+**Lo que esta etapa todavía no tiene.** La salida lo declara (`SALIDA-I3.md`, sección 3):
+- **la consulta de zonas y rutas por la API,** como en I2;
+- **el ingreso, los niveles, la fecha y el autor.** La API y el panel no piden cuenta, y ni el tramo ni el bacheo guardan quién ni cuándo. Es lo que suma I4;
+- **el catálogo de estado en la base.** El estado del bacheo se guarda como su código (1, detectado; 2, reparado), que sale del dominio, y la API lo publica como palabra. La base no tiene la tabla del catálogo ni restringe sus valores, que es lo que el diccionario pide para el estado. Las tablas del catálogo con su semilla (EJ-N2.9) no entran aquí, porque su migración siembra las mismas zonas, rutas y tramos que el conjunto de ejemplo de esta carpeta, y las dos cargas chocarían. Llegan en I5, con el esquema por migraciones y semilla de EJ-N2.I;
+- **las escrituras desde la pantalla contra la API de verdad.** El alta y la modificación desde el panel están probadas contra una API falsa (paso 1). Contra la API de verdad se ve que el formulario está, y que la lista y el detalle muestran lo que se escribió por la API;
+- **la baja.** El bacheo no tiene baja, y la cuenta de la API no puede borrar bacheos. Que un tramo con bacheos no se pueda borrar, como dice el diccionario, no se corrió en este sistema: SIN VERIFICAR aquí.
+
+**Qué junta.** Los ejemplos van por su carpeta. La columna «En `id1-i3`» dice si la pieza es parte del código de la etiqueta o si se lee en esta etapa.
+
+| Pieza | Qué es | Dónde | En `id1-i3` | La enseña |
+| --- | --- | --- | --- | --- |
+| EJ-N4.20 | El ABM de tramos sobre la API, el código de I2 | [`EJ-N4.20-ABM-Tramos/`](../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/) | Compilado por su ruta: toda la porción A | U-N4.3 (T-N4.3.1 a T-N4.3.5) |
+| EJ-N4.11 | El alta de un bacheo: el formulario anticipa, el centro decide | [`EJ-N4.11-Alta-Bacheo/`](../../Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/) | Compilado por su ruta: el dominio del bacheo, el caso de uso del alta, su endpoint, su pantalla y sus pruebas | U-N4.3 (T-N4.3.1, T-N4.3.3, T-N4.3.5) |
+| EJ-N2.14 | El bacheo sobre un tramo, y los estados del seguimiento de cambios | [`EJ-N2.14-Seguimiento-Y-Relaciones/`](../../Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/) | En la cadena: sus reglas llegan dentro de EJ-N4.11, y su migración `Bacheos` ya estaba en el esquema | U-N2.7 |
+| EJ-N2.9 | El catálogo v1 y la semilla repetible, dentro de una migración | [`EJ-N2.9-Catalogo-Y-Semilla/`](../../Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/) | Se lee. Sus tablas entran en I5, por EJ-N2.I | U-N2.4 (T-N2.4.1 a T-N2.4.3) |
+| EJ-N7.6 | El descenso de la guía 3 sobre E1 → E2, del problema al compromiso validado | [`EJ-N7.6-Descenso-Vial/`](../../Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/) | Se lee: de ahí salen HC-5 y HC-6 como historias | U-N7.3 (T-N7.3.3, T-N7.3.4) |
+
+**Cómo se comprueba.** Las órdenes son las de `SALIDA-I3.md`, sección 5. Primero, desde la raíz del clon, pararse en la etiqueta, compilar y correr las pruebas que no piden base ni API, dentro del contenedor del SDK y con el repositorio de sólo lectura:
+
+```bash
+git switch --detach id1-i3      # la carpeta como quedó en I3
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/repo:ro mcr.microsoft.com/dotnet/sdk:10.0.403 \
+  bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh
+```
+
+Después, desde esta carpeta, el sistema, con las claves en `../../../viales.env` (una copia de `.env.example` completada fuera del clon, con `UID_GID` si el usuario del equipo no es `1000:1000`):
+
+```bash
+docker compose --env-file ../../../viales.env build --no-cache
+docker compose --env-file ../../../viales.env up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
+docker compose --env-file ../../../viales.env down -v     # -v borra también el volumen: la próxima vez, desde cero
+git switch -                                              # de vuelta a la rama
+```
+
+`probar.sh` escribe en la base: además de lo de I2, da de alta un bacheo en el km 3,75 de `RN99990020`, y al del km 3,25 le corrige el área y lo marca reparado. Para repetirlo, `down -v` y otra vez `up`. Primero prueba la API (secciones 1 a 7) y después la pantalla (8 y 9); para el bacheo, la API se prueba por sí sola (secciones 5 y 6) y contra la base (las pruebas de integración).
+
+**El terminado, punto por punto.** El de esta etapa son los puntos 1 a 4 de la definición de terminado del Plan (Anexo B) sobre el alta, la consulta y la modificación del bacheo, con el rechazo de lo inválido según el diccionario. «Cumple» quiere decir que la salida lo muestra. Las tablas del terminado de I3 a I5 se leen igual: una fila por criterio o por punto; la tercera columna dice si la etapa lo cumple, en parte o todavía no; la cuarta, en qué paso de la salida o en qué prueba se ve, para que se pueda comprobar sin creerle a la tabla. Primero, cada criterio de HC-5 y HC-6, con los datos del conjunto de ejemplo:
+
+| Historia | Criterio | En I3 | Dónde se ve (paso 7, salvo que se diga otro) |
+| --- | --- | --- | --- |
+| HC-5 | En el tramo `RN99990020`, un bacheo con su progresiva y su área queda registrado como detectado y colgado de ese tramo | Cumple | El alta en el km 3,75 con 2,40 m² da 201 con `Location`, y la consulta lo trae colgado de `RN99990020` y `Detectado`. El caso pide el km 3,25 con 1,80 m², que es el bacheo que ya trae el conjunto de ejemplo: el alta se probó en otro punto del mismo tramo |
+| HC-5 | Una progresiva fuera del tramo (km 13) se rechaza diciendo entre qué progresivas tiene que estar | Cumple | 422, «El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.», con `"dato":"progresivaKm"` |
+| HC-5 | Un área de cero o negativa se rechaza | Cumple | 422 cada una, con `"dato":"areaM2"`. También un área con tres decimales: «admite hasta dos decimales» |
+| HC-5 | Un tramo que no existe se rechaza | Cumple | `RN99990099` → 422, «No existe el tramo RN99990099.», con `"dato":"tramo"` |
+| HC-5 | Los rechazos no guardan nada | Cumple | 1 bacheo antes y 2 después: sólo entró el alta buena. Sin área, 400 |
+| HC-6 | El área del bacheo del caso se corrige a 2,10 m², y la consulta la muestra | Cumple | 204, y la consulta dice 2.10. El detalle del panel muestra «2,10 m²» |
+| HC-6 | Un bacheo detectado, marcado reparado, pasa a reparado | Cumple | 204, y la consulta dice `Reparado` |
+| HC-6 | Uno ya reparado no se marca reparado otra vez | Cumple | 422, «El bacheo ya está reparado.», con `"dato":"estado"` |
+
+Además: corregir el área a cero da 422, y en la base el área sigue en 2,10 y el estado en reparado; un bacheo que no existe da 404 en las dos operaciones.
+
+Los cuatro puntos, y lo que el caso suma:
+
+| Lo que se pide | En I3 | Dónde se ve |
+| --- | --- | --- |
+| Punto 1: «Cumple sus criterios de aceptación, lo que se demuestra ante un compañero» | Cumple en HC-5 y HC-6 (la tabla de arriba). Demostrarlo ante un compañero es un acto del equipo | `probar.sh`: 65 comprobaciones bien, 0 mal |
+| Punto 2: «Su regla de negocio está implementada en la capa de aplicación, con pruebas unitarias» | Cumple. Las reglas del bacheo mismo viven en `Domain`; la que pregunta por otro dato (que el tramo exista) y la modificación, en los casos de uso de `Application` | Paso 1: 176 pruebas en verde, sin base ni API (`Domain` 57, `Application` 31, `Infrastructure` 17, el panel 69, `WebAPI` 2). Entre ellas, 9 del caso de uso de la modificación y 4 de su pantalla |
+| Punto 3: «Está expuesta en la interfaz de programación y, si es una escritura, tiene una prueba de integración contra PostgreSQL + PostGIS que pasa; recién entonces se construye su pantalla» | Cumple para el alta, la consulta y la modificación del bacheo | Paso 8: 67 en verde contra el PostGIS del sistema (`Infrastructure` 22 y `WebAPI` 45). De las de `WebAPI`, 7 son del alta del bacheo y 7 de su modificación, con su nombre en la salida |
+| Punto 4: «Fue revisada por un compañero […] e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero» | Levanta desde cero: cumple, en el mismo equipo. La revisión y la integración son actos del equipo | Antes, 0 contenedores y 0 volúmenes (paso 3); imágenes con `--no-cache` (paso 4); `down -v` deja 0 y 0 (paso 12). El estado integrado es la etiqueta `id1-i3` |
+| La parte de la porción B en el compromiso: el bacheo «con los valores de sus catálogos y lo modifica, y el sistema rechaza uno con datos inválidos según las reglas del diccionario de datos» | El alta, la modificación y el rechazo: cumple. Los valores del catálogo: en parte | El estado sale del catálogo de estado, pero como código del dominio, sin tabla en la base (ver arriba). La tabla llega en I5 |
+| Además: la cuenta de la API no puede más de lo que necesita | Cumple | Paso 7: `tramos_app` tiene `INSERT` y `UPDATE` en `Tramos` y en `Bacheos`, y `DELETE` en ninguna |
+| Además: el panel lee de la API, y sin ella no lee | Cumple | Paso 7: `/bacheos` muestra «2 bacheos», cada uno con el enlace a su detalle, y el detalle del bacheo del caso muestra los cambios hechos por la API. Con la API detenida, «No se pudo leer el tramo: el servidor no respondió.»; cuando vuelve, lee otra vez |
+| Además: las claves fuera de las imágenes | Cumple | Paso 10: cada clave aparece 0 veces en la configuración y el historial de `tramos-api:i3` y `tramos-panel:i3` |
+
+**La carpeta en esta etapa.** Sobre lo de I2, I3 suma `Directory.Build.props`, `src/` y `tests/`, y la solución pasa a listar esos proyectos. Cambian `compose.yaml`, `.env.example` (la etiqueta `i3`), `db/30-esquema.sh` (un permiso más: la cuenta de la API escribe en `Bacheos`), los Dockerfile de `imagenes/` y su lista de permitidos, que ahora compilan los proyectos de ID-1, y los guiones de `pruebas/`. `db/esquema.sql` no cambia: la tabla `Bacheos` ya estaba desde EJ-N3.16. La salida de I1 pasa a llamarse `SALIDA-I1.md`, y `SALIDA.md` vuelve a ser la de EJ-N6.11; `INSTALACION.md` sólo suma la línea que dice qué estado describe.
+
+**Lo que I3 no muestra.** Lo de arriba. Tampoco abrió un navegador, ni corrió sobre este panel la prueba que vigila sus referencias: el paso 1 muestra que el panel referencia sólo `Contracts` y la biblioteca de componentes, pero la prueba que fallaría si eso cambia es la de PdC-4, que corrió sobre otro estado. Y el sistema no se levantó en otra computadora: eso es de I5.
+
+### I4 · La porción C: los niveles en el servidor y el autor sin suplantación
+
+**Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I4.md`. **Etiqueta de git:** `id1-i4`. Las imágenes de esta etapa llevan la etiqueta `i4` (`ETIQUETA_ID1=i4`): `tramos-api:i4` y `tramos-panel:i4`.
+
+**Qué demuestra.** Que lo que cada persona puede hacer lo decide el servidor, y que nadie puede registrar a nombre de otro. Es la porción C del compromiso, sobre el tramo y el bacheo de E1 y E2, y cierra las historias HC-7 y HC-8 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
+- **el ingreso.** La API emite la sesión, una cookie cifrada, y el panel la pide a través de ella. Sin sesión, la API responde 401 y el panel manda a ingresar;
+- **los niveles 1 y 2 como políticas.** Cada operación de la API tiene la política que le da la matriz nivel × operación del caso <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-matriz -->: el nivel 1, consulta, lee (200) y no escribe (403); el nivel 2, carga, lee y escribe. Un 403 no deja filas;
+- **el autor y la fecha.** En el tramo y en el bacheo, el alta y la modificación guardan el nombre de la cuenta de la sesión y la fecha que pone la base. Un autor que venga en el cuerpo del pedido no cuenta, y la modificación no reescribe al autor del alta;
+- **la trazabilidad, sólo con sesión.** El autor es un dato personal: no entra en la respuesta de la consulta, que no cambia, y se lee en una dirección aparte, `GET /api/tramos/{id}/trazabilidad` o `GET /api/bacheos/{id}/trazabilidad`, que sin sesión responde 401;
+- **una sola sesión para dos servicios.** El anillo de claves es el juego de claves con que ASP.NET Core cifra la cookie de la sesión: sólo quien tiene las mismas claves puede leerla (U-N3.3). La API y el panel salen de la solución de ID-1 y comparten el anillo de claves en un volumen del compose, `claves`: la cookie emitida a través del panel vale en la API, y la API reiniciada acepta la cookie de antes;
+- **la base también cuida al autor.** La cuenta con que escribe la API está dentro de un rol de la aplicación; un disparador en la base hace firmar con su propio nombre a cualquier otra cuenta. Una suite de pruebas escribe con esa cuenta, `tramos_app`, y no con la de administración.
+
+**Cómo se compone, sin copiar.** Sobre lo de I3, la solución compila por su ruta dos ejemplos más de la guía 1: el autor sin suplantación de EJ-N3.15, que es el último paso de la cadena del ingreso (EJ-N3.9, la cookie; EJ-N3.11, los niveles como políticas; EJ-N3.15, el autor de la sesión), y el panel con sesión de EJ-N4.12. Lo propio de esta etapa:
+- **la matriz como convención,** en `src/ID-1.Tramos.WebAPI/Cuentas/PoliticasDeLaMatriz.cs`: las lecturas (`GET`) piden la política de lectura, y las escrituras (`POST`, `PUT`, `DELETE`), la de alta y modificación. Así el controlador del tramo de EJ-N4.20 se compila tal cual, sin copiarlo para ponerle atributos. La baja va con la carga porque la matriz no la fija todavía (I6);
+- **el interceptor del autor, extendido al bacheo** (un interceptor de Entity Framework Core es código que corre justo antes de guardar los cambios; éste pone el autor de la sesión), con sus columnas y la migración `TrazabilidadDelBacheo`. El de EJ-N3.15 sólo conocía el tramo;
+- **la lectura de la trazabilidad** y los `Program.cs`;
+- **la siembra como la dueña de las tablas** (`db/50-datos.sh`): con la cuenta de administración no se puede, porque la base la trata como a la aplicación y un alta sin autor se rechaza. Lo sembrado queda a nombre de `tramos_duenio`, con la fecha de la base;
+- **los roles de la trazabilidad en `db/20-cuentas.sh`,** porque la dueña, que aplica el esquema, no puede crear roles;
+- **la suite con la cuenta de la aplicación** (`tests/ID-1.Tramos.PostGIS.Tests`), con la forma de EJ-N5.8 y ahora también con el bacheo. No compila EJ-N5.8 por su ruta: sus pruebas dan de alta los mismos tramos que el conjunto de ejemplo de esta carpeta ya trae, y éstas usan la ruta `RH0001`, que queda sin tramos.
+
+Salen las pruebas con base de `Infrastructure` de EJ-N4.20, que escriben sin autor: la base ya no lo deja. Las reemplazan las de las migraciones de esta etapa.
+
+La teoría está en cada tema: el ingreso con la cookie, en U-N3.3; los niveles como políticas y la matriz, en U-N3.4; el autor desde la identidad, en U-N3.6; la fecha y el autor en la base, en U-N2.5; la vista por nivel y el «sin permiso» del panel, en U-N4.5; la prueba de cada celda de la matriz, en U-N5.3; la prueba contra la base con la cuenta de la aplicación, en U-N5.4; las imágenes y el compose, en U-N6.4 y U-N6.5.
+
+**Las cuentas de prueba.** «consulta», de nivel 1, y «carga», de nivel 2, las crea la API al arrancar en el entorno de desarrollo, con la clave `CUENTAS_DE_PRUEBA_CLAVE` del archivo de variables. Ese entorno lo pone `pruebas/cuentas-de-prueba.yaml`, que se suma al compose sólo para probar: un sistema en uso no lo lleva. La primera cuenta de administración, de nivel 4, es opcional: la crea la API en su primer arranque si `ADMINISTRADOR_USUARIO` y `ADMINISTRADOR_CLAVE` traen algo. Cómo ingresar con ellas está en `INSTALACION.md`, sección 7.
+
+**Lo que esta etapa todavía no tiene.** La salida lo declara (`SALIDA-I4.md`, sección 3):
+- **el panel interactivo con el nivel 1.** El alta y la modificación desde el panel son componentes interactivos, y la corrida no maneja un navegador. Que el nivel 1 «recibe la misma negativa en el panel» se apoya en que el panel escribe sólo por la API, con la cookie de quien pide, y la API responde 403: SIN VERIFICAR en un navegador. El panel tampoco esconde los botones del alta al nivel 1: sus páginas son las de EJ-N4.20;
+- **las filas de zonas y rutas de la matriz:** la API todavía no publica esa consulta;
+- **la trazabilidad en el panel:** se lee por la API, y ninguna página la muestra;
+- **la pata de QGIS** de PdC-3, el técnico que firma con su propia cuenta, es de I6.
+
+**Qué junta.** Los ejemplos van por su carpeta. La columna «En `id1-i4`» dice si la pieza es parte del código de la etiqueta o si se lee en esta etapa.
+
+| Pieza | Qué es | Dónde | En `id1-i4` | La enseña |
+| --- | --- | --- | --- | --- |
+| EJ-N3.9 | El ingreso al panel, con la cookie de la plataforma | [`EJ-N3.9-Ingreso-Panel/`](../../Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel/) | En la cadena: el ingreso llega dentro de EJ-N3.15 | U-N3.3 |
+| EJ-N3.11 | Los niveles 1 y 2 como políticas, con la política de respaldo y el 403 | [`EJ-N3.11-Politicas-Por-Nivel/`](../../Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel/) | En la cadena: las políticas llegan dentro de EJ-N3.15 | U-N3.4 |
+| EJ-N3.15 | El autor de cada alta sale de la sesión, nunca del cuerpo | [`EJ-N3.15-Autor-Sin-Suplantacion/`](../../Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/) | Compilado por su ruta: el ingreso, los niveles, el autor y sus pruebas | U-N3.6 (T-N3.6.1) |
+| EJ-N4.12 | La vista por nivel y el estado «sin permiso» en el panel | [`EJ-N4.12-Consulta-Sin-Permiso/`](../../Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/) | Compilado por su ruta: el ingreso del panel y el reenvío de la sesión a la API | U-N4.5 |
+| EJ-N2.11 | La fecha, el autor y la baja lógica del tramo, por la aplicación y por QGIS | [`EJ-N2.11-Fecha-Autor-Baja/`](../../Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/) | Se lee: la fecha y el autor en la base. La baja lógica es de I6 | U-N2.5 (T-N2.5.1) |
+| EJ-N3.14 | Los secretos fuera del repositorio | [`EJ-N3.14-Secretos-Fuera-Del-Repo/`](../../Ejemplos/01-Clean/EJ-N3.14-Secretos-Fuera-Del-Repo/) | Se lee: las claves, también la de las cuentas de prueba y la del administrador, llegan por variables desde un archivo fuera del clon | U-N3.5 |
+| EJ-N5.8 | Las pruebas contra PostGIS con la cuenta de la aplicación: fecha, autor y suplantación | [`EJ-N5.8-PostGIS-Cuenta-App/`](../../Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/) | Su forma, en `tests/ID-1.Tramos.PostGIS.Tests` (ver arriba) | U-N5.4 (T-N5.4.1 a T-N5.4.3) |
+| EJ-N6.10 | Las imágenes de la API y del panel | [`EJ-N6.10/`](../../Ejemplos/Complementos/Entorno/EJ-N6.10/) | Su forma, en `imagenes/`: desde I4 cada imagen trae la carpeta del anillo de claves | U-N6.4 |
+| EJ-N6.11 | La base, la API y el panel con Compose | Esta carpeta (sección «Antes de I1») | Su forma, en `compose.yaml`: desde I4, el volumen `claves` | U-N6.5 |
+| PdC-3 | Autor sin suplantación: la prueba del autor contra una API que lo toma del cuerpo | [`PdC-3-Autor-Sin-Suplantacion/`](../Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/) | Corrió sobre el sistema de esta etapa | U-N3.6; U-N5.4 |
+| PdC-2 | El panel pasa por la API | [`PdC-2-El-Panel-Pasa-Por-La-API/`](../Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/) | Se lee: prueba el «sin permiso» sobre EJ-N4.12, el panel que esta etapa compone | U-N4.5; U-N3.4 |
+
+U-N5.3, la prueba de cada celda de la matriz, no suma una pieza propia: es `MatrizDelCompromisoTests`, en las pruebas de la API de esta carpeta.
+
+**Cómo se comprueba.** Las órdenes son las de `SALIDA-I4.md`, sección 5. Desde la raíz del clon, pararse en la etiqueta y compilar con la orden de I3 (`pruebas/compilar.sh`). Después, desde esta carpeta, con `../../../viales.env` completo, `CUENTAS_DE_PRUEBA_CLAVE` incluida:
+
+```bash
+git switch --detach id1-i4      # la carpeta como quedó en I4
+docker volume ls --filter name=guias-id1-                                  # antes: nada
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env                         # o los puertos de API_PUERTO y PANEL_PUERTO
+UID_GID=$(id -u):$(id -g) docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml down -v
+git switch -                                                               # de vuelta a la rama
+```
+
+`probar.sh` corre sus secciones 1 a 9, las de I3, con la sesión de «carga», y en la 10 prueba la porción C: da de alta `RN99990050` y un bacheo en el km 5,5 de `RN99990020`, los dos con un autor falso en el cuerpo. `run --rm integracion` corre dos grupos de pruebas: las de la categoría `Base`, que crean y borran su propia base de pruebas con la cuenta de administración, y las de `CuentaDeLaApp`, que escriben en la base del sistema con `tramos_app`. Las dos escriben: para repetir, `down -v` y otra vez `up`.
+
+**El terminado, punto por punto.** El de esta etapa es el punto 5 de la definición de terminado del Plan (Anexo B), «Toda escritura que produce queda con fecha y autor», más dos cláusulas del cierre del compromiso: «Un usuario de consulta ve todo lo anterior y no puede modificarlo, ni desde el panel ni desde la interfaz de programación» y «Cada alta y cada modificación quedan con su fecha y su autor correctos, y una prueba automatizada demuestra que nadie puede registrar desde la aplicación una escritura a nombre de otra persona». Primero, cada criterio de HC-7 y HC-8:
+
+| Historia | Criterio | En I4 | Dónde se ve |
+| --- | --- | --- | --- |
+| HC-7 | El nivel 1 consulta un tramo y lo ve | Cumple | Paso 4, sección 10: 200, también un bacheo. Paso 5: las celdas de lectura del nivel 1 en `MatrizDelCompromisoTests` |
+| HC-7 | El nivel 1 intenta dar de alta un tramo o un bacheo por la API, y el sistema responde que no tiene permiso | Cumple | Paso 4, sección 10: 403 en el alta y la modificación del tramo y del bacheo, y los 403 no dejaron filas. Paso 5: las mismas celdas, con el 403 como ProblemDetails (el cuerpo de error de la API, ver EJ-N3.3 y U-N3.1) y sin redirección |
+| HC-7 | El nivel 1 en el panel recibe la misma negativa, porque el panel pasa por la API | En parte: por la API. En el panel, pendiente de corrida | El ingreso del nivel 1 por el panel pasa por la API, y su cookie vale en los dos (paso 4, sección 10). La negativa dentro del formulario interactivo no se vio en un navegador: SIN VERIFICAR (ver arriba) |
+| HC-7 | Quien no se identificó, intente lo que intente, debe identificarse | Cumple para lo que la API publica en I4 | Paso 4: sin sesión, 401 al consultar y al dar de alta un tramo, y el panel manda a ingresar. Paso 5: `MatrizDelCompromisoTests`, 11 filas de la matriz con sus tres celdas (nivel 1, nivel 2 y sin identificar), todas en verde. Las filas de zonas y rutas son de I5 |
+| HC-8 | El alta de un tramo guarda el nombre de la cuenta como autor y la fecha del servidor | Cumple | Paso 5: `El_alta_del_tramo_queda_a_nombre_de_la_sesion_y_no_del_cuerpo`. Paso 6: la fecha la pone la base |
+| HC-8 | Un alta que trae otro autor en el cuerpo guarda el de la identidad | Cumple | Paso 4, sección 10: `RN99990050`, con «otra.persona» en el cuerpo, queda a nombre de «carga», en la trazabilidad y en la base |
+| HC-8 | Un tramo modificado, consultado con sesión, muestra la fecha y el autor de la última modificación | Cumple | Paso 5: `La_modificacion_del_tramo_queda_a_nombre_de_la_sesion_y_no_reescribe_el_alta`. Sin sesión, la trazabilidad responde 401 |
+| HC-8 | El bacheo guarda el autor y la fecha como el tramo, y un autor en el cuerpo no cuenta | Cumple | Paso 4, sección 10: el bacheo del km 5,5, con autor falso, queda a nombre de «carga»; el del km 3,25, sembrado por la dueña y modificado por «carga», guarda los dos. Paso 5: las dos pruebas del bacheo en `AutorDelCompromisoTests` |
+
+Los puntos y las cláusulas:
+
+| Lo que se pide | En I4 | Dónde se ve |
+| --- | --- | --- |
+| Punto 5: «Toda escritura que produce queda con fecha y autor» | Cumple para las cuatro escrituras del compromiso: alta y modificación del tramo y del bacheo | Paso 5: las cuatro de `AutorDelCompromisoTests`. Paso 6: con `tramos_app`, la fecha la pone la base, un bacheo sin autor no se escribe (`23502`) y la cuenta no puede borrar ni apagar el disparador (`42501`) |
+| «Un usuario de consulta ve todo lo anterior y no puede modificarlo, ni desde el panel ni desde la interfaz de programación» | Por la API: cumple. Por el panel: en parte | La tabla de HC-7. Que el panel no tiene otro camino a los datos que la API lo prueba PdC-2 |
+| «Una prueba automatizada demuestra que nadie puede registrar desde la aplicación una escritura a nombre de otra persona» | Cumple | Paso 5, `AutorDelCompromisoTests`. PdC-3 corre esas mismas pruebas contra una API que toma el autor del cuerpo, y las ve fallar |
+| Los puntos 1 a 4 sobre lo de I2 y I3 | Siguen cumpliendo, ahora con sesión | Paso 4: 92 comprobaciones bien, 0 mal, que incluyen las de I3. Paso 1: 186 pruebas en verde sin base (`Domain` 57, `Application` 31, `Infrastructure` 18, el panel 69, `WebAPI` 11). Paso 5: 90 en verde en `Base`; paso 6: 8 en `CuentaDeLaApp`. Antes, ningún volumen; después de `down -v`, 0 contenedores y 0 volúmenes |
+| Además: una sola sesión para la API y el panel | Cumple | Paso 4, sección 10: la cookie emitida a través del panel vale en la API, y la API y el panel ven el mismo anillo de claves |
+
+**La carpeta en esta etapa.** Sobre lo de I3, I4 suma `db/50-datos.sh`, `db/cuentas.sql` y `pruebas/cuentas-de-prueba.yaml`. Cambian `compose.yaml` (el volumen `claves` y la siembra por `50-datos.sh`), `.env.example` (la clave de las cuentas de prueba y la del administrador), `db/20-cuentas.sh`, `db/30-esquema.sh`, `db/esquema.sql` (cuatro migraciones), `db/generar-esquema.sh`, los Dockerfile de `imagenes/` y los guiones de `pruebas/`. En la rama, `INSTALACION.md` suma la sección 7, que describe esta etapa; en la etiqueta todavía no está.
+
+**Lo que I4 no muestra.** Lo de arriba. Tampoco la salida completa de la construcción de las imágenes: `SALIDA-I4.md` guarda las últimas 40 líneas. Y el sistema no se levantó en otra computadora: eso es de I5.
+
+### I5 · El cierre del compromiso: desde cero
+
+**Estado:** construido y compilado el 2026-12-09, con las pruebas que no piden base en verde. **Pendientes de corrida:** el sistema desde cero, sus pruebas, la aceptación del compromiso y PdC-1. La salida es `SALIDA-I5.md`, parcial: la corrida del sistema se cortó durante la aceptación, y desde entonces el motor de contenedores del equipo no creó ni borró contenedores. Lo que no corrió no se da por cumplido. **Etiqueta de git:** `id1-i5`, con esa salida parcial. Las imágenes de esta etapa llevan la etiqueta `i5` (`ETIQUETA_ID1=i5`).
+
+**Qué demuestra, cuando corra.** Que el sistema no depende de la máquina de nadie: con un clon limpio y contenedores, la base se crea, se migra y se siembra sin pasos a mano, y todo lo que el compromiso pide funciona sobre ese sistema recién levantado. Es el escenario E4, «Desde cero en otra computadora» (marco, sección 2), y cierra la historia HC-9 del caso de estudio, más lo que le faltaba a HC-1: la consulta de zonas y rutas por la API <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. Lo que esta etapa suma:
+- **el catálogo v1 por la migración.** Las tablas del catálogo (tipos de activo, superficie y estado del bacheo), con sus filas y las claves foráneas del tramo y del bacheo hacia ellas, llegan con la migración `CatalogoV1`, que compila por su ruta el catálogo de EJ-N2.I (que lo trae de EJ-N2.9). Así la semilla del catálogo viaja con el esquema. La red de ejemplo (zonas, rutas, tramos y el bacheo) sigue en el `sembrar.sql` de EJ-N4.20: llevarla también a la migración chocaría con esa siembra y con el disparador del autor;
+- **la consulta de zonas y rutas por la API** (HC-1), con código propio, porque ningún ejemplo la tiene: un controlador con cinco lecturas (las zonas, una zona, las rutas de una zona, las rutas y una ruta) y su política, que sigue la matriz. Crear, cambiar o borrar una zona o una ruta no existe: el verbo responde 405, «método no permitido», porque la dirección existe para leer y no para escribir;
+- **la aceptación del compromiso.** `aceptacion/criterios.psv` copia, sin cambiarlos, los criterios de HC-1 a HC-9 del caso, más un requisito que ninguna historia nombra y el Plan pide: la dirección de las dependencias entre capas (RNF-M). `aceptacion/matriz.psv` le pone a cada criterio los casos que lo prueban, y dice si cubren todo su «entonces» o sólo una parte. `pruebas/aceptacion.sh` corre todas las pruebas y, con la herramienta de EJ-N5.9, compilada por su ruta, arma la matriz y el informe de aceptación con el veredicto de cada criterio;
+- **dos pruebas nuevas del sistema.** `SinSesionTodaOperacionTests` recorre cada dirección de la API sin sesión y espera 401 (HC-7, cuarto criterio). `SistemaDesdeCeroTests` mira la base recién creada con la cuenta de la aplicación, sin escribir: las migraciones aplicadas en orden, la semilla, que la base sea PostGIS de verdad, y el recorrido de HC-9 por la API.
+
+Sale `ModeloSinBaseTests` de EJ-N4.20, que describe su modelo de cuatro entidades. Con el catálogo, el de ID-1 tiene siete tablas, y la reemplaza `ModeloDeI5Tests`.
+
+**Lo que «otra computadora» quiere decir aquí.** La prueba de esta etapa, PdC-1, es un clon limpio en el mismo equipo: un directorio nuevo, otro nombre de proyecto de Compose, imágenes construidas sin caché, sin volumen ni imagen del sistema previos. Ése es su límite, y se declara: las imágenes base (el SDK, el runtime y PostGIS) ya están en el equipo y no se bajan, así que tampoco prueba la descarga. La prueba en otra máquina queda para el ensayo de E4 entre pares que propone U-N6.5: otro practicante levanta el sistema con la guía de instalación.
+
+La teoría está en cada tema: las imágenes y el compose desde cero, en U-N6.4 y U-N6.5; el proveedor, las migraciones y la semilla del catálogo, en U-N2.2 a U-N2.4, reunidos en EJ-N2.I; la matriz criterio → caso y la aceptación, en U-N5.6; el plan de pruebas y su criterio de salida, en U-N5.7; la usabilidad del alta, en U-N4.7.
+
+**Qué junta.** Los ejemplos van por su carpeta. La columna «En `id1-i5`» dice si la pieza es parte del código de la etiqueta o si se lee en esta etapa.
+
+| Pieza | Qué es | Dónde | En `id1-i5` | La enseña |
+| --- | --- | --- | --- | --- |
+| EJ-N2.I | Migrar, sembrar y levantar desde cero en otra computadora | [`EJ-N2.I-Migrar-Sembrar-Levantar/`](../../Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/) | Compilado por su ruta: el catálogo v1 con sus filas | U-N2.2 (T-N2.2.1); U-N2.3; U-N2.4 |
+| EJ-N5.9 | Del criterio al caso: la matriz, la definición de terminado y el informe de aceptación | [`EJ-N5.9-Matriz-Y-Aceptacion/`](../../Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/) | Compilado por su ruta: sus casos de HC-2 y HC-5 y la herramienta del informe | U-N5.6 (T-N5.6.1, T-N5.6.3, T-N5.6.4); U-N5.7 (T-N5.7.1) |
+| EJ-N6.11 | La base, la API y el panel con Compose | Esta carpeta (sección «Antes de I1») | Su forma, en `compose.yaml`, ahora levantada desde un clon limpio | U-N6.5 |
+| EJ-N4.14 | La usabilidad del alta de un tramo: la prueba con un usuario y dos requisitos de accesibilidad | [`EJ-N4.14-Usabilidad-Alta/`](../../Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta/) | Se lee: no se porta | U-N4.7 |
+| EJ-N5.10 | La usabilidad breve y el registro de defectos | [`EJ-N5.10-Usabilidad-Defectos/`](../../Ejemplos/02-Pruebas/EJ-N5.10-Usabilidad-Defectos/) | Se lee: no se porta | U-N5.7 |
+| EJ-N5.14 | La prueba de arquitectura: lo que el compilador no impide | [`EJ-N5.14-Prueba-De-Arquitectura/`](../../Ejemplos/02-Pruebas/EJ-N5.14-Prueba-De-Arquitectura/) | Se lee. En ID-1, la dirección de las dependencias la prueban las pruebas de referencias de cada capa, que vienen de EJ-N4.20 (RNF-M) | U-N5.7 (T-N5.7.3) |
+| EJ-N6.12 | Respaldo y restauración sobre el servicio y el volumen del sistema | [`EJ-N6.12/`](../../Ejemplos/Complementos/Entorno/EJ-N6.12/) | Se lee: antes de un `down -v` sobre datos que importan | U-N6.5 |
+| PdC-1 | Desde cero: el sistema levantado desde un clon limpio, con las tres cláusulas de HC-9 | [`PdC-1-Desde-Cero/`](../Pruebas-De-Concepto/PdC-1-Desde-Cero/) | Construida; pendiente de corrida | U-N6.5; U-N2.4 |
+| H-1 | La guía de usuario por nivel | — | A CONSTRUIR | Ninguna unidad: sus insumos son los flujos del panel y la vista por nivel (guía 1) |
+| H-2 | El manual técnico | — | A CONSTRUIR | Ninguna unidad: va junto a la guía de instalación (guía de Entorno, U-N6.5) |
+
+**Cómo se comprueba.** Estas órdenes no se corrieron enteras sobre I5: el sistema desde cero, la aceptación y PdC-1 están SIN VERIFICAR. Lo que corrió está en `SALIDA-I5.md`. Desde la raíz del clon, pararse en la etiqueta y compilar con la orden de I3 (`pruebas/compilar.sh`). Para volver a generar el esquema con la migración `CatalogoV1`, la orden está en la cabecera de `db/generar-esquema.sh`. Después, desde esta carpeta, con `../../../viales.env` completo, como en I4:
+
+```bash
+git switch --detach id1-i5      # la carpeta como quedó en I5
+docker volume ls --filter name=guias-id1-                                  # antes: nada
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml \
+  -f pruebas/integracion.yaml run --rm -v "$PWD/../../../informe":/salida integracion \
+  bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/aceptacion.sh
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml down -v
+git switch -                                                               # de vuelta a la rama
+```
+
+`probar.sh` suma en su sección 1 la consulta de zonas y rutas por la API. `aceptacion.sh` escribe en la base del sistema, como las pruebas de integración: se corre una vez por base nueva. Deja la matriz y el informe en `../../../informe`, fuera del repositorio, y sale con 0 sólo si todas las historias quedan aceptadas. La prueba desde un clon limpio es la de PdC-1, con sus propias órdenes en su `README.md`.
+
+**El terminado, punto por punto.** El de esta etapa son los seis puntos de la definición de terminado del Plan (Anexo B) y las cinco cláusulas del cierre del compromiso. «Pendiente» quiere decir que la prueba que lo muestra está escrita y no corrió sobre I5; la columna «Dónde se verá» dice cuál es.
+
+| Lo que se pide | En I5 | Dónde se verá |
+| --- | --- | --- |
+| Cláusula A: «Desde otra computadora, con el sistema levantado con contenedores desde cero, un usuario de carga de datos consulta la zona y la ruta cargadas como datos iniciales, da de alta un tramo con su tipo de superficie, lo modifica y lo consulta» | Pendiente. La consulta de zonas y rutas por la API está construida y compila | `probar.sh`, sección 1; `SistemaDesdeCeroTests`; PdC-1, con el límite de «otra computadora» dicho arriba |
+| Cláusula B: el bacheo «con los valores de sus catálogos», su modificación y el rechazo de lo inválido | El alta, la modificación y el rechazo corrieron en I3 y en I4. Los valores del catálogo en la base: pendiente | La migración `CatalogoV1` se generó, y `MigracionesDeI5Tests` y `ModeloDeI5Tests`, sin base, están en verde (`SALIDA-I5.md`, pasos 1 y 3). Con base: la aceptación |
+| Cláusulas C: el usuario de consulta y la fecha y el autor | Corrieron en I4, el usuario de consulta sólo por la API; sobre I5, pendientes | La aceptación, HC-7 y HC-8. `SinSesionTodaOperacionTests` suma la cuarta de HC-7 para toda dirección |
+| «Las pruebas de integración de cada escritura pasan contra una base PostgreSQL con PostGIS real» | Corrieron en I4; sobre I5, pendientes | `run --rm integracion` o la aceptación, y `SistemaDesdeCeroTests`, que mira que la base sea PostGIS |
+| Punto 1: los criterios de aceptación | Pendiente | El informe de aceptación, criterio por criterio (`aceptacion/matriz.psv`). La matriz declara qué criterios cubre sólo en parte: HC-9.1 (el clon limpio lo mira PdC-1), HC-8.3 y RNF-M, entre otros; el número después del punto es el orden del criterio en la historia del caso (HC-9.1, el primero de HC-9). HC-7.3, el panel con el nivel 1, no tiene caso: se cumple por la API, y el panel queda pendiente de corrida |
+| Punto 2: la regla en la capa de aplicación, con pruebas unitarias | Cumple | `SALIDA-I5.md`, paso 3: `Domain` 57 y `Application` 31 en verde |
+| Punto 3: expuesta en la API, con su prueba de integración, y después la pantalla | Pendiente sobre I5 | La aceptación, suites de la API y de PostGIS |
+| Punto 4: revisada, integrada y «el sistema completo levanta con contenedores desde cero» | Pendiente | PdC-1. La revisión y la integración son actos del equipo; el estado integrado es la etiqueta `id1-i5` |
+| Punto 5: fecha y autor | Corrió en I4; sobre I5, pendiente | La aceptación, HC-8 |
+| Punto 6: «Su documentación y el registro de avance están actualizados» | En parte | Este `README.md`, `INSTALACION.md` (sección 8) y las salidas. La guía de usuario (H-1) y el manual técnico (H-2) no están. El registro de avance es del equipo |
+
+**La carpeta en esta etapa.** Sobre lo de I4, I5 suma `aceptacion/` y `pruebas/aceptacion.sh`. Cambian `db/esquema.sql` (cinco migraciones), `db/generar-esquema.sh`, `.env.example` (la etiqueta `i5`), la lista de permitidos de la imagen de la API, `pruebas/compilar.sh`, `pruebas/probar.sh`, `pruebas/integracion.sh` y `pruebas/integracion.yaml`. En la rama, `INSTALACION.md` suma la sección 8, que describe esta etapa.
+
+**Lo que I5 no muestra.** Todo lo que está pendiente de corrida, arriba. Además, aunque corra: la descarga de las imágenes base y otra máquina, que quedan para el ensayo entre pares; el panel con un navegador; y H-1 y H-2.
+
+## De la historia a la prueba
+
+Cada historia del caso, en qué etapa se cierra y qué la prueba. Las secciones son las de `pruebas/probar.sh`; las clases, las de `tests/` (las que vienen de un ejemplo se compilan por su ruta). La matriz completa, criterio por criterio y con lo que cada caso cubre, está en `aceptacion/matriz.psv`.
+
+| Historia | Se cierra en | El sistema levantado (`probar.sh`) | Las pruebas automatizadas | Última corrida |
+| --- | --- | --- | --- | --- |
+| HC-1 · Zonas y rutas | I2 el dato; I5 la consulta por la API | Sección 1 | `ZonasYRutasDelCompromisoTests` (API con base); `SistemaDesdeCeroTests` (HC-9.2) | I4, con el dato en la base y sin consulta por la API. La de I5: pendiente |
+| HC-2 · Alta de un tramo | I2 | Sección 2 | Las de la API del tramo de EJ-N4.20; desde I5, los casos de criterio de EJ-N5.9 | I4 (`SALIDA-I4.md`) |
+| HC-3 · Consulta de un tramo | I2 | Sección 3 | Las de la API del tramo de EJ-N4.20 | I4 |
+| HC-4 · Modificación de un tramo | I2 | Sección 4 | Las de la API del tramo de EJ-N4.20 | I4 |
+| HC-5 · Alta de un bacheo | I3 | Sección 5 | `AltaDeBacheoTests` (EJ-N4.11); desde I5, los casos de criterio de EJ-N5.9 | I4 |
+| HC-6 · Modificación de un bacheo | I3 | Sección 6 | `ModificarBacheoHandlerTests` (sin base), `ModificacionDelBacheoTests` (API con base, y panel con API falsa) | I4 |
+| HC-7 · Quien consulta no modifica | I4, por la API; el panel, pendiente de corrida | Sección 10 | `MatrizDelCompromisoTests`, `IngresoTests` (EJ-N3.15); desde I5, `SinSesionTodaOperacionTests` | I4. El panel con el nivel 1, sin caso. La de I5: pendiente |
+| HC-8 · Fecha y autor sin suplantación | I4 | Sección 10 | `AutorDelCompromisoTests`; `EscriturasConLaCuentaDeLaAppTests`, con `tramos_app`; PdC-3 | I4 |
+| HC-9 · Desde cero | I5 | Todas, sobre un sistema recién levantado | `SistemaDesdeCeroTests`; PdC-1 | Pendiente |

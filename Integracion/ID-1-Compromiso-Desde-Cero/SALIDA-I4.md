@@ -31,7 +31,7 @@
 | 6 | `run --rm integracion`, categoría `CuentaDeLaApp` | 8 verdes, con `tramos_app` contra la base del sistema |
 | 7 | `down -v` | 0 contenedores y 0 volúmenes `guias-id1` |
 
-**El terminado de I4** (NI §4.2: el punto 5 y las dos cláusulas de `PA:L207-L208`):
+**El terminado de I4** (la definición de terminado del Plan, Anexo B: el punto 5, y dos cláusulas del cierre del compromiso):
 - **Fecha y autor (punto 5; HC-8).** En el tramo y en el bacheo, el alta y la modificación guardan el nombre de la cuenta de la sesión y la fecha de la base; un autor en el cuerpo no cuenta; la modificación no reescribe el alta (paso 4, sección 10; paso 5, `AutorDelCompromisoTests`; paso 6). La trazabilidad se lee con sesión y no sin ella (401).
 - **«Usuario de consulta ve todo y no modifica, ni por panel ni por API» (HC-7).** Por la API, cada celda de la matriz (paso 5, `MatrizDelCompromisoTests`, y paso 4, sección 10): el nivel 1 lee (200) y no escribe (403), y los 403 no dejan filas. Por el panel: sin sesión manda a ingresar; el ingreso del nivel 1 pasa por la API y su cookie vale en los dos; el panel no tiene otra vía a los datos que la API con esa cookie (PdC-2). Lo que no se probó del panel está en §3.
 - **«Prueba de que nadie registra desde la app a nombre de otro».** `AutorDelCompromisoTests` (paso 5) y PdC-3, que corre esas mismas pruebas contra una API que toma el autor del cuerpo y las ve fallar.

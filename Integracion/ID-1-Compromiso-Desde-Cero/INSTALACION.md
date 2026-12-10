@@ -2,7 +2,7 @@
 
 Para quien instala el sistema desde el repositorio, sin los practicantes al lado. Al terminar quedan corriendo, en un equipo con Linux, tres servicios: la base de datos (PostgreSQL con PostGIS), la API y el panel.
 
-**Estado que describe:** EJ-N6.11, la carpeta como quedó en el commit `95c5fdd`. Después del paso 1, `git switch --detach 95c5fdd` deja el repositorio en ese estado. Los incrementos de ID-1 se levantan con las órdenes de su sección en `README.md`.
+**Estado que describe:** las secciones 1 a 6, EJ-N6.11, la carpeta como quedó en el commit `95c5fdd`. Después del paso 1, `git switch --detach 95c5fdd` deja el repositorio en ese estado. La sección 7 suma lo que cambia desde I4, la etiqueta `id1-i4`: las cuentas de prueba y el ingreso. La sección 8, los pasos desde cero de I5, la etiqueta `id1-i5` y la rama. Los incrementos de ID-1 se comprueban con las órdenes de su sección en `README.md`.
 
 Esta guía no es la guía de usuario (cómo se usa el panel) ni el manual técnico (cómo está hecho el sistema).
 
@@ -14,6 +14,8 @@ Esta guía no es la guía de usuario (cómo se usa el panel) ni el manual técni
 4. Apagar, encender y actualizar
 5. Lo que no hay que hacer
 6. Si algo falla
+7. Desde I4: las cuentas de prueba y el ingreso
+8. Desde I5: desde cero, en un equipo que nunca lo tuvo
 
 ## 1. Lo que tiene que haber antes
 
@@ -108,3 +110,66 @@ El panel se abre en un navegador del mismo equipo en `http://127.0.0.1:8081`, y 
 | un error que nombra el puerto 8080 u 8081 | el puerto está ocupado por otro programa | cambiar `API_PUERTO` o `PANEL_PUERTO` en el archivo de variables y repetir el paso 5 |
 | la base no figura `healthy` en `ps` | la base no llegó a estar lista | ver su registro: `docker compose --env-file ../../../viales.env logs db` |
 | la API responde `HTTP 500` | la API no llega a la base | ver su registro: `docker compose --env-file ../../../viales.env logs api` |
+
+## 7. Desde I4: las cuentas de prueba y el ingreso
+
+Desde I4, la API y el panel piden una cuenta. Para probar el sistema hay dos cuentas de prueba: «consulta», de nivel 1, que lee y no modifica, y «carga», de nivel 2, que lee, da de alta y modifica. Las crea la API al arrancar, sólo en el entorno de desarrollo, y ese entorno lo pone el archivo `pruebas/cuentas-de-prueba.yaml`. **Un sistema en uso no lleva ese archivo:** sin él, las cuentas de prueba no existen.
+
+**Las variables nuevas.** Sobre las tres claves del paso 3:
+
+| Variable | Qué es | Obligatoria |
+| --- | --- | --- |
+| `CUENTAS_DE_PRUEBA_CLAVE` | La clave de las dos cuentas de prueba. Tiene que tener al menos 6 caracteres, con una mayúscula, una minúscula, un número y un símbolo | Sí, si se usa `pruebas/cuentas-de-prueba.yaml` |
+| `ADMINISTRADOR_USUARIO`, `ADMINISTRADOR_CLAVE` | La primera cuenta de administración, de nivel 4. Si las dos traen algo, la API la crea en su primer arranque | No |
+
+La orden del paso 3 da sólo minúsculas y números. Para `CUENTAS_DE_PRUEBA_CLAVE` se le agregan adelante una mayúscula, una minúscula, un número y un símbolo, por ejemplo así:
+
+```bash
+echo "Aa1-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+```
+
+**Levantar con las cuentas de prueba.** En lugar del paso 5:
+
+```bash
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+```
+
+Desde I4 el sistema tiene dos volúmenes: `guias-id1_datos`, con los datos, y `guias-id1_claves`, con el anillo de claves que cifra la sesión, compartido por la API y el panel. `down` los conserva y `down -v` borra los dos.
+
+**Ingresar.** En el panel, `http://127.0.0.1:8081`: sin sesión, manda a la página de ingreso, donde se escribe la cuenta («consulta» o «carga») y la clave. Por la API, el ingreso deja la cookie de la sesión en un archivo, y los pedidos siguientes la llevan:
+
+```bash
+curl -c sesion.txt -X POST http://127.0.0.1:8080/api/cuentas/ingreso \
+  -H 'Content-Type: application/json' -d '{"usuario":"carga","clave":"<la clave>"}'
+curl -b sesion.txt http://127.0.0.1:8080/api/tramos/<identificador>
+```
+
+Lo esperado, según la corrida de I4: el ingreso responde `HTTP 204`; sin la cookie, la consulta responde `HTTP 401`; con la cookie de «consulta», un alta responde `HTTP 403` y no guarda nada. El archivo `sesion.txt` es como una llave: se borra al terminar.
+
+**Comprobar que funciona.** `probar.sh` necesita, desde I4, el archivo de variables, porque ingresa con las dos cuentas:
+
+```bash
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+```
+
+Escribe en la base: se corre sobre un sistema recién levantado, y para repetirlo hace falta `down -v` y otra vez `up` (ver §5 antes de hacerlo con datos que importan).
+
+## 8. Desde I5: desde cero, en un equipo que nunca lo tuvo
+
+Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. **Sobre I5 todavía no se corrieron de punta a punta:** SIN VERIFICAR. Lo que corrió está en `SALIDA-I5.md`.
+
+```bash
+git clone <dirección-del-repositorio> guias
+cd guias/Integracion/ID-1-Compromiso-Desde-Cero
+cp .env.example ../../../viales.env && chmod 600 ../../../viales.env
+# completar las claves (§2, paso 3, y §7) y comprobar el archivo (§2, paso 4)
+docker volume ls --filter name=guias-id1                     # antes: ningún volumen del sistema
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+bash pruebas/probar.sh 8080 8081 ../../../viales.env
+```
+
+Qué cambia en I5: la base nace con el catálogo v1 (tipos de activo, superficie y estado del bacheo), que llega con las migraciones, y la API publica la consulta de zonas y rutas. Nada de eso pide un paso a mano.
+
+`--no-cache` construye las imágenes de la API y del panel sin reusar nada de una construcción anterior, y `docker volume ls` vacío asegura que la base nace en ese momento. Si el equipo ya tuvo el sistema, el volumen viejo haría que la base no se cree de nuevo, y la demostración no probaría nada: antes se respalda (§5) y se borra con `down -v`. La prueba automática de estos pasos, desde un clon limpio y con otro nombre de proyecto, es `Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/`.

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    PdC-3 · Autor sin suplantación (NI §6; ART §7; HC-8). Compone, por su ruta y sin copiarlas, las pruebas del autor de
+    ID-1 en I4 (AutorDelCompromisoTests, con su base ApiConBase) contra la API de ID-1, y les suma tres cosas propias:
+    el modelo malo (una API que toma el autor del cuerpo), la prueba débil (la columna del autor no vacía) y el nivel 1
+    que manda un autor falso. Ver ModeloMalo.cs, PdC3Tests.cs y pruebas/probar.sh.
+  -->
+  <PropertyGroup>
+    <ID1>$(MSBuildThisFileDirectory)../../../../ID-1-Compromiso-Desde-Cero/</ID1>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.PdC3.Tests</RootNamespace>
+    <AssemblyName>Tramos.PdC3.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(ID1)tests/ID-1.Tramos.WebAPI.Tests/Api/ApiConBase.cs;$(ID1)tests/ID-1.Tramos.WebAPI.Tests/Api/AutorDelCompromisoTests.cs"
+             Link="ID-1/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ID1)src/ID-1.Tramos.WebAPI/ID-1.Tramos.WebAPI.csproj" />
+  </ItemGroup>
+
+</Project>
