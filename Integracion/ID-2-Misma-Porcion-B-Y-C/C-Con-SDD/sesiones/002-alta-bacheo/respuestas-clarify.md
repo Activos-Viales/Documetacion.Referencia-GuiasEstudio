@@ -1,0 +1,15 @@
+# Respuestas del practicante para clarify (ILUSTRATIVO)
+
+Escritas antes de correr /speckit-specify y /speckit-clarify, sin ver sus preguntas. Salen de la hoja de requisitos del caso (las historias del alta y de la modificación del bacheo, el diccionario v1 del bacheo, el catálogo de estado y la matriz de permisos). Los datos son inventados.
+
+1. **El tramo del bacheo.** Un bacheo cuelga de un tramo que ya existe. El pedido nombra el tramo por su código, normalizado como en el alta del tramo (espacios del principio y del final afuera, y mayúsculas): `rn99990020` es `RN99990020`. Si no hay ningún tramo con ese código, el alta se rechaza como una regla más (422) y no se guarda nada.
+2. **Progresiva.** En kilómetros, con hasta tres decimales. Tiene que estar entre la progresiva de origen y la de destino del tramo, las dos incluidas. Si queda afuera (el km 13 en `RN99990020`, que va de 0 a 12,5), se rechaza (422) y el mensaje dice entre qué progresivas tiene que estar.
+3. **Área.** En metros cuadrados, con hasta dos decimales. Mayor que cero, al dar de alta y al corregir: cero o negativa se rechaza (422).
+4. **Estado.** Un valor del catálogo: `Detectado` o `Reparado`. El alta no recibe el estado: todo bacheo nace `Detectado`.
+5. **Modificar.** Hay dos cambios, y nada más: corregir el área (con la regla del punto 3) y marcarlo reparado. Marcar reparado uno que ya está reparado se rechaza (422). Volver a `Detectado`, cambiar la progresiva o cambiar el tramo no entran en esta versión. Un cambio rechazado deja el bacheo como estaba.
+6. **Consultar.** Un bacheo, por su identificador, y los bacheos de un tramo, por el código del tramo. Cada bacheo muestra su identificador, el código de su tramo, la progresiva, el área y el estado. Un bacheo que no existe, o un tramo que no existe al pedir sus bacheos: «no encontrado» (404).
+7. **Quién puede** (la matriz de permisos del caso). Consultar: el usuario de consulta y el de carga. Dar de alta y modificar: sólo el de carga; el de consulta recibe «sin permiso» (403). Sin usuario identificado, «no identificado» (401) en todo.
+8. **Respuestas de la API.** Alta correcta: 201. Modificación correcta: 200, con el bacheo como quedó. Pedido mal formado o sin un dato obligatorio: 400. Una regla que no se cumple (tramo que no existe, progresiva fuera del tramo, área no positiva, reparado otra vez): 422. En ningún rechazo se guarda nada.
+9. **Identificador.** Lo genera el sistema al crear el bacheo; no viene en el pedido.
+10. **Fuera de alcance.** La fecha y el autor del alta y de la modificación (van en la funcionalidad siguiente, con los niveles de usuario), la baja, la geometría del bacheo, los otros tipos de activo, el panel y la carga desde QGIS.
+11. **Pruebas.** Una o más pruebas por criterio de aceptación: unitarias para las reglas del bacheo, y de integración contra PostgreSQL con PostGIS real para lo que se guarda y se consulta (el tramo que existe, el alta, la modificación y los permisos). Cada prueba nombra el criterio que cubre.

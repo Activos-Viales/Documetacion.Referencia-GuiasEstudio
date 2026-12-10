@@ -1,0 +1,135 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-opus-5-5; Claude Code 2.1.310; turnos 13; duración 147 s; permiso acceptEdits
+[herramienta Bash] ls .specify; cat .specify/extensions.yml 2>/dev/null; .specify/scripts/bash/check-prerequisites.sh --json --require-spec --require-tasks --include-tasks
+  [resultado] feature.json ⏎ init-options.json ⏎ integration.json ⏎ integrations ⏎ memory ⏎ scripts ⏎ templates ⏎ workflows ⏎ {"FEATURE_DIR":"specs/002-alta-bacheo","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickstart.md","tasks.md"]}
+[herramienta Bash] ls -R specs/002-alta-bacheo; wc -l specs/002-alta-bacheo/*.md .specify/memory/constitution.md; ls; ls specs
+  [resultado] specs/002-alta-bacheo: ⏎ checklists ⏎ contracts ⏎ data-model.md ⏎ plan.md ⏎ quickstart.md ⏎ research.md ⏎ spec.md ⏎ tasks.md ⏎  ⏎ specs/002-alta-bacheo/checklists: ⏎ api.md ⏎ requirements.md ⏎  ⏎ specs/002-alta-bacheo/contracts: ⏎ openapi.yaml ⏎    189 specs/002-alta-bacheo/data-model.md ⏎    308 sp…
+[herramienta Read] specs/002-alta-bacheo/spec.md
+  [resultado] 1	# Feature Specification: Alta de bacheo sobre un tramo ⏎ 2	 ⏎ 3	**Feature Branch**: `002-alta-bacheo` ⏎ 4	 ⏎ 5	**Created**: 2026-12-09 ⏎ 6	 ⏎ 7	**Status**: Draft ⏎ 8	 ⏎ 9	**Input**: User description: "Como persona de carga, quiero dar de alta un bacheo sobre un tramo que ya existe, con su progresi…
+[herramienta Read] .specify/memory/constitution.md
+  [resultado] 1	<!-- ⏎ 2	Informe de impacto de sincronización (borrador para revisión; se quita antes del commit) ⏎ 3	- Versión: (plantilla sin completar) → 1.0.0 ⏎ 4	- Principios: los cinco marcadores de la plantilla se reemplazan por nueve principios: ⏎ 5	  I. Código abierto sin excepciones ⏎ 6	  II. C# sobre .…
+[herramienta Read] specs/002-alta-bacheo/plan.md
+  [resultado] 1	# Implementation Plan: Alta de bacheo sobre un tramo ⏎ 2	 ⏎ 3	**Branch**: `002-alta-bacheo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	**Input**: Feature specification from `specs/002-alta-bacheo/spec.md` ⏎ 6	 ⏎ 7	**Note**: plan generado sin interfaz interactiva. Las decisiones…
+[herramienta Read] specs/002-alta-bacheo/tasks.md
+  [resultado] 1	--- ⏎ 2	 ⏎ 3	description: "Lista de tareas de la funcionalidad 002-alta-bacheo" ⏎ 4	--- ⏎ 5	 ⏎ 6	# Tasks: Alta de bacheo sobre un tramo ⏎ 7	 ⏎ 8	**Input**: Documentos de diseño en `specs/002-alta-bacheo/` ⏎ 9	 ⏎ 10	**Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.m…
+[herramienta Read] specs/002-alta-bacheo/data-model.md
+  [resultado] 1	# Data Model: Alta de bacheo sobre un tramo ⏎ 2	 ⏎ 3	**Feature**: `002-alta-bacheo` | **Fecha**: 2026-12-09 | **Decisiones**: [research.md](research.md) ⏎ 4	 ⏎ 5	Los datos de ejemplo son ILUSTRATIVOS. Lo que ya existe de la 001 (`Tramo`, `CodigoDeTramo`, ⏎ 6	`MotivoDeRechazo`, `IRepositorioDeTramo…
+[herramienta Bash] grep -n "^## \|^### R-" specs/002-alta-bacheo/research.md | head -60; echo ---; grep -n "^## \|^### \|^[0-9]*\. \*\*" specs/002-alta-bacheo/quickstart.md | head -60; echo ---; grep -rn "JSON\|malformad\|mal formad\|BadHttp\|deserializ" specs/002-alta-bacheo/research.md | head; echo ---; ls tests/*/Tramos/Dobles tests/*/Persistencia 2>&1 | head -30; grep -n "Rechazo" src/*/Tramos/TramosEndpoints.cs…
+  [resultado] 15:## Pila (fijada por el pedido y la constitución, sin cambios) ⏎ 26:## R-01. Base para las pruebas de integración ⏎ 45:## R-02. Dónde vive cada validación: forma (400) y reglas (422) ⏎ 62:## R-03. Precisión del área (400) y de la progresiva (422) ⏎ 80:## R-04. Tramo inexistente, código inválido y …
+[herramienta Bash] sed -n 28,124p specs/002-alta-bacheo/quickstart.md; echo ----; sed -n 45,62p specs/002-alta-bacheo/research.md; sed -n 126,188p specs/002-alta-bacheo/research.md; sed -n 224,233p specs/002-alta-bacheo/research.md; ls specs/001-alta-tramo; grep -rln "avance" specs .specify/memory 2>/dev/null
+  [resultado] ## 2. Correr todas las pruebas con un único comando (FR-020, SC-001) ⏎  ⏎ ```bash ⏎ docker compose up -d db ⏎ export TRAMOS_PRUEBAS_DB="Host=localhost;Port=5432;Database=tramos_pruebas;Username=tramos;Password=tramos" ⏎ dotnet test EJ-N1.11-Esqueleto.slnx ⏎ ``` ⏎  ⏎ **Esperado**: todas en verde: las…
+[herramienta Bash] grep -rn "Update\|EntityState.Modified\|Attach" src/EJ-N1.11.Tramos.Infrastructure --include=*.cs | grep -v Migraciones | head; echo ---; grep -rln "SuperficieTests\|ReferenciasDe" tests | head; grep -n "Enum\|enum\|typeof" $(grep -rl "class SuperficieTests" tests) | head -15
+  [resultado ERROR] A nested command in this command can't be checked before it runs
+[herramienta Grep] EntityState\.Modified|\.Update\(|Attach\(
+  [resultado] No matches found
+[herramienta Grep] class SuperficieTests|enum|Enum
+  [resultado] tests/EJ-N1.11.Tramos.WebAPI.Tests/SuperficieTests.cs:9:public class SuperficieTests ⏎ tests/EJ-N1.11.Tramos.WebAPI.Tests/CatalogoDeSuperficiesTests.cs:16:        Assert.That(CatalogoDeSuperficies.Valores, Is.EqualTo(Enum.GetNames<Superficie>()));
+[agente] # Informe de análisis: `002-alta-bacheo`
+
+El análisis encontró 1 problema crítico, 4 medianos y 8 menores, y no modifiqué ningún archivo. Los 23 FR y los 5 SC vigentes tienen al menos una tarea, y los 38 criterios, del CA-1.1 al CA-5.6, tienen su tarea de prueba. Lo único que conviene arreglar antes de `/speckit-implement` es el hallazgo crítico D1, que se resuelve agregando una tarea.
+
+Revisé `spec.md`, `plan.md`, `tasks.md`, `data-model.md` y la constitución, y consulté `research.md` y `quickstart.md` cuando hizo falta. No existe `.specify/extensions.yml`, así que no hay hooks que ejecutar.
+
+## Hallazgos
+
+| ID | Categoría | Severidad | Ubicación | Resumen | Recomendación |
+|----|-----------|-----------|-----------|---------|---------------|
+| D1 | Constitución | **CRITICAL** | constitution.md:155-163 (condición 6 de «terminado»); tasks.md:245-254 | La definición de terminado exige que «la documentación y el registro de avance estén al día». Ninguna tarea actualiza un registro de avance, y en el repositorio no hay ningún archivo así. T075 y T076 sólo actualizan `plan.md` y `research.md`. | Agregar en Polish una tarea que cree o actualice el registro de avance, nombrando el archivo, y que T080 dependa de ella. |
+| D2 | Constitución | MEDIUM | constitution.md:157, 165-166; tasks.md:253 | Las condiciones 1 y 4 piden mostrarle los criterios a un compañero y que la revisión la haga un compañero. T079 corre el quickstart, pero no hay ningún paso que sea esa demostración o esa revisión. | Agregar una tarea o un *checkpoint* final: «demostrar los escenarios 1 a 20 ante un compañero y pasar la revisión». |
+| C1 | Cobertura | MEDIUM | spec.md:369-370 (FR-019), 418-419 (SC-003); tasks.md:197 (T054) | FR-019 exige que la corrección se vea así en la consulta y en el inventario. CA-4.1 [I] lee la fila con `LeerBacheosAsync`, no con `GET`. El alta se comprueba por `GET` en T043 y la reparación por el inventario en T068, pero la corrección no se comprueba por ninguno de los dos. | En T054 (`CA_4_1`), agregar que `GET /bacheos/{id}` y el inventario muestren 4,10. |
+| U1 | Especificación incompleta | MEDIUM | spec.md:348-353 (FR-014); research.md:45-60 | No está definido qué pasa con un cuerpo que no se puede deserializar: tipos incorrectos (`"area":"abc"`), números que no entran en un `decimal` (`1e30`) o un JSON roto. ASP.NET responde 400 antes del caso de uso, posiblemente sin `errors` por campo ni el título «El pedido está mal formado.». | Fijar en la spec o en R-23 la forma de ese 400 y agregar un caso a T037. |
+| U2 | Cobertura | MEDIUM | spec.md:113-121 (CA-2.4 y CA-2.6, sólo [U]); tasks.md:143 (T037) | La distinción que se acordó en la 3.ª vuelta (progresiva con más de 3 decimales → 422, área con más de 2 → 400, en el alta) sólo se prueba con pruebas unitarias. Por HTTP sólo se cubre a mano, en el escenario 8 del quickstart, y para la progresiva en ningún lado. | Sumar a T037 `4.2501` → 422 (`progresiva`) y `3.755` → 400 (`area`). Opcionalmente, marcar esos CA como [U][I]. |
+| A1 | Ambigüedad | MEDIUM | spec.md:423-424 (SC-005) | «Puede identificar qué corregir sin ayuda externa» no es medible. Lo único que se puede verificar son las tablas de mensajes de `data-model.md`. | Reescribirlo como: «cada motivo nombra el campo y el valor o rango admitido». Eso ya lo verifican T033, T034, T035 y T037. |
+| A2 | Ambigüedad | LOW | spec.md:18 | La pregunta repite el mismo nombre: «¿`Detectado` o `Detectado`?». | Corregir la segunda opción con el nombre que se descartó. |
+| I1 | Inconsistencia | LOW | plan.md:220-271; tasks.md:143, 197, 249 | La tabla «Cobertura de criterios» del plan no lista las pruebas de integración de CA-2.8 (T037) ni de CA-4.3 (T054), y ubica CA-4.5 en US4 cuando ahora va en la Phase 7. T075 ya prevé corregirla. Además, la estructura del plan menciona sólo `checklists/requirements.md`, pero también existe `checklists/api.md`. | Corregir la tabla desde ya o dejarlo para T075. Agregar `api.md` al árbol. |
+| I2 | Inconsistencia | LOW | tasks.md:187-189, 212; spec.md:205-207 | US4 no se puede probar sola, porque CA-4.5 queda en la Phase 7 (T065, T069). Eso contradice que cada historia sea independiente. Está declarado y es razonable. | Mantenerlo así, pero decir en el *checkpoint* de US4 que no está completa hasta T069. |
+| I3 | Inconsistencia | LOW | tasks.md:167 (T043 `CA_3_3`); spec.md:336-343 (FR-012) | T043 pasa un bacheo a `Reparado` con un `UPDATE` directo. Eso deja una fila `Reparado` con la modificación en `NULL`, un estado que el sistema nunca produce. | Que el `UPDATE` también llene `fecha_modificacion` y `autor_modificacion`. |
+| I4 | Inconsistencia | LOW | tasks.md:279 | T030 usa `ResultadoDeAltaDeBacheo` (T018) y el caso de uso `DarDeAltaBacheo` (T021), pero sólo declara depender de T005, T022 y T028. | Cambiarlo a `T030 ← T005, T018, T021, T022, T028`. |
+| I5 | Inconsistencia | LOW | spec.md:348-353 (FR-014) | FR-014 enumera los códigos de respuesta pero omite 401 y 403 (están en FR-013) y el 404 de la consulta (FR-015 y FR-016). No hay contradicción, pero la lista parece completa y no lo es. | Agregar «401/403 según FR-013; 404 de consulta según FR-015/016». |
+| P1 | Duplicación | LOW | tasks.md:96 (T008) y 139 (T033) | Las dos tareas prueban «`Crear` con 3,755 lanza `ArgumentException`»: T008 sin el prefijo `CA_` y T033 como `CA_2_6`. | Dejarlo sólo en T033. |
+
+Una nota, sin ser hallazgo: T006 y T053 agregan que el interceptor lance cuando un `Tramo` queda `Modified`, algo que la spec no pide pero que está justificado por el principio VII (R-07). Revisé el código y en `src/` no hay ninguna escritura de la 001 que modifique un tramo (`EntityState.Modified`, `Update` o `Attach`), así que no rompe nada existente.
+
+## Cobertura de requisitos
+
+| Requisito | ¿Tiene tarea? | Tareas | Notas |
+|-----------|---------------|--------|-------|
+| FR-001 | ✅ | T008, T010, T012, T015, T021, T030 | |
+| FR-002 | ✅ | T010, T012, T023, T035, T036, T037, T040 | |
+| FR-003 | ✅ | T033, T037, T038 | La precisión de la progresiva sólo se prueba con pruebas unitarias (U2). |
+| FR-004 | ✅ | T033, T034, T038, T039 | |
+| FR-005 | ✅ | T008, T012, T015 | |
+| FR-006 | ✅ | T012 (CA_1_6) | |
+| FR-007 | ✅ | T035, T037, T039, T040, T052, T053, T054 | |
+| FR-008 | ✅ | T050, T052, T054, T056, T061, T063 | |
+| FR-009 | ✅ | T056, T065, T069 | |
+| FR-010 | ✅ | T065, T066, T068, T071–T073 | |
+| FR-011 | ✅ | T060, T067, T068, T074 | |
+| FR-012 | ✅ | T006, T012, T013, T053, T054, T068 | |
+| FR-013 | ✅ | T012, T030, T054, T063, T068, T073 | |
+| FR-014 | ✅ | T012, T014, T037, T054, T055, T068, T070 | |
+| FR-015 | ✅ | T043, T046–T048 | |
+| FR-016 | ✅ | T042, T043, T046–T048 | |
+| FR-017 | ✅ | T022, T028, T043 | |
+| FR-018 | ✅ | T043 | |
+| FR-019 | ⚠️ parcial | T043, T068 | Falta comprobar la corrección por `GET` (C1). |
+| FR-020 | ✅ | T075, T078 | |
+| FR-021 | ✅ | T008, T010, T033–T035, T042, T050–T052, T065, T066 | |
+| FR-022 | ✅ | T012, T013, T036, T037, T043, T053, T054, T067–T069 | |
+| FR-023 | ✅ | T002, T007, T078 | |
+| SC-001 | ✅ | T075, T078 | |
+| SC-002 | — | — | Retirado en la 2.ª vuelta. |
+| SC-003 | ⚠️ parcial | T043, T068 | Mismo hueco que FR-019. |
+| SC-004 | ✅ | T036, T037, T067, T068 | |
+| SC-005 | ⚠️ | T033–T035, T037 | No es medible tal como está escrito (A1). |
+| SC-006 | ✅ | T043 | |
+
+## Cobertura de campos con restricciones (`data-model.md`)
+
+Todos los campos con restricciones tienen al menos una tarea que los implementa y cita `data-model.md` → `Entidad.campo`. No encontré ninguna tarea que contradiga una restricción.
+
+| Campo | Ubicación canónica | Tareas | Notas |
+|-------|--------------------|--------|-------|
+| `Bacheo.Id`, `Bacheo.Tramo` | data-model.md:41-42 | T015 | Guid v7 coincide con R-06. |
+| `Bacheo.Progresiva` | data-model.md:43 | T015, T038 | Rango y `% 0.001m` coinciden. |
+| `Bacheo.Area`, `Bacheo.AreaMaxima` | data-model.md:44, 47 | T015, T038, T056 | Mayor que 0, hasta 9999999,99, 2 decimales: coincide. |
+| `Bacheo.Estado` | data-model.md:45 | T015, T071 | `Detectado` sólo pasa a `Reparado`: coincide. |
+| `CamposDelBacheo.*` (4 campos) | data-model.md:34 | T004 | |
+| `PedidoDeAltaDeBacheo.*` (3 campos) | data-model.md:85 | T016, T020 | Obligatoriedad igual a la tabla «Forma». |
+| `PedidoDeCorreccionDeArea.Area` | data-model.md:86 | T057 | |
+| `FichaDeBacheo.*` (5 campos) | data-model.md:101 | T017 | |
+| `bacheos.id` … `bacheos.estado` | data-model.md:139-143 | T023 | PK, FK con `ON DELETE RESTRICT` y sin `CHECK`: coincide. |
+| `bacheos.fecha_alta`, `bacheos.autor_alta` | data-model.md:144-145 | T023, T046 | |
+| `bacheos.fecha_modificacion`, `bacheos.autor_modificacion` | data-model.md:146-147 | T006, T023, T046 | Nulos hasta la primera modificación: coincide. |
+| `tramos` / `ux_tramos_codigo` | data-model.md:152-156 | T024, T025 | |
+| `AltaDeBacheoPedido.*` (3 campos) | data-model.md:184 | T022 | Sin estado, fecha, autor ni id: coincide con R-16. |
+| `CorreccionDeAreaPedido.area` | data-model.md:185 | T062 | |
+| `BacheoRespuesta.*` (9 campos) | data-model.md:186 | T022 | Los nulos se serializan como `null`: coincide. |
+
+## Problemas de alineación con la constitución
+
+- **D1 (CRITICAL)**: falta una tarea que cumpla la condición 6 de «terminado», el registro de avance.
+- **D2 (MEDIUM)**: falta un paso explícito para la demostración ante un compañero y la revisión por un compañero.
+
+Los principios I a IX se cumplen. Lo verifiqué en el *Constitution Check* del plan y en las tareas: capas, OpenAPI con errores, PostGIS real sin sustitutos, un solo interceptor y sin componentes nuevos.
+
+## Tareas sin requisito asignado
+
+T001, T002, T005, T007, T076 y T080. Son de preparación, línea base o verificación, y eso está bien.
+
+## Métricas
+
+- **Requisitos:** 28 (23 FR y 5 SC vigentes).
+- **Tareas:** 80.
+- **Cobertura:** 100 % de los requisitos tienen al menos una tarea; FR-019, SC-003 y SC-005 están cubiertos sólo en parte.
+- **Ambigüedades:** 2.
+- **Duplicaciones:** 1.
+- **Problemas críticos:** 1.
+
+## Próximos pasos
+
+1. **Antes de `/speckit-implement`:** resolver D1 editando `tasks.md` a mano, con una tarea en Phase 8 para el registro de avance y su dependencia en T080. De paso conviene sumar D2.
+2. **Recomendado, son ediciones chicas en `tasks.md`:** C1 y U2 (afirmaciones nuevas en T054 y T037), I3 (el `UPDATE` de T043), I4 (dependencias de T030) y P1.
+3. **Con `/speckit-specify`, refinando la spec:** A1 (reescribir SC-005), A2 (el error de tipeo), I5 (completar FR-014) y U1 (la forma del 400 cuando el cuerpo no se puede leer). U1 también puede resolverse en una R nueva de `research.md` con `/speckit-plan`.
+4. I1 puede quedar para T075, que ya lo tiene previsto.
+
+¿Querés que te sugiera las ediciones concretas para los 6 problemas principales (D1, D2, C1, U1, U2 y A1)? Como no podés contestar ahora, pedímelo en un próximo mensaje: no voy a aplicar nada sin tu aprobación.

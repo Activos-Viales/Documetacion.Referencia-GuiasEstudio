@@ -1,0 +1,1 @@
+/speckit-converge Sin interfaz interactiva: no puedo contestarte en vivo. No levantes contenedores ni corras `docker` ni `dotnet`. No hagas commit.
