@@ -1,0 +1,8 @@
+# Las cuentas de prueba del sistema, como en ID-1: «consulta» (nivel 1) y «carga» (nivel 2), con la clave de
+# CUENTAS_DE_PRUEBA_CLAVE. La API las crea al arrancar sólo en Development. Se suma con un -f más:
+#   docker compose --env-file <archivo> -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --build --wait
+services:
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      CuentasDeEjemplo__Clave: ${CUENTAS_DE_PRUEBA_CLAVE:?falta CUENTAS_DE_PRUEBA_CLAVE en el archivo de variables}

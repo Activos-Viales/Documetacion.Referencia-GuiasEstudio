@@ -1,0 +1,157 @@
+# ID-3 · El tramo en el mapa, sobre el sistema del caso: la base, la API y el panel de ID-1 (I5) con lo que suma el
+# Bloque 1 (I6): la geometría, la baja lógica, el técnico que dibuja desde QGIS con su cuenta, la cuenta de consulta,
+# la capa publicada y el mapa en el panel.
+# Se levanta desde esta carpeta, con las claves en un archivo FUERA del repositorio (copia de .env.example):
+#   docker compose --env-file ../../../../id3.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --build --wait
+#   bash pruebas/probar.sh ../../../../id3.env
+#   docker compose --env-file ../../../../id3.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml --profile qgis --profile captura down -v --rmi local
+# Nada de las otras carpetas se copia: la base, la API y el panel de ID-1, los guiones de EJ-N9.4 y EJ-N9.5 y los
+# bundles del mapa se usan por su ruta en el repositorio.
+
+# El nombre del proyecto: prefijo de los contenedores (guias-id3-db-1…), de la red y de los volúmenes.
+name: guias-id3
+
+x-sin-privilegios: &sin-privilegios
+  user: "${ID3_USUARIO:-1000:1000}"   # tu usuario: lo que escriben (capturas, módulos) queda a tu nombre
+  environment: &entorno-sin-privilegios
+    HOME: /tmp
+
+services:
+  db:
+    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest
+    environment:
+      POSTGRES_DB: tramos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
+      TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      TRAMOS_TECNICO_CLAVE: ${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE en el archivo de variables}
+      TRAMOS_CONSULTA_CLAVE: ${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE en el archivo de variables}
+    volumes:
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data.
+      - datos:/var/lib/postgresql
+      # Lo que la imagen corre una sola vez, con el volumen vacío, en orden alfabético. Se montan de a uno: montar la
+      # carpeta entera taparía el 10_postgis.sh que trae la imagen.
+      # 20, 30 y 50: la base de ID-1 (las cuentas, el esquema de las migraciones con las cuentas de las personas, y
+      # el conjunto de datos de ejemplo de EJ-N4.20).
+      - ../../ID-1-Compromiso-Desde-Cero/db/20-cuentas.sh:/docker-entrypoint-initdb.d/20-cuentas.sh:ro
+      - ../../ID-1-Compromiso-Desde-Cero/db/30-esquema.sh:/docker-entrypoint-initdb.d/30-esquema.sh:ro
+      - ../../ID-1-Compromiso-Desde-Cero/db/esquema.sql:/esquema/esquema.sql:ro
+      - ../../ID-1-Compromiso-Desde-Cero/db/cuentas.sql:/esquema/cuentas.sql:ro
+      - ../../ID-1-Compromiso-Desde-Cero/db/50-datos.sh:/docker-entrypoint-initdb.d/50-datos.sh:ro
+      - ../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/sembrar.sql:/datos/sembrar.sql:ro
+      # 40: las cuentas del técnico y de consulta, la geometría (EJ-N2.10) y los permisos por columna (EJ-N9.4).
+      - ../../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/40-cuentas-qgis.sh:/docker-entrypoint-initdb.d/40-cuentas-qgis.sh:ro
+      - ../../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/db/geometria-y-permisos.sql:/ej/db/geometria-y-permisos.sql:ro
+      # 70: la baja lógica (EJ-N2.11), la regla de la provincia y la capa publicada, sin bajas (EJ-N9.5).
+      - ../../../Ejemplos/Complementos/Mapas/EJ-N9.5-Capa-Publicada/db/70-capa-y-reglas.sh:/docker-entrypoint-initdb.d/70-capa-y-reglas.sh:ro
+      - ../../../Ejemplos/Complementos/Mapas/EJ-N9.5-Capa-Publicada/src/capa-y-reglas.sql:/ej95/src/capa-y-reglas.sql:ro
+      # 80: lo único propio de ID-3 en la base: la API deja de poder mover la línea de un tramo.
+      - ./db/80-id3.sh:/docker-entrypoint-initdb.d/80-id3.sh:ro
+    healthcheck:
+      # «Lista», no «corriendo»: por TCP sólo contesta el servidor definitivo, no el temporal de la inicialización.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tramos_app", "-d", "tramos"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 90s
+      start_interval: 1s
+    restart: unless-stopped
+    # Sin «ports»: la base no se publica en el equipo.
+
+  api:
+    build:
+      context: ../../..                     # la raíz del repositorio: global.json y Directory.Packages.props
+      dockerfile: Integracion/ID-3-Tramo-En-El-Mapa/sistema/imagenes/api/Dockerfile
+    environment:
+      # Dos cuentas, dos cadenas: la aplicación escribe con tramos_app; la capa se lee con tramos_consulta.
+      ConnectionStrings__Tramos: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      ConnectionStrings__Capa: Host=db;Port=5432;Database=tramos;Username=tramos_consulta;Password=${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE en el archivo de variables}
+      Sesion__DirectorioDeClaves: /claves
+      AdministradorInicial__Usuario: ${ADMINISTRADOR_USUARIO:-}
+      AdministradorInicial__Clave: ${ADMINISTRADOR_CLAVE:-}
+    volumes:
+      - claves:/claves
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ID3_PUERTO_API:-8090}:8080"
+    restart: unless-stopped
+
+  panel:
+    build:
+      context: ../../..
+      dockerfile: Integracion/ID-3-Tramo-En-El-Mapa/sistema/imagenes/panel/Dockerfile
+    environment:
+      Api__BaseUrl: http://api:8080/
+      Sesion__DirectorioDeClaves: /claves
+      # El fondo del mapa, sólo si el archivo de variables lo trae (con su atribución).
+      Mapa__FondoUrl: ${ID3_FONDO_URL:-}
+      Mapa__FondoAtribucion: ${ID3_FONDO_ATRIBUCION:-}
+    volumes:
+      - claves:/claves
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${ID3_PUERTO_PANEL:-8091}:8080"
+    restart: unless-stopped
+
+  # --- A pedido (perfiles): no arrancan con «up». ---
+
+  qgis:
+    # El técnico dibuja desde QGIS, sin pantalla, con su propia cuenta: docker compose run --rm qgis
+    profiles: [qgis]
+    image: qgis/qgis:3.44.16-noble@sha256:6d433106ecc274c1adf1269529377036b11e66b58083972f030e3f362edb284c
+    <<: *sin-privilegios
+    environment:
+      <<: *entorno-sin-privilegios
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /ej94/src                 # comun.py de EJ-N9.4: arrancar QGIS y la capa de PostGIS
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: tramos
+      PGUSER: tramos_tecnico
+      PGPASSWORD: ${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE en el archivo de variables}
+      TRAMO: ${TRAMO:-RN99990040}
+    volumes:
+      - ../../../Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas/src/comun.py:/ej94/src/comun.py:ro
+      - ./qgis:/id3/qgis:ro
+    ulimits:
+      core: 0
+    command: ["python3", "/id3/qgis/dibujar-el-alta.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  navegador-modulos:
+    # Baja playwright-core (la versión de los navegadores de la imagen) a una carpeta FUERA del repositorio.
+    profiles: [captura]
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    <<: *sin-privilegios
+    volumes:
+      - ${ID3_MODULOS_NAVEGADOR:-../../../../modulos-navegador}:/pw
+    command: ["npm", "install", "--prefix", "/pw", "--no-save", "--no-audit", "--no-fund", "playwright-core@1.62.1"]
+
+  navegador:
+    # Chromium con Playwright: ingresa al panel, abre /mapa y cuenta lo que dibuja. Todo pedido a otro servidor que
+    # el panel se corta antes de salir y se cuenta.
+    profiles: [captura]
+    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    <<: *sin-privilegios
+    environment:
+      <<: *entorno-sin-privilegios
+      NODE_PATH: /pw/node_modules
+      PANEL: http://panel:8080/
+      USUARIO: ${USUARIO_DEL_NAVEGADOR:-consulta}
+      CLAVE: ${CUENTAS_DE_PRUEBA_CLAVE:-}
+    volumes:
+      - ${ID3_MODULOS_NAVEGADOR:-../../../../modulos-navegador}:/pw:ro
+      - ./pruebas/navegador.cjs:/id3/navegador.cjs:ro
+      - ./capturas:/id3/capturas
+    entrypoint: ["node", "/id3/navegador.cjs"]
+    depends_on: [panel]
+
+volumes:
+  datos:
+  claves:     # el anillo de claves de la sesión, compartido por la API y el panel; «down -v» lo borra con la base

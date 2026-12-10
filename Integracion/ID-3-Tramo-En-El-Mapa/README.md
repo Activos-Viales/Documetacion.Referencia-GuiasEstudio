@@ -9,7 +9,7 @@
 5. el **mapa** (Leaflet 1.9.4, por la costura de la guía 1) la dibuja en un navegador sin salida a internet: sin fondo no pide nada a otro servidor, y con el fondo de OpenStreetMap sus teselas no llegan, pero la atribución queda a la vista;
 6. la aplicación da de baja un tramo y el mapa deja de mostrarlo.
 
-**Estado.** EJ-N9.I está construido y corrido: su salida está en `SALIDA.md`. ID-3, la integración de este ejemplo con la base del sistema del caso (`../ID-1-Compromiso-Desde-Cero/`), está **A CONSTRUIR**: la arma la integración del caso sobre esta carpeta, sin reescribirla.
+**Estado.** EJ-N9.I está construido y corrido: su salida está en `SALIDA.md`. ID-3, la integración de este ejemplo con el sistema del caso (`../ID-1-Compromiso-Desde-Cero/`), está en [`sistema/`](sistema/), construida y corrida desde cero el 2026-12-10: su README y su `SALIDA.md` están ahí. Esta carpeta no se reescribió.
 
 ## Las piezas
 
@@ -66,4 +66,4 @@ Con el sistema arriba, el mapa está en `http://localhost:8091/` (con el fondo d
 
 ## Qué no es
 
-No es el sistema del caso con su panel: el panel Blazor y la API del caso son de `ID-1`, y juntarlos con este ejemplo es ID-3 (A CONSTRUIR). No es el mapa aislado (`EJ-N9.7`) ni el mapa sin conexión de la aplicación móvil (`EJ-N9.8`). No trae el tramo incompleto ni el KMZ (`EJ-N9.3` y `EJ-N9.10`). No usa teselas de verdad: en ninguna corrida llegó un pedido al servidor de OpenStreetMap.
+No es el sistema del caso con su panel: el panel Blazor y la API del caso son de `ID-1`, y juntarlos con este ejemplo es ID-3, en [`sistema/`](sistema/). No es el mapa aislado (`EJ-N9.7`) ni el mapa sin conexión de la aplicación móvil (`EJ-N9.8`). No trae el tramo incompleto ni el KMZ (`EJ-N9.3` y `EJ-N9.10`). No usa teselas de verdad: en ninguna corrida llegó un pedido al servidor de OpenStreetMap.

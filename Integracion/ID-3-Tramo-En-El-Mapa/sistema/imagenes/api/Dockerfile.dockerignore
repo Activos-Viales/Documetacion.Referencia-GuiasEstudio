@@ -1,0 +1,31 @@
+# El contexto es la raíz del repositorio: entra sólo lo que la API usa. Las líneas de ID-1 son las de su
+# imagenes/api/Dockerfile.dockerignore; las de ID-3, las dos últimas carpetas.
+*
+!global.json
+!Directory.Packages.props
+!Integracion/ID-1-Compromiso-Desde-Cero/Directory.Build.props
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Domain/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Contracts/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Domain/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Application/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Infrastructure/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.WebAPI/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Infrastructure/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.WebAPI/
+!Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/src/EJ-N2.I.Tramos.Infrastructure/Persistence/Catalogos/
+!Integracion/ID-3-Tramo-En-El-Mapa/sistema/Directory.Build.props
+!Integracion/ID-3-Tramo-En-El-Mapa/sistema/src/ID-3.Tramos.Infrastructure/
+!Integracion/ID-3-Tramo-En-El-Mapa/sistema/src/ID-3.Tramos.WebAPI/
+!Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/src/EJ-N9.6.Capa/CapaGeoJson.cs
+**/bin/
+**/obj/

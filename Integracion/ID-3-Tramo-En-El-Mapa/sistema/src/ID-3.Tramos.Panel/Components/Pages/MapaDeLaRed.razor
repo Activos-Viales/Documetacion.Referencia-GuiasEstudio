@@ -1,0 +1,25 @@
+@page "/mapa"
+@using Tramos.Panel.Mapa
+@attribute [Authorize(Policy = Politicas.Lectura)]
+@inject ClienteDeLaCapa Cliente
+
+@* Propio de ID-3. La página no sabe qué librería dibuja: usa MapaDeTramos (EJ-N9.7), y el adaptador lo elige Program.cs.
+   Se dibuja en el servidor, con la sesión del pedido; sólo el mapa abre circuito, porque necesita JavaScript. *@
+<PageTitle>Mapa de tramos</PageTitle>
+<HeadContent>
+    <link rel="stylesheet" href="css/leaflet.css" />
+</HeadContent>
+
+<h1>Mapa de tramos</h1>
+<p>Los tramos publicados: sin bajas y con dibujo. Tramos sin dibujo (no están en el mapa): <span id="sin-dibujo">@traida?.SinDibujo</span></p>
+
+@if (traida is not null)
+{
+    <MapaDeTramos @rendermode="InteractiveServer" Capa="traida.Capa" />
+}
+
+@code {
+    private CapaTraida? traida;
+
+    protected override async Task OnInitializedAsync() => traida = await Cliente.TraerAsync();
+}

@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    ID-3 no reescribe ID-1: sus proyectos compilan los de ID-1 (y, por medio de ellos, los ejemplos de la guía 1) por su
+    ruta en el repositorio. Por eso toma las mismas propiedades que ID-1 (RaizDelRepo, EJ420, EJ411, EJ315, EJ412…) de
+    su Directory.Build.props, y suma las carpetas que trae el mapa.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)../../ID-1-Compromiso-Desde-Cero/Directory.Build.props" />
+  <PropertyGroup>
+    <!-- La base del sistema: ID-1, el compromiso, en el incremento I5 (el cierre desde cero). -->
+    <ID1>$(RaizDelRepo)Integracion/ID-1-Compromiso-Desde-Cero/</ID1>
+    <!-- La costura del mapa (U-N4.10): la capa de interop main.js. -->
+    <EJ421>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/</EJ421>
+    <!-- El mapa con la capa GeoJSON (U-N9.4): CapaGeoJson.cs y el bundle mapa.js. -->
+    <EJ96>$(RaizDelRepo)Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/</EJ96>
+    <!-- El mapa aislado en un componente (U-N9.4): el puerto IProveedorDeMapa y MapaDeTramos. -->
+    <EJ97>$(RaizDelRepo)Ejemplos/Complementos/Mapas/EJ-N9.7-Mapa-Aislado/</EJ97>
+  </PropertyGroup>
+</Project>
