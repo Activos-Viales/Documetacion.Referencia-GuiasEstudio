@@ -1,0 +1,6 @@
+#!/bin/bash
+# con-token/curl · el mismo curl, con el encabezado de la credencial de $TOKEN_PDC6 en cada pedido.
+# Sirve para correr sin cambios unas pruebas escritas para una API sin credencial (pruebas/probar.sh de ID-1) contra
+# una API que la pide (C): se antepone esta carpeta al PATH y las pruebas no se tocan.
+for c in /usr/bin/curl /bin/curl /usr/local/bin/curl; do [ -x "$c" ] && exec "$c" -H "Authorization: Bearer ${TOKEN_PDC6:?falta TOKEN_PDC6}" "$@"; done
+echo "con-token/curl: no encuentro curl" >&2; exit 127

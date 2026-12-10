@@ -1,6 +1,6 @@
 # ID-2 · Línea B: el alta del tramo por el método tradicional
 
-**Qué es.** La mitad tradicional de ID-2, «la misma porción con B y con C». La porción es el escenario E1 del caso: el alta de un tramo con su superficie y su consulta. La línea B la construye como enseña la guía 3: la historia con sus criterios, las tareas por capa, el código, las pruebas y la revisión. La línea C hace la misma porción con desarrollo guiado por especificaciones (guía 5), en [`../C-Con-SDD/`](../C-Con-SDD/), y [`../Comparacion.md`](../Comparacion.md) pone las dos lado a lado.
+**Qué es.** La mitad tradicional de ID-2, «la misma porción con B y con C». La porción es el escenario E1 del caso: el alta de un tramo con su superficie y su consulta. Esta carpeta reúne sobre E1 los artefactos de la guía 3: la historia con sus criterios, las tareas por capa, el código y las pruebas. El código es anterior a las historias y a las tareas (ver [la comparación](../Comparacion.md)), y el pull request revisado todavía falta ([más abajo](#lo-que-la-línea-b-todavía-no-muestra-en-e1)). La línea C hace la misma porción con desarrollo guiado por especificaciones (guía 5), en [`../C-Con-SDD/`](../C-Con-SDD/), y [`../Comparacion.md`](../Comparacion.md) pone las dos lado a lado.
 
 **Estado:** compuesta el 2026-12-09, sin código propio y sin `SALIDA.md` propia: cada pieza que esta carpeta enlaza trae la suya.
 
@@ -24,6 +24,7 @@ Los datos de todas las piezas (zonas, rutas, códigos, progresivas) son ILUSTRAT
 
 - **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: «Alta de un tramo con superficie y consulta de sólo lectura». E2: «Alta de un activo (bacheo) con valores de catálogo», que usa el tramo que dejó E1.
 - **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->. Un criterio se nombra por su historia y su orden: HC-2.1 es el primero de HC-2.
+- **ÉP-1** es una épica del caso, «Red vial e inventario». Una épica es un objetivo del producto que no cabe en un período y se parte en historias: ÉP-1 agrupa HC-1 a HC-6 ([EJ-N7.6](../../../Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/)).
 - **Líneas A, B y C** (marco, sección 7): A es la arquitectura Clean de la guía 1; B, el desarrollo tradicional con Scrum de la guía 3; C, el desarrollo guiado por especificaciones de la guía 5. B y C construyen la misma arquitectura: difieren en el camino de la historia al código.
 - **ID-1** es la integración del caso: una sola aplicación que crece por incrementos (I1, I2…), con una etiqueta de git por incremento. Está en [`../../ID-1-Compromiso-Desde-Cero/`](../../ID-1-Compromiso-Desde-Cero/).
 
@@ -54,6 +55,11 @@ El código se lee en el estado que guarda cada etiqueta, no en la rama: la carpe
 | --- | --- | --- | --- | --- |
 | `id1-i1` | `fd95a76` | El esqueleto de punta a punta: la API y el panel en contenedores, sin datos del caso | EJ-N1.11, por su ruta | `SALIDA.md` |
 | `id1-i2` | `09991a8` | E1: el tramo con su superficie, de la entidad al panel, con la API probada antes que la pantalla | EJ-N4.20, por su ruta (la solución lista sus siete proyectos y sus cinco de pruebas, y no copia ninguno) | `SALIDA-I2.md`; la `SALIDA.md` de esa etiqueta es la de I1 |
+| `id1-i3` | `f8b1f82` | E2: el bacheo sobre el tramo, de punta a punta (dominio, API, panel y pruebas) | Ver «I3 · La porción B: el bacheo sobre el tramo» en el `README.md` de ID-1 | `SALIDA-I3.md` |
+| `id1-i4` | `987e043` | Los niveles de la matriz se aplican en el servidor, y el autor del cambio sale de la identidad | Ver «I4 · La porción C: los niveles en el servidor y el autor sin suplantación» | `SALIDA-I4.md` |
+| `id1-i5` | `1ccaf82` | El cierre del compromiso: el sistema se levanta desde cero, y toda operación exige sesión | Ver «I5 · El cierre del compromiso: desde cero» | `SALIDA-I5.md` |
+
+La comparación con C usa sólo E1, es decir, `id1-i1` e `id1-i2`. Las tres etiquetas siguientes sirven para seguir B más allá: E2 en B es `id1-i3`, y en C es `id2c-i3`.
 
 Qué demuestra cada incremento, qué ejemplos de las guías junta y cómo se comprueba, está en el [`README.md` de ID-1](../../ID-1-Compromiso-Desde-Cero/README.md), secciones «I1 · El esqueleto de punta a punta» e «I2 · La porción A: el tramo con su superficie».
 
@@ -119,4 +125,4 @@ HC-3 no tiene tareas escritas: EJ-N7.9 baja sólo HC-2, y su «Cómo se usa» de
 
 ## Fuentes
 
-Las piezas que esta carpeta reúne son de este repositorio: EJ-N7.6 a EJ-N7.9, EJ-N5.9, EJ-N6.3 e ID-1 en las etiquetas `id1-i1` e `id1-i2`. El marco de referencia y el caso de estudio son los de las guías (versión 0.2.0 del caso). Cada pieza lista sus propias fuentes.
+Las piezas que esta carpeta reúne son de este repositorio: EJ-N7.6 a EJ-N7.9, EJ-N5.9, EJ-N6.3 e ID-1 en las etiquetas `id1-i1` e `id1-i2` (y, para seguir más allá de E1, `id1-i3` a `id1-i5`). El marco de referencia y el caso de estudio son los de las guías (versión 0.2.0 del caso). Cada pieza lista sus propias fuentes.

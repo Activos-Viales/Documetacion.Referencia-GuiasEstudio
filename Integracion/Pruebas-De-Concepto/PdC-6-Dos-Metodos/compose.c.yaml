@@ -1,0 +1,13 @@
+# compose.c.yaml · se suma al compose.yaml de C para levantarlo al lado de B sin chocar (PdC-6).
+# El compose.yaml de C publica la base en 5432 y la API y el panel en 8080 y 8081, fijos. Acá los puertos van por
+# variable y sólo en 127.0.0.1, y la base no se publica: las pruebas la miran por «docker compose exec».
+# Uso, desde la carpeta de C:  docker compose -p guias-id2c -f compose.yaml -f <esta carpeta>/compose.c.yaml up -d --wait
+services:
+  db:
+    ports: !reset []
+  api:
+    ports: !override
+      - "127.0.0.1:${C_API_PUERTO:-8380}:8080"
+  panel:
+    ports: !override
+      - "127.0.0.1:${C_PANEL_PUERTO:-8381}:8080"

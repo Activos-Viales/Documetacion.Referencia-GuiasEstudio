@@ -16,7 +16,7 @@
 - **Qué cubre la spec 002:** cinco historias sobre el bacheo de un tramo que ya existe: el alta (P1), el rechazo de un bacheo inválido (P1), la consulta de un bacheo y del inventario del tramo (P2), la corrección del área (P2) y la marca de reparado (P2). Son 38 criterios de aceptación, de CA-1.1 a CA-5.6, cada uno con su clase de prueba, `[U]` o `[I]`.
 - **Qué cambia respecto de `id2c-i2`:** 47 archivos nuevos y 11 cambiados; ninguno se borró. Lo nuevo es la spec 002 (con su contrato, su modelo de datos, sus checklists y sus tareas) y el código y las pruebas del bacheo en las seis capas. Los cambiados son de la 001: la configuración del tramo (el código pasa de índice único a restricción única con el mismo nombre, para que la clave foránea del bacheo lo referencie), el interceptor que registra fecha y autor (suma la modificación), el contexto y su instantánea de migraciones, el registro de dependencias de Infrastructure, los puntos del tramo en la API (`Rechazo` pasa a `internal`), `Program.cs`, la solución y tres archivos de pruebas. La spec 001 no cambió.
 - **La migración nueva,** `Bacheos`, la generó `dotnet-ef` 10.0.12 sin retoques.
-- **`sesiones/002-alta-bacheo/`** no es parte del repositorio: guarda la frase de la spec y las respuestas del practicante para clarify (ILUSTRATIVO, escritas antes de correr), las consignas que recibió el agente y la transcripción de cada sesión. En las transcripciones se cambiaron las rutas locales y el usuario del equipo por marcadores; nada más.
+- **`sesiones/002-alta-bacheo/`** no es parte del repositorio de trabajo: el agente no la vio y no se compila. Está en esta carpeta como evidencia y entra con esta etiqueta. Guarda la frase de la spec, las respuestas del practicante para clarify (ILUSTRATIVO, escritas antes de correr), las consignas que recibió el agente y la transcripción de cada sesión. **La regla de la copia:** en las transcripciones, toda ruta local absoluta se cambió por el marcador «<archivo temporal del agente>», también la del repositorio de trabajo, y el lanzador de la sesión, por el suyo. No se cambió nada más. Por eso una búsqueda en estas copias no puede ver si el agente leyó B por una ruta absoluta: lo dice PdC-6, sección 4.
 
 ## 2. Cómo se corrió el ciclo
 
@@ -34,12 +34,13 @@
 | clarify, 3 vueltas | 138 + 112 + 61 s | Las respuestas del practicante, integradas en la spec |
 | plan | 494 s | `plan.md`, `research.md` (R-01 a R-24), `data-model.md`, `contracts/openapi.yaml`, `quickstart.md` |
 | checklist ∥ tasks | 88 ∥ 328 s | `checklists/api.md` y `requirements.md`; `tasks.md` con 80 tareas |
-| analyze | 147 s | 28 requisitos, 100 % con tarea; 1 problema crítico (D1: falta la tarea del registro de avance), 2 ambigüedades, 1 duplicación. **No se aplicaron** |
+| analyze | 147 s | 28 requisitos, 100 % con tarea; 1 problema crítico (D1: falta la tarea del registro de avance), 2 ambigüedades, 1 duplicación. **No se aplicaron,** y no hubo ronda de decisiones sobre el informe, como en E1 (EJ-N8.8, sección 6), aunque el informe pedía resolver D1 antes de implement |
 | implement, 1.ª sesión | ~340 s, cortada | El dominio y la aplicación del bacheo, el interceptor y la restricción única; sin tareas marcadas |
 | implement, 2.ª sesión | 2.074 s | Siguió desde los cambios de la 1.ª: 77 de 80 tareas, 246 pruebas en verde |
 | converge | 89 s | «Converged», sin brechas; `tasks.md` sin cambios |
 
 - **Vueltas de converge: 1.**
+- **Estado: «Converged»; no terminada según su constitución.** La definición de terminado (`.specify/memory/constitution.md`, «Flujo de trabajo y definición de terminado») pide la revisión (condición 4) y la documentación y el registro de avance al día (condición 6): no hubo revisión, y D1 sigue abierto. Se deja así a propósito, porque es lo que pasó y muestra que «Converged» no cierra lo que encontró analyze. Cerrarla pediría otra corrida.
 - **Lo que el agente informó por su cuenta** (implement, 2.ª sesión):
   - subió a 300 s el tiempo de espera de la conexión que borra y vuelve a crear la base de pruebas, en dos archivos de pruebas de la 001: con la base de pruebas de esta corrida, `DROP DATABASE` y `CREATE DATABASE` tardaron unos 20 y 16 s, y pasaban el límite de 30 s de Npgsql;
   - en el dominio y la aplicación no hubo prueba en rojo primero: el código ya estaba de la 1.ª sesión;
@@ -76,13 +77,12 @@ Passed!  - Failed:     0, Passed:    68, Skipped:     0, Total:    68, Duration:
 Passed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 2 s - Tramos.Infrastructure.Tests.dll (net10.0)
 ```
 
-246 pruebas, 0 fallas, 0 avisos de compilación. En `id2c-i2` eran 118.
+246 pruebas, 0 fallas, 0 avisos de compilación. En EJ-N8.9, de donde se copió `id2c-i2`, eran 118; en `id2c-i2` no se volvieron a correr.
 
-**El quickstart de la 002, reducido** (pasos 1, 3 y 4; 8 de sus 20 escenarios). Salida, recortada a lo que muestra cada escenario:
+**El quickstart de la 002, reducido** (pasos 1, 3 y 4; 8 de sus 20 escenarios). Se levantó con `docker compose down -v && docker compose up -d --build`, y el esquema se leyó con `docker compose exec db psql -U tramos -d tramos -c '\d bacheos'`. **Lo que sigue no es la salida textual:** es un resumen de la corrida del 9/12, entre las 21:49 y las 22:29, reescrito a partir de ella, con lo que muestra cada escenario (el número es el del quickstart). La salida cruda no está en esta carpeta.
 
 ```text
-$ docker compose down -v && docker compose up -d --build
-$ docker compose exec db psql -U tramos -d tramos -c '\d bacheos'
+Resumen (no es la salida textual)
  id uuid not null · tramo_codigo varchar(10) not null · progresiva numeric(9,3) not null
  area numeric(9,2) not null · estado varchar(20) not null · autor_alta varchar(200) not null
  autor_modificacion varchar(200) · fecha_alta timestamptz not null · fecha_modificacion timestamptz
