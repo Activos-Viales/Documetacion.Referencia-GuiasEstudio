@@ -128,34 +128,37 @@ public class RecorridoDelSistemaTests
         var api = Environment.GetEnvironmentVariable("Sistema__Api") is { Length: > 0 } a ? a : "http://api:8080/";
         using var cliente = new HttpClient(new HttpClientHandler { CookieContainer = new CookieContainer() }) { BaseAddress = new Uri(api) };
 
-        async Task<(HttpStatusCode, string)> Pedir(HttpMethod metodo, string ruta, object? cuerpo = null)
+        // El alta responde 201 sin cuerpo (CreatedAtAction con valor nulo): el id del tramo nuevo va en Location.
+        async Task<(HttpStatusCode, string, Uri?)> Pedir(HttpMethod metodo, string ruta, object? cuerpo = null)
         {
             using var pedido = new HttpRequestMessage(metodo, ruta) { Content = cuerpo is null ? null : JsonContent.Create(cuerpo) };
             using var respuesta = await cliente.SendAsync(pedido);
             var texto = await respuesta.Content.ReadAsStringAsync();
+            var ubicacion = respuesta.Headers.Location;
             TestContext.Out.WriteLine($"> {metodo} {ruta}{(cuerpo is null ? "" : " " + JsonSerializer.Serialize(cuerpo))}");
-            TestContext.Out.WriteLine($"< {(int)respuesta.StatusCode}{(texto == "" ? "" : " " + texto)}");
-            return (respuesta.StatusCode, texto);
+            TestContext.Out.WriteLine($"< {(int)respuesta.StatusCode}{(ubicacion is null ? "" : " Location: " + ubicacion)}{(texto == "" ? "" : " " + texto)}");
+            return (respuesta.StatusCode, texto, ubicacion);
         }
 
-        var (ingreso, _) = await Pedir(HttpMethod.Post, "api/cuentas/ingreso", new { usuario = "carga", clave });
+        var (ingreso, _, _) = await Pedir(HttpMethod.Post, "api/cuentas/ingreso", new { usuario = "carga", clave });
         Assert.That(ingreso, Is.EqualTo(HttpStatusCode.NoContent), "el ingreso de la cuenta de carga");
 
-        var (eRutas, rutas) = await Pedir(HttpMethod.Get, "api/zonas/1/rutas");
+        var (eRutas, rutas, _) = await Pedir(HttpMethod.Get, "api/zonas/1/rutas");
         Assert.That(eRutas, Is.EqualTo(HttpStatusCode.OK));
         Assert.That(JsonDocument.Parse(rutas).RootElement.EnumerateArray().Select(r => r.GetProperty("codigo").GetString()),
             Is.EqualTo(new[] { "RN9998", "RN9999" }));
 
-        var (eAlta, alta) = await Pedir(HttpMethod.Post, "api/tramos",
+        var (eAlta, _, ubicacion) = await Pedir(HttpMethod.Post, "api/tramos",
             new { codigo = "RN99989000", superficie = "Pavimentada", progresivaOrigenKm = 0m, progresivaDestinoKm = 5.5m });
         Assert.That(eAlta, Is.EqualTo(HttpStatusCode.Created));
-        var id = JsonDocument.Parse(alta).RootElement.GetProperty("id").GetGuid();
+        Assert.That(ubicacion, Is.Not.Null, "el 201 del alta trae Location");
+        var id = Guid.Parse(ubicacion!.ToString().TrimEnd('/').Split('/')[^1]);
 
-        var (eCambio, _) = await Pedir(HttpMethod.Put, $"api/tramos/{id}",
+        var (eCambio, _, _) = await Pedir(HttpMethod.Put, $"api/tramos/{id}",
             new { superficie = "NoPavimentada", progresivaOrigenKm = 0m, progresivaDestinoKm = 6m });
         Assert.That(eCambio, Is.EqualTo(HttpStatusCode.NoContent));
 
-        var (eConsulta, consulta) = await Pedir(HttpMethod.Get, $"api/tramos/{id}");
+        var (eConsulta, consulta, _) = await Pedir(HttpMethod.Get, $"api/tramos/{id}");
         Assert.That(eConsulta, Is.EqualTo(HttpStatusCode.OK));
         var tramo = JsonDocument.Parse(consulta).RootElement;
         Assert.Multiple(() =>

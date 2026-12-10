@@ -4,7 +4,7 @@ La consola conversacional montada en el layout del panel de EJ-N4.20, sin modelo
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09. SDK: de 18:53:32 a 18:54:27 UTC; navegador: de 18:54:52 a 18:55:48 UTC (hora del contenedor; en Argentina, tres horas menos). Las horas de las tarjetas de las capturas son las del contenedor (UTC).
+- **Fecha:** SDK (A): 2026-12-10, de 07:51:14 a 07:52:18 UTC; navegador (B): 2026-12-09, de 18:54:52 a 18:55:48 UTC (hora del contenedor; en Argentina, tres horas menos). Las horas de las tarjetas de las capturas son las del contenedor (UTC).
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version`: 10.0.403; digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`) y, para el navegador, `mcr.microsoft.com/playwright:v1.62.1-noble` (Chromium 151.0.7922.34, sin interfaz; digest `sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e`). El panel corre publicado con el runtime del SDK (ASP.NET Core 10.0.14) copiado a la carpeta de trabajo.
 - **Paquetes:** los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.AI` 10.11.0 (la consola), `bunit` 2.15.2, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0 (las pruebas). En el navegador, `playwright-core` 1.62.1 de npm (la imagen trae los navegadores, no el paquete).
 - **Cómo se abren los contenedores** (desde la raíz del repo; `<trabajo>` es una carpeta vacía fuera del repo):
@@ -19,7 +19,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
   mcr.microsoft.com/playwright:v1.62.1-noble bash /trabajo/navegador.sh
 ```
 
-- **Dónde:** el SDK trabaja sobre una copia del repo dentro del contenedor (la raíz, EJ-N4.20, EJ-N12.20 y EJ-N12.25, que el csproj del panel referencia por `Consola:Redaccion=modelo`, y esta carpeta, sin `bin` ni `obj`); el repo se monta en sólo lectura, y de la copia salen los `cp` que deshacen cada falla provocada. El paso 10 compara la copia con el original. La salida A es anterior a esa referencia: el guion copiaba entonces la raíz, EJ-N4.20 y esta carpeta, y con las dos copias nuevas no se volvió a correr; la compilación y las pruebas con la referencia están en D.
+- **Dónde:** el SDK trabaja sobre una copia del repo dentro del contenedor (la raíz, EJ-N4.20, EJ-N12.20 y EJ-N12.25, que el csproj del panel referencia por `Consola:Redaccion=modelo`, y esta carpeta, sin `bin` ni `obj`); el repo se monta en sólo lectura, y de la copia salen los `cp` que deshacen cada falla provocada. El paso 10 compara la copia con el original. La salida A ya es con esas cinco copias.
 - **Sin base, sin API y sin modelo.** Las pruebas de componente no necesitan nada más. En el navegador, el panel corre cuatro veces con configuraciones distintas (A: redacción guionada y rol de carga; B: IA apagada y rol de carga; C: consola apagada; D: IA apagada y rol de consulta), con `Consola__EsperaMaxima=00:00:08`, y la API de tramos es un doble de sólo lectura en Node, con los dos tramos del conjunto de ejemplo (ILUSTRATIVOS). La consola no usa la API: el doble está para que la lista de tramos se dibuje detrás del alta.
 - **La redacción por partes** del panel A la hace `ChatGuionado`, un `IChatClient` sin red que devuelve fragmentos escritos de antemano cada 700 ms. No es un modelo: está para que se vea el estado «Redactando».
 
@@ -28,7 +28,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
 | Paso | Qué | rc | Resultado |
 | --- | --- | --- | --- |
 | A1 | `dotnet --version` | 0 | 10.0.403 |
-| A2 | `dotnet build EJ-N12.26-Consola-Panel.slnx` | 0 | la consola, el panel, Contracts y la biblioteca de EJ-N4.20, y las pruebas; 0 avisos, 0 errores |
+| A2 | `dotnet build EJ-N12.26-Consola-Panel.slnx` | 0 | la consola, el panel, Contracts y la biblioteca de EJ-N4.20, EJ-N12.20, EJ-N12.25 y las pruebas; 0 errores y 2 avisos `NU1903`: `Microsoft.Extensions.Validation` 10.0.13, con una vulnerabilidad de severidad alta (GHSA-rqwp-67g9-2w53), en el proyecto de pruebas |
 | A3 | `dotnet test` (con la salida de cada prueba) | 0 | 18 en verde: 11 de estados (E01 a E10, más E05b, el error por corte de espera) y 7 de reglas |
 | A4 | `diff -ru` del panel contra el de EJ-N4.20 | 1 | cambian `AbmDeTramos.razor`, `App.razor`, `MainLayout.razor`, `ListaDeTramos.razor`, `_Imports.razor`, `Program.cs`, `appsettings.json` y `panel.css`; se suma `Datos/ConsolaDelPanel.cs`, y el `.csproj` cambia de nombre (con las referencias a EJ-N4.20 y a la consola). Las líneas «Only in … bin» y «… obj» son de la compilación del paso A2 (rc 1: hay diferencias) |
 | A5 | `grep` de `localStorage`, `sessionStorage`, `MarkupString`, `<form` y `EditForm` en la consola | 1 | no hay ninguno; las dos capas de la hoja usan `var(--capa-consola)` |
@@ -62,8 +62,10 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
 
 ### A. En el SDK: `corrida/sdk.sh` (pasos 1 a 10)
 
+Corrida del 2026-12-10, con `corrida/sdk.sh` tal como está (las cinco copias) y la prueba `La_redaccion_que_inventa_un_numero_no_queda_y_vuelve_la_respuesta_fija` mirando el texto de la tarjeta, no el marcado: el «340» que encontraba a veces era la hora del atributo `datetime`.
+
 ```text
-inicio: 2026-12-09T18:53:32Z
+inicio: 2026-12-10T07:51:14Z
 
 ################ 1. dotnet --version
 10.0.403
@@ -71,20 +73,32 @@ inicio: 2026-12-09T18:53:32Z
 ################ 2. dotnet build EJ-N12.26-Consola-Panel.slnx
 An issue was encountered verifying workloads. For more information, run "dotnet workload update".
   Determining projects to restore...
-  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/EJ-N4.20.Tramos.Contracts.csproj (in 52 ms).
-  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj (in 4 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Tramos.Panel/EJ-N12.26.Tramos.Panel.csproj (in 3.88 sec).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Consola/EJ-N12.26.Consola.csproj (in 8 ms).
-  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj (in 7.68 sec).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Domain/EJ-N12.20.Tramos.Domain.csproj (in 68 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Application/EJ-N12.20.Tramos.Application.csproj (in 24 ms).
+  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/EJ-N4.20.Tramos.Contracts.csproj (in 1 ms).
+  Restored /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj (in 2 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Tramos.Panel/EJ-N12.26.Tramos.Panel.csproj (in 8.57 sec).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Consola/EJ-N12.26.Consola.csproj (in 3 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proveedores/EJ-N12.25.Proveedores.csproj (in 4 ms).
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Infrastructure/EJ-N12.20.Tramos.Infrastructure.csproj (in 2 ms).
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/EJ-N12.26-Consola-Panel.slnx]
+  Restored /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj (in 11.52 sec).
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53
   EJ-N12.26.Consola -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Consola/bin/Debug/net10.0/Consola.dll
   EJ-N4.20.Componentes -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/bin/Debug/net10.0/Componentes.dll
   EJ-N4.20.Tramos.Contracts -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
   EJ-N12.26.Consola.Tests -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/bin/Debug/net10.0/Consola.Tests.dll
+  EJ-N12.20.Tramos.Domain -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N12.20.Tramos.Application -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N12.20.Tramos.Infrastructure -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N12.25.Proveedores -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proveedores/bin/Debug/net10.0/Tramos.Proveedores.dll
   EJ-N12.26.Tramos.Panel -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Tramos.Panel/bin/Debug/net10.0/Tramos.Panel.dll
 Build succeeded.
-    0 Warning(s)
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/EJ-N12.26-Consola-Panel.slnx]
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53
+    2 Warning(s)
     0 Error(s)
-Time Elapsed 00:00:31.32
+Time Elapsed 00:00:27.46
 [rc=0]
 
 ################ 3. dotnet test EJ-N12.26-Consola-Panel.slnx (con la salida de cada prueba)
@@ -97,73 +111,73 @@ Running all tests in /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests
   <div class="consola__vacio" data-vacio=""><p class="consola__vacio-titulo">¿Qué querés saber de los tramos y los bacheos?</p>                             <p class="consola__vacio-bajada">Contesto sobre lo que muestra el panel y te llevo a la pantalla. No cargo ni borro datos.</p>                             <div class="consola__sugerencias consola__sugerencias--tarjetas" role="group" aria-label="Sugerencias"><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="5">¿Qué tramos tiene la RN9999?</button><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="6">¿Qué es una progresiva?</button><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="7">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</button></div></div>
   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="true" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__buscando" data-buscando="">Buscando…</p></article>
   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="true" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><button type="button" class="btn btn--secundario consola__detener" data-accion="detener" blazor:onclick="16">Detener</button>                         <p class="consola__borrador" aria-hidden="true" data-borrador=""><span class="consola__marca">Borrador, sin verificar</span>                             Una progresiva </p></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><p class="consola__texto" data-texto="">Progresiva: el kilómetro de la ruta donde empieza o termina un tramo.</p><p class="consola__aviso" data-aviso="">Detuviste la redacción; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:06.6602606+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.0816878+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><p class="consola__texto" data-texto="">Progresiva: el kilómetro de la ruta donde empieza o termina un tramo.</p><p class="consola__aviso" data-aviso="">Detuviste la redacción; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:48.8591201+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.2858150+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto consola__texto--error" data-texto="">No pudimos responder ahora. Tu texto quedó en el campo.</p></article>
-  Passed E01_Vacio_dice_que_sabe_contestar_y_ofrece_sugerencias_como_tarjetas [407 ms]
+  Passed E01_Vacio_dice_que_sabe_contestar_y_ofrece_sugerencias_como_tarjetas [461 ms]
   Standard Output Messages:
    <div class="consola__vacio" data-vacio=""><p class="consola__vacio-titulo">¿Qué querés saber de los tramos y los bacheos?</p>                             <p class="consola__vacio-bajada">Contesto sobre lo que muestra el panel y te llevo a la pantalla. No cargo ni borro datos.</p>                             <div class="consola__sugerencias consola__sugerencias--tarjetas" role="group" aria-label="Sugerencias"><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="5">¿Qué tramos tiene la RN9999?</button><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="6">¿Qué es una progresiva?</button><button type="button" class="consola__pildora" data-sugerencia="" blazor:onclick="7">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</button></div></div>
-  Passed E02_Pensando_vacia_el_campo_no_deja_mandar_otra_y_avisa_la_demora [319 ms]
+  Passed E02_Pensando_vacia_el_campo_no_deja_mandar_otra_y_avisa_la_demora [328 ms]
   Standard Output Messages:
    <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="true" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__buscando" data-buscando="">Buscando…</p></article>
-  Passed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [421 ms]
+  Passed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [425 ms]
   Standard Output Messages:
    <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="true" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><button type="button" class="btn btn--secundario consola__detener" data-accion="detener" blazor:onclick="16">Detener</button>                         <p class="consola__borrador" aria-hidden="true" data-borrador=""><span class="consola__marca">Borrador, sin verificar</span>                             Una progresiva </p></article>
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><p class="consola__texto" data-texto="">Progresiva: el kilómetro de la ruta donde empieza o termina un tramo.</p><p class="consola__aviso" data-aviso="">Detuviste la redacción; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:06.6602606+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed E04_Respuesta_lleva_rotulo_de_origen_enlaces_del_catalogo_y_anuncia_solo_el_resumen [11 ms]
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es una progresiva?</p><p class="consola__texto" data-texto="">Progresiva: el kilómetro de la ruta donde empieza o termina un tramo.</p><p class="consola__aviso" data-aviso="">Detuviste la redacción; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:48.8591201+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  Passed E04_Respuesta_lleva_rotulo_de_origen_enlaces_del_catalogo_y_anuncia_solo_el_resumen [12 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.0816878+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed E05_Error_repone_lo_escrito_y_no_ofrece_destino_ni_rotulo [6 ms]
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">La ruta RN9999 tiene 2 tramos: RN99990020, pavimentado, del km 0 al 12,5; y RN99990030, no pavimentado, del km 12,5 al 20.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=RN9999" data-destino="" blazor:onclick="15">Ver los tramos de RN9999</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.2858150+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  Passed E05_Error_repone_lo_escrito_y_no_ofrece_destino_ni_rotulo [8 ms]
   Standard Output Messages:
    <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto consola__texto--error" data-texto="">No pudimos responder ahora. Tu texto quedó en el campo.</p></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__bloqueo" data-bloqueo="">Tu cuenta es de consulta: podés ver tramos y bacheos, pero no cargarlos. Si necesitás cargar, pedí el permiso a quien administra las cuentas.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7352048+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Cómo está el bache?</p><p class="consola__texto" data-texto="">¿De qué bache hablás?</p><div class="consola__sugerencias" role="group" aria-label="Opciones para aclarar"><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="19">RN99990020, km 3,2</button><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="20">RN99990020, km 8</button></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7413520+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  <header class="consola__cabecera"><h2 id="consola-titulo" class="consola__titulo" tabindex="-1" blazor:elementreference="5c253ff8-736f-484f-87d0-648655c8e1fe">Asistente del panel</h2>     <span class="consola__alcance">Consulta y te lleva: no guarda ni borra nada</span><p class="consola__motivo" data-motivo="">Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.</p><div class="consola__acciones"><button type="button" class="consola__icono" aria-label="Nueva conversación" data-accion="nueva" blazor:onclick="3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>         <button type="button" class="consola__icono" aria-label="Cerrar el asistente" data-accion="cerrar" blazor:onclick="4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></header>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__bloqueo" data-bloqueo="">Tu cuenta es de consulta: podés ver tramos y bacheos, pero no cargarlos. Si necesitás cargar, pedí el permiso a quien administra las cuentas.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9125400+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Cómo está el bache?</p><p class="consola__texto" data-texto="">¿De qué bache hablás?</p><div class="consola__sugerencias" role="group" aria-label="Opciones para aclarar"><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="19">RN99990020, km 3,2</button><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="20">RN99990020, km 8</button></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9159212+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  <header class="consola__cabecera"><h2 id="consola-titulo" class="consola__titulo" tabindex="-1" blazor:elementreference="796a1672-cd49-4835-bfaa-58cd3ce5db06">Asistente del panel</h2>     <span class="consola__alcance">Consulta y te lleva: no guarda ni borra nada</span><p class="consola__motivo" data-motivo="">Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.</p><div class="consola__acciones"><button type="button" class="consola__icono" aria-label="Nueva conversación" data-accion="nueva" blazor:onclick="3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>         <button type="button" class="consola__icono" aria-label="Cerrar el asistente" data-accion="cerrar" blazor:onclick="4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></header>
   markup: «»
   <div class="consola__no-disponible" data-no-disponible=""><p>Esta conversación ya no está disponible.</p>                         <button type="button" class="btn btn--primario" data-accion="empezar" blazor:onclick="15">Empezar una nueva</button></div>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">Mirá &lt;a href="https://ejemplo.test/robar"&gt;acá&lt;/a&gt; o en /admin.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=..%2F..%2Fadmin%3Fx%3D1" data-destino="" blazor:onclick="19">Ver los tramos de ../../admin?x=1</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7891679+00:00">18:54</time>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">Mirá &lt;a href="https://ejemplo.test/robar"&gt;acá&lt;/a&gt; o en /admin.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=..%2F..%2Fadmin%3Fx%3D1" data-destino="" blazor:onclick="19">Ver los tramos de ../../admin?x=1</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9652408+00:00">07:51</time>
         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed E05b_Error_por_corte_de_espera [604 ms]
-  Passed E06_Sin_permiso_da_la_negativa_util_y_no_arma_el_alta [37 ms]
+  Passed E05b_Error_por_corte_de_espera [608 ms]
+  Passed E06_Sin_permiso_da_la_negativa_util_y_no_arma_el_alta [3 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__bloqueo" data-bloqueo="">Tu cuenta es de consulta: podés ver tramos y bacheos, pero no cargarlos. Si necesitás cargar, pedí el permiso a quien administra las cuentas.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7352048+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed E07_Aclaracion_ofrece_rotulos_humanos_y_la_burbuja_muestra_la_eleccion [17 ms]
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__bloqueo" data-bloqueo="">Tu cuenta es de consulta: podés ver tramos y bacheos, pero no cargarlos. Si necesitás cargar, pedí el permiso a quien administra las cuentas.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9125400+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  Passed E07_Aclaracion_ofrece_rotulos_humanos_y_la_burbuja_muestra_la_eleccion [11 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Cómo está el bache?</p><p class="consola__texto" data-texto="">¿De qué bache hablás?</p><div class="consola__sugerencias" role="group" aria-label="Opciones para aclarar"><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="19">RN99990020, km 3,2</button><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="20">RN99990020, km 8</button></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7413520+00:00">18:54</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed E08_IA_apagada_dice_el_motivo_y_sigue_con_respuestas_fijas_sin_controles_muertos [16 ms]
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Cómo está el bache?</p><p class="consola__texto" data-texto="">¿De qué bache hablás?</p><div class="consola__sugerencias" role="group" aria-label="Opciones para aclarar"><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="19">RN99990020, km 3,2</button><button type="button" class="consola__pildora" data-opcion="" blazor:onclick="20">RN99990020, km 8</button></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9159212+00:00">07:51</time>         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
+  Passed E08_IA_apagada_dice_el_motivo_y_sigue_con_respuestas_fijas_sin_controles_muertos [13 ms]
   Standard Output Messages:
-   <header class="consola__cabecera"><h2 id="consola-titulo" class="consola__titulo" tabindex="-1" blazor:elementreference="5c253ff8-736f-484f-87d0-648655c8e1fe">Asistente del panel</h2>     <span class="consola__alcance">Consulta y te lleva: no guarda ni borra nada</span><p class="consola__motivo" data-motivo="">Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.</p><div class="consola__acciones"><button type="button" class="consola__icono" aria-label="Nueva conversación" data-accion="nueva" blazor:onclick="3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>         <button type="button" class="consola__icono" aria-label="Cerrar el asistente" data-accion="cerrar" blazor:onclick="4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></header>
+   <header class="consola__cabecera"><h2 id="consola-titulo" class="consola__titulo" tabindex="-1" blazor:elementreference="796a1672-cd49-4835-bfaa-58cd3ce5db06">Asistente del panel</h2>     <span class="consola__alcance">Consulta y te lleva: no guarda ni borra nada</span><p class="consola__motivo" data-motivo="">Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.</p><div class="consola__acciones"><button type="button" class="consola__icono" aria-label="Nueva conversación" data-accion="nueva" blazor:onclick="3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>         <button type="button" class="consola__icono" aria-label="Cerrar el asistente" data-accion="cerrar" blazor:onclick="4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div></header>
   Passed E09_Consola_apagada_no_deja_rastro [1 ms]
   Standard Output Messages:
    markup: «»
-  Passed E10_Conversacion_no_disponible_lo_dice_y_ofrece_empezar_una_nueva [5 ms]
+  Passed E10_Conversacion_no_disponible_lo_dice_y_ofrece_empezar_una_nueva [9 ms]
   Standard Output Messages:
    <div class="consola__no-disponible" data-no-disponible=""><p>Esta conversación ya no está disponible.</p>                         <button type="button" class="btn btn--primario" data-accion="empezar" blazor:onclick="15">Empezar una nueva</button></div>
   Passed El_campo_no_corta_lo_tecleado_y_dice_cuantos_sobran [3 ms]
-  Passed El_chip_dice_la_pantalla_y_se_puede_quitar_y_reponer [3 ms]
-  Passed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [5 ms]
+  Passed El_chip_dice_la_pantalla_y_se_puede_quitar_y_reponer [5 ms]
+  Passed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [6 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">Mirá &lt;a href="https://ejemplo.test/robar"&gt;acá&lt;/a&gt; o en /admin.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=..%2F..%2Fadmin%3Fx%3D1" data-destino="" blazor:onclick="19">Ver los tramos de ../../admin?x=1</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.7891679+00:00">18:54</time>
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué tramos tiene la RN9999?</p><p class="consola__texto" data-texto="">Mirá &lt;a href="https://ejemplo.test/robar"&gt;acá&lt;/a&gt; o en /admin.</p><div class="consola__destinos"><a class="consola__destino" href="tramos?q=..%2F..%2Fadmin%3Fx%3D1" data-destino="" blazor:onclick="19">Ver los tramos de ../../admin?x=1</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:49.9652408+00:00">07:51</time>
          <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es un bacheo?</p><p class="consola__texto" data-texto="">Bacheo: un daño del pavimento registrado sobre un tramo.</p><p class="consola__aviso" data-aviso="">La redacción no pasó la verificación; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.8371552+00:00">18:54</time>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es un bacheo?</p><p class="consola__texto" data-texto="">Bacheo: un daño del pavimento registrado sobre un tramo.</p><p class="consola__aviso" data-aviso="">La redacción no pasó la verificación; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:50.0068632+00:00">07:51</time>
         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:08.0358429+00:00">18:54</time>
+  <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:50.2033633+00:00">07:51</time>
         <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
 NUnit Adapter 5.0.0.0: Test execution complete
-  Passed La_consola_es_un_dialogo_no_modal_con_nombre_y_una_region_viva [5 ms]
-  Passed La_redaccion_que_inventa_un_numero_no_queda_y_vuelve_la_respuesta_fija [112 ms]
+  Passed La_consola_es_un_dialogo_no_modal_con_nombre_y_una_region_viva [4 ms]
+  Passed La_redaccion_que_inventa_un_numero_no_queda_y_vuelve_la_respuesta_fija [110 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es un bacheo?</p><p class="consola__texto" data-texto="">Bacheo: un daño del pavimento registrado sobre un tramo.</p><p class="consola__aviso" data-aviso="">La redacción no pasó la verificación; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-09T18:54:07.8371552+00:00">18:54</time>
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">¿Qué es un bacheo?</p><p class="consola__texto" data-texto="">Bacheo: un daño del pavimento registrado sobre un tramo.</p><p class="consola__aviso" data-aviso="">La redacción no pasó la verificación; esta es la respuesta fija.</p><footer class="consola__pie"><time datetime="2026-12-10T07:51:50.0068632+00:00">07:51</time>
          <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
-  Passed La_redaccion_valida_queda_con_el_rotulo_de_la_IA [87 ms]
+  Passed La_redaccion_valida_queda_con_el_rotulo_de_la_IA [85 ms]
   Passed Revisar_y_registrar_abre_el_alta_del_panel_con_los_datos_que_armo_el_codigo [4 ms]
   Standard Output Messages:
-   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-09T18:54:08.0358429+00:00">18:54</time>
+   <article class="consola__turno" aria-labelledby="turno-1-pregunta" aria-busy="false" data-turno="1"><p class="consola__pregunta" id="turno-1-pregunta">Cargá el tramo RN99990040, no pavimentado, del km 20 al 32</p><p class="consola__texto" data-texto="">Armé el alta del tramo RN99990040: no pavimentado, del km 20 al 32. Revisala y confirmala en el formulario: la consola no guarda nada.</p><div class="consola__destinos"><a class="btn btn--primario consola__destino" href="tramos?alta=1&amp;codigo=RN99990040&amp;superficie=NoPavimentada&amp;desde=20&amp;hasta=32" data-destino="" blazor:onclick="15">Revisar y registrar</a></div><footer class="consola__pie"><time datetime="2026-12-10T07:51:50.2033633+00:00">07:51</time>
          <span class="consola__origen" data-origen="">Respuesta fija</span></footer></article>
 Test Run Successful.
 Total tests: 18
      Passed: 18
- Total time: 2.9122 Seconds
+ Total time: 2.7299 Seconds
 [rc=0]
 
 ################ 4. Lo que cambió en el panel: diff -ru contra el de EJ-N4.20
@@ -278,14 +292,17 @@ Only in src/EJ-N12.26.Tramos.Panel: EJ-N12.26.Tramos.Panel.csproj
 Only in /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel: EJ-N4.20.Tramos.Panel.csproj
 diff -ru /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Program.cs src/EJ-N12.26.Tramos.Panel/Program.cs
 --- /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/Program.cs	2026-12-09 10:45:57.000000000 +0000
-+++ src/EJ-N12.26.Tramos.Panel/Program.cs	2026-12-09 18:44:30.000000000 +0000
-@@ -1,3 +1,5 @@
++++ src/EJ-N12.26.Tramos.Panel/Program.cs	2026-12-09 19:38:43.000000000 +0000
+@@ -1,5 +1,8 @@
 +using Consola;
 +using Tramos.Panel.Datos;
  using Tramos.Panel.Api;
  using Tramos.Panel.Components;
++using Tramos.Proveedores;
  
-@@ -12,6 +14,23 @@
+ var builder = WebApplication.CreateBuilder(args);
+ 
+@@ -12,6 +15,31 @@
      http.BaseAddress = new Uri(builder.Configuration["Api:BaseUrl"]
          ?? throw new InvalidOperationException("Falta la dirección de la API («Api:BaseUrl»).")));
  
@@ -300,6 +317,14 @@ diff -ru /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Pan
 +builder.Services.AddSingleton<IRespondedor>(new RespuestasFijas(RespuestasFijas.GuionDeDemostracion(TimeSpan.FromMinutes(2))));
 +if (redaccion == "guionada")
 +    builder.Services.AddSingleton(new Redactor(new ChatGuionado(ChatGuionado.GuionDeDemostracion, TimeSpan.FromMilliseconds(700))));
++else if (redaccion == "modelo")
++{
++    // Con modelo: el cliente de chat sale de la raíz de IA de EJ-N12.25 (IA__Proveedor, IA__Endpoint, IA__Modelo…).
++    // La consola y el Redactor no cambian: sólo conocen IChatClient.
++    var ia = builder.Configuration.GetSection(OpcionesDeProveedor.Seccion).Get<OpcionesDeProveedor>()
++        ?? throw new InvalidOperationException("Con «Consola:Redaccion=modelo», falta la sección «IA» (IA__Proveedor, IA__Endpoint, IA__Modelo).");
++    builder.Services.AddSingleton(new Redactor(RaizDeIA.CrearCliente(ia)));
++}
 +else
 +    opcionesDeLaConsola.MotivoIaApagada ??= "no hay un modelo configurado.";
 +builder.Services.AddScoped(sp => new ConversacionDeLaConsola(
@@ -354,15 +379,15 @@ $ grep -c 'z-index' src/EJ-N12.26.Consola/wwwroot/consola.css; grep -n 'z-index'
 
 ################ 6. Falla provocada 1: el texto de la respuesta como HTML crudo (MarkupString)
 11:    <p class="@(Turno.Fallo ? "consola__texto consola__texto--error" : "consola__texto")" data-texto>@((MarkupString)Turno.Texto)</p>
-  Failed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [17 ms]
+  Failed El_texto_que_trae_una_marca_se_ve_como_texto_y_solo_hay_enlaces_del_catalogo [19 ms]
   Expected: String containing "<a href="https://ejemplo.test/robar">"
   But was:  "Mirá acá o en /admin."
-Failed!  - Failed:     1, Passed:    17, Skipped:     0, Total:    18, Duration: 1 s - Consola.Tests.dll (net10.0)
+Failed!  - Failed:     1, Passed:    17, Skipped:     0, Total:    18, Duration: 2 s - Consola.Tests.dll (net10.0)
 [rc=1]
 
 ################ 7. Falla provocada 2: al detener, queda lo provisional en lugar de la respuesta fija
 165:            turno.Texto = texto.ToString();
-  Failed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [505 ms]
+  Failed E03_Redactando_muestra_el_borrador_oculto_al_lector_y_al_detener_queda_la_respuesta_fija [449 ms]
   Expected string length 69 but was 15. Strings differ at index 0.
   Expected: "Progresiva: el kilómetro de la ruta donde empieza o termina u..."
   But was:  "Una progresiva "
@@ -370,11 +395,13 @@ Failed!  - Failed:     1, Passed:    17, Skipped:     0, Total:    18, Duration:
 [rc=1]
 
 ################ 8. Estado final: build y pruebas
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53 [/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/EJ-N12.26-Consola-Panel.slnx]
+/tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/tests/EJ-N12.26.Consola.Tests/EJ-N12.26.Consola.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Validation' 10.0.13 has a known high severity vulnerability, https://github.com/advisories/GHSA-rqwp-67g9-2w53
 Passed!  - Failed:     0, Passed:    18, Skipped:     0, Total:    18, Duration: 2 s - Consola.Tests.dll (net10.0)
 [rc=0]
 
 ################ 9. dotnet publish del panel y el runtime para el navegador
-  EJ-N4.20.Componentes -> /tmp/repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/bin/Release/net10.0/Componentes.dll
+  EJ-N12.25.Proveedores -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.25-Tres-Proveedores/src/EJ-N12.25.Proveedores/bin/Release/net10.0/Tramos.Proveedores.dll
   EJ-N12.26.Tramos.Panel -> /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/src/EJ-N12.26.Tramos.Panel/bin/Release/net10.0/Tramos.Panel.dll
   EJ-N12.26.Tramos.Panel -> /trabajo/pub/panel/
 [rc=0]
@@ -383,7 +410,7 @@ Microsoft.NETCore.App 10.0.14 [/trabajo/pub/dotnet/shared/Microsoft.NETCore.App]
 
 ################ 10. La copia de trabajo y el original, iguales (salvo bin y obj)
 [rc=0]
-fin: 2026-12-09T18:54:27Z
+fin: 2026-12-10T07:52:18Z
 ```
 
 ### B. En el navegador: `capturas/navegador.sh` y `capturas/navegador.mjs` (corrida final)

@@ -18,7 +18,7 @@ x-sin-privilegios: &sin-privilegios
 
 services:
   db:
-    image: postgis/postgis:18-3.7          # etiqueta fija, nunca latest
+    image: postgis/postgis:18-3.7@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269   # etiqueta y digest fijos, nunca latest
     environment:
       POSTGRES_DB: tramos
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
@@ -137,7 +137,7 @@ services:
     # Chromium con Playwright: ingresa al panel, abre /mapa y cuenta lo que dibuja. Todo pedido a otro servidor que
     # el panel se corta antes de salir y se cuenta.
     profiles: [captura]
-    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    image: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
     <<: *sin-privilegios
     environment:
       <<: *entorno-sin-privilegios

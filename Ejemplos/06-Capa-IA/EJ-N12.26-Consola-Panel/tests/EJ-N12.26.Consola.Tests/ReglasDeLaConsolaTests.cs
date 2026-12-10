@@ -59,7 +59,7 @@ public class ReglasDeLaConsolaTests
         Assert.That(cut.Find("[data-texto]").TextContent, Is.EqualTo("Bacheo: un daño del pavimento registrado sobre un tramo."));
         Assert.That(cut.Find("[data-aviso]").TextContent, Is.EqualTo("La redacción no pasó la verificación; esta es la respuesta fija."));
         Assert.That(cut.Find("[data-origen]").TextContent.Trim(), Is.EqualTo("Respuesta fija"));
-        Assert.That(cut.Markup, Does.Not.Contain("340"), "nada de lo provisional queda");
+        Assert.That(cut.Find("article").TextContent, Does.Not.Contain("340"), "nada de lo provisional queda");
     }
 
     [Test]

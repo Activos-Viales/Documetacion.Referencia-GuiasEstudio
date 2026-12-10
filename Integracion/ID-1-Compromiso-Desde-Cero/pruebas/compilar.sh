@@ -10,6 +10,9 @@
 # desde I4, también los de EJ-N3.15 (el ingreso, los niveles y el autor) y EJ-N4.12 (el panel con sesión); desde I5,
 # el catálogo v1 de EJ-N2.I.
 set -euo pipefail
+# Cada «dotnet test» que se filtra con grep guarda su falla en «fallas» (con pipefail, la tubería da el código de
+# dotnet test; el grep sin coincidencias no cuenta): el guion sigue mostrando lo mismo y sale con 1 si alguna falló.
+fallas=0
 ID1=Integracion/ID-1-Compromiso-Desde-Cero
 A=Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos
 B=Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo
@@ -33,6 +36,7 @@ dotnet test ID-1-Compromiso-Desde-Cero.slnx --no-build -nologo --filter "Categor
 echo "\$ dotnet test ID-1-Compromiso-Desde-Cero.slnx --no-build --filter \"(FullyQualifiedName~MigracionesDeI5|FullyQualifiedName~ModeloDeI5|FullyQualifiedName~AutorDeLaSesion|FullyQualifiedName~SeguroPorDefecto|FullyQualifiedName~DocumentoDeLaSesion)&Category!=Base\" --logger \"console;verbosity=normal\""
 dotnet test ID-1-Compromiso-Desde-Cero.slnx --no-build -nologo \
   --filter "(FullyQualifiedName~MigracionesDeI5|FullyQualifiedName~ModeloDeI5|FullyQualifiedName~AutorDeLaSesion|FullyQualifiedName~SeguroPorDefecto|FullyQualifiedName~DocumentoDeLaSesion)&Category!=Base" \
-  --logger "console;verbosity=normal" | grep -E '^\s+(Passed|Failed|Skipped) |Total|Passed!|Failed!' || true
+  --logger "console;verbosity=normal" | { grep -E '^\s+(Passed|Failed|Skipped) |Total|Passed!|Failed!' || true; } || fallas=1
 # El panel sigue referenciando sólo Contracts y la biblioteca de componentes: no ve Application ni Domain.
 echo "\$ dotnet list src/ID-1.Tramos.Panel reference"; dotnet list src/ID-1.Tramos.Panel reference
+exit "$fallas"

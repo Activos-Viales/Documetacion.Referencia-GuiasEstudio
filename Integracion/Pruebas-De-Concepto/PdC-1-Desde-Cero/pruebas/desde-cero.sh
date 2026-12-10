@@ -64,13 +64,19 @@ echo "\$ bash pruebas/probar.sh $API_PUERTO $PANEL_PUERTO <variables>"
 COMPOSE_PROJECT_NAME=$P bash pruebas/probar.sh "$API_PUERTO" "$PANEL_PUERTO" "$VARIABLES" > /tmp/pdc1-probar.log 2>&1; rc=$?
 grep -E '^=== |^  (bien|MAL): ' /tmp/pdc1-probar.log | grep -E '^=== |MAL' ; tail -n 1 /tmp/pdc1-probar.log; echo "rc=$rc"
 
-paso "6. HC-9, tercera cláusula: las pruebas de integración contra el PostGIS del sistema"
+paso "6. HC-9, tercera cláusula: las pruebas de integración contra el PostGIS del sistema, sobre una base nueva"
+# probar.sh escribió en la base (cambia un tramo y un bacheo), y la prueba DesdeCero compara la base con la semilla:
+# cada una va sobre su base, recién levantada (SALIDA-I5.md de ID-1, sección 2).
+echo "\$ docker compose ... down -v      (probar.sh escribió en esta base)"; docker compose "${C[@]}" down -v 2>&1 | grep -E 'Volume .* Removed'
+echo "\$ docker compose ... up -d --wait"; docker compose "${C[@]}" up -d --wait > /dev/null 2>&1; rc=$?; echo "rc=$rc"
+[ $rc = 0 ] || alto "no levantó sobre la base nueva"
+docker volume inspect -f '{{.Name}} creado {{.CreatedAt}}' ${P}_datos ${P}_claves
 echo "\$ docker compose ... -f pruebas/integracion.yaml run --rm integracion"
 UID_GID="$(id -u):$(id -g)" docker compose "${C[@]}" -f pruebas/integracion.yaml ${INTEGRACION_EXTRA:-} run --rm integracion 2>&1 \
   | grep -vE '^\s*$|^ Container |^ Network |^ Volume ' ; echo "rc=${PIPESTATUS[0]}"
 
 paso "7. la falla provocada: la misma prueba de HC-9 sobre el volumen ya cargado"
-echo "\$ docker compose ... down        (sin -v: el volumen queda, con lo que escribieron los pasos 5 y 6)"
+echo "\$ docker compose ... down        (sin -v: el volumen queda, con lo que escribió el paso 6)"
 docker compose "${C[@]}" down 2>&1 | grep -c Removed
 echo "\$ docker compose ... up -d --wait"; docker compose "${C[@]}" up -d --wait > /dev/null 2>&1; echo "rc=$?"
 docker volume inspect -f '{{.Name}} creado {{.CreatedAt}}' ${P}_datos

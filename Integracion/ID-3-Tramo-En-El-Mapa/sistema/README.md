@@ -1,6 +1,6 @@
 # ID-3 · El tramo en el mapa, sobre el sistema del caso
 
-**Estado:** construido y corrido desde cero el 2026-12-10, sobre el código de ID-1 en la etiqueta `id1-i5`, la del cierre del compromiso: `pruebas/probar.sh` termina con `rc final: 0` (`SALIDA.md`). La prueba de concepto PdC-5 corrió sobre este sistema el mismo día (su `SALIDA.md`). Fuera de esta carpeta, A CONSTRUIR: la etapa I7 (el tramo incompleto y el KMZ en QGIS) y la señal horizontal.
+**Estado:** construido y corrido desde cero el 2026-12-10 dos veces, las dos con `pruebas/probar.sh` en `rc final: 0` (`SALIDA.md`): primero sobre el código de ID-1 en la etiqueta `id1-i5`, la del cierre del compromiso, y después sobre la punta de la rama, con las imágenes construidas sin caché (su sección 5). La prueba de concepto PdC-5 corrió sobre este sistema el mismo día (su `SALIDA.md`). Fuera de esta carpeta, A CONSTRUIR: la etapa I7 (el tramo incompleto y el KMZ en QGIS) y la señal horizontal.
 
 ## Índice
 
@@ -39,6 +39,7 @@ Es la etapa I6 del caso, el Bloque 1: geometría, mapa y QGIS con autor (marco, 
 **Antes de empezar:**
 - **Docker con Compose.** Todo corre en contenedores, también la construcción de los bundles del mapa: la imagen del panel corre `npm ci` en su primera etapa. Las imágenes, con su versión y su digest, están en la tabla «Entorno» de `SALIDA.md`.
 - **Los puertos 8090 y 8091 de `127.0.0.1`, libres:** son los de la API y el panel. ID-1 usa 8080 y 8081, así que pueden estar levantados a la vez. Se cambian con `ID3_PUERTO_API` e `ID3_PUERTO_PANEL`.
+- **EJ-N9.I (`../`) usa por defecto los mismos puertos, 8090 y 8091** (su API y su mapa), y el mismo nombre de proyecto, `guias-id3`. Para tener los dos arriba a la vez, en el archivo de variables de ID-3 poné otros puertos y otro nombre de proyecto, por ejemplo `ID3_PUERTO_API=8094`, `ID3_PUERTO_PANEL=8095` y `COMPOSE_PROJECT_NAME=guias-id3-sistema`: Compose toma el nombre del archivo de variables antes que el de `compose.yaml`, y `probar.sh` también. PdC-5 hace lo mismo con `-p guias-pdc5` y los puertos 8092 y 8093.
 - **El archivo de variables, fuera del repositorio.** Copiá `.env.example`, por ejemplo a `../../../../id3.env` (al lado de la carpeta del clon), y completá las claves: las cinco cuentas de la base y la de las cuentas de prueba. Ahí van también tu usuario (`ID3_USUARIO`, en Linux `$(id -u):$(id -g)`) y la carpeta donde se baja `playwright-core` para el navegador (`ID3_MODULOS_NAVEGADOR`), también fuera del repositorio.
 
 **Las órdenes** (las de `SALIDA.md`), desde esta carpeta:
@@ -79,7 +80,7 @@ Nada se copió: cada pieza se usa por su ruta, montada en el contenedor o compil
 
 | Pieza | Qué aporta | Dónde | Cómo entra | La enseña |
 | --- | --- | --- | --- | --- |
-| ID-1, en `id1-i5` | La base del caso (cuentas, esquema, fecha y autor, siembra), la API con los niveles y el panel con sesión | [`ID-1-Compromiso-Desde-Cero/`](../../ID-1-Compromiso-Desde-Cero/) | Sus guiones de la base, montados; sus proyectos, compilados por su ruta | Las etapas I1 a I5 de su README |
+| ID-1 (I5) | La base del caso (cuentas, esquema, fecha y autor, siembra), la API con los niveles y el panel con sesión | [`ID-1-Compromiso-Desde-Cero/`](../../ID-1-Compromiso-Desde-Cero/) | Sus guiones de la base, montados; sus proyectos, compilados por su ruta | Las etapas I1 a I5 de su README |
 | EJ-N2.10 | La línea del tramo: una geometría en EPSG:4326, que puede faltar | [`EJ-N2.10-Geometria-Tramo/`](../../../Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/) | La columna la suma el guion de EJ-N9.4, igual que la migración del ejemplo | U-N2.2 (T-N2.2.3) |
 | EJ-N2.11 | La baja lógica con autor: lo dado de baja sale de las consultas y queda en la base | [`EJ-N2.11-Fecha-Autor-Baja/`](../../../Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/) | Se lee: ID-3 hace lo mismo de otra forma (ver la sección siguiente) | U-N2.5 (T-N2.5.2) |
 | EJ-N4.20 | El ABM de tramos del panel, con el diálogo de confirmación, y el conjunto de ejemplo | [`EJ-N4.20-ABM-Tramos/`](../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/) | Dentro de ID-1, compilado por su ruta | U-N4.3; el diálogo, U-N4.4 (T-N4.4.2) |
@@ -131,7 +132,7 @@ ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14 <!-- 
 | HC-12 | Con el fondo, la atribución queda a la vista | No se corrió aquí | EJ-N9.I, su `SALIDA.md` |
 | HC-12 | El autor no va en la capa publicada | Cumple | Paso 5: las propiedades de la capa |
 | HC-13 | La persona de consulta no da de baja | Cumple | Paso 6: 403 |
-| HC-13 | La capa se lee con la cuenta de consulta de la base, que no escribe | En parte | La lectura, en los pasos 4 y 5. Que esa cuenta no escribe no se probó sobre esta base, que `db/80-id3.sh` cambia: EJ-N9.5 lo prueba sobre la suya |
+| HC-13 | La capa se lee con la cuenta de consulta de la base, que no escribe | Cumple | La lectura, en los pasos 4 y 5. Que no escribe, sobre este sistema: PdC-5 intenta con esa cuenta un `UPDATE` de `Tramos` y la base responde `permission denied` (su sección 5), y las pruebas de EJ-N5.13 contra la misma base pasan 19 de 19 |
 | HC-14 | Lo dado de baja sale de las consultas, de la capa y del mapa | Cumple | Paso 6: 404, 0 y 0 |
 | HC-14 | Sigue en la base, con su línea, el autor y la fecha de la baja | Cumple | Paso 6, la consulta SQL |
 | HC-14 | Tras restaurar un respaldo, sigue dado de baja | Cumple | Paso 7 |
@@ -145,7 +146,7 @@ ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14 <!-- 
 | Mapa | Cumple (paso 5) |
 | Respaldo | Cumple (paso 7) |
 | Edición desde QGIS con fecha y autor | Cumple (pasos 3 y 4) |
-| Cuenta de consulta con su prueba de acceso | En parte: la persona de consulta recibe 403 al dar de baja (paso 6); la cuenta de consulta de la base, ver HC-13 |
+| Cuenta de consulta con su prueba de acceso | Cumple: la persona de consulta recibe 403 al dar de baja (paso 6); la cuenta de consulta de la base no escribe (HC-13, con PdC-5) |
 
 ## Lo que ID-3 no muestra
 

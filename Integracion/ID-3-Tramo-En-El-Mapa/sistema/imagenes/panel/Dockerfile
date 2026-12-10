@@ -14,7 +14,7 @@ RUN cd ${COSTURA} && npm ci --no-audit --no-fund && npm run build
 RUN cd ${CAPA} && npm ci --no-audit --no-fund && npm run build
 
 # Etapa 2, «build»: el SDK con etiqueta fija. Los dist/ llegan de la etapa anterior, en su lugar del repositorio.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e AS build
 ARG ID3=Integracion/ID-3-Tramo-En-El-Mapa/sistema
 WORKDIR /src
 COPY . .
@@ -24,7 +24,7 @@ RUN dotnet restore ${ID3}/src/ID-3.Tramos.Panel/ID-3.Tramos.Panel.csproj
 RUN dotnet publish ${ID3}/src/ID-3.Tramos.Panel/ID-3.Tramos.Panel.csproj -c Release -o /app --no-restore
 
 # Etapa 3, la imagen final: el runtime de ASP.NET Core y lo publicado (con wwwroot y los dos bundles).
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.14
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.14@sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c
 WORKDIR /app
 COPY --from=build /app .
 RUN mkdir /claves && chown $APP_UID /claves

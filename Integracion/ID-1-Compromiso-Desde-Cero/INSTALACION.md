@@ -157,7 +157,7 @@ Escribe en la base: se corre sobre un sistema recién levantado, y para repetirl
 
 ## 8. Desde I5: desde cero, en un equipo que nunca lo tuvo
 
-Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. Corrieron sobre I5 el 2026-12-10, desde un clon limpio (`SALIDA-I5.md` y PdC-1): la base nace con sus migraciones y su conjunto de ejemplo, y `probar.sh` da 96 bien y 0 mal. Si el equipo está cargado, los guiones de inicio de la base pueden tardar más que la espera de `up -d --wait`, que entonces dice que la base quedó `unhealthy`: la base termina sola, y un segundo `up -d --wait` levanta la API y el panel.
+Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. Corrieron sobre I5 el 2026-12-10, desde un clon limpio (`SALIDA-I5.md`, sección 6, y PdC-1): la base nace con sus migraciones y su conjunto de ejemplo, `probar.sh` da 96 bien y 0 mal, y la aceptación, sobre otra base nueva, corre todas sus pruebas en verde. Si el equipo está cargado, los guiones de inicio de la base pueden tardar más que la espera de `up -d --wait`, que entonces dice que la base quedó `unhealthy`: la base termina sola, y un segundo `up -d --wait` levanta la API y el panel.
 
 ```bash
 git clone <dirección-del-repositorio> guias
@@ -168,7 +168,15 @@ docker volume ls --filter name=guias-id1                     # antes: ningún vo
 docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache
 docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
 bash pruebas/probar.sh 8080 8081 ../../../viales.env
+# la aceptación, sobre otra base nueva: probar.sh escribió en ésta
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml down -v
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml \
+  -f pruebas/integracion.yaml run --rm -v "$PWD/../../../informe":/salida integracion \
+  bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/aceptacion.sh
 ```
+
+`probar.sh` y la aceptación escriben en la base, y cada una va sobre la suya, recién levantada: de ahí el `down -v` entre las dos, que acá no borra nada que importe, porque la base acaba de nacer. La aceptación sale con 1 mientras queden criterios sin caso o con casos parciales en la matriz (hoy, HC-7.3, HC-8.3, HC-9.1 y RNF-M.1), aunque todas sus pruebas pasen: el informe, en `../../../informe`, dice cuáles. Las pruebas de integración solas (`run --rm integracion`) salen con 1 si alguna falla.
 
 Qué cambia en I5: la base nace con el catálogo v1 (tipos de activo, superficie y estado del bacheo), que llega con las migraciones, y la API publica la consulta de zonas y rutas. Nada de eso pide un paso a mano.
 

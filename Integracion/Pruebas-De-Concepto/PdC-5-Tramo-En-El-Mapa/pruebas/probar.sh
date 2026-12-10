@@ -119,6 +119,16 @@ comprueba "en la base, el dibujo firmado por el técnico" "$(campo 4) $(campo 6)
 api consulta "$API/api/capa"
 comprueba "la capa trae el tramo con el id que dio la base en el alta" "$(grep -c "\"id\": *\"$ID\"" "$T/r.txt")" "1"
 momento M2-dibujo "$CODIGO" captura
+echo; echo "#### M2-dibujo · la línea de la capa publicada, contra la de la base"
+# Una capa con el código bueno y una línea vieja o escrita a mano pasaría la comparación de códigos: se comparan también
+# las coordenadas del GeoJSON que publicó la API (la respuesta de GET /api/capa de recién) con las que da la base.
+EN_LA_CAPA=$(sed '/^HTTP [0-9]*$/d' "$T/r.txt" | jq -c --arg c "$CODIGO" \
+  '[.features[] | select(.properties.codigo == $c) | .geometry.coordinates] | first // "-"' 2>&1)
+como tramos_consulta "SELECT ST_AsGeoJSON(\"Geometria\") AS \"Geometria\" FROM \"Tramos\" WHERE \"Codigo\" = '$CODIGO'" | tee "$T/g.txt"
+EN_LA_BASE=$(sed -n 2p "$T/g.txt" | jq -c '.coordinates' 2>/dev/null)
+echo "las coordenadas, en la capa: $EN_LA_CAPA"
+echo "las coordenadas, en la base: ${EN_LA_BASE:-(sin línea)}"
+comprueba "M2-dibujo · la línea de la capa publicada es la de la base (ST_AsGeoJSON)" "$EN_LA_CAPA" "${EN_LA_BASE:-(sin línea en la base)}"
 
 echo; echo "### 4 · la baja lógica: la cuenta de consulta no puede; la persona de carga sí"
 api consulta -X DELETE "$API/api/tramos/$ID"; comprueba "la cuenta de consulta da de baja" "$(codigo_http)" "403"
@@ -134,6 +144,12 @@ comprueba "la fila sigue: baja, autor de la baja y el dibujo" "$(campo 2) $(camp
 echo "fecha de la modificación: tras el dibujo $F1 · tras la baja $F2"
 como tramos_consulta "SELECT '$F2'::timestamptz > '$F1'::timestamptz AS \"la baja es posterior al dibujo\"" | tee "$T/r.txt"
 comprueba "la fecha de la baja es posterior a la del dibujo" "$(sed -n 2p "$T/r.txt")" "t"
+echo "la cuenta de consulta lee la tabla entera, pero no escribe: intenta deshacer la baja"
+como tramos_consulta "UPDATE \"Tramos\" SET \"DadoDeBaja\" = false WHERE \"Codigo\" = '$CODIGO'" | tee "$T/r.txt"
+comprueba "la cuenta de consulta no deshace la baja en la base (UPDATE)" \
+  "$(grep -o 'permission denied for table Tramos' "$T/r.txt")" "permission denied for table Tramos"
+fila
+comprueba "después del intento, la fila sigue dada de baja" "$(campo 2)" "t"
 
 echo; echo "### 6 · las pruebas de base de EJ-N5.13, contra la base de $PROYECTO"
 echo "\$ docker compose run --rm pruebas-bloques    # dotnet test EJ-N5.13-Casos-Bloques.slnx --filter TestCategory=Base"
@@ -141,13 +157,10 @@ dc run --rm -T pruebas-bloques > "$T/bloques.txt" 2>&1; r=$?
 echo "(sin los renglones de la pila de llamadas: «at …»)"
 grep -v -E '^ *Container |^$|^ +at |^ *Stack ?Trace:' "$T/bloques.txt"
 echo "rc de dotnet test: $r"
-# Las seis pruebas de LaCuentaDeConsultaTests dan de alta RN99980110 en su preparación, y ese código ya está en el
-# conjunto de ejemplo del sistema (el de EJ-N4.20, que siembra ID-1): la preparación falla antes de mirar la base.
-# Se muestran y se cuentan aparte; las otras trece tienen que pasar.
+# Las 19 tienen que pasar: una sola en rojo deja el recuento con un ✗ y el rc final en 1.
 pasan=$(grep -cE '^  Passed ' "$T/bloques.txt"); fallan=$(grep -cE '^  Failed ' "$T/bloques.txt")
-por_el_codigo=$(grep -cE 'OneTimeSetUp: .*Ya existe un tramo con el código RN99980110' "$T/bloques.txt")
-comprueba "EJ-N5.13: las pruebas que pasan" "$pasan" "13"
-comprueba "EJ-N5.13: las que fallan, todas en la preparación por RN99980110 (LaCuentaDeConsultaTests)" "$fallan $por_el_codigo" "6 6"
+comprueba "EJ-N5.13: rc de dotnet test" "$r" "0"
+comprueba "EJ-N5.13: las que pasan y las que fallan" "$pasan $fallan" "19 0"
 
 echo; echo "### 7 · el recuento"
 echo "el sistema: $BIEN ✓ y $MAL ✗"

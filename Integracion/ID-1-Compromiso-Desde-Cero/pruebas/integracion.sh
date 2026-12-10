@@ -7,6 +7,9 @@
 #   docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
 # Copia a /tmp lo que usa, sin bin/ ni obj/, y compila ahí: el repositorio no se toca.
 set -euo pipefail
+# Cada «dotnet test» que se filtra con grep guarda su falla en «fallas» (con pipefail, la tubería da el código de
+# dotnet test; el grep sin coincidencias no cuenta): el guion sigue mostrando lo mismo y sale con 1 si alguna falló.
+fallas=0
 ID1=Integracion/ID-1-Compromiso-Desde-Cero
 A=Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos
 B=Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo
@@ -26,21 +29,22 @@ dotnet test ID-1-Compromiso-Desde-Cero.slnx -nologo --filter Category=Base
 echo "\$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build --filter \"Category=Base&(FullyQualifiedName~AltaDeBacheo|FullyQualifiedName~ModificacionDelBacheo)\" --logger \"console;verbosity=normal\""
 dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build -nologo \
   --filter "Category=Base&(FullyQualifiedName~AltaDeBacheo|FullyQualifiedName~ModificacionDelBacheo)" \
-  --logger "console;verbosity=normal" | grep -E '^\s+(Passed|Failed|Skipped) |Passed!|Failed!' || true
+  --logger "console;verbosity=normal" | { grep -E '^\s+(Passed|Failed|Skipped) |Passed!|Failed!' || true; } || fallas=1
 # Desde I4, la porción C con su nombre: el ingreso, la matriz nivel × operación y el autor de la sesión (EJ-N3.15 y
 # propias), contra la base de pruebas, con la cuenta de administración.
 echo "\$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build --filter \"Category=Base&(FullyQualifiedName~Ingreso|FullyQualifiedName~Matriz|FullyQualifiedName~Autor|FullyQualifiedName~PrimerAdministrador|FullyQualifiedName~ZonasYRutas)\" --logger \"console;verbosity=normal\""
 dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build -nologo \
   --filter "Category=Base&(FullyQualifiedName~Ingreso|FullyQualifiedName~Matriz|FullyQualifiedName~Autor|FullyQualifiedName~PrimerAdministrador|FullyQualifiedName~ZonasYRutas)" \
-  --logger "console;verbosity=normal" | grep -E '^\s+(Passed|Failed|Skipped) |Passed!|Failed!' || true
+  --logger "console;verbosity=normal" | { grep -E '^\s+(Passed|Failed|Skipped) |Passed!|Failed!' || true; } || fallas=1
 # Y las escrituras con la cuenta de la aplicación (EJ-N5.8), contra la base del sistema. Escriben y no pueden borrar:
 # se corren una vez por base nueva (después, «down -v»).
 echo "\$ dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build --filter Category=CuentaDeLaApp --logger \"console;verbosity=normal\""
 dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build -nologo --filter Category=CuentaDeLaApp \
-  --logger "console;verbosity=normal" | grep -vE '^\s*$|^(Test run for|VSTest|Starting test|A total of)' || true
+  --logger "console;verbosity=normal" | { grep -vE '^\s*$|^(Test run for|VSTest|Starting test|A total of)' || true; } || fallas=1
 # Desde I5 (HC-9), el sistema recién levantado: la base con todas sus migraciones y su semilla, PostGIS de verdad y el
 # recorrido por la API (las rutas de la zona 1, el alta, la modificación y la consulta de un tramo) con la cuenta
 # «carga». No escriben en la base, salvo el recorrido, que da de alta RN99989000: también una vez por base nueva.
 echo "\$ dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build --filter Category=DesdeCero --logger \"console;verbosity=normal\""
 dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build -nologo --filter Category=DesdeCero \
-  --logger "console;verbosity=normal" | grep -vE '^\s*$|^(Test run for|VSTest|Starting test|A total of)' || true
+  --logger "console;verbosity=normal" | { grep -vE '^\s*$|^(Test run for|VSTest|Starting test|A total of)' || true; } || fallas=1
+exit "$fallas"

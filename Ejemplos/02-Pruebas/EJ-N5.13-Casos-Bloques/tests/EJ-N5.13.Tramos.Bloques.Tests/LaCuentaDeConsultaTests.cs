@@ -11,7 +11,7 @@ namespace Tramos.Bloques.Tests;
 [NonParallelizable]
 public class LaCuentaDeConsultaTests
 {
-    private const string Baja = "RN99980110";
+    private const string Baja = "RN99980510";
     private static readonly Guid SinCodigo = Guid.Parse("3f1c2a10-0000-4000-8000-000000000120");
     private string _consulta = "";
 
@@ -35,7 +35,7 @@ public class LaCuentaDeConsultaTests
     }
 
     [TestCase("""INSERT INTO "Tramos" ("Id", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm") VALUES (gen_random_uuid(), 1, 0, 1)""", TestName = "No_da_de_alta_un_tramo")]
-    [TestCase("""UPDATE "Tramos" SET "DadoDeBaja" = false WHERE "Codigo" = 'RN99980110'""", TestName = "No_deshace_una_baja")]
+    [TestCase("""UPDATE "Tramos" SET "DadoDeBaja" = false WHERE "Codigo" = 'RN99980510'""", TestName = "No_deshace_una_baja")]
     [TestCase("""DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990020'""", TestName = "No_borra_un_tramo")]
     [TestCase("""UPDATE "Bacheos" SET "Estado" = 1""", TestName = "No_cambia_un_bacheo")]
     public async Task No_escribe_la_base_rechaza_con_42501(string orden)

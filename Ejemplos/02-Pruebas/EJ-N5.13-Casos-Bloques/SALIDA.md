@@ -9,6 +9,7 @@ Los casos de los Bloques 1 y 2 contra PostGIS real, con la cuenta de cada vía: 
 - **Paquetes:** los del `Directory.Packages.props` de la raíz (NUnit 4.3.2, NUnit3TestAdapter 5.0.0, Microsoft.NET.Test.Sdk 17.14.0; Npgsql llega con el proveedor de EF Core de EJ-N3.15). Ninguno nuevo.
 - **La base** es la de EJ-N9.5, armada con los archivos de EJ-N5.8, EJ-N9.4, EJ-N2.12 y EJ-N9.5 por su ruta: el registro muestra los pasos 20 a 70.
 - **Las órdenes** se escriben como las corre el lector, desde esta carpeta, con las claves en `../../../../pruebas-bloques.env`. En la computadora donde corrió, cada orden de Compose llevó además `-p guias-g2b-bloques` (por eso los contenedores, la red y el volumen se llaman `guias-g2b-bloques-…`) y un segundo archivo, fuera del repositorio, con límites de CPU y memoria, una caché de NuGet y más margen para el arranque de la base (`PGCTLTIMEOUT=600` y `start_period` de 600 s). Con la computadora cargada, dos arranques anteriores no llegaron a `Healthy`: en uno, el apagado del servidor temporal del inicio pasó de 60 s (`pg_ctl: server does not shut down`); en el otro, la base no terminó en la ventana de 230 s del healthcheck. En las dos corridas de esta salida llegó en 11 y 12 s. Dos órdenes no van así. El registro de la base del paso 1 se leyó con `docker logs guias-g2b-bloques-db-1`, el nombre del contenedor en esa computadora; el lector lo lee con `docker compose --env-file ../../../../pruebas-bloques.env logs db 2>&1 | grep -E '…'`, y Compose antepone `db-1  | ` a cada línea (así sale en la salida de EJ-N5.8, paso 7b). Y la consulta del paso 7 quedó registrada recortada en esta corrida; la orden entera, la del paso 7 de abajo, se corrió el 2026-12-10 de 01:11 a 01:17, con los pasos 5 a 8 sobre una base nueva: 19 de 19 en verde y la misma tabla, fila por fila.
+- **El 2026-12-10** se cambió el código de la baja de `LaCuentaDeConsultaTests` (de `RN99980110` a `RN99980510`) y se repitió la corrida en verde: 19 de 19. Está al final, en su propia sección.
 - **Las claves:** inventadas para la corrida, en un archivo fuera del repositorio; no aparecen en la salida.
 - **Las líneas `$`** muestran cada orden; `[rc=…]` es su código de salida; las líneas con fecha y hora marcan cuándo terminó cada paso.
 
@@ -858,4 +859,243 @@ $ docker compose --env-file ../../../../pruebas-bloques.env down -v
  Network guias-g2b-bloques_default Removed 
 [rc=0]
 2026-12-09T15:07:09-03:00
+```
+
+### Corrida en verde del 2026-12-10: la baja con el código `RN99980510` (pasos 5 a 8)
+
+La prueba de la cuenta de consulta daba de alta la baja con `RN99980110`, y ese código está en el conjunto de ejemplo con que ID-1 siembra el sistema (el de EJ-N4.20 siembra de `RN99980010` a `RN99980210`). Contra esa base, la preparación de `LaCuentaDeConsultaTests` fallaba con «Ya existe un tramo con el código RN99980110» y sus seis pruebas no corrían. Ahora usa `RN99980510`, que no está en ningún conjunto de ejemplo del repositorio. Las dos corridas de arriba son con el código anterior. Ésta repite los pasos 5 a 8 sobre una base nueva, el 2026-12-10 de 04:56 a 05:00 (hora de Argentina), con las mismas imágenes, el nombre de proyecto `guias-g2-bloques` y sin el segundo archivo de límites. La base tardó en llegar a `Healthy` (3 min 19 s) porque la computadora estaba compilando otra cosa. Resultado: **19 de 19 en verde**, `rc=0`, y la misma tabla del paso 7 con `RN99980510` en lugar de `RN99980110`.
+
+```text
+2026-12-10T04:56:12-03:00
+$ docker compose --env-file ../../../../pruebas-bloques.env up -d --wait db
+ Network guias-g2-bloques_default Creating 
+ Volume guias-g2-bloques_datos Creating 
+ Volume guias-g2-bloques_datos Created 
+ Network guias-g2-bloques_default Created 
+ Container guias-g2-bloques-db-1 Creating 
+ Container guias-g2-bloques-db-1 Created 
+ Container guias-g2-bloques-db-1 Starting 
+ Container guias-g2-bloques-db-1 Started 
+ Container guias-g2-bloques-db-1 Waiting 
+ Container guias-g2-bloques-db-1 Healthy 
+[rc=0]
+2026-12-10T04:59:31-03:00
+$ docker compose --env-file ../../../../pruebas-bloques.env logs db 2>&1 | grep -E 'initdb.d|ERROR|FATAL|ready to accept|shut down'
+db-1  | 2026-12-10 07:58:19.947 UTC [473] LOG:  database system was shut down at 2026-12-10 07:57:06 UTC
+db-1  | 2026-12-10 07:58:19.965 UTC [467] LOG:  database system is ready to accept connections
+db-1  | /usr/local/bin/docker-entrypoint.sh: sourcing /docker-entrypoint-initdb.d/10_postgis.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/20-cuentas.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/30-esquema.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/40-cuentas-qgis.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/50-datos.sql
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/60-tramos.sql
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/70-capa-y-reglas.sh
+db-1  | waiting for server to shut down....2026-12-10 07:58:31.647 UTC [467] LOG:  received fast shutdown request
+db-1  | 2026-12-10 07:59:30.431 UTC [467] LOG:  database system is shut down
+db-1  | 2026-12-10 07:59:30.587 UTC [910] LOG:  database system was shut down at 2026-12-10 07:59:30 UTC
+db-1  | 2026-12-10 07:59:30.592 UTC [1] LOG:  database system is ready to accept connections
+$ docker compose --env-file ../../../../pruebas-bloques.env exec -T db psql -U postgres -d tramos -Atc "select current_setting('server_version'), postgis_lib_version()"
+18.7 (Debian 18.7-1.pgdg13+5)|3.7.0
+[rc=0]
+2026-12-10T04:59:31-03:00
+$ docker compose --env-file ../../../../pruebas-bloques.env run --rm pruebas
+ Container guias-g2-bloques-db-1 Running 
+ Container guias-g2-bloques-db-1 Waiting 
+ Container guias-g2-bloques-db-1 Healthy 
+ Container guias-g2-bloques-pruebas-run-1acdeadf5492 Creating 
+ Container guias-g2-bloques-pruebas-run-1acdeadf5492 Created 
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Domain/EJ-N3.15.Tramos.Domain.csproj (in 53 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/EJ-N3.15.Tramos.Application.csproj (in 57 ms).
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/EJ-N5.13-Casos-Bloques.slnx]
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/EJ-N5.13-Casos-Bloques.slnx]
+/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/tests/EJ-N5.13.Tramos.Bloques.Tests/EJ-N5.13.Tramos.Bloques.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/EJ-N5.13-Casos-Bloques.slnx]
+/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/tests/EJ-N5.13.Tramos.Bloques.Tests/EJ-N5.13.Tramos.Bloques.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/EJ-N5.13-Casos-Bloques.slnx]
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj (in 6.93 sec).
+  Restored /repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/tests/EJ-N5.13.Tramos.Bloques.Tests/EJ-N5.13.Tramos.Bloques.Tests.csproj (in 7.15 sec).
+/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/tests/EJ-N5.13.Tramos.Bloques.Tests/EJ-N5.13.Tramos.Bloques.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques/tests/EJ-N5.13.Tramos.Bloques.Tests/EJ-N5.13.Tramos.Bloques.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+/repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+  EJ-N3.15.Tramos.Domain -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Domain/debug/Tramos.Domain.dll
+  EJ-N3.15.Tramos.Application -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Application/debug/Tramos.Application.dll
+  EJ-N3.15.Tramos.Infrastructure -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Infrastructure/debug/Tramos.Infrastructure.dll
+  EJ-N5.13.Tramos.Bloques.Tests -> /tmp/artefactos/bin/EJ-N5.13.Tramos.Bloques.Tests/debug/Tramos.Bloques.Tests.dll
+Test run for /tmp/artefactos/bin/EJ-N5.13.Tramos.Bloques.Tests/debug/Tramos.Bloques.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/tmp/artefactos/bin/EJ-N5.13.Tramos.Bloques.Tests/debug/Tramos.Bloques.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running all tests in /tmp/artefactos/bin/EJ-N5.13.Tramos.Bloques.Tests/debug/Tramos.Bloques.Tests.dll
+   NUnit3TestExecutor discovered 19 of 19 NUnit test cases using Current Discovery mode, Non-Explicit run
+INSERT INTO "Tramos" ("Id", "Codigo", "RutaCodigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "AutorDelAlta", "AutorDeLaModificacion") VALUES (gen_random_uuid(), 'RN99990020', 'RN9999', 1, 60, 61, 'qgis', 'qgis') → SqlState 23505: duplicate key value violates unique constraint "IX_Tramos_Codigo"
+
+UPDATE "Tramos" SET "Codigo" = 'RN99990020' WHERE "Codigo" = 'RN99990030' → SqlState 23505: duplicate key value violates unique constraint "IX_Tramos_Codigo"
+
+  Passed QGIS_no_da_de_alta_un_codigo_que_ya_existe [128 ms]
+  Standard Output Messages:
+ INSERT INTO "Tramos" ("Id", "Codigo", "RutaCodigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "AutorDelAlta", "AutorDeLaModificacion") VALUES (gen_random_uuid(), 'RN99990020', 'RN9999', 1, 60, 61, 'qgis', 'qgis') → SqlState 23505: duplicate key value violates unique constraint "IX_Tramos_Codigo"
+
+
+  Passed QGIS_no_le_pone_a_un_tramo_el_codigo_de_otro [2 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "Codigo" = 'RN99990020' WHERE "Codigo" = 'RN99990030' → SqlState 23505: duplicate key value violates unique constraint "IX_Tramos_Codigo"
+
+
+SELECT "Incompleto" FROM capa_tramos WHERE "Id" = '3f1c2a10-0000-4000-8000-000000000120' → True
+
+SELECT count(*) FROM capa_tramos WHERE "Codigo" = 'RN99980510' → 0
+SELECT count(*) FROM "Tramos" WHERE "Codigo" = 'RN99980510' → 1
+
+INSERT INTO "Tramos" ("Id", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm") VALUES (gen_random_uuid(), 1, 0, 1) → SqlState 42501: permission denied for table Tramos
+
+UPDATE "Tramos" SET "DadoDeBaja" = false WHERE "Codigo" = 'RN99980510' → SqlState 42501: permission denied for table Tramos
+
+DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990020' → SqlState 42501: permission denied for table Tramos
+
+UPDATE "Bacheos" SET "Estado" = 1 → SqlState 42501: permission denied for table Bacheos
+
+DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+UPDATE "Tramos" SET "DadoDeBaja" = true WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+UPDATE "Tramos" SET "Superficie" = 2 WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+  Passed La_capa_marca_el_tramo_al_que_le_falta_un_dato [20 ms]
+  Standard Output Messages:
+ SELECT "Incompleto" FROM capa_tramos WHERE "Id" = '3f1c2a10-0000-4000-8000-000000000120' → True
+
+
+  Passed La_capa_publicada_no_muestra_la_baja_y_la_tabla_si [6 ms]
+  Standard Output Messages:
+ SELECT count(*) FROM capa_tramos WHERE "Codigo" = 'RN99980510' → 0
+ SELECT count(*) FROM "Tramos" WHERE "Codigo" = 'RN99980510' → 1
+
+
+  Passed No_da_de_alta_un_tramo [1 ms]
+  Standard Output Messages:
+ INSERT INTO "Tramos" ("Id", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm") VALUES (gen_random_uuid(), 1, 0, 1) → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_deshace_una_baja [< 1 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "DadoDeBaja" = false WHERE "Codigo" = 'RN99980510' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_borra_un_tramo [< 1 ms]
+  Standard Output Messages:
+ DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990020' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_cambia_un_bacheo [< 1 ms]
+  Standard Output Messages:
+ UPDATE "Bacheos" SET "Estado" = 1 → SqlState 42501: permission denied for table Bacheos
+
+
+  Passed No_borra_un_tramo [1 ms]
+  Standard Output Messages:
+ DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_da_de_baja [< 1 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "DadoDeBaja" = true WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_cambia_la_superficie [< 1 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "Superficie" = 2 WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+
+UPDATE "Tramos" SET "AutorDeLaModificacion" = 'ana.carga' WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+INSERT INTO "Bacheos" ("Id", "TramoId", "ProgresivaKm", "AreaM2", "Estado") SELECT gen_random_uuid(), "Id", 41, 2, 1 FROM "Tramos" WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Bacheos
+
+ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Provincia" → SqlState 42501: must be owner of table Tramos
+
+UPDATE "Tramos" SET "Geometria" = ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326) WHERE "Codigo" = 'RN99990030' → SqlState 23514: el tramo RN99990030 queda fuera de la provincia
+
+INSERT INTO "Tramos" ("Id", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "Geometria", "AutorDelAlta", "AutorDeLaModificacion") VALUES (gen_random_uuid(), 2, 0, 3, ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326), 'qgis', 'qgis') → SqlState 23514: el tramo (sin código) queda fuera de la provincia
+
+INSERT INTO "Tramos" ("Id", "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "RutaCodigo", "AutorDelAlta", "AutorDeLaModificacion", "Geometria") VALUES (gen_random_uuid(), 'RH00010410', 1, 0, 5, 'RH0001', 'ana.carga', 'ana.carga', ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326)) → SqlState 23514: el tramo RH00010410 queda fuera de la provincia
+
+UPDATE "Tramos" SET "Geometria" = ST_GeomFromText('LINESTRING(-58.44 -34.5, -58.41 -34.56)', 4326) WHERE "Codigo" = 'RN99990310' → SqlState 42501: permission denied for table Tramos
+SELECT ST_AsText("Geometria") FROM "Tramos" WHERE "Codigo" = 'RN99990310' → LINESTRING(-58.45 -34.5,-58.42 -34.55)
+
+SELECT "AutorDelAlta" FROM "Tramos" WHERE "Codigo" = 'RN99990310' → ana.carga
+SELECT "AutorDeLaModificacion" FROM "Tramos" WHERE "Codigo" = 'RN99990310' → tramos_tecnico
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed No_firma_por_otro [< 1 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "AutorDeLaModificacion" = 'ana.carga' WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Tramos
+
+
+  Passed No_carga_bacheos [< 1 ms]
+  Standard Output Messages:
+ INSERT INTO "Bacheos" ("Id", "TramoId", "ProgresivaKm", "AreaM2", "Estado") SELECT gen_random_uuid(), "Id", 41, 2, 1 FROM "Tramos" WHERE "Codigo" = 'RN99990210' → SqlState 42501: permission denied for table Bacheos
+
+
+  Passed No_apaga_la_regla_de_la_provincia [< 1 ms]
+  Standard Output Messages:
+ ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Provincia" → SqlState 42501: must be owner of table Tramos
+
+
+  Passed QGIS_no_mueve_una_linea_afuera [1 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "Geometria" = ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326) WHERE "Codigo" = 'RN99990030' → SqlState 23514: el tramo RN99990030 queda fuera de la provincia
+
+
+  Passed QGIS_no_dibuja_un_tramo_afuera [< 1 ms]
+  Standard Output Messages:
+ INSERT INTO "Tramos" ("Id", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "Geometria", "AutorDelAlta", "AutorDeLaModificacion") VALUES (gen_random_uuid(), 2, 0, 3, ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326), 'qgis', 'qgis') → SqlState 23514: el tramo (sin código) queda fuera de la provincia
+
+
+  Passed La_aplicacion_no_da_de_alta_un_tramo_afuera [10 ms]
+  Standard Output Messages:
+ INSERT INTO "Tramos" ("Id", "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "RutaCodigo", "AutorDelAlta", "AutorDeLaModificacion", "Geometria") VALUES (gen_random_uuid(), 'RH00010410', 1, 0, 5, 'RH0001', 'ana.carga', 'ana.carga', ST_GeomFromText('LINESTRING(-58.35 -34.62, -58.5 -34.64, -58.65 -34.66)', 4326)) → SqlState 23514: el tramo RH00010410 queda fuera de la provincia
+
+
+  Passed La_aplicacion_no_pisa_la_linea_que_corrigio_QGIS [4 ms]
+  Standard Output Messages:
+ UPDATE "Tramos" SET "Geometria" = ST_GeomFromText('LINESTRING(-58.44 -34.5, -58.41 -34.56)', 4326) WHERE "Codigo" = 'RN99990310' → SqlState 42501: permission denied for table Tramos
+ SELECT ST_AsText("Geometria") FROM "Tramos" WHERE "Codigo" = 'RN99990310' → LINESTRING(-58.45 -34.5,-58.42 -34.55)
+
+
+  Passed La_correccion_de_QGIS_queda_firmada_con_la_cuenta_del_tecnico [1 ms]
+  Standard Output Messages:
+ SELECT "AutorDelAlta" FROM "Tramos" WHERE "Codigo" = 'RN99990310' → ana.carga
+ SELECT "AutorDeLaModificacion" FROM "Tramos" WHERE "Codigo" = 'RN99990310' → tramos_tecnico
+
+
+
+Test Run Successful.
+Total tests: 19
+     Passed: 19
+ Total time: 3.8291 Seconds
+[rc=0]
+2026-12-10T05:00:22-03:00
+$ docker compose --env-file ../../../../pruebas-bloques.env exec -T db psql -U postgres -d tramos -c "SELECT coalesce(\"Codigo\", '(sin código)') AS codigo, \"DadoDeBaja\" AS baja, \"AutorDelAlta\" AS alta_por, \"AutorDeLaModificacion\" AS modificado_por, ST_AsText(\"Geometria\") AS linea FROM \"Tramos\" ORDER BY \"Codigo\" NULLS LAST;"
+    codigo    | baja |    alta_por    | modificado_por |                 linea                  
+--------------+------+----------------+----------------+----------------------------------------
+ RN99980510   | t    | ana.carga      | beto.carga     | 
+ RN99990020   | f    | ana.carga      | ana.carga      | 
+ RN99990030   | f    | beto.carga     | beto.carga     | 
+ RN99990210   | f    | ana.carga      | ana.carga      | 
+ RN99990310   | f    | ana.carga      | tramos_tecnico | LINESTRING(-58.45 -34.5,-58.42 -34.55)
+ (sin código) | f    | tramos_tecnico | tramos_tecnico | LINESTRING(-58.45 -34.5,-58.42 -34.55)
+(6 rows)
+
+[rc=0]
+$ docker compose --env-file ../../../../pruebas-bloques.env down -v
+ Container guias-g2-bloques-db-1 Stopping 
+ Container guias-g2-bloques-db-1 Stopped 
+ Container guias-g2-bloques-db-1 Removing 
+ Container guias-g2-bloques-db-1 Removed 
+ Volume guias-g2-bloques_datos Removing 
+ Network guias-g2-bloques_default Removing 
+ Volume guias-g2-bloques_datos Removed 
+ Network guias-g2-bloques_default Removed 
+[rc=0]
+2026-12-10T05:00:30-03:00
 ```

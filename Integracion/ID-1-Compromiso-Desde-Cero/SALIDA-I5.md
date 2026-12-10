@@ -1,6 +1,6 @@
 # ID-1 · I5, el cierre desde cero — salida
 
-**Estado: el sistema se levantó desde cero el 2026-12-10 y corrieron `probar.sh` (96 de 96) y la aceptación. La aceptación no da por cumplido el compromiso:** HC-2 a HC-6 quedan aceptadas; HC-9.2 (y con ella HC-1.1) falla por la prueba del recorrido, que lee el id del tramo del cuerpo del 201 y la API lo devuelve vacío; HC-7.3 no tiene caso, y HC-8.3, HC-9.1 y RNF-M son parciales por la matriz. Además, `probar.sh` y la aceptación no pueden ir sobre la misma base, en ningún orden (sección 2). PdC-1, el clon limpio, tiene su propia salida.
+**Estado (2026-12-10, 05:28): corregida la prueba del recorrido, I5 corrió otra vez desde cero, cada cosa sobre su base (sección 6).** `probar.sh` da 96 de 96, y en la aceptación las 309 pruebas quedan en verde: HC-1 a HC-6 aceptadas, y HC-9.2 y HC-1.1 cumplen. El informe sale con 1 por cuatro criterios que la matriz no cubre entera, sin ninguna prueba en rojo: HC-7.3 no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales. `integracion.sh` y `compilar.sh` ya salen con 1 cuando falla una prueba. Las secciones 1, 2, 4 y 5 son las corridas anteriores, como pasaron.
 
 ## Índice
 
@@ -9,6 +9,7 @@
 3. [Lo que falta](#3-lo-que-falta)
 4. [Salida del 2026-12-09 (la construcción)](#4-salida-del-2026-12-09-la-construcción)
 5. [Salida del 2026-12-10 (desde cero)](#5-salida-del-2026-12-10-desde-cero)
+6. [La corrida del 2026-12-10, 04:54 (la prueba corregida)](#6-la-corrida-del-2026-12-10-0454-la-prueba-corregida)
 
 ## 1. Qué se corrió
 
@@ -42,11 +43,12 @@
 
 ## 3. Lo que falta
 
-- **Que la prueba del recorrido tome el id de `Location`** y vuelva a correr la aceptación sobre una base nueva. Hasta entonces HC-9.2 y HC-1.1 quedan en rojo, y el terminado de I5 no se da por cumplido.
-- **El panel con el nivel 1** recibiendo la negativa al escribir: `probar.sh` no lo prueba; sigue SIN VERIFICAR en el navegador.
-- **La espera de la base en `compose.yaml`:** con el equipo cargado (otras corridas a la vez), los guiones de inicio tardaron más que la espera del `healthcheck` (`start_period: 60s` y 5 reintentos de 10 s), y el primer `up -d --wait` falló aunque la base terminó bien; un segundo `up -d --wait` levantó el resto. En PdC-1, media hora después y con el equipo más libre, la base estuvo sana en menos de 20 s. Una espera más larga en `compose.yaml` evitaría el falso error: queda como propuesta.
-- **PdC-1** (el clon limpio, otro nombre de proyecto) corrió el 2026-12-10: el sistema levanta desde el clon y `probar.sh` da 96 de 96; `DesdeCero` tiene las mismas dos rojas de la corrida A. Su salida está en su carpeta.
-- **`integracion.sh` no se detiene cuando falla una prueba:** cada `dotnet test` termina con `|| true`, y sale con 0 aunque haya rojas (PdC-1, paso 6). La aceptación sí lo dice, porque lee los `.trx`.
+- **Hecho el 2026-12-10: la prueba del recorrido toma el id de `Location`,** y la aceptación sobre una base nueva da HC-9.2 y HC-1.1 en verde (sección 6).
+- **Los cuatro criterios que la matriz no cubre entera:** HC-7.3 (el panel con el nivel 1) no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales. Por ellos el informe sale con 1 aunque todas las pruebas pasen. HC-7.3 sigue SIN VERIFICAR en el navegador; HC-9.1 lo completa PdC-1, el clon limpio.
+- **La espera de la base en `compose.yaml`:** con el equipo cargado (otras corridas a la vez), los guiones de inicio tardaron más que la espera del `healthcheck` (`start_period: 60s` y 5 reintentos de 10 s), y el primer `up -d --wait` falló aunque la base terminó bien; un segundo `up -d --wait` levantó el resto. En PdC-1, media hora después y con el equipo más libre, la base estuvo sana en menos de 20 s. Una espera más larga en `compose.yaml` evitaría el falso error: queda como propuesta. (En la corrida de la sección 6, la espera de 600 s iba en el archivo de límites, fuera del repositorio.)
+- **PdC-1** (el clon limpio, otro nombre de proyecto) tiene su propia salida.
+- **Hecho el 2026-12-10: los guiones de pruebas se detienen cuando falla una.** `integracion.sh` y `compilar.sh` guardan el código de cada `dotnet test` antes del `grep` y salen con 1 si alguna falló (sección 6, la falla provocada).
+- **`probar.sh` escribe cada respuesta en `/tmp/respuesta.txt`, del equipo:** dos `probar.sh` a la vez en el mismo equipo se pisan la respuesta (sección 6, la primera vuelta). Se corre uno por vez.
 
 ## 4. Salida del 2026-12-09 (la construcción)
 
@@ -286,3 +288,97 @@ System.Text.Json.JsonReaderException : The input does not contain any JSON token
 ```
 
 Al terminar cada corrida, `down -v`: 0 contenedores y 0 volúmenes de los dos proyectos. Las imágenes `tramos-api:i5` y `tramos-panel:i5` quedan, como las de I1 a I4.
+
+## 6. La corrida del 2026-12-10, 04:54 (la prueba corregida)
+
+**Qué cambió antes de correr.** Tres cosas, sólo en las pruebas y en los guiones; el código del sistema no cambia:
+- `SistemaDesdeCeroTests.cs`: la prueba del recorrido toma el id del tramo nuevo de la cabecera `Location` del 201, como `AutorDelCompromisoTests`, y muestra esa cabecera en su registro. Ninguna otra prueba de ID-1 lee el id del cuerpo de un 201 (se buscó con `grep` en `tests/` y en los ejemplos que ID-1 compila: `TC201_…` de EJ-N5.9 ya usa `Location`, y `AbmDelTramoTests` de EJ-N4.20 toma el id de la lista).
+- `pruebas/integracion.sh` y `pruebas/compilar.sh`: cada `dotnet test` que se filtra con `grep` deja su código en `fallas` (con `pipefail`, la tubería devuelve el código de `dotnet test`, y un `grep` sin coincidencias no cuenta), y el guion termina con `exit "$fallas"`. Lo que muestran no cambia.
+
+**Qué se corrió.** En el árbol del repositorio (`ec0b2e6` más esos tres archivos), con un límite de 2 CPU y 4 GB para el compose, proyecto `guias-id1-i5`, la API en el 8280 y el panel en el 8281, y las imágenes con una etiqueta propia de la corrida, que acá se escribe `i5-<corrida>`, para no pisar las `tramos-*:i5` que ya estaban. El archivo de límites, fuera del repositorio, sumó a la base `healthcheck: {start_period: 600s}`; esta vez la base estuvo sana en menos de 40 s. Cada cosa, sobre su base: `down -v` y `up -d --wait` entre una y otra.
+
+| Paso | Qué | Resultado |
+| --- | --- | --- |
+| 1 | `build --no-cache` (04:54:57) | rc 0: `tramos-api:i5-<corrida>` y `tramos-panel:i5-<corrida>`, creadas a las 04:58 |
+| 2 | base 1 (volúmenes de 04:59:50): `up -d --wait` y `probar.sh` | `up` rc 0. `probar.sh`: rc 1, 95 bien y 1 mal («sin sesión, consultar un tramo pide identificarse (401)», con la API respondiendo `HTTP 401`). Corrió a la vez que el paso 5 de PdC-1, y los dos `probar.sh` escriben la respuesta en el mismo `/tmp/respuesta.txt` del equipo: el código leído era el del otro guion. **No es del sistema**, y se repitió sola (paso 2b) |
+| 2b | el reintento (05:26:59, sin otra corrida a la vez): `build --no-cache`, `up -d --wait` sobre volúmenes nuevos (05:28:14) y `probar.sh` | rc 0: **96 bien, 0 mal** |
+| 3 | base 2 (volúmenes de 05:01:28): la aceptación | Las seis suites con rc 0: Domain 57, Application 31, Infrastructure 13, WebAPI 121, Panel 69 (y 5 ignoradas) y **PostGIS 13, todas en verde**. El informe: **HC-1 a HC-6 aceptadas**; HC-9.2 y HC-9.3 cumplen; HC-7.3 sin caso, y HC-8.3, HC-9.1 y RNF-M.1 parciales. `informe: rc=1` por esos cuatro, sin ninguna prueba en rojo |
+| 4 | base 3 (05:15:27): `run --rm integracion` | rc 0. `Base` 110 en verde, las de la cuenta de la aplicación 8 y `DesdeCero` **5 de 5** |
+| 5 | base 4 (05:21:57): la falla provocada de `integracion.sh` | rc 1, lo esperado (abajo) |
+| 6 | al terminar | `down -v` y las dos imágenes `i5-<corrida>` borradas: 0 contenedores y 0 volúmenes del proyecto |
+
+**La falla provocada de los guiones,** en una copia fuera del repositorio con una prueba de más que pasa la primera vez que corre en el contenedor (deja una marca en `/tmp`) y falla la segunda; así la falla aparece sólo en un `dotnet test` filtrado con `grep`. La copia no queda en el árbol.
+- `integracion.sh` (base 4): `Category=Base`, 111 en verde (la de más pasa); en el paso de AltaDeBacheo, `Failed Falla_en_la_segunda_corrida`; las de la cuenta de la aplicación 8 y `DesdeCero` 5, en verde; **rc 1**.
+- `compilar.sh`, en el contenedor del SDK: el de `ec0b2e6` muestra la misma roja y sale con **rc 0** (el defecto); el corregido, **rc 1**. Sobre el árbol del repositorio, sin la falla, el corregido sale con rc 0.
+
+Las órdenes se muestran con `../../../viales.env`; en la corrida, el archivo de variables y el de límites estaban fuera del repositorio. La clave de la cuenta de prueba va tapada con `…`.
+
+```text
+$ docker compose ... -f pruebas/integracion.yaml run --rm -v "$PWD/../../../informe":/salida integracion bash /repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/aceptacion.sh
+$ dotnet test tests/ID-1.Tramos.Domain.Tests --no-build --logger "trx;LogFileName=ID1-Domain.trx"
+Passed!  - Failed:     0, Passed:    57, Skipped:     0, Total:    57, Duration: 39 ms - Tramos.Domain.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.Application.Tests --no-build --logger "trx;LogFileName=ID1-Application.trx"
+Passed!  - Failed:     0, Passed:    31, Skipped:     0, Total:    31, Duration: 42 ms - Tramos.Application.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.Infrastructure.Tests --no-build --logger "trx;LogFileName=ID1-Infrastructure.trx"
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 656 ms - Tramos.Infrastructure.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build --logger "trx;LogFileName=ID1-WebAPI.trx"
+Passed!  - Failed:     0, Passed:   121, Skipped:     0, Total:   121, Duration: 10 m 3 s - Tramos.WebAPI.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.Panel.Tests --no-build --logger "trx;LogFileName=ID1-Panel.trx"
+Passed!  - Failed:     0, Passed:    69, Skipped:     5, Total:    74, Duration: 2 s - Tramos.Panel.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build --logger "trx;LogFileName=ID1-PostGIS.trx"
+Passed!  - Failed:     0, Passed:    13, Skipped:     0, Total:    13, Duration: 9 s - Tramos.PostGIS.Tests.dll (net10.0)
+== informe: rc=1
+| HC-1 | 2 | 2 | aceptada | — |
+| HC-2 | 6 | 6 | aceptada | — |
+| HC-3 | 3 | 3 | aceptada | — |
+| HC-4 | 2 | 2 | aceptada | — |
+| HC-5 | 4 | 4 | aceptada | — |
+| HC-6 | 3 | 3 | aceptada | — |
+| HC-7 | 4 | 3 | **no aceptada** | HC-7.3: sin caso |
+| HC-8 | 4 | 3 | **no aceptada** | HC-8.3: parcial |
+| HC-9 | 3 | 2 | **no aceptada** | HC-9.1: parcial |
+| RNF-M | 1 | 0 | **no aceptada** | RNF-M.1: parcial |
+```
+
+El recorrido de HC-9, del registro de `DesdeCero` en la base 3:
+
+```text
+> POST api/cuentas/ingreso {"usuario":"carga","clave":"…"}
+< 204
+> GET api/zonas/1/rutas
+< 200 [{"codigo":"RN9998","nombre":"Ruta del puerto","zona":1},{"codigo":"RN9999","nombre":"Ruta de ejemplo","zona":1}]
+> POST api/tramos {"codigo":"RN99989000","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5.5}
+< 201 Location: http://api:8080/api/tramos/fa73767b-b24c-40de-b27f-4f742f667142
+> PUT api/tramos/fa73767b-b24c-40de-b27f-4f742f667142 {"superficie":"NoPavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":6}
+< 204
+> GET api/tramos/fa73767b-b24c-40de-b27f-4f742f667142
+< 200 {"id":"fa73767b-b24c-40de-b27f-4f742f667142","codigo":"RN99989000","superficie":"NoPavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":6.000}
+  Passed HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan [1 s]
+```
+
+```text
+$ bash pruebas/probar.sh 8280 8281 ../../../viales.env      (2b, 05:28:34)
+comprobaciones: 96 bien, 0 mal
+rc=0
+$ docker compose ... -f pruebas/integracion.yaml run --rm integracion      (base 3)
+Passed!  - Failed:     0, Passed:   110, Skipped:     0, Total:   110, Duration: 2 m 48 s - Tramos.WebAPI.Tests.dll (net10.0)
+     Passed: 8
+     Passed: 5
+rc=0
+$ docker compose ... -f pruebas/integracion.yaml -f <copia con la falla> run --rm integracion      (base 4)
+Passed!  - Failed:     0, Passed:   111, Skipped:     0, Total:   111, Duration: 1 m 26 s - Tramos.WebAPI.Tests.dll (net10.0)
+  Failed Falla_en_la_segunda_corrida [16 ms]
+     Passed: 8
+     Passed: 5
+rc=1
+$ bash compilar.sh de ec0b2e6, sobre la copia con la falla
+  Failed Falla_en_la_segunda_corrida [22 ms]
+[rc: 0]
+$ bash pruebas/compilar.sh, sobre la copia con la falla
+  Failed Falla_en_la_segunda_corrida [142 ms]
+[rc: 1]
+$ bash pruebas/compilar.sh, sobre el árbol del repositorio
+[rc: 0]
+```
+
+**Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb7462…`), `mcr.microsoft.com/dotnet/aspnet:10.0.14` (`sha256:1a48394b6f29…`), `postgis/postgis:18-3.7` (`sha256:d15ce4957381…`); las construidas, `tramos-api:i5-<corrida>` (`sha256:2fb959951c6b…`) y `tramos-panel:i5-<corrida>` (`sha256:14e4710a8168…`), borradas al terminar. Docker Engine 29.10.1, Docker Compose v5.8.1.

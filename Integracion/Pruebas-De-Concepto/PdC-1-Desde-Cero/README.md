@@ -1,6 +1,6 @@
 # PdC-1 · Desde cero
 
-**Estado:** construida el 2026-12-09 y corrida el 2026-12-10 sobre `id1-i5` (`SALIDA.md`). El sistema levanta desde el clon limpio, la base nace migrada y sembrada, y `probar.sh` da 96 de 96. La tercera cláusula queda con dos rojas en `DesdeCero`, por la prueba del recorrido (lee el id del cuerpo del 201, que viene vacío) y por correr después de `probar.sh` sobre la misma base. La falla provocada que separa un volumen cargado corrió: el guion se detiene en el paso 0.
+**Estado:** construida el 2026-12-09 y corrida el 2026-12-10 (`SALIDA.md`). La última corrida, de las 05:28, sale de un clon limpio con la prueba del recorrido corregida: el sistema levanta, la base nace migrada y sembrada, `probar.sh` da 96 de 96 y, sobre una base nueva, las pruebas de integración pasan y `DesdeCero` da 5 de 5. La falla provocada que separa un volumen cargado corrió en la corrida anterior, de las 01:54: el guion se detiene en el paso 0.
 
 **Qué valida.** La primera cláusula del cierre del compromiso: «Desde otra computadora, con el sistema levantado con contenedores desde cero». Y el final del punto 4 de la definición de terminado del Plan: «el sistema completo levanta con contenedores desde cero». En la historia del caso, HC-9: con un clon limpio y un equipo sin datos previos, siguiendo los pasos del `README.md`, la base se crea, se migra y se siembra sin pasos a mano; el sistema recién levantado hace lo de HC-1 a HC-4; y cada escritura se prueba contra PostgreSQL con PostGIS de verdad.
 
@@ -35,7 +35,7 @@ La última fila es la falla provocada del guion (paso 7, abajo): después de una
 3. **El sistema:** `up -d --wait`, y la fecha de creación de los dos volúmenes.
 4. **Primera cláusula de HC-9:** con la cuenta de la API, las migraciones aplicadas, los recuentos de zonas, rutas, tramos y bacheos, los valores del catálogo y las rutas de la zona 1.
 5. **Segunda cláusula:** `pruebas/probar.sh` de ID-1.
-6. **Tercera cláusula:** las pruebas de integración de ID-1 contra el PostGIS del sistema.
+6. **Tercera cláusula:** baja el sistema con `down -v` y lo vuelve a levantar, porque `probar.sh` escribió en la base y `DesdeCero` la compara con la semilla; sobre esa base nueva, las pruebas de integración de ID-1 contra el PostGIS del sistema. Su código de salida es el de `integracion.sh`, que da 1 si falla alguna.
 7. **La falla provocada:** `down` sin `-v`, `up` otra vez, y la prueba `DesdeCero` sobre el volumen ya cargado.
 8. **Al terminar:** `down -v`, borra las dos imágenes y muestra que no quedan contenedores ni volúmenes del proyecto.
 

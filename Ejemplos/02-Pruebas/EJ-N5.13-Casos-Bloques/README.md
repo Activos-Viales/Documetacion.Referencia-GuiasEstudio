@@ -36,7 +36,7 @@
 
 **Las pruebas con base** llevan la categoría `Base` y leen una variable propia por cuenta, nunca la de la API: `ConnectionStrings__TramosPruebas` (la aplicación, la misma de EJ-N5.8), `ConnectionStrings__TramosPruebasTecnico` y `ConnectionStrings__TramosPruebasConsulta`. `compose.yaml` las arma. Sin la variable, la prueba queda ignorada.
 
-**Datos.** Los del conjunto de ejemplo del caso de estudio. El límite de la provincia es un rectángulo ILUSTRATIVO, no el límite real; las líneas, los tramos `RN99980110`, `RN99990210`, `RN99990310` y `RH00010410` y los nombres de las personas (`ana.carga`, `beto.carga`) también son ILUSTRATIVOS.
+**Datos.** Los del conjunto de ejemplo del caso de estudio. El límite de la provincia es un rectángulo ILUSTRATIVO, no el límite real; las líneas, los tramos `RN99980510`, `RN99990210`, `RN99990310` y `RH00010410` y los nombres de las personas (`ana.carga`, `beto.carga`) también son ILUSTRATIVOS.
 
 **Precondiciones.** Docker con Compose y las imágenes `postgis/postgis:18-3.7` y `mcr.microsoft.com/dotnet/sdk:10.0.403`.
 
