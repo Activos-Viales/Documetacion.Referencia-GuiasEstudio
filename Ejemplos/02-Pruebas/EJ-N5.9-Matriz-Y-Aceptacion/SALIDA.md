@@ -5,6 +5,7 @@ La matriz criterio → caso de HC-2 y HC-5, la corrida de aceptación con su inf
 ## Qué se corrió
 
 - **Corrida vigente:** 2026-12-09, de 20:32:56 a 20:36:18 (hora de Argentina; 23:32:56 a 23:36:18 UTC, como la muestra el contenedor).
+- **Corrida del 2026-12-10:** de 01:06:23 a 01:24:34, hora de Argentina (04:06:23 a 04:24:34 UTC), con el mismo `compose.yaml` y la matriz de hoy (28 filas): el paso 1 otra vez, con `VERSION_DEL_CODIGO` igual a `git rev-parse --short HEAD` (`d8f1763`), y en la terminal las fallas A, B y C y el filtro por historia. `Informe-De-Aceptacion.md` y `Matriz-Criterio-Caso.md` de esta carpeta son los de esta corrida. Su salida completa va al final.
 - **Corrida de las fallas:** 2026-12-09, de 11:27:12 a 11:29:18 (14:27:12 a 14:29:18 UTC). Su matriz tenía 27 filas: la fila de TC-201 en la API decía «todo» y no estaba el caso nuevo de TC-201.
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version`: 10.0.403; `mcr.microsoft.com/dotnet/sdk@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`) y `postgis/postgis:18-3.7` (`postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`). Docker 29.10.1, Docker Compose 5.8.1.
 - **Cómo se abren los contenedores (corrida vigente):** con `compose.yaml` de esta carpeta, tal cual, desde ella, y un `.env` copiado de `.env.example`, con una clave propia y `VERSION_DEL_CODIGO`:
@@ -17,7 +18,7 @@ docker compose run --rm pruebas bash     # la terminal de las fallas A y B, ante
 docker compose down -v
 ```
 
-- **Dónde (corrida vigente):** el contenedor `pruebas` montó el repo entero en `/repo`, como dice el `compose.yaml`, y la corrida escribió en esta carpeta `resultados/`, `Matriz-Criterio-Caso.md` e `Informe-De-Aceptacion.md`, que son los de esta corrida. El nombre de proyecto (`-p guias-g2c-n59`) y un segundo archivo de compose, fuera del repo, que sólo suma etiquetas y límites de CPU y memoria a los dos servicios, son del entorno de la corrida y no cambian lo que hace el ejemplo. La terminal se abrió con `-T` y las órdenes por la entrada estándar.
+- **Dónde (corrida vigente):** el contenedor `pruebas` montó el repo entero en `/repo`, como dice el `compose.yaml`, y la corrida escribió en esta carpeta `resultados/`, `Matriz-Criterio-Caso.md` e `Informe-De-Aceptacion.md`; la corrida del 2026-12-10 los reescribió del mismo modo. El nombre de proyecto (`-p guias-g2c-n59`) y un segundo archivo de compose, fuera del repo, que sólo suma etiquetas y límites de CPU y memoria a los dos servicios, son del entorno de la corrida y no cambian lo que hace el ejemplo. La terminal se abrió con `-T` y las órdenes por la entrada estándar.
 - **Dónde (corrida de las fallas):** sobre una copia. El contenedor `pruebas` montó el repo en sólo lectura en `/src` y copió a `/tmp/w` lo que usa; los resultados quedaron en `/trabajo/out/`, fuera del repo.
 - **La base:** cada prueba con base parte de `tramos_pruebas_api`, que `ApiConBase` de EJ-N4.11 borra, migra y siembra con el conjunto de ejemplo antes de cada prueba.
 
@@ -32,7 +33,7 @@ docker compose down -v
 | 5 | fallas | **Falla provocada C:** `Bacheo.Crear` sin la regla del rango (`if (false)`), y `bash correr-aceptacion.sh` | **1** | fallan 3 de Domain, 1 de Application, 1 de WebAPI y TC-502: con el km 13 la API responde **201**; **HC-5 no aceptada: HC-5.2 falla**; HC-2 sigue aceptada |
 | 6 | fallas | Estado final | 0 | la copia de EJ-N4.11, igual al original (`diff -rq`, sin `bin/` ni `obj/`) |
 
-**Lo que no se volvió a correr con la matriz de hoy** (SIN VERIFICAR): las fallas A, B y C, y el filtro `dotnet test --filter "Historia=HC-2"`. Con la matriz de 28 filas, la regla del informe deja también HC-2.1 en «parcial» en la falla A, porque sin la suite de aceptación HC-2.1 sólo tiene filas «parte»; eso sale de leer `matriz.psv`, no de una corrida.
+**Con la matriz de hoy** (corrida del 2026-12-10): el paso 1 da lo mismo (52, 17, 28 y 5 en verde; HC-2 y HC-5 aceptadas), con «Versión del código: d8f1763». **A:** 28 filas → 23, rc 1, y HC-2 queda en 3 de 6, porque se suma **HC-2.1 parcial** a HC-2.3 y HC-2.5 (sin la suite de aceptación, HC-2.1 sólo tiene filas «parte»); HC-5, 3 de 4, HC-5.2 parcial. **B:** igual que en la corrida de las fallas. **C:** igual: fallan 3 de Domain, 1 de Application, 1 de WebAPI y TC-502; HC-5.2 falla, HC-2 aceptada. **El filtro** `dotnet test tests/EJ-N5.9.Aceptacion.Tests --no-build --filter "Historia=HC-2"` elige 4 de las 5 pruebas de la suite (TC-201, TC-203, TC-206 y TC-207, no TC-502), y las 4 pasan.
 
 Las órdenes de las fallas, desde esta carpeta y con los `.trx` del paso 1 en `resultados/` (en la terminal del SDK):
 
@@ -72,12 +73,12 @@ En C, el detalle de HC-5.2 en el informe:
 ## Lo que sirve a quien escribe
 
 - **Lo consultado, no sólo el 200** (paso 1): TC-201 da de alta `RN99990040` y compara la consulta con el pedido. La API devuelve las progresivas con tres decimales (`"progresivaOrigenKm":20.000`, `"progresivaDestinoKm":31.500`): el caso las compara como números, no como texto.
-- **Verde no es aceptado** (A, corrida de las fallas): con sólo las pruebas de la cadena en la matriz, sus 97 resultados están en verde y ninguna historia queda aceptada. Tres criterios tenían pruebas que miraban el código de respuesta y no el resto del «entonces»: que el rechazo diga el formato esperado (HC-2.3), que no se guarde nada (HC-2.5) y que diga entre qué progresivas (HC-5.2). Con la matriz de hoy se suma HC-2.1 (SIN VERIFICAR, ver arriba).
+- **Verde no es aceptado** (A, corrida de las fallas): con sólo las pruebas de la cadena en la matriz, sus 97 resultados están en verde y ninguna historia queda aceptada. Tres criterios tenían pruebas que miraban el código de respuesta y no el resto del «entonces»: que el rechazo diga el formato esperado (HC-2.3), que no se guarde nada (HC-2.5) y que diga entre qué progresivas (HC-5.2). Con la matriz de hoy se suma HC-2.1 (corrida del 2026-12-10).
 - **El caso que faltaba es corto** (paso 1): TC-203 mira el `detail` del 422, «El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).»; TC-502, «El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.» (los tres decimales salen de la base); TC-206 y TC-207 cuentan los tramos `RN99990040` después del 400: cero.
 - **Un criterio sin caso no falla, falta** (B): el informe lo dice «sin caso», y la matriz, «sin cobertura». Sin la lista de criterios aparte (`criterios.psv`), la fila borrada no se notaría.
 - **¿Qué caso falla si el criterio no se cumple?** (C): sin la regla, la API acepta el bacheo en el km 13 (201) y fallan los cuatro casos de TC-502, en tres niveles. Además fallan dos pruebas de Domain que la matriz no nombra (`Un_bacheo_fuera_del_tramo_se_rechaza(-0.001d)` y `Una_progresiva_que_no_cumple_se_rechaza_y_nombra_la_progresiva(13.0d, …)`): la matriz va del criterio al caso, no cubre todas las pruebas.
 - **La carpeta de salida** (paso 2): la herramienta del informe escribe en la carpeta de `--salida` y no la crea.
-- **El enlace en el código:** las pruebas nuevas llevan `[Property("Historia", …)]`, `[Property("Criterio", …)]` y `[Property("Caso", …)]`. El informe las encontró por la matriz, no por las propiedades; el filtro `--filter "Historia=HC-2"` no se corrió (SIN VERIFICAR).
+- **El enlace en el código:** las pruebas nuevas llevan `[Property("Historia", …)]`, `[Property("Criterio", …)]` y `[Property("Caso", …)]`. El informe las encontró por la matriz, no por las propiedades; las propiedades sirven para filtrar: `--filter "Historia=HC-2"` corre las 4 de HC-2 y deja afuera TC-502 (corrida del 2026-12-10).
 - **El nombre de un `TestCase` en el `.trx`** lleva sus argumentos: `Crear_con_el_destino_antes_del_origen_se_rechaza(10.0d,10.0d)`; las cadenas van entre comillas. La columna «argumento» de la matriz elige uno con un trozo de ese texto.
 
 ## Salida completa
@@ -580,5 +581,357 @@ rc=1
 Only in /src/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion: Definicion-De-Terminado.md
 
 ################ fin  [2026-12-09T14:29:18Z]
+rc=0
+```
+
+## Salida completa, corrida del 2026-12-10
+
+Con el proyecto `-p guias-rm-n59` y el archivo de límites, como en la corrida vigente. La primera línea es la revisión que se puso en `VERSION_DEL_CODIGO`; el `1` que sigue cuenta esa línea en el `.env`.
+
+```text
+git rev-parse --short HEAD: d8f1763
+1
+################ docker compose up -d db  [2026-12-10T04:06:23Z]
+ Network guias-rm-n59_default Creating 
+ Volume guias-rm-n59_base Creating 
+ Volume guias-rm-n59_base Created 
+ Network guias-rm-n59_default Created 
+ Container guias-rm-n59-db-1 Creating 
+ Container guias-rm-n59-db-1 Created 
+ Container guias-rm-n59-db-1 Starting 
+ Container guias-rm-n59-db-1 Started 
+rc=0
+db: healthy tras 95 s
+
+################ 1. docker compose run --rm pruebas (correr-aceptacion.sh, el compose publicado)  [2026-12-10T04:08:34Z]
+ Container guias-rm-n59-db-1 Running 
+ Container guias-rm-n59-db-1 Waiting 
+ Container guias-rm-n59-db-1 Healthy 
+ Container guias-rm-n59-pruebas-run-555257bcc35e Creating 
+ Container guias-rm-n59-pruebas-run-555257bcc35e Created 
+== N4.11-Domain
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Domain.Tests/EJ-N4.11.Tramos.Domain.Tests.csproj (in 29.9 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/EJ-N4.11.Tramos.Domain.csproj (in 2 ms).
+  EJ-N4.11.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N4.11.Tramos.Domain.Tests -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Domain.Tests/bin/Debug/net10.0/Tramos.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/resultados/N4.11-Domain.trx
+
+Passed!  - Failed:     0, Passed:    52, Skipped:     0, Total:    52, Duration: 36 ms - Tramos.Domain.Tests.dll (net10.0)
+== N4.11-Domain: rc=0
+== N4.11-Application
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Application.Tests/EJ-N4.11.Tramos.Application.Tests.csproj (in 206 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/EJ-N4.11.Tramos.Application.csproj (in 2 ms).
+  1 of 3 projects are up-to-date for restore.
+  EJ-N4.11.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N4.11.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N4.11.Tramos.Application.Tests -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.Application.Tests/bin/Debug/net10.0/Tramos.Application.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/resultados/N4.11-Application.trx
+
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 76 ms - Tramos.Application.Tests.dll (net10.0)
+== N4.11-Application: rc=0
+== N4.11-WebAPI
+  Determining projects to restore...
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.WebAPI.Tests/EJ-N4.11.Tramos.WebAPI.Tests.csproj (in 19.81 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.WebAPI/EJ-N4.11.Tramos.WebAPI.csproj (in 5.65 sec).
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Infrastructure/EJ-N4.11.Tramos.Infrastructure.csproj (in 4 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/EJ-N4.11.Tramos.Contracts.csproj (in 1 ms).
+  2 of 6 projects are up-to-date for restore.
+  EJ-N4.11.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N4.11.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N4.11.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N4.11.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
+  EJ-N4.11.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
+  EJ-N4.11.Tramos.WebAPI.Tests -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll
+Test run for /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/tests/EJ-N4.11.Tramos.WebAPI.Tests/bin/Debug/net10.0/Tramos.WebAPI.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/resultados/N4.11-WebAPI.trx
+
+Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 5 m 21 s - Tramos.WebAPI.Tests.dll (net10.0)
+== N4.11-WebAPI: rc=0
+== N5.9-Aceptacion
+  Determining projects to restore...
+  Restored /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/EJ-N5.9.Aceptacion.Tests.csproj (in 372 ms).
+  5 of 6 projects are up-to-date for restore.
+  EJ-N4.11.Tramos.Domain -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll
+  EJ-N4.11.Tramos.Application -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll
+  EJ-N4.11.Tramos.Infrastructure -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Infrastructure/bin/Debug/net10.0/Tramos.Infrastructure.dll
+  EJ-N4.11.Tramos.Contracts -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/bin/Debug/net10.0/Tramos.Contracts.dll
+  EJ-N4.11.Tramos.WebAPI -> /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.WebAPI/bin/Debug/net10.0/Tramos.WebAPI.dll
+  EJ-N5.9.Aceptacion.Tests -> /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll
+Test run for /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running all tests in /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+> POST /api/bacheos
+> {"tramo":"RN99990020","progresivaKm":13,"areaM2":1.80}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El bacheo no cumple una regla del alta.","status":422,"detail":"El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.","traceId":"00-f4dae5b1b8e46d133f067877481d4fb4-04701396f8e18154-00","dato":"progresivaKm"}
+
+
+  Passed TC502_Una_progresiva_fuera_del_tramo_se_rechaza_diciendo_entre_que_progresivas [12 s]
+  Standard Output Messages:
+ > POST /api/bacheos
+ > {"tramo":"RN99990020","progresivaKm":13,"areaM2":1.80}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El bacheo no cumple una regla del alta.","status":422,"detail":"El bacheo tiene que estar dentro del tramo: entre 0.000 y 12.500 km.","traceId":"00-f4dae5b1b8e46d133f067877481d4fb4-04701396f8e18154-00","dato":"progresivaKm"}
+ 
+
+
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 201 Created
+< Location: http://localhost/api/tramos/a3dc3509-44eb-4dca-8ecf-56a902ed735f
+
+> GET /api/tramos/a3dc3509-44eb-4dca-8ecf-56a902ed735f
+< 200 OK
+< Content-Type: application/json; charset=utf-8
+< {"id":"a3dc3509-44eb-4dca-8ecf-56a902ed735f","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+
+
+  Passed TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta [6 s]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+ < 201 Created
+ < Location: http://localhost/api/tramos/a3dc3509-44eb-4dca-8ecf-56a902ed735f
+ 
+ > GET /api/tramos/a3dc3509-44eb-4dca-8ecf-56a902ed735f
+ < 200 OK
+ < Content-Type: application/json; charset=utf-8
+ < {"id":"a3dc3509-44eb-4dca-8ecf-56a902ed735f","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+ 
+
+
+> POST /api/tramos
+> {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","traceId":"00-c30930218f0de05f274464851cc3b94f-f55b2352467d6efc-00"}
+
+
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-459f18f9aa83be4ce661ae85f70ae618-1aea40e8b6bfa8ec-00"}
+
+
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Ripio","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-25b3e7bf171a88259e5949d8ee1220ec-4c3a71d718ce4258-00"}
+
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed TC203_Un_codigo_con_otro_formato_se_rechaza_diciendo_el_formato_esperado [208 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+ < 422 Unprocessable Entity
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","traceId":"00-c30930218f0de05f274464851cc3b94f-f55b2352467d6efc-00"}
+ 
+
+
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-206","{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}") [1 s]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
+ < 400 Bad Request
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-459f18f9aa83be4ce661ae85f70ae618-1aea40e8b6bfa8ec-00"}
+ 
+
+
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-207","{\"codigo\":\"RN99990040\",\"superficie\":\"Ripio\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [199 ms]
+  Standard Output Messages:
+ > POST /api/tramos
+ > {"codigo":"RN99990040","superficie":"Ripio","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+ < 400 Bad Request
+ < Content-Type: application/problem+json; charset=utf-8
+ < {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-25b3e7bf171a88259e5949d8ee1220ec-4c3a71d718ce4258-00"}
+ 
+
+
+Results File: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/resultados/N5.9-Aceptacion.trx
+
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 21.8920 Seconds
+== N5.9-Aceptacion: rc=0
+== informe
+Matriz: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Matriz-Criterio-Caso.md
+Informe: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/Informe-De-Aceptacion.md
+HC-2: aceptada (6 de 6 criterios)
+HC-5: aceptada (4 de 4 criterios)
+rc=0
+ Container guias-rm-n59-db-1 Running 
+ Container guias-rm-n59-db-1 Waiting 
+ Container guias-rm-n59-db-1 Healthy 
+ Container guias-rm-n59-pruebas-run-e10c36978c2f Creating 
+ Container guias-rm-n59-pruebas-run-e10c36978c2f Created 
+
+################ 2. La terminal: docker compose run --rm pruebas bash (con los .trx del paso 1 en resultados/)  [2026-12-10T04:17:19Z]
+pwd: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion
+dotnet --version: 10.0.403
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+N4.11-Application.trx
+N4.11-Domain.trx
+N4.11-WebAPI.trx
+N5.9-Aceptacion.trx
+
+################ 3. Falla provocada A: la matriz sólo con las pruebas que ya tenía la cadena (sin las de EJ-N5.9)  [2026-12-10T04:17:19Z]
+filas: 28 → 23
+$ dotnet run --project src/EJ-N5.9.Informe -- --criterios criterios.psv --matriz /tmp/matriz-cadena.psv --resultados resultados --salida /tmp/A
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+Matriz: /tmp/A/Matriz-Criterio-Caso.md
+Informe: /tmp/A/Informe-De-Aceptacion.md
+HC-2: NO aceptada: HC-2.1 parcial; HC-2.3 parcial; HC-2.5 parcial
+HC-5: NO aceptada: HC-5.2 parcial
+rc=1
+## 2. Resultado por historia
+
+| Historia | Criterios | Cumplen | Veredicto | Lo que falta |
+| --- | --- | --- | --- | --- |
+| HC-2 | 6 | 3 | **no aceptada** | HC-2.1: parcial; HC-2.3: parcial; HC-2.5: parcial |
+| HC-5 | 4 | 3 | **no aceptada** | HC-5.2: parcial |
+
+## 3. Criterio por criterio
+
+################ 4. Falla provocada B: un criterio sin caso (la matriz sin las filas de HC-5.4)  [2026-12-10T04:17:21Z]
+$ dotnet run --project src/EJ-N5.9.Informe -- --criterios criterios.psv --matriz /tmp/matriz-sin-hc54.psv --resultados resultados --salida /tmp/B
+Matriz: /tmp/B/Matriz-Criterio-Caso.md
+Informe: /tmp/B/Informe-De-Aceptacion.md
+HC-2: aceptada (6 de 6 criterios)
+HC-5: NO aceptada: HC-5.4 sin caso
+rc=1
+
+################ 5. Falla provocada C: el dominio sin la regla «el bacheo tiene que estar dentro del tramo», en una copia  [2026-12-10T04:17:22Z]
+--- /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Bacheo.cs	2026-12-09 10:37:06.786687489 +0000
++++ /tmp/w/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Bacheo.cs	2026-12-10 04:17:22.802739710 +0000
+@@ -49,7 +49,7 @@
+         if (decimal.Round(progresivaKm, Tramo.DecimalesDeLaProgresiva) != progresivaKm)
+             throw new DomainException("La progresiva del bacheo admite hasta tres decimales: un metro.", nameof(ProgresivaKm));
+ 
+-        if (progresivaKm < tramo.ProgresivaOrigenKm || progresivaKm > tramo.ProgresivaDestinoKm)
++        if (false)
+             throw new DomainException(
+                 $"El bacheo tiene que estar dentro del tramo: entre {tramo.ProgresivaOrigenKm} y {tramo.ProgresivaDestinoKm} km.",
+                 nameof(ProgresivaKm));
+== N4.11-Domain
+  Failed Una_progresiva_que_no_cumple_se_rechaza_y_nombra_la_progresiva(13.0d,"El bacheo está fuera del tramo") [14 ms]
+  Failed Un_bacheo_fuera_del_tramo_se_rechaza(13.0d) [< 1 ms]
+  Failed Un_bacheo_fuera_del_tramo_se_rechaza(-0.001d) [< 1 ms]
+Failed!  - Failed:     3, Passed:    49, Skipped:     0, Total:    52, Duration: 77 ms - Tramos.Domain.Tests.dll (net10.0)
+== N4.11-Domain: rc=1
+== N4.11-Application
+  Failed Una_regla_del_bacheo_rota_no_guarda_ni_confirma(13.0d,1.8d,"ProgresivaKm") [28 ms]
+Failed!  - Failed:     1, Passed:    16, Skipped:     0, Total:    17, Duration: 81 ms - Tramos.Application.Tests.dll (net10.0)
+== N4.11-Application: rc=1
+== N4.11-WebAPI
+  Failed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990020","13","1.80","progresivaKm","El bacheo tiene que estar dentro del tramo: entre ") [5 s]
+Failed!  - Failed:     1, Passed:    27, Skipped:     0, Total:    28, Duration: 1 m 33 s - Tramos.WebAPI.Tests.dll (net10.0)
+== N4.11-WebAPI: rc=1
+== N5.9-Aceptacion
+  Failed TC502_Una_progresiva_fuera_del_tramo_se_rechaza_diciendo_entre_que_progresivas [19 s]
+== N5.9-Aceptacion: rc=1
+== informe
+Matriz: /tmp/C/Matriz-Criterio-Caso.md
+Informe: /tmp/C/Informe-De-Aceptacion.md
+HC-2: aceptada (6 de 6 criterios)
+HC-5: NO aceptada: HC-5.2 falla
+rc=1
+## 2. Resultado por historia
+
+| Historia | Criterios | Cumplen | Veredicto | Lo que falta |
+| --- | --- | --- | --- | --- |
+| HC-2 | 6 | 6 | aceptada | — |
+| HC-5 | 4 | 3 | **no aceptada** | HC-5.2: falla |
+
+## 3. Criterio por criterio
+18:| HC-5 | 4 | 3 | **no aceptada** | HC-5.2: falla |
+77:**HC-5.2 · falla.** Dada una progresiva fuera del tramo, como el km 13, cuando intento el alta, entonces el sistema la rechaza y dice entre qué progresivas tiene que estar.
+
+################ 6. Estado final: el repo, sin la mutación  [2026-12-10T04:23:39Z]
+$ grep -c if (progresivaKm < tramo.ProgresivaOrigenKm /repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Domain/Bacheo.cs
+1
+rc=0
+
+################ 7. El filtro por historia: sólo los casos con Historia=HC-2  [2026-12-10T04:23:39Z]
+$ dotnet test tests/EJ-N5.9.Aceptacion.Tests --no-build --filter Historia=HC-2 --logger console;verbosity=normal
+Test run for /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/tests/EJ-N5.9.Aceptacion.Tests/bin/Debug/net10.0/EJ-N5.9.Aceptacion.Tests.dll
+   NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 201 Created
+< Location: http://localhost/api/tramos/184c30d0-7a05-414e-835c-eadd97d702f3
+
+> GET /api/tramos/184c30d0-7a05-414e-835c-eadd97d702f3
+< 200 OK
+< Content-Type: application/json; charset=utf-8
+< {"id":"184c30d0-7a05-414e-835c-eadd97d702f3","codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500}
+
+
+  Passed TC201_El_alta_valida_queda_registrada_y_la_consulta_devuelve_lo_dado_de_alta [12 s]
+> POST /api/tramos
+> {"codigo":"RX12","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5}
+< 422 Unprocessable Entity
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"El código de tramo «RX12» no tiene el formato esperado: RN, RH o RI, cuatro dígitos de ruta y cuatro de orden (por ejemplo, RN99990020).","traceId":"00-62b4beed3bc698f35acc46ab0005c60b-efbc5686c9a735fb-00"}
+
+
+  Passed TC203_Un_codigo_con_otro_formato_se_rechaza_diciendo_el_formato_esperado [3 s]
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"ProgresivaDestinoKm":["The ProgresivaDestinoKm field is required."]},"traceId":"00-879eb69fc11e76052d47186118c1a37e-c3b4c3229913cd86-00"}
+
+
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-206","{\"codigo\":\"RN99990040\",\"superficie\":\"Pavimentada\",\"progresivaOrigenKm\":20}") [5 s]
+> POST /api/tramos
+> {"codigo":"RN99990040","superficie":"Ripio","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}
+< 400 Bad Request
+< Content-Type: application/problem+json; charset=utf-8
+< {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Superficie":["The Superficie field does not equal any of the values specified in AllowedValuesAttribute."]},"traceId":"00-93032b3b124a26c8cb81ed05389344cf-054d6e6e3c03042c-00"}
+
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed Un_pedido_incompleto_o_fuera_del_catalogo_se_rechaza_sin_guardar_nada("TC-207","{\"codigo\":\"RN99990040\",\"superficie\":\"Ripio\",\"progresivaOrigenKm\":20,\"progresivaDestinoKm\":31.5}") [5 s]
+
+Test Run Successful.
+Total tests: 4
+     Passed: 4
+ Total time: 28.1628 Seconds
+rc=0
+
+################ fin  [2026-12-10T04:24:08Z]
+rc=0
+
+################ docker compose down -v  [2026-12-10T04:24:34Z]
+ Container guias-rm-n59-db-1 Stopping 
+ Container guias-rm-n59-db-1 Stopped 
+ Container guias-rm-n59-db-1 Removing 
+ Container guias-rm-n59-db-1 Removed 
+ Volume guias-rm-n59_base Removing 
+ Network guias-rm-n59_default Removing 
+ Volume guias-rm-n59_base Removed 
+ Network guias-rm-n59_default Removed 
 rc=0
 ```

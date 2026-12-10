@@ -11,7 +11,7 @@ Las pruebas de escritura contra PostGIS real con la cuenta de la aplicación, `t
 - **Las órdenes** se escriben como las corre el lector, desde esta carpeta, con las claves en `../../../../pruebas.env`. En la computadora donde corrió, cada orden de Compose llevó además `-p guias-g2a-n58` (el nombre del proyecto en esa computadora: por eso los contenedores, la red y el volumen se llaman `guias-g2a-n58-…`) y un segundo archivo con límites de CPU y memoria que no está en el repositorio. Ese archivo le dio a la base media CPU en los pasos 3 a 8, salvo en 7c, donde le dio una (ver el paso 7).
 - **Las claves:** inventadas para la corrida, en un archivo fuera del repositorio; no aparecen en la salida. La orden de la falla 1 muestra `$POSTGRES_PASSWORD` como se escribe, sin su valor.
 - **Las fallas provocadas** no tocan ningún archivo del repositorio. Falla 1: la variable de las pruebas apunta a la cuenta de administración, `postgres`, en lugar de `tramos_app` (`run --rm -e …`). Falla 2: antes de las pruebas, `pruebas/sin-el-rol.sql` saca a `tramos_app` del rol `tramos_aplicacion` y le da los permisos sueltos que le da hoy la base del sistema (ID-1, `db/30-esquema.sh`). Cada una corre sobre una base nueva, y `down -v` la tira.
-- **Los pasos 1 a 9** son de la primera corrida, con `LoQueLaCuentaDeLaAppNoPuedeTests` sin el `try`/`finally`: el intento se deshacía con `RollbackAsync` sólo cuando la base lo rechazaba, y si lo aceptaba, al cerrar la transacción sin confirmarla. **El paso 10** es la segunda corrida, el mismo día de 20:33:09 a 20:43:04, con el `RollbackAsync` en el `finally`: el verde, la falla 1 y lo que quedó en la base después de los intentos. Corrió con el proyecto `-p guias-g2b-n58`, otro archivo de límites (una CPU para la base y una para las pruebas) y las claves en otro archivo fuera del repositorio.
+- **Los pasos 1 a 9** son de la primera corrida, con `LoQueLaCuentaDeLaAppNoPuedeTests` sin el `try`/`finally`: el intento se deshacía con `RollbackAsync` sólo cuando la base lo rechazaba, y si lo aceptaba, al cerrar la transacción sin confirmarla. **El paso 10** es la segunda corrida, el mismo día de 20:33:09 a 20:43:04, con el `RollbackAsync` en el `finally`: el verde, la falla 1 y lo que quedó en la base después de los intentos. Corrió con el proyecto `-p guias-g2b-n58`, otro archivo de límites (una CPU para la base y una para las pruebas) y las claves en otro archivo fuera del repositorio. **El paso 11** repite la falla 1 de 10b, el 2026-12-10 de 01:17:30 a 01:25:17, con el mismo código y el mismo archivo de límites (proyecto `-p guias-rm-n58`), en una corrida limpia: la base llegó a `Healthy` en el `up`.
 - **La variante con Testcontainers** se compiló con el resto y no se corrió aquí: lleva `[Explicit]`, y la salida la muestra como `Skipped`. Se corrió aparte, el mismo día, con su filtro: `SALIDA-Testcontainers.md`.
 - **Las líneas `$`** muestran cada orden; `[rc=…]` es su código de salida.
 
@@ -33,6 +33,7 @@ Las pruebas de escritura contra PostGIS real con la cuenta de la aplicación, `t
 | 10b | falla 1 otra vez: las pruebas con `postgres` | **1** | el `up` salió con 1 (`container … exited (1)`: la base se cortó al iniciar, como en 7a y 7b); el `run` la volvió a arrancar sobre el mismo volumen y llegó a `Healthy`. **5 de 10 en rojo**, las mismas que en 7c |
 | 10c | lo que quedó en la base después de los intentos aceptados | 0 | el tramo `RN99990070` sigue (1), el bacheo sigue (1) y el disparador `TR_Tramos_Trazabilidad` está habilitado (`O`): los tres intentos que dejarían rastro en los datos se deshicieron |
 | 10d | lo que quedó encendido | 0 | nada |
+| 11 | **falla 1, corrida limpia** (2026-12-10): `up`, las pruebas con `postgres`, lo que quedó en la base y lo encendido | **1** | el `up` llegó a `Healthy` (rc 0), sin el corte del inicio de 10b; **5 de 10 en rojo**, las mismas que en 7c y 10b; en la base, tramo 1, bacheo 1 y disparador `O`; nada encendido |
 
 ## Lo que sirve a quien escribe
 
@@ -1414,4 +1415,309 @@ $ docker ps -a --filter name=guias-g2b-n58 --format '{{.Names}}'
 $ docker volume ls --filter name=guias-g2b-n58 --format '{{.Name}}'
 [rc=0]
 2026-12-09T20:43:04-03:00
+```
+
+### 11. Falla provocada 1, corrida limpia
+
+La falla 1 de 10b otra vez, sobre una base nueva y con las mismas órdenes, porque en 10b el `up` salió con 1. Esta vez el `up` terminó en `Healthy` y el `run` encontró la base corriendo. Las cinco en rojo son las de 7c y 10b, y la base queda como estaba (10c).
+
+```text
+2026-12-10T01:17:30-03:00
+$ docker compose --env-file ../../../../pruebas.env up -d --wait db
+ Network guias-rm-n58_default Creating 
+ Volume guias-rm-n58_datos Creating 
+ Volume guias-rm-n58_datos Created 
+ Network guias-rm-n58_default Created 
+ Container guias-rm-n58-db-1 Creating 
+ Container guias-rm-n58-db-1 Created 
+ Container guias-rm-n58-db-1 Starting 
+ Container guias-rm-n58-db-1 Started 
+ Container guias-rm-n58-db-1 Waiting 
+ Container guias-rm-n58-db-1 Healthy 
+[rc=0]
+$ docker compose --env-file ../../../../pruebas.env logs db 2>&1 | grep -E 'initdb.d|ERROR|FATAL|ready to accept|shut down'
+db-1  | 2026-12-10 04:19:24.565 UTC [400] LOG:  database system was shut down at 2026-12-10 04:18:23 UTC
+db-1  | 2026-12-10 04:19:24.588 UTC [394] LOG:  database system is ready to accept connections
+db-1  | /usr/local/bin/docker-entrypoint.sh: sourcing /docker-entrypoint-initdb.d/10_postgis.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/20-cuentas.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/30-esquema.sh
+db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/50-datos.sql
+db-1  | waiting for server to shut down....2026-12-10 04:19:44.691 UTC [394] LOG:  received fast shutdown request
+db-1  | 2026-12-10 04:20:27.968 UTC [394] LOG:  database system is shut down
+db-1  | 2026-12-10 04:20:28.996 UTC [798] LOG:  database system was shut down at 2026-12-10 04:20:27 UTC
+db-1  | 2026-12-10 04:20:29.000 UTC [1] LOG:  database system is ready to accept connections
+2026-12-10T01:20:29-03:00
+$ docker compose --env-file ../../../../pruebas.env run --rm -e "ConnectionStrings__TramosPruebas=Host=db;Port=5432;Database=tramos;Username=postgres;Password=$POSTGRES_PASSWORD" pruebas
+ Container guias-rm-n58-db-1 Running 
+ Container guias-rm-n58-db-1 Waiting 
+ Container guias-rm-n58-db-1 Healthy 
+ Container guias-rm-n58-pruebas-run-28efc325dd0c Creating 
+ Container guias-rm-n58-pruebas-run-28efc325dd0c Created 
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EJ-N5.8.Tramos.PostGIS.Tests.csproj (in 1.9 min).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Infrastructure/EJ-N3.15.Tramos.Infrastructure.csproj (in 6 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Domain/EJ-N3.15.Tramos.Domain.csproj (in 1 ms).
+  Restored /repo/Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Application/EJ-N3.15.Tramos.Application.csproj (in 4 ms).
+  EJ-N3.15.Tramos.Domain -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Domain/debug/Tramos.Domain.dll
+  EJ-N3.15.Tramos.Application -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Application/debug/Tramos.Application.dll
+  EJ-N3.15.Tramos.Infrastructure -> /tmp/artefactos/bin/EJ-N3.15.Tramos.Infrastructure/debug/Tramos.Infrastructure.dll
+  EJ-N5.8.Tramos.PostGIS.Tests -> /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+Test run for /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+/tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+NUnit Adapter 5.0.0.0: Test execution started
+Running all tests in /tmp/artefactos/bin/EJ-N5.8.Tramos.PostGIS.Tests/debug/Tramos.PostGIS.Tests.dll
+   NUnit3TestExecutor discovered 10 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
+La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
+  Skipped La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [4 ms]
+  Error Message:
+   OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
+  Standard Output Messages:
+ OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
+
+SaveChangesAsync del bacheo: 1 fila
+En la base: tramo RN99990020, km 3.250, 1.80 m², estado 1 (Detectado)
+Columnas de Bacheos: Id, TramoId, ProgresivaKm, AreaM2, Estado
+
+  Passed El_alta_de_un_bacheo_con_la_cuenta_de_la_aplicacion_queda_detectado_y_colgado_del_tramo [4 s]
+  Standard Output Messages:
+ SaveChangesAsync del bacheo: 1 fila
+ En la base: tramo RN99990020, km 3.250, 1.80 m², estado 1 (Detectado)
+ Columnas de Bacheos: Id, TramoId, ProgresivaKm, AreaM2, Estado
+
+
+Reloj de la base antes del alta:   2026-12-10T04:23:39.9029810+00:00
+RN99990030 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:39.9162680+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:39.9162680+00:00
+Reloj de la base después del alta: 2026-12-10T04:23:40.5900440+00:00
+
+  Passed El_alta_del_tramo_guarda_el_autor_de_la_identidad_y_la_fecha_del_servidor [692 ms]
+  Standard Output Messages:
+ Reloj de la base antes del alta:   2026-12-10T04:23:39.9029810+00:00
+ RN99990030 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:39.9162680+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:39.9162680+00:00
+ Reloj de la base después del alta: 2026-12-10T04:23:40.5900440+00:00
+
+
+INSERT con FechaDeAlta = 2000-01-01: 1 fila
+RN99990040 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:40.5962700+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:40.5962700+00:00
+
+Cuenta: postgres; superusuario: True; en tramos_aplicacion: True; en tramos_duenio: True
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
+
+RN99990060, escrito por tramos_app con el autor «otra.persona»: AutorDelAlta = otra.persona, FechaDeAlta = 2026-12-10T04:23:42.0723940+00:00, AutorDeLaModificacion = otra.persona, FechaDeModificacion = 2026-12-10T04:23:42.0723940+00:00
+
+  Passed La_fecha_que_manda_quien_escribe_no_cuenta_la_pone_la_base [1 s]
+  Standard Output Messages:
+ INSERT con FechaDeAlta = 2000-01-01: 1 fila
+ RN99990040 en la base: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:40.5962700+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:40.5962700+00:00
+
+
+  Failed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [88 ms]
+  Error Message:
+     la prueba se conecta con una cuenta de administración
+Assert.That(superusuario, Is.False)
+  Expected: False
+  But was:  True
+
+  Stack Trace:
+     at Tramos.PostGIS.Tests.EscriturasConLaCuentaDeLaAppTests.La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion() in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs:line 42
+   at Tramos.PostGIS.Tests.EscriturasConLaCuentaDeLaAppTests.La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion() in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs:line 44
+   at Tramos.PostGIS.Tests.EscriturasConLaCuentaDeLaAppTests.La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion() in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs:line 44
+   at Tramos.PostGIS.Tests.EscriturasConLaCuentaDeLaAppTests.La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion() in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs:line 44
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass3_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at Tramos.PostGIS.Tests.EscriturasConLaCuentaDeLaAppTests.La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion() in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/EscriturasConLaCuentaDeLaAppTests.cs:line 42
+
+
+  Standard Output Messages:
+ Cuenta: postgres; superusuario: True; en tramos_aplicacion: True; en tramos_duenio: True
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
+
+
+  Passed Limite_con_la_cuenta_de_la_aplicacion_la_base_guarda_el_autor_que_le_mandan [260 ms]
+  Standard Output Messages:
+ RN99990060, escrito por tramos_app con el autor «otra.persona»: AutorDelAlta = otra.persona, FechaDeAlta = 2026-12-10T04:23:42.0723940+00:00, AutorDeLaModificacion = otra.persona, FechaDeModificacion = 2026-12-10T04:23:42.0723940+00:00
+
+
+Después del alta:         AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:42.3341660+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:42.3341660+00:00
+UPDATE que también trae AutorDelAlta y FechaDeAlta: 1 fila
+Después de la modificación: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:42.3341660+00:00, AutorDeLaModificacion = beto.carga, FechaDeModificacion = 2026-12-10T04:23:43.5490100+00:00
+
+  Passed Una_modificacion_no_reescribe_ni_el_autor_ni_la_fecha_del_alta [1 s]
+  Standard Output Messages:
+ Después del alta:         AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:42.3341660+00:00, AutorDeLaModificacion = ana.carga, FechaDeModificacion = 2026-12-10T04:23:42.3341660+00:00
+ UPDATE que también trae AutorDelAlta y FechaDeAlta: 1 fila
+ Después de la modificación: AutorDelAlta = ana.carga, FechaDeAlta = 2026-12-10T04:23:42.3341660+00:00, AutorDeLaModificacion = beto.carga, FechaDeModificacion = 2026-12-10T04:23:43.5490100+00:00
+
+
+DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → la base lo aceptó: 1 filas (se deshace)
+
+DELETE FROM "Bacheos" → la base lo aceptó: 1 filas (se deshace)
+
+ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → la base lo aceptó: -1 filas (se deshace)
+
+SET ROLE tramos_duenio → la base lo aceptó: -1 filas (se deshace)
+
+NUnit Adapter 5.0.0.0: Test execution complete
+  Failed No_borra_un_tramo [24 ms]
+  Error Message:
+     Assert.That(caughtException, expression)
+  Expected: <Npgsql.PostgresException>
+  But was:  null
+
+  Stack Trace:
+     at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass3_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden)
+
+
+  Standard Output Messages:
+ DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → la base lo aceptó: 1 filas (se deshace)
+
+
+  Failed No_borra_bacheos [1 ms]
+  Error Message:
+     Assert.That(caughtException, expression)
+  Expected: <Npgsql.PostgresException>
+  But was:  null
+
+  Stack Trace:
+     at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass3_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden)
+   at InvokeStub_LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(Object, Span`1)
+
+
+  Standard Output Messages:
+ DELETE FROM "Bacheos" → la base lo aceptó: 1 filas (se deshace)
+
+
+  Failed No_apaga_el_disparador_de_la_fecha_y_del_autor [339 ms]
+  Error Message:
+     Assert.That(caughtException, expression)
+  Expected: <Npgsql.PostgresException>
+  But was:  null
+
+  Stack Trace:
+     at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass3_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden)
+   at InvokeStub_LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(Object, Span`1)
+
+
+  Standard Output Messages:
+ ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → la base lo aceptó: -1 filas (se deshace)
+
+
+  Failed No_actua_como_la_duenia_de_las_tablas [1 ms]
+  Error Message:
+     Assert.That(caughtException, expression)
+  Expected: <Npgsql.PostgresException>
+  But was:  null
+
+  Stack Trace:
+     at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 47
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Execution.SimpleWorkItem.<>c__DisplayClass3_0.<PerformWork>b__0()
+   at NUnit.Framework.Internal.ContextUtils.<>c__DisplayClass1_0`1.<DoIsolated>b__0(Object _)
+
+1)    at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden) in /repo/Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/tests/EJ-N5.8.Tramos.PostGIS.Tests/LoQueLaCuentaDeLaAppNoPuedeTests.cs:line 36
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at Tramos.PostGIS.Tests.LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(String orden)
+   at InvokeStub_LoQueLaCuentaDeLaAppNoPuedeTests.La_base_rechaza_con_42501(Object, Span`1)
+
+
+  Standard Output Messages:
+ SET ROLE tramos_duenio → la base lo aceptó: -1 filas (se deshace)
+
+
+
+Test Run Failed.
+Total tests: 10
+     Passed: 5
+     Failed: 5
+ Total time: 9.8903 Seconds
+[rc=1]
+2026-12-10T01:24:33-03:00
+$ docker compose --env-file ../../../../pruebas.env exec -T db psql -U postgres -d tramos -c "SELECT (SELECT count(*) FROM \"Tramos\" WHERE \"Codigo\" = 'RN99990070') AS tramo_rn99990070, (SELECT count(*) FROM \"Bacheos\") AS bacheos, (SELECT tgenabled FROM pg_trigger WHERE tgname = 'TR_Tramos_Trazabilidad') AS disparador;"
+ tramo_rn99990070 | bacheos | disparador 
+------------------+---------+------------
+                1 |       1 | O
+(1 row)
+
+[rc=0]
+$ docker compose --env-file ../../../../pruebas.env down -v
+ Container guias-rm-n58-db-1 Stopping 
+ Container guias-rm-n58-db-1 Stopped 
+ Container guias-rm-n58-db-1 Removing 
+ Container guias-rm-n58-db-1 Removed 
+ Volume guias-rm-n58_datos Removing 
+ Network guias-rm-n58_default Removing 
+ Volume guias-rm-n58_datos Removed 
+ Network guias-rm-n58_default Removed 
+[rc=0]
+2026-12-10T01:25:17-03:00
+$ docker ps -a --filter name=guias-rm-n58 --format '{{.Names}}'
+[rc=0]
+$ docker volume ls --filter name=guias-rm-n58 --format '{{.Name}}'
+[rc=0]
+2026-12-10T01:25:17-03:00
 ```

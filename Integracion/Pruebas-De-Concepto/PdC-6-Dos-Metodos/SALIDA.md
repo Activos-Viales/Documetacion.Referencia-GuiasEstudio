@@ -63,7 +63,34 @@ Una API que responde 404 a todo las pasa.
 - **El bacheo (HC-5):** sólo entra en la parte 1 de `caja-negra.sh`. Ninguno de los dos lo tiene en estas etiquetas.
 - **Los datos de partida no son iguales:** B arranca con el conjunto de ejemplo y C sólo con dos rutas.
 - **Lo que el agente leyó y no quedó en la copia de la sesión:** el paso 4 no lo ve.
-- **Una lectura de B por su ruta:** al copiar las sesiones, las rutas locales, también la del repositorio de trabajo, se cambiaron por un marcador. Una lectura de ID-1 por su ruta absoluta quedaría tapada igual, así que el paso 4 no puede verla. Los registros crudos de las sesiones, que no se publican, se buscaron aparte con los mismos términos: tampoco aparece ninguno. El paso 4 no tiene un control positivo, un caso sembrado que tendría que encontrar.
+- **Una lectura de B por su ruta:** al copiar las sesiones, las rutas locales, también la del repositorio de trabajo, se cambiaron por un marcador. Una lectura de ID-1 por su ruta absoluta quedaría tapada igual, así que el paso 4 no puede verla. Los registros crudos de las sesiones, que no se publican, se buscaron aparte con los mismos términos: tampoco aparece ninguno.
+- **El control positivo del paso 4** (corrido el 2026-12-10, sin contenedores, en una copia de `C-Con-SDD/sesiones/` fuera del repositorio, borrada al terminar): con una sesión plantada que lee un archivo de B por su ruta relativa, `leyo-a-b.sh` la encuentra y sale con 1; sin ese archivo, 0. La misma lectura por ruta absoluta, como queda después de la regla de la copia, da 0: ese límite sigue. La salida, recortada a las líneas de cada caso:
+
+```text
+$ diff -r <C-Con-SDD>/sesiones sesiones && echo iguales
+iguales
+### a. sin nada plantado
+sesiones/002-alta-bacheo: 26 archivos, 0 líneas con algún término
+en total: 0
+[rc=0]
+### b. plantado: una lectura de B por su ruta relativa
+$ cat sesiones/002-alta-bacheo/SK-99-plantado.txt
+[herramienta Read] ../../Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/ModificacionDeBacheo/ModificarBacheo.cs
+  [resultado] (plantado: control positivo)
+sesiones/002-alta-bacheo: 27 archivos, 1 líneas con algún término
+sesiones/002-alta-bacheo/SK-99-plantado.txt:1:[herramienta Read] ../../Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/ModificacionDeBacheo/ModificarBacheo.cs
+en total: 1
+[rc=1]
+### c. plantado: la misma lectura por ruta absoluta, tapada por la regla de la copia
+[herramienta Read] <archivo temporal del agente>
+sesiones/002-alta-bacheo: 27 archivos, 0 líneas con algún término
+en total: 0
+[rc=0]
+### d. sin el archivo plantado
+sesiones/002-alta-bacheo: 26 archivos, 0 líneas con algún término
+en total: 0
+[rc=0]
+```
 - **El arranque de la API de C:** en esta corrida contestó a los 2 s. En una corrida anterior del mismo guion no contestó en 60 s, y la espera pasó a 300 s. La causa no se midió.
 
 ## 5. Salida completa

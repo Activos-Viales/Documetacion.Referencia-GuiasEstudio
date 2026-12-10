@@ -28,7 +28,7 @@
 
 1. Escribí tu pedido en un archivo, con un título (`# …`) y un apartado (`### Rótulo`) por cada campo del formulario, sin mirar `issue-de-entrada.md`.
 2. Corré `python3 comprobar.py requerimiento.yml tu-pedido.md`.
-3. Compará tu pedido con `issue-de-entrada.md`, campo por campo, con la lista de verificación de T-N14.3.2: ¿el problema dice a quién le pasa? ¿Cada criterio trae un dato con el que otra persona lo puede mostrar?
+3. Compará tu pedido con `issue-de-entrada.md`, campo por campo, con la lista de verificación de T-N14.3.2: ¿el problema dice a quién le pasa? ¿Cada criterio describe un caso que otra persona puede mostrar, con un dato o con una situación sin dudas?
 
 ## Resultado esperado
 

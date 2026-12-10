@@ -157,7 +157,7 @@ Escribe en la base: se corre sobre un sistema recién levantado, y para repetirl
 
 ## 8. Desde I5: desde cero, en un equipo que nunca lo tuvo
 
-Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. **Sobre I5 todavía no se corrieron de punta a punta:** SIN VERIFICAR. Lo que corrió está en `SALIDA-I5.md`.
+Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. Corrieron sobre I5 el 2026-12-10, desde un clon limpio (`SALIDA-I5.md` y PdC-1): la base nace con sus migraciones y su conjunto de ejemplo, y `probar.sh` da 96 bien y 0 mal. Si el equipo está cargado, los guiones de inicio de la base pueden tardar más que la espera de `up -d --wait`, que entonces dice que la base quedó `unhealthy`: la base termina sola, y un segundo `up -d --wait` levanta la API y el panel.
 
 ```bash
 git clone <dirección-del-repositorio> guias

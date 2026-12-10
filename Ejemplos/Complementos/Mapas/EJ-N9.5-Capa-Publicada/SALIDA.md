@@ -15,6 +15,7 @@
 | 1 | La base de EJ-N9.4 desde cero, más `capa-y-reglas.sql` (paso 70) | lista |
 | 2 | Los datos, cada uno con la cuenta de su vía | el técnico dibuja tres líneas y da de alta un tramo sin código ni ruta; la aplicación da de alta `RN99980010` y lo da de baja. Todo 00000 |
 | 3 | La regla de la provincia | la línea que sale del límite: técnico (modificación y alta) y aplicación (alta), **23514** «el tramo … queda fuera de la provincia»; la cuenta de administración también. **Falla provocada:** con la regla apagada dentro de una transacción, la línea entra (`dentro_de_la_provincia = f`); el `ROLLBACK` la deja como estaba |
+| 3b | Las dos reglas del código (`tests/reglas-del-codigo.sql`, corrida aparte, con `ROLLBACK`) | los dos `CHECK` entran sobre los datos del paso 2; el ejemplo del caso (`RN99990050` con la ruta `RH0001`) y el código de siete dígitos, **23514**; el tramo sin código ni ruta y el alta de la aplicación, 00000; después del `ROLLBACK`, 0 reglas en la tabla |
 | 4 | La cuenta de consulta | la capa publicada trae 3 tramos, con ruta, zona, superficie legible, incompleto y largo en metros; **falla provocada:** la tabla trae 4, con la baja. Consulta no puede deshacer la baja (42501) ni escribir en la capa (55000: la vista no se actualiza) |
 | 5 | QGIS como consulta | la capa publicada, 3 elementos; la tabla, 4; sin edición; la captura del mapa de la capa publicada. rc 0 |
 | 6 | QGIS como técnico | **falla:** el guardado de la línea afuera lo rechaza la base, y QGIS muestra el mensaje de la regla; **edición simultánea:** A y B guardan sin error y queda la línea de B, la última. rc 0 |
@@ -230,4 +231,57 @@ contenedores guias-ej-n9-5 que quedan: 0
 rc final: 0
 [rc=0]
 2026-12-09T13:03:58-03:00
+```
+
+## Paso 3b · las dos reglas del código (corrida aparte)
+
+Corrió el 2026-12-10, de 01:04:43 a 01:06:51, hora de Argentina: los pasos 0 a 2 de `correr.sh`, tal cual, y después, con la cuenta de administración, `tests/reglas-del-codigo.sql`, que hace todo dentro de una transacción y la deshace. Mismas imágenes y mismo lanzador que arriba; las claves, inventadas para la corrida. Los pasos 0 a 2 dieron lo mismo que arriba (todo 00000) y no se repiten. La orden, desde esta carpeta y con la base del paso 1 encendida:
+
+```bash
+docker exec guias-ej-n9-5-pg psql -U postgres -d tramos -f /ej95/tests/reglas-del-codigo.sql
+```
+
+```text
+### 3b · las dos reglas del código (tests/reglas-del-codigo.sql, con ROLLBACK)
+Null display is "(sin dato)".
+BEGIN
+--- administración: los dos CHECK sobre la tabla con los datos del paso 2 (si una fila no cumple, no entran)
+ALTER TABLE
+ALTER TABLE
+SQLSTATE: 00000
+SET
+--- tramos_tecnico: el ejemplo del caso, código RN99990050 con la ruta RH0001
+psql:/ej95/tests/reglas-del-codigo.sql:19: ERROR:  new row for relation "Tramos" violates check constraint "CK_Tramos_RutaDelCodigo"
+SQLSTATE: 23514
+--- tramos_tecnico: un código con otro formato (RN9999005, siete dígitos)
+psql:/ej95/tests/reglas-del-codigo.sql:22: ERROR:  new row for relation "Tramos" violates check constraint "CK_Tramos_CodigoFormato"
+SQLSTATE: 23514
+--- tramos_tecnico: un tramo sin código ni ruta (queda incompleto)
+INSERT 0 1
+SQLSTATE: 00000
+RESET
+SET
+--- tramos_app: el alta de la aplicación, con código y ruta que cumplen
+INSERT 0 1
+SQLSTATE: 00000
+RESET
+--- lo que quedó en la tabla, dentro de la transacción
+   Codigo   | RutaCodigo | incompleto |  AutorDelAlta  
+------------+------------+------------+----------------
+ RN99980010 | RN9998     | f          | ana.carga
+ RN99980020 | RN9998     | f          | ana.carga
+ RN99990020 | RN9999     | f          | ana.carga
+ RN99990030 | RN9999     | f          | beto.carga
+ (sin dato) | (sin dato) | t          | tramos_tecnico
+ (sin dato) | (sin dato) | t          | tramos_tecnico
+(6 rows)
+
+ROLLBACK
+ reglas_del_codigo_despues_del_rollback 
+----------------------------------------
+                                      0
+(1 row)
+
+### cierre
+contenedores guias-ej-n9-5 que quedan: 0
 ```

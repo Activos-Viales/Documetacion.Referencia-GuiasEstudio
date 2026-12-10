@@ -21,9 +21,9 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
-  <!-- El panel del esqueleto (EJ-N1.11), por su ruta en el repositorio: la prueba no lo copia. -->
+  <!-- El panel del caso en el incremento I2 (EJ-N4.20, el ABM de tramos), por su ruta en el repositorio: la prueba no lo copia. -->
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\Ejemplos\01-Clean\EJ-N1.11-Esqueleto\src\EJ-N1.11.Tramos.Panel\EJ-N1.11.Tramos.Panel.csproj" />
+    <ProjectReference Include="..\..\..\..\..\Ejemplos\01-Clean\EJ-N4.20-ABM-Tramos\src\EJ-N4.20.Tramos.Panel\EJ-N4.20.Tramos.Panel.csproj" />
   </ItemGroup>
 
 </Project>

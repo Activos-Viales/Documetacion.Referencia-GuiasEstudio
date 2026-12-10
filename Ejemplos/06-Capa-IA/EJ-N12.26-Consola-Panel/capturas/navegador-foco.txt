@@ -1,0 +1,43 @@
+inicio: 2026-12-10T04:13:02Z
+$ node --version
+v24.18.1
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador-foco.mjs
+[   0.0 s] panel A (redacción guionada (sin red), rol carga) en http://127.0.0.1:5081
+[   0.0 s] panel B (IA apagada, rol carga) en http://127.0.0.1:5082
+[   9.1 s] Chromium 151.0.7922.34
+[   9.1 s] ===== 1280 × 800 =====
+[  25.2 s] OK    1280 la tarjeta elegida ya no está en la página 
+[  25.2 s] OK    1280 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  25.4 s] OK    1280 «Detener» ya no está en la página 
+[  25.4 s] OK    1280 «Detener»: el foco pasa al campo textarea#consola-campo
+[  25.7 s] OK    1280 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  28.7 s] OK    1280 no disponible: el campo ya no está en la página 
+[  28.7 s] OK    1280 no disponible: el foco va al título de la consola h2#consola-titulo
+[  28.7 s] 1280 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  28.8 s] ===== 768 × 1024 =====
+[  30.7 s] OK    768 la tarjeta elegida ya no está en la página 
+[  30.7 s] OK    768 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  30.9 s] OK    768 «Detener» ya no está en la página 
+[  30.9 s] OK    768 «Detener»: el foco pasa al campo textarea#consola-campo
+[  31.2 s] OK    768 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  33.6 s] OK    768 no disponible: el campo ya no está en la página 
+[  33.6 s] OK    768 no disponible: el foco va al título de la consola h2#consola-titulo
+[  33.6 s] 768 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  33.6 s] ===== 390 × 844 =====
+[  34.3 s] OK    390 la tarjeta elegida ya no está en la página 
+[  34.3 s] OK    390 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  34.5 s] OK    390 «Detener» ya no está en la página 
+[  34.5 s] OK    390 «Detener»: el foco pasa al campo textarea#consola-campo
+[  34.8 s] OK    390 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  36.2 s] OK    390 no disponible: el campo ya no está en la página 
+[  36.2 s] OK    390 no disponible: el foco va al título de la consola h2#consola-titulo
+[  36.2 s] 390 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  39.9 s] OK    panel A: sin errores en el registro del servidor 
+[  39.9 s] OK    panel B: sin errores en el registro del servidor 
+[  39.9 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-10T04:13:49Z

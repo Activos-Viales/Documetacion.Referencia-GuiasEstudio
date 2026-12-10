@@ -29,7 +29,7 @@ docker run --rm -it --network none -v "$PWD":/repo -v /tmp/pw:/pw:ro -w /repo/Ej
 ```
 
 - **Red:** sólo para el restore de NuGet y `npm install`/`npm ci`. El navegador corrió con `--network none`: ningún pedido podía salir de la computadora. **Volúmenes:** ninguno. **Base:** ninguna.
-- **Las fallas provocadas** cambian un archivo; el `diff` muestra el cambio, y se deshizo copiando el original de vuelta (`diff` y `cmp` sin diferencias al final). F1 pasa de un contenedor al otro la capa con X e Y al revés. La batería lee siempre `fixture/capa.geojson`: en los apartados 1 y 2, la capa que escribió `dotnet run` con el cambio se puso en lugar de `fixture/capa.geojson` (el `head` del apartado 2 la muestra) y después se restituyó el original (el `cmp` final); esas copias no quedaron registradas. El apartado 4 registra el lado .NET con las órdenes de la guía: `dotnet run` escribe la capa invertida aparte, en `mapa-capa/fixture/.capa-invertida.geojson`.
+- **Las fallas provocadas** cambian un archivo; el `diff` muestra el cambio, y se deshizo copiando el original de vuelta (`diff` y `cmp` sin diferencias al final). F1 pasa de un contenedor al otro la capa con X e Y al revés. La batería lee siempre `fixture/capa.geojson`: en los apartados 1 y 2, la capa que escribió `dotnet run` con el cambio se puso en lugar de `fixture/capa.geojson` (el `head` del apartado 2 la muestra) y después se restituyó el original (el `cmp` final); esas copias no quedaron registradas. El apartado 4 registra el lado .NET con las órdenes de la guía: `dotnet run` escribe la capa invertida aparte, en `mapa-capa/fixture/.capa-invertida.geojson`; el apartado 5, el lado Node: las copias, `npm test` y la vuelta atrás.
 - El archivo de bloqueo lo generó una vez `npm install`, antes de todo; desde ahí, sólo `npm ci`.
 - **La costura** no se volvió a construir: su `dist/` es la de su propia corrida (`ls -l` y `sha256sum` al comienzo del apartado 2).
 
@@ -603,7 +603,7 @@ rc: 0
 
 ### 4 · F1 de punta a punta con las órdenes de la guía, lado .NET
 
-Se volvió a correr el 2026-12-09, de 20:47:52 a 20:48:11, hora de Argentina, en `mcr.microsoft.com/dotnet/sdk:10.0.403` (el mismo digest), desde la carpeta del ejemplo, con el contenedor del apartado 1 y red sólo para el restore. El cambio del paso 2 se hizo con `sed` (el mismo `diff` del apartado 1). Al final, el código vuelve al original y las cinco pruebas pasan. El lado Node de estas órdenes (las copias, `npm test` y la vuelta atrás) no se volvió a correr: queda SIN VERIFICAR, y lo que registra de ese lado es el apartado 2. La capa invertida se borró.
+Se volvió a correr el 2026-12-09, de 20:47:52 a 20:48:11, hora de Argentina, en `mcr.microsoft.com/dotnet/sdk:10.0.403` (el mismo digest), desde la carpeta del ejemplo, con el contenedor del apartado 1 y red sólo para el restore. El cambio del paso 2 se hizo con `sed` (el mismo `diff` del apartado 1). Al final, el código vuelve al original y las cinco pruebas pasan. El lado Node de estas órdenes está en el apartado 5. Para correrlo, este apartado se repitió el 2026-12-10 a las 01:07, hora de Argentina, con el mismo resultado (el `diff`, la capa con la latitud primero y 5 de 5 al volver atrás), y la capa invertida quedó para el lado Node, que la borra al final.
 
 ```text
 2026-12-09T23:47:52+00:00
@@ -670,4 +670,168 @@ A total of 1 test files matched the specified pattern.
 Passed!  - Failed:     0, Passed:     5, Skipped:     0, Total:     5, Duration: 113 ms - Tramos.Capa.Tests.dll (net10.0)
 rc: 0
 2026-12-09T23:48:11+00:00
+```
+
+### 5 · F1 de punta a punta con las órdenes de la guía, lado Node
+
+Corrió el 2026-12-10, de 01:09:41 a 01:09:58, hora de Argentina, en `node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a`, desde `mapa-capa/`, con `--network none` (ningún pedido podía salir: `npm test` usa lo que ya está en `node_modules`), después del apartado 4, con su capa invertida en `fixture/.capa-invertida.geojson`. Las órdenes son las de la guía. La batería atrapa la capa invertida con el límite de la provincia (6 de 7, rc 1), y al final el fixture vuelve a ser el original (`cmp`, rc 0) y la capa invertida se borra.
+
+```text
+2026-12-10T04:09:41+00:00
+
+$ node --version
+v22.23.5
+rc: 0
+
+######## F1 de punta a punta, lado Node: la capa invertida en lugar del fixture
+
+$ cp fixture/capa.geojson /tmp/capa.geojson.orig
+rc: 0
+
+$ cp fixture/.capa-invertida.geojson fixture/capa.geojson
+rc: 0
+
+$ head -c 300 fixture/capa.geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -34.6,
+            -58.4
+          ],
+          [
+            -34.62,
+            -58.35
+          ]
+        ]
+      },
+ 
+rc: 0
+
+$ npm test
+
+> tramos-mapa-capa@0.1.0 test
+> tsc --noEmit -p tsconfig.pruebas.json && esbuild src/pruebas/*.test.ts --bundle --platform=node --format=esm --outdir=build/pruebas && node --test build/pruebas/*.test.js
+
+
+  build/pruebas/capa.test.js       3.4kb
+  build/pruebas/compuerta.test.js  800b 
+
+⚡ Done in 12ms
+TAP version 13
+# [
+#  {
+#   "id": "3f1c2a10-0000-4000-8000-000000000020",
+#   "color": "\#37474f",
+#   "weight": 5,
+#   "className": "capa-tramo"
+#  },
+#  {
+#   "id": "3f1c2a10-0000-4000-8000-000000000030",
+#   "color": "\#8d6e63",
+#   "weight": 5,
+#   "className": "capa-tramo"
+#  },
+#  {
+#   "id": "3f1c2a10-0000-4000-8000-000000000050",
+#   "color": "\#8d6e63",
+#   "weight": 5,
+#   "dashArray": "6 6",
+#   "className": "capa-tramo"
+#  },
+#  {
+#   "id": "b0000000-0000-4000-8000-000000000001",
+#   "color": "\#c62828",
+#   "weight": 2,
+#   "className": "capa-bacheo"
+#  },
+#  {
+#   "id": "b0000000-0000-4000-8000-000000000002",
+#   "color": "\#c62828",
+#   "weight": 2,
+#   "className": "capa-bacheo"
+#  }
+# ]
+# Subtest: el filtro por tipo separa los 3 tramos de los 2 bacheos, sobre los mismos datos
+ok 1 - el filtro por tipo separa los 3 tramos de los 2 bacheos, sobre los mismos datos
+  ---
+  duration_ms: 0.655451
+  type: 'test'
+  ...
+# Subtest: cada posición viene como [longitud, latitud] y cae dentro de la provincia
+not ok 2 - cada posición viene como [longitud, latitud] y cae dentro de la provincia
+  ---
+  duration_ms: 0.497405
+  type: 'test'
+  location: '/repo/Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/mapa-capa/build/pruebas/capa.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: 'longitud fuera de la provincia: [-34.6, -58.4]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///repo/Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/mapa-capa/build/pruebas/capa.test.js:47:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: el estilo pinta por superficie, puntea el incompleto y distingue el bacheo
+ok 3 - el estilo pinta por superficie, puntea el incompleto y distingue el bacheo
+  ---
+  duration_ms: 0.644895
+  type: 'test'
+  ...
+# Subtest: la vista con otra versión, o con un fondo sin atribución, no se dibuja
+ok 4 - la vista con otra versión, o con un fondo sin atribución, no se dibuja
+  ---
+  duration_ms: 1.051133
+  type: 'test'
+  ...
+# Subtest: el acuse es el de la costura: tramo-activado, con la versión de su contrato
+ok 5 - el acuse es el de la costura: tramo-activado, con la versión de su contrato
+  ---
+  duration_ms: 0.246319
+  type: 'test'
+  ...
+# Subtest: el bundle no nombra el servidor de teselas de OpenStreetMap ni trae una plantilla de teselas
+ok 6 - el bundle no nombra el servidor de teselas de OpenStreetMap ni trae una plantilla de teselas
+  ---
+  duration_ms: 1.79089
+  type: 'test'
+  ...
+# Subtest: el bundle exporta las cuatro operaciones que usa la capa de interop de la costura
+ok 7 - el bundle exporta las cuatro operaciones que usa la capa de interop de la costura
+  ---
+  duration_ms: 1.019145
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 445.647891
+rc: 1
+
+######## se vuelve atrás
+
+$ cp /tmp/capa.geojson.orig fixture/capa.geojson && rm fixture/.capa-invertida.geojson
+rc: 0
+
+$ cmp /tmp/capa.geojson.orig fixture/capa.geojson
+rc: 0
+2026-12-10T04:09:58+00:00
 ```

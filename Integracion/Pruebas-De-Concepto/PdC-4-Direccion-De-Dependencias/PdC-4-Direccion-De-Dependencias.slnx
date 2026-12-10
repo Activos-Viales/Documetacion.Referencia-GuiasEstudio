@@ -1,19 +1,21 @@
 <Solution>
-  <!-- La prueba de concepto de la dirección de dependencias. Junta el esqueleto (EJ-N1.11) por su ruta en el
-       repositorio, sin copiarlo, y le suma la prueba del panel. -->
+  <!-- La prueba de concepto de la dirección de dependencias. Junta el caso en el incremento I2 (EJ-N4.20, el ABM de
+       tramos) por su ruta en el repositorio, sin copiarlo, y le suma la prueba del panel. -->
   <Folder Name="/src/">
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.Panel/EJ-N1.11.Tramos.Panel.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/src/EJ-N1.11.Tramos.WebAPI/EJ-N1.11.Tramos.WebAPI.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Application/EJ-N4.20.Tramos.Application.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/EJ-N4.20.Tramos.Contracts.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Domain/EJ-N4.20.Tramos.Domain.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Infrastructure/EJ-N4.20.Tramos.Infrastructure.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/EJ-N4.20.Tramos.Panel.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.WebAPI/EJ-N4.20.Tramos.WebAPI.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Application.Tests/EJ-N1.11.Tramos.Application.Tests.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Domain.Tests/EJ-N1.11.Tramos.Domain.Tests.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.Infrastructure.Tests/EJ-N1.11.Tramos.Infrastructure.Tests.csproj" />
-    <Project Path="../../../Ejemplos/01-Clean/EJ-N1.11-Esqueleto/tests/EJ-N1.11.Tramos.WebAPI.Tests/EJ-N1.11.Tramos.WebAPI.Tests.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Application.Tests/EJ-N4.20.Tramos.Application.Tests.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Domain.Tests/EJ-N4.20.Tramos.Domain.Tests.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj" />
+    <Project Path="../../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/tests/EJ-N4.20.Tramos.WebAPI.Tests/EJ-N4.20.Tramos.WebAPI.Tests.csproj" />
     <Project Path="tests/PdC-4.Tramos.Panel.Tests/PdC-4.Tramos.Panel.Tests.csproj" />
   </Folder>
   <Folder Name="/pruebas/">

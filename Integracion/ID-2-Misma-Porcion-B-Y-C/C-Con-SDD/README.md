@@ -90,7 +90,7 @@ Para rehacer el ciclo de la spec 002 con un agente, las consignas están en `ses
 
 ## Lo que esta carpeta no muestra
 
-- **Que `id2c-i2` pase sus pruebas en esta carpeta.** Se toma de EJ-N8.9, sobre los mismos archivos; es una deducción hasta que se corra. PdC-6 levantó esa etiqueta y su API respondió. La deducción es más débil de lo que parece: en `id2c-i3` el agente subió a 300 s la espera de la conexión en dos archivos de pruebas de la 001, porque borrar y crear la base de pruebas pasaba los 30 s (`SALIDA-I3.md`, sección 3).
+- **Que `id2c-i2` pase sus pruebas en esta carpeta: ya no es una deducción, se midió.** El 2026-12-10, `dotnet test` sobre `git archive id2c-i2`, fuera del repositorio, con las imágenes de `SALIDA-I3.md` (sección 2) y PostGIS real, dio 118 en verde y ninguna falla, las mismas 118 de EJ-N8.9 (`SALIDA-I2.md`, sección 7). Las pruebas de los dos archivos de la 001 a los que el agente subió la espera en `id2c-i3` pasaron acá con la espera de antes, en este equipo y esa noche.
 - **Que cada prueba proteja su criterio.** La matriz de las dos specs se arma por nombres de métodos. Los mutantes se corrieron sólo para la spec 001 (EJ-N8.9, sección 10).
 - **Los hallazgos de analyze, aplicados.** En la spec 002 quedó abierto uno crítico (D1: falta la tarea del registro de avance), no hubo ronda de decisiones sobre el informe, como sí la hubo en E1 (EJ-N8.8, sección 6), y aun así converge dio «Converged».
 - **El mismo contrato que EJ-N3.6.** La spec 001 escribió el suyo: el tramo vive en `/tramos`, no en `/api/tramos`, con otros nombres de campo. PdC-6 lo muestra.

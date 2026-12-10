@@ -5,6 +5,7 @@ La vista por nivel y el estado «sin permiso» sobre la carpeta completa: EJ-N3.
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 08:44:47 a 08:46:33 (hora de Argentina; 11:44:47 a 11:46:33 UTC, como la muestra el contenedor), en tres tramos: pasos 1 a 8, paso 9 y pasos 10 a 14.
+- **El ingreso con la API detenida** (pasos 15 a 17): 2026-12-10, de 01:12:37 a 01:15:15 (hora de Argentina; 04:12:37 a 04:15:15 UTC), en un contenedor del SDK solo, sin base y sin API, con el repositorio de sólo lectura copiado a `/tmp/repo`. El panel corre desde lo compilado en `localhost:5256` con `Api__Direccion=http://localhost:5071/`, donde no escucha nadie. La falla provocada del paso 17 pone el `EndpointsDeSesion.cs` de antes del cambio (el del paso 1), y `cp` lo deshace (`cmp`, rc 0).
 - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (la salida de `dotnet --version` dice `10.0.403`) y `postgis/postgis:18-3.7`, la misma de EJ-N3.11. Su digest no se midió en esta corrida: SIN VERIFICAR.
 - **Paquetes:** ninguno nuevo. `AuthorizeView`, `AuthorizeRouteView` y las políticas del panel vienen con el framework; la API falsa de las pruebas usa `ConfigureTestServices`, de `Microsoft.AspNetCore.Mvc.Testing` 10.0.11, que ya estaba.
 - **Ninguna migración nueva:** el paso 2 lo comprueba.
@@ -50,6 +51,9 @@ docker stop ej-n4-12-pg  # al terminar
 | 12 | **falla provocada:** el alta de la API sin su política, el panel intacto | 0 | el panel sigue igual para el nivel 1 («sólo consulta», sin botón, `/tramos/nuevo` a `/sin-permiso`), pero con la misma cookie el nivel 1 llama a la API y **da de alta RN99990060 (201)**, que queda en la lista. La pantalla no protegió nada |
 | 13 | estado final | 0 | los dos archivos, iguales al original (`cmp`); compila |
 | 14 | los registros | 0 | las cuentas del primer arranque y, en el segundo arranque de la API, «Ya hay cuentas: no se crea el administrador inicial.»; avisos de Data Protection, del puerto y del puerto https |
+| 15 | compilación y pruebas sin base, con el ingreso corregido | 0 y 0 | 0 avisos, 0 errores; 145 en verde y 65 ignoradas, como en el paso 3 |
+| 16 | el ingreso por el panel **con la API detenida** | 0 | la API no contesta (`curl` da 000, rc 7, lo esperado); el ingreso de `carga` da **302 a `/ingreso?estado=sin-api&ReturnUrl=%2Ftramos`**, y esa página dice «El panel no pudo comunicarse con el sistema. Probá de nuevo en unos minutos.» |
+| 17 | **falla provocada:** el ingreso de antes, sin el `catch` | 0 | el mismo ingreso da **500 Internal Server Error**, con `System.Net.Http.HttpRequestException: Connection refused` en el registro del panel. Al volver el archivo, `cmp` da 0 y compila. El rc 1 de la primera orden es el de `diff`, que encuentra las 35 líneas cambiadas (con `pipefail`) |
 
 ## Lo que sirve a quien escribe
 
@@ -435,4 +439,71 @@ warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
 [rc=0]
 2026-12-09T11:46:33+00:00
+```
+
+### 15 a 17. El ingreso con la API detenida (2026-12-10)
+
+```text
+2026-12-10T04:12:37+00:00
+$ dotnet --version
+10.0.403
+[rc=0]
+
+### 15. Compilación y pruebas sin base, con el ingreso corregido
+$ dotnet build EJ-N4.12-Consulta-Sin-Permiso.slnx -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
+    0 Warning(s)
+    0 Error(s)
+[rc=0]
+$ dotnet test EJ-N4.12-Consulta-Sin-Permiso.slnx --no-build 2>&1 | grep -E '^(Passed|Failed)!'
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 37 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    45, Skipped:     0, Total:    45, Duration: 61 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    17, Skipped:    17, Total:    34, Duration: 1 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:     7, Skipped:    48, Total:    55, Duration: 1 s - Tramos.WebAPI.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    66, Skipped:     0, Total:    66, Duration: 3 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+
+### 16. El ingreso por el panel con la API detenida (nadie escucha en localhost:5071)
+$ curl -s -o /dev/null -w "API 5071: %{http_code}\n" http://localhost:5071/capas
+API 5071: 000
+[rc=7]
+$ arrancar
+[rc=0]
+$ ingresar
+HTTP/1.1 302 Found
+Location: /ingreso?estado=sin-api&ReturnUrl=%2Ftramos
+[rc=0]
+$ curl -s 'http://localhost:5256/ingreso?estado=sin-api&ReturnUrl=%2Ftramos' | grep -oE '<p class="msg-state"[^>]*>[^<]*' | acentos
+<p class="msg-state" role="alert">El panel no pudo comunicarse con el sistema. Probá de nuevo en unos minutos.
+[rc=0]
+$ grep -c 'HttpRequestException' /tmp/panel.log
+2
+[rc=0]
+$ parar
+[rc=0]
+
+### 17. Falla provocada: el ingreso de antes, sin el catch
+$ cp src/EJ-N4.12.Tramos.Panel/Cuentas/EndpointsDeSesion.cs /tmp/E.corregido && cp /control/EndpointsDeSesion.orig.cs src/EJ-N4.12.Tramos.Panel/Cuentas/EndpointsDeSesion.cs && diff /tmp/E.corregido src/EJ-N4.12.Tramos.Panel/Cuentas/EndpointsDeSesion.cs | grep -c '^[<>]'
+35
+[rc=1]
+$ dotnet build src/EJ-N4.12.Tramos.Panel -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
+    0 Warning(s)
+    0 Error(s)
+[rc=0]
+$ arrancar
+[rc=0]
+$ ingresar
+HTTP/1.1 500 Internal Server Error
+[rc=0]
+$ grep -m1 -oE 'System.Net.Http.HttpRequestException: [^(]*' /tmp/panel.log
+System.Net.Http.HttpRequestException: Connection refused 
+[rc=0]
+$ parar
+[rc=0]
+$ cp /tmp/E.corregido src/EJ-N4.12.Tramos.Panel/Cuentas/EndpointsDeSesion.cs && cmp /tmp/E.corregido src/EJ-N4.12.Tramos.Panel/Cuentas/EndpointsDeSesion.cs
+[rc=0]
+$ dotnet build src/EJ-N4.12.Tramos.Panel -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
+    0 Warning(s)
+    0 Error(s)
+[rc=0]
+2026-12-10T04:15:15+00:00
 ```

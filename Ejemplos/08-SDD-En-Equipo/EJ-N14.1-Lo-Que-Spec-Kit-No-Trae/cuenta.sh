@@ -2,7 +2,7 @@
 # EJ-N14.1 · Lo que Spec Kit no trae: cuenta de términos de gestión de equipo en el clon de Spec Kit.
 # Uso: ./cuenta.sh <ruta al clon de github/spec-kit> [etiqueta]
 # Busca en el árbol de la etiqueta (git grep), no en la carpeta de trabajo: no depende de cambios locales.
-# Sin distinguir mayúsculas (-i) y como texto fijo (-F): «assign» también cuenta «assigned» o «Assignment».
+# -i no distingue mayúsculas; -F toma el término al pie de la letra. Sin -w: «assign» también cuenta «assigned» o «Assignment».
 set -u
 export LC_ALL=C.UTF-8   # los recortes de contexto cuentan caracteres, no bytes
 SK=${1:?falta la ruta al clon}; TAG=${2:-v1.4.9}

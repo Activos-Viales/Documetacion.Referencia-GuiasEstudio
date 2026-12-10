@@ -25,7 +25,7 @@ Es el panel de EJ-N4.20 más la consola. Contracts y la biblioteca de componente
 | La barra con su token de capa, y que suba a la capa de menú mientras tiene un menú abierto | `wwwroot/css/panel.css` |
 | El alta abierta con los campos puestos (`tramos?alta=1&codigo=…&superficie=…&desde=…&hasta=…`): el destino D-06, que el mapa de EJ-N12.21 dejaba pendiente | `Components/Pages/ListaDeTramos.razor`, `Components/Abm/AbmDeTramos.razor` |
 | Las pruebas de componente, una por estado y una por regla | `tests/EJ-N12.26.Consola.Tests/` |
-| La corrida en el SDK y la del navegador, con las capturas | `corrida/sdk.sh`, `capturas/navegador.sh`, `capturas/navegador.mjs`, `capturas/*.png` |
+| La corrida en el SDK y la del navegador, con las capturas | `corrida/sdk.sh`, `capturas/navegador.sh`, `capturas/navegador.mjs`, `capturas/*.png`; el foco cuando el control se va: `capturas/navegador-foco.sh`, `capturas/navegador-foco.mjs` y `capturas/navegador-foco-ref.mjs` |
 | La corrida con modelo | `corrida/sdk-modelo.sh`, `capturas/navegador-modelo.sh`, `capturas/navegador-modelo.mjs`, `capturas/n12.26-m*.png` |
 
 ## La tabla de estados

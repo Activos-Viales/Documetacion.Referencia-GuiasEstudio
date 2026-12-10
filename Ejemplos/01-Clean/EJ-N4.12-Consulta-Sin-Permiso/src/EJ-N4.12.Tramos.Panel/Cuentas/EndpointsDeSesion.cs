@@ -20,21 +20,30 @@ public static class EndpointsDeSesion
             [FromForm] string? returnUrl, IHttpClientFactory clientes) =>
         {
             var api = clientes.CreateClient(ApiDeTramos.Nombre);
-            using var respuesta = await api.PostAsJsonAsync("api/cuentas/ingreso",
-                new IngresoRequest(usuario ?? "", clave ?? ""));
+            try
+            {
+                using var respuesta = await api.PostAsJsonAsync("api/cuentas/ingreso",
+                    new IngresoRequest(usuario ?? "", clave ?? ""));
 
-            if (respuesta.StatusCode != HttpStatusCode.NoContent
-                || !respuesta.Headers.TryGetValues("Set-Cookie", out var cookies))
-                return Results.Redirect($"/ingreso?estado=rechazado&ReturnUrl={Uri.EscapeDataString(DestinoLocal(returnUrl))}");
+                if (respuesta.StatusCode != HttpStatusCode.NoContent
+                    || !respuesta.Headers.TryGetValues("Set-Cookie", out var cookies))
+                    return Results.Redirect($"/ingreso?estado=rechazado&ReturnUrl={Uri.EscapeDataString(DestinoLocal(returnUrl))}");
 
-            // La API la arma en un pedido HTTP (loopback), y por eso sin Secure. Si el navegador llegó por HTTPS, el
-            // panel se lo pone: así la cookie no viaja nunca por HTTP.
-            foreach (var cookie in cookies)
-                http.Response.Headers.Append("Set-Cookie",
-                    http.Request.IsHttps && !cookie.Contains("; secure", StringComparison.OrdinalIgnoreCase)
-                        ? cookie + "; secure"
-                        : cookie);
-            return Results.Redirect(DestinoLocal(returnUrl));
+                // La API la arma en un pedido HTTP (loopback), y por eso sin Secure. Si el navegador llegó por HTTPS,
+                // el panel se lo pone: así la cookie no viaja nunca por HTTP.
+                foreach (var cookie in cookies)
+                    http.Response.Headers.Append("Set-Cookie",
+                        http.Request.IsHttps && !cookie.Contains("; secure", StringComparison.OrdinalIgnoreCase)
+                            ? cookie + "; secure"
+                            : cookie);
+                return Results.Redirect(DestinoLocal(returnUrl));
+            }
+            catch (HttpRequestException)
+            {
+                // Sin la API, nadie puede verificar la clave: la persona vuelve a la página de ingreso con un aviso,
+                // y no a una página de error (sin este catch, el panel respondía 500).
+                return Results.Redirect($"/ingreso?estado=sin-api&ReturnUrl={Uri.EscapeDataString(DestinoLocal(returnUrl))}");
+            }
         }).AllowAnonymous();
 
         // La salida: el navegador borra la cookie. Es un POST con su token antifalsificación (IFormCollection lo pide),

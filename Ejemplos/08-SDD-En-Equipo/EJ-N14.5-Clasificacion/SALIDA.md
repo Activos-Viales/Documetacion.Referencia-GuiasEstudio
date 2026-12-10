@@ -2,7 +2,7 @@
 
 La comprobación de tres pedidos del caso y de su clasificación. **No hay ejecución contra GitHub ni con un agente:** el ejemplo es un documento. Lo que se corrió son dos órdenes de texto, y su salida se pega entera.
 
-**Fecha:** 2026-12-09 (la salida trae la hora en UTC). **Herramientas:** Python 3.13.5 y PyYAML 6.0.2, en Linux. **Quién:** quien escribió el capítulo, con asistencia de IA. La revisión de un compañero, con las mismas órdenes, queda para la revisión del capítulo.
+**Fecha:** 2026-12-10 (la salida trae la hora en UTC). Se volvió a correr después de cambiar dos frases de `clasificacion.md`: quién decide que entra el pedido 2 y por qué el pedido 3 no es un defecto. **Herramientas:** Python 3.13.5 y PyYAML 6.0.2, en Linux. **Quién:** quien escribió el capítulo, con asistencia de IA. La revisión de un compañero, con las mismas órdenes, queda para la revisión del capítulo.
 
 ## 1. Qué se comprueba
 
@@ -25,19 +25,20 @@ python3 cotejar.py lo-acordado.md clasificacion-apurada.md
 ## 3. La salida completa
 
 ```text
-### fecha: 2026-12-10T00:15:16Z
+### fecha: 2026-12-10T04:03:54Z
 ### $ python3 --version
 Python 3.13.5
 ### sale con 0
 ### $ python3 -c "import yaml; print(yaml.__version__)"
 6.0.2
+### sale con 0
 ### $ sha256sum lo-acordado.md pedido-1-defecto.md pedido-2-idea.md pedido-3-cambio-de-intencion.md clasificacion.md clasificacion-apurada.md cotejar.py ../EJ-N14.3-Issue-De-Entrada/comprobar.py ../EJ-N14.3-Issue-De-Entrada/requerimiento.yml
 5e0bfb9b4bc6a59cf23b276d2f7968787b56f012ae97eb26c76d0143a04121b4  lo-acordado.md
 3827ddb11584d9ee147693b42a12e3aa842008c10d72a85cb245e5adcf5e9af3  pedido-1-defecto.md
 412399422ab0f4ed2c4a0a1715bdc852c1e62f648a9ab53fea055570cffc9307  pedido-2-idea.md
 5e1a6f4e4b6ad01200e07ecc06e4cfaaa6f8930c8b873c46dfdb553ec3c20838  pedido-3-cambio-de-intencion.md
-e2e45a9f898810952d0d8c8f58db08f0ebf9595bab02ebae85a7986da41c12cc  clasificacion.md
-0e0b6cd0f297631d50091d6a2e498707a8752439ec9d437bde1ac1de68a929aa  clasificacion-apurada.md
+a99324e2da1c5a63944f1a57881eef0832e530760b15e5cccba23537775058e9  clasificacion.md
+8b61f93e53265a1a9cdccd12f2892b9c11c8ca3185730f33967f3c1f03957f67  clasificacion-apurada.md
 55bf2897d52dd831b6550c6360356805cd7bf264a6e8496519349a218ee0ee86  cotejar.py
 0eb8d0464a767c993d8403cdbc5ee57bb26e7b1134e02ce3d97574da340a9ab4  ../EJ-N14.3-Issue-De-Entrada/comprobar.py
 3c02c13ca0fce8e57ec22d86c5c4ba26c26f24877d47fe2ed87754e76c881c2b  ../EJ-N14.3-Issue-De-Entrada/requerimiento.yml

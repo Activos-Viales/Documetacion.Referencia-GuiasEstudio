@@ -8,6 +8,7 @@
 4. [Lo que esta salida no prueba](#4-lo-que-esta-salida-no-prueba)
 5. [Salida de los cotejos](#5-salida-de-los-cotejos)
 6. [Cómo se reproduce](#6-cómo-se-reproduce)
+7. [Corrida propia](#7-corrida-propia)
 
 ## 1. Qué es este incremento
 
@@ -46,7 +47,7 @@ Los pasos 1 a 5 son de esta salida; los 6 y 7 se toman de EJ-N8.9.
 
 ## 4. Lo que esta salida no prueba
 
-- **Que `ID-2C-Con-SDD.slnx` compile y pase las pruebas en esta carpeta.** No se corrió (sección 2). La solución suma sólo archivos de la spec, sin código ni proyectos, y los proyectos son los mismos de `EJ-N1.11-Esqueleto.slnx`, con la que EJ-N8.9 corrió sus 118 pruebas. Hasta que se corra, eso es una deducción, no una corrida.
+- **Que `ID-2C-Con-SDD.slnx` compile y pase las pruebas en esta carpeta.** No se corrió en este incremento (sección 2). Se corrió después, el 2026-12-10, sobre `git archive id2c-i2`: 118 en verde y ninguna falla (sección 7).
 - **Que cada prueba proteja su criterio.** El paso 5 mira nombres, como el `grep` de EJ-N8.9 §9: una prueba sin `Assert` también llena la fila. Lo que dice si una prueba se ve en rojo con el criterio roto es la columna de los mutantes de EJ-N8.9 §10: 21 criterios vistos en rojo, 7 sin mutante (CA-1.1, CA-1.5, CA-2.12, CA-3.1, CA-3.2, CA-3.4 y CA-3.6).
 - **El sistema levantado.** No se construyeron las imágenes de la API y del panel ni se subió `compose.yaml`. Eso lo hizo EJ-N8.17 con este código, y lo hace la prueba de concepto PdC-6 con esta carpeta.
 - **Lo que EJ-N8.9 dejó abierto sigue abierto:** T066, T080 y T091 sin marcar en `tasks.md`; los hallazgos de analyze sobre el cambio de E2, sin aplicar (`tasks.md` todavía dice «24 criterios»); las listas de `checklists/`, como quedaron. `tasks.md` y la spec son del agente: no se tocaron.
@@ -112,3 +113,26 @@ rm -rf README.md SALIDA.md sesiones matriz && git add -A
 ```
 
 y tomar `ID-2C-Con-SDD.slnx` de esta carpeta. Los datos del caso son ILUSTRATIVOS. Los valores de la base y la clave de firma de `compose.yaml` y de `appsettings.Development.json` son de desarrollo, rotulados así, e ILUSTRATIVOS. Los archivos de `.specify/` y `.claude/skills/` son de Spec Kit (GitHub, licencia MIT, «Copyright GitHub, Inc.»), en la etiqueta `v1.4.9`.
+
+## 7. Corrida propia
+
+La suite de `id2c-i2`, corrida fuera de las sesiones del agente y fuera del repositorio de guías.
+
+- **Fecha:** 2026-12-10, de 01:17:44 a 01:25:16 (hora de Argentina), en un equipo Linux con Docker Engine 29.10.1.
+- **Código:** `git archive id2c-i2` (`af27cb3`) de esta carpeta, extraído en un directorio de trabajo fuera del repositorio. Nada se compiló antes: el archivo no trae `bin/` ni `obj/`.
+- **Imágenes:** las de `SALIDA-I3.md`, sección 2: `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb7462…`) para compilar y probar, con el usuario del equipo, y `postgis/postgis:18-3.7` (`sha256:d15ce4957381…`) como base de pruebas, en la misma red, con las credenciales de desarrollo de `compose.yaml` (`tramos`/`tramos`, ILUSTRATIVAS).
+- **La orden**, dentro del contenedor del SDK, en la carpeta extraída, con `TRAMOS_PRUEBAS_DB=Host=db;Port=5432;Database=tramos_pruebas;Username=tramos;Password=tramos`:
+
+```text
+$ dotnet --version && dotnet tool restore && dotnet test ID-2C-Con-SDD.slnx -c Release
+10.0.403
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+(tool restore: rc 0)
+Passed!  - Failed:     0, Passed:    26, Skipped:     0, Total:    26, Duration: 89 ms - Tramos.Domain.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 191 ms - Tramos.Application.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 13 s - Tramos.Infrastructure.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    48, Skipped:     0, Total:    48, Duration: 53 s - Tramos.WebAPI.Tests.dll (net10.0)
+rc test=0
+```
+
+La salida de `dotnet test` va filtrada a las líneas de resumen de cada suite, a los errores y a los avisos de compilación: no hubo ni errores ni avisos `CS`. **Resultado: 118 en verde, 0 fallas, 0 ignoradas**, las mismas 118 de EJ-N8.9. Las pruebas de Infrastructure y de WebAPI corrieron contra PostgreSQL con PostGIS real. Al terminar se bajaron la base y la red, y no quedó ningún contenedor.

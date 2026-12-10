@@ -4,7 +4,7 @@
 
 ## 1. Qué se cuenta
 
-En cuántos archivos y en cuántas líneas del repositorio de Spec Kit aparecen trece términos de la gestión de un equipo, y qué es cada aparición. La búsqueda no distingue mayúsculas y toma el término como texto, no como palabra: «assign» también cuenta «assigned» y «Assignment».
+En cuántos archivos y en cuántas líneas del repositorio de Spec Kit aparecen trece términos de la gestión de un equipo, y qué es cada aparición. La búsqueda no distingue mayúsculas (`-i`) y toma el término al pie de la letra, no como un patrón (`-F`). No lleva `-w`, la opción que pide la palabra entera: por eso «assign» también cuenta «assigned» y «Assignment».
 
 Dos alcances:
 

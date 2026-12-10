@@ -14,6 +14,7 @@
 | el botón «Nuevo tramo» dentro de `AuthorizeView` con la política del alta; «sólo consulta» para los demás | `Components/Pages/ListaDeTramos.razor` |
 | el alta desde el panel, `/tramos/nuevo`, con `[Authorize(Policy = Politicas.AltaYModificacion)]`: manda lo escrito a `POST /api/tramos` y muestra el acuse (201), «sin permiso» (403) o el motivo del rechazo (422 y 400) | `Components/Pages/AltaDeTramo.razor` |
 | el nivel de la cuenta en el menú de usuario | `Cuentas/NivelDeLaSesion.cs`, `Components/Layout/Navegacion.razor` |
+| el ingreso con la API detenida: vuelve a la página de ingreso con un aviso (`/ingreso?estado=sin-api`), en vez de responder 500 (`SALIDA.md`, pasos 16 y 17: con el cambio, 302 y el aviso; sin él, 500) | `Cuentas/EndpointsDeSesion.cs`, `Components/Pages/Ingreso.razor` |
 | las pruebas: qué dibuja y qué abre el panel a cada nivel, el alta contra una API falsa (201, 403 y 422), lo que dibuja el enrutador y el nivel en el menú | `tests/EJ-N4.12.Tramos.Panel.Tests/VistaPorNivelTests.cs`, `AltaDesdeElPanelTests.cs`, `RutaProtegidaTests.cs`, `NavegacionTests.cs` |
 | el conjunto de ejemplo del caso, para dar de alta a mano | `sembrar.sql` |
 

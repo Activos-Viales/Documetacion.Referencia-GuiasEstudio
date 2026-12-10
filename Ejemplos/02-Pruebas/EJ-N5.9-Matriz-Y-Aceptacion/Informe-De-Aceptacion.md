@@ -5,9 +5,9 @@ Generado por `src/EJ-N5.9.Informe` desde la matriz y los resultados de la corrid
 ## 1. Datos de la corrida
 
 - **Compromiso:** HC-2 y HC-5 del caso de estudio (ILUSTRATIVO).
-- **Versión del código:** a9d26fc, con cambios locales sin commit.
+- **Versión del código:** d8f1763.
 - **Entorno:** SDK 10.0.403; base: postgis/postgis:18-3.7.
-- **Fecha:** 2026-12-09 23:35 UTC.
+- **Fecha:** 2026-12-10 04:16 UTC.
 - **Suites leídas:** N4.11-WebAPI, N4.11-Domain, N5.9-Aceptacion, N4.11-Application; 102 resultados.
 
 ## 2. Resultado por historia

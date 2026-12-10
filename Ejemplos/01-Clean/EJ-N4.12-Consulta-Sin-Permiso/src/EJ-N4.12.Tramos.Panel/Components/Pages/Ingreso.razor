@@ -29,6 +29,11 @@ else if (Estado == "salida")
 {
     <p class="msg-state">Cerraste la sesión.</p>
 }
+else if (Estado == "sin-api")
+{
+    @* La API no respondió: no se sabe si la clave era buena, así que no se dice nada de ella. *@
+    <p class="msg-state" role="alert">El panel no pudo comunicarse con el sistema. Probá de nuevo en unos minutos.</p>
+}
 
 <form method="post" action="cuenta/ingreso" data-enhance="false" class="form-ingreso">
     <AntiforgeryToken />
@@ -44,7 +49,7 @@ else if (Estado == "salida")
 </form>
 
 @code {
-    /// <summary>Cómo terminó el intento anterior: «rechazado» o «salida».</summary>
+    /// <summary>Cómo terminó el intento anterior: «rechazado», «salida» o «sin-api».</summary>
     [SupplyParameterFromQuery(Name = "estado")]
     public string? Estado { get; set; }
 

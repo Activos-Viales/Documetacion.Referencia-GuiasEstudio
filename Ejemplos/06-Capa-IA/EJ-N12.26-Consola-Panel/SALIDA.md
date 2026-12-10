@@ -50,6 +50,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --ipc=host -v <trabajo>:
 - **El texto se escribe como texto** (A6): una marca dentro de la respuesta se ve tal cual; un destino que no está en el catálogo o al que le falta un argumento no se dibuja, y un argumento con `../` va escapado (`tramos?q=..%2F..%2Fadmin%3Fx%3D1`).
 - **El error repone lo escrito** (B, paso 05): la consulta que tarda más de 8 s pasa por «Buscando…» y «Sigue buscando…» (a los 5 s), y termina en «No pudimos responder ahora. Tu texto quedó en el campo.», con el texto en el campo y el foco ahí.
 - **El foco** (B): al abrir, el compositor; con Escape, el botón que la abrió; en el error, el campo.
+- **El foco cuando el control se va** («El foco cuando el control se va», al final): después de «Detener» y de una sugerencia, el campo; cuando la conversación vence, el título. El respaldo decide por el estado: una variante que pregunta por la referencia al compositor deja el foco en `body`, porque Blazor no anula el `@ref` del componente que salió de la página.
 - **Lo que se anuncia** (A3 y B): un resumen de una línea («RN9999 tiene 2 tramos.»), «Buscando…», «Sigue buscando…», «Elegí una opción.», el error y el no disponible; nunca el texto entero ni los fragmentos.
 - **Nada en el almacenamiento de la pestaña** (B, paso 04): `localStorage` y `sessionStorage` vacíos después de una conversación.
 - **«Revisar y registrar»** (A3 y B, paso 12): la consola arma `tramos?alta=1&codigo=RN99990040&superficie=NoPavimentada&desde=20&hasta=32` desde el catálogo (D-06); el panel abre el asistente del alta con el código y la superficie puestos, y la persona sigue con «Siguiente» y «Dar de alta». A 390 la consola se cierra al ir; a 1280 y 768 queda abierta, debajo del modal (capa 800 contra 100).
@@ -816,3 +817,78 @@ inicio: 2026-12-09T19:41:20Z
 [código de salida: 0]
 fin: 2026-12-09T19:42:27Z
 ```
+
+## El foco cuando el control se va
+
+Corrió el 2026-12-10, con `ConsolaConversacional.razor` como está ahora (`DetenerAsync`, `ElegirSugerenciaAsync`, y `EnfocarEntradaAsync` que decide por el estado). Mismas imágenes y digests que arriba.
+
+- **El SDK**, de 04:09:45 a 04:11:36 UTC: `corrida/sdk.sh` tal como está en el repo, con la orden de «Cómo se abren los contenedores», más un paso al final: la variante R, con `EnfocarEntradaAsync` preguntando sólo por la referencia, publicada aparte en `<trabajo>/pub-ref/panel`. Compila con 0 avisos y 0 errores; el paso 8 (estado final) da 18 de 18; las fallas provocadas 1 y 2 dan 1 de 18 cada una, como en A; el paso 10, la copia igual al original. En el paso 3 falló una prueba que en A había pasado, `La_redaccion_que_inventa_un_numero_no_queda_y_vuelve_la_respuesta_fija`: su aserción `Does.Not.Contain("340")` encontró «340» en la hora de la tarjeta (`datetime="2026-12-10T04:10:46.9340972+00:00"`), no en el texto. Depende de la hora en que corre.
+- **El navegador**, de 04:13:02 a 04:13:49 UTC: `capturas/navegador-foco.sh` y `capturas/navegador-foco.mjs`, copiados a `<trabajo>` como en B; después, `capturas/navegador-foco-ref.mjs` con la variante R. Panel A: redacción guionada y rol de carga; panel B: IA apagada y rol de carga; panel R: la variante, IA apagada.
+
+La variante R, en el SDK:
+
+```text
+$ diff /tmp/consola.bak src/EJ-N12.26.Consola/ConsolaConversacional.razor
+146c146
+<         if (Conversacion.Estado != EstadoDeLaConsola.NoDisponible && compositor is not null) await compositor.EnfocarAsync();
+---
+>         if (compositor is not null) await compositor.EnfocarAsync();
+[rc=1]
+```
+
+`capturas/navegador-foco.txt` (sin las líneas `npm notice`):
+
+```text
+inicio: 2026-12-10T04:13:02Z
+$ node --version
+v24.18.1
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+$ node navegador-foco.mjs
+[   0.0 s] panel A (redacción guionada (sin red), rol carga) en http://127.0.0.1:5081
+[   0.0 s] panel B (IA apagada, rol carga) en http://127.0.0.1:5082
+[   9.1 s] Chromium 151.0.7922.34
+[   9.1 s] ===== 1280 × 800 =====
+[  25.2 s] OK    1280 la tarjeta elegida ya no está en la página 
+[  25.2 s] OK    1280 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  25.4 s] OK    1280 «Detener» ya no está en la página 
+[  25.4 s] OK    1280 «Detener»: el foco pasa al campo textarea#consola-campo
+[  25.7 s] OK    1280 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  28.7 s] OK    1280 no disponible: el campo ya no está en la página 
+[  28.7 s] OK    1280 no disponible: el foco va al título de la consola h2#consola-titulo
+[  28.7 s] 1280 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  28.8 s] ===== 768 × 1024 =====
+[  30.7 s] OK    768 la tarjeta elegida ya no está en la página 
+[  30.7 s] OK    768 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  30.9 s] OK    768 «Detener» ya no está en la página 
+[  30.9 s] OK    768 «Detener»: el foco pasa al campo textarea#consola-campo
+[  31.2 s] OK    768 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  33.6 s] OK    768 no disponible: el campo ya no está en la página 
+[  33.6 s] OK    768 no disponible: el foco va al título de la consola h2#consola-titulo
+[  33.6 s] 768 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  33.6 s] ===== 390 × 844 =====
+[  34.3 s] OK    390 la tarjeta elegida ya no está en la página 
+[  34.3 s] OK    390 una sugerencia (tarjeta): el foco pasa al campo textarea#consola-campo
+[  34.5 s] OK    390 «Detener» ya no está en la página 
+[  34.5 s] OK    390 «Detener»: el foco pasa al campo textarea#consola-campo
+[  34.8 s] OK    390 una sugerencia (píldora): el foco pasa al campo textarea#consola-campo
+[  36.2 s] OK    390 no disponible: el campo ya no está en la página 
+[  36.2 s] OK    390 no disponible: el foco va al título de la consola h2#consola-titulo
+[  36.2 s] 390 no disponible, con Tab desde el título: button[data-accion=nueva]
+[  39.9 s] OK    panel A: sin errores en el registro del servidor 
+[  39.9 s] OK    panel B: sin errores en el registro del servidor 
+[  39.9 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-10T04:13:49Z
+```
+
+`capturas/navegador-foco-ref.txt`, la variante R:
+
+```text
+R 1280: campo en la página: 0; foco después de «no disponible»: body
+R 768: campo en la página: 0; foco después de «no disponible»: body
+R 390: campo en la página: 0; foco después de «no disponible»: body
+panel R, errores en el registro: 15       Unhandled exception rendering component: Unable to focus an invalid element. |       Microsoft.JSInterop.JSException: Unable to focus an invalid element. | fail: Microsoft.AspNetCore.Components.Server.Circuits.CircuitHost[111]
+[ref rc=0]
+```
+
+Con la variante, el campo ya no está en la página y la referencia sigue sin anularse: `EnfocarEntradaAsync` llama a `EnfocarAsync` sobre un elemento que salió, el navegador responde «Unable to focus an invalid element», y el foco queda en `body`.

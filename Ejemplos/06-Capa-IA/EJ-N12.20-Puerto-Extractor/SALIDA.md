@@ -4,11 +4,11 @@ El puerto del extractor, sin modelo: las pruebas, la API con el cliente guionado
 
 ## Qué se corrió
 
-- **Fecha:** 2026-12-09 (hora de Argentina). Paso 1, entre las 20:29 y las 20:32, repetido después de quitar de `ConModeloTests` los valores por omisión de la dirección y del modelo; pasos 2 y 5, de 15:32:35 a 15:33:06; los registros completos de la API (pasos 2 a 4), a las 15:44.
+- **Fecha:** 2026-12-09 (hora de Argentina). Paso 1, entre las 20:29 y las 20:32, repetido después de quitar de `ConModeloTests` los valores por omisión de la dirección y del modelo; pasos 2 y 5, de 15:32:35 a 15:33:06; los registros completos de la API (pasos 3 y 4), a las 15:44; el paso 2, otra vez, el 2026-12-10 a las 01:18 (ver «Cómo se corrió»).
 - **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); `dotnet --version` = `10.0.403`. Con `--user` y `HOME=/tmp`, 2 CPU y 4 GB, en una máquina Linux.
 - **Paquetes**, los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.AI` 10.11.0, `OllamaSharp` 5.5.0, `Microsoft.AspNetCore.Mvc.Testing` 10.0.11, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0.
 - **Sin modelo:** todo corre con el proveedor `guion`. El paso 3 elige `ollama` pero no llama al servidor. Ninguna prueba `[Category("LLM")]` se corrió: lo que hace un modelo de verdad con este puerto queda SIN VERIFICAR aquí y se mide en EJ-N12.25.
-- **Cómo se corrió:** el paso 1, tal como está escrito, con la raíz del repositorio montada en `/repo`. Los pasos 2 a 5, con la carpeta del ejemplo, `global.json` y `Directory.Packages.props` copiados dentro del contenedor a `/tmp/repo`; por eso sus rutas empiezan así. Las órdenes `curl` se corrieron dentro del mismo contenedor, contra `http://127.0.0.1:8080`. La forma de correrlo desde tu máquina es la de cada paso.
+- **Cómo se corrió:** el paso 1, tal como está escrito, con la raíz del repositorio montada en `/repo`. Los pasos 3 a 5, con la carpeta del ejemplo, `global.json` y `Directory.Packages.props` copiados dentro del contenedor a `/tmp/repo`; por eso sus rutas empiezan así. El paso 2 se volvió a correr el 2026-12-10, de 01:17:44 a 01:19:21 (hora de Argentina), tal como está escrito: la orden `docker run` de abajo, con `--name`, 2 CPU y 4 GB, y los cuatro `curl` desde la máquina, afuera del contenedor, contra el puerto publicado en `127.0.0.1:8080`. Las cuatro respuestas fueron las mismas que en la primera corrida, que mandó los `curl` desde adentro del contenedor.
 - **Recortes:** en el paso 1 se quitaron las líneas en blanco. Los pasos 3 y 4 usan `--no-build`: van después del paso 1, que compila.
 
 ## Resultado, paso por paso
@@ -105,26 +105,26 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -p 127.0.0.1:8080:8080 -e ASPN
   mcr.microsoft.com/dotnet/sdk:10.0.403 dotnet run --project src/EJ-N12.20.Tramos.WebAPI --no-launch-profile
 ```
 
-El registro de la API, completo (se corrió con `ASPNETCORE_URLS=http://127.0.0.1:8080`, y se cortó con una señal después de un pedido):
+El registro de la API, completo (con la orden de arriba; se cortó con `docker stop` después de los cuatro pedidos):
 
 ```text
 info: Tramos.WebAPI[0]
       Capa de IA: proveedor guion, modelo (ninguno), servidor (ninguno)
 warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
-      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://127.0.0.1:8080'.
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
 info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://127.0.0.1:8080
+      Now listening on: http://[::]:8080
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.
 info: Microsoft.Hosting.Lifetime[0]
       Hosting environment: Production
 info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /tmp/repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.WebAPI
+      Content root path: /repo/Ejemplos/06-Capa-IA/EJ-N12.20-Puerto-Extractor/src/EJ-N12.20.Tramos.WebAPI
 info: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
 ```
 
-Los cuatro pedidos, cada uno con su respuesta y su código HTTP:
+Los cuatro pedidos, desde la máquina, cada uno con su respuesta y su código HTTP:
 
 ```console
 $ curl -s -w '\n[HTTP %{http_code}]\n' -H 'Content-Type: application/json' \

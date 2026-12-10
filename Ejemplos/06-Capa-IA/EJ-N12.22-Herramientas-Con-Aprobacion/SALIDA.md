@@ -9,7 +9,7 @@ Las dos herramientas con aprobación, sin modelo: las pruebas, la API con el cli
 - **Paquetes**, los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.AI` 10.11.0, `OllamaSharp` 5.5.0, `Microsoft.AspNetCore.Mvc.Testing` 10.0.11, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0.
 - **Sin modelo:** todo corre con el proveedor `guion`. Ninguna prueba `[Category("LLM")]` se corrió: cómo usa un modelo de verdad estas herramientas queda SIN VERIFICAR.
 - **Cómo se corrió:** la carpeta del ejemplo, con `global.json` y `Directory.Packages.props`, se copió dentro del contenedor a `/tmp/repo`; por eso las rutas de la salida empiezan así. La API se levantó con `dotnet bin/Debug/net10.0/Tramos.WebAPI.dll` (ya compilada en el paso 1) y las órdenes `curl` se corrieron dentro del mismo contenedor, contra `http://127.0.0.1:8080`.
-- **Con las órdenes de `README.md`,** el mismo día, de 23:32 a 23:46 UTC: el paso 1 con la raíz del repositorio montada, y el paso 2 con la API publicada en `127.0.0.1:8080` y las órdenes `curl` desde la máquina, afuera del contenedor. Están en «Con la orden de `README.md`» (paso 1) y en «Desde tu máquina» (paso 2). Las dos órdenes `docker run` llevaron, además, `--name` y límites de CPU y memoria. En esa corrida el guion ya tenía su último paso, el de las dos herramientas juntas, que ninguna de estas órdenes usa.
+- **Con las órdenes de `README.md`,** el mismo día, de 23:32 a 23:46 UTC: el paso 1 con la raíz del repositorio montada, y el paso 2 con la API publicada en `127.0.0.1:8080` y las órdenes `curl` desde la máquina, afuera del contenedor. Están en «Con la orden de `README.md`» (paso 1) y en «Desde tu máquina» (paso 2). Las dos órdenes `docker run` llevaron, además, `--name` y límites de CPU y memoria. En esa corrida el guion ya tenía su último paso, el de las dos herramientas juntas, que ninguna de estas órdenes usa: está en el paso 5.
 - **Recortes:** en el paso 1 se quitaron las líneas en blanco y los registros de la API que imprimen las pruebas; en los pasos 3 y 4 se deja de cada prueba roja su mensaje, sin la traza.
 
 ## Resultado, paso por paso
@@ -20,6 +20,7 @@ Las dos herramientas con aprobación, sin modelo: las pruebas, la API con el cli
 | 2 | la API con el guion, 14 situaciones | sin identidad, 401; tarea 1: los dos abiertos (km 3,25 y 7,4), sin el reparado ni el del otro tramo; tarea 2: pedido con tramo y autor, inventario sin cambios hasta aprobar, y un bacheo nuevo con fecha y autor después; el pedido no lo decide otro usuario ni se aprueba dos veces (404); el autor del modelo no se usa; área no dicha, km fuera del tramo y orden escondida en un adjunto: ningún pedido y nada guardado |
 | 3 | falla provocada: escribir sin aprobación | compila; 9 de 28 en rojo: se guarda en la primera petición, sin pedido |
 | 4 | falla provocada: el autor lo dice el modelo | compila; 2 de 28 en rojo: se guarda `jefe.ejemplo` y la herramienta tiene el argumento `autorAlta` |
+| 5 | las dos herramientas juntas (2026-12-10) | sin tramo en la conversación, las dos llamadas se rechazan solas: «La herramienta defectos_abiertos no escribe.» y «No hay un tramo en la conversación: primero consultá los bacheos del tramo.»; con el tramo en foco, la lectura se rechaza sola y la escritura vuelve como pedido; aprobado, el bacheo se guarda |
 
 ## 1. Las pruebas sin modelo
 
@@ -313,9 +314,45 @@ Failed!  - Failed:     2, Passed:    26, Skipped:     0, Total:    28, Duration:
 
 La aprobación sigue y la persona aprobó, pero lo que aprobó decía «Autor: carga.ejemplo (tu usuario)» y se guardó `jefe.ejemplo`: el pedido lo arma el código, y la herramienta escribe otra cosa. Aprobar no alcanza si la herramienta no pasa por el caso de uso.
 
+## 5. Las dos herramientas juntas
+
+El último paso del guion, «Fijate los bacheos y anotá uno de 0,60 m² en el km 3,2 del tramo RN99990020.», pide `defectos_abiertos` y `anotar_bacheo` en la misma respuesta. Corrió el 2026-12-10, de 01:25:32 a 01:26:12 (hora de Argentina), con la API levantada como dice `README.md` («La API, con el guion»), más `--name` y 2 CPU y 4 GB, y las órdenes `curl` desde la máquina, como el usuario de carga, en una conversación nueva: primero sin tramo en foco, después la consulta del tramo, y otra vez el mismo pedido.
+
+### Sin tramo en la conversación
+
+```text
+$ curl -s -w ' [HTTP %{http_code}]' -H 'X-Usuario-Ejemplo: carga.ejemplo' -H 'Content-Type: application/json' -d '{"texto":"Fijate los bacheos y anotá uno de 0,60 m² en el km 3,2 del tramo RN99990020."}' http://127.0.0.1:8080/api/asistente/mensajes
+{"texto":"La aplicación respondió: \"Tool call invocation was rejected by the approver and must not be retried. La herramienta defectos_abiertos no escribe.\" \"Tool call invocation was rejected by the approver and must not be retried. No hay un tramo en la conversación: primero consultá los bacheos del tramo.\"","pendiente":null} [HTTP 200]
+```
+
+### La consulta: el tramo queda en la conversación
+
+```text
+$ curl -s -w ' [HTTP %{http_code}]' -H 'X-Usuario-Ejemplo: carga.ejemplo' -H 'Content-Type: application/json' -d '{"texto":"¿Qué bacheos sin reparar tiene el tramo RN99990020?"}' http://127.0.0.1:8080/api/asistente/mensajes
+{"texto":"La aplicación respondió: {\"tramo\":\"RN99990020\",\"abiertos\":[{\"progresivaKm\":3.25,\"areaM2\":1.80,\"estado\":\"Detectado\"},{\"progresivaKm\":7.40,\"areaM2\":0.95,\"estado\":\"Detectado\"}]}","pendiente":null} [HTTP 200]
+```
+
+### Con el tramo en la conversación, y aprobado
+
+```text
+$ curl -s -w ' [HTTP %{http_code}]' -H 'X-Usuario-Ejemplo: carga.ejemplo' -H 'Content-Type: application/json' -d '{"texto":"Fijate los bacheos y anotá uno de 0,60 m² en el km 3,2 del tramo RN99990020."}' http://127.0.0.1:8080/api/asistente/mensajes
+{"texto":"","pendiente":{"id":"ficc_llamada-5","accion":"Anotar un bacheo nuevo","detalle":["Tramo: RN99990020 (km 0 a 12,5), el último que consultaste","Progresiva: km 3,2","Área: 0,60 m²","Estado: Detectado","Autor: carga.ejemplo (tu usuario)","Fecha: la del momento en que lo apruebes"]}} [HTTP 200]
+
+$ curl -s -w ' [HTTP %{http_code}]' -H 'X-Usuario-Ejemplo: carga.ejemplo' -H 'Content-Type: application/json' -d '{"aprobar":true}' http://127.0.0.1:8080/api/asistente/aprobaciones/ficc_llamada-5
+{"texto":"La aplicación respondió: {\"exito\":true,\"mensaje\":\"Se registró el bacheo en RN99990020, km 3.2, 0.60 m², Detectado, con fecha 2026-12-10T04:26:02+00:00 y autor carga.ejemplo.\",\"id\":\"9daaa106-cdb1-499b-ad00-48252c24a373\"}","pendiente":null} [HTTP 200]
+```
+
+### El inventario después
+
+```text
+$ curl -s -H 'X-Usuario-Ejemplo: carga.ejemplo' 'http://127.0.0.1:8080/api/bacheos?tramo=RN99990020'
+[{"id":"3f2a7c10-0000-4000-8000-000000000001","codigoDeTramo":"RN99990020","progresivaKm":3.25,"areaM2":1.80,"estado":"Detectado","fechaAlta":"2026-11-02T09:15:00-03:00","autorAlta":"carga.ejemplo"},{"id":"3f2a7c10-0000-4000-8000-000000000002","codigoDeTramo":"RN99990020","progresivaKm":7.40,"areaM2":0.95,"estado":"Detectado","fechaAlta":"2026-11-05T11:40:00-03:00","autorAlta":"carga.ejemplo"},{"id":"3f2a7c10-0000-4000-8000-000000000003","codigoDeTramo":"RN99990020","progresivaKm":9.10,"areaM2":2.30,"estado":"Reparado","fechaAlta":"2026-10-20T08:05:00-03:00","autorAlta":"carga.ejemplo"},{"id":"9daaa106-cdb1-499b-ad00-48252c24a373","codigoDeTramo":"RN99990020","progresivaKm":3.2,"areaM2":0.60,"estado":"Detectado","fechaAlta":"2026-12-10T04:26:02.8250773+00:00","autorAlta":"carga.ejemplo"}]
+```
+
+Qué mirar: sin tramo, `ArmarAsync` rechaza las dos llamadas y el guion devuelve los dos motivos tal cual. Con el tramo, rechaza la lectura (no escribe) y arma el pedido de la escritura, que es lo único que ve la persona; el rechazo de la lectura vuelve al bucle con la aprobación. La API se detuvo con `docker stop`, código de salida 0.
+
 ## Lo que no se corrió
 
 - **Con modelo:** `ConModeloTests` (`[Category("LLM")]`) y la API con `IA__Proveedor=ollama`. Si un modelo de verdad pide `defectos_abiertos` antes de anotar, si respeta «tal como la dijo la persona» y qué contesta después de un rechazo: SIN VERIFICAR.
-- **Las dos herramientas juntas:** el último paso del guion, «Fijate los bacheos y anotá uno de 0,60 m² en el km 3,2 del tramo RN99990020.», pide `defectos_abiertos` y `anotar_bacheo` en la misma respuesta. No se corrió contra la API: qué responde, con tramo en la conversación y sin él, es SIN VERIFICAR.
 - **El streaming:** la API no transmite por partes; el guion tampoco.
 - **Concurrencia:** dos pedidos a la vez del mismo usuario esperan su turno (`Conversacion.Turno`); no hay prueba que lo ejercite.

@@ -38,16 +38,16 @@
                         <div class="consola__vacio" data-vacio>
                             <p class="consola__vacio-titulo">¿Qué querés saber de los tramos y los bacheos?</p>
                             <p class="consola__vacio-bajada">Contesto sobre lo que muestra el panel y te llevo a la pantalla. No cargo ni borro datos.</p>
-                            <Sugerencias Textos="SugerenciasActuales" ComoTarjetas="true" OnElegir="PreguntarAsync" />
+                            <Sugerencias Textos="SugerenciasActuales" ComoTarjetas="true" OnElegir="ElegirSugerenciaAsync" />
                         </div>
                     }
                     else
                     {
                         <ListaDelDialogo Turnos="Conversacion.Turnos" Borrador="@Conversacion.Borrador" Demorada="Conversacion.Demorada"
-                                         OnDetener="Conversacion.Detener" OnElegir="ElegirAsync" OnIr="IrAsync" />
+                                         OnDetener="DetenerAsync" OnElegir="ElegirAsync" OnIr="IrAsync" />
                         @if (!Conversacion.Esperando && Conversacion.Borrador is null)
                         {
-                            <Sugerencias Textos="SugerenciasActuales" OnElegir="PreguntarAsync" />
+                            <Sugerencias Textos="SugerenciasActuales" OnElegir="ElegirSugerenciaAsync" />
                         }
                     }
 
@@ -137,9 +137,13 @@
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// El campo; si la conversación no está disponible, el título de la cabecera. Decide por el estado, no por la
+    /// referencia: en «no disponible» el compositor no está en la página.
+    /// </summary>
     private async Task EnfocarEntradaAsync()
     {
-        if (compositor is not null) await compositor.EnfocarAsync();
+        if (Conversacion.Estado != EstadoDeLaConsola.NoDisponible && compositor is not null) await compositor.EnfocarAsync();
         else if (cabecera is not null) await cabecera.Titulo.FocusAsync();
     }
 
@@ -160,6 +164,21 @@
     /// </summary>
     private Task PreguntarAsync(string pregunta) => ConsultarAsync(pregunta, null);
 
+    /// <summary>La sugerencia elegida se oculta mientras se espera: el foco pasa al campo.</summary>
+    private Task ElegirSugerenciaAsync(string sugerencia)
+    {
+        despuesDelRender = EnfocarEntradaAsync;
+        return PreguntarAsync(sugerencia);
+    }
+
+    /// <summary>«Detener» se va con el borrador: el foco pasa al campo.</summary>
+    private Task DetenerAsync()
+    {
+        Conversacion.Detener();
+        despuesDelRender = EnfocarEntradaAsync;
+        return Task.CompletedTask;
+    }
+
     private async Task ConsultarAsync(string pregunta, string? comoSeMuestra)
     {
         texto = "";
@@ -169,6 +188,10 @@
         {
             texto = reponer;
             despuesDelRender = EnfocarEntradaAsync;
+        }
+        else if (Conversacion.Estado == EstadoDeLaConsola.NoDisponible)
+        {
+            despuesDelRender = EnfocarEntradaAsync; // el compositor se fue: el foco va al título
         }
         StateHasChanged();
     }
