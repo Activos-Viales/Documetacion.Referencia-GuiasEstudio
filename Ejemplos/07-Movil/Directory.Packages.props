@@ -2,16 +2,28 @@
   <!--
     Versiones de los paquetes de la guía 7 (Ejemplos/07-Movil/).
     Importa el Directory.Packages.props de la raíz del repo, con todas sus versiones, y fija acá las de la guía 7:
-    las que usa UICascaron en la revisión que la guía cita (temario §5.7.1). MSBuild toma el primer
-    Directory.Packages.props que encuentra subiendo desde el proyecto: éste, para todo lo que está en 07-Movil/.
-    «Update» cambia la versión de un paquete que la raíz ya declara, sin declararlo dos veces (NU1506).
+    las de Demo/Directory.Build.props de UICascaron v0.1.5, la versión que instala el lector
+    (VersionAspNetCore 10.0.16, VersionEfCore 10.0.11). MSBuild toma el primer Directory.Packages.props que
+    encuentra subiendo desde el proyecto: éste, para todo lo que está en 07-Movil/.
+    La diferencia con la raíz: Microsoft.AspNetCore.Components.WebAssembly va acá en 10.0.16, y en la raíz sigue
+    en 10.0.11. Sqlite dice 10.0.11 en los dos. Microsoft.Bcl.Cryptography sólo está acá (abajo).
+    «Update» cambia la versión de un paquete que la raíz ya declara, sin declararlo dos veces (NU1506);
+    «Include» declara uno que la raíz no tiene.
     Cada proyecto referencia el paquete sin versión: <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />.
-    La prueba: EJ-N13.14 restaura con este archivo sin NU1605 (su SALIDA.md, paso 1).
+    La prueba: EJ-N13.14 restaura con este archivo sin NU1605 ni NU1903 (su SALIDA.md).
   -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)..'))" />
 
-  <ItemGroup Label="Guia 7 - movil (temario 5.7.1)">
-    <PackageVersion Update="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.11" />
+  <ItemGroup Label="Guia 7 - movil (UICascaron v0.1.5)">
+    <PackageVersion Update="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
     <PackageVersion Update="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+
+  <!-- Microsoft.Bcl.Cryptography llega de forma transitiva con JwtBearer, en 10.0.2, que tiene un aviso de
+       seguridad (NU1903). Un PackageVersion no fija un paquete transitivo, porque la raíz no activa el fijado
+       transitivo: el proyecto que lo arrastra lo referencia directo, como hace UICascaron v0.1.5 en su receptor
+       (VersionBclCryptography 10.0.16). La raíz no lo declara: va con Include. -->
+  <ItemGroup Label="Guia 7 - transitivos fijados (UICascaron v0.1.5)">
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>

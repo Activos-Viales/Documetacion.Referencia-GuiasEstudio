@@ -11,6 +11,7 @@
 7. La app frente al framework: `diff`, `sha1sum` y `RunAOTCompilation`
 8. Volver de segundo plano, en un emulador
 9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app (2026-12-10)
+10. Con la 0.1.5: el camino del lector sin los rodeos de §9 (2026-12-11)
 
 ## 1. Qué se corrió
 
@@ -629,4 +630,282 @@ real	0m40,272s
 user	0m0,055s
 sys	0m0,036s
 rc=0
+```
+
+## 10. Con la 0.1.5: el camino del lector sin los rodeos de §9
+
+### 10.1 Qué se corrió
+
+Las órdenes de §9.3, con la versión 0.1.5 de UICascaron y sin los rodeos que esa versión quita, en una máquina sin `dotnet`. El framework es la carpeta `Demo/` de la etiqueta `v0.1.5` (`492255b`), exportada en `UICascaron/Demo`; la app se crea en una carpeta vecina, `lector/`.
+
+- **Lo que cambia la 0.1.5 en este camino:** `contenedor.sh` crea sus volúmenes (`fc-nuget` y el nuevo `fc-home`, el `HOME` del contenedor) con el dueño de quien llama y la etiqueta `uicascaron.dueno`; lo que instala `dotnet new install` queda en `fc-home`, así que instalar y crear van en dos llamadas; `guion.sh` da el permiso de ejecución a `contenedor.sh` y a `imagen.sh`; la app trae `.config/dotnet-tools.json` con las herramientas `uicascaron` y `uicascaron-receptor`, y su `index.html` enlaza los tokens de estilo antes de `app.css`.
+- **Imagen:** `fc-demo-build:f327f6144f9b`, id `sha256:46289915b34c…`, la de §1. La receta `Demo/contenedor/Dockerfile` de `v0.1.5` da la misma huella (`sha256sum` → `f327f6144f9b`), así que `imagen.sh` no construye nada: la primera construcción está en §9. Dentro, SDK 10.0.400.
+- **Paquetes:** como en §4, sin token: `UICascaron.Core`, `UICascaron.Content.Kit`, `UICascaron.Tools`, `UICascaron.Receptor` y `UICascaron.Templates` 0.1.5 en un feed local, armado con `scripts/paquetes.sh salida/feed` desde la máquina (rc 0, 58,6 s, sin avisos).
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`, `VersionUICascaron` 0.1.5, `VersionAspNetCore` 10.0.16.
+- **Recursos de cada contenedor:** 2 CPU y 4 GB de memoria.
+- **Fecha:** 2026-12-11, de 01:59 a 02:05 UTC.
+
+### 10.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| 1. Los volúmenes | `docker volume inspect` de los dos volúmenes, después de la primera llamada a `contenedor.sh` | Los dos nacen con la etiqueta `uicascaron.dueno` = `1000:1000`, el usuario de quien llama. La primera restauración ya no da «Access to the path '/nuget/packages' is denied» (§9.2, paso 1), sin cambiar el dueño a mano | 0 |
+| 2. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates::0.1.5` | «UICascaron.Templates@0.1.5 instaló correctamente las siguientes plantillas», `uicascaron-app` | 0 |
+| 3. `dotnet new uicascaron-app`, en otra llamada | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «La plantilla "App de UICascaron (…)" se creó correctamente.» La plantilla sigue instalada en la llamada siguiente (con la 0.1.3, rc 103: §9.2, paso 4) | 0 |
+| 4. Los guiones, antes de `guion.sh` | `ls -l scripts/`; `scripts/contenedor.sh dotnet --version`; `bash scripts/contenedor.sh dotnet --version` | Los tres con `-rw-r--r--`. La llamada directa: «Permiso denegado». Con `bash`, `contenedor.sh` no puede ejecutar `imagen.sh`: «…/scripts/imagen.sh: Permiso denegado» | **126** y **126** |
+| 5. La primera llamada a `guion.sh` | `bash scripts/guion.sh claves` | Clave `demo-2026`. Después, `contenedor.sh` e `imagen.sh` tienen `-rwxr-xr-x`; `guion.sh` sigue con `-rw-r--r--` | 0 |
+| 6. Los guiones, después | `scripts/contenedor.sh dotnet --version` | `10.0.400`: ejecuta `imagen.sh`, que encuentra la imagen y no construye nada | 0 |
+| 7. Las herramientas | `scripts/contenedor.sh dotnet tool restore` y `dotnet tool list` | `uicascaron.tools` 0.1.5 (comando `uicascaron`) y `uicascaron.receptor` 0.1.5 (comando `uicascaron-receptor`), del manifiesto `/work/.config/dotnet-tools.json` | 0 |
+| 8. Los tokens de estilo | `grep -n` en `src/GuiaMovil.Content/wwwroot/index.html` | L17 enlaza `_content/UICascaron.Content.Kit/css/tokens.css`; L18, `css/app.css` | 0 |
+| 9. `guion.sh` | `publicar v1`, `firmar`, `verificar` | Contenido 1.0.0+local, 50 archivos, zip de 3.806.097 B; índice firmado; «verificar: OK — dev/puente-1, firmado por demo-2026» | 0 |
+| 10. El contenido (`net10.0`) | `scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release` | «Compilación correcta», 0 advertencias, 0 errores | 0 |
+| 11. El contenedor nativo (`net10.0-android`) | `scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64` | «Compilación correcta», 0 advertencias, 0 errores, en 1 min 54 s; deja `com.ejemplo.guiamovil-Signed.apk` (49.369.678 B) | 0 |
+
+Lo que muestra la corrida:
+
+1. **Sin los rodeos de §9.** El volumen ya no se cambia de dueño a mano, y la plantilla se instala y se usa en dos llamadas.
+2. **Sin `NU1903`.** Con la 0.1.3, el contenido daba dos avisos `NU1903` por `Microsoft.Extensions.Validation` 10.0.11 (§9.5, paso 7). Con la 0.1.5 (ASP.NET Core 10.0.16), el contenido y el contenedor nativo compilan con 0 advertencias, y `publicar v1` no muestra el aviso.
+3. **El permiso de los guiones lo da `guion.sh`, no `dotnet new`.** La app recién creada tiene los tres guiones sin permiso de ejecución. Hasta la primera llamada a `bash scripts/guion.sh`, `scripts/contenedor.sh` no corre, ni directo ni con `bash` (rc 126). Por eso las órdenes del lector empiezan por `bash scripts/guion.sh claves`, como el `README.md` de la app.
+4. **`ci-local.sh` desde la máquina** con la 0.1.5, sin `NuGetAudit=false`, está en `SALIDA.md` de EJ-N13.10, §9.
+5. **El aviso «Se encontró un problema al comprobar las cargas de trabajo»** de §5 salió sólo en la primera llamada, la que creó el volumen del `HOME`. No se investigó la causa.
+
+### 10.3 Las órdenes, como las corre el lector
+
+```bash
+# En la carpeta donde está el clon UICascaron (con la etiqueta v0.1.5), sin dotnet en la máquina
+mkdir -p lector && cd lector
+
+# 1. La plantilla y la app, en dos llamadas (la instalación queda en el volumen fc-home)
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates::0.1.5
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+cd GuiaMovil
+
+# 2. La primera llamada a guion.sh, con bash: da el permiso a scripts/contenedor.sh y scripts/imagen.sh
+bash scripts/guion.sh claves
+
+# 3. Las herramientas locales y los tokens de estilo
+scripts/contenedor.sh dotnet tool restore
+grep -n 'tokens.css\|app.css' src/GuiaMovil.Content/wwwroot/index.html
+
+# 4. El canal
+bash scripts/guion.sh publicar v1
+bash scripts/guion.sh firmar
+bash scripts/guion.sh verificar
+
+# 5. Las dos piezas
+scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
+scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+```
+
+`FC_DOCKER` sigue haciendo falta en las dos primeras órdenes: el `contenedor.sh` del framework monta `Demo/` en `/work` y trabaja ahí si no se le dice otra cosa (§9.2). Con el token de GitHub Packages, `dotnet new install` necesita las dos variables del paso 1 de §3: ese camino sigue SIN VERIFICAR.
+
+### 10.4 Diferencias entre la corrida y las órdenes del lector
+
+- **La plantilla** se instaló desde el feed local: `dotnet new install UICascaron.Templates::0.1.5 --add-source /work/salida/feed`. El `nuget.config` de la app se cambió como en §4 (el feed `local` habilitado, con los cinco paquetes 0.1.5 copiados en `feed-local/`, y sin la fuente `uicascaron` ni sus credenciales) antes de `dotnet tool restore`.
+- **Los volúmenes y los contenedores** se llamaron de otra manera (`FC_NUGET`, `FC_HOME`, `FC_NOMBRE`), y las opciones de recursos y etiquetas fueron por `FC_DOCKER`, junto con `-v` y `-w` en las dos primeras órdenes. Los volúmenes los creó la llamada de `scripts/paquetes.sh`, la primera a `contenedor.sh`. `FC_IMAGEN` no se usó en ninguna orden del lector: `imagen.sh` dio la imagen existente.
+- **Las llamadas del paso 4 y del paso 6 de §10.2** no son del lector: muestran el permiso antes y después de `guion.sh`. Cada orden corrió dentro de `time`, que suma las líneas `real`, `user` y `sys`.
+- **`dotnet new install`** avisa que `::` está en desuso y propone `UICascaron.Templates@0.1.5`. La orden con `::` anda.
+- **Sin APK de `guion.sh apk` ni `servir`:** el APK del paso 11 es el del contenedor nativo, sin semilla, como en §2.
+
+### 10.5 Salida completa
+
+`<tmp>` es la carpeta de trabajo de la corrida, `<usuario>` el dueño de los archivos y `<volumen>` cada volumen de la corrida.
+
+#### Los volúmenes: `docker volume inspect -f '{{.Name}} {{json .Labels}}'`
+
+```text
+<volumen> {"uicascaron.dueno":"1000:1000"}
+<volumen> {"uicascaron.dueno":"1000:1000"}
+```
+
+#### `dotnet new install`
+
+```text
+2026-12-11T02:00:33Z
+El separador de dos puntos "::" está en desuso en favor del símbolo de "@" para separar el paquete de la versión en la nueva instalación de dotnet. En su caso, esto significa UICascaron.Templates@0.1.5 en lugar de UICascaron.Templates::0.1.5.
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.1.5
+
+UICascaron.Templates@0.1.5 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+
+real	0m3,894s
+user	0m0,105s
+sys	0m0,114s
+rc=0
+```
+
+#### `dotnet new uicascaron-app`, en otra llamada
+
+```text
+2026-12-11T02:00:43Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+
+real	0m3,826s
+user	0m0,120s
+sys	0m0,085s
+rc=0
+```
+
+#### Los guiones antes de `guion.sh`
+
+```text
+2026-12-11T02:00:55Z
+$ ls -l scripts/
+total 56
+-rw-r--r-- 1 <usuario> <usuario>  4753 dic 10 23:00 contenedor.sh
+-rw-r--r-- 1 <usuario> <usuario> 42437 dic 10 23:00 guion.sh
+-rw-r--r-- 1 <usuario> <usuario>   853 dic 10 23:00 imagen.sh
+$ scripts/contenedor.sh dotnet --version
+/bin/bash: línea 1: scripts/contenedor.sh: Permiso denegado
+rc=126
+$ bash scripts/contenedor.sh dotnet --version
+scripts/contenedor.sh: línea 36: <tmp>/lector/GuiaMovil/scripts/imagen.sh: Permiso denegado
+rc=126
+```
+
+#### La primera llamada a `guion.sh` y los guiones después
+
+```text
+2026-12-11T02:01:11Z
+$ bash scripts/guion.sh claves
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEial6jh+tBVU+WZxEishDlbqTApix1ItBACpPgjRU+3H8xCd1KyGsGPP5immV6bVc5K+iCuLxqlqvujZnhaityQ==
+  huella sha256 del SPKI:   a9fe8e48fcbdcdac42dffd4da0699d0f7d52ee3f0a6a12c5f6ebc0e48a1dbb20
+rc=0
+$ ls -l scripts/
+total 56
+-rwxr-xr-x 1 <usuario> <usuario>  4753 dic 10 23:00 contenedor.sh
+-rw-r--r-- 1 <usuario> <usuario> 42437 dic 10 23:00 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 10 23:00 imagen.sh
+$ scripts/contenedor.sh dotnet --version
+10.0.400
+rc=0
+```
+
+#### Las herramientas y los tokens de estilo
+
+```text
+2026-12-11T02:01:27Z
+$ scripts/contenedor.sh dotnet tool restore
+Se restauró la herramienta "uicascaron.tools" (versión "0.1.5"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.1.5"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+$ scripts/contenedor.sh dotnet tool list
+Id. del paquete          Versión      Comandos                 Manifiesto                     
+----------------------------------------------------------------------------------------------
+uicascaron.tools         0.1.5        uicascaron               /work/.config/dotnet-tools.json
+uicascaron.receptor      0.1.5        uicascaron-receptor      /work/.config/dotnet-tools.json
+rc=0
+$ grep -n "tokens.css\|app.css" src/GuiaMovil.Content/wwwroot/index.html
+17:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+18:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+```
+
+#### `guion.sh publicar v1`, `firmar` y `verificar`
+
+```text
+2026-12-11T02:01:38Z
+$ bash scripts/guion.sh publicar v1
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 5,66 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-1/paquetes/contenido-1.0.0.zip
+  archivos: 50 (9846839 B sin comprimir), zip: 3806097 B
+  sha256: 6e6fb75e6b99bacec81f1add302f8bfd71c0cb9521670d76664f0f0b5539d35b
+  compatibleConPuente: >=1.4.0 <2.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+
+real	0m28,296s
+user	0m0,236s
+sys	0m0,194s
+rc=0
+2026-12-11T02:02:07Z
+$ bash scripts/guion.sh firmar
+
+== firmar: índice de dev/puente-1 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-1/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-11 02:02Z · expires 2027-01-10 02:02Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+
+real	0m4,611s
+user	0m0,111s
+sys	0m0,086s
+rc=0
+2026-12-11T02:02:11Z
+$ bash scripts/guion.sh verificar
+verificar: OK — dev/puente-1, firmado por demo-2026, vence el 2027-01-10, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+
+real	0m10,064s
+user	0m0,088s
+sys	0m0,104s
+rc=0
+```
+
+#### El contenido
+
+```text
+2026-12-11T02:02:27Z
+$ scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:04.16
+
+real	0m15,507s
+user	0m0,097s
+sys	0m0,096s
+rc=0
+```
+
+#### El contenedor nativo
+
+```text
+2026-12-11T02:02:47Z
+$ scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 15,03 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:54.35
+
+real	2m14,358s
+user	0m0,102s
+sys	0m0,112s
+rc=0
+$ ls -l src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/*.apk
+-rw-r--r-- 1 <usuario> <usuario> 49226637 dic 10 23:04 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil.apk
+-rw-r--r-- 1 <usuario> <usuario> 49369678 dic 10 23:04 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil-Signed.apk
 ```

@@ -485,3 +485,119 @@ WWW-Authenticate: Bearer error="invalid_token", error_description="The token exp
 [rc 0]
 FIN 2026-12-09T23:51:39Z
 ```
+
+## Tercera corrida: las versiones de la guía 7 alineadas con UICascaron 0.1.5
+
+- **Qué cambió.** `Ejemplos/07-Movil/Directory.Packages.props` toma las versiones de `Demo/Directory.Build.props` de UICascaron `v0.1.5` (`492255b`), la versión que instala el lector: `Microsoft.AspNetCore.Components.WebAssembly` pasa de 10.0.11 a 10.0.16 (`VersionAspNetCore`), y `Microsoft.EntityFrameworkCore.Sqlite` sigue en 10.0.11 (`VersionEfCore`). Su comentario declara la versión de UICascaron y la diferencia con el `Directory.Packages.props` de la raíz, que no cambia.
+- **El aviso de la primera restauración.** Con ese cambio solo, la restauración da `NU1903`: «Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability», en los dos proyectos. El paquete no lo nombra ningún proyecto: llega con JwtBearer, por `Microsoft.IdentityModel.Tokens` 8.19.2, que pide 10.0.2 (`obj/project.assets.json` del receptor). Un `PackageVersion` no fija un paquete transitivo, porque la raíz no activa el fijado transitivo.
+- **El arreglo**, el mismo que UICascaron `v0.1.5` en `Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj`: un `PackageReference` directo a `Microsoft.Bcl.Cryptography` en el proyecto del receptor, con un comentario que dice por qué, y la versión 10.0.16 declarada con `Include` en `Ejemplos/07-Movil/Directory.Packages.props` (la raíz no lo declara). El proyecto de pruebas lo recibe por la referencia al receptor.
+- **Lo que no prueba esta corrida:** ninguno de los dos proyectos usa `Microsoft.AspNetCore.Components.WebAssembly` (`grep -rln WebAssembly` en los `.csproj`, `.props` y `.cs` de esta carpeta: nada). La versión 10.0.16 de ese paquete no se restaura ni se compila acá.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb7462…`, la de las corridas anteriores. Recursos: 2 CPU y 4 GB de memoria.
+- **Dónde:** como en la primera corrida, una copia del repositorio con su misma estructura (`global.json`, los dos `Directory.Packages.props` y esta carpeta), montada en `/repo` con escritura; caché NuGet vacía en cada contenedor.
+- **Fecha:** 2026-12-11, 02:08:42 a 02:09:09 UTC (sin el arreglo) y 02:09:38 a 02:09:57 UTC (con el arreglo).
+
+| Corrida | Restauración | Build | Pruebas |
+| --- | --- | --- | --- |
+| Sin el arreglo | rc 0, 2 avisos `NU1903` (`Microsoft.Bcl.Cryptography` 10.0.2); sin NU1605 | rc 0, 2 avisos, 0 errores | rc 0, 10 de 10 |
+| Con el arreglo | rc 0, sin avisos: ni NU1605 ni NU1903 | rc 0, 0 avisos, 0 errores | rc 0, 10 de 10 |
+
+Con el arreglo, el receptor resuelve JwtBearer 10.0.16, `Microsoft.Bcl.Cryptography` 10.0.16, Sqlite 10.0.11 y EF Core 10.0.11.
+
+### Las órdenes, como las corre el lector
+
+```bash
+dotnet restore EJ-N13.14-Envio-A-La-API.slnx    # sin NU1605 ni NU1903
+dotnet test EJ-N13.14-Envio-A-La-API.slnx       # 10 pruebas
+```
+
+### Diferencias entre la corrida y las órdenes del lector
+
+- Las órdenes corrieron con un guion, en un contenedor sin `-it`, con `--user` y `HOME=/tmp`, sobre la copia del repositorio. El guion separa `restore`, `build` y `test` y suma `dotnet list package --include-transitive`; `dotnet test` del lector hace los tres pasos en uno.
+- La cadena de dependencias de `Microsoft.Bcl.Cryptography` se leyó de `obj/project.assets.json` después de la corrida, fuera del contenedor.
+
+```bash
+#!/usr/bin/env bash
+set -u
+cd /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API
+echo "pwd: $(pwd) · $(id -u):$(id -g) · $(date -u +%FT%TZ)"
+echo '$ dotnet --version'; dotnet --version
+echo '$ dotnet restore EJ-N13.14-Envio-A-La-API.slnx'; dotnet restore EJ-N13.14-Envio-A-La-API.slnx; echo "[rc $?]"
+echo '$ dotnet list src/EJ-N13.14.Hallazgos.Receptor package --include-transitive | grep -E "JwtBearer|Sqlite|Bcl.Cryptography|EntityFrameworkCore |WebAssembly"'
+dotnet list src/EJ-N13.14.Hallazgos.Receptor package --include-transitive | grep -E "JwtBearer|Sqlite|Bcl.Cryptography|EntityFrameworkCore |WebAssembly"
+echo '$ dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore 2>&1 | tail -5'; dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore 2>&1 | tail -5; echo "[rc ${PIPESTATUS[0]}]"
+echo '$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build 2>&1 | tail -3'; dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build 2>&1 | tail -3; echo "[rc ${PIPESTATUS[0]}]"
+echo "FIN $(date -u +%FT%TZ)"
+```
+
+### Salida completa
+
+#### Sin el arreglo
+
+```text
+pwd: /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API · 1000:1000 · 2026-12-11T02:08:42Z
+$ dotnet --version
+10.0.403
+$ dotnet restore EJ-N13.14-Envio-A-La-API.slnx
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/EJ-N13.14-Envio-A-La-API.slnx]
+/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/EJ-N13.14-Envio-A-La-API.slnx]
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 9.56 sec).
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 9.54 sec).
+[rc 0]
+$ dotnet list src/EJ-N13.14.Hallazgos.Receptor package --include-transitive | grep -E "JwtBearer|Sqlite|Bcl.Cryptography|EntityFrameworkCore |WebAssembly"
+/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+   > Microsoft.AspNetCore.Authentication.JwtBearer      10.0.16     10.0.16 
+   > Microsoft.EntityFrameworkCore.Sqlite               10.0.11     10.0.11 
+   > Microsoft.Bcl.Cryptography                           10.0.2  
+   > Microsoft.Data.Sqlite.Core                           10.0.11 
+   > Microsoft.EntityFrameworkCore                        10.0.11 
+   > Microsoft.EntityFrameworkCore.Sqlite.Core            10.0.11 
+$ dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore 2>&1 | tail -5
+/repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.36
+[rc 0]
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build 2>&1 | tail -3
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 3 s - Hallazgos.Receptor.Tests.dll (net10.0)
+[rc 0]
+FIN 2026-12-11T02:09:09Z
+```
+
+#### Con el arreglo
+
+```text
+pwd: /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API · 1000:1000 · 2026-12-11T02:09:38Z
+$ dotnet --version
+10.0.403
+$ dotnet restore EJ-N13.14-Envio-A-La-API.slnx
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 7.18 sec).
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 7.19 sec).
+[rc 0]
+$ dotnet list src/EJ-N13.14.Hallazgos.Receptor package --include-transitive | grep -E "JwtBearer|Sqlite|Bcl.Cryptography|EntityFrameworkCore |WebAssembly"
+   > Microsoft.AspNetCore.Authentication.JwtBearer      10.0.16     10.0.16 
+   > Microsoft.Bcl.Cryptography                         10.0.16     10.0.16 
+   > Microsoft.EntityFrameworkCore.Sqlite               10.0.11     10.0.11 
+   > Microsoft.Data.Sqlite.Core                           10.0.11 
+   > Microsoft.EntityFrameworkCore                        10.0.11 
+   > Microsoft.EntityFrameworkCore.Sqlite.Core            10.0.11 
+$ dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore 2>&1 | tail -5
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.96
+[rc 0]
+$ dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build 2>&1 | tail -3
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - Hallazgos.Receptor.Tests.dll (net10.0)
+[rc 0]
+FIN 2026-12-11T02:09:57Z
+```
