@@ -50,7 +50,14 @@ public class BaseDeUnSoloUsoTests
     }
 
     [OneTimeTearDown]
-    public async Task TirarLaBase() => await _base.DisposeAsync();
+    public async Task TirarLaBase()
+    {
+        // Sin acceso a Docker, el armado falla antes de crear la base: no hay nada que tirar.
+        if (_base is not null)
+        {
+            await _base.DisposeAsync();
+        }
+    }
 
     [Test]
     public async Task La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol()

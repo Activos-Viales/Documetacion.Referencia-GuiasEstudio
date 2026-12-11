@@ -159,6 +159,8 @@ Escribe en la base: se corre sobre un sistema recién levantado, y para repetirl
 
 Es la demostración del cierre: un clon limpio, un equipo sin datos del sistema y sólo contenedores. Los pasos son los de las secciones 2 y 7, en este orden. Corrieron sobre I5 el 2026-12-10, desde un clon limpio (`SALIDA-I5.md`, sección 6, y PdC-1): la base nace con sus migraciones y su conjunto de ejemplo, `probar.sh` da 96 bien y 0 mal, y la aceptación, sobre otra base nueva, corre todas sus pruebas en verde. Si el equipo está cargado, los guiones de inicio de la base pueden tardar más que la espera de `up -d --wait`, que entonces dice que la base quedó `unhealthy`: la base termina sola, y un segundo `up -d --wait` levanta la API y el panel.
 
+Desde el 2026-12-10, `compose.yaml` le da a la base `PGCTLTIMEOUT: "600"`: en el primer arranque, `pg_ctl` espera hasta 600 s (y no 60) a que el servidor temporal de los guiones de inicio arranque y se apague, así un equipo cargado no reinicia la base a mitad de camino. No alarga la espera del `healthcheck`.
+
 ```bash
 git clone <dirección-del-repositorio> guias
 cd guias/Integracion/ID-1-Compromiso-Desde-Cero

@@ -55,7 +55,7 @@ def ancho_texto(t, fam, peso, px):
 
 
 def limpiar(t):
-    """El trazado escribe el código entre comillas invertidas; la pizarra no."""
+    """Los capítulos escriben el código entre comillas invertidas; la pizarra no."""
     return t.replace('`', '')
 
 
@@ -434,7 +434,7 @@ class Pizarra:
                         sw=2, tipo='rotulo')
         yr = self.parrafo(RX0 + 20, y + 60, RX1 - RX0 - 40, d['meta']['rotulo'], 25, peso='b',
                           caja='ROTULO')
-        yr = self.parrafo(RX0 + 20, yr + 6, RX1 - RX0 - 40, 'Fuentes: ' + d['meta']['fuentes'], T_ID,
+        yr = self.parrafo(RX0 + 20, yr + 6, RX1 - RX0 - 40, 'Fuentes: ' + d['meta']['pie_fuentes'], T_ID,
                           color=P['secundario'], caja='ROTULO')
         rot['y1'] = yr + 16
         return max(yfin, rot['y1'])

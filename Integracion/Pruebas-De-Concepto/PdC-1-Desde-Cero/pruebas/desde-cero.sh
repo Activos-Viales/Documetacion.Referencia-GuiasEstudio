@@ -17,6 +17,8 @@
 # tubería da el código de la orden, no el del grep que la filtra): el guion muestra lo mismo y sale con 1 al final.
 set -uo pipefail
 fallas=0
+# Los registros de la construcción y de probar.sh van en una carpeta temporal propia, que se borra al salir.
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 REPO=$1 REF=$2 DIR=$3 VARIABLES=$(readlink -f "$4"); shift 4
 EXTRA=("$@")                                   # -f <override>, si el equipo pide límites (opcional)
 P=guias-id1-cero
@@ -44,7 +46,7 @@ C=(-p $P --env-file "$VARIABLES" -f compose.yaml -f pruebas/cuentas-de-prueba.ya
 
 paso "2. las imágenes, sin caché"
 echo "\$ docker compose -p $P --env-file <variables> -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache"
-docker compose "${C[@]}" build --no-cache > /tmp/pdc1-build.log 2>&1; rc=$?; tail -n 12 /tmp/pdc1-build.log; echo "rc=$rc"
+docker compose "${C[@]}" build --no-cache > "$T/build.log" 2>&1; rc=$?; tail -n 12 "$T/build.log"; echo "rc=$rc"
 [ $rc = 0 ] || alto "no construyó"
 for i in tramos-api tramos-panel; do
   creada=$(docker image inspect -f '{{.Created}}' "$i:$ETIQUETA"); echo "$i:$ETIQUETA creada $creada"
@@ -66,8 +68,8 @@ sql 'select "Codigo" from "Rutas" where "ZonaId" = 1 order by 1'
 
 paso "5. HC-9, segunda cláusula: las pruebas del sistema (zonas y rutas, tramo, bacheo, niveles y autor)"
 echo "\$ bash pruebas/probar.sh $API_PUERTO $PANEL_PUERTO <variables>"
-COMPOSE_PROJECT_NAME=$P bash pruebas/probar.sh "$API_PUERTO" "$PANEL_PUERTO" "$VARIABLES" > /tmp/pdc1-probar.log 2>&1; rc=$?
-grep -E '^=== |^  (bien|MAL): ' /tmp/pdc1-probar.log | grep -E '^=== |MAL' ; tail -n 1 /tmp/pdc1-probar.log; echo "rc=$rc"
+COMPOSE_PROJECT_NAME=$P bash pruebas/probar.sh "$API_PUERTO" "$PANEL_PUERTO" "$VARIABLES" > "$T/probar.log" 2>&1; rc=$?
+grep -E '^=== |^  (bien|MAL): ' "$T/probar.log" | grep -E '^=== |MAL' ; tail -n 1 "$T/probar.log"; echo "rc=$rc"
 [ $rc = 0 ] || fallas=1
 
 paso "6. HC-9, tercera cláusula: las pruebas de integración contra el PostGIS del sistema, sobre una base nueva"

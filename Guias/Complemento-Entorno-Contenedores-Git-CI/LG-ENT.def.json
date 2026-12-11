@@ -5,7 +5,7 @@
   "fecha": "2026-12-08",
   "ancho": 2400,
   "ancho_impresion": 3600,
-  "fuentes": "el trazado del complemento de entorno (§1 a §6) y el temario 2.1.1, §5.8.1",
+  "pie_fuentes": "el complemento de entorno (capítulos U-N6.1 a U-N6.6 y sus temas) y el temario 2.1.1, §5.8.1",
   "arco": "cómo se pasa de un repositorio que comparten tres personas a un sistema que otra persona levanta desde cero, en una computadora que nunca lo tuvo",
   "titulo": "Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema",
   "subtitulo": "Complemento de entorno (núcleo N6) · 6 capítulos, 20 temas y la ficha H-2 · no tiene número de guía: se lee en el paso de cada ruta que lo usa",

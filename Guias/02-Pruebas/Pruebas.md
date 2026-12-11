@@ -3608,7 +3608,7 @@ El servicio de las pruebas en `compose.yaml` es el artefacto de este tema. Comen
 - PostgreSQL 18, [*pg_trigger*](https://www.postgresql.org/docs/18/catalog-pg-trigger.html), documentación oficial: la columna `tgenabled` (consultada el 2026-12-09).
 - Docker, [*Docker Engine security*](https://docs.docker.com/engine/security/): «only trusted users should be allowed to control your Docker daemon» y «This daemon requires `root` privileges unless you opt-in to Rootless mode».
 - PostgreSQL, [*Appendix A. PostgreSQL Error Codes*](https://www.postgresql.org/docs/18/errcodes-appendix.html), donde la página anuncia «November 19, 2026: PostgreSQL 19 Released!».
-- En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/`, con su `SALIDA.md` y su `SALIDA-Testcontainers.md` (corridas del 2026-12-09); `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/`, en `aa7a889`.
+- En este repositorio: `Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/`, con su `SALIDA.md` y su `SALIDA-Testcontainers.md` (corridas del 2026-12-09 y del 2026-12-10); `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/`, en `aa7a889`.
 - Consultadas el 2026-12-09.
 
 <a id="u-n5-5"></a>

@@ -1,5 +1,5 @@
 ---
-doc_id: <lo fija la etapa 6>
+doc_id: caso-de-estudio
 doc_type: case-study
 title: El caso de estudio dado de las guías del proyecto de activos viales
 version: 0.2.1

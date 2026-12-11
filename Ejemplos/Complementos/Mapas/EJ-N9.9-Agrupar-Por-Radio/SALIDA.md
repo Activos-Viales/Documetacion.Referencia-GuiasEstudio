@@ -16,7 +16,7 @@
 - **Motor:** Docker Engine 29.10.1.
 - **Contenedor:** uno, `guias-ej-n9-9`, con `docker run --rm`, `--network none` (sin red), 2 CPU y 4 GB, y esta carpeta montada en `/ej` sólo para lectura. Terminó con salida 0.
 - **`--user` no se usó:** la imagen arranca como root y baja a `postgres` por su cuenta (como en EJ-N9.2).
-- **Datos ILUSTRATIVOS.** El tramo es el sintético `RN99990020` de EJ-N6.6, `LINESTRING(-58.4 -34.6, -58.35 -34.62)`. Las once observaciones, la zona de interés y las cuatro posiciones del agente son inventadas, y cada una se ubica a una distancia elegida en metros desde un punto del tramo (función `sobre_el_tramo`), para que cada grupo se pueda comprobar a mano. Las observaciones de recorrida no están en el diccionario v1 del caso: `observacion` y `clasificacion` son nombres de este ejemplo.
+- **Datos ILUSTRATIVOS.** El tramo es `RN99990020`, con la línea del tramo sintético de EJ-N6.6, `LINESTRING(-58.4 -34.6, -58.35 -34.62)`; EJ-N6.6 guarda ahora esa línea con el código `RN99990040`. Las once observaciones, la zona de interés y las cuatro posiciones del agente son inventadas, y cada una se ubica a una distancia elegida en metros desde un punto del tramo (función `sobre_el_tramo`), para que cada grupo se pueda comprobar a mano. Las observaciones de recorrida no están en el diccionario v1 del caso: `observacion` y `clasificacion` son nombres de este ejemplo.
 - **Los sistemas de referencia son ILUSTRATIVOS:** se guarda en EPSG:4326 (grados) y se mide en EPSG:5348 (POSGAR 2007 / Argentina faja 6, metros), como en EJ-N9.2.
 - **Sin .NET:** el ejemplo es SQL; `global.json` y `Directory.Packages.props` no aplican.
 

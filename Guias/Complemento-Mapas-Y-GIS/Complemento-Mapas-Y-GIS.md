@@ -2519,7 +2519,7 @@ print("lo que QGIS ofrece con esta cuenta:", comun.que_ofrece(capa))
 print("antes:")
 comun.listar(capa)
 
-# Las líneas son ILUSTRATIVAS: la de RN99990020 es la del tramo sintético del complemento de Entorno (EJ-N6.6).
+# Las líneas son ILUSTRATIVAS: la de RN99990020 es la del tramo sintético del complemento de Entorno (EJ-N6.6, donde se llama RN99990040).
 LINEA_20 = QgsGeometry.fromWkt("LINESTRING(-58.4 -34.6, -58.35 -34.62)")
 LINEA_30 = QgsGeometry.fromWkt("LINESTRING(-58.35 -34.62, -58.32 -34.635, -58.3 -34.65)")
 fid = lambda codigo: comun.tramo(capa, codigo).id()
@@ -5801,7 +5801,7 @@ Junta en una sola aplicación lo que este complemento mostró por partes: la geo
     ```
   - Las claves en un archivo **fuera** del repositorio: se copia `.env.example`, por ejemplo a `../../../mapas.env`, y se completan sus cinco claves (`postgres`, la dueña de las tablas, la aplicación, el técnico y la consulta). Ahí van también los puertos (`ID3_PUERTO_API` e `ID3_PUERTO_MAPA`, 8090 y 8091 si no se cambian), el usuario (`ID3_USUARIO`, en Linux `$(id -u):$(id -g)`) y la carpeta donde se baja `playwright-core` (`ID3_MODULOS_NAVEGADOR`). Las claves de la corrida fueron inventadas.
 - **Resultado esperado:** antes del técnico, 0 tramos en la capa y en el mapa. Después, 2 tramos firmados por `tramos_tecnico`, y 2 en el mapa sin ningún pedido afuera. Con el fondo, sus teselas cortadas, ninguna llegada y la atribución visible. Tras la baja, 1. `probar.sh` termina con `rc final: 0`.
-- **Dónde:** `Integracion/ID-3-Tramo-En-El-Mapa/` del repositorio de guías: `README.md`, `compose.yaml`, `pruebas/probar.sh`, `qgis/dibujar-tramos.py`, `api/Program.cs`, `capturas/` y `SALIDA.md`; revisión `bb0be81`, corrida del 2026-12-09.
+- **Dónde:** `Integracion/ID-3-Tramo-En-El-Mapa/` del repositorio de guías: `README.md`, `compose.yaml`, `pruebas/probar.sh`, `qgis/dibujar-tramos.py`, `api/Program.cs`, `capturas/` y `SALIDA.md`; revisión `f8544cf`, corrida del 2026-12-09.
 
 Las órdenes, desde esa carpeta (la corrida pasó los puertos 18080 y 18081 por el archivo de variables):
 
@@ -5937,7 +5937,7 @@ En C1, con el método tradicional, «sin señal, el mapa muestra el tramo y su f
 
 #### 4. Ejemplos concretos
 
-**EJ-N9.8 (AC).** Demuestra por qué el fondo de OSM no anda sin señal y cómo anda uno propio: genera teselas desde un ráster ILUSTRATIVO, arma el mapa con Leaflet 1.9.4 y lo abre en un navegador sin red, con el fondo propio y con el de OSM. Fallas provocadas: F1, el fondo de OSM sin señal; F2, fuera del área sin límites. Precondiciones: Docker Engine y las tres imágenes de abajo; red sólo para `npm ci`. Resultado esperado: con el fondo propio, 12 teselas de 12 cargadas y 0 pedidos afuera; con el de OSM, 0 cargadas y 12 pedidos cortados; 9 de 9 comprobaciones en verde. Dónde: `Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/` del repositorio de guías (`README.md`, `src/`, `tests/`, `capturas/` y `SALIDA.md`; revisión `00047e9`), corrida del 2026-12-09. Las imágenes fueron `qgis/qgis:3.44.16-noble` (digest `sha256:6d433106…284c`; GDAL 3.8.4), `node@sha256:1314fb30…481a` (Node.js 22.23.5, npm 10.9.9; `leaflet` 1.9.4 y `esbuild` 0.28.2, con versión exacta) y `mcr.microsoft.com/playwright:v1.62.1-noble` (digest `sha256:dcc5531e…580e`; Chromium 151.0.7922.34), con Docker Engine 29.10.1. Desde aquí, «las de EJ-N9.8» nombra estas versiones. El código del mapa va en [T-N9.5.2](#t-n9-5-2).
+**EJ-N9.8 (AC).** Demuestra por qué el fondo de OSM no anda sin señal y cómo anda uno propio: genera teselas desde un ráster ILUSTRATIVO, arma el mapa con Leaflet 1.9.4 y lo abre en un navegador sin red, con el fondo propio y con el de OSM. Fallas provocadas: F1, el fondo de OSM sin señal; F2, fuera del área sin límites. Precondiciones: Docker Engine y las tres imágenes de abajo; red sólo para `npm ci`. Resultado esperado: con el fondo propio, 12 teselas de 12 cargadas y 0 pedidos afuera; con el de OSM, 0 cargadas y 12 pedidos cortados; 9 de 9 comprobaciones en verde. Dónde: `Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/` del repositorio de guías (`README.md`, `src/`, `tests/`, `capturas/` y `SALIDA.md`; revisión `f8544cf`), corrida del 2026-12-09. Las imágenes fueron `qgis/qgis:3.44.16-noble` (digest `sha256:6d433106…284c`; GDAL 3.8.4), `node@sha256:1314fb30…481a` (Node.js 22.23.5, npm 10.9.9; `leaflet` 1.9.4 y `esbuild` 0.28.2, con versión exacta) y `mcr.microsoft.com/playwright:v1.62.1-noble` (digest `sha256:dcc5531e…580e`; Chromium 151.0.7922.34), con Docker Engine 29.10.1. Desde aquí, «las de EJ-N9.8» nombra estas versiones. El código del mapa va en [T-N9.5.2](#t-n9-5-2).
 
 El ejemplo no tiene .NET. En la app, el código del mapa lo carga el contenido Blazor WebAssembly por la costura de [U-N4.10](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-10); aquí lo carga una página HTML mínima, para mirar sólo el mapa. No se probó dentro de un WebAssembly.
 
@@ -6470,7 +6470,7 @@ exit $RC
 **`src/capas.sql`** (el archivo entero), las capas y los datos. Se guarda en 4326 y se mide en 5348, como en EJ-N9.2:
 
 ```sql
--- EJ-N9.9 · Las capas y las observaciones del ejemplo. Todo ILUSTRATIVO: el tramo es el sintético de EJ-N6.6 y las
+-- EJ-N9.9 · Las capas y las observaciones del ejemplo. Todo ILUSTRATIVO: el tramo usa la línea del de EJ-N6.6 (allí, RN99990040), y las
 -- observaciones se ubican a una distancia conocida, en metros, para que cada agrupamiento se pueda comprobar a mano.
 -- Se guarda en EPSG:4326 (grados) y se mide en EPSG:5348 (POSGAR 2007, faja 6, metros), como en EJ-N9.2.
 \echo == capas.sql: la extensión, el tramo, las observaciones y una zona de interés

@@ -718,8 +718,8 @@
 <text x="1520" y="8646" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
 <text x="1518" y="8709.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">En el mapa-simple</text>
 <text x="1518" y="8744.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Esta vuelta es el Backlog vivo y la Retrospective: «se realimenta».</text>
-<text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: trazado de la guía 5 (§2, capítulos y temas; §6, concepto de la lámina) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el</text>
-<text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una</text>
-<text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
+<text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas:</text>
+<text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas</text>
+<text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
 <text x="1618" y="8907.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05 2.1 · pizarra · 2026-12-10</text>
 </svg>

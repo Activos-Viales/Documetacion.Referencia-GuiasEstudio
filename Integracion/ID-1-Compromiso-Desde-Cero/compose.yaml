@@ -24,6 +24,10 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
       TRAMOS_DUENIO_CLAVE: ${TRAMOS_DUENIO_CLAVE:?falta TRAMOS_DUENIO_CLAVE en el archivo de variables}
       TRAMOS_APP_CLAVE: ${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      # Cuántos segundos espera pg_ctl a que el servidor arranque o se apague (por omisión, 60). La imagen lo usa sólo
+      # en el primer arranque, con el servidor temporal de los guiones de inicio: en un equipo cargado, ese apagado
+      # puede pasar de 60 s y el contenedor se reinicia. No cambia la espera del healthcheck.
+      PGCTLTIMEOUT: "600"
     volumes:
       # Con PostgreSQL 18 el volumen va en /var/lib/postgresql, nunca en /var/lib/postgresql/data (EJ-N6.6).
       - datos:/var/lib/postgresql

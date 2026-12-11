@@ -203,21 +203,21 @@
    "id": "ARCO",
    "estilo": "arco",
    "texto": "Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias personas, cada una con su agente, sobre el mismo repositorio.",
-   "ancla": "Trazado §6, «La frase del arco»"
+   "ancla": "guía 8, «La lámina de la guía»"
   },
   {
    "t": "texto",
    "id": "ENTRADA",
    "estilo": "entrada",
    "texto": "Llega un pedido y somos varios: ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?",
-   "ancla": "Trazado §6, «La pregunta que abre»"
+   "ancla": "guía 8, «La lámina de la guía»"
   },
   {
    "t": "texto",
    "id": "LECTURA",
    "estilo": "lectura",
    "texto": "Cómo se lee: De arriba abajo, un paso por fila: a la izquierda, el paso y su pregunta; en el centro, lo que deja; a la derecha, el caso. ★ marca lo que es convención de esta guía. En cada caja, quién hace el paso: la persona, su agente o GitHub.",
-   "ancla": "Trazado §6, «Cómo se lee»"
+   "ancla": "guía 8, «La lámina de la guía»"
   },
   {
    "t": "texto",
@@ -228,7 +228,7 @@
  ],
  "mapa": {
   "titulo": "Quién pone qué · T-N14.1.1",
-  "ancla": "Trazado §6, «Qué se ve primero»; T-N14.1.1",
+  "ancla": "guía 8, «La lámina de la guía»; T-N14.1.1",
   "columnas": {
    "a": [
     40,
@@ -270,7 +270,7 @@
     "lineas": [
      "Agente: el local de cada persona. Copilot, asignado a un issue, es otra cosa."
     ],
-    "ancla": "Trazado §6, «Notas»; T-N14.2.2; I4-G18; I4-G24; I4-G25"
+    "ancla": "guía 8, «La lámina de la guía»; T-N14.2.2; I4-G18; I4-G24; I4-G25"
    }
   ],
   "b": [
@@ -329,7 +329,7 @@
        "nombre": "El pedido entra como issue",
        "unidad": "U-N14.3 Relevar: del pedido al issue",
        "pregunta": "¿Qué problema hay, para quién, y cómo sabremos que está resuelto?",
-       "ancla": "Trazado §6, EQ-1; T-N14.3.2"
+       "ancla": "guía 8, «La lámina de la guía», EQ-1; T-N14.3.2"
       },
       {
        "t": "tema",
@@ -353,7 +353,7 @@
        ],
        "persona": "lo escribe.",
        "github": "pone el tipo y la etiqueta.",
-       "ancla": "Trazado §6, EQ-1; T-N14.3.2; I2-F3; T-N14.2.1; GE-F01"
+       "ancla": "guía 8, «La lámina de la guía», EQ-1; T-N14.3.2; I2-F3; T-N14.2.1; GE-F01"
       }
      ],
      "der": [
@@ -363,7 +363,7 @@
        "malo": "«Hay que agregar los bacheos.»",
        "bueno": "Problema: la persona de carga no puede registrar un bacheo sobre un tramo que ya existe.\nCasos de uso: dar de alta un bacheo con su progresiva y su área.\nCriterios: en el tramo RN99990020, un bacheo en el km 3,25 con 1,80 m² queda registrado como detectado; una progresiva fuera del tramo se rechaza.",
        "marca": "ILUSTRATIVO · sale de la historia HC-5 del caso; los separan el problema, los casos de uso y los criterios",
-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.3; Caso-De-Estudio.md, HC-5 (E2)"
+       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.3; Caso-De-Estudio.md, HC-5 (E2)"
       },
       {
        "t": "nota",
@@ -371,7 +371,7 @@
        "lineas": [
         "Vista previa al 9/12/2026: formularios, estados y asignación a Copilot."
        ],
-       "ancla": "Trazado §6, «Notas», y §9.1, 9; U-N14.2; GE-F01; I4-G15; I4-G18"
+       "ancla": "guía 8, «La lámina de la guía»; U-N14.2; GE-F01; I4-G15; I4-G18"
       },
       {
        "t": "remisiones",
@@ -379,7 +379,7 @@
        "items": [
         "→ guía 3"
        ],
-       "ancla": "Trazado §4: T-N7.3.3 y T-N7.3.4, en T-N14.3.2"
+       "ancla": "guía 8, T-N14.3.2: remite a T-N7.3.3 y T-N7.3.4 (guía 3)"
       }
      ]
     }
@@ -397,7 +397,7 @@
        "nombre": "Clasificar",
        "unidad": "U-N14.4 El requerimiento nuevo",
        "pregunta": "¿Es un defecto, un cambio chico, una idea a evaluar o un cambio de intención?",
-       "ancla": "Trazado §6, EQ-2; T-N14.4.1"
+       "ancla": "guía 8, «La lámina de la guía», EQ-2; T-N14.4.1"
       },
       {
        "t": "tema",
@@ -427,7 +427,7 @@
         "- cambio de intención"
        ],
        "persona": "clasifica y elige el camino.",
-       "ancla": "Trazado §6, EQ-2; T-N14.4.1; I3-F1"
+       "ancla": "guía 8, «La lámina de la guía», EQ-2; T-N14.4.1; I3-F1"
       }
      ],
      "der": [
@@ -453,14 +453,14 @@
          "texto": "al paso 4"
         }
        ],
-       "ancla": "Trazado §6, «Rama de EQ-2»; T-N14.4.1; T-N14.4.2; I3-F1"
+       "ancla": "guía 8, «La lámina de la guía», rama de EQ-2; T-N14.4.1; T-N14.4.2; I3-F1"
       },
       {
        "t": "ejemplo",
        "rotulo": "El pedido del caso:",
        "cita": "El alta de bacheos todavía no está en el sistema. Cambio de intención: a la spec.",
        "marca": "ILUSTRATIVO",
-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.5; Caso-De-Estudio.md, I3 (E2)"
+       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.5; Caso-De-Estudio.md, I3 (E2)"
       }
      ]
     }
@@ -478,7 +478,7 @@
        "nombre": "Evaluar · assess (opcional)",
        "unidad": "U-N14.3 Relevar: del pedido al issue",
        "pregunta": "¿Vale la pena especificarlo?",
-       "ancla": "Trazado §6, EQ-3; T-N14.3.3"
+       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.3.3"
       },
       {
        "t": "tema",
@@ -493,7 +493,7 @@
        "id": "T-N14.4.1",
        "titulo": "Quién decide que un pedido se evalúa",
        "es": "En el proyecto Spec Kit, los mantenedores deciden si se evalúa y qué se hace con el veredicto. En un equipo, quién lo decide no aparece en lo leído.",
-       "ancla": "Trazado §6, EQ-3 («Quién»); T-N14.4.1; I2-F3; GE-L04"
+       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.4.1; I2-F3; GE-L04"
       }
      ],
      "cen": [
@@ -507,7 +507,7 @@
         "kill"
        ],
        "agente": "da el veredicto.",
-       "ancla": "Trazado §6, EQ-3; T-N14.3.3; I2-F4"
+       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.3.3; I2-F4"
       }
      ],
      "der": [
@@ -529,7 +529,7 @@
          "texto": "se cierra, con su motivo"
         }
        ],
-       "ancla": "Trazado §6, «Rama de EQ-3»; T-N14.3.3; I2-F4"
+       "ancla": "guía 8, «La lámina de la guía», rama de EQ-3; T-N14.3.3; I2-F4"
       },
       {
        "t": "nota",
@@ -555,7 +555,7 @@
        "nombre": "La spec, con su dueño y su rama ★",
        "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
        "pregunta": "¿Quién responde por esta spec, y en qué rama vive?",
-       "ancla": "Trazado §6, EQ-4; T-N14.5.1"
+       "ancla": "guía 8, «La lámina de la guía», EQ-4; T-N14.5.1"
       },
       {
        "t": "tema",
@@ -578,7 +578,7 @@
        ],
        "persona": "la dueña de la spec, con su agente.",
        "agente": "el local de la dueña.",
-       "ancla": "Trazado §6, EQ-4; T-N14.5.1; T-N11.2.1 (guía 4)"
+       "ancla": "guía 8, «La lámina de la guía», EQ-4; T-N14.5.1; T-N11.2.1 (guía 4)"
       }
      ],
      "der": [
@@ -587,7 +587,7 @@
        "id": "V1-ROT",
        "estilo": "vuelta",
        "texto": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
-       "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1; T-N8.4.2 (guía 5)"
+       "ancla": "guía 8, «La lámina de la guía», vuelta ↺; T-N14.4.3; I3-F1; T-N8.4.2 (guía 5)"
       },
       {
        "t": "tabla",
@@ -620,7 +620,7 @@
         ]
        ],
        "marca": "ILUSTRATIVO · personas, números y nombres de rama inventados",
-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.6 (a); Caso-De-Estudio.md, I2 (E1) e I3 (E2)"
+       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.6 (a); Caso-De-Estudio.md, I2 (E1) e I3 (E2)"
       },
       {
        "t": "remisiones",
@@ -629,7 +629,7 @@
         "→ guía 5",
         "→ LG-05E"
        ],
-       "ancla": "Trazado §6, «Remisiones», y §4: U-N8.1 a U-N8.4"
+       "ancla": "guía 8, «La lámina de la guía»: remite a U-N8.1 a U-N8.4 (guía 5)"
       }
      ]
     }
@@ -647,7 +647,7 @@
        "nombre": "Plan y tareas",
        "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
        "pregunta": "¿Qué tareas hay, y cuáles se reparten?",
-       "ancla": "Trazado §6, EQ-5; T-N14.5.3"
+       "ancla": "guía 8, «La lámina de la guía», EQ-5; T-N14.5.3"
       },
       {
        "t": "tema",
@@ -672,7 +672,7 @@
        ],
        "agente": "arma el plan y las tareas.",
        "persona": "revisa lo que arma su agente.",
-       "ancla": "Trazado §6, EQ-5; T-N14.5.3; T-N14.5.1; GE-L05"
+       "ancla": "guía 8, «La lámina de la guía», EQ-5; T-N14.5.3; T-N14.5.1; GE-L05"
       }
      ],
      "der": [
@@ -681,7 +681,7 @@
        "rotulo": "Las tareas de E2:",
        "cita": "Las reglas del bacheo, el caso de uso del alta, el endpoint y sus pruebas. Bruno las lleva todas con su agente y las sigue en tasks.md: no se reparten, y no hay issues de tarea.",
        "marca": "ILUSTRATIVO",
-       "ancla": "Trazado §6, «El caso de cada paso»; Caso-De-Estudio.md, HC-5 («Estado del código»)"
+       "ancla": "guía 8, «La lámina de la guía»; Caso-De-Estudio.md, HC-5 («Estado del código»)"
       },
       {
        "t": "remisiones",
@@ -690,7 +690,7 @@
         "→ guía 5",
         "→ LG-05E"
        ],
-       "ancla": "Trazado §6, «Remisiones», y §4: T-N8.3.2"
+       "ancla": "guía 8, T-N14.5.3: remite a T-N8.3.2 (guía 5)"
       }
      ]
     }
@@ -708,7 +708,7 @@
        "nombre": "El PR",
        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
        "pregunta": "¿Qué cambia, por qué, y qué issue cierra?",
-       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2"
+       "ancla": "guía 8, «La lámina de la guía», EQ-6; T-N14.6.1; T-N14.6.2"
       },
       {
        "t": "tema",
@@ -739,7 +739,7 @@
        "persona": "lo abre, ella o su agente.",
        "agente": "puede abrirlo.",
        "github": "pide la revisión.",
-       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2; I4-G04"
+       "ancla": "guía 8, «La lámina de la guía», EQ-6; T-N14.6.1; T-N14.6.2; I4-G04"
       }
      ],
      "der": [
@@ -748,7 +748,7 @@
        "rotulo": "El PR de E2:",
        "cita": "Título: «Alta de bacheos sobre un tramo». En la descripción, qué cambia y por qué, y una línea: Closes #15.",
        "marca": "ILUSTRATIVO",
-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.2; I4-G04"
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.2; I4-G04"
       },
       {
        "t": "nota",
@@ -756,7 +756,7 @@
        "lineas": [
         "Closes #n sólo vale contra la rama por defecto."
        ],
-       "ancla": "Trazado §6, «Notas»; T-N14.6.2; I4-G04"
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.2; I4-G04"
       },
       {
        "t": "remisiones",
@@ -764,7 +764,7 @@
        "items": [
         "→ Entorno"
        ],
-       "ancla": "Trazado §6, «Remisiones», y §4: T-N6.1.2"
+       "ancla": "guía 8, T-N14.6.2: remite a T-N6.1.2 (complemento de entorno)"
       }
      ]
     }
@@ -782,7 +782,7 @@
        "nombre": "La revisión",
        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
        "pregunta": "¿Otra persona entiende el cambio y lo aprueba?",
-       "ancla": "Trazado §6, EQ-7; T-N14.6.3"
+       "ancla": "guía 8, «La lámina de la guía», EQ-7; T-N14.6.3"
       },
       {
        "t": "tema",
@@ -804,7 +804,7 @@
         "Request changes"
        ],
        "persona": "otra, nunca el autor.",
-       "ancla": "Trazado §6, EQ-7; T-N14.6.3; I4-G05; I4-G06"
+       "ancla": "guía 8, «La lámina de la guía», EQ-7; T-N14.6.3; I4-G05; I4-G06"
       }
      ],
      "der": [
@@ -813,7 +813,7 @@
        "rotulo": "Quién revisa el PR de E2:",
        "cita": "Ana revisa el PR de Bruno: pide un cambio (Request changes), Bruno lo corrige y Ana lo aprueba (Approve). Bruno, que es el autor, no aprueba su PR.",
        "marca": "ILUSTRATIVO",
-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.3; I4-G06"
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.3; I4-G06"
       }
      ]
     }
@@ -831,7 +831,7 @@
        "nombre": "La fusión",
        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
        "pregunta": "¿Se cumplen las reglas de la rama?",
-       "ancla": "Trazado §6, EQ-8; T-N14.6.4"
+       "ancla": "guía 8, «La lámina de la guía», EQ-8; T-N14.6.4"
       },
       {
        "t": "tema",
@@ -854,7 +854,7 @@
        ],
        "persona": "fusiona.",
        "github": "aplica el ruleset, si el plan de la cuenta lo permite.",
-       "ancla": "Trazado §6, EQ-8; T-N14.6.4; I4-G04; I4-G09"
+       "ancla": "guía 8, «La lámina de la guía», EQ-8; T-N14.6.4; I4-G04; I4-G09"
       }
      ],
      "der": [
@@ -863,7 +863,7 @@
        "rotulo": "La regla que deja fusionar el PR de E2:",
        "cita": "El ruleset de la rama por defecto pide un PR y una aprobación. Con la de Ana, Bruno fusiona: el cambio queda en la rama por defecto y el issue #15 se cierra.",
        "marca": "ILUSTRATIVO",
-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.4; I4-G09; I4-G04"
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.4; I4-G09; I4-G04"
       },
       {
        "t": "nota",
@@ -872,7 +872,7 @@
         "En un repositorio privado, CODEOWNERS y el ruleset piden un plan pago de GitHub.",
         "El ruleset de esta guía apunta sólo a la rama por defecto: los PR contra la rama de la spec entran sin regla, también con plan pago, y se revisan por acuerdo del equipo (Inf.)."
        ],
-       "ancla": "Trazado §6, «Notas», y §5, «El aviso de plan»; T-N14.6.4; T-N14.6.1; GE-F03; GE-F06"
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.4, el aviso del plan; T-N14.6.1; GE-F03; GE-F06"
       },
       {
        "t": "remisiones",
@@ -880,7 +880,7 @@
        "items": [
         "→ Entorno"
        ],
-       "ancla": "Trazado §4: U-N6.6, en T-N14.6.4"
+       "ancla": "guía 8, T-N14.6.4: remite a U-N6.6 (complemento de entorno)"
       }
      ]
     }
@@ -896,7 +896,7 @@
    "desde_y": 0.5,
    "hasta_y": 0.5,
    "rotulo": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
-   "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1"
+   "ancla": "guía 8, «La lámina de la guía», vuelta ↺; T-N14.4.3; I3-F1"
   }
  ],
  "cierre": {
@@ -930,7 +930,7 @@
      "→ guía 3: la historia, el backlog y el Sprint",
      "→ guía 4: el agente"
     ],
-    "ancla": "Trazado §6, «Remisiones», y §4"
+    "ancla": "guía 8, «La lámina de la guía», remisiones"
    }
   ],
   "b": [
@@ -943,14 +943,14 @@
      "Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el proyecto Spec Kit, los mantenedores.",
      "SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo analista."
     ],
-    "ancla": "Trazado §6, zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
+    "ancla": "guía 8, «La lámina de la guía», zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
    }
   ]
  },
  "pie": {
-  "texto": "Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
+  "texto": "Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
   "rotulo": "LG-08 1.0 · pizarra · borrador · 2026-12-09",
   "rotulo_ancho": 760,
-  "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; Trazado §6, «Rótulo»"
+  "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; guía 8, «La lámina de la guía»"
  }
 }

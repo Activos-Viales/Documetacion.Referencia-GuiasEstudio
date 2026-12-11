@@ -9,6 +9,7 @@
 5. [Salida](#5-salida)
 6. [Cómo se reproduce](#6-cómo-se-reproduce)
 7. [El código de salida del guion, corregido (2026-12-10, 06:14)](#7-el-código-de-salida-del-guion-corregido-2026-12-10-0614)
+8. [Con `PGCTLTIMEOUT` en `compose.yaml` y archivos temporales propios (2026-12-10, 22:13)](#8-con-pgctltimeout-en-composeyaml-y-archivos-temporales-propios-2026-12-10-2213)
 
 ## 1. Qué se corrió
 
@@ -715,5 +716,300 @@ $ docker image rm tramos-api:<corrida> tramos-panel:<corrida>
 $ docker ps -a --filter name=guias-id1-cero
 $ docker volume ls --filter name=guias-id1-cero
 06:32:02
+[rc desde-cero.sh: 0]
+```
+
+## 8. Con `PGCTLTIMEOUT` en `compose.yaml` y archivos temporales propios (2026-12-10, 22:13)
+
+Las secciones 1 a 7 quedan como pasaron. Esta sección es una corrida nueva, con dos cambios:
+
+- **`compose.yaml` de ID-1 le da a la base `PGCTLTIMEOUT: "600"`,** que en 7.2 iba en el archivo de límites, fuera del repositorio. La imagen de PostgreSQL usa `pg_ctl` sólo en el primer arranque, para levantar y apagar el servidor temporal de los guiones de inicio (`docker_temp_server_start` y `docker_temp_server_stop` en `docker-entrypoint.sh` de la imagen oficial: `pg_ctl -D "$PGDATA" -m fast -w stop`, <https://github.com/docker-library/postgres/blob/master/docker-entrypoint.sh>), y la variable es cuánto espera: «If not set, the default is 60 seconds» (<https://www.postgresql.org/docs/current/app-pg-ctl.html>). Es el apagado que en la primera vuelta de 7.2 no llegó en 60 s. No cambia la espera del `healthcheck`.
+- **`probar.sh` de ID-1 y este guion escriben en una carpeta temporal propia** (`T=$(mktemp -d)`, que se borra al salir), y no en nombres fijos de `/tmp` del equipo: `probar.sh`, sus respuestas, las cookies de las sesiones, la página de ingreso y las claves que lista; este guion, los registros de la construcción y de `probar.sh`. Lo que muestran es lo mismo, salvo que el ingreso de las cuentas de prueba muestra `curl -c <sesion-carga.txt>` en lugar de la ruta del archivo, como ya lo hacían las otras órdenes con cookie.
+
+**Qué se corrió.**
+
+- **2026-12-10, de 22:13:45 a 22:19:47,** el mismo equipo y las mismas imágenes base que la corrida A (Docker Engine 29.10.1, Docker Compose v5.8.1). El guion, del árbol de trabajo, con un `git clone --branch <rama>` de un repositorio de prueba fuera de éste: `f8544cf` más los cambios sin commit, en un commit de prueba que no se conserva (en la salida, `<commit descartable>`). El árbol de `Integracion/ID-1-Compromiso-Desde-Cero` es `8ef89ea` (`git rev-parse <rama>:Integracion/ID-1-Compromiso-Desde-Cero`); como Git lo calcula por el contenido, un commit con los mismos archivos de ID-1 da el mismo árbol.
+- **El archivo de variables,** afuera, con claves al azar, `ETIQUETA_ID1=rc-int`, la API en el puerto 19380 y el panel en el 19381. **El archivo de límites,** el de 7.2 sin `PGCTLTIMEOUT`: CPU, memoria y etiquetas del equipo para cada servicio, y `healthcheck: {start_period: 600s}` para la base.
+- **Medido aparte, con `docker inspect` del contenedor de la base durante la corrida:** `PGCTLTIMEOUT=600`, que llega de `compose.yaml`, porque el archivo de límites ya no la trae. Y los archivos fijos que escribía la versión anterior (`/tmp/respuesta.txt`, `/tmp/sesion-*.txt`, `/tmp/ingreso.html`, `/tmp/claves-*.txt`) tienen, después de la corrida, la misma hora que antes (la de la corrida 7.2, 06:16 y 06:17); no hay `/tmp/pdc1-*.log`, y no quedó ninguna carpeta temporal nueva.
+
+| Paso | Qué | Resultado |
+| --- | --- | --- |
+| 0 | el directorio, el volumen y las imágenes, antes | no existen |
+| 1 | el clon limpio | `git status --short --ignored` vacío; ni `bin`, ni `obj`, ni `.env` |
+| 2 | `build --no-cache` | rc 0; las dos imágenes, creadas a las 22:14:47, después del inicio |
+| 3 | `up -d --wait` | rc 0; los dos volúmenes, creados a las 22:14:52 |
+| 4 | HC-9, primera cláusula | las cinco migraciones; 2 zonas, 3 rutas, 23 tramos y 1 bacheo; el catálogo; RN9998 y RN9999 en la zona 1 |
+| 5 | `probar.sh`, con la carpeta temporal propia | rc 0: **96 bien, 0 mal** |
+| 6 | sobre una base nueva (volúmenes de 22:15:31): `run --rm integracion` | **rc 0**. `Base`: 110 en verde; las de la cuenta de la aplicación: 8 en verde; **`DesdeCero`: 5 de 5** |
+| 7 | la falla provocada del guion | rc 1, lo esperado: el recorrido da rojo (RN99989000 ya existe, 422); las otras cuatro, en verde |
+| 8 | al terminar | `down -v`, las dos imágenes borradas, ningún contenedor ni volumen del proyecto |
+| — | el guion | **sale con 0** |
+
+**Lo que esta corrida no prueba.** La base estuvo sana en unos 15 s, así que su apagado no se acercó a los 60 s: un `compose.yaml` sin `PGCTLTIMEOUT` también pasaba esta corrida. Lo que la separa es el `docker inspect`, que muestra que la variable llega al contenedor desde `compose.yaml`. Que 600 s alcancen en un equipo cargado no se provocó: queda SIN VERIFICAR. Tampoco se corrieron dos `probar.sh` a la vez; que no comparten archivos sale de que cada uno crea su carpeta con `mktemp -d`. Y sigue lo de la sección 4: otra computadora y el panel con un navegador.
+
+**Salida**, recortada como la de 7.2 (sin las líneas de restauración y de compilación de `dotnet`, ni los «No test matches», ni el avance de la construcción y de los contenedores en el `build` y el `up`). La clave de la cuenta de prueba, los `traceId` y los id de los tramos y los bacheos van tapados con `…`; el repositorio, el directorio nuevo, el archivo de variables y el de límites, con su nombre entre `<…>`.
+
+```text
+$ bash pruebas/desde-cero.sh <repositorio> <rama> <directorio nuevo> <variables> -f <límites>
+===== 0. el equipo, antes: sin directorio, sin volumen y sin imagen · 22:13:45
+2026-12-10 22:13:45 -0300
+$ ls -d <directorio nuevo>
+ls: no se puede acceder a '<directorio nuevo>': No existe el fichero o el directorio
+$ docker volume ls --filter name=guias-id1-cero
+DRIVER    VOLUME NAME
+$ docker image ls tramos-api:rc-int tramos-panel:rc-int
+(ninguna)
+===== 1. el clon limpio · 22:13:45
+$ git clone --branch <rama> <repositorio> <directorio nuevo>
+$ git status --short --ignored
+(fin)
+$ git rev-parse HEAD HEAD:Integracion/ID-1-Compromiso-Desde-Cero
+<commit descartable>
+8ef89ea0d32b64b2207d2130fa427c34e293b32a
+$ find . -name bin -o -name obj -o -name '*.env'
+(fin)
+===== 2. las imágenes, sin caché · 22:13:46
+$ docker compose -p guias-id1-cero --env-file <variables> -f compose.yaml -f pruebas/cuentas-de-prueba.yaml build --no-cache
+ Image tramos-panel:rc-int Built
+ Image tramos-api:rc-int Built
+rc=0
+tramos-api:rc-int creada 2026-12-10T22:14:47.738347408-03:00
+tramos-panel:rc-int creada 2026-12-10T22:14:47.707768541-03:00
+===== 3. el sistema, desde cero: up · 22:14:52
+$ docker compose ... up -d --wait
+rc=0
+guias-id1-cero_datos creado 2026-12-10T22:14:52-03:00
+guias-id1-cero_claves creado 2026-12-10T22:14:52-03:00
+===== 4. HC-9, primera cláusula: la base se creó, se migró y se sembró sola · 22:15:07
+$ psql -U tramos_app -d tramos -c 'select "MigrationId" from "__EFMigrationsHistory" order by 1'
+20261209052518_Inicial
+20261209054648_Bacheos
+20261209113244_Trazabilidad
+20261209224918_TrazabilidadDelBacheo
+20261209233015_CatalogoV1
+$ psql -U tramos_app -d tramos -c 'select count(*) as zonas, (select count(*) from "Rutas") as rutas, (select count(*) from "Tramos") as tramos, (select count(*) from "Bacheos") as bacheos from "Zonas"'
+2|3|23|1
+$ psql -U tramos_app -d tramos -c 'select "Codigo", "Nombre" from "Superficies" union all select "Codigo", "Nombre" from "EstadosDeBacheo" order by 1, 2'
+1|Detectado
+1|Pavimentada
+2|NoPavimentada
+2|Reparado
+$ psql -U tramos_app -d tramos -c 'select "Codigo" from "Rutas" where "ZonaId" = 1 order by 1'
+RN9998
+RN9999
+===== 5. HC-9, segunda cláusula: las pruebas del sistema (zonas y rutas, tramo, bacheo, niveles y autor) · 22:15:08
+$ bash pruebas/probar.sh 19380 19381 <variables>
+=== 0. I4 · el ingreso con las cuentas de prueba (nivel 1, consulta; nivel 2, carga)
+=== 1. HC-1 · zonas y rutas
+=== 2. HC-2 · el alta de un tramo con su superficie
+=== 3. HC-3 · un tramo y los tramos de una ruta
+=== 4. HC-4 · modificar un tramo
+=== 5. HC-5 · el alta de un bacheo sobre un tramo
+=== 6. HC-6 · modificar un bacheo
+=== 7. La cuenta de la API en la base
+=== 8. La pantalla, que lee de la API
+=== 9. Sin la API, el panel no lee
+=== 10. I4 · la porción C: los niveles en el servidor y el autor de la sesión (HC-7 y HC-8)
+comprobaciones: 96 bien, 0 mal
+rc=0
+===== 6. HC-9, tercera cláusula: las pruebas de integración contra el PostGIS del sistema, sobre una base nueva · 22:15:24
+$ docker compose ... down -v      (probar.sh escribió en esta base)
+ Volume guias-id1-cero_claves Removed
+ Volume guias-id1-cero_datos Removed
+$ docker compose ... up -d --wait
+rc=0
+guias-id1-cero_datos creado 2026-12-10T22:15:31-03:00
+guias-id1-cero_claves creado 2026-12-10T22:15:31-03:00
+$ docker compose ... -f pruebas/integracion.yaml run --rm integracion
+$ dotnet test ID-1-Compromiso-Desde-Cero.slnx --filter Category=Base
+Passed!  - Failed:     0, Passed:   110, Skipped:     0, Total:   110, Duration: 1 m 17 s - Tramos.WebAPI.Tests.dll (net10.0)
+$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build --filter "Category=Base&(FullyQualifiedName~AltaDeBacheo|FullyQualifiedName~ModificacionDelBacheo)" --logger "console;verbosity=normal"
+  Passed TC502_Una_progresiva_fuera_del_tramo_se_rechaza_diciendo_entre_que_progresivas [2 s]
+  Passed Alta_valida_201_y_la_consulta_lo_muestra_detectado_en_su_tramo [796 ms]
+  Passed Sin_area_400_lo_rechaza_el_contrato_antes_del_caso_de_uso [410 ms]
+  Passed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990020","13","1.80","progresivaKm","El bacheo tiene que estar dentro del tramo: entre ") [379 ms]
+  Passed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990020","3.25","0","areaM2","El área del bacheo tiene que ser mayor que cero.") [475 ms]
+  Passed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990020","3.25","1.234","areaM2","El área del bacheo admite hasta dos decimales.") [524 ms]
+  Passed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990020","3.25","100000","areaM2","El área del bacheo no puede pasar de 99999.99 m².") [1 s]
+  Passed Una_regla_del_centro_rota_422_con_el_dato_y_sin_escribir("RN99990099","3.25","1.80","tramo","No existe el tramo RN99990099.") [518 ms]
+  Passed Corregir_el_area_a_2_10_204_y_la_consulta_muestra_el_area_nueva [584 ms]
+  Passed Marcar_reparado_204_y_otra_vez_422_con_el_dato_estado [485 ms]
+  Passed Sin_area_400_lo_rechaza_el_contrato [468 ms]
+  Passed Un_area_que_rompe_el_diccionario_422_con_el_dato_y_sin_guardar("0","El área del bacheo tiene que ser mayor que cero.") [433 ms]
+  Passed Un_area_que_rompe_el_diccionario_422_con_el_dato_y_sin_guardar("1.234","El área del bacheo admite hasta dos decimales.") [540 ms]
+  Passed Un_area_que_rompe_el_diccionario_422_con_el_dato_y_sin_guardar("100000","El área del bacheo no puede pasar de 99999.99 m².") [443 ms]
+  Passed Un_bacheo_que_no_existe_404_en_las_dos_operaciones [501 ms]
+$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --no-build --filter "Category=Base&(FullyQualifiedName~Ingreso|FullyQualifiedName~Matriz|FullyQualifiedName~Autor|FullyQualifiedName~PrimerAdministrador|FullyQualifiedName~ZonasYRutas)" --logger "console;verbosity=normal"
+  Passed El_alta_del_bacheo_queda_a_nombre_de_la_sesion_y_no_del_cuerpo [2 s]
+  Passed El_alta_del_tramo_queda_a_nombre_de_la_sesion_y_no_del_cuerpo [751 ms]
+  Passed La_modificacion_del_bacheo_queda_a_nombre_de_la_sesion_y_no_reescribe_el_alta [949 ms]
+  Passed La_modificacion_del_tramo_queda_a_nombre_de_la_sesion_y_no_reescribe_el_alta [559 ms]
+  Passed Cada_cuenta_de_carga_firma_con_su_nombre [687 ms]
+  Passed El_alta_guarda_el_autor_de_la_sesion_y_no_el_del_cuerpo [486 ms]
+  Passed Con_la_cookie_del_ingreso_la_misma_consulta_responde_200 [489 ms]
+  Passed La_salida_le_pide_al_navegador_que_borre_la_cookie [530 ms]
+  Passed La_sesion_dice_a_quien_reconoce_la_API [476 ms]
+  Passed Sin_cookie_la_consulta_responde_401_y_no_redirige [588 ms]
+  Passed Un_ingreso_rechazado_da_401_sin_cookie_y_sin_decir_que_fallo("operador","Clave-equivocada-1") [4 s]
+  Passed Un_ingreso_rechazado_da_401_sin_cookie_y_sin_decir_que_fallo("nadie","Clave-equivocada-1") [448 ms]
+  Passed Una_cookie_alterada_da_401 [605 ms]
+  Passed Consultar las zonas [1 s]
+  Passed Consultar una zona [648 ms]
+  Passed Consultar las rutas de una zona [609 ms]
+  Passed Consultar las rutas [513 ms]
+  Passed Consultar una ruta [768 ms]
+  Passed Consultar un tramo [503 ms]
+  Passed Consultar los tramos de una ruta [590 ms]
+  Passed Dar de alta un tramo [924 ms]
+  Passed Modificar un tramo [472 ms]
+  Passed Consultar un bacheo [620 ms]
+  Passed Consultar los bacheos [589 ms]
+  Passed Dar de alta un bacheo [564 ms]
+  Passed Modificar un bacheo: el área [584 ms]
+  Passed Modificar un bacheo: reparado [420 ms]
+  Passed Consultar la trazabilidad de un tramo [521 ms]
+  Passed Consultar la trazabilidad de un bacheo [701 ms]
+  Passed La_baja_del_tramo_no_la_fija_la_matriz_y_va_con_la_carga [1 s]
+  Passed Consultar_los_tramos_de_una_ruta(Nivel1,200) [670 ms]
+  Passed Consultar_los_tramos_de_una_ruta(Nivel2,200) [456 ms]
+  Passed Consultar_los_tramos_de_una_ruta(SinIdentificar,401) [408 ms]
+  Passed Consultar_un_tramo(Nivel1,200) [661 ms]
+  Passed Consultar_un_tramo(Nivel2,200) [340 ms]
+  Passed Consultar_un_tramo(SinIdentificar,401) [417 ms]
+  Passed Dar_de_alta_un_tramo(Nivel1,403) [651 ms]
+  Passed Dar_de_alta_un_tramo(Nivel2,201) [1 s]
+  Passed Dar_de_alta_un_tramo(SinIdentificar,401) [518 ms]
+  Passed El_403_es_un_ProblemDetails_sin_redireccion [366 ms]
+  Passed La_autorizacion_va_antes_que_la_validacion(ruta que no existe) [425 ms]
+  Passed La_autorizacion_va_antes_que_la_validacion(código fuera del diccionario) [492 ms]
+  Passed La_autorizacion_va_antes_que_la_validacion(falta un dato) [652 ms]
+  Passed La_sesion_no_pide_nivel_la_cubre_la_politica_de_respaldo [408 ms]
+  Passed Con_cuentas_no_crea_otra [852 ms]
+  Passed La_primera_cuenta_tiene_el_nivel_4_y_como_es_acumulativo_da_de_alta [4 s]
+  Passed Las_cuentas_de_ejemplo_se_crean_con_su_nivel_y_una_sola_vez [450 ms]
+  Passed Sin_configuracion_no_hace_nada [461 ms]
+  Passed Sin_cuentas_crea_la_primera_y_despues_ya_no [906 ms]
+  Passed Una_clave_que_no_cumple_la_politica_no_crea_la_cuenta [484 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("POST","/api/zonas","{\"numero\":3,\"nombre\":\"Zona Este\"}") [584 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("PUT","/api/zonas/1","{\"numero\":1,\"nombre\":\"Otra\"}") [396 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("DELETE","/api/zonas/2",null) [367 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("POST","/api/rutas","{\"codigo\":\"RN9997\",\"nombre\":\"Otra\",\"zona\":1}") [517 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("PUT","/api/rutas/RN9999","{\"codigo\":\"RN9999\",\"nombre\":\"Otra\",\"zona\":1}") [393 ms]
+  Passed HC1_crear_cambiar_o_borrar_una_zona_o_una_ruta_no_existe_405_para_los_dos_niveles("DELETE","/api/rutas/RH0001",null) [378 ms]
+  Passed HC1_las_rutas_de_la_zona_1_son_RN9998_y_RN9999_y_no_RH0001 [379 ms]
+  Passed HC1_las_zonas_se_ven_con_su_numero_y_su_nombre [549 ms]
+  Passed Una_zona_que_no_existe_404_tambien_al_pedir_sus_rutas [461 ms]
+$ dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build --filter Category=CuentaDeLaApp --logger "console;verbosity=normal"
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /tmp/repo/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.PostGIS.Tests/bin/Debug/net10.0/Tramos.PostGIS.Tests.dll
+   NUnit3TestExecutor discovered 8 of 8 NUnit test cases using Current Discovery mode, Non-Explicit run
+Bacheos …: alta ana.carga 2026-12-11T01:18:52.7862100+00:00; modificación ana.carga 2026-12-11T01:18:52.7862100+00:00
+Bacheos …: alta ana.carga 2026-12-11T01:18:52.7862100+00:00; modificación beto.carga 2026-12-11T01:18:52.8579390+00:00
+Tramos …: alta ana.carga 2026-12-11T01:18:52.9228790+00:00; modificación ana.carga 2026-12-11T01:18:52.9228790+00:00
+Tramos …: alta ana.carga 2026-12-11T01:18:52.9228790+00:00; modificación beto.carga 2026-12-11T01:18:52.9414100+00:00
+DELETE FROM "Bacheos" → 42501 permission denied for table Bacheos
+DELETE FROM "Tramos" WHERE "Codigo" = 'RH00010010' → 42501 permission denied for table Tramos
+ALTER TABLE "Bacheos" DISABLE TRIGGER "TR_Bacheos_Trazabilidad" → 42501 must be owner of table Bacheos
+Bacheos …: alta ana.carga 2026-12-11T01:18:53.0717440+00:00; modificación ana.carga 2026-12-11T01:18:53.0717440+00:00
+cuenta tramos_app; superusuario False; en tramos_aplicacion True
+23502: null value in column "AutorDeLaModificacion" of relation "Bacheos" violates not-null constraint
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed El_alta_y_la_modificacion_del_bacheo_guardan_el_autor_de_cada_una_y_la_fecha_de_la_base [1 s]
+  Passed El_alta_y_la_modificacion_del_tramo_guardan_el_autor_de_cada_una_y_la_fecha_de_la_base [57 ms]
+  Passed No_borra_bacheos [10 ms]
+  Passed No_borra_tramos [3 ms]
+  Passed No_apaga_el_disparador_del_bacheo [76 ms]
+  Passed La_fecha_que_manda_quien_escribe_no_cuenta_en_el_bacheo_la_pone_la_base [4 ms]
+  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [26 ms]
+  Passed Sin_autor_no_se_escribe_un_bacheo [11 ms]
+Test Run Successful.
+Total tests: 8
+     Passed: 8
+ Total time: 2.1893 Seconds
+$ dotnet test tests/ID-1.Tramos.PostGIS.Tests --no-build --filter Category=DesdeCero --logger "console;verbosity=normal"
+NUnit Adapter 5.0.0.0: Test execution started
+Running selected tests in /tmp/repo/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.PostGIS.Tests/bin/Debug/net10.0/Tramos.PostGIS.Tests.dll
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run
+> SELECT "Id", "Nombre" FROM "Zonas" ORDER BY 1
+< 1 Zona Norte
+< 2 Zona Sur
+> SELECT "Codigo", "ZonaId" FROM "Rutas" ORDER BY 1
+< RH0001 2
+< RN9998 1
+< RN9999 1
+> SELECT "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm", "AutorDelAlta" FROM "Tramos" WHERE "Codigo" IN ('RN99990020', 'RN99990030') ORDER BY 1
+< RN99990020 1 0.000 12.500 tramos_duenio
+< RN99990030 2 12.500 20.000 tramos_duenio
+> SELECT t."Codigo", b."ProgresivaKm", b."AreaM2", b."Estado" FROM "Bacheos" b JOIN "Tramos" t ON t."Id" = b."TramoId" WHERE t."Codigo" = 'RN99990020' ORDER BY 2
+< RN99990020 3.250 1.80 1
+> SELECT current_setting('server_version_num'), postgis_lib_version()
+< 180007 3.7.0
+> SELECT ST_AsText(ST_MakeLine(ST_MakePoint(0, 0), ST_MakePoint(1, 1)))
+< LINESTRING(0 0,1 1)
+en el código: 20261209052518_Inicial, 20261209054648_Bacheos, 20261209113244_Trazabilidad, 20261209224918_TrazabilidadDelBacheo, 20261209233015_CatalogoV1
+aplicadas en la base: 20261209052518_Inicial, 20261209054648_Bacheos, 20261209113244_Trazabilidad, 20261209224918_TrazabilidadDelBacheo, 20261209233015_CatalogoV1
+pendientes: ninguna
+> SELECT "Codigo", "Nombre" FROM "Superficies" ORDER BY 1
+< 1 Pavimentada
+< 2 NoPavimentada
+> SELECT "Codigo", "Nombre" FROM "EstadosDeBacheo" ORDER BY 1
+< 1 Detectado
+< 2 Reparado
+> SELECT "Codigo", "Nombre" FROM "TiposDeActivo" ORDER BY 1
+< 1 Bacheo o daño de pavimento
+< 2 Señal horizontal
+< 3 Señal vertical
+< 4 Banquina
+< 5 Alcantarilla
+< 6 Defensa
+  Passed HC9_el_conjunto_de_ejemplo_esta_en_la_base_sin_pasos_a_mano [239 ms]
+  Passed HC9_la_base_es_PostgreSQL_con_PostGIS_y_no_una_simulada [37 ms]
+  Passed HC9_la_base_nacio_con_todas_las_migraciones_aplicadas_y_ninguna_pendiente [640 ms]
+  Passed HC9_la_semilla_del_catalogo_v1_esta_en_la_base [37 ms]
+> POST api/cuentas/ingreso {"usuario":"carga","clave":"…"}
+< 204
+> GET api/zonas/1/rutas
+< 200 [{"codigo":"RN9998","nombre":"Ruta del puerto","zona":1},{"codigo":"RN9999","nombre":"Ruta de ejemplo","zona":1}]
+> POST api/tramos {"codigo":"RN99989000","superficie":"Pavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":5.5}
+< 201 Location: http://api:8080/api/tramos/…
+> PUT api/tramos/… {"superficie":"NoPavimentada","progresivaOrigenKm":0,"progresivaDestinoKm":6}
+< 204
+> GET api/tramos/…
+< 200 {"id":"…","codigo":"RN99989000","superficie":"NoPavimentada","progresivaOrigenKm":0.000,"progresivaDestinoKm":6.000}
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan [1 s]
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 2.6671 Seconds
+rc=0
+===== 7. la falla provocada: la misma prueba de HC-9 sobre el volumen ya cargado · 22:19:00
+$ docker compose ... down        (sin -v: el volumen queda, con lo que escribió el paso 6)
+4
+$ docker compose ... up -d --wait
+rc=0
+guias-id1-cero_datos creado 2026-12-10T22:15:31-03:00
+$ docker compose ... run --rm integracion dotnet test … --filter Category=DesdeCero
+  Passed HC9_el_conjunto_de_ejemplo_esta_en_la_base_sin_pasos_a_mano [407 ms]
+  Passed HC9_la_base_es_PostgreSQL_con_PostGIS_y_no_una_simulada [11 ms]
+< 4 Banquina
+  Passed HC9_la_base_nacio_con_todas_las_migraciones_aplicadas_y_ninguna_pendiente [1 s]
+  Passed HC9_la_semilla_del_catalogo_v1_esta_en_la_base [3 ms]
+< 422 {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99989000.","traceId":"…","dato":"codigo"}
+  Failed HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan [1 s]
+  Expected: Created
+  But was:  UnprocessableEntity
+ < 422 {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99989000.","traceId":"…","dato":"codigo"}
+rc=1 (se espera distinto de 0)
+===== 8. al terminar · 22:19:42
+$ docker compose ... down -v
+ Volume guias-id1-cero_claves Removed
+ Volume guias-id1-cero_datos Removed
+$ docker image rm tramos-api:rc-int tramos-panel:rc-int
+2
+$ docker ps -a --filter name=guias-id1-cero
+$ docker volume ls --filter name=guias-id1-cero
+22:19:47
 [rc desde-cero.sh: 0]
 ```

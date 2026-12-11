@@ -1205,7 +1205,7 @@
       "Una fila de la batería: «¿Qué defectos abiertos tiene el tramo T-12?» · anillo 1 · esperada: la cifra que da la consulta · no respondible: no.",
       "Otra, no respondible: «¿Cuándo se va a reparar el tramo?» · esperada: «No está en la ayuda»."
      ],
-     "marca": "ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería (Trazado §5)"
+     "marca": "ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería (T-N12.6.3)"
     },
     {
      "tipo": "malobueno",
@@ -1581,7 +1581,7 @@
     "id": "N-rotulo-lamina",
     "titulo": "LG-06 2.2 · pizarra · 2026-12-10",
     "p": [
-     "9 capítulos · 33 temas · 27 ejemplos. Contenido: el trazado de la guía 6 (§2 y §6), el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3). Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
+     "9 capítulos · 33 temas · 27 ejemplos. Contenido: los capítulos y temas de la guía 6, el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3). Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
     ]
    }
   ]

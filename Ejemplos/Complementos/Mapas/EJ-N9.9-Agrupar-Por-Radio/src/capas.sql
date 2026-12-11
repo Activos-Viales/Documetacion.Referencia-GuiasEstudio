@@ -1,4 +1,4 @@
--- EJ-N9.9 · Las capas y las observaciones del ejemplo. Todo ILUSTRATIVO: el tramo es el sintético de EJ-N6.6 y las
+-- EJ-N9.9 · Las capas y las observaciones del ejemplo. Todo ILUSTRATIVO: el tramo usa la línea del de EJ-N6.6 (allí, RN99990040), y las
 -- observaciones se ubican a una distancia conocida, en metros, para que cada agrupamiento se pueda comprobar a mano.
 -- Se guarda en EPSG:4326 (grados) y se mide en EPSG:5348 (POSGAR 2007, faja 6, metros), como en EJ-N9.2.
 \echo == capas.sql: la extensión, el tramo, las observaciones y una zona de interés

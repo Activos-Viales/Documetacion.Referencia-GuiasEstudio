@@ -1274,3 +1274,113 @@ navegador: Chromium 151.0.7922.34
 
 **Qué dice.** Enter abre el menú porque «⋮» es un `<button>`: el navegador convierte la tecla en un clic. Lo demás que pide el patrón *menu button* del W3C no está: el foco no pasa al primer ítem («Dar de baja») y Escape no cierra el menú; se cierra con otro Enter sobre «⋮». Con el menú cerrado, Tab lleva el foco al enlace «ver» siguiente (`a[data-accion=ver]`).
 
+
+## Cuarta corrida: la categoría `Api` en tanda, 5 de 5 (2026-12-10)
+
+Cambia sólo una prueba: `tests/EJ-N4.20.Tramos.Panel.Tests/PanelConApiTests.cs`. El código del panel, la API, la biblioteca y `sembrar.sql` no cambian.
+
+- **Fecha:** 2026-12-10, de 22:03:36 a 22:07:10 (hora de Argentina; 01:03:36 a 01:07:10 UTC del 11, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7` (`postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, PostgreSQL 18.7).
+- **Dónde:** como en la tercera corrida: la base en su contenedor (los datos en `--tmpfs`) y el SDK en su red, sobre una copia de la carpeta; la API en `127.0.0.1:5080`. Al final, la copia es igual al original.
+
+### Por qué fallaba el alta válida en la tanda
+
+`Lista()` espera con `WaitForState` a que aparezca la cuenta de tramos. Esa espera se cumple adentro del dibujo que hace el renderer cuando llega la respuesta de la API, y la prueba sigue mientras el renderer todavía cierra esa vuelta. El clic en «Nuevo tramo» llega en ese momento: el renderer lo pone en cola, y `Click()` de bUnit no espera a que se atienda (descarta la tarea: `_ = TriggerEventAsync(...)`, en `src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs` de bUnit). La línea siguiente busca `#alta-codigo` antes de que el modal exista. Depende del tiempo: la primera prueba del proceso (la que corre sola, o `El_alta_con…` en la tanda) es más lenta y no la alcanza.
+
+Medido en la copia, con el clic pedido como `ClickAsync` y mirado al volver, en la segunda prueba de la tanda:
+
+```text
+sin esperar al renderer:  diag: clic completo al volver=False, falló=False, #alta-codigo=0, renders=2
+                          diag: tras esperar el clic, #alta-codigo=1, renders=3
+esperando al renderer:    diag: clic completo al volver=True, falló=False, #alta-codigo=1, renders=3
+```
+
+### El arreglo, en la prueba
+
+`Lista()`, después de la espera, deja que el renderer termine lo que tiene en curso. Las afirmaciones no cambian:
+
+```diff
+         cut.Hasta(() => cut.FindAll(".section-label__count"), Has.Count.EqualTo(1), Espera);
++        // La espera termina adentro del dibujo de la lista, mientras el renderer todavía cierra esa vuelta. Un clic que
++        // llega en ese momento queda en cola, y Click() no espera a que se atienda: el paso siguiente no encontraría
++        // el modal. Se espera a que el renderer quede libre.
++        cut.InvokeAsync(() => { }).GetAwaiter().GetResult();
+```
+
+### 21. El paso 8, completo, dos veces sobre la base vaciada y sembrada
+
+Cada tanda: la API parada, la base borrada y creada otra vez con las migraciones, la semilla, la API en marcha y las 5 pruebas.
+
+```text
+$ psql -U postgres -c 'DROP DATABASE IF EXISTS tramos WITH (FORCE)'
+DROP DATABASE
+$ dotnet ef database update --project src/EJ-N4.20.Tramos.Infrastructure --startup-project src/EJ-N4.20.Tramos.WebAPI 2>&1 | tail -n 1
+Done.
+$ psql -U postgres -d tramos -v ON_ERROR_STOP=1 < sembrar.sql
+BEGIN
+INSERT 0 2
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+INSERT 0 21
+COMMIT
+$ dotnet run --no-build --project src/EJ-N4.20.Tramos.WebAPI --urls http://127.0.0.1:5080 &
+(responde a los 2 s)
+$ Api__BaseUrl=http://127.0.0.1:5080/ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build --filter Category=Api --logger "console;verbosity=detailed" | grep -E "^\s+(Passed|Failed) |^\s{2,3}\S|^Total|^\s+(Passed|Failed):|Exception|But was|Expected"
+(desde el primer resultado; antes, las mismas líneas de las pruebas, sin agrupar)
+  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [479 ms]
+  Standard Output Messages:
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+   Mensaje al lado del código: La ruta RN1234 no existe.
+  Passed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [256 ms]
+  Standard Output Messages:
+   23 tramos · página 1 de 3: RN99980010, RN99980020, RN99980030, RN99980040, RN99980050, RN99980060, RN99980070, RN99980080, RN99980090, RN99980100
+   Acuse: Tramo RN99990040 guardado.; 24 tramos · página 1 de 3
+  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [77 ms]
+  Standard Output Messages:
+   1 tramo · página 1 de 1: RN99990020
+   No se dio de baja: El tramo RN99990020 tiene bacheos: no se puede dar de baja.
+   1 tramo · página 1 de 1: RN99980210
+   Tramo RN99980210 dado de baja.
+  Passed La_modificacion_que_rompe_una_regla_queda_en_su_campo_y_la_buena_da_acuse [46 ms]
+  Standard Output Messages:
+   1 tramo · página 1 de 1: RN99990030
+   Mensaje al lado del destino: La progresiva de destino tiene que ser mayor que la de origen.
+   Acuse: Tramo RN99990030 actualizado.
+  Passed La_pagina_3_la_corta_la_API_y_el_filtro_lo_aplica_la_API [27 ms]
+  Standard Output Messages:
+   23 tramos · página 3 de 3: RN99990020, RN99990030, RN99990040
+   1 tramo · página 1 de 1: RN99980010
+Total tests: 5
+     Passed: 5
+[rc=0]
+```
+
+La segunda tanda, con la base otra vez vaciada y sembrada (las mismas órdenes; aquí, sólo los resultados):
+
+```text
+  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [618 ms]
+  Passed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [304 ms]
+  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [83 ms]
+  Passed La_modificacion_que_rompe_una_regla_queda_en_su_campo_y_la_buena_da_acuse [64 ms]
+  Passed La_pagina_3_la_corta_la_API_y_el_filtro_lo_aplica_la_API [22 ms]
+Total tests: 5
+     Passed: 5
+[rc=0]
+```
+
+### 22. La prueba sigue viendo la falla 1, y las del panel sin API
+
+Con la falla provocada 1 (el acuse puesto antes de llamar a la API) y la base sembrada otra vez, las dos pruebas del alta quedan en rojo; después del `cp` que la deshace, las 54 del panel siguen en verde (las 5 de la API, ignoradas sin `Api__BaseUrl`):
+
+```text
+  Failed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [602 ms]
+  Expected: <empty>
+  Failed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [51 ms]
+  Expected: "Tramo RN99990040 guardado."
+  But was:  "Tramo guardado."
+
+$ dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --no-build 2>&1 | tail -n 2
+Passed!  - Failed:     0, Passed:    54, Skipped:     5, Total:    59, Duration: 1 s - Tramos.Panel.Tests.dll (net10.0)
+[rc=0]
+```

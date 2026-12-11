@@ -69,7 +69,7 @@ El título es «El mapa de las guías», con el subtítulo «Material teórico y
 - **B**, el desarrollo tradicional;
 - **C**, el desarrollo con SDD asistido por IA.
 
-Son las líneas A, B y C del [marco, §7](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-lineas): una arquitectura y dos maneras de construirla. La cuenta del conjunto cierra el título: siete guías, dos complementos y 91 unidades (una unidad es un capítulo de una guía).
+Son las líneas A, B y C del [marco, §7](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-lineas): una arquitectura y dos maneras de construirla. La cuenta del conjunto cierra el título: ocho guías, dos complementos y 98 unidades (una unidad es un capítulo de una guía).
 
 <a id="mc-red"></a>
 ### 2.3 La red: guías, complementos y rutas

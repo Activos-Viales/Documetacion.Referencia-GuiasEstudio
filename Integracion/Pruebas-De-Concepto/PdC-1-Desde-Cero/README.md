@@ -47,6 +47,6 @@ La última fila es la falla provocada del guion (paso 7, abajo): después de una
 bash pruebas/desde-cero.sh <dirección-del-repositorio> id1-i5 ../../../../cero ../../../../cero.env
 ```
 
-Si el equipo pide límites de CPU y memoria para los contenedores, se le pasan como un archivo de Compose más, al final (`-f <archivo>`); al servicio de las pruebas de integración, en la variable `INTEGRACION_EXTRA`. Ninguno cambia un servicio. En un equipo cargado, la base puede tardar en arrancar o en apagarse después de sus guiones de inicio; el mismo archivo puede alargar sólo las esperas de la base (`healthcheck: {start_period: 600s}` y `environment: {PGCTLTIMEOUT: "600"}`, `SALIDA.md`, secciones 1 y 7).
+Si el equipo pide límites de CPU y memoria para los contenedores, se le pasan como un archivo de Compose más, al final (`-f <archivo>`); al servicio de las pruebas de integración, en la variable `INTEGRACION_EXTRA`. Ninguno cambia un servicio. En un equipo cargado, la base puede tardar en arrancar o en apagarse después de sus guiones de inicio. Para el apagado, `compose.yaml` de ID-1 ya le da a la base `PGCTLTIMEOUT: "600"` (`SALIDA.md`, sección 8); el mismo archivo de límites puede alargar la espera del `healthcheck` (`healthcheck: {start_period: 600s}`, `SALIDA.md`, secciones 1 y 7).
 
 **Datos.** Los del conjunto de ejemplo del caso de estudio, que siembra ID-1. ILUSTRATIVOS.

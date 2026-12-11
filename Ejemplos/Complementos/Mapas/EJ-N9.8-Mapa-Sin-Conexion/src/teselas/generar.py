@@ -11,7 +11,7 @@ from osgeo import gdal, ogr, osr
 
 gdal.UseExceptions()
 
-# El área que se empaqueta, en grados (EPSG:4326): alrededor del tramo RN99990020 del caso.
+# El área que se empaqueta, en grados (EPSG:4326): alrededor del tramo RN99990020, con la línea de EJ-N6.6 (allí, RN99990040).
 OESTE, ESTE, SUR, NORTE = -58.42, -58.33, -34.64, -34.58
 ANCHO, ALTO = 1350, 900  # unos 6 m por píxel
 FONDO = (240, 236, 226)

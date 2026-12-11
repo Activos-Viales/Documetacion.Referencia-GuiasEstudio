@@ -4794,6 +4794,8 @@ El artefacto que deja esta sección es una revisión enviada, con su decisión. 
 | E2 | Ana revisa el PR `#25`. Es el ejemplo de la parte 4 | — |
 | E3 a E6 · No aplica | La guía 8 trabaja E7, con E1 y E2 como las dos funcionalidades que se reparten | — |
 
+**Cuando quien revisa tiene tareas en el PR (convención de la guía).** Con tres personas, la regla del Plan puede hacer que alguien revise un PR que lleva tareas suyas: en la salida de EJ-N14.6, Carla revisa el `#24`, que trae T075 y T076, que tomó ella. La convención de la guía: un PR lleva las tareas de una sola persona (una spec, un issue, un dueño, [U-N14.5](#u-n14-5)), y lo revisan las otras dos. Un PR que mezcla tareas de dos personas se parte antes de pedir revisión. Del lado de GitHub, `require_last_push_approval` está en `false` en la configuración de esta guía ([T-N14.6.4](#t-n14-6-4) explica por qué), y aun activada no detectaría tareas mezcladas: mira quién subió lo último, no de quién es cada tarea. Eso lo cuida la convención. Los datos del ejemplo quedan como están, porque muestran el caso.
+
 En C1 hay diferencia (Inf.). En la línea tradicional (B), quien revisa tiene el diff de una rama corta y los criterios de la historia. En la línea C tiene además la spec, el plan y las tareas en el mismo PR, y un cambio más grande, escrito en buena parte por un agente: por eso la revisión se ordena por criterios, y suma volver al pedido y pedir evidencia.
 
 #### 4. Ejemplos concretos

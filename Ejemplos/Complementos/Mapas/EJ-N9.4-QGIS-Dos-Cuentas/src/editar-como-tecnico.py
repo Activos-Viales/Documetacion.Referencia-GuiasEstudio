@@ -21,7 +21,7 @@ print("lo que QGIS ofrece con esta cuenta:", comun.que_ofrece(capa))
 print("antes:")
 comun.listar(capa)
 
-# Las líneas son ILUSTRATIVAS: la de RN99990020 es la del tramo sintético del complemento de Entorno (EJ-N6.6).
+# Las líneas son ILUSTRATIVAS: la de RN99990020 es la del tramo sintético del complemento de Entorno (EJ-N6.6, donde se llama RN99990040).
 LINEA_20 = QgsGeometry.fromWkt("LINESTRING(-58.4 -34.6, -58.35 -34.62)")
 LINEA_30 = QgsGeometry.fromWkt("LINESTRING(-58.35 -34.62, -58.32 -34.635, -58.3 -34.65)")
 fid = lambda codigo: comun.tramo(capa, codigo).id()

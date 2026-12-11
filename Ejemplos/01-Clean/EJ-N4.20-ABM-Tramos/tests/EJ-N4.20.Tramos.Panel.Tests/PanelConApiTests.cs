@@ -37,6 +37,10 @@ public class PanelConApiTests
     {
         var cut = ctx.Render<AbmDeTramos>(p => p.Add(c => c.Page, page).Add(c => c.Q, q).Add(c => c.Orden, orden));
         cut.Hasta(() => cut.FindAll(".section-label__count"), Has.Count.EqualTo(1), Espera);
+        // La espera termina adentro del dibujo de la lista, mientras el renderer todavía cierra esa vuelta. Un clic que
+        // llega en ese momento queda en cola, y Click() no espera a que se atienda: el paso siguiente no encontraría
+        // el modal. Se espera a que el renderer quede libre.
+        cut.InvokeAsync(() => { }).GetAwaiter().GetResult();
         TestContext.Out.WriteLine($"  {cut.Find(".section-label__count").TextContent}: "
             + string.Join(", ", cut.FindAll("tbody tr td:first-child").Select(td => td.TextContent.Trim())));
         return cut;

@@ -153,7 +153,7 @@
      "id": "T-N7.2.1",
      "titulo": "Problema",
      "linea": "«Reemplazar el sistema actual por un sistema web propio…» · no es la solución",
-     "adaptado": "ART dice el nombre del sistema actual del organismo; la guía no nombra sistemas del organismo (trazado §9.2)"
+     "adaptado": "ART dice el nombre del sistema actual del organismo; la guía no nombra sistemas del organismo (guía 3, T-N7.2.1)"
     },
     {
      "id": "T-N7.2.2",
@@ -695,27 +695,27 @@
      "id": "8.1",
      "titulo": "De la historia al caso",
      "linea": "El criterio pertenece a la historia; el caso, a la prueba",
-     "fuente": "trazado §4"
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.1"
     },
     {
      "id": "8.2",
      "titulo": "Qué prueba lleva cada tarea",
      "linea": "Cada capa con su prueba; lo enseña la guía 2",
-     "fuente": "trazado §4",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.2",
      "remite": "→ guía 2, T-N5.1.4"
     },
     {
      "id": "8.3",
      "titulo": "El plan de pruebas de la línea",
      "linea": "La plantilla es de la guía 2; acá se aplica a la porción",
-     "fuente": "trazado §5",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.3",
      "remite": "→ guía 2, U-N5.7"
     },
     {
      "id": "8.4",
      "titulo": "Ver fallar la prueba antes de aceptarla, y cerrar con el terminado",
      "linea": "El cierre usa el terminado de la guía 2",
-     "fuente": "trazado §2 y §9.4.1",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.4",
      "remite": "→ guía 2, T-N5.6.3"
     }
    ],

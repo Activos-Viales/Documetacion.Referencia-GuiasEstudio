@@ -2963,7 +2963,7 @@ public sealed class FormularioDeAlta
 }
 ```
 
-La pantalla, completa (se escribe a mano). Usa un formulario de Blazor (`EditForm`, `InputText`, `ValidationMessage`), que se enseña en [T-N4.3.1](#t-n4-3-1); aquí importa que todo lo que se muestra se deriva de `estado`. El bloque de contenido lleva `data-estado`, y un `@if` decide entre el acuse del éxito y el formulario:
+La pantalla, completa (se escribe a mano). Usa un formulario de Blazor (`EditForm`, `InputText`, `ValidationMessage`), que se enseña en [T-N4.3.1](#t-n4-3-1); aquí importa que todo lo que se muestra se deriva de `estado`. El bloque de contenido lleva `data-estado`, y un `@if` decide entre el acuse del éxito y el formulario. La página es `@rendermode InteractiveServer` y llama a la API desde el evento del envío; en esta cadena la API no pide identidad. Cómo llega la cookie de la persona a la API desde un evento interactivo ya está medido en EJ-N3.9 (`SALIDA.md`, §8, explicado en [U-N3.3](Arquitectura-NET-Clean-3-API.md#u-n3-3)): con WebSocket llega la cookie con que se abrió el circuito; sin WebSocket no hay `HttpContext` y la API responde 401.
 
 ```razor
 @* src/EJ-N4.10.Tramos.Panel/Components/Pages/AltaDeTramo.razor *@
@@ -3655,7 +3655,7 @@ Dos límites, para no buscar lo que no está. **La modificación del bacheo** (H
 **Ejemplo base: EJ-N4.20 (AC), el ABM de tramos.** Lo usan las cinco secciones; cada una muestra los archivos que le tocan.
 - **Qué demuestra.** La lista, el alta, la modificación y la baja de tramos en el panel, sobre la API por loopback (la dirección `127.0.0.1`, que apunta al mismo equipo): el orden, el filtro, la página y su tamaño viven en la dirección y la base corta la página; los dos vacíos («todavía no hay tramos» y «ningún tramo coincide con el filtro») son estados distintos; el alta va en dos pasos con el `Wizard`; el rechazo del servidor queda en el modal, debajo de su campo, con lo escrito intacto; el acuse sale del resultado y la lista se vuelve a leer; la baja pasa por la guarda del `Dialog`, que nombra el tramo. Tres fallas provocadas: el acuse puesto antes de llamar a la API, cambiar el orden sin volver a la página 1 y el filtro escrito en LINQ sobre el código.
 - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y PostgreSQL con PostGIS en la imagen `postgis/postgis:18-3.7`, con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías. Es la solución completa en este paso: una copia del último eslabón de la cadena de código de la guía 1 (EJ-N3.16, [T-N3.1.5](Arquitectura-NET-Clean-3-API.md#t-n3-1-5)) con el panel de EJ-N4.19 ([U-N4.9](#u-n4-9)) y la biblioteca de EJ-N4.13 ([T-N4.4.5](#t-n4-4-5)), con el prefijo `EJ-N4.20.` en cada proyecto. El panel referencia sólo `Contracts` y la biblioteca: no ve Application ni Domain. Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones de `Directory.Packages.props`.
-- **Resultado esperado.** El de la corrida del 2026-12-10 (`SALIDA.md`, tercera corrida): build con 0 errores y 2 avisos `NU1903` de `Microsoft.Extensions.Validation` 10.0.13, que llega a los proyectos de pruebas por bUnit: una vulnerabilidad publicada del paquete fijado, no del ejemplo, y esta guía no cambia la versión fijada (en la corrida del 2026-12-09, 0 avisos); 191 pruebas en verde sin la API en marcha (50 del dominio, 15 de Application, 39 de Infrastructure, 33 de la API y 54 del panel); de las 5 del panel contra la API de verdad, 3 en verde en la tanda: el alta válida falla en la tanda y sola pasa (paso 8, más abajo); cada falla provocada deja en rojo las pruebas que la miran (partes 4 de [T-N4.3.2](#t-n4-3-2), [T-N4.3.4](#t-n4-3-4) y [T-N4.3.5](#t-n4-3-5)).
+- **Resultado esperado.** El de la corrida del 2026-12-10 (`SALIDA.md`, tercera corrida): build con 0 errores y 2 avisos `NU1903` de `Microsoft.Extensions.Validation` 10.0.13, que llega a los proyectos de pruebas por bUnit: una vulnerabilidad publicada del paquete fijado, no del ejemplo, y esta guía no cambia la versión fijada (en la corrida del 2026-12-09, 0 avisos); 191 pruebas en verde sin la API en marcha (50 del dominio, 15 de Application, 39 de Infrastructure, 33 de la API y 54 del panel); las 5 del panel contra la API de verdad, en verde en la tanda, dos veces, cada una sobre la base vaciada y sembrada otra vez (paso 8, más abajo; `SALIDA.md`, cuarta corrida); cada falla provocada deja en rojo las pruebas que la miran (partes 4 de [T-N4.3.2](#t-n4-3-2), [T-N4.3.4](#t-n4-3-4) y [T-N4.3.5](#t-n4-3-5)).
 - **Dónde.** `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, con `README.md`, `sembrar.sql` y `SALIDA.md` (corrida del 2026-12-09, PostgreSQL 18.7 y PostGIS 3.7.0); revisión `00047e9`.
 - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco al abrir el modal, el anuncio del acuse por un lector de pantalla, F5 apretado por una persona); las pruebas miran el HTML que manda el servidor (`curl`) y el que dibuja bUnit.
 - **La imagen de PostGIS, por su digest:** `postgis/postgis:18-3.7` es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (creada el 2026-12-07), leído con `docker image inspect` el 2026-12-09 sobre la imagen local con esa etiqueta, la que usó la segunda corrida de EJ-N4.11 y EJ-N4.20 (sus `SALIDA.md`, pasos 14 y 15).
@@ -3694,7 +3694,7 @@ dotnet run --project src/EJ-N4.20.Tramos.Panel --urls http://127.0.0.1:5081 &
 curl -s -o /tmp/p.html -w '%{http_code} /tramos?page=3&size=10&orden=codigo\n' 'http://127.0.0.1:5081/tramos?page=3&size=10&orden=codigo'
 ```
 
-Las otras cuatro direcciones del paso 10 se piden igual: `/tramos?page=1&size=10&orden=-codigo&q=rn9999`, `/tramos?q=zz`, `/tramos?page=abc&size=7&orden=nombre` y `/tramos/8f1c2a3e-0000-4000-8000-000000000020`. Las pruebas escriben en la base: para repetirlas, la base se vacía y se siembra otra vez. En la corrida del 2026-12-10 pasaron 3 de 5: `El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube` no encuentra `#alta-codigo` cuando corre en la tanda, justo después de `El_alta_con_una_ruta_que_no_existe…`, y sola pasa («Tramo RN99990040 guardado.»); `La_pagina_3_la_corta_la_API…` falla porque espera el tramo de ese alta (paso 16).
+Las otras cuatro direcciones del paso 10 se piden igual: `/tramos?page=1&size=10&orden=-codigo&q=rn9999`, `/tramos?q=zz`, `/tramos?page=abc&size=7&orden=nombre` y `/tramos/8f1c2a3e-0000-4000-8000-000000000020`. Las pruebas escriben en la base: para repetirlas, la base se vacía y se siembra otra vez. En la corrida del 2026-12-10, con la base vaciada y sembrada antes de cada tanda, pasaron las 5, dos veces (`SALIDA.md`, paso 21). En la corrida anterior pasaban 3: `El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube` no encontraba `#alta-codigo` en la tanda y sola pasaba. La espera de `Lista()` termina adentro del dibujo de la lista, mientras el renderer todavía cierra esa vuelta; el clic en «Nuevo tramo» quedaba en cola, y `Click()` de bUnit no espera a que se atienda. Ahora `Lista()` espera a que el renderer quede libre (`cut.InvokeAsync(() => { })`), y las afirmaciones son las mismas (`SALIDA.md`, cuarta corrida).
 
 El segundo ejemplo del capítulo, **EJ-N4.11 (AC), el alta de un bacheo**, se presenta en [T-N4.3.1](#t-n4-3-1) y lo usan también [T-N4.3.3](#t-n4-3-3) y [T-N4.3.5](#t-n4-3-5). **EJ-N4.12 (AC)**, la vista de consulta de sólo lectura del tramo con el estado «sin permiso», es de este capítulo en el temario, pero pide el ingreso: se construye con [U-N4.5](#u-n4-5) y se presenta allí.
 
@@ -6326,16 +6326,16 @@ Con un 422 del destino, el mensaje queda en el modal, debajo del destino, con lo
                          <p class="form__error" id="alta-destino-error">La progresiva de destino tiene que ser mayor que la de origen.</p></div>
 ```
 
-Contra la API de verdad, por loopback (paso 8, corrida del 2026-12-09; en la del 2026-12-10, el alta válida no encontró `#alta-codigo` en la tanda y sola pasó: ver la apertura):
+Contra la API de verdad, por loopback (paso 8, corrida del 2026-12-10, `SALIDA.md` paso 21: 5 de 5 en la tanda):
 
 ```text
-  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [1 s]
+  Passed El_alta_con_una_ruta_que_no_existe_deja_el_mensaje_de_la_API_en_el_codigo [479 ms]
    …
    Mensaje al lado del código: La ruta RN1234 no existe.
-  Passed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [1 s]
+  Passed El_alta_valida_da_acuse_con_el_codigo_guardado_y_el_total_sube [256 ms]
    …
    Acuse: Tramo RN99990040 guardado.; 24 tramos · página 1 de 3
-  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [1 s]
+  Passed La_baja_de_un_tramo_con_bacheos_la_rechaza_la_API_y_la_de_uno_sin_bacheos_da_acuse [77 ms]
   Standard Output Messages:
    1 tramo · página 1 de 1: RN99990020
    No se dio de baja: El tramo RN99990020 tiene bacheos: no se puede dar de baja.

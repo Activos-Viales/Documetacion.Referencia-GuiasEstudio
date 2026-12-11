@@ -182,7 +182,7 @@ class Pizarra:
             return h
         ren = partir(a['texto'], 'mono', 'b', px, x1 - x0 - 2 * pad)
         lista = a.get('lista', [])
-        # 2.0 aplicación H1: la pregunta del trazado §6, bajo el artefacto, en gris
+        # 2.0 aplicación H1: la pregunta de la pastilla, bajo el artefacto, en gris
         preg = partir(a['pregunta'], 'sans', 'n', T['cuerpo'], x1 - x0 - 2 * pad) if a.get('pregunta') else []
         h = ((len(ren) + len(lista)) * INTERLINEA * px + len(preg) * INTERLINEA * T['cuerpo'] + 2 * pad
              + (6 if lista else 0) + (4 if preg else 0))

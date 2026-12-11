@@ -17,7 +17,7 @@ related: [Guias/, Integracion/, 02-Mapa-Conceptual/]
 
 # Marco de referencia de las guías de estudio del proyecto de activos viales
 
-Destino: `01-Marco-De-Referencia/` del repo de guías. Borrador; lo ajustan el trazado, el piloto y, en la versión 0.3, los nueve trazados. Siglas en [Fuentes y marcas](#mr-fuentes).
+Destino: `01-Marco-De-Referencia/` del repo de guías. Borrador; lo ajustan el trazado, el piloto y, en la versión 0.3, los nueve trazados. Marcas en [Fuentes y marcas](#mr-fuentes).
 
 <a id="mr-resumen"></a>
 ## Resumen ejecutivo
@@ -90,7 +90,7 @@ Un contexto es una variante dentro de un mismo escenario que cambia la respuesta
 
 | Id | Contexto | Qué cambia | En el caso |
 | --- | --- | --- | --- |
-| C1 | Método: tradicional (B) o SDD (C), sobre la misma arquitectura | El camino del problema al código; la arquitectura y el resultado no cambian ([sección 7](#mr-lineas)) | En IC, la porción E1 hecha con SDD |
+| C1 | Método: tradicional (B) o SDD (C), sobre la misma arquitectura | El camino del problema al código; la arquitectura no cambia, y el resultado esperado es el mismo: si lo es, lo compara EJ-N8.10 ([sección 7](#mr-lineas)) | En IC, la porción E1 hecha con SDD |
 | C2 | Cliente: web Blazor Server, que no funciona sin conexión, o captura MAUI sin conexión | Si la aplicación puede trabajar sin red | Sólo en `X` |
 | C3 | Alcance: el compromiso, los Bloques 1 y 2, o el Bloque 3 | Cuánto del sistema se construye; en el corte T-22 del Plan, el compromiso son 60 h | La partición I2–I5 frente a I6–I7 |
 | C4 | Superficie del tramo | Es el único contexto que cambia el cálculo (CTX-02 del sistema de referencia) | En E1 |
@@ -202,7 +202,7 @@ B y C se leen lado a lado, como contraste: ninguna de las dos baja a la otra. B 
 | 2 · Pruebas | N5 | Unitarias, de integración y E2E (de punta a punta) |
 | 3 · Desarrollo tradicional | N7 | Línea B |
 | 4 · Agentes, orquestación, skills y memoria | N11 | Base de la 5 y la 6 |
-| 5 · Desarrollo con SDD | N8, con U-N8.0 | Línea C |
+| 5 · SDD (Spec Kit) | N8, con U-N8.0 | Línea C |
 | 6 · Capa de IA y aplicaciones conversacionales | N12 | IA en la aplicación de la guía 1 |
 | 7 · Aplicaciones móviles con UICascaron | N13 | Captura en campo con el framework UICascaron; 8 unidades; usa la 1, la 2 y los dos complementos |
 | Complemento · Entorno, contenedores, Git y CI | N6 | Lo usan las guías 1, 2, 3, 5 y 7 |
@@ -214,8 +214,8 @@ N10 es el método con que se escriben todas, no una guía.
 
 | Id | Para quién | Recorrido |
 | --- | --- | --- |
-| RL-1 | El novato | Entra por el caso y su problema (este marco, el caso de estudio y la tabla «estoy acá, qué aplico»); sigue con las guías 1, 2 y 3, y después la 4 y la 5 si va a trabajar con SDD |
-| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | 1, 2, 4 y 5 |
+| RL-1 | El novato | Entra por el caso y su problema (este marco, el caso de estudio y la tabla «estoy acá, qué aplico»); sigue con las guías 1, 2 y 3, y después la 4 y la 5 si va a trabajar con SDD, y la 8 si trabaja en equipo con SDD |
+| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | 1, 2, 4 y 5; y 8, si trabaja en equipo con SDD |
 | RL-3 | El grupo que integra IA en la aplicación | 1, 2, 4 y 6, más U-N7.3 de la guía 3 antes de U-N12.2, que la pide |
 | RL-4 | La PPS | La que fija su plan, con las marcas PPS |
 | RL-5 | Quien consulta un tema suelto | Por pregunta, desde `Preguntas-De-Consulta.md` y el mapa conceptual, hasta la sección dueña del tema |
@@ -270,21 +270,9 @@ IRI, PCI y TMDA, índices del estado de un camino que aparecen en el dominio, no
 <a id="mr-fuentes"></a>
 ## 10. Fuentes y marcas
 
-| Sigla | Qué es |
-| --- | --- |
-| `ART` | El temario 2.1.2 de las guías, la versión fija con sus erratas (en el repo, `00-Temario/`) |
-| `PLAN` | El Plan de Desarrollo 1.1 de la construcción |
-| `NI`, `MAPA` | El caso de estudio y el mapa de núcleos del temario |
-| `N3`, `N8`, `N10`, `N12`, `N13` | Documentos de núcleo, por sección; N13 es el de la guía 7 |
-| `TR-…` | El trazado de cada guía (`TR-G1` a `TR-G7`) y de cada complemento (`TR-ENT`, `TR-MAP`); su §10 pidió los ajustes de la versión 0.3 |
-| `R1` | Ficha de relevamiento del proyecto y del Plan de Trabajo |
-| `PRF` | Profile de guías de estudio |
-| `IDEA` | Idea inicial del ejemplo integrador, `Relevamiento-Tramos-Viales-V1` |
-| `PM`, `PC`, `PA` | Índices del Plan de Trabajo de la PPS (maestro, cuerpo y anexos), por línea |
 
-Fuera de `ART`, que va al repo, las siglas remiten a documentos de la construcción que no van al repo. Son notas de trazado: el lector las sigue por la sección de `ART` que las recoge (§2 y §7), y el trazado decide cuáles se conservan.
 
-**Cómo cita una guía el Plan de Trabajo de la PPS.** Como cualquier fuente, con el criterio de la calidad del material: se nombra, se cita textual cuando hace falta y lleva su ancla (`PA`, `PC`, `PM`) si le sirve al lector, aunque su repositorio sea privado (quien hizo el pedido). Lo peligroso sigue afuera: secretos, acceso a la infraestructura viva y datos personales de terceros.
+**Cómo cita una guía el Plan de Trabajo de la PPS.** Como cualquier fuente, con el criterio de la calidad del material: se nombra y se cita textual cuando hace falta, aunque su repositorio sea privado (quien hizo el pedido); su ancla (`PA`, `PC`, `PM`) va como comentario, como las demás anclas. Lo peligroso sigue afuera: secretos, acceso a la infraestructura viva y datos personales de terceros.
 
 **Marcas**: **ILUSTRATIVO**, dato inventado, que no sale de una fuente ni de una ejecución; **A CONSTRUIR**, lo produce la construcción; **SIN VERIFICAR**, no se pudo comprobar; **PROPUESTA DEL REDACTOR**, redacción propia que confirma el trazado.
 

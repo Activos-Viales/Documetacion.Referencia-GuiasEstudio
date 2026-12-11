@@ -209,14 +209,14 @@
    "id": "ENTRADA",
    "estilo": "entrada",
    "texto": "Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?",
-   "ancla": "Trazado §6, elemento 2; T-N8.0.1"
+   "ancla": "guía 5, «La lámina de la guía», lámina complementaria; T-N8.0.1"
   },
   {
    "t": "texto",
    "id": "PARTES",
    "estilo": "lectura",
    "texto": "Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.",
-   "ancla": "temario, N8, «La guía 5 en dos partes»; Trazado §6, elemento 20"
+   "ancla": "temario, N8, «La guía 5 en dos partes»; guía 5, «La lámina de la guía», lámina complementaria"
   },
   {
    "t": "texto",
@@ -229,7 +229,7 @@
   "t": "banda",
   "id": "BANDA",
   "titulo": "Nivel de producto (numeración de la guía 3): igual que el mapa-simple; no cambia con SDD",
-  "ancla": "Trazado §6, elemento 3 y tabla (filas P y S); LG-03 1.1 pastillas 1–6 y 9; temario, U-N8.0, tabla del mapa",
+  "ancla": "guía 5, «La lámina de la guía», lámina complementaria; LG-03 1.1 pastillas 1–6 y 9; temario, U-N8.0, tabla del mapa",
   "cajas": [
    {
     "id": "P1",
@@ -298,7 +298,7 @@
        "nombre": "Del mapa-simple al SDD: el mapa en dos niveles",
        "parte": "Parte 1, el diseño",
        "pregunta": "¿Dónde está mi porción, y qué cambia cuando se construye con SDD?",
-       "ancla": "Trazado §2, capítulo 1"
+       "ancla": "guía 5, U-N8.0"
       },
       {
        "t": "texto",
@@ -312,7 +312,7 @@
         "→ guía 3, U-N7.3 a U-N7.6",
         "→ guía 4, U-N11.2 y U-N11.3"
        ],
-       "ancla": "Trazado §1, prerrequisitos de U-N8.0"
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.0; la guía 5 da lo suyo en «Qué hay que saber antes»"
       }
      ],
      "cen": [
@@ -488,7 +488,7 @@
         "La persona firma la spec, aprueba el plan antes del código, y revisa y firma la matriz.",
         "El asistente investiga, redacta, propone, ejecuta y corre las pruebas."
        ],
-       "ancla": "Trazado §6, elemento 19; temario, U-N8.0, columnas «Persona» y «Asistente»"
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria; temario, U-N8.0, columnas «Persona» y «Asistente»"
       }
      ],
      "der": [
@@ -528,7 +528,7 @@
        "nombre": "Qué es SDD y por qué existe",
        "parte": "Parte 1, el diseño",
        "pregunta": "¿Qué artefacto manda, en qué orden se produce y cuánto tiene que vivir?",
-       "ancla": "Trazado §2, capítulo 2"
+       "ancla": "guía 5, U-N8.1"
       },
       {
        "t": "remisiones",
@@ -537,7 +537,7 @@
         "→ guía 3, U-N7.3 a U-N7.5",
         "→ guía 1, U-N1.2"
        ],
-       "ancla": "Trazado §1, prerrequisitos de U-N8.1"
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.1; la guía 5 da lo suyo en «Qué hay que saber antes»"
       }
      ],
      "cen": [
@@ -611,7 +611,7 @@
        "lineas": [
         "Tradicional-Frente-A-SDD.md resume la tabla del mapa y remite acá; la comparación medida de la misma porción hecha en la línea tradicional y con SDD es EJ-N8.10, que se arma en la etapa de integración del caso."
        ],
-       "ancla": "Trazado §9.3, cruce 5; temario, las guías y su núcleo dueño"
+       "ancla": "guía 5, T-N8.1.1 (EJ-N8.12 y EJ-N8.10); temario, las guías y su núcleo dueño"
       }
      ]
     },
@@ -648,7 +648,7 @@
        "titulo": "Los tres niveles",
        "es": "Cuánto tiene que vivir la spec después de la tarea.",
        "no_es": "el ciclo (T-N8.1.3): el ciclo da el orden, no cuánto vive la spec. La deriva va después (→ paso 5, T-N8.4.2).",
-       "ancla": "temario, N8, T-N8.1.2; Trazado §2 («Su qué no es descarta el ciclo, ya leído; la deriva va sólo como remisión»)"
+       "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2"
       },
       {
        "t": "rama",
@@ -677,7 +677,7 @@
         "La tabla que dice cuándo elegir cada nivel es SIN VERIFICAR.",
         "No hay ejemplo asignado: es un hueco declarado en el temario."
        ],
-       "ancla": "temario, N8, T-N8.1.2; Trazado §9.1, punto 2"
+       "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2 (la tabla de decisión, SIN VERIFICAR)"
       }
      ]
     }
@@ -695,7 +695,7 @@
        "nombre": "Constitución y especificación",
        "parte": "Parte 1, el diseño",
        "pregunta": "¿Qué reglas valen siempre, y qué debe hacer esta porción sin decir cómo?",
-       "ancla": "Trazado §2, capítulo 3"
+       "ancla": "guía 5, U-N8.2"
       },
       {
        "t": "remisiones",
@@ -704,7 +704,7 @@
         "→ guía 3, U-N7.3",
         "→ guía 1, U-N1.2 y U-N1.6"
        ],
-       "ancla": "Trazado §1, prerrequisitos de U-N8.2"
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.2; la guía 5 da lo suyo en «Qué hay que saber antes»"
       }
      ],
      "der": [
@@ -813,7 +813,7 @@
        ],
        "persona": "la firma.",
        "asistente": "redacta con una skill de especificar (→ guía 4, T-N11.3.1).",
-       "ancla": "temario, U-N8.0, fila 2; Trazado §5, Plantilla-Spec.md"
+       "ancla": "temario, U-N8.0, fila 2; guía 5, Plantilla-Spec.md"
       }
      ],
      "der": [
@@ -858,7 +858,7 @@
        ],
        "persona": "responde y decide.",
        "asistente": "entrevista.",
-       "ancla": "temario, U-N8.0, fila 3; Trazado §5, «Sin archivo propio»"
+       "ancla": "temario, U-N8.0, fila 3; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"
       }
      ],
      "der": [
@@ -874,7 +874,7 @@
        "lineas": [
         "Cómo corre Clarify en Spec Kit; si OpenCode corre con el servidor Ollama local, y con qué calidad para Clarify."
        ],
-       "ancla": "Trazado §9.1, puntos 1 y 4"
+       "ancla": "lámina complementaria: pregunta abierta de la variante, que la guía 5 no desarrolla (clarify: T-N8.2.3)"
       }
      ]
     }
@@ -892,7 +892,7 @@
        "nombre": "Del plan al código sobre Clean",
        "parte": "Parte 1, el diseño",
        "pregunta": "¿Cómo paso de la spec al código por capas, sin que el asistente decida?",
-       "ancla": "Trazado §2, capítulo 4"
+       "ancla": "guía 5, U-N8.3"
       },
       {
        "t": "remisiones",
@@ -902,7 +902,7 @@
         "→ guía 2, U-N5.2",
         "→ Entorno, U-N6.1"
        ],
-       "ancla": "Trazado §1, prerrequisitos de U-N8.3"
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.3; la guía 5 da lo suyo en «Qué hay que saber antes»"
       }
      ],
      "der": [
@@ -940,7 +940,7 @@
        ],
        "persona": "lo aprueba antes del código.",
        "asistente": "propone el enfoque.",
-       "ancla": "temario, U-N8.0, fila 4 plan; Trazado §5, Plantilla-Plan.md"
+       "ancla": "temario, U-N8.0, fila 4 plan; guía 5, Plantilla-Plan.md"
       }
      ],
      "der": [
@@ -977,7 +977,7 @@
        ],
        "persona": "revisa el orden y el criterio de cada una.",
        "asistente": "la genera: «The agent maintains its own task list; you supervise it».",
-       "ancla": "temario, U-N8.0, fila 4 tareas; Trazado §5, Plantilla-Tasks.md"
+       "ancla": "temario, U-N8.0, fila 4 tareas; guía 5, Plantilla-Tasks.md"
       }
      ],
      "der": [
@@ -1004,7 +1004,7 @@
        "titulo": "Implementar con un asistente",
        "es": "Primero en un modo que no escribe; después tarea por tarea, cerrando cada una con su criterio. Las herramientas, con una condición del temario: datos inventados del caso, nunca reales.",
        "no_es": "delegar la decisión.",
-       "ancla": "temario, N8, T-N8.3.3; N8 §4.3; Trazado §3 (temario, preguntas respondidas y abiertas, L-2)"
+       "ancla": "temario, N8, T-N8.3.3; N8 §4.3; guía 5, T-N8.3.3"
       }
      ],
      "cen": [
@@ -1053,7 +1053,7 @@
        "nombre": "Verificar contra la spec",
        "parte": "Parte 2, las pruebas",
        "pregunta": "¿Cómo sé que el código hace lo que la spec pide, y qué hago cuando no?",
-       "ancla": "Trazado §2, capítulo 5"
+       "ancla": "guía 5, U-N8.4"
       },
       {
        "t": "remisiones",
@@ -1062,7 +1062,7 @@
         "→ guía 2, U-N5.2 y U-N5.3",
         "→ guía 1, U-N3.2"
        ],
-       "ancla": "Trazado §1, prerrequisitos de U-N8.4"
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.4; la guía 5 da lo suyo en «Qué hay que saber antes»"
       }
      ],
      "der": [
@@ -1090,7 +1090,7 @@
        "items": [
         "contrato OpenAPI en el pipeline → Entorno, U-N6.6"
        ],
-       "ancla": "Trazado §4, Complemento de Entorno"
+       "ancla": "guía 5, T-N8.4.1: remite a U-N6.6 (complemento de entorno)"
       }
      ],
      "cen": [
@@ -1107,7 +1107,7 @@
        ],
        "persona": "revisa y firma.",
        "asistente": "corre las pruebas; un subagente revisor puede preparar la matriz.",
-       "ancla": "temario, U-N8.0, fila 4 verificar; Trazado §5, «Sin archivo propio»"
+       "ancla": "temario, U-N8.0, fila 4 verificar; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"
       }
      ],
      "der": [
@@ -1155,12 +1155,12 @@
        "t": "texto",
        "estilo": "tema",
        "texto": "Las pruebas de la guía 2, aplicadas a la matriz",
-       "ancla": "Trazado §2, bloque sin id de U-N8.4"
+       "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"
       },
       {
        "t": "texto",
        "texto": "Bloque sin id: la guía 5 las aplica a su matriz; la dueña es la guía 2.",
-       "ancla": "Trazado §4 (ENM-A B5)"
+       "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"
       },
       {
        "t": "remisiones",
@@ -1181,7 +1181,7 @@
        "lineas": [
         "Se la ve fallar antes de aceptarla (T-N5.8.2, guía 2)."
        ],
-       "ancla": "Trazado §4, fila Guía 2"
+       "ancla": "guía 5, U-N8.4: remite a T-N5.8.2 (guía 2)"
       }
      ]
     },
@@ -1263,13 +1263,13 @@
        "t": "texto",
        "estilo": "vuelta",
        "texto": "↺ se realimenta: primero la spec, después el código (vuelve a spec.md)",
-       "ancla": "Trazado §6, elemento 17"
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria"
       },
       {
        "t": "texto",
        "estilo": "vuelta",
        "texto": "↺ se realimenta: constitución o skill corregida (vuelve a CLAUDE.md)",
-       "ancla": "Trazado §6, elemento 18"
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria"
       }
      ],
      "der": [
@@ -1319,7 +1319,7 @@
   }
  ],
  "pie": {
-  "texto": "Fuentes: trazado de la guía 5 (§2, capítulos y temas; §6, concepto de la lámina) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
+  "texto": "Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
   "rotulo": "LG-05 2.1 · pizarra · 2026-12-10",
   "rotulo_ancho": 760
  }
