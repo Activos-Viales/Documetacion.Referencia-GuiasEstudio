@@ -4508,7 +4508,7 @@ Las capturas: `capturas/n12.26-11-menu-de-sesion-1280.png` (y a 768 y 390), con 
 - [ ] Con la consola abierta, el menú de sesión se abre y queda arriba, en los tres anchos.
 - [ ] La consola empieza debajo de la barra, medida en el navegador.
 
-**Fuentes.** EJ-N12.26: `Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/` (`SALIDA.md`, A4, A5, B y C; `capturas/navegador.mjs`). EJ-N4.20 (guía 1): `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/wwwroot/componentes.css`, en el commit `00047e9`. MDN Web Docs, «Stacking context», https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context, y «aria-modal», https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal. Consultados el 2026-12-09.
+**Fuentes.** EJ-N12.26: `Ejemplos/06-Capa-IA/EJ-N12.26-Consola-Panel/` (`SALIDA.md`, A4, A5, B y C; `capturas/navegador.mjs`). EJ-N4.20 (guía 1): `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/wwwroot/componentes.css`, en el commit `e06c32b`. MDN Web Docs, «Stacking context», https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context, y «aria-modal», https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal. Consultados el 2026-12-09.
 
 <a id="t-n12-9-4"></a>
 ### T-N12.9.4 Teclado, foco y anuncio
