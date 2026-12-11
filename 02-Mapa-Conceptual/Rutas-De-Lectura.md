@@ -1,6 +1,6 @@
 # Rutas de lectura
 
-Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 7, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay seis, de RL-1 a RL-6. Si no sabés cuál te toca, empezá por la §2.
+Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 8, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay seis, de RL-1 a RL-6. Si no sabés cuál te toca, empezá por la §2.
 
 ## Índice
 

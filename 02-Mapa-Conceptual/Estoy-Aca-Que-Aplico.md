@@ -56,7 +56,7 @@ flowchart LR
 | Complemento de Entorno | [U-N6.2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) y [U-N6.4](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-4) |
 | Complemento de Mapas | [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1), [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2) y [U-N9.4](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4) |
 | 4 · Agentes | [U-N11.1](../Guias/04-Agentes/Agentes.md#u-n11-1), [U-N11.4](../Guias/04-Agentes/Agentes.md#u-n11-4) y [U-N11.6](../Guias/04-Agentes/Agentes.md#u-n11-6), sin la aplicación: un asistente de consola con datos inventados |
-| 5 · Desarrollo con SDD | [U-N8.0](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0) a [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4): la guía entera construye el alta del tramo como funcionalidad |
+| 5 · SDD (Spec Kit) | [U-N8.0](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0) a [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4): la guía entera construye el alta del tramo como funcionalidad |
 | 6 · Capa de IA | [U-N12.1](../Guias/06-Capa-IA/Capa-IA.md#u-n12-1), [U-N12.2](../Guias/06-Capa-IA/Capa-IA.md#u-n12-2), [U-N12.4](../Guias/06-Capa-IA/Capa-IA.md#u-n12-4) a [U-N12.9](../Guias/06-Capa-IA/Capa-IA.md#u-n12-9): la consulta por el asistente |
 | 7 · Aplicaciones móviles | [T-N13.1.1](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-1-1): la app sólo baja los tramos, para que la cuadrilla elija dónde está; el alta sigue en el panel |
 
@@ -77,7 +77,7 @@ flowchart LR
 | Complemento de Entorno | [U-N6.4](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-4) |
 | Complemento de Mapas | [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2) y [U-N9.4](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4) |
 | 4 · Agentes | [U-N11.1](../Guias/04-Agentes/Agentes.md#u-n11-1), [U-N11.2](../Guias/04-Agentes/Agentes.md#u-n11-2), [U-N11.4](../Guias/04-Agentes/Agentes.md#u-n11-4) y [U-N11.6](../Guias/04-Agentes/Agentes.md#u-n11-6), sin la aplicación |
-| 5 · Desarrollo con SDD | [U-N8.3](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-3) y [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4) |
+| 5 · SDD (Spec Kit) | [U-N8.3](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-3) y [U-N8.4](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4) |
 | 6 · Capa de IA | [U-N12.1](../Guias/06-Capa-IA/Capa-IA.md#u-n12-1), [U-N12.2](../Guias/06-Capa-IA/Capa-IA.md#u-n12-2), [U-N12.3](../Guias/06-Capa-IA/Capa-IA.md#u-n12-3) y [U-N12.5](../Guias/06-Capa-IA/Capa-IA.md#u-n12-5) a [U-N12.9](../Guias/06-Capa-IA/Capa-IA.md#u-n12-9): el registro, con aprobación |
 | 7 · Aplicaciones móviles | [U-N13.6](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-6) y U-N13.8 (A CONSTRUIR): el alta desde la app |
 

@@ -34,7 +34,7 @@ Si el tiempo aprieta, el bloque 3 se acorta: las guías 6 y 7 pueden ir en una f
 - Con la portada: hoy son dos partes. Primero, todo el material de estudio. Después de la pausa, el proyecto que tienen que construir y cómo lo van a llevar.
 - Con la vista entera: esto es el mapa de todo el material de estudio que preparamos para ustedes. No hace falta leerlo ahora; lo vamos a recorrer por pedazos.
 - Miren el mapa como un mapa de rutas. Cada guía es una ciudad. Los caminos son las rutas de lectura.
-- Son siete guías y dos complementos. En total, noventa y una unidades.
+- Son ocho guías y dos complementos. En total, noventa y ocho unidades.
 - No son un libro para leer de punta a punta. Son guías de consulta: las abren cuando el trabajo les pide un tema.
 - Probablemente la práctica use una parte chica, cerca de un veinte por ciento. Pero cada guía está completa, por si quieren ir más lejos.
 - Cada tema tiene una sola guía dueña. Si otra guía lo necesita, lo nombra en una línea y los manda a la dueña. Así no leen lo mismo dos veces.

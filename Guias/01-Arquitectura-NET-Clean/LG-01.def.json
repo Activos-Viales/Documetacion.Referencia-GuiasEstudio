@@ -2545,7 +2545,7 @@
   ],
   [
    "Hilo n",
-   "una de las nueve preguntas del recorrido de la guía (trazado §6)"
+   "una de las nueve preguntas del recorrido de la guía"
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",

@@ -9,7 +9,7 @@
    9525.1,
    4961.0
   ],
-  "textos": 441,
+  "textos": 438,
   "cuerpo_min_px": 9.3,
   "eh_min": 0.0047,
   "vista": true,
@@ -402,16 +402,16 @@
  {
   "id": "LG05E-arbol",
   "archivo": "28-LG-05E-arbol-del-proyecto.png",
-  "escala": 1.876,
+  "escala": 1.914,
   "region": [
-   2376.6,
-   2776.0,
-   1023.4,
-   533
+   2397.0,
+   2807.8,
+   1003,
+   522.4
   ],
-  "textos": 21,
-  "cuerpo_min_px": 41.3,
-  "eh_min": 0.021,
+  "textos": 14,
+  "cuerpo_min_px": 45.9,
+  "eh_min": 0.0234,
   "vista": false,
   "fallas": []
  },
@@ -421,11 +421,11 @@
   "escala": 2.092,
   "region": [
    6.0,
-   885.9,
+   895.9,
    918,
    478.1
   ],
-  "textos": 11,
+  "textos": 10,
   "cuerpo_min_px": 46.0,
   "eh_min": 0.0234,
   "vista": false,

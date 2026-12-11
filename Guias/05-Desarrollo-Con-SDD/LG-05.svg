@@ -12,8 +12,7 @@
 <rect x="180.5" y="710.8" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="509.5" y="710.8" width="489.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="40" y="1078" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="136.4" y="1268.8" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="465.4" y="1268.8" width="347.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="136.4" y="1268.8" width="347.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="920" y="952.2" width="480" height="267.4" rx="3" fill="#EBEBEB" id="A-MAPA"/>
 <rect x="1502" y="984.8" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
 <rect x="1502" y="1090.6" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
@@ -31,8 +30,8 @@
 <rect x="1883.3" y="2477.9" width="297.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="1500" y="2524.5" width="354.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="40" y="2721.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="136.4" y="2839.4" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="465.4" y="2839.4" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="136.4" y="2839.4" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="2928.6" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="920" y="2637.6" width="480" height="381.8" rx="3" fill="#EBEBEB" id="A-CICLO"/>
 <rect x="1502" y="2670.2" width="4" height="110.4" rx="0" fill="#9A9A9A"/>
 <rect x="42" y="3159.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
@@ -49,8 +48,7 @@
 <rect x="40" y="3798" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
 <rect x="1500" y="3619.7" width="860" height="131.1" rx="4" fill="#F2F2F2"/>
 <rect x="40" y="4116.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="136.4" y="4234.1" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="359.3" y="4234.1" width="318.5" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="136.4" y="4234.1" width="318.5" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="1502" y="4064.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
 <rect x="42" y="4441" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
 <rect x="40" y="4518.2" width="297.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
@@ -250,8 +248,7 @@
 <text x="40" y="1217.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Abre la guía para quien viene del mapa-simple. El descenso del producto</text>
 <text x="40" y="1246.2" font-family="DejaVu Sans" font-size="22" fill="#111111">no cambia: cambia cómo se ejecuta cada porción.</text>
 <text x="40" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="148.4" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3 a U-N7.6</text>
-<text x="477.4" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, U-N11.2 y U-N11.3</text>
+<text x="148.4" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, U-N11.2 y U-N11.3</text>
 <text x="936" y="992.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">mapa de la porción</text>
 <text x="936" y="1025.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- fase del ciclo en que está</text>
 <text x="936" y="1054" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- artefacto que le falta</text>
@@ -349,8 +346,9 @@
 <text x="62" y="2779.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué artefacto manda, en qué orden se produce y cuánto</text>
 <text x="62" y="2811.9" font-family="DejaVu Sans" font-size="25" fill="#111111">tiene que vivir?</text>
 <text x="40" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="148.4" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3 a U-N7.5</text>
-<text x="477.4" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2</text>
+<text x="148.4" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2</text>
+<text x="40" y="2916" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Recomendadas, no requisito:</text>
+<text x="52" y="2955.6" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3 a U-N7.5</text>
 <text x="936" y="2677.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">ciclo adoptado</text>
 <text x="936" y="2710.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">0 Constitución</text>
 <text x="936" y="2739.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">1 Research</text>
@@ -433,8 +431,7 @@
 <text x="62" y="4174.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué reglas valen siempre, y qué debe hacer esta porción sin</text>
 <text x="62" y="4206.6" font-family="DejaVu Sans" font-size="25" fill="#111111">decir cómo?</text>
 <text x="40" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="148.4" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3</text>
-<text x="371.3" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2 y U-N1.6</text>
+<text x="148.4" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2 y U-N1.6</text>
 <text x="1500" y="4054.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La porción conducida:</text>
 <text x="1520" y="4084.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«E1, alta de un tramo con superficie.» La superficie del tramo es el único</text>
 <text x="1520" y="4113.5" font-family="DejaVu Sans" font-size="22" fill="#111111">contexto que cambia el cálculo (en el temario, el contexto C4).</text>

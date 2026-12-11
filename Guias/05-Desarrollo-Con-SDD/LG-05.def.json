@@ -309,10 +309,9 @@
        "t": "remisiones",
        "rotulo": "Antes:",
        "items": [
-        "→ guía 3, U-N7.3 a U-N7.6",
         "→ guía 4, U-N11.2 y U-N11.3"
        ],
-       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.0; la guía 5 da lo suyo en «Qué hay que saber antes»"
+       "ancla": "temario, U-N8.0, columna «Prerreq.»"
       }
      ],
      "cen": [
@@ -534,10 +533,17 @@
        "t": "remisiones",
        "rotulo": "Antes:",
        "items": [
-        "→ guía 3, U-N7.3 a U-N7.5",
         "→ guía 1, U-N1.2"
        ],
-       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.1; la guía 5 da lo suyo en «Qué hay que saber antes»"
+       "ancla": "temario, U-N8.1, columna «Prerreq.»"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Recomendadas, no requisito:",
+       "items": [
+        "→ guía 3, U-N7.3 a U-N7.5"
+       ],
+       "ancla": "temario, U-N8.1, columna «Prerreq.»"
       }
      ],
      "cen": [
@@ -701,10 +707,9 @@
        "t": "remisiones",
        "rotulo": "Antes:",
        "items": [
-        "→ guía 3, U-N7.3",
         "→ guía 1, U-N1.2 y U-N1.6"
        ],
-       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.2; la guía 5 da lo suyo en «Qué hay que saber antes»"
+       "ancla": "temario, U-N8.2, columna «Prerreq.»"
       }
      ],
      "der": [

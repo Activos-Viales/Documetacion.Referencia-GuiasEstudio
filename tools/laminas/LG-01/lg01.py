@@ -267,7 +267,7 @@ class Pizarra:
         yl = self.texto('P%d.preg' % n, L0, yl, p['preg'], 'pregunta', L1 - L0) + 4
         yl = self.texto('P%d.capa' % n, L0, yl, 'Capa: ' + p['capa'], 'capa', L1 - L0) + 16
         if p.get('hilo'):
-            # mojón del hilo de nueve preguntas (trazado §6), en el paso de su artefacto
+            # mojón del hilo de nueve preguntas, en el paso de su artefacto
             ph = 12
             yh = self.texto('P%d.hilo.t' % n, L0 + ph, yl + ph, 'Hilo de la guía · ' + p['hilo'], 'rotulo_der',
                             L1 - L0 - 2 * ph) + ph

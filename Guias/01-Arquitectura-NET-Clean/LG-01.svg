@@ -1876,7 +1876,7 @@
 <text x="40" y="24330.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">ramas</text>
 <text x="240" y="24330.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">donde un concepto se abre en variantes, cada una con su explicación corta</text>
 <text x="1220" y="24330.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Hilo n</text>
-<text x="1420" y="24330.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una de las nueve preguntas del recorrido de la guía (trazado §6)</text>
+<text x="1420" y="24330.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una de las nueve preguntas del recorrido de la guía</text>
 <text x="40" y="24378.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">Siglas: ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo</text>
 <text x="40" y="24406.3" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque,</text>
 <text x="40" y="24434.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por</text>

@@ -210,7 +210,7 @@ B y C se leen lado a lado, como contraste: ninguna de las dos baja a la otra. B 
 
 N10 es el método con que se escriben todas, no una guía.
 
-**Las rutas de lectura**. El orden de las guías es por tema, de la 1 a la 7, y cada una se apoya en las anteriores; la 7 va última porque espera a UICascaron. Cada lector recorre sólo lo que necesita:
+**Las rutas de lectura**. El orden de las guías es por tema, de la 1 a la 8, y cada una se apoya en las anteriores; la 8 va después de la 5 y del complemento de entorno, que es lo que pide en el temario, y la 7 espera a UICascaron. Cada lector recorre sólo lo que necesita:
 
 | Id | Para quién | Recorrido |
 | --- | --- | --- |
