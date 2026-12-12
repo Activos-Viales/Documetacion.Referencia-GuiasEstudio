@@ -1,8 +1,8 @@
 {
  "lamina": "LG-07",
- "version": "2.0",
- "fecha": "2026-12-08",
- "rotulo": "LG-07 2.0 · pizarra · 2026-12-08",
+ "version": "2.1",
+ "fecha": "2026-12-12",
+ "rotulo": "LG-07 2.1 · pizarra · 2026-12-12",
  "lienzo": {
   "ancho": 2400,
   "margen": 40,
@@ -683,5 +683,14 @@
  "pie": {
   "metodologia": "Según la metodología: con B, cada capítulo parte de una historia con criterios (→ guía 3, U-N7.3 y U-N7.5); con C, los mismos criterios van en la spec, el plan y las tareas (→ guía 5, U-N8.2 a U-N8.4). En los pasos 2 y 3, B y C son iguales: se lee el framework.",
   "leyenda": "Caja gris monoespaciada: lo que deja el paso · “…” ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, no se explica acá · rama: donde el concepto se abre · flecha de vuelta: lo que se repite o se realimenta"
- }
+ },
+ "excepciones_a_construir": [
+  {
+   "elemento": "T-N13.8.4",
+   "nombra": [
+    "EJ-N4.18"
+   ],
+   "motivo": "Lo que la marca deja a construir es la respuesta a la pregunta U-2 a UICascaron; EJ-N4.18, la página cliente que el tema nombra, ya está construido."
+  }
+ ]
 }

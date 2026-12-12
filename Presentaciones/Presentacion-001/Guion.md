@@ -10,7 +10,7 @@ Cada bloque dice **qué mostrar** (la lámina, por su archivo en `Laminas/`; el 
 | --- | --- | --- |
 | 0:00 – 0:10 | 1. Qué es el material y para qué sirve | 10 |
 | 0:10 – 0:20 | 2. El mapa del conjunto y las rutas de lectura | 10 |
-| 0:20 – 0:55 | 3. Las piezas, una por una: guías 1 a 7, Entorno y Mapas | 35 |
+| 0:20 – 0:55 | 3. Las piezas, una por una: guías 1 a 7 (la 8, dentro de la 5), Entorno y Mapas | 35 |
 | 0:55 – 1:10 | 4. Las dos formas de desarrollar: la tradicional y SDD | 15 |
 | 1:10 – 1:20 | 5. El entorno, con la IA local | 10 |
 | 1:20 – 1:30 | Pausa | 10 |
@@ -79,7 +79,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La guía 1 arranca con esta pregunta: ¿dónde va cada pieza del alta de un tramo, y quién puede depender de quién?
 - Es la arquitectura del sistema: capas, y reglas sobre qué capa conoce a cuál.
 - Es la base de las dos formas de desarrollar que vamos a ver después. Las dos construyen esta misma arquitectura.
-- Está escrita entera: treinta y siete capítulos, revisados. Se le están haciendo los últimos ajustes.
+- Hoy está escrita y armada, con sus ejemplos: treinta y siete capítulos.
 - Antes de entrar a una guía por dentro, cómo se lee su pizarra: cada paso es un capítulo, de arriba abajo. A la izquierda, la pregunta del paso y sus temas; en el centro, la caja gris con lo que deja el paso; a la derecha, un ejemplo del caso. Lo que está a trazos es opcional para la práctica.
 - Este es el primer paso de la guía 1: el C# que hace falta para seguirla.
 
@@ -110,7 +110,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿qué piezas hacen falta para que un asistente consulte un tramo y anote un bache por mí?
 - Habla de agentes de IA, de habilidades y de memoria, y de cómo los arma cada herramienta.
 - Es la primera parte del camino con SDD: si van a trabajar con un agente, empiezan por acá.
-- Está en escritura: cuatro de sus seis capítulos ya están.
+- Hoy está escrita y armada, con sus ejemplos: sus seis capítulos.
 
 ### 3.5 Guía 5: desarrollo con SDD (5 min)
 
@@ -133,7 +133,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 **Qué decir:**
 - La pregunta es honesta: ¿hace falta un modelo de IA?
 - Muchas veces la respuesta es que no. La guía enseña a decidirlo, y si hace falta, cómo meterlo sin atar la aplicación a un proveedor.
-- Está en escritura. Ya está el capítulo del entorno de IA local, que vemos en el bloque 5.
+- Hoy está escrita y armada, con sus ejemplos. Uno de sus capítulos es el del entorno de IA local, que vemos en el bloque 5.
 - No es parte del compromiso de la práctica. Queda para quien quiera ir más lejos.
 
 ### 3.7 Guía 7: aplicaciones móviles (3 min)
@@ -154,7 +154,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿cómo hago que el sistema que construimos entre tres levante igual en una computadora que nunca lo tuvo?
 - Es Git, contenedores con Docker, y cómo se levanta todo con un solo comando.
 - Esto lo van a necesitar todos, y temprano: el cierre de la práctica se prueba en otra computadora, desde cero.
-- Está casi entero: cinco de seis capítulos.
+- Hoy está escrito y armado, con sus ejemplos: sus seis capítulos.
 
 ### 3.9 Complemento: Mapas y GIS (3 min)
 
@@ -167,7 +167,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Hoy está escrito y armado, con sus ejemplos.
 
 **Cierre del bloque.** De apoyo, si alguien pregunta cómo se ve el sistema terminado: `Laminas/25-LC-00-panel-v2.png`, el panel y su asistente.
-- Resumiendo: la guía 1 está escrita; el Entorno y la guía 4, casi; las demás se van completando mientras ustedes avanzan.
+- Resumiendo: las ocho guías y los dos complementos están escritos y armados, con sus ejemplos; de la guía 7 falta la parte 2, que está trazada. Todo está en borrador: se mejora con lo que ustedes digan.
 
 ---
 

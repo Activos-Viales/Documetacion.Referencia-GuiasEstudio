@@ -1,8 +1,22 @@
 {
  "lamina": "LC-00",
  "titulo": "El mapa de las guías — lámina del conjunto",
- "version": "2.2",
+ "version": "2.2.1",
  "fecha": "2026-12-12",
+ "insignias_documentadas": [
+  {
+   "guia": 3,
+   "insignia": "N6",
+   "fuente": "Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md:L12",
+   "dice": "Complemento de Entorno: U-N6.1 (la rama corta y su revisión), por remisión"
+  },
+  {
+   "guia": 3,
+   "insignia": "N9",
+   "fuente": "Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md:L94",
+   "dice": "Del complemento de Mapas, [U-N9.1]"
+  }
+ ],
  "lienzo": {
   "ancho": 7016,
   "alto": 4961,
@@ -1581,6 +1595,25 @@
        "sw": 8,
        "hijos": [
         {
+         "id": "G6-N6",
+         "tipo": "servicio",
+         "texto": [
+          "N6"
+         ],
+         "sobre": true,
+         "rel": {
+          "esquina": "sd",
+          "dx": -120,
+          "dy": -54,
+          "w": 80,
+          "h": 56
+         },
+         "pad": 0,
+         "txt": {
+          "fam": "cond"
+         }
+        },
+        {
          "id": "G6-CAB",
          "tipo": "cabecera",
          "numero": 6,
@@ -1796,7 +1829,7 @@
            "peso": "b"
           },
           "Git · contenedores · Compose desde cero · CI",
-          "Lo usan las guías 1, 2, 3, 5, 7 y 8"
+          "Lo usan las guías 1, 2, 3, 5, 6, 7 y 8"
          ],
          "peso": 1.5
         },
@@ -2543,7 +2576,7 @@
        "n": "T3",
        "peso": "b"
       },
-      "200 ejemplos; 117 con su salida",
+      "200 ejemplos;\n117 con su salida",
       "Las integraciones demostrativas",
       "Las plantillas de cada guía"
      ]
@@ -4006,7 +4039,7 @@
      ],
      "pad": 20,
      "texto": [
-      "LC-00 · Lámina del conjunto · temario 2.1 · lámina 2.2, 2026-12-12 · A2 apaisado · generada desde `LC-00.def.json`"
+      "LC-00 · Lámina del conjunto · temario 2.1 · lámina 2.2.1, 2026-12-12 · A2 apaisado · generada desde `LC-00.def.json`"
      ]
     }
    ]

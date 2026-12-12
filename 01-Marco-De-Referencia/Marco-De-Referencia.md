@@ -206,7 +206,7 @@ B y C se leen lado a lado, como contraste: ninguna de las dos baja a la otra. B 
 | 6 · Capa de IA y aplicaciones conversacionales | N12 | IA en la aplicación de la guía 1 |
 | 7 · Aplicaciones móviles con UICascaron | N13 | Captura en campo con el framework UICascaron; 8 unidades; usa la 1, la 2 y los dos complementos |
 | 8 · SDD en equipo | N14 | Especialización de la 5: SDD en un equipo, con issues, reparto y PR |
-| Complemento · Entorno, contenedores, Git y CI | N6 | Lo usan las guías 1, 2, 3, 5, 7 y 8 |
+| Complemento · Entorno, contenedores, Git y CI | N6 | Lo usan las guías 1, 2, 3, 5, 6, 7 y 8 |
 | Complemento · Mapas y GIS | N9 | Lo usan la guía 3, sólo en T-N7.3.2 (U-N9.1 y U-N9.2), y la 7 (U-N9.5); ni la 3 ni la 5 usan E3 |
 
 N10 es el método con que se escriben todas, no una guía.
@@ -226,7 +226,7 @@ N10 es el método con que se escriben todas, no una guía.
 
 Los complementos se leen en el paso de cada ruta que los usa. RL-1 lee U-N9.1 y U-N9.2 del complemento de Mapas en el paso de la guía 3, antes de U-N7.3; RL-2 no lo usa. Las rutas están en `02-Mapa-Conceptual/Rutas-De-Lectura.md`.
 
-**La marca PPS**. Cada unidad y cada tema llevan «Marca PPS» con uno de cuatro valores: esencial, complementario, opcional o sin fuente en el Plan. La marca dice qué usa la PPS, no cuánto se desarrolla el tema: toda guía va completa. Las guías 4, 5 y 6 van «sin fuente en el Plan», porque el Plan de Trabajo no nombra SDD, agentes ni IA. La ruta de la PPS está anclada al corte T-22 del Plan y es provisional: si rige otro plan, se rehace la ruta y las guías no cambian.
+**La marca PPS**. Cada unidad y cada tema llevan «Marca PPS» con uno de cuatro valores: esencial, complementario, opcional o sin fuente en el Plan. La marca dice qué usa la PPS, no cuánto se desarrolla el tema: toda guía va completa. Las guías 4, 5, 6 y 8 van «sin fuente en el Plan», porque el Plan de Trabajo no nombra SDD, agentes ni IA; en la 8, salvo T-N14.2.1, T-N14.2.4 y T-N14.6.1 a T-N14.6.3, que son «complementario». La ruta de la PPS está anclada al corte T-22 del Plan y es provisional: si rige otro plan, se rehace la ruta y las guías no cambian.
 
 **Dos dependencias invertidas**. La guía 1 usa las historias, el diccionario y la matriz del caso desde el principio, y las tres piezas están dadas en [`Caso-De-Estudio.md`](Caso-De-Estudio.md). De las tres, sólo las historias las enseña a producir otra guía que va después, la 3 (U-N7.3): la guía 1 las usa como dato y remite a la 3. El diccionario y la matriz nivel × operación los enseña la propia guía 1, en U-N2.1 y U-N3.4. La misma inversión rige en la guía 2: U-N5.6 usa las historias como dato.
 

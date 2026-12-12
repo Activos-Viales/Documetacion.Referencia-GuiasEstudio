@@ -1,7 +1,7 @@
 {
  "lamina": "LG-02",
- "version": "2.0",
- "fecha": "2026-12-08",
+ "version": "2.1",
+ "fecha": "2026-12-12",
  "lienzo": {
   "ancho": 2400,
   "margen": 50,
@@ -924,6 +924,16 @@
    "«…» con ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, se explica allá",
    "Recuadro con borde: nota al costado · «se realimenta»: el ciclo vuelve"
   ],
-  "rotulo": "LG-02 2.0 · pizarra · 2026-12-08"
- }
+  "rotulo": "LG-02 2.1 · pizarra · 2026-12-12"
+ },
+ "excepciones_a_construir": [
+  {
+   "elemento": "N7",
+   "nombra": [
+    "EJ-N5.14",
+    "guía 1"
+   ],
+   "motivo": "EJ-N5.14 tiene su salida: es el molde, en el laboratorio público. Lo que la nota marca a construir es su versión en .NET 10, no el molde. La guía 1 sólo la nombra."
+  }
+ ]
 }

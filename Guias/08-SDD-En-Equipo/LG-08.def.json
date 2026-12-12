@@ -1,8 +1,8 @@
 {
  "meta": {
   "id": "LG-08",
-  "version": "1.0",
-  "fecha": "2026-12-09",
+  "version": "1.1",
+  "fecha": "2026-12-12",
   "rotulo_agente": "Agente"
  },
  "lienzo": {
@@ -532,12 +532,11 @@
        "ancla": "guía 8, «La lámina de la guía», rama de EQ-3; T-N14.3.3; I2-F4"
       },
       {
-       "t": "nota",
-       "id": "N-ASSESS",
-       "titulo": "El caso: A CONSTRUIR",
-       "lineas": [
-        "La idea dudosa del caso y su veredicto salen de la corrida del ejemplo EJ-N14.4. Hasta que esté corrida, acá no se escribe un veredicto."
-       ]
+       "t": "ejemplo",
+       "rotulo": "El caso:",
+       "cita": "Una idea dudosa: que el sistema calcule un puntaje de prioridad para cada tramo y ordene qué conviene reparar primero. Veredicto de la corrida: needs-clarification; la evidencia es débil, y la idea no pasa a la spec por ahora.",
+       "marca": "ILUSTRATIVO",
+       "ancla": "guía 8, «La lámina de la guía»; T-N14.3.3; EJ-N14.4 (SALIDA.md §4 y §6)"
       }
      ]
     }
@@ -949,7 +948,7 @@
  },
  "pie": {
   "texto": "Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
-  "rotulo": "LG-08 1.0 · pizarra · borrador · 2026-12-09",
+  "rotulo": "LG-08 1.1 · pizarra · borrador · 2026-12-12",
   "rotulo_ancho": 760,
   "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; guía 8, «La lámina de la guía»"
  }

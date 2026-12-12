@@ -9,77 +9,77 @@
 <rect x="40" y="1068.6" width="1180" height="81.2" rx="3" fill="#EBEBEB" id="C-ARTEF"/>
 <rect x="180.5" y="1165.8" width="656.5" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="40" y="1212.4" width="592.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="1259" width="744.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="642.2" y="1212.4" width="513.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="1280" y="1024" width="1080" height="188.3" rx="4" fill="#F2F2F2"/>
 <rect x="1376.4" y="1228.3" width="268" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="1620" y="1395.4" width="740" height="188.3" rx="4" fill="#F2F2F2" id="SDLC-DIF"/>
-<rect x="40" y="2069.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="2289.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="42" y="2433.4" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="1985.6" width="480" height="314" rx="3" fill="#EBEBEB" id="A-INIT"/>
-<rect x="1502" y="2018.2" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
-<rect x="1500" y="2177.2" width="860" height="186.3" rx="4" fill="#F2F2F2"/>
-<rect x="1596.4" y="2379.5" width="513.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="2612.2" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="2831.5" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="2528" width="480" height="345.2" rx="3" fill="#EBEBEB" id="A-CONST"/>
-<rect x="1502" y="2560.6" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="1500" y="2727.6" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
-<rect x="1942" y="2727.6" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="1640.5" y="2860" width="413.6" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="3050.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="3270.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="2966.6" width="480" height="316.6" rx="3" fill="#EBEBEB" id="A-FUNC"/>
-<rect x="1502" y="2999.2" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="1502" y="3133.6" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="3465" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="42" y="3609.3" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="3334.7" width="480" height="488.2" rx="3" fill="#EBEBEB" id="A-SPEC"/>
-<rect x="1500" y="3399.9" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="1942" y="3399.9" width="4" height="196.2" rx="0" fill="#BDBDBD"/>
-<rect x="1500" y="3675.3" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
-<rect x="1500" y="3855" width="125.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="1635.7" y="3855" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="4045.8" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="4232.6" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="3961.6" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-CLAR"/>
-<rect x="1502" y="3994.2" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="40" y="4411.4" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="4630.7" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="4327.2" width="480" height="399.8" rx="3" fill="#EBEBEB" id="A-PLAN"/>
-<rect x="1502" y="4359.8" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="1502" y="4494.2" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="1596.4" y="4598" width="302.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="40" y="5070.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="5289.8" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="4944.7" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-CHECK"/>
-<rect x="1502" y="4977.3" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
-<rect x="40" y="5468.6" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="5736.5" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="5384.4" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-TASKS"/>
-<rect x="1502" y="5417" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
-<rect x="1500" y="5614.6" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="1942" y="5614.6" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
-<rect x="40" y="5915.3" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="6102.1" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="5831.1" width="480" height="199.6" rx="3" fill="#EBEBEB" id="A-ANALYZE"/>
-<rect x="1502" y="5863.7" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
-<rect x="40" y="6309.5" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="6467.7" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="920" y="6225.3" width="480" height="285.4" rx="3" fill="#EBEBEB" id="A-CODE"/>
-<rect x="1502" y="6257.9" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
-<rect x="1500" y="6331.1" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
-<rect x="40" y="6662.9" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="6849.7" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
-<rect x="470" y="6984.8" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
-<rect x="40" y="6984.8" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
-<rect x="920" y="6578.7" width="480" height="256.8" rx="3" fill="#EBEBEB" id="A-CONV"/>
-<rect x="1502" y="6611.3" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
-<rect x="1502" y="6717.1" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
-<rect x="42" y="7262.2" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="42" y="7406.5" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
-<rect x="1500" y="7131.9" width="860" height="157.7" rx="4" fill="#F2F2F2"/>
-<rect x="1500" y="7340.2" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1620" y="1364.7" width="740" height="188.3" rx="4" fill="#F2F2F2" id="SDLC-DIF"/>
+<rect x="40" y="2039.1" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="2258.4" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="42" y="2402.7" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="1954.9" width="480" height="314" rx="3" fill="#EBEBEB" id="A-INIT"/>
+<rect x="1502" y="1987.5" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="2146.5" width="860" height="186.3" rx="4" fill="#F2F2F2"/>
+<rect x="1596.4" y="2348.8" width="513.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="2581.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="2800.8" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="2497.3" width="480" height="345.2" rx="3" fill="#EBEBEB" id="A-CONST"/>
+<rect x="1502" y="2529.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="2696.9" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="2696.9" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1640.5" y="2829.3" width="413.6" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="3020.1" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3239.4" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="2935.9" width="480" height="316.6" rx="3" fill="#EBEBEB" id="A-FUNC"/>
+<rect x="1502" y="2968.5" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1502" y="3102.9" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3434.3" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="42" y="3578.6" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="3304" width="480" height="488.2" rx="3" fill="#EBEBEB" id="A-SPEC"/>
+<rect x="1500" y="3369.2" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="3369.2" width="4" height="196.2" rx="0" fill="#BDBDBD"/>
+<rect x="1500" y="3644.6" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
+<rect x="1500" y="3824.3" width="125.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1635.7" y="3824.3" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="4015.1" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="4201.9" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="3930.9" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-CLAR"/>
+<rect x="1502" y="3963.5" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="4380.7" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="4600" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="4296.5" width="480" height="399.8" rx="3" fill="#EBEBEB" id="A-PLAN"/>
+<rect x="1502" y="4329.1" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1502" y="4463.5" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1596.4" y="4567.3" width="302.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="5039.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="5259.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="4914" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-CHECK"/>
+<rect x="1502" y="4946.6" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="5437.9" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="5705.8" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="5353.7" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-TASKS"/>
+<rect x="1502" y="5386.3" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="5583.9" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="5583.9" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
+<rect x="40" y="5884.6" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="6071.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="5800.4" width="480" height="199.6" rx="3" fill="#EBEBEB" id="A-ANALYZE"/>
+<rect x="1502" y="5833" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="6278.8" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="6437" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="6194.6" width="480" height="285.4" rx="3" fill="#EBEBEB" id="A-CODE"/>
+<rect x="1502" y="6227.2" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="6300.4" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
+<rect x="40" y="6632.2" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="6819" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="470" y="6954.1" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="6954.1" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="920" y="6548" width="480" height="256.8" rx="3" fill="#EBEBEB" id="A-CONV"/>
+<rect x="1502" y="6580.6" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="1502" y="6686.4" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="7231.5" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="42" y="7375.8" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="1500" y="7101.2" width="860" height="157.7" rx="4" fill="#F2F2F2"/>
+<rect x="1500" y="7309.5" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="3283.5" y="384.4" width="76.5" height="37.2" rx="18.6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="3283.5" y="495.6" width="76.5" height="37.2" rx="18.6" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="2540" y="611.2" width="820" height="160.4" rx="3" fill="#EBEBEB" id="AR-03"/>
@@ -178,50 +178,50 @@
 <polyline points="1280,791.8 2360,791.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
 <polyline points="1280,885.6 2360,885.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
 <polyline points="1280,1008 2360,1008" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1323.6 2360,1323.6" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="40,1464.6 1560,1464.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1501.2 1560,1501.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1537.8 1560,1537.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1574.4 1560,1574.4" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1639.6 1560,1639.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1704.8 1560,1704.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1770 1560,1770" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1835.2 1560,1835.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,1955.6 2360,1955.6" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,2159.2 1384,2159.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,2498 2360,2498" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,2761.4 1384,2761.4" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,2936.6 2360,2936.6" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,3171.4 1384,3171.4" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="936,3711.1 1384,3711.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,3931.6 2360,3931.6" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,4106.6 1384,4106.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,4297.2 2360,4297.2" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,4643.8 1384,4643.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,4914.7 2360,4914.7" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,5089.7 1384,5089.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,5354.4 2360,5354.4" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,5643.8 1384,5643.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,5801.1 2360,5801.1" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,5947.5 1384,5947.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,6195.3 2360,6195.3" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="936,6398.9 1384,6398.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="40,6548.7 2360,6548.7" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="460,6952.8 460,6966.8" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="245,6966.8 675,6966.8" fill="none" stroke="#111111" stroke-width="1.5"/>
-<polyline points="245,6966.8 245,6984.8" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
-<polyline points="675,6966.8 675,6984.8" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
-<polyline points="936,6752.3 1384,6752.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
-<polyline points="1160,3285.2 1160,3332.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,3824.9 1160,3959.6" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,4191.8 1160,4325.2" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,4729 1160,4942.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,5174.9 1160,5382.4" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,5729 1160,5829.1" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,6032.7 1160,6223.3" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1160,6512.7 1160,6576.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
-<polyline points="1402,6655.7 1428,6655.7 1428,5555.7 1402,5555.7" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
-<polyline points="1402,6758.5 1462,6758.5 1462,3578.8 1402,3578.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
+<polyline points="40,1292.9 2360,1292.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,1433.9 1560,1433.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1470.5 1560,1470.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1507.1 1560,1507.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1543.7 1560,1543.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1608.9 1560,1608.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1674.1 1560,1674.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1739.3 1560,1739.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1804.5 1560,1804.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1924.9 2360,1924.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,2128.5 1384,2128.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,2467.3 2360,2467.3" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,2730.7 1384,2730.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,2905.9 2360,2905.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,3140.7 1384,3140.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,3680.4 1384,3680.4" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,3900.9 2360,3900.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,4075.9 1384,4075.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,4266.5 2360,4266.5" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,4613.1 1384,4613.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,4884 2360,4884" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,5059 1384,5059" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,5323.7 2360,5323.7" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,5613.1 1384,5613.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,5770.4 2360,5770.4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,5916.8 1384,5916.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,6164.6 2360,6164.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,6368.2 1384,6368.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,6518 2360,6518" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="460,6922.1 460,6936.1" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,6936.1 675,6936.1" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,6936.1 245,6954.1" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="675,6936.1 675,6954.1" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="936,6721.6 1384,6721.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1160,3254.5 1160,3302" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,3794.2 1160,3928.9" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,4161.1 1160,4294.5" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,4698.3 1160,4912" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,5144.2 1160,5351.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,5698.3 1160,5798.4" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,6002 1160,6192.6" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,6482 1160,6546" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1402,6625 1428,6625 1428,5525 1402,5525" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
+<polyline points="1402,6727.8 1462,6727.8 1462,3548.1 1402,3548.1" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
 <polyline points="2474,514.2 2496,514.2" fill="none" stroke="#AFAFAF" stroke-width="1.5"/>
 <polyline points="2514,641.4 2536,641.4" fill="none" stroke="#AFAFAF" stroke-width="1.5"/>
 <polyline points="2514,599.2 2514,641.4" fill="none" stroke="#AFAFAF" stroke-width="1.5"/>
@@ -346,7 +346,7 @@
 <text x="40" y="1192.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee en:</text>
 <text x="192.5" y="1192.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: construye los agentes, los prompts y las skills</text>
 <text x="52" y="1239.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Otra variante del SDD: → LG-05 (complementaria)</text>
-<text x="52" y="1286" font-family="DejaVu Sans" font-size="22" fill="#111111">Cómo trabaja un equipo con SDD: → guía aparte, A CONSTRUIR</text>
+<text x="654.2" y="1239.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Cómo trabaja un equipo con SDD: → guía 8</text>
 <text x="1280" y="585.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las variantes, según quién orquesta · T-N8.0.6</text>
 <text x="1286" y="622.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Herramienta</text>
 <text x="1556" y="622.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Quién orquesta</text>
@@ -380,406 +380,406 @@
 <text x="1298" y="1187.7" font-family="DejaVu Sans" font-size="22" fill="#111111">mantiene con su personal y la comunidad. No es una norma de un organismo.</text>
 <text x="1280" y="1255.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
 <text x="1388.4" y="1255.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, BMAD 7.2.1</text>
-<text x="40" y="1373.6" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">El ciclo clásico (SDLC) frente al SDD, como contraste · T-N8.1.1</text>
-<text x="40" y="1417.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Tabla propia, armada sobre un esquema de un tercero:</text>
-<text x="46" y="1454" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">SDLC clásico</text>
-<text x="365.2" y="1454" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">SDD moderno (el esquema)</text>
-<text x="745.2" y="1454" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">En Spec Kit 1.4.9</text>
-<text x="46" y="1490.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Planificación y estándares</text>
-<text x="365.2" y="1490.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Constitución del proyecto</text>
-<text x="745.2" y="1490.6" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-1, /speckit.constitution: una vez por proyecto.</text>
-<text x="46" y="1527.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Análisis de requisitos</text>
-<text x="365.2" y="1527.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Especificación (spec)</text>
-<text x="745.2" y="1527.2" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-2, /speckit.specify, y SK-3, /speckit.clarify (opcional).</text>
-<text x="46" y="1563.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Diseño</text>
-<text x="365.2" y="1563.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Plan técnico</text>
-<text x="745.2" y="1563.8" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-4, /speckit.plan.</text>
-<text x="46" y="1600.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Desglose del trabajo</text>
-<text x="365.2" y="1600.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Tareas</text>
-<text x="745.2" y="1600.4" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-6, /speckit.tasks. SK-5 y SK-7 (opcionales) revisan la spec y la</text>
-<text x="745.2" y="1629" font-family="DejaVu Sans" font-size="22" fill="#111111">consistencia.</text>
-<text x="46" y="1665.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Implementación</text>
-<text x="365.2" y="1665.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Implementación con IA y</text>
-<text x="365.2" y="1694.2" font-family="DejaVu Sans" font-size="22" fill="#111111">revisión</text>
-<text x="745.2" y="1665.6" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-8, /speckit.implement; la persona revisa el resultado.</text>
-<text x="46" y="1730.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Pruebas y QA</text>
-<text x="365.2" y="1730.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Validación contra la spec</text>
-<text x="745.2" y="1730.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Choca, manda Spec Kit: converge (SK-9) contrasta y agrega tareas, no</text>
-<text x="745.2" y="1759.4" font-family="DejaVu Sans" font-size="22" fill="#111111">corre pruebas. Las pruebas son tareas si la spec las pide (→ guía 2).</text>
-<text x="46" y="1796" font-family="DejaVu Sans" font-size="22" fill="#111111">Mantenimiento</text>
-<text x="365.2" y="1796" font-family="DejaVu Sans" font-size="22" fill="#111111">Cambios iniciados</text>
-<text x="745.2" y="1796" font-family="DejaVu Sans" font-size="22" fill="#111111">Si cambia un requisito, primero la spec: se revisa o se abre otra con</text>
-<text x="745.2" y="1824.6" font-family="DejaVu Sans" font-size="22" fill="#111111">/speckit.specify.</text>
-<text x="1638" y="1436.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que el esquema no dice</text>
-<text x="1638" y="1471.3" font-family="DejaVu Sans" font-size="22" fill="#111111">El SDLC se recorre una vez; en Spec Kit, del paso 2 al 9 se</text>
-<text x="1638" y="1499.9" font-family="DejaVu Sans" font-size="22" fill="#111111">repite por funcionalidad, e implement y converge se repiten</text>
-<text x="1638" y="1528.5" font-family="DejaVu Sans" font-size="22" fill="#111111">hasta «Converged».</text>
-<text x="1638" y="1559.1" font-family="DejaVu Sans" font-size="22" fill="#111111">El esquema no tiene converge ni specify init (paso 0).</text>
-<text x="1620" y="1621.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente del esquema: el video «El fin del Vibe Coding: Crea</text>
-<text x="1620" y="1650.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">software robusto con este método», del canal MoureDev by</text>
-<text x="1620" y="1678.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Brais Moure (YouTube, 27/8/2026). Las equivalencias son</text>
-<text x="1620" y="1707.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">analogías: criterio de esta guía.</text>
-<text x="40" y="1893.2" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">Los pasos 0 y 1 se hacen una vez por proyecto: van sin flecha. Del paso 2 al 9, una vez por funcionalidad: la flecha arranca en la funcionalidad («quiero que el</text>
-<text x="40" y="1924.4" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">sistema haga esto») y sigue el orden del ciclo.</text>
-<text x="40" y="2017.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 0: Preparar el repo · specify init</text>
-<text x="40" y="2051.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-0 · Parte 1, el diseño</text>
-<text x="62" y="2095.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="2127.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Con qué agente voy a trabajar, y qué le deja Spec Kit en el</text>
-<text x="62" y="2159.9" font-family="DejaVu Sans" font-size="25" fill="#111111">repo?</text>
-<text x="40" y="2212.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Una integración por agente</text>
-<text x="453.3" y="2212.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.5</text>
-<text x="40" y="2245.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Spec Kit trae 41 integraciones, más generic y none: entre ellas GitHub</text>
-<text x="40" y="2274.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Copilot, Claude Code, Codex CLI y opencode.</text>
-<text x="60" y="2309.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el modelo: lo pone el agente que elegís; Spec Kit no lo elige.</text>
-<text x="40" y="2356.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Un proyecto que ya existe</text>
-<text x="433.8" y="2356.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.5</text>
-<text x="40" y="2390.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Se inicia con specify init --here. La primera spec describe el cambio que</text>
-<text x="40" y="2418.8" font-family="DejaVu Sans" font-size="22" fill="#111111">se quiere hacer.</text>
-<text x="60" y="2453.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una especificación retroactiva de todo lo que el sistema ya hace.</text>
-<text x="936" y="2025.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">.specify/</text>
-<text x="936" y="2058.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">una vez por proyecto</text>
-<text x="936" y="2087.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- plantillas y scripts</text>
-<text x="936" y="2116" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- los comandos o skills</text>
-<text x="936" y="2144.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  /speckit.* del agente</text>
-<text x="936" y="2189.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: elige el agente y corre el</text>
-<text x="936" y="2217.8" font-family="DejaVu Sans" font-size="22" fill="#111111">comando en la terminal.</text>
-<text x="936" y="2248.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: recibe los comandos como</text>
-<text x="936" y="2277" font-family="DejaVu Sans" font-size="22" fill="#111111">prompts o skills.</text>
-<text x="1500" y="2007.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Instalar con la versión fijada, e iniciar:</text>
-<text x="1520" y="2038.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">uv tool install specify-cli \</text>
-<text x="1520" y="2066.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  --from git+&lt;repo de Spec Kit&gt;@v1.4.9</text>
-<text x="1520" y="2095.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">specify init &lt;proyecto&gt; --integration &lt;clave&gt;</text>
-<text x="1520" y="2126" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, docs/installation.md («Replace vX.Y.Z with a</text>
-<text x="1520" y="2154.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">release tag»)</text>
-<text x="1518" y="2218.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">SIN VERIFICAR</text>
-<text x="1518" y="2253.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Que el ciclo cierre con un modelo local chico (por ejemplo, opencode</text>
-<text x="1518" y="2281.7" font-family="DejaVu Sans" font-size="22" fill="#111111">con un servidor Ollama local). Spec Kit avisa: «Heavy reliance on</text>
-<text x="1518" y="2310.3" font-family="DejaVu Sans" font-size="22" fill="#111111">advanced AI model capabilities». Hace falta una corrida propia antes de</text>
-<text x="1518" y="2338.9" font-family="DejaVu Sans" font-size="22" fill="#111111">prometerlo.</text>
-<text x="1500" y="2406.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="1608.4" y="2406.5" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: el agente, los prompts y las skills</text>
-<text x="40" y="2560" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 1: Constitución · /speckit.constitution</text>
-<text x="40" y="2593.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-1 · Parte 1, el diseño</text>
-<text x="62" y="2638.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="2669.8" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué principios valen para todas las funcionalidades del</text>
-<text x="62" y="2702.3" font-family="DejaVu Sans" font-size="25" fill="#111111">proyecto?</text>
-<text x="40" y="2754.8" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Constitución</text>
-<text x="236.1" y="2754.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.1</text>
-<text x="40" y="2788.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Los principios del proyecto: se crea una vez y se actualiza. El plan de</text>
-<text x="40" y="2816.9" font-family="DejaVu Sans" font-size="22" fill="#111111">cada funcionalidad se controla contra ella («Constitution Check»).</text>
-<text x="60" y="2851.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: la spec de una funcionalidad.</text>
-<text x="936" y="2568" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">.specify/memory/</text>
-<text x="936" y="2599.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">constitution.md</text>
-<text x="936" y="2632.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">una por proyecto: vale para</text>
-<text x="936" y="2661" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">todas las funcionalidades</text>
-<text x="936" y="2689.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Core Principles</text>
-<text x="936" y="2718.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- secciones propias</text>
-<text x="936" y="2746.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Governance</text>
-<text x="936" y="2791.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: fija los principios y los revisa.</text>
-<text x="936" y="2822" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la redacta desde la plantilla y</text>
-<text x="936" y="2850.6" font-family="DejaVu Sans" font-size="22" fill="#111111">la lee en cada paso.</text>
-<text x="1500" y="2550" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
-<text x="1520" y="2580.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-constitution Create principles focused on code</text>
-<text x="1520" y="2609.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">quality, testing, and maintainability.</text>
-<text x="1520" y="2639.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
-<text x="1500" y="2684.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">¿Vale para todo el proyecto, o sólo para una funcionalidad?</text>
-<text x="1500" y="2717" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
-<text x="1518" y="2747.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«El alta de tramos guarda la</text>
-<text x="1518" y="2776.2" font-family="DejaVu Sans" font-size="22" fill="#111111">superficie»: es de una</text>
-<text x="1518" y="2804.8" font-family="DejaVu Sans" font-size="22" fill="#111111">funcionalidad; va a su spec.</text>
-<text x="1942" y="2717" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
-<text x="1960" y="2747.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«Toda escritura lleva fecha y</text>
-<text x="1960" y="2776.2" font-family="DejaVu Sans" font-size="22" fill="#111111">autor»: vale para todas.</text>
-<text x="1500" y="2837.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="1500" y="2887" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee en:</text>
-<text x="1652.5" y="2887" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: la memoria del proyecto</text>
-<text x="40" y="2998.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 2: Especificar · /speckit.specify</text>
-<text x="40" y="3032.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-2 · Parte 1, el diseño</text>
-<text x="62" y="3076.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="3108.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué debe hacer la funcionalidad, y por qué, sin decir con</text>
-<text x="62" y="3140.9" font-family="DejaVu Sans" font-size="25" fill="#111111">qué?</text>
-<text x="40" y="3193.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Se arranca de una funcionalidad</text>
-<text x="524.2" y="3193.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.1</text>
-<text x="40" y="3226.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Una descripción en lenguaje natural: «quiero que el sistema haga esto».</text>
-<text x="40" y="3255.5" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec dice el qué y el porqué.</text>
-<text x="60" y="3290.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el stack: eso va al plan (paso 4).</text>
-<text x="936" y="3006.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">«quiero que el sistema</text>
-<text x="936" y="3037.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">haga esto»</text>
-<text x="936" y="3071" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">la funcionalidad, en</text>
-<text x="936" y="3099.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">lenguaje natural:</text>
-<text x="936" y="3128.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el qué y el porqué</text>
-<text x="936" y="3156.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- sin el stack</text>
-<text x="936" y="3201.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: la describe.</text>
-<text x="936" y="3232" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la toma como entrada del</text>
-<text x="936" y="3260.6" font-family="DejaVu Sans" font-size="22" fill="#111111">comando.</text>
-<text x="1500" y="2988.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
-<text x="1520" y="3019.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-specify Build a photo organizer with albums grouped</text>
-<text x="1520" y="3047.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">by date and a tile preview of each album.</text>
-<text x="1520" y="3078.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
-<text x="1500" y="3123" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La funcionalidad del caso vial:</text>
-<text x="1520" y="3153.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«Quiero registrar un tramo de una ruta con su tipo de superficie.»</text>
-<text x="1520" y="3186.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="40" y="3359.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Escenarios de aceptación</text>
-<text x="422.1" y="3359.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
-<text x="40" y="3393.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Cada historia de usuario lleva prioridad (P1, P2…), una prueba</text>
-<text x="40" y="3421.8" font-family="DejaVu Sans" font-size="22" fill="#111111">independiente y escenarios Dado / Cuando / Entonces (Given / When /</text>
-<text x="40" y="3450.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Then).</text>
-<text x="60" y="3485" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el código de las pruebas: es el criterio contra el que se prueba.</text>
-<text x="40" y="3532.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Requisitos y criterios de éxito</text>
-<text x="488.9" y="3532.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
-<text x="40" y="3566.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Requisitos FR-001… («System MUST…»), entidades clave y criterios de</text>
-<text x="40" y="3594.7" font-family="DejaVu Sans" font-size="22" fill="#111111">éxito SC-001…, medibles.</text>
-<text x="60" y="3629.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el diseño técnico.</text>
-<text x="40" y="3676.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Lo que falta decidir</text>
-<text x="336.3" y="3676.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
-<text x="40" y="3710.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Hasta 3 marcas [NEEDS CLARIFICATION] en la spec: las resuelve el paso</text>
-<text x="40" y="3739" font-family="DejaVu Sans" font-size="22" fill="#111111">3.</text>
-<text x="936" y="3374.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">specs/NNN-nombre/</text>
-<text x="936" y="3405.9" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec.md</text>
-<text x="936" y="3439.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- User Scenarios &amp; Testing:</text>
-<text x="936" y="3467.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  historias P1, P2…,</text>
-<text x="936" y="3496.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  Independent Test,</text>
-<text x="936" y="3524.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  Given / When / Then</text>
-<text x="936" y="3553.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Edge Cases</text>
-<text x="936" y="3582.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Requirements: FR-001…</text>
-<text x="936" y="3610.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Key Entities</text>
-<text x="936" y="3639.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Success Criteria: SC-001…</text>
-<text x="936" y="3667.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Assumptions</text>
-<text x="936" y="3696.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ checklists/requirements.md</text>
-<text x="936" y="3741.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el resultado antes de</text>
-<text x="936" y="3769.7" font-family="DejaVu Sans" font-size="22" fill="#111111">seguir.</text>
-<text x="936" y="3800.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la redacta desde la plantilla.</text>
-<text x="1500" y="3356.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La spec dice el qué y el porqué:</text>
-<text x="1500" y="3389.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
-<text x="1518" y="3419.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hacé el alta de tramos en</text>
-<text x="1518" y="3448.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Blazor.»</text>
-<text x="1942" y="3389.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
-<text x="1960" y="3419.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«FR-001: el sistema DEBE registrar</text>
-<text x="1960" y="3448.5" font-family="DejaVu Sans" font-size="22" fill="#111111">un tramo con su superficie.</text>
-<text x="1960" y="3477.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Escenario 1: Dado un tramo sin</text>
-<text x="1960" y="3505.7" font-family="DejaVu Sans" font-size="22" fill="#111111">superficie, Cuando el operador</text>
-<text x="1960" y="3534.3" font-family="DejaVu Sans" font-size="22" fill="#111111">elige ripio, Entonces el tramo</text>
-<text x="1960" y="3562.9" font-family="DejaVu Sans" font-size="22" fill="#111111">queda con ripio, con fecha y</text>
-<text x="1960" y="3591.5" font-family="DejaVu Sans" font-size="22" fill="#111111">autor.»</text>
-<text x="1500" y="3624.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO · los separan el id, el escenario y que no nombra el</text>
-<text x="1500" y="3652.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">stack</text>
-<text x="1518" y="3716.3" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Sin «fuera de alcance»</text>
-<text x="1518" y="3751.2" font-family="DejaVu Sans" font-size="22" fill="#111111">La plantilla no tiene esa sección: lo que queda afuera va como supuesto</text>
-<text x="1518" y="3779.8" font-family="DejaVu Sans" font-size="22" fill="#111111">(Assumptions).</text>
-<text x="1500" y="3842.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las pruebas que salen de acá:</text>
-<text x="1512" y="3882" font-family="DejaVu Sans" font-size="22" fill="#111111">→ paso 9</text>
-<text x="1647.7" y="3882" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2</text>
-<text x="40" y="3993.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 3: Aclarar · /speckit.clarify (opcional)</text>
-<text x="40" y="4027.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-3 · Parte 1, el diseño</text>
-<text x="62" y="4071.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="4103.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué quedó sin decidir en la spec antes de planificar?</text>
-<text x="40" y="4155.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Clarify</text>
-<text x="148.6" y="4155.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.3</text>
-<text x="40" y="4189.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente hace hasta cinco preguntas puntuales, de a una, y vuelca las</text>
-<text x="40" y="4218" font-family="DejaVu Sans" font-size="22" fill="#111111">respuestas en la spec.</text>
-<text x="60" y="4252.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una revisión del código.</text>
-<text x="936" y="4001.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec.md corregida</text>
-<text x="936" y="4034.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- las respuestas, volcadas</text>
-<text x="936" y="4063.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  en la spec</text>
-<text x="936" y="4092" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- sin [NEEDS CLARIFICATION]</text>
-<text x="936" y="4136.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: responde y decide.</text>
-<text x="936" y="4167.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: pregunta.</text>
-<text x="1500" y="3983.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Una pregunta de Clarify:</text>
-<text x="1520" y="4014.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«Agente: ¿qué superficies acepta el alta? a) las del catálogo b) texto</text>
-<text x="1520" y="4042.8" font-family="DejaVu Sans" font-size="22" fill="#111111">libre. Persona: a). Queda como requisito y como escenario.»</text>
-<text x="1520" y="4075.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="40" y="4359.2" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 4: Planificar · /speckit.plan</text>
-<text x="40" y="4392.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-4 · Parte 1, el diseño</text>
-<text x="62" y="4437.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="4469" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Con qué stack y con qué diseño se construye, sin romper la</text>
-<text x="62" y="4501.5" font-family="DejaVu Sans" font-size="25" fill="#111111">constitución?</text>
-<text x="40" y="4554" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Fase 0, investigación</text>
-<text x="361.2" y="4554" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.1</text>
-<text x="40" y="4587.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Lo que no se sabe se investiga antes de diseñar, y queda en</text>
-<text x="40" y="4616.1" font-family="DejaVu Sans" font-size="22" fill="#111111">research.md.</text>
-<text x="60" y="4650.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un paso aparte del ciclo: en el curso de SDD, Research es un</text>
-<text x="60" y="4679.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">paso propio; en Spec Kit es la fase 0 del plan.</text>
-<text x="40" y="4726.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Fase 1, diseño</text>
-<text x="263.5" y="4726.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.1</text>
-<text x="40" y="4760.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El modelo de datos, los contratos y una guía de prueba rápida</text>
-<text x="40" y="4789" font-family="DejaVu Sans" font-size="22" fill="#111111">(quickstart).</text>
-<text x="40" y="4836.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Constitution Check</text>
-<text x="329.2" y="4836.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.1</text>
-<text x="40" y="4870.1" font-family="DejaVu Sans" font-size="22" fill="#111111">El plan se controla contra los principios de la constitución.</text>
-<text x="936" y="4367.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">plan.md</text>
-<text x="936" y="4400.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Summary</text>
-<text x="936" y="4429" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Technical Context</text>
-<text x="936" y="4457.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  (con Testing)</text>
-<text x="936" y="4486.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Constitution Check</text>
-<text x="936" y="4514.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Project Structure</text>
-<text x="936" y="4543.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ research.md</text>
-<text x="936" y="4572" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ data-model.md</text>
-<text x="936" y="4600.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ contracts/</text>
-<text x="936" y="4629.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ quickstart.md</text>
-<text x="936" y="4673.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: da el stack y revisa el plan.</text>
-<text x="936" y="4704.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: investiga y diseña.</text>
-<text x="1500" y="4349.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
-<text x="1520" y="4379.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-plan Use Vite with vanilla JavaScript. Keep images</text>
-<text x="1520" y="4408.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">local and store metadata in SQLite.</text>
-<text x="1520" y="4439" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
-<text x="1500" y="4483.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El plan del caso vial:</text>
-<text x="1520" y="4514.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«/speckit.plan .NET con arquitectura limpia; la geometría del tramo, en</text>
-<text x="1520" y="4542.8" font-family="DejaVu Sans" font-size="22" fill="#111111">PostGIS.»</text>
-<text x="1520" y="4575.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="1500" y="4625" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="1608.4" y="4625" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1: la arquitectura</text>
-<text x="40" y="4976.7" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 5: Revisar los requisitos ·</text>
-<text x="40" y="5018.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">/speckit.checklist (opcional)</text>
-<text x="40" y="5051.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-5 · Parte 1, el diseño</text>
-<text x="62" y="5096.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="5128.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Los requisitos están bien escritos: claros, completos y</text>
-<text x="62" y="5160.6" font-family="DejaVu Sans" font-size="25" fill="#111111">medibles?</text>
-<text x="40" y="5213.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Checklist</text>
-<text x="186.4" y="5213.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.4</text>
-<text x="40" y="5246.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«Unit tests for your requirements»: listas que revisan la spec, no el</text>
-<text x="40" y="5275.2" font-family="DejaVu Sans" font-size="22" fill="#111111">código.</text>
-<text x="60" y="5309.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una prueba del código.</text>
-<text x="936" y="4984.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">checklists/*.md</text>
-<text x="936" y="5017.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- una lista por tema</text>
-<text x="936" y="5046.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cada ítem pregunta</text>
-<text x="936" y="5075.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  por la spec</text>
-<text x="936" y="5119.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: pide la lista y corrige la spec.</text>
-<text x="936" y="5150.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: genera la lista.</text>
-<text x="1500" y="4966.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un ítem de la lista:</text>
-<text x="1520" y="4997.3" font-family="DejaVu Sans" font-size="22" fill="#111111">«¿Está definido qué pasa si el tramo ya tiene superficie?» Pregunta por la</text>
-<text x="1520" y="5025.9" font-family="DejaVu Sans" font-size="22" fill="#111111">spec, no por el código.</text>
-<text x="1520" y="5058.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="40" y="5416.4" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 6: Tareas · /speckit.tasks</text>
-<text x="40" y="5450" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-6 · Parte 1, el diseño</text>
-<text x="62" y="5494.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="5526.2" font-family="DejaVu Sans" font-size="25" fill="#111111">¿En qué tareas, y en qué orden, se construye?</text>
-<text x="40" y="5578.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Una fase por historia</text>
-<text x="359.1" y="5578.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.2</text>
-<text x="40" y="5612.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Tareas ordenadas por dependencia: preparación, base y una fase por</text>
-<text x="40" y="5640.8" font-family="DejaVu Sans" font-size="22" fill="#111111">historia, la P1 primero (el MVP).</text>
-<text x="40" y="5688.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Las pruebas se piden</text>
-<text x="362.3" y="5688.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.2</text>
-<text x="40" y="5721.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Tests are OPTIONAL»: las tareas de prueba aparecen si la spec las pide.</text>
-<text x="60" y="5756.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: automáticas.</text>
-<text x="936" y="5424.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">tasks.md</text>
-<text x="936" y="5457.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">[ID] [P?] [Story] Descripción</text>
-<text x="936" y="5486.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 1: Setup</text>
-<text x="936" y="5514.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 2: Foundational</text>
-<text x="936" y="5543.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 3…: una por</text>
-<text x="936" y="5572" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  historia (P1 = MVP)</text>
-<text x="936" y="5600.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Polish</text>
-<text x="936" y="5629.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">[P] = puede ir en paralelo</text>
-<text x="936" y="5673.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el orden.</text>
-<text x="936" y="5704.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: las deriva del plan.</text>
-<text x="1500" y="5406.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Dos tareas del caso vial:</text>
-<text x="1520" y="5437" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T012 [P] [US1] Prueba del escenario 1</text>
-<text x="1520" y="5465.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">     del alta de tramo</text>
-<text x="1520" y="5494.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T013 [US1] Entidad Tramo con superficie</text>
-<text x="1520" y="5526.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="1500" y="5571.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">¿Quién pide las pruebas?</text>
-<text x="1500" y="5604" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
-<text x="1518" y="5634.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Esperar que tasks.md traiga las</text>
-<text x="1518" y="5663.2" font-family="DejaVu Sans" font-size="22" fill="#111111">pruebas solas.</text>
-<text x="1942" y="5604" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
-<text x="1960" y="5634.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Pedirlas en la spec: así aparecen</text>
-<text x="1960" y="5663.2" font-family="DejaVu Sans" font-size="22" fill="#111111">como tareas, antes del código de</text>
-<text x="1960" y="5691.8" font-family="DejaVu Sans" font-size="22" fill="#111111">cada historia.</text>
-<text x="1500" y="5722.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, plantilla de tareas («only include them if explicitly</text>
-<text x="1500" y="5751" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">requested in the feature specification»; «Write these tests FIRST»)</text>
-<text x="40" y="5863.1" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 7: Analizar · /speckit.analyze (opcional)</text>
-<text x="40" y="5896.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-7 · Parte 1, el diseño</text>
-<text x="62" y="5941.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="5972.9" font-family="DejaVu Sans" font-size="25" fill="#111111">¿La spec, el plan y las tareas dicen lo mismo?</text>
-<text x="40" y="6025.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Analyze</text>
-<text x="167.7" y="6025.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.4</text>
-<text x="40" y="6058.9" font-family="DejaVu Sans" font-size="22" fill="#111111">La consistencia entre spec.md, plan.md y tasks.md, antes de</text>
-<text x="40" y="6087.5" font-family="DejaVu Sans" font-size="22" fill="#111111">implementar.</text>
-<text x="60" y="6122.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una corrección: es de sólo lectura; lo que propone lo aprueba la</text>
-<text x="60" y="6150.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">persona.</text>
-<text x="936" y="5871.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">informe de consistencia</text>
-<text x="936" y="5904.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- hallazgos con gravedad</text>
-<text x="936" y="5932.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- no cambia archivos</text>
-<text x="936" y="5977.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: aprueba qué se corrige.</text>
-<text x="936" y="6008.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: lee los tres y señala.</text>
-<text x="1500" y="5853.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un hallazgo:</text>
-<text x="1520" y="5883.7" font-family="DejaVu Sans" font-size="22" fill="#111111">«FR-002 (fecha y autor) no tiene ninguna tarea en tasks.md.»</text>
-<text x="1520" y="5916.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="40" y="6257.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 8: Implementar · /speckit.implement</text>
-<text x="40" y="6290.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-8 · Parte 1, el diseño</text>
-<text x="62" y="6335.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="6367.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Cómo se pasa de las tareas al código?</text>
-<text x="40" y="6419.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Implement</text>
-<text x="210.1" y="6419.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.3</text>
-<text x="40" y="6453.1" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente ejecuta tasks.md por fases y marca con [X] cada tarea hecha.</text>
-<text x="60" y="6487.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el final: después viene converge.</text>
-<text x="936" y="6265.3" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el código</text>
-<text x="936" y="6298.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- las tareas, por fases</text>
-<text x="936" y="6327.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- con sus pruebas,</text>
-<text x="936" y="6355.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  si la spec las pidió</text>
-<text x="936" y="6384.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tasks.md marcado [X]</text>
-<text x="936" y="6428.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el resultado.</text>
-<text x="936" y="6459.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: escribe el código y corre lo</text>
-<text x="936" y="6488.1" font-family="DejaVu Sans" font-size="22" fill="#111111">que pide cada tarea.</text>
-<text x="1500" y="6247.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
-<text x="1520" y="6277.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-implement</text>
-<text x="1520" y="6308.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
-<text x="1518" y="6372.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">El motor</text>
-<text x="1518" y="6407" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente con suscripción es una herramienta de quien desarrolla,</text>
-<text x="1518" y="6435.6" font-family="DejaVu Sans" font-size="22" fill="#111111">nunca el motor de la aplicación.</text>
-<text x="40" y="6610.7" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 9: Converger · /speckit.converge</text>
-<text x="40" y="6644.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-9 · Parte 2, las pruebas</text>
-<text x="62" y="6688.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
-<text x="62" y="6720.5" font-family="DejaVu Sans" font-size="25" fill="#111111">¿El código hace lo que dicen la spec, el plan y las tareas?</text>
-<text x="40" y="6773" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Converge</text>
-<text x="191.8" y="6773" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.4</text>
-<text x="40" y="6806.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Contrasta el código con la spec, el plan y las tareas; lo que falta lo</text>
-<text x="40" y="6835.1" font-family="DejaVu Sans" font-size="22" fill="#111111">agrega como tareas nuevas al final de tasks.md.</text>
-<text x="60" y="6869.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una corrida de pruebas, ni un cambio al código o a la spec: sólo</text>
-<text x="60" y="6898.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">agrega tareas («append-only»).</text>
-<text x="40" y="6943.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">¿Qué dice converge?</text>
-<text x="52" y="7017.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Converged</text>
-<text x="52" y="7048.7" font-family="DejaVu Sans" font-size="22" fill="#111111">No queda nada por construir: la</text>
-<text x="52" y="7077.3" font-family="DejaVu Sans" font-size="22" fill="#111111">funcionalidad está.</text>
-<text x="482" y="7017.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Tareas nuevas</text>
-<text x="482" y="7048.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Se agregan a tasks.md y se</text>
-<text x="482" y="7077.3" font-family="DejaVu Sans" font-size="22" fill="#111111">vuelve a implement.</text>
-<text x="936" y="6618.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">veredicto de converge</text>
-<text x="936" y="6651.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- «Converged», o</text>
-<text x="936" y="6680.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tareas nuevas al final</text>
-<text x="936" y="6709.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  de tasks.md, con el</text>
-<text x="936" y="6737.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  FR o el SC que falta</text>
-<text x="936" y="6782.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: decide si sigue.</text>
-<text x="936" y="6812.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: compara y agrega tareas.</text>
-<text x="1500" y="6600.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Lo que dice Spec Kit:</text>
-<text x="1520" y="6631.3" font-family="DejaVu Sans" font-size="22" fill="#111111">«Repeat implement and converge until convergence reports Converged.»</text>
-<text x="1520" y="6661.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
-<text x="1500" y="6706.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un hallazgo del caso vial:</text>
-<text x="1520" y="6737.1" font-family="DejaVu Sans" font-size="22" fill="#111111">«F1 · falta · FR-002: el alta no guarda el autor → tarea nueva T020.»</text>
-<text x="1520" y="6769.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
-<text x="40" y="7156.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Las pruebas salen de la spec</text>
-<text x="471.9" y="7156.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.1</text>
-<text x="40" y="7190.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Los escenarios Given / When / Then, la prueba independiente de cada</text>
-<text x="40" y="7219" font-family="DejaVu Sans" font-size="22" fill="#111111">historia y los SC-### son la base de las pruebas. Verificar es correr las</text>
-<text x="40" y="7247.6" font-family="DejaVu Sans" font-size="22" fill="#111111">pruebas, que son tareas si la spec las pidió; converge no las corre.</text>
-<text x="60" y="7282.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un paso de pruebas E2E: Spec Kit no tiene uno propio.</text>
-<text x="40" y="7329.8" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Cuando cambia un requisito</text>
-<text x="460.6" y="7329.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.2</text>
-<text x="40" y="7363.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Se revisa la spec que existe o se abre otra con /speckit.specify. «Core</text>
-<text x="40" y="7391.9" font-family="DejaVu Sans" font-size="22" fill="#111111">has no dedicated command that automatically reconciles differences».</text>
-<text x="60" y="7426.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un arreglo sólo en el código.</text>
-<text x="920" y="7154.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: implement y</text>
-<text x="920" y="7184.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">converge se repiten hasta</text>
-<text x="920" y="7214.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">«Converged» (vuelve a tasks.md) ·</text>
-<text x="920" y="7244.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">T-N8.1.3, T-N8.4.4</text>
-<text x="920" y="7290.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: si cambia un</text>
-<text x="920" y="7320.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">requisito, primero la spec (vuelve a</text>
-<text x="920" y="7350.3" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">spec.md) · T-N8.4.2</text>
-<text x="1518" y="7172.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Spec-first · T-N8.1.2</text>
-<text x="1518" y="7207.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Böckeler (10/2025) ubica a Spec Kit como «spec-first only»: la spec se</text>
-<text x="1518" y="7236.4" font-family="DejaVu Sans" font-size="22" fill="#111111">escribe primero y guía la tarea. Qué specs se conservan después de</text>
-<text x="1518" y="7265" font-family="DejaVu Sans" font-size="22" fill="#111111">entregar no lo fija Spec Kit: hay cuatro modelos y «None is the default».</text>
-<text x="1500" y="7327.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las pruebas, E2E incluidas:</text>
-<text x="1512" y="7367.2" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2</text>
+<text x="40" y="1342.9" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">El ciclo clásico (SDLC) frente al SDD, como contraste · T-N8.1.1</text>
+<text x="40" y="1386.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Tabla propia, armada sobre un esquema de un tercero:</text>
+<text x="46" y="1423.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">SDLC clásico</text>
+<text x="365.2" y="1423.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">SDD moderno (el esquema)</text>
+<text x="745.2" y="1423.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">En Spec Kit 1.4.9</text>
+<text x="46" y="1459.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Planificación y estándares</text>
+<text x="365.2" y="1459.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Constitución del proyecto</text>
+<text x="745.2" y="1459.9" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-1, /speckit.constitution: una vez por proyecto.</text>
+<text x="46" y="1496.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Análisis de requisitos</text>
+<text x="365.2" y="1496.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Especificación (spec)</text>
+<text x="745.2" y="1496.5" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-2, /speckit.specify, y SK-3, /speckit.clarify (opcional).</text>
+<text x="46" y="1533.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Diseño</text>
+<text x="365.2" y="1533.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Plan técnico</text>
+<text x="745.2" y="1533.1" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-4, /speckit.plan.</text>
+<text x="46" y="1569.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Desglose del trabajo</text>
+<text x="365.2" y="1569.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Tareas</text>
+<text x="745.2" y="1569.7" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-6, /speckit.tasks. SK-5 y SK-7 (opcionales) revisan la spec y la</text>
+<text x="745.2" y="1598.3" font-family="DejaVu Sans" font-size="22" fill="#111111">consistencia.</text>
+<text x="46" y="1634.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Implementación</text>
+<text x="365.2" y="1634.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Implementación con IA y</text>
+<text x="365.2" y="1663.5" font-family="DejaVu Sans" font-size="22" fill="#111111">revisión</text>
+<text x="745.2" y="1634.9" font-family="DejaVu Sans" font-size="22" fill="#111111">SK-8, /speckit.implement; la persona revisa el resultado.</text>
+<text x="46" y="1700.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Pruebas y QA</text>
+<text x="365.2" y="1700.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Validación contra la spec</text>
+<text x="745.2" y="1700.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Choca, manda Spec Kit: converge (SK-9) contrasta y agrega tareas, no</text>
+<text x="745.2" y="1728.7" font-family="DejaVu Sans" font-size="22" fill="#111111">corre pruebas. Las pruebas son tareas si la spec las pide (→ guía 2).</text>
+<text x="46" y="1765.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Mantenimiento</text>
+<text x="365.2" y="1765.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Cambios iniciados</text>
+<text x="745.2" y="1765.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Si cambia un requisito, primero la spec: se revisa o se abre otra con</text>
+<text x="745.2" y="1793.9" font-family="DejaVu Sans" font-size="22" fill="#111111">/speckit.specify.</text>
+<text x="1638" y="1405.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que el esquema no dice</text>
+<text x="1638" y="1440.6" font-family="DejaVu Sans" font-size="22" fill="#111111">El SDLC se recorre una vez; en Spec Kit, del paso 2 al 9 se</text>
+<text x="1638" y="1469.2" font-family="DejaVu Sans" font-size="22" fill="#111111">repite por funcionalidad, e implement y converge se repiten</text>
+<text x="1638" y="1497.8" font-family="DejaVu Sans" font-size="22" fill="#111111">hasta «Converged».</text>
+<text x="1638" y="1528.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El esquema no tiene converge ni specify init (paso 0).</text>
+<text x="1620" y="1591" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente del esquema: el video «El fin del Vibe Coding: Crea</text>
+<text x="1620" y="1619.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">software robusto con este método», del canal MoureDev by</text>
+<text x="1620" y="1648.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Brais Moure (YouTube, 27/8/2026). Las equivalencias son</text>
+<text x="1620" y="1676.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">analogías: criterio de esta guía.</text>
+<text x="40" y="1862.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">Los pasos 0 y 1 se hacen una vez por proyecto: van sin flecha. Del paso 2 al 9, una vez por funcionalidad: la flecha arranca en la funcionalidad («quiero que el</text>
+<text x="40" y="1893.7" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">sistema haga esto») y sigue el orden del ciclo.</text>
+<text x="40" y="1986.9" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 0: Preparar el repo · specify init</text>
+<text x="40" y="2020.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-0 · Parte 1, el diseño</text>
+<text x="62" y="2065.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="2096.7" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Con qué agente voy a trabajar, y qué le deja Spec Kit en el</text>
+<text x="62" y="2129.2" font-family="DejaVu Sans" font-size="25" fill="#111111">repo?</text>
+<text x="40" y="2181.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Una integración por agente</text>
+<text x="453.3" y="2181.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.5</text>
+<text x="40" y="2215.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Spec Kit trae 41 integraciones, más generic y none: entre ellas GitHub</text>
+<text x="40" y="2243.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Copilot, Claude Code, Codex CLI y opencode.</text>
+<text x="60" y="2278.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el modelo: lo pone el agente que elegís; Spec Kit no lo elige.</text>
+<text x="40" y="2326" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Un proyecto que ya existe</text>
+<text x="433.8" y="2326" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.5</text>
+<text x="40" y="2359.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Se inicia con specify init --here. La primera spec describe el cambio que</text>
+<text x="40" y="2388.1" font-family="DejaVu Sans" font-size="22" fill="#111111">se quiere hacer.</text>
+<text x="60" y="2422.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una especificación retroactiva de todo lo que el sistema ya hace.</text>
+<text x="936" y="1994.9" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">.specify/</text>
+<text x="936" y="2028.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">una vez por proyecto</text>
+<text x="936" y="2056.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- plantillas y scripts</text>
+<text x="936" y="2085.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- los comandos o skills</text>
+<text x="936" y="2113.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  /speckit.* del agente</text>
+<text x="936" y="2158.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: elige el agente y corre el</text>
+<text x="936" y="2187.1" font-family="DejaVu Sans" font-size="22" fill="#111111">comando en la terminal.</text>
+<text x="936" y="2217.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: recibe los comandos como</text>
+<text x="936" y="2246.3" font-family="DejaVu Sans" font-size="22" fill="#111111">prompts o skills.</text>
+<text x="1500" y="1976.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Instalar con la versión fijada, e iniciar:</text>
+<text x="1520" y="2007.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">uv tool install specify-cli \</text>
+<text x="1520" y="2036.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  --from git+&lt;repo de Spec Kit&gt;@v1.4.9</text>
+<text x="1520" y="2064.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">specify init &lt;proyecto&gt; --integration &lt;clave&gt;</text>
+<text x="1520" y="2095.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, docs/installation.md («Replace vX.Y.Z with a</text>
+<text x="1520" y="2123.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">release tag»)</text>
+<text x="1518" y="2187.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">SIN VERIFICAR</text>
+<text x="1518" y="2222.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Que el ciclo cierre con un modelo local chico (por ejemplo, opencode</text>
+<text x="1518" y="2251" font-family="DejaVu Sans" font-size="22" fill="#111111">con un servidor Ollama local). Spec Kit avisa: «Heavy reliance on</text>
+<text x="1518" y="2279.6" font-family="DejaVu Sans" font-size="22" fill="#111111">advanced AI model capabilities». Hace falta una corrida propia antes de</text>
+<text x="1518" y="2308.2" font-family="DejaVu Sans" font-size="22" fill="#111111">prometerlo.</text>
+<text x="1500" y="2375.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="1608.4" y="2375.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: el agente, los prompts y las skills</text>
+<text x="40" y="2529.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 1: Constitución · /speckit.constitution</text>
+<text x="40" y="2562.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-1 · Parte 1, el diseño</text>
+<text x="62" y="2607.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="2639.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué principios valen para todas las funcionalidades del</text>
+<text x="62" y="2671.6" font-family="DejaVu Sans" font-size="25" fill="#111111">proyecto?</text>
+<text x="40" y="2724.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Constitución</text>
+<text x="236.1" y="2724.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.1</text>
+<text x="40" y="2757.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Los principios del proyecto: se crea una vez y se actualiza. El plan de</text>
+<text x="40" y="2786.2" font-family="DejaVu Sans" font-size="22" fill="#111111">cada funcionalidad se controla contra ella («Constitution Check»).</text>
+<text x="60" y="2820.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: la spec de una funcionalidad.</text>
+<text x="936" y="2537.3" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">.specify/memory/</text>
+<text x="936" y="2568.5" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">constitution.md</text>
+<text x="936" y="2601.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">una por proyecto: vale para</text>
+<text x="936" y="2630.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">todas las funcionalidades</text>
+<text x="936" y="2658.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Core Principles</text>
+<text x="936" y="2687.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- secciones propias</text>
+<text x="936" y="2716.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Governance</text>
+<text x="936" y="2760.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: fija los principios y los revisa.</text>
+<text x="936" y="2791.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la redacta desde la plantilla y</text>
+<text x="936" y="2819.9" font-family="DejaVu Sans" font-size="22" fill="#111111">la lee en cada paso.</text>
+<text x="1500" y="2519.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
+<text x="1520" y="2549.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-constitution Create principles focused on code</text>
+<text x="1520" y="2578.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">quality, testing, and maintainability.</text>
+<text x="1520" y="2609.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
+<text x="1500" y="2653.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">¿Vale para todo el proyecto, o sólo para una funcionalidad?</text>
+<text x="1500" y="2686.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="2716.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«El alta de tramos guarda la</text>
+<text x="1518" y="2745.5" font-family="DejaVu Sans" font-size="22" fill="#111111">superficie»: es de una</text>
+<text x="1518" y="2774.1" font-family="DejaVu Sans" font-size="22" fill="#111111">funcionalidad; va a su spec.</text>
+<text x="1942" y="2686.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="2716.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Toda escritura lleva fecha y</text>
+<text x="1960" y="2745.5" font-family="DejaVu Sans" font-size="22" fill="#111111">autor»: vale para todas.</text>
+<text x="1500" y="2806.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1500" y="2856.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee en:</text>
+<text x="1652.5" y="2856.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: la memoria del proyecto</text>
+<text x="40" y="2967.9" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 2: Especificar · /speckit.specify</text>
+<text x="40" y="3001.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-2 · Parte 1, el diseño</text>
+<text x="62" y="3046.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="3077.7" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué debe hacer la funcionalidad, y por qué, sin decir con</text>
+<text x="62" y="3110.2" font-family="DejaVu Sans" font-size="25" fill="#111111">qué?</text>
+<text x="40" y="3162.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Se arranca de una funcionalidad</text>
+<text x="524.2" y="3162.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.1</text>
+<text x="40" y="3196.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Una descripción en lenguaje natural: «quiero que el sistema haga esto».</text>
+<text x="40" y="3224.8" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec dice el qué y el porqué.</text>
+<text x="60" y="3259.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el stack: eso va al plan (paso 4).</text>
+<text x="936" y="2975.9" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">«quiero que el sistema</text>
+<text x="936" y="3007.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">haga esto»</text>
+<text x="936" y="3040.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">la funcionalidad, en</text>
+<text x="936" y="3068.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">lenguaje natural:</text>
+<text x="936" y="3097.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el qué y el porqué</text>
+<text x="936" y="3126.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- sin el stack</text>
+<text x="936" y="3170.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: la describe.</text>
+<text x="936" y="3201.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la toma como entrada del</text>
+<text x="936" y="3229.9" font-family="DejaVu Sans" font-size="22" fill="#111111">comando.</text>
+<text x="1500" y="2957.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
+<text x="1520" y="2988.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-specify Build a photo organizer with albums grouped</text>
+<text x="1520" y="3017.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">by date and a tile preview of each album.</text>
+<text x="1520" y="3047.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
+<text x="1500" y="3092.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La funcionalidad del caso vial:</text>
+<text x="1520" y="3122.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Quiero registrar un tramo de una ruta con su tipo de superficie.»</text>
+<text x="1520" y="3155.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="3329" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Escenarios de aceptación</text>
+<text x="422.1" y="3329" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
+<text x="40" y="3362.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Cada historia de usuario lleva prioridad (P1, P2…), una prueba</text>
+<text x="40" y="3391.1" font-family="DejaVu Sans" font-size="22" fill="#111111">independiente y escenarios Dado / Cuando / Entonces (Given / When /</text>
+<text x="40" y="3419.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Then).</text>
+<text x="60" y="3454.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el código de las pruebas: es el criterio contra el que se prueba.</text>
+<text x="40" y="3501.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Requisitos y criterios de éxito</text>
+<text x="488.9" y="3501.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
+<text x="40" y="3535.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Requisitos FR-001… («System MUST…»), entidades clave y criterios de</text>
+<text x="40" y="3564" font-family="DejaVu Sans" font-size="22" fill="#111111">éxito SC-001…, medibles.</text>
+<text x="60" y="3598.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el diseño técnico.</text>
+<text x="40" y="3646.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Lo que falta decidir</text>
+<text x="336.3" y="3646.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
+<text x="40" y="3679.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Hasta 3 marcas [NEEDS CLARIFICATION] en la spec: las resuelve el paso</text>
+<text x="40" y="3708.3" font-family="DejaVu Sans" font-size="22" fill="#111111">3.</text>
+<text x="936" y="3344" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">specs/NNN-nombre/</text>
+<text x="936" y="3375.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec.md</text>
+<text x="936" y="3408.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- User Scenarios &amp; Testing:</text>
+<text x="936" y="3437" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  historias P1, P2…,</text>
+<text x="936" y="3465.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  Independent Test,</text>
+<text x="936" y="3494.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  Given / When / Then</text>
+<text x="936" y="3522.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Edge Cases</text>
+<text x="936" y="3551.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Requirements: FR-001…</text>
+<text x="936" y="3580" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Key Entities</text>
+<text x="936" y="3608.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Success Criteria: SC-001…</text>
+<text x="936" y="3637.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Assumptions</text>
+<text x="936" y="3665.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ checklists/requirements.md</text>
+<text x="936" y="3710.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el resultado antes de</text>
+<text x="936" y="3739" font-family="DejaVu Sans" font-size="22" fill="#111111">seguir.</text>
+<text x="936" y="3769.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: la redacta desde la plantilla.</text>
+<text x="1500" y="3326" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La spec dice el qué y el porqué:</text>
+<text x="1500" y="3358.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="3389.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hacé el alta de tramos en</text>
+<text x="1518" y="3417.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Blazor.»</text>
+<text x="1942" y="3358.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="3389.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«FR-001: el sistema DEBE registrar</text>
+<text x="1960" y="3417.8" font-family="DejaVu Sans" font-size="22" fill="#111111">un tramo con su superficie.</text>
+<text x="1960" y="3446.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Escenario 1: Dado un tramo sin</text>
+<text x="1960" y="3475" font-family="DejaVu Sans" font-size="22" fill="#111111">superficie, Cuando el operador</text>
+<text x="1960" y="3503.6" font-family="DejaVu Sans" font-size="22" fill="#111111">elige ripio, Entonces el tramo</text>
+<text x="1960" y="3532.2" font-family="DejaVu Sans" font-size="22" fill="#111111">queda con ripio, con fecha y</text>
+<text x="1960" y="3560.8" font-family="DejaVu Sans" font-size="22" fill="#111111">autor.»</text>
+<text x="1500" y="3593.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO · los separan el id, el escenario y que no nombra el</text>
+<text x="1500" y="3622" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">stack</text>
+<text x="1518" y="3685.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Sin «fuera de alcance»</text>
+<text x="1518" y="3720.5" font-family="DejaVu Sans" font-size="22" fill="#111111">La plantilla no tiene esa sección: lo que queda afuera va como supuesto</text>
+<text x="1518" y="3749.1" font-family="DejaVu Sans" font-size="22" fill="#111111">(Assumptions).</text>
+<text x="1500" y="3811.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las pruebas que salen de acá:</text>
+<text x="1512" y="3851.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ paso 9</text>
+<text x="1647.7" y="3851.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2</text>
+<text x="40" y="3962.9" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 3: Aclarar · /speckit.clarify (opcional)</text>
+<text x="40" y="3996.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-3 · Parte 1, el diseño</text>
+<text x="62" y="4041.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="4072.7" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué quedó sin decidir en la spec antes de planificar?</text>
+<text x="40" y="4125.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Clarify</text>
+<text x="148.6" y="4125.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.3</text>
+<text x="40" y="4158.7" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente hace hasta cinco preguntas puntuales, de a una, y vuelca las</text>
+<text x="40" y="4187.3" font-family="DejaVu Sans" font-size="22" fill="#111111">respuestas en la spec.</text>
+<text x="60" y="4221.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una revisión del código.</text>
+<text x="936" y="3970.9" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec.md corregida</text>
+<text x="936" y="4004.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- las respuestas, volcadas</text>
+<text x="936" y="4032.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  en la spec</text>
+<text x="936" y="4061.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- sin [NEEDS CLARIFICATION]</text>
+<text x="936" y="4105.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: responde y decide.</text>
+<text x="936" y="4136.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: pregunta.</text>
+<text x="1500" y="3952.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Una pregunta de Clarify:</text>
+<text x="1520" y="3983.5" font-family="DejaVu Sans" font-size="22" fill="#111111">«Agente: ¿qué superficies acepta el alta? a) las del catálogo b) texto</text>
+<text x="1520" y="4012.1" font-family="DejaVu Sans" font-size="22" fill="#111111">libre. Persona: a). Queda como requisito y como escenario.»</text>
+<text x="1520" y="4044.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="4328.5" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 4: Planificar · /speckit.plan</text>
+<text x="40" y="4362.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-4 · Parte 1, el diseño</text>
+<text x="62" y="4406.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="4438.3" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Con qué stack y con qué diseño se construye, sin romper la</text>
+<text x="62" y="4470.8" font-family="DejaVu Sans" font-size="25" fill="#111111">constitución?</text>
+<text x="40" y="4523.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Fase 0, investigación</text>
+<text x="361.2" y="4523.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.1</text>
+<text x="40" y="4556.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Lo que no se sabe se investiga antes de diseñar, y queda en</text>
+<text x="40" y="4585.4" font-family="DejaVu Sans" font-size="22" fill="#111111">research.md.</text>
+<text x="60" y="4620" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un paso aparte del ciclo: en el curso de SDD, Research es un</text>
+<text x="60" y="4648.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">paso propio; en Spec Kit es la fase 0 del plan.</text>
+<text x="40" y="4696.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Fase 1, diseño</text>
+<text x="263.5" y="4696.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.1</text>
+<text x="40" y="4729.7" font-family="DejaVu Sans" font-size="22" fill="#111111">El modelo de datos, los contratos y una guía de prueba rápida</text>
+<text x="40" y="4758.3" font-family="DejaVu Sans" font-size="22" fill="#111111">(quickstart).</text>
+<text x="40" y="4805.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Constitution Check</text>
+<text x="329.2" y="4805.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.1</text>
+<text x="40" y="4839.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El plan se controla contra los principios de la constitución.</text>
+<text x="936" y="4336.5" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">plan.md</text>
+<text x="936" y="4369.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Summary</text>
+<text x="936" y="4398.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Technical Context</text>
+<text x="936" y="4426.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  (con Testing)</text>
+<text x="936" y="4455.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Constitution Check</text>
+<text x="936" y="4484.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Project Structure</text>
+<text x="936" y="4512.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ research.md</text>
+<text x="936" y="4541.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ data-model.md</text>
+<text x="936" y="4569.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ contracts/</text>
+<text x="936" y="4598.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ quickstart.md</text>
+<text x="936" y="4643.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: da el stack y revisa el plan.</text>
+<text x="936" y="4673.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: investiga y diseña.</text>
+<text x="1500" y="4318.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
+<text x="1520" y="4349.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-plan Use Vite with vanilla JavaScript. Keep images</text>
+<text x="1520" y="4377.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">local and store metadata in SQLite.</text>
+<text x="1520" y="4408.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
+<text x="1500" y="4452.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El plan del caso vial:</text>
+<text x="1520" y="4483.5" font-family="DejaVu Sans" font-size="22" fill="#111111">«/speckit.plan .NET con arquitectura limpia; la geometría del tramo, en</text>
+<text x="1520" y="4512.1" font-family="DejaVu Sans" font-size="22" fill="#111111">PostGIS.»</text>
+<text x="1520" y="4544.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1500" y="4594.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="1608.4" y="4594.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1: la arquitectura</text>
+<text x="40" y="4946" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 5: Revisar los requisitos ·</text>
+<text x="40" y="4987.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">/speckit.checklist (opcional)</text>
+<text x="40" y="5021.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-5 · Parte 1, el diseño</text>
+<text x="62" y="5065.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="5097.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Los requisitos están bien escritos: claros, completos y</text>
+<text x="62" y="5129.9" font-family="DejaVu Sans" font-size="25" fill="#111111">medibles?</text>
+<text x="40" y="5182.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Checklist</text>
+<text x="186.4" y="5182.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.4</text>
+<text x="40" y="5215.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Unit tests for your requirements»: listas que revisan la spec, no el</text>
+<text x="40" y="5244.5" font-family="DejaVu Sans" font-size="22" fill="#111111">código.</text>
+<text x="60" y="5279.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una prueba del código.</text>
+<text x="936" y="4954" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">checklists/*.md</text>
+<text x="936" y="4987.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- una lista por tema</text>
+<text x="936" y="5015.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cada ítem pregunta</text>
+<text x="936" y="5044.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  por la spec</text>
+<text x="936" y="5089" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: pide la lista y corrige la spec.</text>
+<text x="936" y="5119.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: genera la lista.</text>
+<text x="1500" y="4936" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un ítem de la lista:</text>
+<text x="1520" y="4966.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«¿Está definido qué pasa si el tramo ya tiene superficie?» Pregunta por la</text>
+<text x="1520" y="4995.2" font-family="DejaVu Sans" font-size="22" fill="#111111">spec, no por el código.</text>
+<text x="1520" y="5027.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="5385.7" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 6: Tareas · /speckit.tasks</text>
+<text x="40" y="5419.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-6 · Parte 1, el diseño</text>
+<text x="62" y="5463.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="5495.5" font-family="DejaVu Sans" font-size="25" fill="#111111">¿En qué tareas, y en qué orden, se construye?</text>
+<text x="40" y="5548" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Una fase por historia</text>
+<text x="359.1" y="5548" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.2</text>
+<text x="40" y="5581.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Tareas ordenadas por dependencia: preparación, base y una fase por</text>
+<text x="40" y="5610.1" font-family="DejaVu Sans" font-size="22" fill="#111111">historia, la P1 primero (el MVP).</text>
+<text x="40" y="5657.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Las pruebas se piden</text>
+<text x="362.3" y="5657.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.2</text>
+<text x="40" y="5691.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«Tests are OPTIONAL»: las tareas de prueba aparecen si la spec las pide.</text>
+<text x="60" y="5725.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: automáticas.</text>
+<text x="936" y="5393.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">tasks.md</text>
+<text x="936" y="5426.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">[ID] [P?] [Story] Descripción</text>
+<text x="936" y="5455.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 1: Setup</text>
+<text x="936" y="5484.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 2: Foundational</text>
+<text x="936" y="5512.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Phase 3…: una por</text>
+<text x="936" y="5541.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  historia (P1 = MVP)</text>
+<text x="936" y="5569.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Polish</text>
+<text x="936" y="5598.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">[P] = puede ir en paralelo</text>
+<text x="936" y="5643.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el orden.</text>
+<text x="936" y="5673.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: las deriva del plan.</text>
+<text x="1500" y="5375.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Dos tareas del caso vial:</text>
+<text x="1520" y="5406.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T012 [P] [US1] Prueba del escenario 1</text>
+<text x="1520" y="5434.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">     del alta de tramo</text>
+<text x="1520" y="5463.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T013 [US1] Entidad Tramo con superficie</text>
+<text x="1520" y="5496.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1500" y="5540.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">¿Quién pide las pruebas?</text>
+<text x="1500" y="5573.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="5603.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Esperar que tasks.md traiga las</text>
+<text x="1518" y="5632.5" font-family="DejaVu Sans" font-size="22" fill="#111111">pruebas solas.</text>
+<text x="1942" y="5573.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="5603.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Pedirlas en la spec: así aparecen</text>
+<text x="1960" y="5632.5" font-family="DejaVu Sans" font-size="22" fill="#111111">como tareas, antes del código de</text>
+<text x="1960" y="5661.1" font-family="DejaVu Sans" font-size="22" fill="#111111">cada historia.</text>
+<text x="1500" y="5691.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, plantilla de tareas («only include them if explicitly</text>
+<text x="1500" y="5720.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">requested in the feature specification»; «Write these tests FIRST»)</text>
+<text x="40" y="5832.4" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 7: Analizar · /speckit.analyze (opcional)</text>
+<text x="40" y="5866" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-7 · Parte 1, el diseño</text>
+<text x="62" y="5910.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="5942.2" font-family="DejaVu Sans" font-size="25" fill="#111111">¿La spec, el plan y las tareas dicen lo mismo?</text>
+<text x="40" y="5994.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Analyze</text>
+<text x="167.7" y="5994.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.4</text>
+<text x="40" y="6028.2" font-family="DejaVu Sans" font-size="22" fill="#111111">La consistencia entre spec.md, plan.md y tasks.md, antes de</text>
+<text x="40" y="6056.8" font-family="DejaVu Sans" font-size="22" fill="#111111">implementar.</text>
+<text x="60" y="6091.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una corrección: es de sólo lectura; lo que propone lo aprueba la</text>
+<text x="60" y="6120" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">persona.</text>
+<text x="936" y="5840.4" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">informe de consistencia</text>
+<text x="936" y="5873.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- hallazgos con gravedad</text>
+<text x="936" y="5902.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- no cambia archivos</text>
+<text x="936" y="5946.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: aprueba qué se corrige.</text>
+<text x="936" y="5977.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: lee los tres y señala.</text>
+<text x="1500" y="5822.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un hallazgo:</text>
+<text x="1520" y="5853" font-family="DejaVu Sans" font-size="22" fill="#111111">«FR-002 (fecha y autor) no tiene ninguna tarea en tasks.md.»</text>
+<text x="1520" y="5885.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="6226.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 8: Implementar · /speckit.implement</text>
+<text x="40" y="6260.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-8 · Parte 1, el diseño</text>
+<text x="62" y="6304.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="6336.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Cómo se pasa de las tareas al código?</text>
+<text x="40" y="6388.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Implement</text>
+<text x="210.1" y="6388.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.3</text>
+<text x="40" y="6422.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente ejecuta tasks.md por fases y marca con [X] cada tarea hecha.</text>
+<text x="60" y="6457" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el final: después viene converge.</text>
+<text x="936" y="6234.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el código</text>
+<text x="936" y="6267.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- las tareas, por fases</text>
+<text x="936" y="6296.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- con sus pruebas,</text>
+<text x="936" y="6325" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  si la spec las pidió</text>
+<text x="936" y="6353.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tasks.md marcado [X]</text>
+<text x="936" y="6398.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el resultado.</text>
+<text x="936" y="6428.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: escribe el código y corre lo</text>
+<text x="936" y="6457.4" font-family="DejaVu Sans" font-size="22" fill="#111111">que pide cada tarea.</text>
+<text x="1500" y="6216.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ejemplo de Spec Kit:</text>
+<text x="1520" y="6247.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">/speckit-implement</text>
+<text x="1520" y="6277.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
+<text x="1518" y="6341.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">El motor</text>
+<text x="1518" y="6376.3" font-family="DejaVu Sans" font-size="22" fill="#111111">El agente con suscripción es una herramienta de quien desarrolla,</text>
+<text x="1518" y="6404.9" font-family="DejaVu Sans" font-size="22" fill="#111111">nunca el motor de la aplicación.</text>
+<text x="40" y="6580" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 9: Converger · /speckit.converge</text>
+<text x="40" y="6613.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">SK-9 · Parte 2, las pruebas</text>
+<text x="62" y="6658.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="6689.8" font-family="DejaVu Sans" font-size="25" fill="#111111">¿El código hace lo que dicen la spec, el plan y las tareas?</text>
+<text x="40" y="6742.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Converge</text>
+<text x="191.8" y="6742.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.4</text>
+<text x="40" y="6775.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Contrasta el código con la spec, el plan y las tareas; lo que falta lo</text>
+<text x="40" y="6804.4" font-family="DejaVu Sans" font-size="22" fill="#111111">agrega como tareas nuevas al final de tasks.md.</text>
+<text x="60" y="6839" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una corrida de pruebas, ni un cambio al código o a la spec: sólo</text>
+<text x="60" y="6867.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">agrega tareas («append-only»).</text>
+<text x="40" y="6913.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">¿Qué dice converge?</text>
+<text x="52" y="6987.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Converged</text>
+<text x="52" y="7018" font-family="DejaVu Sans" font-size="22" fill="#111111">No queda nada por construir: la</text>
+<text x="52" y="7046.6" font-family="DejaVu Sans" font-size="22" fill="#111111">funcionalidad está.</text>
+<text x="482" y="6987.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Tareas nuevas</text>
+<text x="482" y="7018" font-family="DejaVu Sans" font-size="22" fill="#111111">Se agregan a tasks.md y se</text>
+<text x="482" y="7046.6" font-family="DejaVu Sans" font-size="22" fill="#111111">vuelve a implement.</text>
+<text x="936" y="6588" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">veredicto de converge</text>
+<text x="936" y="6621.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- «Converged», o</text>
+<text x="936" y="6649.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tareas nuevas al final</text>
+<text x="936" y="6678.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  de tasks.md, con el</text>
+<text x="936" y="6707" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  FR o el SC que falta</text>
+<text x="936" y="6751.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: decide si sigue.</text>
+<text x="936" y="6782.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: compara y agrega tareas.</text>
+<text x="1500" y="6570" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Lo que dice Spec Kit:</text>
+<text x="1520" y="6600.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«Repeat implement and converge until convergence reports Converged.»</text>
+<text x="1520" y="6631.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Spec Kit 1.4.9, README</text>
+<text x="1500" y="6675.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Un hallazgo del caso vial:</text>
+<text x="1520" y="6706.4" font-family="DejaVu Sans" font-size="22" fill="#111111">«F1 · falta · FR-002: el alta no guarda el autor → tarea nueva T020.»</text>
+<text x="1520" y="6739" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="7126.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Las pruebas salen de la spec</text>
+<text x="471.9" y="7126.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.1</text>
+<text x="40" y="7159.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Los escenarios Given / When / Then, la prueba independiente de cada</text>
+<text x="40" y="7188.3" font-family="DejaVu Sans" font-size="22" fill="#111111">historia y los SC-### son la base de las pruebas. Verificar es correr las</text>
+<text x="40" y="7216.9" font-family="DejaVu Sans" font-size="22" fill="#111111">pruebas, que son tareas si la spec las pidió; converge no las corre.</text>
+<text x="60" y="7251.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un paso de pruebas E2E: Spec Kit no tiene uno propio.</text>
+<text x="40" y="7299.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Cuando cambia un requisito</text>
+<text x="460.6" y="7299.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.2</text>
+<text x="40" y="7332.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Se revisa la spec que existe o se abre otra con /speckit.specify. «Core</text>
+<text x="40" y="7361.2" font-family="DejaVu Sans" font-size="22" fill="#111111">has no dedicated command that automatically reconciles differences».</text>
+<text x="60" y="7395.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un arreglo sólo en el código.</text>
+<text x="920" y="7124.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: implement y</text>
+<text x="920" y="7154.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">converge se repiten hasta</text>
+<text x="920" y="7184" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">«Converged» (vuelve a tasks.md) ·</text>
+<text x="920" y="7213.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">T-N8.1.3, T-N8.4.4</text>
+<text x="920" y="7259.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: si cambia un</text>
+<text x="920" y="7289.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">requisito, primero la spec (vuelve a</text>
+<text x="920" y="7319.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">spec.md) · T-N8.4.2</text>
+<text x="1518" y="7142.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Spec-first · T-N8.1.2</text>
+<text x="1518" y="7177.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Böckeler (10/2025) ubica a Spec Kit como «spec-first only»: la spec se</text>
+<text x="1518" y="7205.7" font-family="DejaVu Sans" font-size="22" fill="#111111">escribe primero y guía la tarea. Qué specs se conservan después de</text>
+<text x="1518" y="7234.3" font-family="DejaVu Sans" font-size="22" fill="#111111">entregar no lo fija Spec Kit: hay cuatro modelos y «None is the default».</text>
+<text x="1500" y="7296.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las pruebas, E2E incluidas:</text>
+<text x="1512" y="7336.5" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2</text>
 <text x="2460" y="74" font-family="DejaVu Sans" font-size="34" fill="#111111" font-weight="bold">El árbol del proyecto: qué queda en el repo y</text>
 <text x="2460" y="118.2" font-family="DejaVu Sans" font-size="34" fill="#111111" font-weight="bold">qué paso lo deja</text>
 <text x="2460" y="160.4" font-family="DejaVu Sans" font-size="24" fill="#4A4A4A">Un proyecto con Spec Kit 1.4.9 y Claude Code, de punta a punta.</text>
@@ -1045,5 +1045,5 @@
 <text x="40" y="7659.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">BMAD-METHOD 7.2.1 · Birgitta Böckeler, artículo sobre tres herramientas de SDD (15/10/2025) · el curso de SDD · el esquema SDLC ↔ SDD de MoureDev by Brais Moure (video, 27/8/2026) · el árbol: las plantillas, los</text>
 <text x="40" y="7687.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">comandos, el código de init y el inventario de sus pruebas, de Spec Kit 1.4.9, y el esqueleto EJ-N1.11 de la guía 1 · molde: el mapa-simple y la LG-05. Glosas: SDD = desarrollo guiado por especificaciones · spec =</text>
 <text x="40" y="7716.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">especificación · constitución = los principios del proyecto · skill = instrucciones empaquetadas que el agente carga · MVP = la primera versión que ya sirve · converge = contrastar y completar.</text>
-<text x="2618" y="7646.7" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05E 1.4 · pizarra · 2026-12-10</text>
+<text x="2618" y="7646.7" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05E 1.5 · pizarra · 2026-12-12</text>
 </svg>

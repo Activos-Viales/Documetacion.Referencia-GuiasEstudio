@@ -6,7 +6,7 @@ Son las láminas para proyectar en la reunión con el equipo de la práctica. To
 
 ## Orden de proyección
 
-El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en la pizarra del conjunto (LC-00) y un paso de su propia pizarra, por dentro. «Apoyo»: se proyecta si la charla lo pide.
+El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en la pizarra del conjunto (LC-00) y un paso de su propia pizarra, por dentro; la guía 8 tiene una sola, un paso de su pizarra, porque se presenta dentro de la guía 5. «Apoyo»: se proyecta si la charla lo pide.
 
 | N.º | Archivo | Qué muestra | Bloque |
 | --- | --- | --- | --- |

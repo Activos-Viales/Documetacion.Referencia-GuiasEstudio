@@ -104,10 +104,10 @@ Las preguntas de los carteles resumen la de cada guía; la pregunta completa est
 - **Pegada a la guía 5**, debajo, está la guía 8, «SDD en equipo», como **ciudad satélite**: una guía con su cuerpo completo que especializa otra, en este caso la 5. Un camino corto la une con la 5. Muestra sólo su nombre, sus 7 unidades, su núcleo, N14, y la insignia N6; su cartel y sus temas están en su lámina, la LG-08.
 
 **Los paradores.** Son los dos complementos, cada uno con sus unidades:
-- **Entorno, contenedores, Git y CI** (N6, 6 unidades): Git, contenedores, Compose desde cero e integración continua (CI). Lo usan las guías 1, 2, 3, 5, 7 y 8.
-- **Mapas y GIS** (N9, 5 unidades; GIS es sistema de información geográfica): QGIS, el programa de escritorio para editar mapas; PostGIS, la extensión geográfica de PostgreSQL; Leaflet, que muestra el mapa en el panel; y el tramo en el mapa. Lo usan la guía 3, sólo en un tema ([T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2), que toma [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) y [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2)), y la guía 7 ([U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5)), y también la integración ID-3, el tramo en el mapa.
+- **Entorno, contenedores, Git y CI** (N6, 6 unidades): Git, contenedores, Compose desde cero e integración continua (CI). Lo usan las guías 1, 2, 3, 5, 6, 7 y 8: todas, menos la 3, lo piden en la columna «Prerreq.» del temario (la 6, en [U-N12.3](../Guias/06-Capa-IA/Capa-IA.md#u-n12-3), para montar el ecosistema de IA local con Compose, T-N12.3.5); la 3 lo pide en sus prerrequisitos, U-N6.1, la rama corta y su revisión (`Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md`, L12).
+- **Mapas y GIS** (N9, 5 unidades; GIS es sistema de información geográfica): QGIS, el programa de escritorio para editar mapas; PostGIS, la extensión geográfica de PostgreSQL; Leaflet, que muestra el mapa en el panel; y el tramo en el mapa. Lo usan la guía 3, sólo en un tema ([T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2), que toma [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) y [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2)), y la guía 7 ([U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5)), y también la integración ID-3, el tramo en el mapa. La 7 lo pide en la columna «Prerreq.» del temario; la 3, en «Qué hay que saber antes» (`Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md`, L94).
 
-Una ciudad que usa un complemento lleva su insignia, N6 o N9, sobre el techo; la satélite la lleva adentro, a la derecha.
+Una ciudad lleva la insignia de un complemento, N6 o N9, si alguna unidad de su guía lo pide en la columna «Prerreq.» del temario, o si la guía lo pide en sus prerrequisitos con renglón citado, como la 3; va sobre el techo, y la satélite la lleva adentro, a la derecha.
 
 **Las rutas.** Las líneas de colores unen las ciudades en el orden de cada ruta de lectura:
 - RL-1, el novato: entra por el caso; lee las guías 1, 2 y 3, y después la 4 y la 5;
@@ -205,6 +205,6 @@ Debajo de los símbolos, la leyenda explica las siglas que aparecen en la hoja, 
 <a id="mc-fuentes"></a>
 ## 4. Fuentes
 
-- La lámina del conjunto LC-00, versión 2.2, y su definición `LC-00.def.json`, de donde salen los textos citados en la [sección 2](#mc-conjunto).
-- El temario de las guías, versión 2.1.2 (`00-Temario/`): las guías y sus unidades, los complementos y quién los usa, las rutas de lectura y la cuenta de ejemplos.
+- La lámina del conjunto LC-00, versión 2.2.1, y su definición `LC-00.def.json`, de donde salen los textos citados en la [sección 2](#mc-conjunto).
+- El temario de las guías, versión 2.1.3 (`00-Temario/`): las guías y sus unidades, los complementos y quién los usa, las rutas de lectura y la cuenta de ejemplos.
 - `01-Marco-De-Referencia/Marco-De-Referencia.md` y `01-Marco-De-Referencia/Caso-De-Estudio.md`, de este repositorio.

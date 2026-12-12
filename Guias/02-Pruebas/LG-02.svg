@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="8444" viewBox="0 0 2400 8444">
-<title>LG-02 2.0 · Guía 2 · Pruebas: ¿qué prueba lleva cada capa?</title>
+<title>LG-02 2.1 · Guía 2 · Pruebas: ¿qué prueba lleva cada capa?</title>
 <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3A3A3A"/></marker></defs>
 <rect x="0" y="0" width="2400" height="8444" fill="#FFFFFF"/>
 <rect x="50.0" y="248.5" width="2300.0" height="96.5" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
@@ -670,5 +670,5 @@
 <text x="66.0" y="8316.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Caja gris monoespaciada: lo que deja el paso · Borde punteado: opcional</text>
 <text x="66.0" y="8345.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«…» con ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, se explica allá</text>
 <text x="66.0" y="8375.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Recuadro con borde: nota al costado · «se realimenta»: el ciclo vuelve</text>
-<text x="1636.0" y="8286.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">LG-02 2.0 · pizarra · 2026-12-08</text>
+<text x="1636.0" y="8286.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">LG-02 2.1 · pizarra · 2026-12-12</text>
 </svg>

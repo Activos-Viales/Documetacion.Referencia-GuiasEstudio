@@ -1,6 +1,6 @@
 {
  "id": "LG-01",
- "version": "2.1",
+ "version": "2.2",
  "forma": "pizarra",
  "lienzo": {
   "ancho": 2400,
@@ -319,7 +319,7 @@
      "capa": "el esquema clásico, antes de Clean",
      "art": {
       "t": "EJ-N1.17 alta clásica",
-      "ej": "A CONSTRUIR · se lee y se anota",
+      "ej": "existente · se lee y se anota",
       "l": [
        "Pages/",
        "Services/",
@@ -429,7 +429,7 @@
      "capa": "el arranque (Program.cs)",
      "art": {
       "t": "EJ-N1.21 arranque",
-      "ej": "A CONSTRUIR · 3 versiones",
+      "ej": "existente · 3 versiones",
       "l": [
        "1. a mano, sin contenedor",
        "2. con registros sueltos",
@@ -493,7 +493,7 @@
      "capa": "todas: la regla las ordena",
      "art": {
       "t": "EJ-N1.11 esqueleto",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "WebAPI   ─► Application",
        "Panel    ─► Application",
@@ -549,7 +549,7 @@
      "capa": "Application y Domain",
      "art": {
       "t": "EJ-N1.14 ciclos de vida",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "interfaz en el centro",
        "implementación afuera",
@@ -606,7 +606,7 @@
      "capa": "cada proyecto con su Add…",
      "art": {
       "t": "EJ-N1.22 errores",
-      "ej": "A CONSTRUIR · de arranque",
+      "ej": "existente · de arranque",
       "l": [
        "1. servicio sin registrar",
        "2. Scoped dentro de Singleton",
@@ -651,7 +651,7 @@
      "capa": "Domain",
      "art": {
       "t": "EJ-N1.12 Tramo",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "class Tramo",
        "  constructor privado",
@@ -705,7 +705,7 @@
      "capa": "Application",
      "art": {
       "t": "EJ-N1.13 AltaDeTramo",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "command + handler",
        "repositorio = puerto",
@@ -899,7 +899,7 @@
      "capa": "la decisión, por escrito",
      "art": {
       "t": "EJ-N1.15 ADR de capas",
-      "ej": "A CONSTRUIR · Plantilla-ADR.md",
+      "ej": "existente · Plantilla-ADR.md",
       "l": [
        "decisión propia",
        "contexto",
@@ -999,7 +999,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.7 esquema",
-      "ej": "A CONSTRUIR · 1.ª parte",
+      "ej": "existente · 1.ª parte",
       "l": [
        "zona ─< ruta ─< tramo",
        "configuración por entidad",
@@ -1040,7 +1040,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.14 estados",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "Detached",
        "Added",
@@ -1119,7 +1119,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.10 geometría",
-      "ej": "A CONSTRUIR · EJ-N2.6",
+      "ej": "existente · EJ-N2.6",
       "l": [
        "Npgsql.EntityFrameworkCore",
        "  .PostgreSQL 10.0.3",
@@ -1165,7 +1165,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.14 · EJ-N2.15 relaciones y anexo",
-      "ej": "A CONSTRUIR · relaciones, anexo",
+      "ej": "existentes · relaciones, anexo",
       "l": [
        "Tramo 1 ─< * Bacheo",
        "navegaciones en los dos",
@@ -1233,7 +1233,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.8 · EJ-N2.13 migración aditiva",
-      "ej": "A CONSTRUIR · y EJ-N2.7, 2.ª",
+      "ej": "existentes · y EJ-N2.7, 2.ª",
       "l": [
        "dotnet ef migrations add",
        "  AgregarSuperficie",
@@ -1289,7 +1289,7 @@
      "capa": "Infrastructure (diseño)",
      "art": {
       "t": "EJ-N2.16 CLI, scaffold y registro",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "dotnet ef, herramienta",
        "  local y versionada",
@@ -1337,7 +1337,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.9 catálogo y semilla",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "migración con datos:",
        "  catálogo v1 del bacheo",
@@ -1376,7 +1376,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.11 fecha, autor y baja",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "fecha de cambio",
        "autor del cambio",
@@ -1419,7 +1419,7 @@
      "capa": "la base",
      "art": {
       "t": "EJ-N2.12 · EJ-N2.I volcado y restauración",
-      "ej": "A CONSTRUIR",
+      "ej": "existentes",
       "l": [
        "volcado lógico",
        "contenedor limpio",
@@ -1457,7 +1457,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.17 DAO frente a unidad de trabajo",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "la misma alta de dos tablas:",
        "  DAO sobre Npgsql que",
@@ -1545,7 +1545,7 @@
      "capa": "WebAPI",
      "art": {
       "t": "EJ-N3.3 · EJ-N3.16 endpoints y DTO",
-      "ej": "A CONSTRUIR · y EJ-N1.20",
+      "ej": "existentes · y EJ-N1.20",
       "l": [
        "controlador de tramos",
        "  POST → 201",
@@ -1621,7 +1621,7 @@
      "capa": "WebAPI",
      "art": {
       "t": "EJ-N3.6 contrato",
-      "ej": "A CONSTRUIR · EJ-N3.4 y 3.5",
+      "ej": "existente · EJ-N3.4 y 3.5",
       "l": [
        "AddOpenApi()",
        "MapOpenApi()",
@@ -1725,7 +1725,7 @@
      "capa": "Panel",
      "art": {
       "t": "EJ-N4.19 cascarón",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "barra superior:",
        "  marca · menú · usuario",
@@ -1778,7 +1778,7 @@
      "capa": "WebAPI y Panel",
      "art": {
       "t": "EJ-N3.9 ingreso",
-      "ej": "A CONSTRUIR · EJ-N3.7 · 3.8",
+      "ej": "existente · EJ-N3.7 · 3.8",
       "l": [
        "401 ¿Quién eres?",
        "403 ¿Qué puedes hacer?",
@@ -1838,7 +1838,7 @@
      "capa": "WebAPI",
      "art": {
       "t": "EJ-N3.11 políticas",
-      "ej": "A CONSTRUIR · y EJ-N3.12",
+      "ej": "existente · y EJ-N3.12",
       "l": [
        "matriz nivel × operación",
        "         leer  alta  modif.",
@@ -1902,7 +1902,7 @@
      "capa": "WebAPI (arranque)",
      "art": {
       "t": "EJ-N3.14 secretos fuera del repo",
-      "ej": "A CONSTRUIR · EJ-N3.13",
+      "ej": "existente · EJ-N3.13",
       "l": [
        "variables de entorno",
        "  ConnectionStrings__…",
@@ -1952,7 +1952,7 @@
      "capa": "WebAPI y Application",
      "art": {
       "t": "EJ-N3.15 autor sin suplantación",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "autor ← ClaimsPrincipal",
        "  nunca del cuerpo",
@@ -2032,7 +2032,7 @@
      "capa": "Panel",
      "art": {
       "t": "EJ-N4.10 flujo",
-      "ej": "A CONSTRUIR · EJ-N4.3 · 4.9",
+      "ej": "existente · EJ-N4.3 · 4.9",
       "l": [
        "flujo FLU- del alta",
        "  datos → validar",
@@ -2086,7 +2086,7 @@
      "capa": "Panel",
      "art": {
       "t": "EJ-N4.11 · 4.12 · 4.20 alta, consulta y ABM",
-      "ej": "A CONSTRUIR · EJ-N4.5",
+      "ej": "existentes · EJ-N4.5",
       "l": [
        "formulario del alta",
        "grilla, filtro, paginado",
@@ -2146,7 +2146,7 @@
      "capa": "Panel (biblioteca compartida)",
      "art": {
       "t": "EJ-N4.13 biblioteca",
-      "ej": "A CONSTRUIR · Razor",
+      "ej": "existente · Razor",
       "l": [
        "Dialog: ConfirmAsync",
        "Wizard",
@@ -2296,7 +2296,7 @@
      "capa": "Panel",
      "art": {
       "t": "EJ-N4.21 costura",
-      "ej": "A CONSTRUIR · A MEDIR",
+      "ej": "existente · A MEDIR",
       "l": [
        "bundle: agnóstico del",
        "  anfitrión",
@@ -2353,7 +2353,7 @@
      "capa": "Panel",
      "art": {
       "t": "EJ-N4.14 usabilidad",
-      "ej": "A CONSTRUIR",
+      "ej": "existente",
       "l": [
        "tarea: alta de un tramo",
        "tasa de éxito sin ayuda",
@@ -2549,5 +2549,5 @@
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
- "rotulo": "LG-01 2.1 · pizarra · 2026-12-09"
+ "rotulo": "LG-01 2.2 · pizarra · 2026-12-12"
 }

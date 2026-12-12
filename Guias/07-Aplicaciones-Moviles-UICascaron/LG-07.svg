@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="6523" viewBox="0 0 2400 6523">
-<title>LG-07 2.0 · pizarra · 2026-12-08</title>
+<title>LG-07 2.1 · pizarra · 2026-12-12</title>
 <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker></defs>
 <rect x="0" y="0" width="2400" height="6523" fill="#FFFFFF"/>
 <text x="40" y="79.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="42" fill="#111111">Guía 7 · Aplicaciones móviles con UICascaron</tspan></text>
@@ -629,5 +629,5 @@
 <text x="40" y="6447.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">Caja gris monoespaciada: lo que deja el paso · “…” ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, no se explica acá ·</tspan></text>
 <text x="40" y="6475.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">rama: donde el concepto se abre · flecha de vuelta: lo que se repite o se realimenta</tspan></text>
 <rect x="1525" y="6332.5" width="835" height="60.2" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
-<text x="1541" y="6368.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">LG-07 2.0 · pizarra · 2026-12-08</tspan></text>
+<text x="1541" y="6368.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">LG-07 2.1 · pizarra · 2026-12-12</tspan></text>
 </svg>
