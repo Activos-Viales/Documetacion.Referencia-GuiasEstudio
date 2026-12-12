@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LG-08 1.0 · compositor de la pizarra «C en equipo: el recorrido de un requerimiento».
+"""LG-08 1.0 · compositor de la pizarra «SDD en equipo: el recorrido de un requerimiento».
 
 Lee ../LG-08.def.json y escribe ../LG-08.svg. Usa sólo la biblioteca estándar.
 El SVG nunca se edita a mano: toda corrección va en la definición.

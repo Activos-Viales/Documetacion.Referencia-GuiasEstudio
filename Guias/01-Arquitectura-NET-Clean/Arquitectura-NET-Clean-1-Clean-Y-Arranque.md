@@ -6317,7 +6317,7 @@ Marca PPS: esencial · Escenarios: E2, E1 · Ejemplos: EJ-N1.16 (AC, integració
 
 **Qué se necesita.** [T-N1.5.1](#t-n1-5-1) a [T-N1.5.3](#t-n1-5-3) y la historia HC-5 de `Caso-De-Estudio.md`.
 
-El alta del tramo creaba una sola entidad. El alta de un bacheo (escenario E2) usa dos: busca un tramo que ya existe y crea el bacheo sobre él. Aparecen preguntas nuevas: si el tramo no existe, ¿quién lo dice?; que el bacheo quede dentro del tramo, ¿es regla del bacheo o del alta?; ¿cuántas veces se confirma? Esta sección las responde con el modelo del laboratorio, `RegistrarPedido`, que registra un pedido con varios productos y está compilado y capturado. Después lo traslada al bacheo. El caso de uso del bacheo todavía está A CONSTRUIR (HC-5, «Estado del código»): aquí va como fragmento ILUSTRATIVO.
+El alta del tramo creaba una sola entidad. El alta de un bacheo (escenario E2) usa dos: busca un tramo que ya existe y crea el bacheo sobre él. Aparecen preguntas nuevas: si el tramo no existe, ¿quién lo dice?; que el bacheo quede dentro del tramo, ¿es regla del bacheo o del alta?; ¿cuántas veces se confirma? Esta sección las responde con el modelo del laboratorio, `RegistrarPedido`, que registra un pedido con varios productos y está compilado y capturado. Después lo traslada al bacheo. El caso de uso del bacheo está construido en EJ-N4.11 ([U-N4.3](Arquitectura-NET-Clean-4-Panel.md#u-n4-3)), con su salida; aquí va como fragmento ILUSTRATIVO, en la forma de esta unidad.
 
 #### 2. Definición
 
@@ -6386,7 +6386,7 @@ Escenario principal: registrado, total 21000
 
 Cómo leerla: el rechazo 2a no mueve los contadores. Es la garantía mínima del enunciado, «si el pedido se rechaza, no se guarda nada» (`ARQ` §4.10). Las otras tres extensiones (3a, 3b y 4a) terminan igual, en la misma captura.
 
-**El traslado al bacheo** (ILUSTRATIVO, no compilado). Motivo: el caso de uso del bacheo está A CONSTRUIR (`Caso-De-Estudio.md`, HC-5). Usa `ITramoRepository.GetByIdAsync` y `Bacheo.Crear(tramo, progresivaKm, areaM2)`, que existen en EJ-N2.14 ([U-N2.7](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7)). El puerto `IBacheoRepository` es hipotético: en EJ-N2.14 el bacheo se guarda por el contexto de EF Core, sin repositorio propio. Lo que hace este fragmento queda SIN VERIFICAR hasta que un ejemplo lo corra.
+**El traslado al bacheo** (ILUSTRATIVO, no compilado). El caso de uso construido es `AltaDeBacheoHandler`, en EJ-N4.11 ([U-N4.3](Arquitectura-NET-Clean-4-Panel.md#u-n4-3)), con su salida; este fragmento muestra sólo el traslado de la forma. Usa `ITramoRepository.GetByIdAsync` y `Bacheo.Crear(tramo, progresivaKm, areaM2)`, que existen en EJ-N2.14 ([U-N2.7](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7)). El puerto `IBacheoRepository` no está en EJ-N2.14, donde el bacheo se guarda por el contexto de EF Core, sin repositorio propio; lo suma EJ-N4.11. Este fragmento queda SIN VERIFICAR: lo que corre es el caso de uso de EJ-N4.11, que busca el tramo por su código.
 
 ```csharp
 // ILUSTRATIVO, no compilado: la forma del alta del bacheo, trasladada de RegistrarPedido.
@@ -6397,7 +6397,7 @@ public async Task<Guid> Handle(AltaDeBacheoCommand command, CancellationToken ct
     var tramo = await _tramos.GetByIdAsync(command.TramoId, ct)
         ?? throw new DomainException("El tramo no existe.");                    // regla del alta (como 2a)
     var bacheo = Bacheo.Crear(tramo, command.ProgresivaKm, command.AreaM2);     // reglas del bacheo
-    await _bacheos.AddAsync(bacheo, ct);                                        // IBacheoRepository: hipotético
+    await _bacheos.AddAsync(bacheo, ct);                                        // IBacheoRepository: el de EJ-N4.11
     await _unidadDeTrabajo.ConfirmarAsync(ct);                                  // una sola confirmación
     return bacheo.Id;
 }

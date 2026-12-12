@@ -105,13 +105,13 @@
 <polyline points="1402,3760.3 1428,3760.3 1428,2932.5 1402,2932.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
 <polyline points="40,4911.4 2360,4911.4" fill="none" stroke="#111111" stroke-width="1.5"/>
 <polyline points="40,5253.5 2360,5253.5" fill="none" stroke="#111111" stroke-width="1.5"/>
-<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 8 · C en equipo: el recorrido de un requerimiento</text>
+<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 8 · SDD en equipo: el recorrido de un requerimiento</text>
 <text x="40" y="145.8" font-family="DejaVu Sans" font-size="30" fill="#111111">Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias</text>
 <text x="40" y="184.8" font-family="DejaVu Sans" font-size="30" fill="#111111">personas, cada una con su agente, sobre el mismo repositorio.</text>
 <text x="40" y="235.8" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Llega un pedido y somos varios: ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?</text>
 <text x="40" y="281.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Cómo se lee: De arriba abajo, un paso por fila: a la izquierda, el paso y su pregunta; en el centro, lo que deja; a la derecha, el caso. ★ marca lo que es convención de esta guía. En cada caja, quién hace</text>
 <text x="40" y="310.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">el paso: la persona, su agente o GitHub.</text>
-<text x="40" y="354.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Borrador de la lámina. El caso es ILUSTRATIVO, con personas inventadas.</text>
+<text x="40" y="354.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">El caso es ILUSTRATIVO, con personas inventadas.</text>
 <text x="40" y="427.4" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Quién pone qué · T-N14.1.1</text>
 <text x="52" y="484.2" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Spec Kit: los artefactos</text>
 <text x="442" y="483.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Deja archivos versionados que el equipo revisa. No es un gestor: el</text>
@@ -407,5 +407,5 @@
 <text x="40" y="5356.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue,</text>
 <text x="40" y="5385.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS,</text>
 <text x="40" y="5413.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">el archivo que dice a quién se le pide la revisión.</text>
-<text x="1618" y="5315.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.1 · pizarra · borrador · 2026-12-12</text>
+<text x="1618" y="5315.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.2 · pizarra · 2026-12-12</text>
 </svg>

@@ -1,7 +1,7 @@
 {
  "meta": {
   "id": "LG-08",
-  "version": "1.1",
+  "version": "1.2",
   "fecha": "2026-12-12",
   "rotulo_agente": "Agente"
  },
@@ -196,7 +196,7 @@
    "t": "texto",
    "id": "TITULO",
    "estilo": "titulo",
-   "texto": "Guía 8 · C en equipo: el recorrido de un requerimiento"
+   "texto": "Guía 8 · SDD en equipo: el recorrido de un requerimiento"
   },
   {
    "t": "texto",
@@ -223,7 +223,7 @@
    "t": "texto",
    "id": "AVISO",
    "estilo": "lectura",
-   "texto": "Borrador de la lámina. El caso es ILUSTRATIVO, con personas inventadas."
+   "texto": "El caso es ILUSTRATIVO, con personas inventadas."
   }
  ],
  "mapa": {
@@ -948,7 +948,7 @@
  },
  "pie": {
   "texto": "Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
-  "rotulo": "LG-08 1.1 · pizarra · borrador · 2026-12-12",
+  "rotulo": "LG-08 1.2 · pizarra · 2026-12-12",
   "rotulo_ancho": 760,
   "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; guía 8, «La lámina de la guía»"
  }

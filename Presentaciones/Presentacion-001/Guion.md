@@ -144,7 +144,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿cómo anota la cuadrilla un problema del camino sin señal, y cómo llega a la oficina sin perderse ni repetirse?
 - Es una aplicación de celular que trabaja sin conexión y sincroniza cuando vuelve la señal.
 - El plan deja la captura móvil para una etapa posterior. Es opcional, pero la guía está, por si la práctica se extiende.
-- Hoy tiene la parte 1 escrita y armada, con sus ejemplos, y la parte 2 trazada.
+- Hoy tiene la parte 1 escrita y armada, con sus ejemplos; la parte 2, la integración con la API de la guía 1, todavía no está.
 
 ### 3.8 Complemento: Entorno (4 min)
 
@@ -167,7 +167,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Hoy está escrito y armado, con sus ejemplos.
 
 **Cierre del bloque.** De apoyo, si alguien pregunta cómo se ve el sistema terminado: `Laminas/25-LC-00-panel-v2.png`, el panel y su asistente.
-- Resumiendo: las ocho guías y los dos complementos están escritos y armados, con sus ejemplos; de la guía 7 falta la parte 2, que está trazada. Todo está en borrador: se mejora con lo que ustedes digan.
+- Resumiendo: las ocho guías y los dos complementos están escritos y armados, con sus ejemplos; de la guía 7 todavía no está la parte 2, la integración de la app de captura con la API de la guía 1. Todo está en borrador: se mejora con lo que ustedes digan.
 
 ---
 

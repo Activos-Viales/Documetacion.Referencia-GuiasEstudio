@@ -1820,7 +1820,7 @@ docker run --rm -u 1000:1000 -e HOME=/tmp -v "$PWD/Examples":/src -w /src/13-Ser
 
 **Puntos clave.**
 - Dos ejes: cuándo vale y quién lo garantiza.
-- Hook: lo único que se cumple aunque el modelo decida otra cosa.
+- Hook y permiso: lo que se cumple aunque el modelo decida otra cosa; los dos los aplica el agente de código, mecánicamente.
 - Skill, el *cómo*; agente definido, el *quién*; servidor MCP, el *de dónde*.
 - Los mecanismos se combinan; cada regla tiene un solo dueño.
 

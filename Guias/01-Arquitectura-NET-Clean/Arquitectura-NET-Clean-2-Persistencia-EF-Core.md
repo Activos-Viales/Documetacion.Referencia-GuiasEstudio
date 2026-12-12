@@ -5601,7 +5601,7 @@ El artefacto que deja esta sección, la tabla del tramo con sus cuatro columnas 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
 | --- | --- | --- |
 | E1 | El alta y la corrección del tramo (HC-2 y HC-4) dejan el autor de la identidad y la fecha de la base | C3: es la parte esencial, la del compromiso; su prueba es contra la base real ([U-N5.4](../02-Pruebas/Pruebas.md#u-n5-4), guía 2) |
-| E2 | El bacheo lleva las mismas cuatro columnas (HC-8, último criterio): la misma receta sobre su tabla | Ningún ejemplo de esta guía la aplica todavía al bacheo: A CONSTRUIR |
+| E2 | El bacheo lleva las mismas cuatro columnas (HC-8, último criterio): la misma receta sobre su tabla | Ningún ejemplo de esta guía la aplica al bacheo; la integración ID-1 sí, desde el incremento I4: las cuatro columnas en el bacheo y su lectura por la API, con su salida (`SALIDA-I4.md`) |
 | E3 | El técnico corrige desde QGIS con su cuenta, y la base firma con ella aunque la fila traiga otro autor | C3: complementario, de los Bloques; QGIS se conecta en [U-N9.3](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-3). C5: una fila que QGIS carga a medias también recibe fecha y autor |
 | E4 | Los roles, los permisos y el disparador viajan en la migración: toda base que se actualiza los tiene, también la de otra computadora | Las cuentas con contraseña no viajan: las crea quien administra la base, y tienen que existir antes de restaurar un volcado ([U-N2.6](#u-n2-6)) |
 | E5, E6 · No aplica | E5 es de la guía 7 y E6 no tiene base propia en la guía 1 | — |
@@ -6148,7 +6148,7 @@ El artefacto que deja esta sección, la lista de qué consultas usan el filtro y
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
 | --- | --- | --- |
 | E1 | Un tramo dado de baja no aparece en la consulta de tramos ni se encuentra por su id; su código sigue ocupado | C3: la baja del tramo es del Bloque 1 (porción A, tarea 6: «En el Bloque 1: la baja lógica») |
-| E2 | Las bajas de los activos (porción B, tarea 6: «En el Bloque 1: las bajas lógicas»): el bacheo lleva la misma marca y el mismo filtro | El filtro del bacheo se midió en EJ-N2.15 (anexo de mapeos, fila 12); su trazabilidad, A CONSTRUIR |
+| E2 | Las bajas de los activos (porción B, tarea 6: «En el Bloque 1: las bajas lógicas»): el bacheo lleva la misma marca y el mismo filtro | El filtro del bacheo se midió en EJ-N2.15 (anexo de mapeos, fila 12); su trazabilidad está en la integración ID-1, desde el incremento I4, con su salida (`SALIDA-I4.md`) |
 | E3 | QGIS ve las filas dadas de baja con su marca, porque lee la tabla sin EF Core | Lo que «desaparece del mapa» lo resuelve la capa publicada, sin bajas ([T-N9.3.3](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-3-3)) |
 | E4 | La marca, su valor por defecto y la falta de `DELETE` viajan en la migración | — |
 | E5, E6 · No aplica | E5 y E6 no tienen base propia en la guía 1 | — |

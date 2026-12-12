@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="24583" viewBox="0 0 2400 24583">
-<title>Guía 1 · Arquitectura .NET Clean · LG-01 2.2 · pizarra · 2026-12-12</title>
+<title>Guía 1 · Arquitectura .NET Clean · LG-01 2.2.1 · pizarra · 2026-12-12</title>
 <defs><marker id="punta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#333333"/></marker></defs>
 <rect x="0" y="0" width="2400" height="24583" fill="#FFFFFF"/>
 <rect id="cab.leer" x="1360" y="52" width="1000" height="283.3" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
@@ -49,7 +49,7 @@
 <rect id="P10.rama1.2" x="2112.7" y="6854.2" width="247.3" height="128.6" fill="#EEEEEE"/>
 <rect id="P10.rem0" x="1590" y="7139.4" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P10.rem1" x="1814.9" y="7139.4" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P11.art" x="920" y="7243.6" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P11.art" x="920" y="7243.6" width="560" height="329.6" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P11.rem0" x="1590" y="7485.8" width="231.8" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P11.rem1" x="1833.8" y="7485.8" width="231.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P12.hilo" x="40" y="7892.2" width="840" height="80.3" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
@@ -89,7 +89,7 @@
 <rect id="P25.rama0.1" x="1982" y="14847.6" width="378" height="100.5" fill="#EEEEEE"/>
 <rect id="P25.rem0" x="1590" y="15076.6" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P26.hilo" x="40" y="15550.6" width="840" height="80.3" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
-<rect id="P26.art" x="920" y="15404.5" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P26.art" x="920" y="15404.5" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P26.rama0.0" x="1590" y="15576.2" width="378" height="100.5" fill="#EEEEEE"/>
 <rect id="P26.rama0.1" x="1982" y="15576.2" width="378" height="100.5" fill="#EEEEEE"/>
 <rect id="P26.rem0" x="1590" y="15700.7" width="231.8" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
@@ -99,7 +99,7 @@
 <rect id="P28.art" x="920" y="16382.7" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P28.nota0" x="1590" y="16492.3" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P28.rem0" x="1590" y="16630.8" width="227.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P29.art" x="920" y="17015.7" width="560" height="217" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P29.art" x="920" y="17015.7" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P29.rama0.0" x="1590" y="17187.4" width="378" height="100.5" fill="#EEEEEE"/>
 <rect id="P29.rama0.1" x="1982" y="17187.4" width="378" height="100.5" fill="#EEEEEE"/>
 <rect id="P29.nota0" x="1590" y="17311.9" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
@@ -134,7 +134,7 @@
 <rect id="P41.rem0" x="1590" y="23614.2" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P41.rem1" x="1848.2" y="23614.2" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="B3.cierre" x="40" y="23890.7" width="840" height="184.8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="rotulo" x="1914.2" y="24490.3" width="445.8" height="52.2" fill="#FFFFFF" stroke="#333333" stroke-width="2"/>
+<rect id="rotulo" x="1889.8" y="24490.3" width="470.2" height="52.2" fill="#FFFFFF" stroke="#333333" stroke-width="2"/>
 <polyline id="D-E16-E21" points="640,596.3 640,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
 <polyline id="D-E15-E13" points="1200,596.3 1200,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
 <polyline id="D-E15-E21" points="990,596.3 990,631.3 850,631.3 850,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
@@ -195,7 +195,7 @@
 <polyline id="P10.malo.barra" points="1593,7039 1593,7117.4" fill="none" stroke="#BDBDBD" stroke-width="4"/>
 <polyline id="P10.bueno.barra" points="1993,7039 1993,7089.3" fill="none" stroke="#BDBDBD" stroke-width="4"/>
 <polyline id="P10.regla" points="40,7215.6 2360,7215.6" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P11.art.sep" points="936,7321.9 1464,7321.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P11.art.sep" points="936,7350.1 1464,7350.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P11.ej.barra" points="1593,7245.6 1593,7301" fill="none" stroke="#BDBDBD" stroke-width="5"/>
 <polyline id="P11.malo.barra" points="1593,7385.4 1593,7435.7" fill="none" stroke="#BDBDBD" stroke-width="4"/>
 <polyline id="P11.bueno.barra" points="1993,7385.4 1993,7463.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
@@ -263,7 +263,7 @@
 <polyline id="P25.malo.barra" points="1593,15004.2 1593,15054.6" fill="none" stroke="#BDBDBD" stroke-width="4"/>
 <polyline id="P25.bueno.barra" points="1993,15004.2 1993,15054.6" fill="none" stroke="#BDBDBD" stroke-width="4"/>
 <polyline id="P25.regla" points="40,15376.5 2360,15376.5" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P26.art.sep" points="936,15482.8 1464,15482.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P26.art.sep" points="936,15511 1464,15511" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P26.ej.barra" points="1593,15406.5 1593,15461.9" fill="none" stroke="#BDBDBD" stroke-width="5"/>
 <polyline id="P26.ramas.h0" points="1779,15558.2 2171,15558.2" fill="none" stroke="#333333" stroke-width="1.5"/>
 <polyline id="P26.ramas.b0.0" points="1779,15558.2 1779,15576.2" fill="none" stroke="#333333" stroke-width="1.5"/>
@@ -275,7 +275,7 @@
 <polyline id="P28.art.sep" points="936,16461 1464,16461" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P28.ej.barra" points="1593,16384.7 1593,16440.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
 <polyline id="P28.regla" points="40,16987.7 2360,16987.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P29.art.sep" points="936,17094 1464,17094" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P29.art.sep" points="936,17122.2 1464,17122.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P29.ej.barra" points="1593,17017.7 1593,17073.1" fill="none" stroke="#BDBDBD" stroke-width="5"/>
 <polyline id="P29.ramas.h0" points="1779,17169.4 2171,17169.4" fill="none" stroke="#333333" stroke-width="1.5"/>
 <polyline id="P29.ramas.b0.0" points="1779,17169.4 1779,17187.4" fill="none" stroke="#333333" stroke-width="1.5"/>
@@ -345,7 +345,7 @@
 <polyline id="S8-9" points="1200,5485.1 1200,5907" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S9-10" points="1200,6180.3 1200,6517.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S10-11" points="1200,6819.2 1200,7243.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S11-12" points="1200,7545 1200,7715.3" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S11-12" points="1200,7573.2 1200,7715.3" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S12-13" points="1200,7988.6 1200,8255.1" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S13-14" points="1200,8528.4 1200,8715.3" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S14-15" points="1200,8988.6 1200,9224.1" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
@@ -360,10 +360,10 @@
 <polyline id="S23-24" points="1200,13515.1 1200,13631.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S24-25" points="1200,13933 1200,14675.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S25-26" points="1200,14949.1 1200,15404.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S26-27" points="1200,15649.6 1200,15984.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S26-27" points="1200,15677.8 1200,15984.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S27-28" points="1200,16229.6 1200,16382.7" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S28-29" points="1200,16684.2 1200,17015.7" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S29-30" points="1200,17232.6 1200,17504.4" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S29-30" points="1200,17260.8 1200,17504.4" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S30-31" points="1200,17777.7 1200,18174.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S31-32" points="1200,18447.4 1200,18674" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S32-33" points="1200,18919.1 1200,19190.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
@@ -819,14 +819,15 @@
 <text x="181.1" y="7612.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Contracts y cliente remoto</text>
 <text x="78" y="7641.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Tipos compartidos con un cliente .NET · no es el documento OpenAPI.</text>
 <text x="936" y="7280.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N1.6 · EJ-N1.8 carpetas por capa</text>
-<text x="936" y="7308.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · contraste</text>
-<text x="936" y="7352.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">src/</text>
-<text x="936" y="7380.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Domain/</text>
-<text x="936" y="7408.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Application/</text>
-<text x="936" y="7436.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Infrastructure/</text>
-<text x="936" y="7465" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  WebAPI/</text>
-<text x="936" y="7493.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Contracts/</text>
-<text x="936" y="7521.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tests/ prueba de arquitectura</text>
+<text x="936" y="7308.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes en Lab-Documentos · contraste en</text>
+<text x="936" y="7336.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Lab-E2E.WebBlazor</text>
+<text x="936" y="7380.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">src/</text>
+<text x="936" y="7408.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Domain/</text>
+<text x="936" y="7436.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Application/</text>
+<text x="936" y="7465" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Infrastructure/</text>
+<text x="936" y="7493.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  WebAPI/</text>
+<text x="936" y="7521.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  Contracts/</text>
+<text x="936" y="7549.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tests/ prueba de arquitectura</text>
 <text x="1610" y="7265.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«La WebAPI usa la entidad del tramo sin referenciar</text>
 <text x="1610" y="7296.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">Domain: le llega por transitividad.»</text>
 <text x="1610" y="7327.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
@@ -970,7 +971,7 @@
 <text x="78" y="10091.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">AsNoTracking() · no es la consulta con seguimiento ni el endpoint.</text>
 <text x="936" y="9763.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N2.2 · EJ-N2.3 confirmar y</text>
 <text x="936" y="9791.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">consultar</text>
-<text x="936" y="9820.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes · y EJ-N2.7</text>
+<text x="936" y="9820.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes en Lab-Documentos · y EJ-N2.7</text>
 <text x="936" y="9864.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">SaveChangesAsync()</text>
 <text x="936" y="9892.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  confirma una vez</text>
 <text x="936" y="9920.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Rutas de una zona</text>
@@ -996,7 +997,7 @@
 <text x="78" y="10563.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">NetTopologySuite y UseNetTopologySuite · no es el SRC</text>
 <text x="78" y="10591.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">(complemento de Mapas).</text>
 <text x="936" y="10201.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N2.10 geometría</text>
-<text x="936" y="10229.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N2.6</text>
+<text x="936" y="10229.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N2.6 en Lab-Documentos</text>
 <text x="936" y="10274" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Npgsql.EntityFrameworkCore</text>
 <text x="936" y="10302.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  .PostgreSQL 10.0.3</text>
 <text x="936" y="10330.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">UseNetTopologySuite()</text>
@@ -1324,12 +1325,13 @@
 <text x="181.1" y="15881.9" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Esquema Bearer en Scalar</text>
 <text x="78" y="15910.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Un transformer y la prueba con token.</text>
 <text x="936" y="15440.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.6 contrato</text>
-<text x="936" y="15469.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.4 y 3.5</text>
-<text x="936" y="15513.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">AddOpenApi()</text>
-<text x="936" y="15541.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">MapOpenApi()</text>
-<text x="936" y="15569.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">el documento OpenAPI</text>
-<text x="936" y="15597.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">operaciones y esquemas</text>
-<text x="936" y="15625.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">seguridad: Bearer</text>
+<text x="936" y="15469.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente, con lo de EJ-N3.4 · EJ-N3.5 en</text>
+<text x="936" y="15497.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Lab-E2E.WebBlazor</text>
+<text x="936" y="15541.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">AddOpenApi()</text>
+<text x="936" y="15569.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">MapOpenApi()</text>
+<text x="936" y="15597.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">el documento OpenAPI</text>
+<text x="936" y="15625.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">operaciones y esquemas</text>
+<text x="936" y="15654.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">seguridad: Bearer</text>
 <text x="1610" y="15426.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«En Scalar pego el token y pruebo el alta de un tramo sin</text>
 <text x="1610" y="15457.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">escribir un cliente.»</text>
 <text x="1610" y="15488.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
@@ -1419,11 +1421,12 @@
 <text x="181.1" y="17384.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Sistema de identidad de la plataforma</text>
 <text x="78" y="17413.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Lo pide el Plan; que sea ASP.NET Core Identity está SIN VERIFICAR.</text>
 <text x="936" y="17052.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.9 ingreso</text>
-<text x="936" y="17080.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.7 · 3.8</text>
-<text x="936" y="17124.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">401 ¿Quién eres?</text>
-<text x="936" y="17152.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">403 ¿Qué puedes hacer?</text>
-<text x="936" y="17180.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">panel: cookie</text>
-<text x="936" y="17208.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API: Bearer + JWT</text>
+<text x="936" y="17080.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.8 en Lab-E2E.WebBlazor ·</text>
+<text x="936" y="17108.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">EJ-N3.7 A CONSTRUIR</text>
+<text x="936" y="17152.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">401 ¿Quién eres?</text>
+<text x="936" y="17180.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">403 ¿Qué puedes hacer?</text>
+<text x="936" y="17208.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">panel: cookie</text>
+<text x="936" y="17237.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API: Bearer + JWT</text>
 <text x="1610" y="17038" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Una persona ingresa al panel con su usuario; otro</text>
 <text x="1610" y="17068.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">programa llama a la API con un token.»</text>
 <text x="1610" y="17099.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
@@ -1494,7 +1497,7 @@
 <text x="78" y="18572.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">JwtOptions y ValidateOnStart: el código lee la clave sin saber de</text>
 <text x="78" y="18600.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">dónde viene.</text>
 <text x="936" y="18210.6" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.14 secretos fuera del repo</text>
-<text x="936" y="18238.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.13</text>
+<text x="936" y="18238.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.13 A CONSTRUIR</text>
 <text x="936" y="18282.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">variables de entorno</text>
 <text x="936" y="18311.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ConnectionStrings__…</text>
 <text x="936" y="18339.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Secret Manager:</text>
@@ -1881,5 +1884,5 @@
 <text x="40" y="24406.3" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque,</text>
 <text x="40" y="24434.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por</text>
 <text x="40" y="24462.6" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">especificaciones</text>
-<text x="1934.2" y="24522.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">LG-01 2.2 · pizarra · 2026-12-12</text>
+<text x="1909.8" y="24522.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">LG-01 2.2.1 · pizarra · 2026-12-12</text>
 </svg>

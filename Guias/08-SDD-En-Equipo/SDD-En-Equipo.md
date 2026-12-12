@@ -69,7 +69,7 @@ escenarios: [E7, E1, E2]
 
 ![LG-08](LG-08-pantalla.png)
 
-Es la pizarra «C en equipo: el recorrido de un requerimiento»: cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado. Son ocho pasos (EQ-1 a EQ-8), con lo que deja cada uno y quién lo hace: la persona, su agente o GitHub. Una zona marca lo que es convención de la guía (★) y otra, lo que no se sabe.
+Es la pizarra «SDD en equipo: el recorrido de un requerimiento»: cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado. Son ocho pasos (EQ-1 a EQ-8), con lo que deja cada uno y quién lo hace: la persona, su agente o GitHub. Una zona marca lo que es convención de la guía (★) y otra, lo que no se sabe.
 
 Archivos: [LG-08-pantalla.png](LG-08-pantalla.png) (pantalla), [LG-08.png](LG-08.png) (impresión), [LG-08.svg](LG-08.svg) y su definición, [LG-08.def.json](LG-08.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
 

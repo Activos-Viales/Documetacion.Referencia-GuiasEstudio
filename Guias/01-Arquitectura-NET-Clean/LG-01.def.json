@@ -1,6 +1,6 @@
 {
  "id": "LG-01",
- "version": "2.2",
+ "version": "2.2.1",
  "forma": "pizarra",
  "lienzo": {
   "ancho": 2400,
@@ -844,7 +844,7 @@
      "capa": "un proyecto por capa",
      "art": {
       "t": "EJ-N1.6 · EJ-N1.8 carpetas por capa",
-      "ej": "existente · contraste",
+      "ej": "existentes en Lab-Documentos · contraste en Lab-E2E.WebBlazor",
       "l": [
        "src/",
        "  Domain/",
@@ -1085,7 +1085,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.2 · EJ-N2.3 confirmar y consultar",
-      "ej": "existentes · y EJ-N2.7",
+      "ej": "existentes en Lab-Documentos · y EJ-N2.7",
       "l": [
        "SaveChangesAsync()",
        "  confirma una vez",
@@ -1119,7 +1119,7 @@
      "capa": "Infrastructure",
      "art": {
       "t": "EJ-N2.10 geometría",
-      "ej": "existente · EJ-N2.6",
+      "ej": "existente · EJ-N2.6 en Lab-Documentos",
       "l": [
        "Npgsql.EntityFrameworkCore",
        "  .PostgreSQL 10.0.3",
@@ -1621,7 +1621,7 @@
      "capa": "WebAPI",
      "art": {
       "t": "EJ-N3.6 contrato",
-      "ej": "existente · EJ-N3.4 y 3.5",
+      "ej": "existente, con lo de EJ-N3.4 · EJ-N3.5 en Lab-E2E.WebBlazor",
       "l": [
        "AddOpenApi()",
        "MapOpenApi()",
@@ -1778,7 +1778,7 @@
      "capa": "WebAPI y Panel",
      "art": {
       "t": "EJ-N3.9 ingreso",
-      "ej": "existente · EJ-N3.7 · 3.8",
+      "ej": "existente · EJ-N3.8 en Lab-E2E.WebBlazor · EJ-N3.7 A CONSTRUIR",
       "l": [
        "401 ¿Quién eres?",
        "403 ¿Qué puedes hacer?",
@@ -1902,7 +1902,7 @@
      "capa": "WebAPI (arranque)",
      "art": {
       "t": "EJ-N3.14 secretos fuera del repo",
-      "ej": "existente · EJ-N3.13",
+      "ej": "existente · EJ-N3.13 A CONSTRUIR",
       "l": [
        "variables de entorno",
        "  ConnectionStrings__…",
@@ -2549,5 +2549,5 @@
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
- "rotulo": "LG-01 2.2 · pizarra · 2026-12-12"
+ "rotulo": "LG-01 2.2.1 · pizarra · 2026-12-12"
 }
