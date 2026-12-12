@@ -1,0 +1,118 @@
+@using System.ComponentModel.DataAnnotations
+@inject ClienteDeBacheos Api
+@inject NavigationManager Navegacion
+
+@* El formulario del alta de un bacheo. Anticipa sólo que no falte nada; las reglas del bacheo las decide el centro,
+   del otro lado de la API, y lo que responde se muestra al lado del campo que nombra. *@
+<EditForm EditContext="contexto" OnValidSubmit="GuardarAsync" class="form panel">
+    @* El formulario sólo anticipa que no falte nada. Las reglas del bacheo las decide el centro, del otro lado de la API. *@
+    <DataAnnotationsValidator />
+
+    <div class="form__row">
+        <label class="form__label" for="tramo">Tramo</label>
+        <InputText id="tramo" class="form__input" @bind-Value="formulario.Tramo" placeholder="RN99990020" />
+        <span class="form__hint">El código del tramo: diez caracteres, como RN99990020.</span>
+        <ValidationMessage For="() => formulario.Tramo" />
+    </div>
+
+    <div class="form__row">
+        <label class="form__label" for="progresiva">Progresiva (km)</label>
+        <InputNumber id="progresiva" class="form__input" @bind-Value="formulario.ProgresivaKm" />
+        <span class="form__hint">Dentro del tramo, con hasta tres decimales.</span>
+        <ValidationMessage For="() => formulario.ProgresivaKm" />
+    </div>
+
+    <div class="form__row">
+        <label class="form__label" for="area">Área (m²)</label>
+        <InputNumber id="area" class="form__input" @bind-Value="formulario.AreaM2" />
+        <span class="form__hint">Mayor que cero, con hasta dos decimales.</span>
+        <ValidationMessage For="() => formulario.AreaM2" />
+    </div>
+
+    @* La región viva está siempre, vacía cuando no hay aviso: así el lector de pantalla ya la conoce cuando cambia. *@
+    <div role="alert">
+        @if (general is not null)
+        {
+            <p class="msg-state msg-state--error" data-aviso>@general</p>
+        }
+    </div>
+
+    <div class="form__actions">
+        <a class="btn btn--secundario" href="bacheos">Cancelar</a>
+        @* En curso: el mismo botón, deshabilitado y con el rótulo del acto que corre. *@
+        <button type="submit" class="btn btn--primario" disabled="@enCurso" aria-busy="@(enCurso ? "true" : null)">
+            @(enCurso ? "Guardando…" : "Guardar bacheo")
+        </button>
+    </div>
+</EditForm>
+
+@code {
+    /// <summary>Lo que la persona escribe. Las tres marcas [Required] son lo único que el formulario decide.</summary>
+    public sealed class Formulario
+    {
+        [Required(ErrorMessage = "Escriba el código del tramo.")]
+        public string? Tramo { get; set; }
+
+        [Required(ErrorMessage = "Escriba la progresiva, en km.")]
+        public decimal? ProgresivaKm { get; set; }
+
+        [Required(ErrorMessage = "Escriba el área, en m².")]
+        public decimal? AreaM2 { get; set; }
+    }
+
+    private readonly Formulario formulario = new();
+    private EditContext contexto = null!;
+    private ValidationMessageStore delServidor = null!;
+    private string? general;
+    private bool enCurso;
+
+    protected override void OnInitialized()
+    {
+        contexto = new EditContext(formulario);
+        delServidor = new ValidationMessageStore(contexto);
+        // Lo que dijo el servidor sobre un campo vale hasta que la persona cambia ese campo; después se avisa a la pantalla.
+        contexto.OnFieldChanged += (_, e) =>
+        {
+            delServidor.Clear(e.FieldIdentifier);
+            contexto.NotifyValidationStateChanged();
+        };
+    }
+
+    private async Task GuardarAsync()
+    {
+        delServidor.Clear();
+        general = null;
+        enCurso = true;
+
+        var resultado = await Api.AltaAsync(new AltaDeBacheoRequest(formulario.Tramo, formulario.ProgresivaKm, formulario.AreaM2));
+        enCurso = false;
+
+        switch (resultado)
+        {
+            case ResultadoDelAlta.Guardado guardado:
+                // El servidor dijo que sí: la lista se vuelve a leer y da el acuse.
+                Navegacion.NavigateTo($"bacheos?nuevo={guardado.Id}");
+                return;
+
+            case ResultadoDelAlta.Rechazado { Rechazo: var rechazo }:
+                // Cada mensaje va al campo que nombra el servidor; lo escrito queda como estaba.
+                foreach (var (campo, mensajes) in rechazo.PorCampo)
+                {
+                    var propiedad = typeof(Formulario).GetProperties()
+                        .FirstOrDefault(p => string.Equals(p.Name, campo, StringComparison.OrdinalIgnoreCase));
+                    if (propiedad is null)
+                        general = rechazo.Mensaje;
+                    else
+                        delServidor.Add(contexto.Field(propiedad.Name), mensajes);
+                }
+                if (rechazo.PorCampo.Count == 0)
+                    general = rechazo.Mensaje;
+                contexto.NotifyValidationStateChanged();
+                return;
+
+            default:
+                general = "No se pudo guardar: el servidor no respondió. Lo escrito sigue aquí; pruebe de nuevo.";
+                return;
+        }
+    }
+}

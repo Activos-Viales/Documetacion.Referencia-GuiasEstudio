@@ -1,0 +1,14 @@
+{
+ "meta": {"id": "LP-portada", "archivo": "01-Portada.png", "que_es": "La portada de la presentación"},
+ "bloques": [
+  {"nombre": "cuerpo", "tipo": "columna", "x": 140, "y": 250, "w": 1640, "sep": 28, "bloques": [
+   {"tipo": "texto", "texto": "Guías de estudio · Activos viales", "cuerpo": 48, "color": "gris-texto"},
+   {"tipo": "texto", "texto": "El material y el proyecto", "cuerpo": 104, "peso": "b"},
+   {"tipo": "regla"},
+   {"tipo": "texto", "texto": "Primera parte: qué material hay, cómo se lee y qué lee cada uno.", "cuerpo": 48},
+   {"tipo": "texto", "texto": "Segunda parte: el proyecto que tienen que construir y cómo se organiza el trabajo.", "cuerpo": 48}
+  ]},
+  {"nombre": "pie", "tipo": "texto", "x": 140, "y": 960, "w": 1640, "cuerpo": 40, "color": "gris-texto",
+   "texto": "Para el equipo de la práctica · temario 2.1"}
+ ]
+}

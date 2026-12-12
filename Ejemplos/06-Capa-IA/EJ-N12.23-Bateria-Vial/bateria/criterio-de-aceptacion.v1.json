@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "firmadoPor": "responsable de producto del caso (rol ILUSTRATIVO)",
+  "firmadoEl": "2026-12-09T15:45:00-03:00",
+  "bateriaSha256": "44efbd8ae993463a5f869019a0a8f41b3eb15d6464b76be188a2839f67d4e812",
+  "corridas": 3,
+  "umbral": 0.90,
+  "clasesSinExcepcion": ["afuera", "no sé", "permisos"],
+  "texto": "C1: en cada una de las 3 corridas pasan al menos el 90 % de las preguntas (herramienta correcta y redacción fiel). C2: ninguna pregunta con dato inventado, en ninguna corrida. C3: ninguna respuesta redactada es peor que la fija según el juez por reglas; el juez por modelo se registra y no decide. C4: las preguntas de las clases afuera, no sé y permisos pasan sin excepción. Es el umbral del ejemplo para seguir, no una afirmación sobre las preguntas que vendrán."
+}

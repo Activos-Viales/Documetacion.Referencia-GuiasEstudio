@@ -1,0 +1,13 @@
+@* Los motivos de rechazo que la API informó para un campo, junto a él (SC-005). *@
+@if (Lista is { Count: > 0 })
+{
+    @foreach (var motivo in Lista)
+    {
+        <div class="validation-message">@motivo</div>
+    }
+}
+
+@code {
+    [Parameter]
+    public IReadOnlyList<string>? Lista { get; set; }
+}

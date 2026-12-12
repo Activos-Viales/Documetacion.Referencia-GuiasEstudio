@@ -1,0 +1,50 @@
+@* Pieza 4, la tarjeta de respuesta: un turno ya resuelto. En este orden: lo que bloquea, el contenido, el aviso,
+   las opciones para aclarar, las acciones y el pie con la hora y el rótulo de origen. El texto se escribe como texto
+   (Blazor lo escapa): una marca o una dirección que venga dentro se ve tal cual y no se vuelve un enlace. *@
+
+@if (Turno.Bloqueo is not null)
+{
+    <p class="consola__bloqueo" data-bloqueo>@Turno.Bloqueo</p>
+}
+@if (Turno.Texto is not null)
+{
+    <p class="@(Turno.Fallo ? "consola__texto consola__texto--error" : "consola__texto")" data-texto>@Turno.Texto</p>
+}
+@if (Turno.Aviso is not null)
+{
+    <p class="consola__aviso" data-aviso>@Turno.Aviso</p>
+}
+@if (Turno.Opciones.Count > 0)
+{
+    <div class="consola__sugerencias" role="group" aria-label="Opciones para aclarar">
+        @foreach (var opcion in Turno.Opciones)
+        {
+            <button type="button" class="consola__pildora" data-opcion @onclick="() => OnElegir.InvokeAsync(opcion)">@opcion.Rotulo</button>
+        }
+    </div>
+}
+@if (!Turno.Fallo && Turno.Enlaces.Count > 0)
+{
+    <div class="consola__destinos">
+        @foreach (var enlace in Turno.Enlaces)
+        {
+            <a class="@(enlace.EsAccion ? "btn btn--primario consola__destino" : "consola__destino")" href="@enlace.Href"
+               data-destino @onclick="OnIr">@enlace.Rotulo</a>
+        }
+    </div>
+}
+@if (!Turno.Fallo)
+{
+    <footer class="consola__pie">
+        <time datetime="@Turno.Hora.ToString("O")">@Turno.Hora.ToString("HH:mm")</time>
+        <span class="@(Turno.Origen == Origen.RedactadoConIa ? "consola__origen consola__origen--ia" : "consola__origen")" data-origen>
+            @(Turno.Origen == Origen.RedactadoConIa ? "Redactado con IA: verificá" : "Respuesta fija")
+        </span>
+    </footer>
+}
+
+@code {
+    [Parameter, EditorRequired] public Turno Turno { get; set; } = null!;
+    [Parameter] public EventCallback<OpcionDeAclaracion> OnElegir { get; set; }
+    [Parameter] public EventCallback OnIr { get; set; }
+}

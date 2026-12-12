@@ -1,0 +1,271 @@
+# Contrato esperado de la API para 002-alta-bacheo: sólo lo que esta funcionalidad suma.
+# Es la referencia de diseño: el documento real es uno solo (/openapi/v1.json, generado por
+# Microsoft.AspNetCore.OpenApi) y debe contener estos puntos junto con los de
+# specs/001-alta-tramo/contracts/openapi.yaml, con las mismas rutas, tipos y respuestas
+# (constitución IV). Los esquemas y respuestas compartidos (Bearer, NoIdentificado, SinPermiso,
+# ProblemDetails, HttpValidationProblemDetails) son los de la 001 y se repiten acá sólo para que
+# el archivo sea válido por sí mismo. Los datos de ejemplo son ILUSTRATIVOS.
+openapi: 3.1.1
+info:
+  title: Tramos.WebAPI
+  version: v1
+security:
+  - Bearer: []
+paths:
+  /bacheos:
+    post:
+      operationId: DarDeAltaBacheo
+      summary: Da de alta un bacheo sobre un tramo existente (sólo rol carga).
+      description: |
+        Validación en dos pasos (FR-007): primero la forma del pedido (400 con todos los motivos
+        de forma); si la forma está bien, las reglas (422 con todos los motivos de reglas).
+        El bacheo nace Detectado. Estado, fecha y autor no se reciben: si el pedido los trae, se
+        ignoran (FR-005, FR-012).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AltaDeBacheoPedido' }
+            example:
+              codigoTramo: RN99990020
+              progresiva: 4.250
+              area: 3.75
+      responses:
+        '201':
+          description: Alta aceptada.
+          headers:
+            Location:
+              description: /bacheos/{id} del bacheo creado.
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BacheoRespuesta' }
+        '400':
+          description: >
+            Pedido mal formado: falta el código del tramo (o queda vacío tras recortarlo), falta la
+            progresiva, falta el área o tiene más de dos decimales, o el cuerpo no es JSON válido.
+            No se evalúan las reglas ni se guarda nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El pedido está mal formado.
+                status: 400
+                errors:
+                  codigoTramo: [El código del tramo es obligatorio.]
+                  area: [El área admite hasta dos decimales (0,01 m²).]
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+        '422':
+          description: >
+            Una o más reglas no se cumplen (el tramo no existe o su código no tiene formato válido,
+            progresiva fuera del tramo o con más de tres decimales, área no positiva o mayor que
+            9999999,99). Se informan todas juntas. No se guarda nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El bacheo no cumple las reglas.
+                status: 422
+                errors:
+                  progresiva: ['La progresiva debe estar dentro del tramo RN99990020: entre 0,000 y 12,500 km.']
+                  area: [El área debe ser mayor que cero.]
+  /bacheos/{id}:
+    get:
+      operationId: ConsultarBacheo
+      summary: Consulta un bacheo por su identificador (roles carga y consulta).
+      parameters:
+        - $ref: '#/components/parameters/IdDeBacheo'
+      responses:
+        '200':
+          description: El bacheo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BacheoRespuesta' }
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '404': { $ref: '#/components/responses/BacheoNoEncontrado' }
+  /bacheos/{id}/area:
+    put:
+      operationId: CorregirAreaDeBacheo
+      summary: Corrige el área de un bacheo, Detectado o Reparado (sólo rol carga).
+      description: >
+        Sólo cambia el área; el tramo, la progresiva y el estado no cambian (FR-008, FR-009).
+        La fecha y el autor de la última modificación los asigna el servidor (FR-012).
+        Orden: forma (400), existencia (404), reglas (422).
+      parameters:
+        - $ref: '#/components/parameters/IdDeBacheo'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CorreccionDeAreaPedido' }
+            example: { area: 4.10 }
+      responses:
+        '200':
+          description: Corrección aceptada; el bacheo como quedó.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BacheoRespuesta' }
+        '400':
+          description: Falta el área o tiene más de dos decimales. No cambia nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El pedido está mal formado.
+                status: 400
+                errors:
+                  area: [El área es obligatoria.]
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+        '404': { $ref: '#/components/responses/BacheoNoEncontrado' }
+        '422':
+          description: Área no positiva o mayor que 9999999,99. No cambia nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El bacheo no cumple las reglas.
+                status: 422
+                errors:
+                  area: ['El área no puede superar 9999999,99 m².']
+  /bacheos/{id}/reparacion:
+    post:
+      operationId: MarcarBacheoReparado
+      summary: Marca reparado un bacheo Detectado (sólo rol carga).
+      description: >
+        No tiene cuerpo: no recibe la fecha de reparación ni ningún otro dato (FR-010); si se
+        manda un cuerpo, se ignora. Sólo cambia el estado; la fecha que queda es la de la última
+        modificación. Ante pedidos simultáneos sobre el mismo bacheo, exactamente uno se acepta
+        (FR-011).
+      parameters:
+        - $ref: '#/components/parameters/IdDeBacheo'
+      responses:
+        '200':
+          description: El bacheo quedó Reparado.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BacheoRespuesta' }
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+        '404': { $ref: '#/components/responses/BacheoNoEncontrado' }
+        '422':
+          description: El bacheo ya está reparado. No cambia nada.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/HttpValidationProblemDetails' }
+              example:
+                title: El bacheo no cumple las reglas.
+                status: 422
+                errors:
+                  estado: [El bacheo ya está reparado.]
+  /tramos/codigo/{codigo}/bacheos:
+    get:
+      operationId: ConsultarBacheosDeTramo
+      summary: Inventario de bacheos de un tramo, por progresiva ascendente (roles carga y consulta).
+      description: >
+        El código se recorta y se pasa a mayúsculas, como en el alta. Orden: progresiva
+        ascendente y, a igual progresiva, orden de alta. Un tramo sin bacheos devuelve una lista
+        vacía; un código sin tramo o con formato inválido responde 404 (FR-016).
+      parameters:
+        - name: codigo
+          in: path
+          required: true
+          schema: { type: string }
+          example: RN99990020
+      responses:
+        '200':
+          description: Los bacheos del tramo.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/BacheoRespuesta' }
+        '401': { $ref: '#/components/responses/NoIdentificado' }
+        '404':
+          description: No existe un tramo con ese código, o el código no tiene un formato válido.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/ProblemDetails' }
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        JWT HS256. Claim `sub`: identificador de la persona (autor del alta y de la
+        modificación). Claim `role`: `carga` o `consulta`.
+  parameters:
+    IdDeBacheo:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    NoIdentificado:
+      description: No identificado (falta el token o no es válido).
+    SinPermiso:
+      description: Sin permiso (el token no tiene el rol carga).
+    BacheoNoEncontrado:
+      description: No existe un bacheo con ese identificador.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+  schemas:
+    AltaDeBacheoPedido:
+      type: object
+      properties:
+        codigoTramo:
+          type: [string, 'null']
+          description: Código de un tramo existente. Se recorta y se pasa a mayúsculas.
+        progresiva:
+          type: [number, 'null']
+          description: Kilómetros, hasta 3 decimales, entre las progresivas inicial y final del tramo.
+        area:
+          type: [number, 'null']
+          description: Metros cuadrados, hasta 2 decimales, mayor que 0 y como máximo 9999999.99.
+    CorreccionDeAreaPedido:
+      type: object
+      properties:
+        area:
+          type: [number, 'null']
+          description: Metros cuadrados, hasta 2 decimales, mayor que 0 y como máximo 9999999.99.
+    BacheoRespuesta:
+      type: object
+      required: [id, codigoTramo, progresiva, area, estado, fechaAlta, autorAlta, fechaModificacion, autorModificacion]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        codigoTramo: { type: string, example: RN99990020 }
+        progresiva: { type: number, example: 4.250 }
+        area: { type: number, example: 3.75 }
+        estado: { type: string, enum: [Detectado, Reparado] }
+        fechaAlta: { type: string, format: date-time }
+        autorAlta: { type: string, example: carga.demo }
+        fechaModificacion:
+          type: [string, 'null']
+          format: date-time
+          description: Nula mientras el bacheo no se haya modificado.
+        autorModificacion:
+          type: [string, 'null']
+          description: Nulo mientras el bacheo no se haya modificado.
+    ProblemDetails:
+      type: object
+      properties:
+        type: { type: [string, 'null'] }
+        title: { type: [string, 'null'] }
+        status: { type: [integer, 'null'] }
+        detail: { type: [string, 'null'] }
+        instance: { type: [string, 'null'] }
+    HttpValidationProblemDetails:
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetails'
+        - type: object
+          properties:
+            errors:
+              type: object
+              description: Campo (codigoTramo, progresiva, area, estado) → mensajes.
+              additionalProperties:
+                type: array
+                items: { type: string }

@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="5460" viewBox="0 0 2400 5460">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111111"/></marker></defs>
+<rect x="0" y="0" width="2400" height="5460" fill="#FFFFFF"/>
+<rect x="40" y="449.2" width="1180" height="81.2" rx="3" fill="#EBEBEB" id="C-SK"/>
+<rect x="40" y="540.4" width="1180" height="109.8" rx="3" fill="#EBEBEB" id="C-GH"/>
+<rect x="40" y="660.2" width="1180" height="109.8" rx="3" fill="#EBEBEB" stroke="#111111" stroke-width="2" id="C-EQ"/>
+<rect x="40" y="786" width="1180" height="66.6" rx="4" fill="#F2F2F2" id="N-AGENTE"/>
+<rect x="1280" y="730" width="1080" height="66.6" rx="4" fill="#F2F2F2" id="N-NIVELES"/>
+<rect x="40" y="1087.2" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="1306.5" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="1003" width="480" height="258.8" rx="3" fill="#EBEBEB" id="A-ISSUE"/>
+<rect x="1500" y="1068.2" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="1068.2" width="4" height="310.6" rx="0" fill="#BDBDBD"/>
+<rect x="1500" y="1458" width="860" height="66.6" rx="4" fill="#F2F2F2" id="N-PREVIA"/>
+<rect x="1500" y="1575.2" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="1766" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="2156.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="1681.8" width="480" height="259.4" rx="3" fill="#EBEBEB" id="A-CLASE"/>
+<rect x="1544" y="1721.7" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1544" y="1806.2" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1544" y="1890.7" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1544" y="1975.2" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1502" y="2100.3" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="2340.3" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="2527.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="2256.1" width="480" height="199.6" rx="3" fill="#EBEBEB" id="A-ASSESS"/>
+<rect x="1544" y="2296" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1544" y="2380.5" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1544" y="2465" width="816" height="76.5" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1502" y="2590.1" width="4" height="110.4" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="2887.3" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3102.7" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="2803.1" width="480" height="258.8" rx="3" fill="#EBEBEB" id="A-SPEC"/>
+<rect x="1749" y="3157.7" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1879.7" y="3157.7" width="131.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="3348.5" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3535.3" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="3264.3" width="480" height="287.4" rx="3" fill="#EBEBEB" id="A-TAREAS"/>
+<rect x="1502" y="3296.9" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="3463.9" width="120.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1630.7" y="3463.9" width="131.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="3714.1" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3900.9" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="3629.9" width="480" height="260.8" rx="3" fill="#EBEBEB" id="A-PR"/>
+<rect x="1502" y="3662.5" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="3766.3" width="860" height="66.6" rx="4" fill="#F2F2F2" id="N-CLOSES"/>
+<rect x="1500" y="3883.5" width="139.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="4189.4" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="4376.2" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="4105.2" width="480" height="199.6" rx="3" fill="#EBEBEB" id="A-REV"/>
+<rect x="1502" y="4137.8" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="40" y="4555" width="6" height="69.1" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="4741.8" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="4470.8" width="480" height="258.8" rx="3" fill="#EBEBEB" id="A-FUSION"/>
+<rect x="1502" y="4503.4" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="4635.8" width="860" height="183" rx="4" fill="#F2F2F2" id="N-PLAN"/>
+<rect x="1735.2" y="4834.8" width="139.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="4983.2" width="1180" height="129.1" rx="4" fill="#F2F2F2" id="Z-CONVENCION"/>
+<rect x="194.2" y="5128.3" width="542.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="746.6" y="5128.3" width="469.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="5174.9" width="500.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="550.8" y="5174.9" width="242.4" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1280" y="4983.2" width="1080" height="218.9" rx="4" fill="#F2F2F2" id="Z-NO-SE-SABE"/>
+<rect x="1600" y="5277.5" width="760" height="59.2" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="2" id="ROTULO"/>
+<polyline points="40,377.4 2360,377.4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="1280,547 2360,547" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1280,612.2 2360,612.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1280,677.4 2360,677.4" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1280,714 2360,714" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,973 2360,973" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,1176.6 1384,1176.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,1651.8 2360,1651.8" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,1886.6 1384,1886.6" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1510,1744.6 1542,1744.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,1829.1 1542,1829.1" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,1913.6 1542,1913.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,1998.1 1542,1998.1" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,1713.7 1510,1998.1" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,2226.1 2360,2226.1" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,2401.1 1384,2401.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1510,2318.9 1542,2318.9" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,2403.4 1542,2403.4" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,2487.9 1542,2487.9" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1510,2288 1510,2487.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,2773.1 2360,2773.1" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,2948.1 1384,2948.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,2976.7 2360,2976.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,3041.9 2360,3041.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,3107.1 2360,3107.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,3234.3 2360,3234.3" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,3466.5 1384,3466.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,3599.9 2360,3599.9" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,3774.9 1384,3774.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,4075.2 2360,4075.2" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,4250.2 1384,4250.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,4440.8 2360,4440.8" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,4615.8 1384,4615.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1160,1263.8 1160,1679.8" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,1943.2 1160,2254.1" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,2457.7 1160,2801.1" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,3063.9 1160,3262.3" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,3553.7 1160,3627.9" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,3892.7 1160,4103.2" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,4306.8 1160,4468.8" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1402,3760.3 1428,3760.3 1428,2932.5 1402,2932.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
+<polyline points="40,4911.4 2360,4911.4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="40,5253.5 2360,5253.5" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 8 · SDD en equipo: el recorrido de un requerimiento</text>
+<text x="40" y="145.8" font-family="DejaVu Sans" font-size="30" fill="#111111">Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias</text>
+<text x="40" y="184.8" font-family="DejaVu Sans" font-size="30" fill="#111111">personas, cada una con su agente, sobre el mismo repositorio.</text>
+<text x="40" y="235.8" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Llega un pedido y somos varios: ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?</text>
+<text x="40" y="281.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Cómo se lee: De arriba abajo, un paso por fila: a la izquierda, el paso y su pregunta; en el centro, lo que deja; a la derecha, el caso. ★ marca lo que es convención de esta guía. En cada caja, quién hace</text>
+<text x="40" y="310.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">el paso: la persona, su agente o GitHub.</text>
+<text x="40" y="354.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">El caso es ILUSTRATIVO, con personas inventadas.</text>
+<text x="40" y="427.4" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Quién pone qué · T-N14.1.1</text>
+<text x="52" y="484.2" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Spec Kit: los artefactos</text>
+<text x="442" y="483.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Deja archivos versionados que el equipo revisa. No es un gestor: el</text>
+<text x="442" y="511.8" font-family="DejaVu Sans" font-size="22" fill="#111111">backlog, el Sprint y la asignación no están en él.</text>
+<text x="52" y="575.4" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">GitHub: la gestión</text>
+<text x="442" y="574.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Los issues, los sub-issues, el tablero (Projects), el PR, la revisión y</text>
+<text x="442" y="603" font-family="DejaVu Sans" font-size="22" fill="#111111">las reglas de rama: dónde se anota, se reparte, se sigue y se</text>
+<text x="442" y="631.6" font-family="DejaVu Sans" font-size="22" fill="#111111">revisa el trabajo.</text>
+<text x="52" y="695.2" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">El equipo: las decisiones</text>
+<text x="442" y="694.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Qué recibe cada persona, quién decide que un pedido entra y</text>
+<text x="442" y="722.8" font-family="DejaVu Sans" font-size="22" fill="#111111">cómo se reparten las specs. En las fuentes leídas no aparece</text>
+<text x="442" y="751.4" font-family="DejaVu Sans" font-size="22" fill="#111111">prescrito: lo decide el equipo (Inf.).</text>
+<text x="58" y="828" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: el local de cada persona. Copilot, asignado a un issue, es otra cosa.</text>
+<text x="1280" y="471.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Los tres niveles de reparto: la spec, la historia, la tarea · T-N14.1.2</text>
+<text x="1286" y="507.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Qué recibe la</text>
+<text x="1286" y="536.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">persona</text>
+<text x="1577.6" y="507.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Dónde lo muestran las fuentes</text>
+<text x="1286" y="573" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec entera</text>
+<text x="1577.6" y="573" font-family="DejaVu Sans" font-size="22" fill="#111111">El curso de Spec Kit en Microsoft Learn: un desarrollador es dueño</text>
+<text x="1577.6" y="601.6" font-family="DejaVu Sans" font-size="22" fill="#111111">de la spec.</text>
+<text x="1286" y="638.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Una historia</text>
+<text x="1577.6" y="638.2" font-family="DejaVu Sans" font-size="22" fill="#111111">La plantilla de tareas de Spec Kit: cada desarrollador toma una</text>
+<text x="1577.6" y="666.8" font-family="DejaVu Sans" font-size="22" fill="#111111">historia de usuario.</text>
+<text x="1286" y="703.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Una tarea</text>
+<text x="1577.6" y="703.4" font-family="DejaVu Sans" font-size="22" fill="#111111">La extensión github de Spec Kit, que pasa las tareas a issues.</text>
+<text x="1298" y="772" font-family="DejaVu Sans" font-size="22" fill="#111111">Las fuentes muestran los tres niveles y no eligen (Inf.). No es una regla de la herramienta.</text>
+<text x="40" y="910.6" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">La flecha sigue el camino más largo: el del pedido que se evalúa y llega a una spec. Las ramas de los pasos 2 y 3 dicen qué pedidos salen antes o saltean pasos. El</text>
+<text x="40" y="941.8" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">ciclo de la spec (pasos 4 y 5) es el de la guía 5: acá no se vuelve a explicar.</text>
+<text x="40" y="1035" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 1: El pedido entra como issue</text>
+<text x="40" y="1068.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-1 · U-N14.3 Relevar: del pedido al issue</text>
+<text x="62" y="1113.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="1144.8" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué problema hay, para quién, y cómo sabremos que está</text>
+<text x="62" y="1177.3" font-family="DejaVu Sans" font-size="25" fill="#111111">resuelto?</text>
+<text x="40" y="1229.8" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">El issue de entrada</text>
+<text x="332.5" y="1229.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.3.2</text>
+<text x="40" y="1263.3" font-family="DejaVu Sans" font-size="22" fill="#111111">El pedido como problema, casos de uso y criterios de aceptación. Nace</text>
+<text x="40" y="1291.9" font-family="DejaVu Sans" font-size="22" fill="#111111">sin clasificar.</text>
+<text x="60" y="1326.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: la spec, ni tiene que volverse una.</text>
+<text x="936" y="1043" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el issue de entrada</text>
+<text x="936" y="1076.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el problema</text>
+<text x="936" y="1104.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- los casos de uso</text>
+<text x="936" y="1133.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- los criterios</text>
+<text x="936" y="1162" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">nace sin clasificar</text>
+<text x="936" y="1208.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: lo escribe.</text>
+<text x="936" y="1239.2" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub: pone el tipo y la etiqueta.</text>
+<text x="1500" y="1025" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El pedido del caso, con los campos del formulario:</text>
+<text x="1500" y="1057.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="1088.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hay que agregar los bacheos.»</text>
+<text x="1942" y="1057.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="1088.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Problema: la persona de carga no</text>
+<text x="1960" y="1116.8" font-family="DejaVu Sans" font-size="22" fill="#111111">puede registrar un bacheo sobre</text>
+<text x="1960" y="1145.4" font-family="DejaVu Sans" font-size="22" fill="#111111">un tramo que ya existe.</text>
+<text x="1960" y="1174" font-family="DejaVu Sans" font-size="22" fill="#111111">Casos de uso: dar de alta un</text>
+<text x="1960" y="1202.6" font-family="DejaVu Sans" font-size="22" fill="#111111">bacheo con su progresiva y su</text>
+<text x="1960" y="1231.2" font-family="DejaVu Sans" font-size="22" fill="#111111">área.</text>
+<text x="1960" y="1259.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Criterios: en el tramo</text>
+<text x="1960" y="1288.4" font-family="DejaVu Sans" font-size="22" fill="#111111">RN99990020, un bacheo en el km</text>
+<text x="1960" y="1317" font-family="DejaVu Sans" font-size="22" fill="#111111">3,25 con 1,80 m² queda registrado</text>
+<text x="1960" y="1345.6" font-family="DejaVu Sans" font-size="22" fill="#111111">como detectado; una progresiva</text>
+<text x="1960" y="1374.2" font-family="DejaVu Sans" font-size="22" fill="#111111">fuera del tramo se rechaza.</text>
+<text x="1500" y="1406.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO · sale de la historia HC-5 del caso; los separan el</text>
+<text x="1500" y="1435.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">problema, los casos de uso y los criterios</text>
+<text x="1518" y="1500" font-family="DejaVu Sans" font-size="22" fill="#111111">Vista previa al 9/12/2026: formularios, estados y asignación a Copilot.</text>
+<text x="1500" y="1562.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La historia y sus criterios:</text>
+<text x="1512" y="1602.2" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3</text>
+<text x="40" y="1713.8" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 2: Clasificar</text>
+<text x="40" y="1747.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-2 · U-N14.4 El requerimiento nuevo</text>
+<text x="62" y="1792" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="1823.6" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Es un defecto, un cambio chico, una idea a evaluar o un</text>
+<text x="62" y="1856.1" font-family="DejaVu Sans" font-size="25" fill="#111111">cambio de intención?</text>
+<text x="40" y="1908.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Clasificar: defecto, cambio chico, idea o cambio de</text>
+<text x="40" y="1941.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">intención</text>
+<text x="189.4" y="1941.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.4.1</text>
+<text x="40" y="1974.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Antes de especificar se decide si el pedido es un defecto contra lo</text>
+<text x="40" y="2003.2" font-family="DejaVu Sans" font-size="22" fill="#111111">acordado, un cambio chico, una idea a evaluar o un cambio de intención.</text>
+<text x="40" y="2031.8" font-family="DejaVu Sans" font-size="22" fill="#111111">No todo pasa por el ciclo.</text>
+<text x="40" y="2079.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">El defecto y el cambio chico: sin spec</text>
+<text x="595.1" y="2079.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.4.2</text>
+<text x="40" y="2112.9" font-family="DejaVu Sans" font-size="22" fill="#111111">El defecto va a la extensión bug, sin el ciclo; el cambio chico, de su issue</text>
+<text x="40" y="2141.5" font-family="DejaVu Sans" font-size="22" fill="#111111">a su PR.</text>
+<text x="60" y="2176.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: saltearse la revisión.</text>
+<text x="936" y="1721.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">la clase del pedido</text>
+<text x="936" y="1753" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">y su camino</text>
+<text x="936" y="1786.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- defecto</text>
+<text x="936" y="1814.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cambio chico</text>
+<text x="936" y="1843.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- idea a evaluar</text>
+<text x="936" y="1872" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cambio de intención</text>
+<text x="936" y="1918.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: clasifica y elige el camino.</text>
+<text x="1500" y="1704.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">¿Qué clase de pedido es?</text>
+<text x="1556" y="1752.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Defecto</text>
+<text x="1556" y="1783.6" font-family="DejaVu Sans" font-size="22" fill="#111111">a bug, sin el ciclo</text>
+<text x="1556" y="1837.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Idea a evaluar</text>
+<text x="1556" y="1868.1" font-family="DejaVu Sans" font-size="22" fill="#111111">al paso 3</text>
+<text x="1556" y="1921.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Cambio chico</text>
+<text x="1556" y="1952.6" font-family="DejaVu Sans" font-size="22" fill="#111111">issue y PR, al paso 6</text>
+<text x="1556" y="2006.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Cambio de intención</text>
+<text x="1556" y="2037.1" font-family="DejaVu Sans" font-size="22" fill="#111111">al paso 4</text>
+<text x="1500" y="2089.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El pedido del caso:</text>
+<text x="1520" y="2120.3" font-family="DejaVu Sans" font-size="22" fill="#111111">El alta de bacheos todavía no está en el sistema. Cambio de intención: a</text>
+<text x="1520" y="2148.9" font-family="DejaVu Sans" font-size="22" fill="#111111">la spec.</text>
+<text x="1520" y="2181.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="2288.1" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 3: Evaluar · assess (opcional)</text>
+<text x="40" y="2321.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-3 · U-N14.3 Relevar: del pedido al issue</text>
+<text x="62" y="2366.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="2397.9" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Vale la pena especificarlo?</text>
+<text x="40" y="2450.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Evaluar antes de especificar: assess</text>
+<text x="580.1" y="2450.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.3.3</text>
+<text x="40" y="2483.9" font-family="DejaVu Sans" font-size="22" fill="#111111">La extensión assess, incluida y opcional: investiga una idea en cinco</text>
+<text x="40" y="2512.5" font-family="DejaVu Sans" font-size="22" fill="#111111">etapas (intake, research, define, shape y decide) y da un veredicto.</text>
+<text x="60" y="2547.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: implementar.</text>
+<text x="40" y="2594.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Quién decide que un pedido se evalúa</text>
+<text x="607.6" y="2594.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.4.1</text>
+<text x="40" y="2628.2" font-family="DejaVu Sans" font-size="22" fill="#111111">En el proyecto Spec Kit, los mantenedores deciden si se evalúa y qué se</text>
+<text x="40" y="2656.8" font-family="DejaVu Sans" font-size="22" fill="#111111">hace con el veredicto. En un equipo, quién lo decide no aparece en lo</text>
+<text x="40" y="2685.4" font-family="DejaVu Sans" font-size="22" fill="#111111">leído.</text>
+<text x="936" y="2296.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el veredicto</text>
+<text x="936" y="2329.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">go</text>
+<text x="936" y="2357.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">needs-clarification</text>
+<text x="936" y="2386.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">kill</text>
+<text x="936" y="2433.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: da el veredicto.</text>
+<text x="1500" y="2279.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">¿Qué dio la evaluación?</text>
+<text x="1556" y="2327" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">go</text>
+<text x="1556" y="2357.9" font-family="DejaVu Sans" font-size="22" fill="#111111">al paso 4</text>
+<text x="1556" y="2411.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">needs-clarification</text>
+<text x="1556" y="2442.4" font-family="DejaVu Sans" font-size="22" fill="#111111">se completan los datos y se repite la etapa</text>
+<text x="1556" y="2496" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">kill</text>
+<text x="1556" y="2526.9" font-family="DejaVu Sans" font-size="22" fill="#111111">se cierra, con su motivo</text>
+<text x="1500" y="2579.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El caso:</text>
+<text x="1520" y="2610.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Una idea dudosa: que el sistema calcule un puntaje de prioridad para</text>
+<text x="1520" y="2638.7" font-family="DejaVu Sans" font-size="22" fill="#111111">cada tramo y ordene qué conviene reparar primero. Veredicto de la</text>
+<text x="1520" y="2667.3" font-family="DejaVu Sans" font-size="22" fill="#111111">corrida: needs-clarification; la evidencia es débil, y la idea no pasa a la</text>
+<text x="1520" y="2695.9" font-family="DejaVu Sans" font-size="22" fill="#111111">spec por ahora.</text>
+<text x="1520" y="2728.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="2835.1" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 4: La spec, con su dueño y su rama ★</text>
+<text x="40" y="2868.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-4 · U-N14.5 Repartir: una spec, un issue, un dueño con su agente</text>
+<text x="62" y="2913.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="2944.9" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Quién responde por esta spec, y en qué rama vive?</text>
+<text x="40" y="2997.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">La convención de la guía ★</text>
+<text x="444.7" y="2997.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.5.1</text>
+<text x="40" y="3030.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Una spec = un issue padre, una rama, un PR y un dueño con su agente.</text>
+<text x="40" y="3059.5" font-family="DejaVu Sans" font-size="22" fill="#111111">El issue de entrada pasa a ser el issue padre cuando se le asigna el</text>
+<text x="40" y="3088.1" font-family="DejaVu Sans" font-size="22" fill="#111111">dueño.</text>
+<text x="60" y="3122.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una regla de Spec Kit ni de GitHub, ni está probada con un</text>
+<text x="60" y="3151.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">equipo.</text>
+<text x="936" y="2843.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">la spec, con su dueño</text>
+<text x="936" y="2876.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el issue padre, asignado</text>
+<text x="936" y="2904.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- la rama</text>
+<text x="936" y="2933.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- spec.md</text>
+<text x="936" y="2980.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: la dueña de la spec, con su</text>
+<text x="936" y="3008.7" font-family="DejaVu Sans" font-size="22" fill="#111111">agente.</text>
+<text x="936" y="3039.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: el local de la dueña.</text>
+<text x="1500" y="2826.1" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ Si cambia un requisito con el trabajo en curso, primero la</text>
+<text x="1500" y="2856" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">spec.</text>
+<text x="1500" y="2900.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las dos specs del caso, cada una con su dueño:</text>
+<text x="1506" y="2937.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Spec</text>
+<text x="1764" y="2937.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Dueño</text>
+<text x="1953.2" y="2937.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Issue</text>
+<text x="1953.2" y="2966.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">padre</text>
+<text x="2073.6" y="2937.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Rama</text>
+<text x="1506" y="3002.7" font-family="DejaVu Sans" font-size="22" fill="#111111">E1 · el tramo con</text>
+<text x="1506" y="3031.3" font-family="DejaVu Sans" font-size="22" fill="#111111">superficie</text>
+<text x="1764" y="3002.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Ana, con su</text>
+<text x="1764" y="3031.3" font-family="DejaVu Sans" font-size="22" fill="#111111">agente</text>
+<text x="1953.2" y="3002.7" font-family="DejaVu Sans" font-size="22" fill="#111111">#12</text>
+<text x="2073.6" y="3002.7" font-family="DejaVu Sans" font-size="22" fill="#111111">001-tramo-superficie</text>
+<text x="1506" y="3067.9" font-family="DejaVu Sans" font-size="22" fill="#111111">E2 · el bacheo con</text>
+<text x="1506" y="3096.5" font-family="DejaVu Sans" font-size="22" fill="#111111">catálogo</text>
+<text x="1764" y="3067.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Bruno, con su</text>
+<text x="1764" y="3096.5" font-family="DejaVu Sans" font-size="22" fill="#111111">agente</text>
+<text x="1953.2" y="3067.9" font-family="DejaVu Sans" font-size="22" fill="#111111">#15</text>
+<text x="2073.6" y="3067.9" font-family="DejaVu Sans" font-size="22" fill="#111111">002-bacheo-catalogo</text>
+<text x="1500" y="3135.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO · personas, números y nombres de rama inventados</text>
+<text x="1500" y="3184.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El ciclo de la spec:</text>
+<text x="1761" y="3184.7" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 5</text>
+<text x="1891.7" y="3184.7" font-family="DejaVu Sans" font-size="22" fill="#111111">→ LG-05E</text>
+<text x="40" y="3296.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 5: Plan y tareas</text>
+<text x="40" y="3329.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-5 · U-N14.5 Repartir: una spec, un issue, un dueño con su agente</text>
+<text x="62" y="3374.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="3406.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué tareas hay, y cuáles se reparten?</text>
+<text x="40" y="3458.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">De las tareas a los issues, y cómo se sigue</text>
+<text x="672.6" y="3458.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.5.3</text>
+<text x="40" y="3492.1" font-family="DejaVu Sans" font-size="22" fill="#111111">taskstoissues, oficial y opcional, pasa las tareas a issues, y pide el</text>
+<text x="40" y="3520.7" font-family="DejaVu Sans" font-size="22" fill="#111111">servidor MCP de GitHub. El avance se sigue en tasks.md o en el tablero.</text>
+<text x="60" y="3555.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un comando de spec a issue: en la versión 1.4.9 no aparece.</text>
+<text x="936" y="3304.3" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el plan y las tareas</text>
+<text x="936" y="3337.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- plan.md</text>
+<text x="936" y="3366.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tasks.md</text>
+<text x="936" y="3394.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ issues de tarea, sólo si</text>
+<text x="936" y="3423.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  se reparten: colgarlos</text>
+<text x="936" y="3451.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  del padre es manual</text>
+<text x="936" y="3498.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa lo que arma su agente.</text>
+<text x="936" y="3529.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: arma el plan y las tareas.</text>
+<text x="1500" y="3286.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las tareas de E2:</text>
+<text x="1520" y="3316.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Las reglas del bacheo, el caso de uso del alta, el endpoint y sus pruebas.</text>
+<text x="1520" y="3345.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Bruno las lleva todas con su agente y las sigue en tasks.md: no se</text>
+<text x="1520" y="3374.1" font-family="DejaVu Sans" font-size="22" fill="#111111">reparten, y no hay issues de tarea.</text>
+<text x="1520" y="3406.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1500" y="3451.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El plan y las tareas, paso a paso:</text>
+<text x="1512" y="3490.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 5</text>
+<text x="1642.7" y="3490.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ LG-05E</text>
+<text x="40" y="3661.9" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 6: El PR</text>
+<text x="40" y="3695.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-6 · U-N14.6 El PR: de la rama de la spec a la fusión</text>
+<text x="62" y="3740.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="3771.7" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué cambia, por qué, y qué issue cierra?</text>
+<text x="40" y="3824.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Un PR, un propósito</text>
+<text x="344.4" y="3824.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.6.1</text>
+<text x="40" y="3857.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Un solo cambio que otro puede revisar, medido por propósito y no por</text>
+<text x="40" y="3886.3" font-family="DejaVu Sans" font-size="22" fill="#111111">líneas.</text>
+<text x="60" y="3920.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: un tope de líneas: en GitHub Docs no aparece una cifra.</text>
+<text x="40" y="3968.5" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">La plantilla y el vínculo con el issue</text>
+<text x="569.7" y="3968.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.6.2</text>
+<text x="40" y="4002" font-family="DejaVu Sans" font-size="22" fill="#111111">El archivo que rellena la descripción del PR, y Closes #n, que cierra el</text>
+<text x="40" y="4030.6" font-family="DejaVu Sans" font-size="22" fill="#111111">issue al fusionar.</text>
+<text x="936" y="3669.9" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el PR</text>
+<text x="936" y="3703.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- un propósito</text>
+<text x="936" y="3731.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- su plantilla</text>
+<text x="936" y="3760.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- Closes #n</text>
+<text x="936" y="3806.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: lo abre, ella o su agente.</text>
+<text x="936" y="3837.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Agente: puede abrirlo.</text>
+<text x="936" y="3868.1" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub: pide la revisión.</text>
+<text x="1500" y="3651.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El PR de E2:</text>
+<text x="1520" y="3682.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Título: «Alta de bacheos sobre un tramo». En la descripción, qué cambia</text>
+<text x="1520" y="3711.1" font-family="DejaVu Sans" font-size="22" fill="#111111">y por qué, y una línea: Closes #15.</text>
+<text x="1520" y="3743.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1518" y="3808.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Closes #n sólo vale contra la rama por defecto.</text>
+<text x="1500" y="3870.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La rama corta y el PR básico:</text>
+<text x="1512" y="3910.5" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno</text>
+<text x="40" y="4137.2" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 7: La revisión</text>
+<text x="40" y="4170.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-7 · U-N14.6 El PR: de la rama de la spec a la fusión</text>
+<text x="62" y="4215.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="4247" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Otra persona entiende el cambio y lo aprueba?</text>
+<text x="40" y="4299.5" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Revisar y aprobar</text>
+<text x="311.7" y="4299.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.6.3</text>
+<text x="40" y="4333" font-family="DejaVu Sans" font-size="22" fill="#111111">Las tres decisiones de una revisión: Comment, Approve o Request</text>
+<text x="40" y="4361.6" font-family="DejaVu Sans" font-size="22" fill="#111111">changes.</text>
+<text x="60" y="4396.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una decisión del autor: el autor no aprueba su PR.</text>
+<text x="936" y="4145.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">la revisión</text>
+<text x="936" y="4178.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">Comment</text>
+<text x="936" y="4207" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">Approve</text>
+<text x="936" y="4235.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">Request changes</text>
+<text x="936" y="4282.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: otra, nunca el autor.</text>
+<text x="1500" y="4127.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Quién revisa el PR de E2:</text>
+<text x="1520" y="4157.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Ana revisa el PR de Bruno: pide un cambio (Request changes), Bruno lo</text>
+<text x="1520" y="4186.4" font-family="DejaVu Sans" font-size="22" fill="#111111">corrige y Ana lo aprueba (Approve). Bruno, que es el autor, no aprueba</text>
+<text x="1520" y="4215" font-family="DejaVu Sans" font-size="22" fill="#111111">su PR.</text>
+<text x="1520" y="4247.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="4502.8" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 8: La fusión</text>
+<text x="40" y="4536.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">EQ-8 · U-N14.6 El PR: de la rama de la spec a la fusión</text>
+<text x="62" y="4581" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="4612.6" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Se cumplen las reglas de la rama?</text>
+<text x="40" y="4665.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Reglas de rama: ruleset y CODEOWNERS</text>
+<text x="643.3" y="4665.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N14.6.4</text>
+<text x="40" y="4698.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Lo que GitHub exige antes de fusionar, y CODEOWNERS, que pide la</text>
+<text x="40" y="4727.2" font-family="DejaVu Sans" font-size="22" fill="#111111">revisión a quien corresponde.</text>
+<text x="60" y="4761.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: algo que venga puesto: sin una regla, «Request changes» no</text>
+<text x="60" y="4790.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">impide fusionar.</text>
+<text x="936" y="4510.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">el cambio, fusionado</text>
+<text x="936" y="4544" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el cambio, en la rama</text>
+<text x="936" y="4572.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">  por defecto</text>
+<text x="936" y="4601.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el issue, cerrado</text>
+<text x="936" y="4647.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: fusiona.</text>
+<text x="936" y="4678.4" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub: aplica el ruleset, si el plan de</text>
+<text x="936" y="4707" font-family="DejaVu Sans" font-size="22" fill="#111111">la cuenta lo permite.</text>
+<text x="1500" y="4492.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La regla que deja fusionar el PR de E2:</text>
+<text x="1520" y="4523.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El ruleset de la rama por defecto pide un PR y una aprobación. Con la de</text>
+<text x="1520" y="4552" font-family="DejaVu Sans" font-size="22" fill="#111111">Ana, Bruno fusiona: el cambio queda en la rama por defecto y el issue</text>
+<text x="1520" y="4580.6" font-family="DejaVu Sans" font-size="22" fill="#111111">#15 se cierra.</text>
+<text x="1520" y="4613.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1518" y="4677.8" font-family="DejaVu Sans" font-size="22" fill="#111111">En un repositorio privado, CODEOWNERS y el ruleset piden un plan</text>
+<text x="1518" y="4706.4" font-family="DejaVu Sans" font-size="22" fill="#111111">pago de GitHub.</text>
+<text x="1518" y="4737" font-family="DejaVu Sans" font-size="22" fill="#111111">El ruleset de esta guía apunta sólo a la rama por defecto: los PR contra</text>
+<text x="1518" y="4765.6" font-family="DejaVu Sans" font-size="22" fill="#111111">la rama de la spec entran sin regla, también con plan pago, y se revisan</text>
+<text x="1518" y="4794.2" font-family="DejaVu Sans" font-size="22" fill="#111111">por acuerdo del equipo (Inf.).</text>
+<text x="1500" y="4861.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La CI en cada PR:</text>
+<text x="1747.2" y="4861.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno</text>
+<text x="40" y="4961.4" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Lo que es de esta guía, y lo que no se sabe</text>
+<text x="58" y="5024.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">★ Convención de esta guía · T-N14.5.1</text>
+<text x="58" y="5059.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Una spec = un issue padre, una rama, un PR y un dueño con su agente. No la prescriben Spec Kit ni</text>
+<text x="58" y="5087.7" font-family="DejaVu Sans" font-size="22" fill="#111111">GitHub. No está probada con un equipo.</text>
+<text x="40" y="5155.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee con:</text>
+<text x="206.2" y="5155.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 5 y LG-05E: el ciclo, en los pasos 4 y 5</text>
+<text x="758.6" y="5155.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno: la rama, el PR básico y la CI</text>
+<text x="52" y="5201.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3: la historia, el backlog y el Sprint</text>
+<text x="562.8" y="5201.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4: el agente</text>
+<text x="1298" y="5024.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que no se sabe · T-N14.7.2 y T-N14.1.3</text>
+<text x="1298" y="5059.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Un estudio controlado de equipos: en lo buscado no aparece.</text>
+<text x="1298" y="5089.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el</text>
+<text x="1298" y="5118.3" font-family="DejaVu Sans" font-size="22" fill="#111111">proyecto Spec Kit, los mantenedores.</text>
+<text x="1298" y="5148.9" font-family="DejaVu Sans" font-size="22" fill="#111111">SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo</text>
+<text x="1298" y="5177.5" font-family="DejaVu Sans" font-size="22" fill="#111111">analista.</text>
+<text x="40" y="5299.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su</text>
+<text x="40" y="5328.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues,</text>
+<text x="40" y="5356.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue,</text>
+<text x="40" y="5385.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS,</text>
+<text x="40" y="5413.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">el archivo que dice a quién se le pide la revisión.</text>
+<text x="1618" y="5315.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.2 · pizarra · 2026-12-12</text>
+</svg>

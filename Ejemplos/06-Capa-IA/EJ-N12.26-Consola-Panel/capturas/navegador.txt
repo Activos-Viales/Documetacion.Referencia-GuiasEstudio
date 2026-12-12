@@ -1,0 +1,183 @@
+inicio: 2026-12-09T18:54:52Z
+$ node --version
+v24.18.1
+$ ls /ms-playwright
+chromium-1234
+chromium_headless_shell-1234
+ffmpeg-1011
+firefox-1538
+webkit-2336
+$ head -2 /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+$ /trabajo/pub/dotnet/dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.14 [/trabajo/pub/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.14 [/trabajo/pub/dotnet/shared/Microsoft.NETCore.App]
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador.mjs
+[   0.0 s] el doble de la API escucha en http://127.0.0.1:5090
+[   0.0 s] panel A (redacción guionada (sin red), rol carga) en http://127.0.0.1:5081 {"Consola__Redaccion":"guionada"}
+[   0.0 s] panel B (IA apagada, rol carga) en http://127.0.0.1:5082 {}
+[   0.0 s] panel C (consola apagada) en http://127.0.0.1:5083 {"Consola__Encendida":"false"}
+[   0.0 s] panel D (IA apagada, rol consulta) en http://127.0.0.1:5084 {"Consola__Rol":"consulta"}
+[   1.6 s] los cuatro paneles responden
+[   1.8 s] Chromium 151.0.7922.34
+[   1.8 s] ===== 1280 × 800 =====
+[   2.7 s] OK    1280 vacío: data-estado Vacio
+[   2.7 s] OK    1280 vacío: al abrir, el foco va al compositor textarea#consola-campo
+[   2.7 s] 1280 superficie: {"barraAbajo":68.1875,"consola":{"top":69,"left":900,"width":380,"height":731},"zIndex":"100"}
+[   2.7 s] OK    1280 la consola no tapa la barra (su borde de arriba está debajo de la barra) 
+[   2.7 s] OK    1280 la capa de la consola es --capa-consola 100
+[   2.7 s] OK    1280 la superficie es lateral 
+[   2.8 s] captura capturas/n12.26-01-vacio-1280.png
+[   3.1 s] OK    1280 Escape cierra y el foco vuelve al botón que la abrió button[data-accion=abrir]
+[   3.7 s] OK    1280 pensando: data-estado 
+[   3.7 s] OK    1280 pensando: el campo se vació 
+[   3.7 s] OK    1280 pensando: Enviar con aria-disabled 
+[   3.7 s] captura capturas/n12.26-02-pensando-1280.png
+[   8.7 s] 1280 a los 5 s: «Sigue buscando…»
+[  12.0 s] OK    1280 error: lo escrito volvió al campo 
+[  12.0 s] OK    1280 error: el foco queda en el campo textarea#consola-campo
+[  12.0 s] OK    1280 error: sin destino 
+[  12.0 s] captura capturas/n12.26-05-error-1280.png
+[  13.1 s] OK    1280 redactando: data-estado 
+[  13.1 s] OK    1280 redactando: el borrador está oculto al lector 
+[  13.2 s] captura capturas/n12.26-03-redactando-1280.png
+[  15.4 s] 1280 redactado: Una progresiva es el kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo. · Redactado con IA: verificá
+[  15.9 s] OK    1280 respuesta: data-estado 
+[  15.9 s] OK    1280 respuesta: rótulo de origen 
+[  15.9 s] OK    1280 respuesta: el destino sale del catálogo 
+[  15.9 s] 1280 región viva: «RN9999 tiene 2 tramos.»
+[  15.9 s] 1280 almacenamiento de la pestaña: {"local":[],"sesion":[]}
+[  15.9 s] OK    1280 el almacenamiento no guarda texto de la conversación 
+[  15.9 s] captura capturas/n12.26-04-respuesta-1280.png
+[  16.5 s] OK    1280 sin permiso: data-estado 
+[  16.5 s] OK    1280 sin permiso: no arma el alta 
+[  16.6 s] captura capturas/n12.26-06-sin-permiso-1280.png
+[  17.0 s] OK    1280 aclaración: data-estado 
+[  17.1 s] captura capturas/n12.26-07-aclaracion-1280.png
+[  17.5 s] OK    1280 IA apagada: data-ia 
+[  17.5 s] 1280 motivo: «Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.»
+[  17.5 s] OK    1280 IA apagada: no hay Detener 
+[  17.5 s] captura capturas/n12.26-08-ia-apagada-1280.png
+[  18.2 s] OK    1280 consola apagada: no hay rastro 
+[  18.2 s] captura capturas/n12.26-09-consola-apagada-1280.png
+[  18.7 s] OK    1280 no disponible: data-estado 
+[  18.7 s] captura capturas/n12.26-10-no-disponible-1280.png
+[  19.1 s] OK    1280 con la consola abierta, el menú de sesión queda arriba {"punto":[1136,162],"enElMenu":true,"elemento":"user-menu__item"}
+[  19.2 s] captura capturas/n12.26-11-menu-de-sesion-1280.png
+[  19.4 s] FALLA PROVOCADA 1280 sin la regla de la barra, el menú de sesión queda debajo de la consola {"enElMenu":false,"elemento":"consola__vacio"}
+[  19.4 s] captura capturas/n12.26-11b-falla-menu-tapado-1280.png
+[  19.9 s] captura capturas/n12.26-12a-revisar-y-registrar-1280.png
+[  20.4 s] 1280 dirección: /tramos?alta=1&codigo=RN99990040&superficie=NoPavimentada&desde=20&hasta=32
+[  20.4 s] OK    1280 el alta se abrió con el código puesto 
+[  20.4 s] OK    1280 y con la superficie 
+[  20.4 s] 1280 consola abierta después de ir: sí
+[  20.4 s] captura capturas/n12.26-12b-alta-abierta-1280.png
+[  20.4 s] ===== 768 × 1024 =====
+[  20.8 s] OK    768 vacío: data-estado Vacio
+[  20.8 s] OK    768 vacío: al abrir, el foco va al compositor textarea#consola-campo
+[  20.8 s] 768 superficie: {"barraAbajo":68.1875,"consola":{"top":409.609375,"left":0,"width":768,"height":614.390625},"zIndex":"100"}
+[  20.8 s] OK    768 la consola no tapa la barra (su borde de arriba está debajo de la barra) 
+[  20.8 s] OK    768 la capa de la consola es --capa-consola 100
+[  20.8 s] OK    768 la superficie es hoja inferior 
+[  20.8 s] captura capturas/n12.26-01-vacio-768.png
+[  21.1 s] OK    768 Escape cierra y el foco vuelve al botón que la abrió button[data-accion=abrir]
+[  21.5 s] OK    768 pensando: data-estado 
+[  21.5 s] OK    768 pensando: el campo se vació 
+[  21.5 s] OK    768 pensando: Enviar con aria-disabled 
+[  21.6 s] captura capturas/n12.26-02-pensando-768.png
+[  26.5 s] 768 a los 5 s: «Sigue buscando…»
+[  29.8 s] OK    768 error: lo escrito volvió al campo 
+[  29.8 s] OK    768 error: el foco queda en el campo textarea#consola-campo
+[  29.8 s] OK    768 error: sin destino 
+[  29.8 s] captura capturas/n12.26-05-error-768.png
+[  30.9 s] OK    768 redactando: data-estado 
+[  30.9 s] OK    768 redactando: el borrador está oculto al lector 
+[  31.0 s] captura capturas/n12.26-03-redactando-768.png
+[  33.3 s] 768 redactado: Una progresiva es el kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo. · Redactado con IA: verificá
+[  33.6 s] OK    768 respuesta: data-estado 
+[  33.6 s] OK    768 respuesta: rótulo de origen 
+[  33.6 s] OK    768 respuesta: el destino sale del catálogo 
+[  33.6 s] 768 región viva: «RN9999 tiene 2 tramos.»
+[  33.6 s] 768 almacenamiento de la pestaña: {"local":[],"sesion":[]}
+[  33.6 s] OK    768 el almacenamiento no guarda texto de la conversación 
+[  33.7 s] captura capturas/n12.26-04-respuesta-768.png
+[  34.1 s] OK    768 sin permiso: data-estado 
+[  34.1 s] OK    768 sin permiso: no arma el alta 
+[  34.1 s] captura capturas/n12.26-06-sin-permiso-768.png
+[  34.5 s] OK    768 aclaración: data-estado 
+[  34.5 s] captura capturas/n12.26-07-aclaracion-768.png
+[  35.0 s] OK    768 IA apagada: data-ia 
+[  35.0 s] 768 motivo: «Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.»
+[  35.0 s] OK    768 IA apagada: no hay Detener 
+[  35.1 s] captura capturas/n12.26-08-ia-apagada-768.png
+[  35.7 s] OK    768 consola apagada: no hay rastro 
+[  35.8 s] captura capturas/n12.26-09-consola-apagada-768.png
+[  36.1 s] OK    768 no disponible: data-estado 
+[  36.1 s] captura capturas/n12.26-10-no-disponible-768.png
+[  36.6 s] OK    768 con la consola abierta, el menú de sesión queda arriba {"punto":[624,162],"enElMenu":true,"elemento":"user-menu__item"}
+[  36.7 s] captura capturas/n12.26-11-menu-de-sesion-768.png
+[  37.1 s] captura capturas/n12.26-12a-revisar-y-registrar-768.png
+[  37.6 s] 768 dirección: /tramos?alta=1&codigo=RN99990040&superficie=NoPavimentada&desde=20&hasta=32
+[  37.6 s] OK    768 el alta se abrió con el código puesto 
+[  37.6 s] OK    768 y con la superficie 
+[  37.6 s] 768 consola abierta después de ir: sí
+[  37.6 s] captura capturas/n12.26-12b-alta-abierta-768.png
+[  37.6 s] ===== 390 × 844 =====
+[  38.0 s] OK    390 vacío: data-estado Vacio
+[  38.0 s] OK    390 vacío: al abrir, el foco va al compositor textarea#consola-campo
+[  38.0 s] 390 superficie: {"barraAbajo":87.375,"consola":{"top":88,"left":0,"width":390,"height":756},"zIndex":"100"}
+[  38.0 s] OK    390 la consola no tapa la barra (su borde de arriba está debajo de la barra) 
+[  38.0 s] OK    390 la capa de la consola es --capa-consola 100
+[  38.0 s] OK    390 la superficie es pantalla completa 
+[  38.0 s] captura capturas/n12.26-01-vacio-390.png
+[  38.3 s] OK    390 Escape cierra y el foco vuelve al botón que la abrió button[data-accion=abrir]
+[  38.7 s] OK    390 pensando: data-estado 
+[  38.7 s] OK    390 pensando: el campo se vació 
+[  38.7 s] OK    390 pensando: Enviar con aria-disabled 
+[  38.7 s] captura capturas/n12.26-02-pensando-390.png
+[  43.7 s] 390 a los 5 s: «Sigue buscando…»
+[  47.0 s] OK    390 error: lo escrito volvió al campo 
+[  47.0 s] OK    390 error: el foco queda en el campo textarea#consola-campo
+[  47.0 s] OK    390 error: sin destino 
+[  47.0 s] captura capturas/n12.26-05-error-390.png
+[  48.0 s] OK    390 redactando: data-estado 
+[  48.0 s] OK    390 redactando: el borrador está oculto al lector 
+[  48.1 s] captura capturas/n12.26-03-redactando-390.png
+[  50.4 s] 390 redactado: Una progresiva es el kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo. · Redactado con IA: verificá
+[  50.7 s] OK    390 respuesta: data-estado 
+[  50.7 s] OK    390 respuesta: rótulo de origen 
+[  50.7 s] OK    390 respuesta: el destino sale del catálogo 
+[  50.7 s] 390 región viva: «RN9999 tiene 2 tramos.»
+[  50.7 s] 390 almacenamiento de la pestaña: {"local":[],"sesion":[]}
+[  50.7 s] OK    390 el almacenamiento no guarda texto de la conversación 
+[  50.7 s] captura capturas/n12.26-04-respuesta-390.png
+[  51.1 s] OK    390 sin permiso: data-estado 
+[  51.1 s] OK    390 sin permiso: no arma el alta 
+[  51.1 s] captura capturas/n12.26-06-sin-permiso-390.png
+[  51.5 s] OK    390 aclaración: data-estado 
+[  51.5 s] captura capturas/n12.26-07-aclaracion-390.png
+[  51.9 s] OK    390 IA apagada: data-ia 
+[  51.9 s] 390 motivo: «Redacción con IA apagada: no hay un modelo configurado. Las respuestas son fijas.»
+[  51.9 s] OK    390 IA apagada: no hay Detener 
+[  51.9 s] captura capturas/n12.26-08-ia-apagada-390.png
+[  52.5 s] OK    390 consola apagada: no hay rastro 
+[  52.5 s] captura capturas/n12.26-09-consola-apagada-390.png
+[  52.9 s] OK    390 no disponible: data-estado 
+[  53.0 s] captura capturas/n12.26-10-no-disponible-390.png
+[  53.3 s] OK    390 con la consola abierta, el menú de sesión queda arriba {"punto":[246,180],"enElMenu":true,"elemento":"user-menu__item"}
+[  53.4 s] captura capturas/n12.26-11-menu-de-sesion-390.png
+[  53.8 s] captura capturas/n12.26-12a-revisar-y-registrar-390.png
+[  54.3 s] 390 dirección: /tramos?alta=1&codigo=RN99990040&superficie=NoPavimentada&desde=20&hasta=32
+[  54.3 s] OK    390 el alta se abrió con el código puesto 
+[  54.3 s] OK    390 y con la superficie 
+[  54.3 s] 390 consola abierta después de ir: no
+[  54.3 s] OK    390 en pantalla completa, ir a un destino cierra la consola 
+[  54.3 s] captura capturas/n12.26-12b-alta-abierta-390.png
+[  54.4 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-09T18:55:48Z

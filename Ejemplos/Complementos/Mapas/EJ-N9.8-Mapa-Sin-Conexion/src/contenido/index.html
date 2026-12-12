@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>EJ-N9.8 · El mapa del tramo sin conexión</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    #mapa { height: 480px; width: 720px; border: 1px solid #999; }
+  </style>
+</head>
+<body>
+  <p id="fondo"></p>
+  <div id="mapa" role="region" aria-label="Mapa del tramo"></div>
+  <script type="module">
+    import { FONDO_PROPIO, montar, dibujarTramo } from "./mapa.js";
+
+    // El fondo «de la oficina»: el servidor de teselas de OpenStreetMap, que pide red y no permite el uso sin
+    // conexión. Está acá sólo para la falla provocada (?fondo=oficina): el mapa del contenido usa el propio.
+    const FONDO_OFICINA = {
+      url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      atribucion: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    };
+
+    const p = new URLSearchParams(location.search);
+    const fondo = p.get("fondo") === "oficina" ? FONDO_OFICINA : FONDO_PROPIO;
+    // ?lugar=fuera centra el mapa lejos del área empaquetada (un punto cualquiera, 1 grado al oeste y al norte).
+    const centro = p.get("lugar") === "fuera" ? [-33.6, -59.4] : [-34.61, -58.375];
+    const zoom = Number(p.get("zoom") ?? 14);
+    const conLimites = p.get("limites") !== "no";
+    document.getElementById("fondo").textContent = `Fondo: ${fondo.url} · zoom ${zoom}`;
+
+    const mapa = montar(document.getElementById("mapa"), { fondo, centro, zoom, conLimites });
+    dibujarTramo(mapa, await (await fetch("tramo.geojson")).json());
+    window.mapaListo = true;
+  </script>
+</body>
+</html>

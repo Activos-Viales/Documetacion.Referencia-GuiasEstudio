@@ -1,0 +1,37 @@
+inicio: 2026-12-10T09:27:46Z
+$ /g7/out/pub/dotnet/dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.14 [/g7/out/pub/dotnet/shared/Microsoft.NETCore.App]
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node scalar.mjs
+[   0.8 s] Chromium 151.0.7922.34
+[   0.8 s] --- 1. /scalar/v1: la página lee el documento y lista las operaciones
+[   2.6 s] GET /scalar/v1: 200
+[   4.3 s] título: Tramos — API | operaciones en la página: /api/tramos: true, /api/tramos/{id}: true
+[   4.3 s] OK    la página se sirve sin token y muestra las operaciones del documento
+[   4.3 s] OK    la página muestra el esquema Bearer
+[   4.3 s] campos visibles en la referencia: [{"tag":"input","type":"text","placeholder":"Token","aria":"","id":"scalar-refs-0-30"},{"tag":"input","type":"text","placeholder":"Ask AI Agent","aria":"","id":""},{"tag":"input","type":"text","placeholder":"Ask AI Agent","aria":"","id":""},{"tag":"input","type":"checkbox","placeholder":"","aria":"","id":""}]
+[   4.3 s] --- 2. La operación GET /api/tramos?ruta= desde el cliente de la página: sin token
+[   4.3 s] secciones de operaciones en la página: ["v1/tag/tramos/POST/api/tramos","v1/tag/tramos/POST/api/tramos.body.codigo","v1/tag/tramos/POST/api/tramos.body.progresivaDestinoKm","v1/tag/tramos/POST/api/tramos.body.progresivaOrigenKm","v1/tag/tramos/POST/api/tramos.body.superficie","v1/tag/tramos/POST/api/tramos.responses.201","v1/tag/tramos/POST/api/tramos.responses.400","v1/tag/tramos/POST/api/tramos.responses.401","v1/tag/tramos/POST/api/tramos.responses.422","v1/tag/tramos/GET/api/tramos","v1/tag/tramos/GET/api/tramos.query.ruta","v1/tag/tramos/GET/api/tramos.responses.200","v1/tag/tramos/GET/api/tramos.responses.400","v1/tag/tramos/GET/api/tramos.responses.401","v1/tag/tramos/GET/api/tramos/{id}"]
+[   6.3 s] cliente abierto en GET /api/tramos: true | dirección: ?
+[   6.3 s] método en la barra del cliente: GET
+[   6.3 s] fila «ruta» en los parámetros: 2
+[   6.7 s] ruta=RN9999: true
+[   6.7 s] campo del token en el cliente: 1 | valor: ""
+[   6.8 s] respuesta a GET /api/tramos?ruta=RN9999: 401
+[   9.2 s] envío sin token: true
+[   9.2 s] pedido mandado por la página: {"metodo":"GET","url":"/api/tramos?ruta=RN9999","authorization":"Bearer"} | respuesta: 401
+[   9.2 s] OK    sin token, GET /api/tramos?ruta=RN9999 desde la página: 401
+[   9.5 s] --- 3. Con token: se pega en el campo «Bearer Token» del cliente
+[  10.9 s] respuesta a GET /api/tramos?ruta=RN9999: 200
+[  12.5 s] envío con token: true
+[  12.5 s] pedido mandado por la página: {"metodo":"GET","url":"/api/tramos?ruta=RN9999","authorization":"Bearer eyJhbGciOiJI…"} | respuesta: 200
+[  12.5 s] OK    con token, la página manda Authorization: Bearer <el token pegado> y la API responde 200
+[  12.5 s] códigos de tramo que muestra la respuesta en la página: ["RN99990020","RN99990030"]
+[  12.5 s] orígenes externos que pidió la página: []
+[  12.7 s] fallas: 0
+[código de salida: 0]
+fin: 2026-12-10T09:28:00Z

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Un solo proyecto de consola: dos sesiones (dos DbContext, cada uno con su conexión) contra el mismo PostgreSQL.
+    EF Core, EF Core relacional (BeginTransactionAsync con IsolationLevel) y el proveedor de PostgreSQL.
+    Las versiones salen del Directory.Packages.props de la raíz.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Aislamiento</RootNamespace>
+    <AssemblyName>Aislamiento</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

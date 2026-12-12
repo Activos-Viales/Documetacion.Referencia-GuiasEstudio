@@ -1,0 +1,696 @@
+{
+ "lamina": "LG-07",
+ "version": "2.1",
+ "fecha": "2026-12-12",
+ "rotulo": "LG-07 2.1 · pizarra · 2026-12-12",
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 40,
+  "fondo": "#FFFFFF"
+ },
+ "columnas": {
+  "izq": [
+   40,
+   880
+  ],
+  "centro": [
+   925,
+   1465
+  ],
+  "der": [
+   1525,
+   2360
+  ]
+ },
+ "tipografia": {
+  "titulo": 42,
+  "arco": 30,
+  "paso": 31,
+  "pregunta": 24,
+  "tema": 23,
+  "cuerpo": 22,
+  "mono": 22,
+  "chico": 18,
+  "rotulo": 22,
+  "interlinea": 1.28
+ },
+ "paleta": {
+  "texto": "#111111",
+  "secundario": "#555555",
+  "caja": "#EEEEEE",
+  "borde": "#9A9A9A",
+  "nota": "#F6F6F6",
+  "linea": "#333333",
+  "separador": "#BBBBBB",
+  "api": "#D6D6D6",
+  "malo": "#7A1F1F",
+  "bueno": "#1F5A2A"
+ },
+ "concepto": [
+  "¿Cómo anota la cuadrilla un problema sin señal?",
+  "Contenedor nativo (MAUI) · se instala por tienda",
+  "Contenido (Blazor WebAssembly) · llega por el canal",
+  "HybridWebView",
+  "Puente: un solo método",
+  "Catálogo: requires / optional",
+  "Índice firmado · se verifica antes de leer",
+  "Bajar no es aplicar: se activa al abrir la app cerrada",
+  "Sin “Listo”, vuelve a la anterior",
+  "Base local (SQLite)",
+  "Outbox: espera la señal",
+  "Se envía una vez, con su autor",
+  "Compuerta: rojo visto antes del verde",
+  "API de la guía 1",
+  "Un toque crea el hallazgo (E5 · PdC-8)",
+  "Blazor Hybrid: no es esto",
+  "Tienda",
+  "Canal firmado"
+ ],
+ "arco": {
+  "titulo": "Guía 7 · Aplicaciones móviles con UICascaron",
+  "frase": "cómo se desciende desde un panel que no anda sin red hasta un toque que deja el hallazgo en la API de la guía 1: el contenedor que se instala por tienda, el contenido que llega por el canal firmado, el puente, la espera sin señal y la compuerta.",
+  "lineas": [
+   "¿Cómo anota la cuadrilla un problema sin señal?",
+   "Un segundo cliente de la aplicación Clean de la guía 1: la app de captura en campo, construida con el framework UICascaron. Los fundamentos de MAUI y de Blazor entran siempre mediante el framework.",
+   "Qué deja: una captura de un toque que guarda el hallazgo sin señal y lo envía una sola vez, con su autor, a la API de la guía 1; el criterio de qué viaja por tienda y qué por el canal; una publicación firmada vista en rojo y en verde."
+  ],
+  "antes": [
+   "→ guía 1 (U-N1.10, N3)",
+   "→ guía 2",
+   "→ Entorno, U-N6.1 a U-N6.6",
+   "→ Mapas, U-N9.5",
+   "ruta RL-6 (la propia) · RL-5 · RL-4 opcional"
+  ],
+  "siglas": [
+   "E5: el escenario del caso «Relevamiento sin señal: un toque crea el hallazgo» · PdC-8: la prueba de concepto «captura sin conexión».",
+   "RL: ruta de lectura. RL-6, la de la app de captura de la PPS (la práctica profesional supervisada); RL-5, la de quien consulta un tema suelto; RL-4, la que fija el plan de la PPS.",
+   "PR: el pedido de cambio que la compuerta deja fusionar · runner: la máquina que corre la CI (la integración continua) · Diagnóstico: una de las pantallas propias del contenedor (T-N13.2.3)."
+  ]
+ },
+ "vista": {
+  "titulo": "El teléfono en dos capas",
+  "canal": "Canal firmado",
+  "tienda": "Tienda",
+  "contenido": "Contenido (Blazor WebAssembly) · llega por el canal",
+  "webview": "HybridWebView",
+  "puente": "Puente: un solo método · Catálogo: requires / optional",
+  "contenedor": "Contenedor nativo (MAUI) · se instala por tienda",
+  "base": "Base local (SQLite)",
+  "outbox": "Outbox: espera la señal",
+  "envio": "Se envía una vez, con su autor",
+  "api": "API de la guía 1",
+  "api_sub": "WebAPI · Web API REST con OpenAPI"
+ },
+ "pasos": [
+  {
+   "id": "U-N13.1",
+   "n": 1,
+   "nombre": "Por qué otro cliente",
+   "pregunta": "¿Por qué no sirve el panel en el camino, y qué parte de una app cambia sin pasar por la tienda?",
+   "temas": [
+    {
+     "id": "T-N13.1.1",
+     "titulo": "El panel no anda sin red",
+     "linea": "El panel es Blazor Server: «There's no offline support. If the client connection fails, interactivity fails». No es un problema de la red del organismo."
+    },
+    {
+     "id": "T-N13.1.2",
+     "titulo": "Contenedor nativo y contenido",
+     "linea": "El contenedor no trae pantallas de negocio; el contenido sí, y lo baja el contenedor. No es un sitio web dentro de la app."
+    },
+    {
+     "id": "T-N13.1.3",
+     "titulo": "Lo que permiten las tiendas",
+     "linea": "Play excluye el código que corre en un intérprete, «such as JavaScript in a webview»; el .wasm, ninguna política lo nombra. No es una autorización: la página de Play, SIN VERIFICAR."
+    }
+   ],
+   "artefacto": {
+    "titulo": "por tienda / por el canal",
+    "lineas": [
+     "por tienda       por el canal",
+     "--------------   -------------",
+     "contenedor MAUI  contenido",
+     "permisos         pantallas de",
+     "código nativo    negocio",
+     "SDK"
+    ]
+   },
+   "rama": {
+    "texto": "Aquí la app se abre en dos:",
+    "disposicion": "columnas",
+    "opciones": [
+     {
+      "titulo": "Contenedor nativo (MAUI) · se instala por tienda",
+      "flecha": "Tienda",
+      "a": "paso 2"
+     },
+     {
+      "titulo": "Contenido (Blazor WebAssembly) · llega por el canal",
+      "flecha": "Canal firmado",
+      "a": "pasos 3 y 5"
+     }
+    ]
+   },
+   "ejemplo": {
+    "intro": "Historia de la cuadrilla:",
+    "texto": "“Como agente quiero registrar un bache sin señal.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "Un sitio remoto en vivo dentro de la app: no anda sin red.",
+    "bueno": "El contenido bajado al teléfono y servido desde ahí."
+   },
+   "notas": [],
+   "remisiones": [
+    "→ guía 1, U-N4.1",
+    "→ guía 1, U-N1.2",
+    "→ guía 3, U-N7.3 (con B)"
+   ]
+  },
+  {
+   "id": "U-N13.2",
+   "n": 2,
+   "nombre": "El contenedor nativo",
+   "pregunta": "¿Qué se instala por tienda, qué arranca primero y qué permisos pide?",
+   "temas": [
+    {
+     "id": "T-N13.2.1",
+     "titulo": "MauiProgram",
+     "linea": "UseMauiApp<App>() y los servicios del contenedor como AddSingleton. No es el Program.cs de ASP.NET Core, aunque aplica la idea de U-N1.10."
+    },
+    {
+     "id": "T-N13.2.2",
+     "titulo": "Permisos por tienda",
+     "linea": "La PoC declara ACCESS_NETWORK_STATE, INTERNET y USE_BIOMETRIC; cámara, micrófono y ubicación no. No los pide el contenido: «Permisos, código nativo y SDK sólo cambian por tienda»."
+    },
+    {
+     "id": "T-N13.2.3",
+     "titulo": "Pantallas propias",
+     "linea": "XAML sólo para arranque, diagnóstico, «WebView viejo» y estado terminal. No es MVVM de negocio: MVVM queda como contraste (T-N4.8.2)."
+    },
+    {
+     "id": "T-N13.2.4",
+     "titulo": "Ciclo de vida",
+     "linea": "La app se bloquea en frío y al volver de segundo plano después de 5 min. No es el ciclo de un componente Razor."
+    }
+   ],
+   "artefacto": {
+    "titulo": "MauiProgram.cs, leído y comentado",
+    "lineas": [
+     "builder.UseMauiApp<App>();",
+     "var s = builder.Services;",
+     "s.AddSingleton<IDb>(…SQLite…);",
+     "s.AddSingleton<",
+     "    ServidorDeContenido>();",
+     "",
+     "AndroidManifest.xml:",
+     "  ACCESS_NETWORK_STATE",
+     "  INTERNET",
+     "  USE_BIOMETRIC"
+    ]
+   },
+   "ejemplo": {
+    "intro": "En el caso:",
+    "texto": "“Para sacarle una foto al bache hace falta el permiso de cámara: se suma al contenedor y sale por tienda, no por el canal.”",
+    "ilustrativo": true
+   },
+   "notas": [
+    {
+     "titulo": "Tres «contenedores»",
+     "lineas": [
+      "Contenedor nativo: la app MAUI.",
+      "Contenedor de servicios: el que arma MauiProgram.",
+      "Contenedor Docker: el de los ejercicios."
+     ]
+    },
+    {
+     "titulo": "Arranque en frío",
+     "lineas": [
+      "La app se abre con su proceso cerrado."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, U-N1.10",
+    "→ guía 1, T-N4.8.2",
+    "→ Entorno, U-N6.2 y U-N6.3 (ejercicio en Docker)"
+   ],
+   "malo_bueno": {
+    "malo": "Un solo registro para todo: MauiProgram registra también los servicios del contenido.",
+    "bueno": "Dos registros: MauiProgram, los del contenedor (AddSingleton); el Program.cs del contenido, los del puente (AddScoped)."
+   }
+  },
+  {
+   "id": "U-N13.3",
+   "n": 3,
+   "nombre": "El contenido",
+   "pregunta": "¿Dónde corren las pantallas de negocio y cómo llegan a la vista sin un servidor web?",
+   "temas": [
+    {
+     "id": "T-N13.3.1",
+     "titulo": "Tres modelos de hospedaje",
+     "linea": "Blazor Server, WebAssembly e Hybrid. UICascaron usa WebAssembly, que corre «client-side … on a WebAssembly-based .NET runtime», dentro del WebView. No es Blazor Hybrid."
+    },
+    {
+     "id": "T-N13.3.2",
+     "titulo": "HybridWebView",
+     "linea": "Hospeda «arbitrary HTML/JS/CSS content in a web view» y lo comunica con C#. No es BlazorWebView."
+    },
+    {
+     "id": "T-N13.3.3",
+     "titulo": "Servir sin servidor",
+     "linea": "El WebView intercepta cada pedido (WebResourceRequested) y responde con los archivos de la versión activa. No es un servidor local; Android no admite esquemas propios."
+    },
+    {
+     "id": "T-N13.3.4",
+     "titulo": "Componentes y publicación",
+     "linea": "Lo de Blazor que usa el contenido, publicado aparte y sin AOT. No es el panel: no hay circuito."
+    },
+    {
+     "id": "T-N13.3.5",
+     "titulo": "El arranque del contenido: Program.cs, rutas e inyección",
+     "linea": "WebAssemblyHostBuilder.CreateDefault, los servicios del puente como AddScoped (una instancia por arranque del contenido), Router y @page. No es MauiProgram ni el host de ASP.NET Core."
+    }
+   ],
+   "artefacto": {
+    "titulo": "la versión activa servida al HybridWebView",
+    "lineas": [
+     "pedido del WebView",
+     "  ↓ WebResourceRequested",
+     "archivo de la versión activa",
+     "  ↓",
+     "Program.cs del contenido:",
+     "  Router · @page /",
+     "  @page del formulario"
+    ]
+   },
+   "ejemplo": {
+    "intro": "En el caso:",
+    "texto": "“El formulario del bache es una página @page del contenido: el teléfono la sirve desde la versión activa, aunque no haya señal.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "Blazor Hybrid (BlazorWebView): su código «no se puede bajar sin reinstalar».",
+    "bueno": "Blazor WebAssembly en un HybridWebView: la pantalla nueva llega por el canal."
+   },
+   "notas": [
+    {
+     "titulo": "Blazor Hybrid: no es esto",
+     "lineas": [
+      "En Hybrid, los componentes corren en la app nativa, no en WebAssembly. Se nombra como contraste, en una línea."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, U-N4.1",
+    "→ guía 1, U-N4.6 (interop)",
+    "→ guía 1, U-N1.10"
+   ]
+  },
+  {
+   "id": "U-N13.4",
+   "n": 4,
+   "nombre": "El puente de capacidades",
+   "pregunta": "¿Cómo le pide una pantalla al teléfono la ubicación o la cámara, y qué hace si no la tiene?",
+   "temas": [
+    {
+     "id": "T-N13.4.1",
+     "titulo": "Un solo método",
+     "linea": "«El único canal por el que el contenido del WebView le pide algo al cascarón»: Call(sobre), un pedido con nombre y datos. No es la API del navegador, prohibida para el contenido."
+    },
+    {
+     "id": "T-N13.4.2",
+     "titulo": "Catálogo, requires, optional",
+     "linea": "Una entrada por capacidad, con versión: la PoC tiene device.info, network.status y auth.session, y declara camera.capture como opcional sin tenerla: la pantalla esconde la función. No es un permiso de Android."
+    },
+    {
+     "id": "T-N13.4.3",
+     "titulo": "El contrato",
+     "linea": "Métodos, catálogo y transporte, con versión: un método nuevo es menor; quitar uno, mayor. Si el contenido no es compatible, no se activa y sigue la anterior. No son interfaces C# compartidas."
+    },
+    {
+     "id": "T-N13.4.4",
+     "titulo": "Cámara, audio y GPS",
+     "linea": "Lo que pide el caso. En la versión citada no están en el catálogo. A CONSTRUIR: pregunta U-1 a UICascaron."
+    }
+   ],
+   "artefacto": {
+    "titulo": "la declaración del contenido (e63fe48)",
+    "lineas": [
+     "{",
+     "  \"compatibleConPuente\":",
+     "    \">=1.1.0 <2.0.0\",",
+     "  \"capabilities\": {",
+     "    \"requires\": [],",
+     "    \"optional\": [",
+     "      { \"id\": \"device.info\",",
+     "        \"rango\": \">=1.0.0 <2.0.0\" },",
+     "      { \"id\": \"network.status\",",
+     "        \"rango\": \">=1.1.0 <2.0.0\" },",
+     "      { \"id\": \"auth.session\",",
+     "        \"rango\": \">=1.0.0 <2.0.0\" },",
+     "      { \"id\": \"camera.capture\",",
+     "        \"rango\": \">=1.0.0 <2.0.0\" }",
+     "    ]",
+     "  }",
+     "}"
+    ]
+   },
+   "ejemplo": {
+    "intro": "Criterio de la cuadrilla:",
+    "texto": "“Sin cámara, el botón no aparece.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "La pantalla usa la API del navegador para la cámara.",
+    "bueno": "La pide por el puente y la declara optional: sin cámara, el botón no aparece."
+   },
+   "notas": [
+    {
+     "titulo": "Predicado de compatibilidad",
+     "lineas": [
+      "La regla que decide si una versión del contenido puede correr en este contenedor: puente compatible, capacidades requires y motor mínimo."
+     ]
+    },
+    {
+     "titulo": "Plantilla de la guía: Capacidad del puente",
+     "lineas": [
+      "Pedido (área y verbo) · parámetros y respuesta · capacidad del catálogo y su versión · requires u optional · qué hace la pantalla si falta · permiso del contenedor y si viaja por tienda · versión del puente, menor o mayor · prueba del contrato · clase de acción."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 3, U-N7.3 (con B)"
+   ]
+  },
+  {
+   "id": "U-N13.5",
+   "n": 5,
+   "nombre": "Actualizar sin tienda",
+   "pregunta": "¿Cómo llega una pantalla nueva por la red, cómo sabe el teléfono quién la publicó y qué hace si viene rota?",
+   "temas": [
+    {
+     "id": "T-N13.5.1",
+     "titulo": "Bajar no es aplicar",
+     "linea": "Se baja en segundo plano y se activa en el próximo arranque en frío. No es actualizar mientras se captura."
+    },
+    {
+     "id": "T-N13.5.4",
+     "titulo": "Firmar y verificar: clave privada, clave pública y hash",
+     "linea": "Quien publica firma con su clave privada, que «no sale de quien publica»; el teléfono verifica con la pública (ECDSA P-256 y SHA-256, ES256) los bytes del índice, que fija el sha256 de cada paquete. No es TLS."
+    },
+    {
+     "id": "T-N13.5.2",
+     "titulo": "Nada sin firma",
+     "linea": "El índice se verifica antes de leerlo y vence a los 30 días; lo verificado espera en staging, un directorio aparte; la app trae una semilla, la primera versión firmada. No es HTTPS."
+    },
+    {
+     "id": "T-N13.5.3",
+     "titulo": "Hacia adelante y vuelta atrás",
+     "linea": "No hay «bajar de versión»; sin «Listo» en dos cargas, vuelve a la anterior. No es rollback remoto."
+    }
+   ],
+   "artefacto": {
+    "titulo": "la publicación firmada",
+    "lineas": [
+     "  versión y canal",
+     "  sha256 de cada paquete",
+     "  firma ES256",
+     "  vence a los 30 días"
+    ],
+    "lema": "Índice firmado · se verifica antes de leer"
+   },
+   "vuelta": "Sin “Listo”, vuelve a la anterior",
+   "ejemplo": {
+    "intro": "En el caso:",
+    "texto": "“La versión nueva del formulario de baches no confirma «Listo» en dos cargas: el teléfono vuelve solo a la anterior y la cuadrilla sigue anotando.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "Confiar en que llegó por HTTPS.",
+    "bueno": "Verificar la firma del índice con la clave pública antes de leerlo: la confianza «no depende del servidor ni de TLS»."
+   },
+   "notas": [
+    {
+     "titulo": "Semilla y staging",
+     "lineas": [
+      "Semilla: la primera versión firmada, que trae la app instalada.",
+      "Staging: el directorio aparte donde espera lo bajado y verificado. No es la versión activa: espera hasta activarse."
+     ]
+    },
+    {
+     "titulo": "Plantilla de la guía: Publicación de contenido",
+     "lineas": [
+      "Versión, mayor que la vigente · canal · commit de origen · puente compatible, con techo · requires y optional contra el catálogo · compilado sin AOT · índice firmado y su vencimiento · «Listo» probado en emulador · corrección hacia adelante o retirada."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ Entorno, U-N6.2 y U-N6.3 (ejercicios en contenedor)"
+   ],
+   "rama": {
+    "texto": "Al verificar el índice:",
+    "disposicion": "columnas",
+    "opciones": [
+     {
+      "titulo": "Firma mal: ROJO",
+      "texto": "El índice no se lee: nada pasa a staging.",
+      "a": "T-N13.5.2"
+     },
+     {
+      "titulo": "Firma bien: VERDE",
+      "texto": "Espera en staging. Bajar no es aplicar: se activa al abrir la app cerrada",
+      "a": "T-N13.5.1"
+     }
+    ]
+   },
+   "orden_centro": [
+    "rama",
+    "vuelta"
+   ]
+  },
+  {
+   "id": "U-N13.6",
+   "n": 6,
+   "nombre": "Sin red y con cuenta",
+   "pregunta": "¿Dónde espera un hallazgo sin señal, cuándo se envía, en nombre de quién y por qué no llega dos veces?",
+   "temas": [
+    {
+     "id": "T-N13.6.1",
+     "titulo": "Base local",
+     "linea": "Se trabaja contra SQLite con EF Core; el contenido le pide al contenedor que guarde. No es una caché de la API."
+    },
+    {
+     "id": "T-N13.6.2",
+     "titulo": "Outbox",
+     "linea": "Fila pendiente en la misma transacción que el dato; una pasada cada 30 s con espera exponencial. No es «sincronizar antes de actualizar»."
+    },
+    {
+     "id": "T-N13.6.3",
+     "titulo": "Idempotencia y carta muerta",
+     "linea": "Mandar dos veces no crea dos hallazgos: una clave por fila, con su dueño. Carta muerta: lo que reintentar no arregla; «no se borra», se muestra. No es reintentar sin control."
+    },
+    {
+     "id": "T-N13.6.4",
+     "titulo": "Clases de acción y red",
+     "linea": "«SoloLocal», «Encolable», «SoloEnLinea»; cuatro estados de red con aviso, porque la conectividad «no garantiza que el servidor responda». No es Connectivity solo."
+    },
+    {
+     "id": "T-N13.6.5",
+     "titulo": "Sesión",
+     "linea": "El contenido nunca ve tokens: sólo recibe auth.session; se desbloquea con la seguridad del teléfono. No es el ingreso del panel (U-N3.3)."
+    }
+   ],
+   "artefacto": {
+    "titulo": "la fila en el outbox",
+    "lineas": [
+     "Base local (SQLite)",
+     "  hallazgo (el dato)",
+     "  + Outbox: espera la señal",
+     "    clave: una por fila",
+     "    dueño: quien anotó",
+     "    estado: pendiente"
+    ],
+    "lema_pie": "Se envía una vez, con su autor"
+   },
+   "vuelta": "sin respuesta: otra pasada cada 30 s, con espera exponencial",
+   "ejemplo": {
+    "intro": "Criterios de la cuadrilla:",
+    "texto": "“Sin señal queda pendiente.” · “Al volver se envía una vez.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "Reintentar sin control: el bache llega dos veces.",
+    "bueno": "Una clave por fila: el servidor reconoce el envío doble."
+   },
+   "notas": [
+    {
+     "titulo": "Carta muerta",
+     "lineas": [
+      "No es basura: «no se borra»; se muestra al usuario y en Diagnóstico."
+     ]
+    },
+    {
+     "titulo": "¿En nombre de quién?",
+     "lineas": [
+      "Un hallazgo de hace tres días sale con la sesión de quien lo anotó."
+     ]
+    }
+   ],
+   "remisiones": [
+    "→ guía 1, U-N2.1 y U-N2.7",
+    "→ guía 1, T-N2.1.3",
+    "→ guía 1, U-N3.3",
+    "→ guía 3, U-N7.3 (con B)"
+   ],
+   "rama": {
+    "texto": "Cada acción tiene su clase:",
+    "disposicion": "lista",
+    "opciones": [
+     {
+      "titulo": "SoloLocal",
+      "texto": "Se ejecuta siempre."
+     },
+     {
+      "titulo": "Encolable",
+      "texto": "Se guarda en el outbox y sale cuando haya red y sesión válida."
+     },
+     {
+      "titulo": "SoloEnLinea",
+      "texto": "Sin servidor se bloquea: el botón queda deshabilitado, con un motivo.",
+      "a": "T-N13.6.4"
+     }
+    ]
+   },
+   "orden_centro": [
+    "rama",
+    "vuelta"
+   ]
+  },
+  {
+   "id": "U-N13.7",
+   "n": 7,
+   "nombre": "Probar la app y proteger lo que funciona",
+   "pregunta": "¿Cómo sé que un cambio no rompió lo que andaba antes de que llegue a un teléfono?",
+   "temas": [
+    {
+     "id": "T-N13.7.1",
+     "titulo": "La compuerta",
+     "linea": "«El conjunto de pruebas que un PR tiene que pasar para poder fusionarse»; ci-local.sh corre lo mismo que el runner. No es la regla por capa (T-N5.1.4)."
+    },
+    {
+     "id": "T-N13.7.2",
+     "titulo": "Rojo provocado",
+     "linea": "«Un cambio mínimo que debe hacer fallar una suite»: los parches de etapas/ de la PoC. No es una prueba que falla por azar. Acá va «Si encontrás una falla o tenés una duda»: issues, discusiones y wiki de UICascaron."
+    },
+    {
+     "id": "T-N13.7.3",
+     "titulo": "Contenido sin teléfono",
+     "linea": "Chromium sin ventana, con el puente simulado. No prueba permisos ni red."
+    }
+   ],
+   "artefacto": {
+    "titulo": "el rojo provocado y su salida",
+    "lineas": [
+     "$ ci-local.sh",
+     "  + parche de etapas/ → ROJO",
+     "  − parche            → VERDE"
+    ],
+    "lema": "Compuerta: rojo visto antes del verde"
+   },
+   "realimenta": {
+    "a": "U-N13.5",
+    "texto": "se realimenta: lo que salió roto no se baja de versión; se corrige hacia adelante, pasa otra vez la compuerta y sale por el canal firmado del paso 5 (T-N13.5.3)"
+   },
+   "ejemplo": {
+    "intro": "En el caso:",
+    "texto": "“Un parche rompe el guardado del hallazgo: la compuerta da rojo; se saca el parche y da verde.”",
+    "ilustrativo": true
+   },
+   "malo_bueno": {
+    "malo": "Una prueba que nunca se vio en rojo.",
+    "bueno": "El rojo visto antes del verde."
+   },
+   "notas": [],
+   "remisiones": [
+    "→ guía 2, U-N5.2",
+    "→ guía 2, T-N5.7.1 (fila del puente en el plan)",
+    "→ guía 2, T-N5.1.4",
+    "→ Entorno, U-N6.1 y U-N6.6 (CI)"
+   ]
+  },
+  {
+   "id": "U-N13.8",
+   "n": 8,
+   "nombre": "Integración",
+   "pregunta": "¿Cómo se arma la captura del caso de punta a punta, del toque a la base de la guía 1?",
+   "temas": [
+    {
+     "id": "T-N13.8.1",
+     "titulo": "Un toque",
+     "linea": "«Un toque crea el hallazgo ya clasificado, con su fecha, hora y ubicación»; un problema que ocupa un tramo, con «un botón que se prende al empezar y se apaga al terminar»; deshacer; la lista del día; GPS que falla. No es el ABM del panel."
+    },
+    {
+     "id": "T-N13.8.2",
+     "titulo": "La alerta",
+     "linea": "Crea el hallazgo «y avisa a planeamiento en cuanto se sube». No es aviso en tiempo real sin red."
+    },
+    {
+     "id": "T-N13.8.3",
+     "titulo": "La API como servidor",
+     "linea": "El receptor del outbox es un endpoint de la guía 1, con el autor tomado de la identidad y la clave de T-N13.6.3. PROPUESTA: UICascaron no lo compromete."
+    },
+    {
+     "id": "T-N13.8.4",
+     "titulo": "Evidencias pesadas",
+     "linea": "«Evidencia grande con subida reanudable», con tus y su página cliente en EJ-N4.18. A CONSTRUIR: pregunta U-2 a UICascaron."
+    }
+   ],
+   "artefacto": {
+    "titulo": "el hallazgo con su autor",
+    "lineas": [
+     "  clase      (el toque)",
+     "  fecha, hora",
+     "  ubicación",
+     "  autor      (identidad)"
+    ],
+    "lema": "Un toque crea el hallazgo (E5 · PdC-8)"
+   },
+   "api": true,
+   "ejemplo": {
+    "intro": "La idea del caso dice:",
+    "texto": "“Un toque crea el hallazgo ya clasificado, con su fecha, hora y ubicación.”",
+    "ilustrativo": false,
+    "segundo": {
+     "texto": "“Bache en el tramo, 10:40, a nombre del agente que lo anotó.”",
+     "ilustrativo": true
+    }
+   },
+   "malo_bueno": {
+    "malo": "Un formulario con mapa para cada bache.",
+    "bueno": "«Una sola pantalla, sin mapa ni formulario»: un toque."
+   },
+   "notas": [],
+   "remisiones": [
+    "→ guía 1, U-N3.1, U-N3.4 y U-N3.6",
+    "→ guía 1, U-N4.10 (bundle JS) y U-N4.9 (lista del día)",
+    "→ Mapas, U-N9.5",
+    "→ guía 3, U-N7.3 y U-N7.5 (con B)",
+    "→ guía 5, U-N8.2 a U-N8.4 (con C)"
+   ]
+  }
+ ],
+ "pie": {
+  "metodologia": "Según la metodología: con B, cada capítulo parte de una historia con criterios (→ guía 3, U-N7.3 y U-N7.5); con C, los mismos criterios van en la spec, el plan y las tareas (→ guía 5, U-N8.2 a U-N8.4). En los pasos 2 y 3, B y C son iguales: se lee el framework.",
+  "leyenda": "Caja gris monoespaciada: lo que deja el paso · “…” ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, no se explica acá · rama: donde el concepto se abre · flecha de vuelta: lo que se repite o se realimenta"
+ },
+ "excepciones_a_construir": [
+  {
+   "elemento": "T-N13.8.4",
+   "nombra": [
+    "EJ-N4.18"
+   ],
+   "motivo": "Lo que la marca deja a construir es la respuesta a la pregunta U-2 a UICascaron; EJ-N4.18, la página cliente que el tema nombra, ya está construido."
+  }
+ ]
+}

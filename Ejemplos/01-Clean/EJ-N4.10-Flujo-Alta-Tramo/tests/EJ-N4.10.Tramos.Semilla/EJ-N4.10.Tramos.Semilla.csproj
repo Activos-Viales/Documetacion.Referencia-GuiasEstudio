@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Una herramienta del ejemplo, no una capa: deja la base de la API como la necesitan las pruebas del panel. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Semilla</RootNamespace>
+    <AssemblyName>Tramos.Semilla</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EJ-N4.10.Tramos.Infrastructure\EJ-N4.10.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,88 @@
+@page "/bacheos"
+@inject ClienteDeBacheos Api
+
+<PageTitle>Bacheos · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Bacheos</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Bacheos <em>en la red</em></h1>
+        <p>Los baches detectados en cada tramo, y si ya se repararon.</p>
+    </div>
+    <div class="head__actions">
+        @* Ir a otra pantalla es un enlace, aunque se vea como botón. *@
+        <a class="btn btn--primario" href="bacheos/nuevo">Nuevo bacheo</a>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Todos los bacheos</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    @if (bacheos is not null)
+    {
+        <span class="section-label__count">@bacheos.Count @(bacheos.Count == 1 ? "bacheo" : "bacheos")</span>
+    }
+</div>
+
+@* La cuarta zona, el contenido: el acuse arriba y la lista debajo. *@
+<div class="contenido">
+    @* El acuse sale de la lista que devolvió el servidor, no de la pantalla del alta: si el bacheo no está, no hay acuse.
+       La región viva está siempre, vacía hasta el acuse. *@
+    <div role="status">
+        @if (guardado is not null)
+        {
+            <p class="msg-state msg-state--ok" data-acuse>
+                Bacheo guardado en el tramo @guardado.Tramo, progresiva @Formato.Km(guardado.ProgresivaKm).
+            </p>
+        }
+    </div>
+
+    @if (bacheos is null)
+    {
+        <p class="msg-state msg-state--error" role="alert">No se pudo leer la lista: el servidor no respondió. <a href="bacheos">Reintentar</a></p>
+    }
+    else if (bacheos.Count == 0)
+    {
+        <p class="msg-state">Todavía no hay bacheos cargados. Registre el primero con «Nuevo bacheo».</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="dtable">
+                <thead>
+                    <tr><th scope="col">Tramo</th><th scope="col">Progresiva</th><th scope="col">Área</th><th scope="col">Estado</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var bacheo in bacheos)
+                    {
+                        <tr>
+                            <td>@bacheo.Tramo</td>
+                            <td>@Formato.Km(bacheo.ProgresivaKm)</td>
+                            <td>@Formato.M2(bacheo.AreaM2)</td>
+                            <td>@bacheo.Estado</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>El Id del bacheo recién guardado, si se llegó aquí desde el alta. Se lee como texto y se convierte a mano.</summary>
+    [SupplyParameterFromQuery(Name = "nuevo")]
+    public string? Nuevo { get; set; }
+
+    private IReadOnlyList<BacheoResponse>? bacheos;
+    private BacheoResponse? guardado;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        bacheos = await Api.TodosAsync();
+        guardado = Guid.TryParse(Nuevo, out var id) ? bacheos?.FirstOrDefault(b => b.Id == id) : null;
+    }
+}

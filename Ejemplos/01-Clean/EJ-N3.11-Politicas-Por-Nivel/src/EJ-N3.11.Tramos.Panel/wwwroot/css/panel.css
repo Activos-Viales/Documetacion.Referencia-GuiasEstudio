@@ -1,0 +1,251 @@
+/* La hoja mínima del panel: los bloques del cascarón y del patrón de página.
+   Reglas: sólo var(--…) para el color (ningún literal); nombres BEM (bloque__elemento--modificador);
+   los estados con is-* (is-open, is-active). Una pantalla nueva no agrega CSS: compone estas clases. */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+[hidden] { display: none !important; }   /* una clase con display no le gana a hidden */
+html { -webkit-font-smoothing: antialiased; }
+body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+a { color: var(--primario-deep); }
+html[data-theme="dark"] a { color: var(--ink); }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- El cascarón: barra arriba, menú a la izquierda, la página a la derecha ---------- */
+.shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+    grid-column: 1 / -1;
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.topbar__inner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 24px;
+}
+.topbar__spacer { flex: 1; }
+.topbar__menu { display: none; }   /* el botón del cajón: sólo debajo de 992 px */
+
+.icon-btn, .user, .horizontal-nav__trigger, .sidebar__toggle, .user-menu__item {
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+}
+.icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+}
+.icon-btn:hover { background: var(--primario-tint-2); }
+
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand__crest {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    background: var(--primario); color: var(--surface); font-weight: 800;
+}
+.brand__name { display: block; font-weight: 800; }
+.brand__sub { display: block; font-size: .8rem; color: var(--ink-soft); }
+
+/* ---------- Menú horizontal ---------- */
+.horizontal-nav { display: flex; gap: 4px; }
+.horizontal-nav__item { position: relative; }
+.horizontal-nav__trigger {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 600;
+}
+.horizontal-nav__trigger:hover, .horizontal-nav__item.is-open .horizontal-nav__trigger { background: var(--primario-tint); }
+.horizontal-nav__dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 200;
+    min-width: 200px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow);
+}
+.horizontal-nav__link {
+    display: block; padding: 8px 12px; border-radius: 9px;
+    color: var(--ink); text-decoration: none;
+}
+.horizontal-nav__link:hover { background: var(--primario-tint-2); }
+
+/* ---------- Menú de usuario y tema ---------- */
+.user-menu { position: relative; }
+.user { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 999px; }
+.user:hover, .user-menu.is-open .user { background: var(--primario-tint-2); }
+.avatar {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--primario-tint); color: var(--primario-deep); font-weight: 700; font-size: .8rem;
+}
+html[data-theme="dark"] .avatar { color: var(--ink); }
+.user-menu__panel {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 200;
+    min-width: 240px; padding: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow);
+}
+.user-menu__header { display: flex; gap: 10px; align-items: center; padding: 8px; }
+.user-menu__name { font-weight: 700; }
+.user-menu__email { font-size: .85rem; color: var(--ink-soft); }
+.user-menu__divider { height: 1px; margin: 6px 0; background: var(--line); }
+.user-menu__item {
+    display: block; width: 100%; text-align: left;
+    padding: 8px 10px; border-radius: 9px;
+}
+.user-menu__item:hover { background: var(--primario-tint-2); }
+.user-menu__item:disabled { color: var(--ink-soft); cursor: not-allowed; }
+.user-menu__item--danger { color: var(--danger); }
+
+/* ---------- Menú lateral: anclado desde 992 px, cajón debajo ---------- */
+.sidebar {
+    grid-column: 1; grid-row: 2;
+    background: var(--surface); border-right: 1px solid var(--line);
+    padding: 16px 12px;
+}
+.sidebar__body { display: flex; flex-direction: column; gap: 2px; }
+.sidebar__group { margin-top: 8px; }
+.sidebar__toggle {
+    display: flex; width: 100%; justify-content: space-between; align-items: center;
+    padding: 8px 10px; border-radius: 9px;
+    font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--ink-soft);
+}
+.sidebar__caret { transition: transform .2s var(--ease); }
+.sidebar__toggle[aria-expanded="true"] .sidebar__caret { transform: rotate(90deg); }
+.sidebar__submenu { display: flex; flex-direction: column; gap: 2px; padding-left: 8px; }
+.sidebar__link {
+    display: block; padding: 8px 12px; border-radius: 9px;
+    color: var(--ink); text-decoration: none;
+}
+.sidebar__link:hover { background: var(--primario-tint-2); }
+.sidebar__link.is-active { background: var(--primario-tint); font-weight: 700; }
+.sidebar__backdrop { display: none; }
+
+/* ---------- La página: cuatro zonas dentro de <main class="wrap"> ---------- */
+.wrap {
+    grid-column: 2; grid-row: 2;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 28px 24px 80px;
+}
+.crumb { display: flex; gap: 8px; font-size: .9rem; color: var(--ink-soft); }
+.crumb__sep { color: var(--muted); }
+.crumb__here { color: var(--ink); font-weight: 600; }
+.head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    margin: 12px 0 28px;
+}
+.head h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.1; font-weight: 800; }
+.head h1 em { font-style: normal; color: var(--primario); }
+html[data-theme="dark"] .head h1 em { color: var(--ink-soft); }   /* el primario no llega al contraste sobre fondo oscuro */
+.head p { color: var(--ink-soft); margin-top: 6px; }
+.head__actions { display: flex; gap: 8px; }
+.section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.section-label h2 { font-size: 1.1rem; font-weight: 700; }
+.section-label__rule { flex: 1; height: 1px; background: var(--line); }
+.section-label__count { font-size: .85rem; color: var(--ink-soft); }
+
+/* ---------- Contenido ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card {
+    display: block; padding: 20px; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s var(--ease);
+}
+.card:hover { box-shadow: var(--shadow); }
+.card__title { font-weight: 700; }
+.card__desc { color: var(--ink-soft); font-size: .9rem; margin-top: 4px; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.dtable { width: 100%; border-collapse: collapse; }
+.dtable th, .dtable td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.dtable th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.dtable td { color: var(--ink); }
+.dtable tr:last-child td { border-bottom: 0; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.panel__body { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding: 20px; }
+.field { min-width: 0; }
+.field__label { font-size: .8rem; color: var(--ink-soft); }
+.field__value { font-weight: 600; }
+
+.msg-state {
+    padding: 24px; text-align: center; color: var(--ink-soft);
+    background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius-sm);
+}
+
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn--primario { background: var(--primario); color: var(--surface); }
+.btn--primario:hover { background: var(--primario-deep); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: .75rem; font-weight: 700;
+    background: var(--warning-tint); color: var(--ink);
+}
+
+/* ---------- Foco visible y movimiento reducido ---------- */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--primario-tint);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ---------- El error sin manejar que muestra Blazor ---------- */
+#blazor-error-ui {
+    display: none; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000;
+    padding: 10px 24px; background: var(--warning-tint); color: var(--ink);
+    box-shadow: var(--shadow);
+}
+#blazor-error-ui .reload { margin-left: 8px; }
+#blazor-error-ui .dismiss { cursor: pointer; position: absolute; right: 16px; top: 8px; }
+
+/* ---------- Debajo de 1024 px el menú horizontal se va; debajo de 992 px el lateral es un cajón ---------- */
+@media (max-width: 1024px) {
+    .horizontal-nav { display: none; }
+}
+@media (max-width: 991.98px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .wrap { grid-column: 1; }
+    .topbar__menu { display: inline-flex; }
+    .sidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 1041;
+        width: min(300px, 85vw); overflow-y: auto;
+        transform: translateX(-100%); visibility: hidden;
+        transition: transform .25s var(--ease), visibility .25s;
+    }
+    .sidebar.is-open { transform: none; visibility: visible; box-shadow: var(--shadow); }
+    .sidebar__backdrop {
+        display: block; position: fixed; inset: 0; z-index: 1040;
+        background: var(--ink); opacity: .35;
+    }
+}
+
+/* El formulario de ingreso: una columna angosta, con los campos uno debajo del otro. */
+.form-ingreso { display: grid; gap: 8px; max-width: 360px; }
+.form-ingreso__campo {
+    padding: 10px 12px; font: inherit; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.form-ingreso .btn { margin-top: 12px; justify-self: start; }

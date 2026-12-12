@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N2.15.Anexo.Mapeos/EJ-N2.15.Anexo.Mapeos.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N2.15.Anexo.Mapeos.Tests/EJ-N2.15.Anexo.Mapeos.Tests.csproj" />
+  </Folder>
+</Solution>

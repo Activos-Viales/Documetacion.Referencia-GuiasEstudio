@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Las pruebas del dominio de ID-1 en I3: las de EJ-N4.20 y las del bacheo de EJ-N4.11, por su ruta, sin copiarlas.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Domain.Tests</RootNamespace>
+    <AssemblyName>Tramos.Domain.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <A>$(EJ420)tests/EJ-N4.20.Tramos.Domain.Tests/</A>
+    <B>$(EJ411)tests/EJ-N4.11.Tramos.Domain.Tests/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Las del tramo, con su modificación (EJ-N4.20); las del bacheo, con sus precisiones (EJ-N4.11). -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)BacheoTests.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(B)BacheoTests.cs;$(B)BacheoPrecisionTests.cs" Link="EJ-N4.11/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ID-1.Tramos.Domain\ID-1.Tramos.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+@page "/tramos-directo"
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* Falla provocada: una página que llama a la librería sin pasar por MapaDeTramos. Se copia a Paginas/ para correrla. *@
+<div id="mapa-directo"></div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool primeraVez)
+    {
+        if (primeraVez)
+            await JS.InvokeVoidAsync("L.map", "mapa-directo"); // Leaflet, desde la página
+    }
+}

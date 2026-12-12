@@ -1,0 +1,28 @@
+@page "/tramos"
+
+<PageTitle>Tramos · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Tramos</span>
+</nav>
+
+@* La página lee la dirección y se la pasa al ABM tal como llegó. Cada parámetro es string?: la conversión, con sus
+   valores por omisión, es de EstadoDeLaLista. El ABM es interactivo (abre modales); la página no. *@
+<AbmDeTramos @rendermode="InteractiveServer" Page="@Page" Size="@Size" Q="@Q" Orden="@Orden"
+             Alta="@Alta" Codigo="@Codigo" Superficie="@Superficie" Desde="@Desde" Hasta="@Hasta" />
+
+@code {
+    [SupplyParameterFromQuery(Name = "page")] public string? Page { get; set; }
+    [SupplyParameterFromQuery(Name = "size")] public string? Size { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+    [SupplyParameterFromQuery(Name = "orden")] public string? Orden { get; set; }
+
+    // El alta abierta con los campos puestos (destino D-06 de la consola, EJ-N12.26). Nada se guarda hasta que la
+    // persona confirma en el asistente del alta.
+    [SupplyParameterFromQuery(Name = "alta")] public string? Alta { get; set; }
+    [SupplyParameterFromQuery(Name = "codigo")] public string? Codigo { get; set; }
+    [SupplyParameterFromQuery(Name = "superficie")] public string? Superficie { get; set; }
+    [SupplyParameterFromQuery(Name = "desde")] public string? Desde { get; set; }
+    [SupplyParameterFromQuery(Name = "hasta")] public string? Hasta { get; set; }
+}

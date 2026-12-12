@@ -1,0 +1,7 @@
+# El contexto es la raíz del repositorio: entra sólo lo que la imagen compila.
+*
+!global.json
+!Directory.Packages.props
+!Integracion/ID-3-Tramo-En-El-Mapa/api/Tramos.Id3.Api.csproj
+!Integracion/ID-3-Tramo-En-El-Mapa/api/*.cs
+!Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/src/EJ-N9.6.Capa/CapaGeoJson.cs

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Lo que ID-3 suma a la persistencia de ID-1, sin tocarla:
+    - la baja lógica del tramo (U-N2.5, EJ-N2.11): la baja de la API deja de borrar la fila y la marca "DadoDeBaja";
+    - la lectura de la capa publicada (U-N9.3, EJ-N9.5) con la cuenta de consulta, escrita como GeoJSON por
+      CapaGeoJson.cs de EJ-N9.6, que se compila por su ruta.
+    Referencia la Infrastructure de ID-1 por su ruta: el contexto, el autor y la trazabilidad son los de ID-1.
+  -->
+  <ItemGroup>
+    <Compile Include="$(EJ96)src/EJ-N9.6.Capa/CapaGeoJson.cs" Link="EJ-N9.6/CapaGeoJson.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ID1)src/ID-1.Tramos.Infrastructure/ID-1.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" />
+    <PackageReference Include="NetTopologySuite" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure.Id3</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure.Id3</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

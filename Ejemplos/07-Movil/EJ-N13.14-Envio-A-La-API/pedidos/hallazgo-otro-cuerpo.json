@@ -1,0 +1,9 @@
+{
+  "accion": "hallazgos.alta",
+  "coleccion": "hallazgos",
+  "idDelDocumento": "h-0001",
+  "claveIdempotencia": "3f6c2a9e-0b1d-4c7a-9e2f-5d8b1a4c7e01",
+  "versionContenido": "1.0.0",
+  "versionesDeReferencia": { "plan": 3 },
+  "datos": { "clasificacion": "banquina", "tramo": "RN99990020", "progresivaKm": 3.25 }
+}

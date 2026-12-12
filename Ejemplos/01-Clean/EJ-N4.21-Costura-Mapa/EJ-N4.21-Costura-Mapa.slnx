@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/mapa-tramo/">
+    <File Path="mapa-tramo/package.json" />
+    <File Path="mapa-tramo/src/contrato.ts" />
+    <File Path="mapa-tramo/src/main.ts" />
+    <File Path="mapa-tramo/src/mapa.ts" />
+    <File Path="mapa-tramo/fixture/viaje.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N4.21.Tramos.Mapa/EJ-N4.21.Tramos.Mapa.csproj" />
+    <Project Path="src/EJ-N4.21.Tramos.Panel/EJ-N4.21.Tramos.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N4.21.Tramos.Mapa.Tests/EJ-N4.21.Tramos.Mapa.Tests.csproj" />
+  </Folder>
+</Solution>

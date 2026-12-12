@@ -1,0 +1,18 @@
+@page "/tramos"
+
+@* La página no sabe qué librería dibuja: usa MapaDeTramos y nada más. *@
+<h1>Tramos relevados</h1>
+<MapaDeTramos Capa="capa" />
+
+@code {
+    // ILUSTRATIVO: en el panel, la capa la trae el endpoint de sólo lectura (guía 1, U-N3.1).
+    private readonly CapaParaElMapa capa = new(
+    [
+        new(Guid.Parse("3f1c2a10-0000-4000-8000-000000000020"), "RN99990020",
+            [new(-34.6, -58.4), new(-34.62, -58.35)]),
+        new(Guid.Parse("3f1c2a10-0000-4000-8000-000000000030"), "RN99990030",
+            [new(-34.62, -58.35), new(-34.635, -58.32), new(-34.65, -58.3)]),
+        new(Guid.Parse("3f1c2a10-0000-4000-8000-000000000050"), null,
+            [new(-34.65, -58.3), new(-34.67, -58.27)]),
+    ]);
+}

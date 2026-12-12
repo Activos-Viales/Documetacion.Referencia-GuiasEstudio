@@ -1,0 +1,37 @@
+@page "/ingresar"
+@inject SesionDelPanel Sesion
+
+<PageTitle>Ingresar</PageTitle>
+
+<h1>Ingresar</h1>
+
+<p>Pegá tu token. El panel lo manda a la API en cada pedido; la API decide qué podés hacer.</p>
+
+<form @onsubmit="Guardar">
+    <label for="token">Token</label>
+    <textarea id="token" rows="5" cols="80" @bind="token"></textarea>
+    <div>
+        <button type="submit">Ingresar</button>
+        @if (Sesion.Ingreso)
+        {
+            <button type="button" @onclick="Salir">Salir</button>
+        }
+    </div>
+</form>
+
+@if (Sesion.Ingreso)
+{
+    <p role="status">Ingresaste. Ya podés <a href="tramos/nuevo">dar de alta un tramo</a>.</p>
+}
+
+@code {
+    private string? token;
+
+    private void Guardar() => Sesion.Ingresar(token);
+
+    private void Salir()
+    {
+        Sesion.Salir();
+        token = null;
+    }
+}

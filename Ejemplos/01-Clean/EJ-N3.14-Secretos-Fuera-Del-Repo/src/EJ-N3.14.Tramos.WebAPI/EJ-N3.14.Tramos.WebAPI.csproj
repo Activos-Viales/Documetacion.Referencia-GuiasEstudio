@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N3.14.Tramos.Application\EJ-N3.14.Tramos.Application.csproj" />
+    <ProjectReference Include="..\EJ-N3.14.Tramos.Infrastructure\EJ-N3.14.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\EJ-N3.14.Tramos.Contracts\EJ-N3.14.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+  <!--
+    Design lo pide la herramienta dotnet ef en el proyecto de inicio: arranca este programa para leer el contexto ya
+    configurado, con su proveedor. PrivateAssets: no viaja a quien referencie este proyecto.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    El documento OpenAPI, generado desde el código, declara cómo se identifica quien llama: la cookie de sesión.
+    La versión, en el Directory.Packages.props de la raíz.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>67b3051b-a8ed-4c55-952e-2cc0f03bbc24</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- El anfitrión HTML: el mapa sin .NET. Carga la SALIDA del proyecto (../dist/), nunca una copia,
+     y le pasa a main.js un doble de la referencia .NET que muestra lo que recibiría la página.
+     Se sirve desde mapa-tramo/ (npm run anfitrion) y se abre en http://localhost:8080/anfitrion-html/ -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Anfitrión HTML · mapa del tramo</title>
+  <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../dist/leaflet.css">
+  <style>#mapa { height: 20rem; }</style>
+</head>
+<body class="container py-3">
+  <h1 class="h4">Anfitrión HTML · mapa del tramo</h1>
+  <p>Tocá la línea: el doble de la referencia .NET anota abajo lo que la página recibiría.</p>
+  <div id="mapa" class="border"></div>
+  <pre id="recibido" class="mt-3" aria-live="polite"></pre>
+  <script type="module" src="./anfitrion.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+@page "/bacheos/nuevo"
+
+<PageTitle>Nuevo bacheo · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="bacheos">Bacheos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Nuevo</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Nuevo <em>bacheo</em></h1>
+        <p>Un daño del pavimento sobre un tramo que ya existe. Nace detectado.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Datos del bacheo</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+@* La página es estática, como las demás; sólo el formulario es interactivo (necesita el circuito para validar y enviar). *@
+<FormularioDeBacheo @rendermode="InteractiveServer" />

@@ -1,0 +1,1 @@
+Estos son los bacheos del inventario: en el tramo RN99990020, km 3,25 (1,80 m², detectado), km 7,4 (0,95 m², detectado) y km 9,1 (2,30 m², reparado); en el tramo RN99990030, km 15 (1,10 m², detectado).

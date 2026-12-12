@@ -1,0 +1,86 @@
+# PdC-5 · Lo que esta prueba de concepto le suma al sistema de ID-3, sin tocarlo. No se usa sola: va como tercer
+# archivo, después de los dos de ID-3, y pruebas/probar.sh arma la orden entera:
+#   docker compose -p guias-pdc5 --env-file <archivo> -f ../../ID-3-Tramo-En-El-Mapa/sistema/compose.yaml \
+#     -f ../../ID-3-Tramo-En-El-Mapa/sistema/pruebas/cuentas-de-prueba.yaml -f compose.pdc5.yaml …
+# Con varios -f, Compose resuelve las rutas relativas de todos los archivos desde la carpeta del primero, la de ID-3
+# (Integracion/ID-3-Tramo-En-El-Mapa/sistema/). Por eso las rutas de este archivo parten de ahí.
+# Todo va con un perfil: «up» sin perfiles levanta sólo el sistema de ID-3.
+
+x-pdc5: &pdc5
+  user: "${ID3_USUARIO:-1000:1000}"     # tu usuario: lo que escriben (capturas) queda a tu nombre
+
+services:
+  # --- La falla provocada (perfil «falla»): el mismo panel, apuntado a una capa cargada a mano. ---
+
+  capa-a-mano:
+    # Un intermediario entre el panel y la API: todo pasa tal cual (el ingreso, la sesión, los tramos), salvo la capa
+    # (GET /api/capa), que contesta siempre con un GeoJSON fijo, escrito a mano. Es Node sin paquetes.
+    profiles: [falla]
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    <<: *pdc5
+    environment:
+      HOME: /tmp
+      API: http://api:8080/
+      CAPA: /pdc5/capa-a-mano.geojson
+    volumes:
+      - ../../Pruebas-De-Concepto/PdC-5-Tramo-En-El-Mapa/pruebas/capa-a-mano.cjs:/pdc5/capa-a-mano.cjs:ro
+      - ../../Pruebas-De-Concepto/PdC-5-Tramo-En-El-Mapa/pruebas/capa-a-mano.geojson:/pdc5/capa-a-mano.geojson:ro
+    command: ["node", "/pdc5/capa-a-mano.cjs"]
+    depends_on: [api]
+
+  panel-a-mano:
+    # El panel de ID-3, el mismo código y la misma imagen de partida; sólo cambia a quién le pide los datos.
+    profiles: [falla]
+    build:
+      context: ../../..
+      dockerfile: Integracion/ID-3-Tramo-En-El-Mapa/sistema/imagenes/panel/Dockerfile
+    environment:
+      Api__BaseUrl: http://capa-a-mano:8080/
+      Sesion__DirectorioDeClaves: /claves
+    volumes:
+      - claves:/claves
+    depends_on: [capa-a-mano]
+    # Sin «ports»: sólo lo visita el navegador, por la red del proyecto.
+
+  # --- El navegador de la prueba (perfil «pdc5»). ---
+
+  navegador-pdc5:
+    # Chromium con Playwright: ingresa con la cuenta de consulta en cada panel, abre /mapa y dice qué tramos dibujó
+    # Leaflet, tocando cada línea. playwright-core se baja con el servicio «navegador-modulos» de ID-3.
+    profiles: [pdc5]
+    image: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e
+    <<: *pdc5
+    environment:
+      HOME: /tmp
+      NODE_PATH: /pw/node_modules
+      PANELES: "sistema=http://panel:8080/ capa-a-mano=http://panel-a-mano:8080/"
+      USUARIO: consulta
+      CLAVE: ${CUENTAS_DE_PRUEBA_CLAVE:?falta CUENTAS_DE_PRUEBA_CLAVE en el archivo de variables}
+    volumes:
+      - ${ID3_MODULOS_NAVEGADOR:-../../../../modulos-navegador}:/pw:ro
+      - ../../Pruebas-De-Concepto/PdC-5-Tramo-En-El-Mapa/pruebas/navegador.cjs:/pdc5/navegador.cjs:ro
+      - ../../Pruebas-De-Concepto/PdC-5-Tramo-En-El-Mapa/capturas:/pdc5/capturas
+    entrypoint: ["node", "/pdc5/navegador.cjs"]
+
+  # --- Las pruebas de base de EJ-N5.13, contra esta misma base (perfil «bloques»). ---
+
+  pruebas-bloques:
+    profiles: [bloques]
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403@sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e
+    <<: *pdc5
+    working_dir: /repo/Ejemplos/02-Pruebas/EJ-N5.13-Casos-Bloques
+    volumes:
+      - ../../..:/repo:ro                  # el repositorio entero, de sólo lectura; bin/ y obj/ van a /tmp
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # Las variables propias de EJ-N5.13, una por cuenta, contra la base del sistema («db» de este proyecto).
+      ConnectionStrings__TramosPruebas: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE}
+      ConnectionStrings__TramosPruebasTecnico: Host=db;Port=5432;Database=tramos;Username=tramos_tecnico;Password=${TRAMOS_TECNICO_CLAVE:?falta TRAMOS_TECNICO_CLAVE}
+      ConnectionStrings__TramosPruebasConsulta: Host=db;Port=5432;Database=tramos;Username=tramos_consulta;Password=${TRAMOS_CONSULTA_CLAVE:?falta TRAMOS_CONSULTA_CLAVE}
+    command: ["dotnet", "test", "EJ-N5.13-Casos-Bloques.slnx", "--artifacts-path", "/tmp/artefactos",
+              "--filter", "TestCategory=Base", "--logger", "console;verbosity=normal"]
+    depends_on:
+      db:
+        condition: service_healthy

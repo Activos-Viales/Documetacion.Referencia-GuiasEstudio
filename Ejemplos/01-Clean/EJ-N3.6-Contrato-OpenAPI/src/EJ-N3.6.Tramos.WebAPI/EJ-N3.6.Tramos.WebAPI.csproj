@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N3.6.Tramos.Application\EJ-N3.6.Tramos.Application.csproj" />
+    <ProjectReference Include="..\EJ-N3.6.Tramos.Infrastructure\EJ-N3.6.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\EJ-N3.6.Tramos.Contracts\EJ-N3.6.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+  <!--
+    Design lo pide la herramienta dotnet ef en el proyecto de inicio: arranca este programa para leer el contexto ya
+    configurado, con su proveedor. PrivateAssets: no viaja a quien referencie este proyecto.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    El contrato: OpenApi genera el documento desde el código (AddOpenApi, MapOpenApi), Scalar lo muestra como página
+    navegable y JwtBearer pide el token que el documento declara. Las versiones, en el Directory.Packages.props de la raíz.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

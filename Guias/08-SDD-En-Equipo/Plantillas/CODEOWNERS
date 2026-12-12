@@ -1,0 +1,33 @@
+# CODEOWNERS · a quién se le pide la revisión de cada parte del repositorio
+#
+# Dónde va: .github/CODEOWNERS, en la rama por defecto del repositorio.
+# Qué hace: cuando un PR cambia archivos que coinciden con un patrón, GitHub les pide la revisión
+# a los dueños de esa línea. Que su aprobación sea obligatoria lo decide una regla de la rama
+# (ruleset-rama-principal.json).
+#
+# Cuatro avisos (GitHub Docs, consultada el 2026-12-09):
+#   1. En un repositorio privado hace falta un plan pago de GitHub (Pro, Team o Enterprise).
+#      Con un plan gratuito, sólo en repositorios públicos.
+#   2. Cada dueño tiene que tener permiso de escritura en el repositorio.
+#   3. Manda el último patrón que coincide: lo general va arriba y lo particular, abajo.
+#   4. Una línea con un error de sintaxis se saltea.
+#
+# Los nombres de abajo son marcadores, no usuarios: reemplazá cada uno, con sus signos < y >,
+# por el usuario de GitHub de la persona (@usuario) o, en una organización, por un equipo
+# (@organización/equipo).
+#
+# Convención de esta guía: una línea por carpeta de spec, con su dueño y, por lo menos, otra
+# persona. El dueño de la spec es el autor del PR de su spec y GitHub no le deja aprobarlo: si
+# figurara solo en su línea, nadie podría dar esa aprobación. Alcanza con la de uno de los que
+# figuran.
+
+# Todo lo que no tenga una línea más abajo: cualquiera del equipo.
+*                           @<usuario-de-ana> @<usuario-de-bruno> @<usuario-de-carla>
+
+# Una línea por spec: su dueño y quien la revisa.
+/specs/001-alta-tramo/      @<usuario-de-ana> @<usuario-de-bruno>
+/specs/002-alta-bacheo/     @<usuario-de-bruno> @<usuario-de-ana>
+
+# Las reglas del repositorio, este archivo incluido: quien administra el repositorio y otra persona,
+# que no sea la misma.
+/.github/                   @<usuario-de-quien-administra> @<usuario-de-otra-persona>

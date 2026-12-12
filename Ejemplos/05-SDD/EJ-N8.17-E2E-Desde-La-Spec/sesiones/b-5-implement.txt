@@ -1,0 +1,123 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-opus-5-5; Claude Code 2.1.310; vueltas del agente 47; duración 462 s; permiso acceptEdits
+[herramienta Bash] ls -a; cat .specify/extensions.yml 2>/dev/null; .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks
+  [resultado] . ⏎ .. ⏎ .claude ⏎ compose.yaml ⏎ .config ⏎ Directory.Packages.props ⏎ .dockerignore ⏎ EJ-N1.11-Esqueleto.slnx ⏎ .git ⏎ .gitignore ⏎ global.json ⏎ .specify ⏎ specs ⏎ src ⏎ tests ⏎ {"FEATURE_DIR":"specs/002-pruebas-e2e-nuevo-tramo","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickst…
+[herramienta Bash] cd specs/002-pruebas-e2e-nuevo-tramo && ls -R; for f in checklists/*; do echo "== $f"; grep -c -- '- \[ \]' $f; grep -ci -- '- \[x\]' $f; done; cat tasks.md plan.md
+  [resultado ERROR] A variable in this command can't be checked before it runs
+[herramienta Bash] cd specs/002-pruebas-e2e-nuevo-tramo && ls -R && grep -c -- '- \[ \]' checklists/*; grep -ci -- '- \[x\]' checklists/*
+  [resultado] .: ⏎ checklists ⏎ contracts ⏎ data-model.md ⏎ plan.md ⏎ quickstart.md ⏎ research.md ⏎ spec.md ⏎ tasks.md ⏎  ⏎ ./checklists: ⏎ requirements.md ⏎  ⏎ ./contracts: ⏎ entorno.md ⏎ pantallas.md ⏎ 0 ⏎ 16
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/tasks.md
+  [resultado] 1	--- ⏎ 2	 ⏎ 3	description: "Lista de tareas de la funcionalidad 002-pruebas-e2e-nuevo-tramo" ⏎ 4	--- ⏎ 5	 ⏎ 6	# Tasks: Pruebas de punta a punta de la pantalla «Nuevo tramo» ⏎ 7	 ⏎ 8	**Input**: Documentos de diseño en `specs/002-pruebas-e2e-nuevo-tramo/` ⏎ 9	 ⏎ 10	**Prerequisites**: [plan.md](plan.m…
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/plan.md
+  [resultado] 1	# Implementation Plan: Pruebas de punta a punta de la pantalla «Nuevo tramo» ⏎ 2	 ⏎ 3	**Branch**: `002-pruebas-e2e-nuevo-tramo` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	**Input**: Feature specification from `specs/002-pruebas-e2e-nuevo-tramo/spec.md` ⏎ 6	 ⏎ 7	**Note**: plan g…
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/research.md
+  [resultado] 1	# Research: Pruebas de punta a punta de la pantalla «Nuevo tramo» ⏎ 2	 ⏎ 3	**Feature**: `002-pruebas-e2e-nuevo-tramo` | **Plan**: [plan.md](plan.md) | **Spec**: [spec.md](spec.md) ⏎ 4	 ⏎ 5	Decisiones de diseño de la batería (E-01 a E-16). Las fija el pedido del plan, la spec, la ⏎ 6	constitución o…
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/data-model.md
+  [resultado] 1	# Data Model: Pruebas de punta a punta de la pantalla «Nuevo tramo» ⏎ 2	 ⏎ 3	**Feature**: `002-pruebas-e2e-nuevo-tramo` | **Plan**: [plan.md](plan.md) | **Research**: [research.md](research.md) ⏎ 4	 ⏎ 5	Esta funcionalidad no agrega datos al sistema: no hay tablas, migraciones ni DTO nuevos. Lo que…
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/contracts/pantallas.md
+  [resultado] 1	# Contrato: lo que la batería espera de las pantallas del panel ⏎ 2	 ⏎ 3	**Feature**: `002-pruebas-e2e-nuevo-tramo` | Decisiones: [research.md](../research.md) E-07, E-08, E-09 ⏎ 4	 ⏎ 5	Es la superficie de la pantalla de la que dependen las pruebas. Se tomó del panel que entregó la ⏎ 6	001 (`src/E…
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/contracts/entorno.md
+  [resultado] 1	# Contrato: lo que la batería necesita del entorno ⏎ 2	 ⏎ 3	**Feature**: `002-pruebas-e2e-nuevo-tramo` | Decisiones: [research.md](../research.md) E-02, E-04, E-05, E-11, E-13 ⏎ 4	 ⏎ 5	## Variables de entorno ⏎ 6	 ⏎ 7	| Variable | Formato | Ejemplo | Sin la variable | ⏎ 8	|----------|---------|---…
+[herramienta Bash] cd . && cat EJ-N1.11-Esqueleto.slnx Directory.Packages.props global.json .gitignore; ls tests tests/*; cat tests/EJ-N1.11.Tramos.Domain.Tests/*.csproj; ls src/EJ-N1.11.Tramos.Panel/Components -R | head -50
+  [resultado] <Solution> ⏎   <Folder Name="/src/"> ⏎     <Project Path="src/EJ-N1.11.Tramos.Application/EJ-N1.11.Tramos.Application.csproj" /> ⏎     <Project Path="src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj" /> ⏎     <Project Path="src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj" /> ⏎…
+[agente] Let me read the panel pages to match the locators exactly.
+[herramienta Bash] cd src/EJ-N1.11.Tramos.Panel/Components && cat Layout/MainLayout.razor Pages/Ingresar.razor Pages/NuevoTramo.razor Pages/TramosDeRuta.razor Motivos.razor
+  [resultado] ﻿@inherits LayoutComponentBase ⏎  ⏎ <nav> ⏎     <NavLink href="" Match="NavLinkMatch.All">Inicio</NavLink> | ⏎     <NavLink href="ingresar">Ingresar</NavLink> | ⏎     <NavLink href="tramos/nuevo">Nuevo tramo</NavLink> | ⏎     <NavLink href="rutas">Tramos de una ruta</NavLink> ⏎ </nav> ⏎  ⏎ <main> ⏎ …
+[herramienta Read] specs/002-pruebas-e2e-nuevo-tramo/quickstart.md
+  [resultado] 1	# Quickstart: correr la batería de punta a punta de «Nuevo tramo» ⏎ 2	 ⏎ 3	**Feature**: `002-pruebas-e2e-nuevo-tramo` | Entorno: [contracts/entorno.md](contracts/entorno.md) | ⏎ 4	Pantallas: [contracts/pantallas.md](contracts/pantallas.md) | Piezas: [data-model.md](data-model.md) ⏎ 5	 ⏎ 6	Guía par…
+[agente] Ahora el proyecto (T001, T002).
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/EJ-N1.11.Tramos.E2E.csproj
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/EJ-N1.11.Tramos.E2E.csproj (file state is current in your context — no need to Read it back)
+[herramienta Edit] EJ-N1.11-Esqueleto.slnx
+  [resultado] The file EJ-N1.11-Esqueleto.slnx has been updated successfully.
+[herramienta Bash] cd . && dotnet restore EJ-N1.11-Esqueleto.slnx 2>&1 | tail -20 && dotnet build EJ-N1.11-Esqueleto.slnx 2>&1 | tail -15
+  [resultado] An issue was encountered verifying workloads. For more information, run "dotnet workload update". ⏎   Determining projects to restore... ⏎   Restored /w/test…
+[agente] Compila sin advertencias. Confirmo qué versiones resolvió:
+[herramienta Bash] grep -oE '"(NUnit|Microsoft.Playwright|Microsoft.Playwright.NUnit)/[0-9.]+"' tests/EJ-N1.11.Tramos.E2E/obj/project.assets.json | sort -u; grep -A3 '"Microsoft.Playwright.NUnit/1.62.0"' tests/EJ-N1.11.Tramos.E2E/obj/project.assets.json | head; grep -o 'NU1[0-9]*' tests/EJ-N1.11.Tramos.E2E/obj/project.assets.json | sort -u; git status --short; git diff --stat -- src compose.yaml Directory.Packages.p…
+  [resultado] "Microsoft.Playwright/1.62.0" ⏎ "Microsoft.Playwright.NUnit/1.62.0" ⏎ "NUnit/4.3.2" ⏎       "Microsoft.Playwright.NUnit/1.62.0": { ⏎         "type": "package", ⏎         "dependencies": { ⏎           "Microsoft.NET.Test.Sdk": "17.8.0", ⏎ -- ⏎     "Microsoft.Playwright.NUnit/1.62.0": { ⏎       "sha51…
+[herramienta Bash] grep -n -B3 -A8 'NU1605' tests/EJ-N1.11.Tramos.E2E/obj/project.assets.json | head -40; grep -A8 '"Microsoft.Playwright.NUnit/1.62.0": {' tests/EJ-N1.11.Tramos.E2E/obj/project.assets.json | head -10
+  [resultado] 1672-      }, ⏎ 1673-      "warningProperties": { ⏎ 1674-        "warnAsError": [ ⏎ 1675:          "NU1605" ⏎ 1676-        ] ⏎ 1677-      }, ⏎ 1678-      "restoreAuditProperties": { ⏎ 1679-        "enableAudit": "true", ⏎ 1680-        "auditLevel": "low", ⏎ 1681-        "auditMode": "all" ⏎ 1682-   …
+[herramienta Bash] cat src/EJ-N1.11.Tramos.Panel/Components/Pages/Home.razor; grep -rn "Sin permiso\|obligatori\|negativas\|mayor que la inicial\|tres decimales\|Ya existe\|ocho dígitos\|no existe" src --include=*.cs | head -20; grep -n "404\|/rutas/{" -A3 specs/001-alta-tramo/contracts/openapi.yaml | head -30; sed -n 1,40p tests/EJ-N1.11.Tramos.WebAPI.Tests/Tokens.cs
+  [resultado] ﻿@page "/" ⏎  ⏎ <PageTitle>Home</PageTitle> ⏎  ⏎ <h1>Hello, world!</h1> ⏎  ⏎ Welcome to your new app. ⏎ src/EJ-N1.11.Tramos.Application/Tramos/DarDeAltaTramo.cs:45:        new(Campos.Codigo, $"La ruta {ruta} no existe."); ⏎ src/EJ-N1.11.Tramos.Application/Tramos/DarDeAltaTramo.cs:48:        new(Camp…
+[agente] Textos confirmados contra el código. Escribo la Fase 2 (Entorno y Panel).
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Entorno/Configuracion.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Entorno/Configuracion.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Entorno/TokensDeDesarrollo.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Entorno/TokensDeDesarrollo.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Entorno/EstadoDelEntorno.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Entorno/EstadoDelEntorno.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Entorno/CierreDeLaCorrida.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Entorno/CierreDeLaCorrida.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Entorno/CodigosDeLaCorrida.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Entorno/CodigosDeLaCorrida.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Panel/PrimerDibujo.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Panel/PrimerDibujo.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Panel/CasoDePuntaAPunta.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Panel/CasoDePuntaAPunta.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Panel/Persona.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Panel/Persona.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Panel/PantallaNuevoTramo.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Panel/PantallaNuevoTramo.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Panel/PantallaTramosDeRuta.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Panel/PantallaTramosDeRuta.cs (file state is current in your context — no need to Read it back)
+[herramienta Edit] tests/EJ-N1.11.Tramos.E2E/Panel/PantallaNuevoTramo.cs
+  [resultado] The file tests/EJ-N1.11.Tramos.E2E/Panel/PantallaNuevoTramo.cs has been updated successfully. (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Casos/AltaValidaTests.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Casos/AltaValidaTests.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Casos/ErroresDeFormaTests.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Casos/ErroresDeFormaTests.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Casos/VariasReglasTests.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Casos/VariasReglasTests.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Casos/CodigoExistenteTests.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Casos/CodigoExistenteTests.cs (file state is current in your context — no need to Read it back)
+[herramienta Write] tests/EJ-N1.11.Tramos.E2E/Casos/UsuarioDeConsultaTests.cs
+  [resultado] File created successfully at: tests/EJ-N1.11.Tramos.E2E/Casos/UsuarioDeConsultaTests.cs (file state is current in your context — no need to Read it back)
+[agente] Build y test, sin variables `E2E__*` (tienen que quedar ignorados):
+[herramienta Bash] env | grep -E '^(E2E__|TRAMOS_)' ; dotnet build 2>&1 | grep -E 'warning|error|Build succeeded|Warn|Error' | sort -u | head -30
+  [resultado ERROR] This Bash command contains multiple operations. The following part requires approval: env
+[herramienta Bash] dotnet build 2>&1 | grep -E 'warning|error|Build succeeded|Warn|Error' | sort -u | head -30
+  [resultado]     0 Error(s) ⏎     0 Warning(s) ⏎ Build succeeded.
+[herramienta Bash] time dotnet test --logger "console;verbosity=normal" 2>&1 | grep -vE '^\s*$' | grep -E 'Skipped|Omitido|E2E_|Faltan|Passed!|Failed!|Total|Correctas|error|Failed |Test Run|Superado|Con error' | head -60; echo "exit=${PIPESTATUS[0]}"
+  [resultado ERROR] A variable in braces in this command can't be checked before it runs
+[herramienta Bash] dotnet test --logger "console;verbosity=normal" > <carpeta temporal> 2>&1; echo "exit=$?"
+  [resultado ERROR] This Bash command contains multiple operations. The following part requires approval: echo "exit=$?"
+[herramienta Bash] dotnet test --logger "console;verbosity=normal" > <carpeta temporal> 2>&1
+  [resultado] (Bash completed with no output)
+[agente] Salida 0. Reviso el log:
+[herramienta Grep] Skipped|E2E_|Faltan|Passed!|Failed!|Total tests|Failed |error
+  [resultado] 19:E2E_1_1_Alta_valida_se_confirma_y_aparece_en_la_ruta: Faltan E2E__Panel / E2E__Navegador: la batería no sabe dónde está el sistema. ⏎ 20:E2E_1_2_Codigo_con_espacios_y_minusculas_se_normaliza: Faltan E2E__Panel / E2E__Navegador: la batería no sabe dónde está el sistema. ⏎ 21:E2E_4_1_Codigo_existen…
+[herramienta Grep] Total tests|Passed:|Failed:|Skipped:|Tramos\..*\.dll
+  [resultado] 5:  EJ-N1.11.Tramos.Domain -> /w/src/EJ-N1.11.Tramos.Domain/bin/Debug/net10.0/Tramos.Domain.dll ⏎ 6:  EJ-N1.11.Tramos.E2E -> /w/tests/EJ-N1.11.Tramos.E2E/bin/Debug/net10.0/Tramos.E2E.dll ⏎ 7:  EJ-N1.11.Tramos.Application -> /w/src/EJ-N1.11.Tramos.Application/bin/Debug/net10.0/Tramos.Application.dll …
+[herramienta Bash] E2E__Panel=http://panel:8080/ E2E__Navegador=ws://localhost:3000/ E2E__Api=http://127.0.0.1:9/ dotnet test tests/EJ-N1.11.Tramos.E2E --no-build --filter TestCategory=E2E --logger "console;verbosity=normal" 2>&1 | grep -E 'Skipped|no responde|Total|Failed' | sort | uniq -c | head; E2E__Panel=nada E2E__Navegador=ws://localhost:3000/ dotnet test tests/EJ-N1.11.Tramos.E2E --no-build --filter "Name~E2E…
+  [resultado ERROR] This Bash command contains multiple operations. The following parts require approval: E2E__Panel=http://panel:8080/ E2E__Navegador=ws://localhost:3000/ E2E__Api=http://127.0.0.1:9/ dotnet test tests/EJ-N1.11.Tramos.E2E --no-build --filter TestCategory=E2E --logger "console;verbosity=normal" 2>&1, he…
+[herramienta Bash] git status --short --untracked-files=all; git diff --stat -- src compose.yaml Directory.Packages.props tests/EJ-N1.11.Tramos.Application.Tests tests/EJ-N1.11.Tramos.Domain.Tests tests/EJ-N1.11.Tramos.Infrastructure.Tests tests/EJ-N1.11.Tramos.WebAPI.Tests; grep -rn "GotoAsync\|public async Task E2E_\|\[Description" tests/EJ-N1.11.Tramos.E2E --include=*.cs | grep -v '/bin/\|/obj/'
+  [resultado]  M EJ-N1.11-Esqueleto.slnx ⏎ ?? tests/EJ-N1.11.Tramos.E2E/Casos/AltaValidaTests.cs ⏎ ?? tests/EJ-N1.11.Tramos.E2E/Casos/CodigoExistenteTests.cs ⏎ ?? tests/EJ-N1.11.Tramos.E2E/Casos/ErroresDeFormaTests.cs ⏎ ?? tests/EJ-N1.11.Tramos.E2E/Casos/UsuarioDeConsultaTests.cs ⏎ ?? tests/EJ-N1.11.Tramos.E2E/Ca…
+[agente] Alcance correcto: sólo la línea de la solución y el proyecto nuevo; `src/`, `compose.yaml`, `Directory.Packages.props` y las otras pruebas, sin cambios. Marco las tareas hechas en `tasks.md`:
+[herramienta Bash] cd specs/002-pruebas-e2e-nuevo-tramo && sed -i -E 's/^- \[ \] (T00[1-9]|T01[0-3]|T01[56]|T02[1-3]|T02[5689]|T031|T033) /- [X] \1 /' tasks.md && grep -oE '^- \[[ X]\] T[0-9]+' tasks.md | tr '\n' ' '
+  [resultado ERROR] Commands that change directories and perform write operations require explicit approval to ensure paths are evaluated correctly. For security, Claude Code cannot automatically determine the final working directory when 'cd' is used in compound commands.
+[herramienta Bash] sed -i -E 's/^- \[ \] (T00[1-9]|T01[0-3]|T01[56]|T02[1-3]|T02[5689]|T031|T033) /- [X] \1 /' specs/002-pruebas-e2e-nuevo-tramo/tasks.md
+  [resultado] [This command modified 1 file you've previously read: specs/002-pruebas-e2e-nuevo-tramo/tasks.md. Call Read before editing.]
+[herramienta Grep] ^- \[[ X]\] T\d+
+  [resultado] 58:- [X] T001 ⏎ 59:- [X] T002 ⏎ 60:- [X] T003 ⏎ 75:- [X] T004 ⏎ 76:- [X] T005 ⏎ 77:- [X] T006 ⏎ 78:- [X] T007 ⏎ 79:- [X] T008 ⏎ 83:- [X] T009 ⏎ 84:- [X] T010 ⏎ 85:- [X] T011 ⏎ 86:- [X] T012 ⏎ 87:- [X] T013 ⏎ 91:- [ ] T014 ⏎ 103:- [X] T015 ⏎ 104:- [X] T016 ⏎ 105:- [ ] T017 ⏎ 117:- [ ] T018 ⏎ 118:- [ …
+[agente] Escribí la batería E2E. `dotnet build` compila sin advertencias y `dotnet test` desde la raíz termina con salida 0. Los 10 casos E2E quedaron omitidos con el motivo «Faltan E2E__Panel / E2E__Navegador: la batería no sabe dónde está el sistema.» y las otras 118 pruebas pasan. Ningún caso corrió contra el sistema: este entorno no tiene sistema levantado ni navegador.
+
+**Hechas (22 de 36):**
+- **T001–T003:** proyecto `tests/EJ-N1.11.Tramos.E2E` y su línea en la solución. NUnit quedó en 4.3.2 y no hubo NU1605. `Microsoft.Playwright.NUnit` 1.62.0 sólo pide NUnit ≥ 3.13.2.
+- **T004–T013:** la preparación del entorno (configuración, tokens, comprobación de si los casos se ignoran o fallan, códigos libres de `RN9999`, cierre del navegador) y las piezas que manejan el panel (primer dibujo, persona, las dos pantallas).
+- **T015, T016, T021–T023, T025, T026, T028, T029, T031:** los 10 casos, uno por criterio de E2E-1.1 a E2E-5.1. La tabla del plan suma 10 filas aunque el texto dice «nueve». Antes de escribir los textos que verifican los casos, los comparé con el código de la API y del panel.
+- **T033:** revisión de los casos. Cada uno lleva su criterio al principio del nombre, `[Description]` y los tres bloques (Llegar, Actuar, Verificar). Ninguno decide su resultado con la API, y la única navegación directa es a la raíz del panel.
+- **Alcance:** `git status` muestra sólo el proyecto nuevo y la línea en `EJ-N1.11-Esqueleto.slnx`. `src/`, `compose.yaml`, `Directory.Packages.props` y las otras pruebas no cambiaron.
+
+**Pendientes, porque necesitan el sistema levantado o el navegador:**
+- **T014:** verificar que la imagen de Playwright funcione con el servidor 1.62.0 (E-02) y la señal del primer dibujo (E-07). No escribí el caso provisional: fui directo a los casos definitivos de T015. Hasta que corra contra el panel, no hay pruebas de que esa señal llegue.
+- **T017, T024, T027, T030, T032:** ver en rojo una vez cada caso y dejarlo en verde.
+- **T018–T020:** las demostraciones de E2E-6.1 y E2E-6.2. No existe `demostraciones.md`. La corrida de acá muestra los casos omitidos cuando faltan las variables, pero no es la demostración del quickstart.
+- **T034, T035:** la repetición de la corrida y el quickstart completo.
+- **T036:** el alcance ya lo comprobé. La queda abierta la otra mitad: anotar los casos que queden en rojo por un defecto del panel, lo que sólo se sabe corriendo la batería.
+
+Intenté probar sin sistema dos ramas más: la API que no responde y una URL mal escrita. Este entorno no me dejó pasarle variables de entorno a `dotnet test`, así que esas dos ramas no corrieron.
+
+**Decisiones que no estaban en las tareas:**
+- En E2E-4.x, después del alta previa, se vuelve a «Nuevo tramo» pasando por «Tramos de una ruta». Si el enlace lleva a la página en la que ya se está, el panel conserva el formulario y la confirmación anterior, y la espera del resultado vería esa confirmación vieja.
+- Cuando una verificación de motivo falla, el informe dice qué se esperaba, qué motivos se leyeron y el texto de la pantalla (FR-011).
+
+No hice commit y no hay hooks de extensión registrados (`.specify/extensions.yml` no existe).

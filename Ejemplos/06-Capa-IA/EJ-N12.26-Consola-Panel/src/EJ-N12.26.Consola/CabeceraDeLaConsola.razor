@@ -1,0 +1,28 @@
+@* Pieza 1, la cabecera: el título, el alcance y las acciones como íconos con nombre. No lleva ayuda larga ni la
+   pantalla actual (eso es el chip). Con la IA apagada, dice el motivo, una vez y sin valores. *@
+
+<header class="consola__cabecera">
+    <h2 id="consola-titulo" class="consola__titulo" tabindex="-1" @ref="Titulo">Asistente del panel</h2>
+    <span class="consola__alcance">Consulta y te lleva: no guarda ni borra nada</span>
+    @if (MotivoIaApagada is not null)
+    {
+        <p class="consola__motivo" data-motivo>Redacción con IA apagada: @MotivoIaApagada Las respuestas son fijas.</p>
+    }
+    <div class="consola__acciones">
+        <button type="button" class="consola__icono" aria-label="Nueva conversación" data-accion="nueva" @onclick="OnNueva">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <button type="button" class="consola__icono" aria-label="Cerrar el asistente" data-accion="cerrar" @onclick="OnCerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+        </button>
+    </div>
+</header>
+
+@code {
+    [Parameter] public string? MotivoIaApagada { get; set; }
+    [Parameter] public EventCallback OnNueva { get; set; }
+    [Parameter] public EventCallback OnCerrar { get; set; }
+
+    /// <summary>El título: el foco de respaldo cuando no hay compositor (la conversación no disponible).</summary>
+    public ElementReference Titulo;
+}

@@ -1,0 +1,9 @@
+# Desde I4 · las cuentas de prueba: «consulta» (nivel 1) y «carga» (nivel 2), con la clave CUENTAS_DE_PRUEBA_CLAVE del
+# archivo de variables. Son las cuentas de ejemplo de EJ-N3.15, que la API sólo crea en el entorno de desarrollo: este
+# archivo pone la API en ese entorno. No es para un sistema en uso. Se suma al compose.yaml:
+#   docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/cuentas-de-prueba.yaml up -d --wait
+services:
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      CuentasDeEjemplo__Clave: ${CUENTAS_DE_PRUEBA_CLAVE:?falta CUENTAS_DE_PRUEBA_CLAVE en el archivo de variables}

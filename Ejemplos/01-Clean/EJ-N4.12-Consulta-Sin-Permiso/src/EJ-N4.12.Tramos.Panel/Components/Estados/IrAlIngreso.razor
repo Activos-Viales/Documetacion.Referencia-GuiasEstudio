@@ -1,0 +1,11 @@
+@inject NavigationManager Nav
+
+@* Sin sesión no hay nada que mostrar: se va a ingresar, con la página pedida para volver después. *@
+
+@code {
+    protected override void OnInitialized()
+    {
+        var pedida = "/" + Nav.ToBaseRelativePath(Nav.Uri);
+        Nav.NavigateTo($"ingreso?ReturnUrl={Uri.EscapeDataString(pedida)}", forceLoad: true);
+    }
+}

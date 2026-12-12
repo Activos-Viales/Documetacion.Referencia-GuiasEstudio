@@ -1,0 +1,3 @@
+Actas sin red con el plan vigente: acta encolada con su versión y «Terminé» bloqueado por el pendiente.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:53:51.137Z; NO es el cascarón ni el teléfono.
+Comprobado: mensaje con la versión del plan, fila del outbox con {plan: 1}, motivo «Queda 1 envío pendiente».

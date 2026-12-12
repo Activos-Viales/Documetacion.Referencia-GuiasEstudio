@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.PostGIS.Tests</RootNamespace>
+    <AssemblyName>Tramos.PostGIS.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <!-- Sólo para la variante opcional (ConTestcontainers/): una base por corrida, levantada desde la prueba. -->
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <!--
+    Infrastructure de EJ-N3.15 (y con él Application, Domain, EF Core y el proveedor de PostgreSQL), por ruta relativa:
+    las pruebas escriben con el caso de uso, el interceptor del autor y el contexto de la aplicación. No se copia.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\01-Clean\EJ-N3.15-Autor-Sin-Suplantacion\src\EJ-N3.15.Tramos.Infrastructure\EJ-N3.15.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

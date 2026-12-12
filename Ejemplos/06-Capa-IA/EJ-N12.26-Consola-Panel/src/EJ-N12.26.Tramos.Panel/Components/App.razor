@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    @* El tema va antes que las hojas: así la página se pinta una sola vez, con el tema elegido. *@
+    <script src="@Assets["js/tema.js"]"></script>
+    <ResourcePreloader />
+    @* La hoja de la biblioteca (Dialog y Wizard) va antes que la del panel: si las dos nombran el mismo token,
+       gana el del panel, que es el que manda en esta aplicación. *@
+    <link rel="stylesheet" href="@Assets["_content/Componentes/componentes.css"]" />
+    <link rel="stylesheet" href="@Assets["css/tokens.css"]" />
+    <link rel="stylesheet" href="@Assets["css/marca.css"]" />
+    <link rel="stylesheet" href="@Assets["css/panel.css"]" />
+    @* La hoja de la consola va después de la del panel: usa sus tokens y no redefine ninguno. *@
+    <link rel="stylesheet" href="@Assets["_content/Consola/consola.css"]" />
+    <link rel="stylesheet" href="@Assets["Tramos.Panel.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes />
+    <ReconnectModal />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+@page "/tramos/nuevo"
+@rendermode InteractiveServer
+@inject ClienteDeTramos Cliente
+
+<PageTitle>Nuevo tramo · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="tramos">Tramos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Nuevo tramo</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Nuevo <em>tramo</em></h1>
+        <p>El tramo queda en la red cuando el servicio de tramos lo acepta.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Datos del tramo</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+@* El contenido. data-estado dice en qué fila de la tabla de estados está la pantalla. *@
+<div class="alta" data-estado="@estado">
+    @if (estado == EstadoDelAlta.Exito)
+    {
+        <div class="alerta alerta--exito" role="status">@TextosDelAlta.Exito(tramo?.Codigo ?? enviado?.Codigo)</div>
+        @if (tramo is not null)
+        {
+            <div class="panel">
+                <div class="panel__body">
+                    <div class="field"><div class="field__label">Código</div><div class="field__value">@tramo.Codigo</div></div>
+                    <div class="field"><div class="field__label">Superficie</div><div class="field__value">@tramo.Superficie</div></div>
+                    <div class="field"><div class="field__label">Desde</div><div class="field__value">@Formato.Km(tramo.ProgresivaOrigenKm)</div></div>
+                    <div class="field"><div class="field__label">Hasta</div><div class="field__value">@Formato.Km(tramo.ProgresivaDestinoKm)</div></div>
+                </div>
+            </div>
+        }
+        <div class="form__actions">
+            <button type="button" class="btn btn--primario" @onclick="CargarOtro">Cargar otro tramo</button>
+            <a class="btn btn--secundario" href="tramos">Ver los tramos</a>
+        </div>
+    }
+    else
+    {
+        @if (Aviso is { } aviso)
+        {
+            <div class="@(estado == EstadoDelAlta.Indisponible ? "alerta alerta--aviso" : "alerta alerta--error")" role="alert">
+                <p>@aviso</p>
+                @foreach (var otro in otrosErrores)
+                {
+                    <p>@otro</p>
+                }
+            </div>
+        }
+
+        @* Accesibilidad (ACCESIBILIDAD.md): cada campo dice, por aria-describedby, dónde está su ayuda y su mensaje
+           de error; el mensaje es texto (no sólo el borde rojo) y el campo marcado lleva aria-invalid (WCAG 3.3.1).
+           Todo lo que se hace en la pantalla es un control nativo: se llega con Tab y se usa con Enter o Espacio
+           (WCAG 2.1.1). *@
+        <EditForm EditContext="contexto" OnSubmit="GuardarAsync" class="form">
+            <div class="form__field">
+                <label class="form__label" for="codigo">Código</label>
+                <InputText id="codigo" class="form__input" @bind-Value="modelo.Codigo" autocomplete="off"
+                           aria-describedby="codigo-ayuda codigo-error" />
+                <p id="codigo-ayuda" class="form__hint">Por ejemplo, RN99990040.</p>
+                <div id="codigo-error"><ValidationMessage For="() => modelo.Codigo" /></div>
+            </div>
+            <div class="form__field">
+                <label class="form__label" for="superficie">Superficie</label>
+                <InputSelect id="superficie" class="form__input" @bind-Value="modelo.Superficie"
+                             aria-describedby="superficie-error">
+                    <option value="">Elegí una</option>
+                    <option value="Pavimentada">Pavimentada</option>
+                    <option value="NoPavimentada">No pavimentada</option>
+                </InputSelect>
+                <div id="superficie-error"><ValidationMessage For="() => modelo.Superficie" /></div>
+            </div>
+            <div class="form__field">
+                <label class="form__label" for="origen">Progresiva de origen (km)</label>
+                <InputNumber id="origen" class="form__input" @bind-Value="modelo.ProgresivaOrigenKm" step="0.001"
+                             aria-describedby="origen-error" />
+                <div id="origen-error"><ValidationMessage For="() => modelo.ProgresivaOrigenKm" /></div>
+            </div>
+            <div class="form__field">
+                <label class="form__label" for="destino">Progresiva de destino (km)</label>
+                <InputNumber id="destino" class="form__input" @bind-Value="modelo.ProgresivaDestinoKm" step="0.001"
+                             aria-describedby="destino-error" />
+                <div id="destino-error"><ValidationMessage For="() => modelo.ProgresivaDestinoKm" /></div>
+            </div>
+            <div class="form__actions">
+                <button type="submit" class="btn btn--primario" disabled="@(estado == EstadoDelAlta.Enviando)"
+                        aria-busy="@(estado == EstadoDelAlta.Enviando ? "true" : "false")">
+                    @(estado == EstadoDelAlta.Enviando ? TextosDelAlta.Guardando : TextosDelAlta.Guardar)
+                </button>
+                <a class="btn btn--secundario" href="tramos">Cancelar</a>
+            </div>
+        </EditForm>
+    }
+</div>
+
+@code {
+    private FormularioDeAlta modelo = new();
+    private EditContext contexto = null!;
+    private ValidationMessageStore mensajes = null!;
+    private EstadoDelAlta estado = EstadoDelAlta.Vacio;
+    private ResultadoDelAlta? resultado;
+    private TramoResponse? tramo;
+    private AltaDeTramoRequest? enviado;
+    private readonly List<string> otrosErrores = [];
+
+    protected override void OnInitialized() => Preparar();
+
+    private void Preparar()
+    {
+        modelo = new FormularioDeAlta();
+        contexto = new EditContext(modelo);
+        mensajes = new ValidationMessageStore(contexto);
+        // Cuando la persona cambia un campo marcado, el mensaje de ese campo se va: ya no describe lo que hay.
+        contexto.OnFieldChanged += (_, e) => mensajes.Clear(e.FieldIdentifier);
+    }
+
+    private async Task GuardarAsync()
+    {
+        if (estado == EstadoDelAlta.Enviando) return;   // un segundo clic no manda un segundo pedido
+
+        mensajes.Clear();
+        otrosErrores.Clear();
+        contexto.NotifyValidationStateChanged();
+        estado = EstadoDelAlta.Enviando;
+
+        enviado = new AltaDeTramoRequest(
+            modelo.Codigo,
+            string.IsNullOrEmpty(modelo.Superficie) ? null : modelo.Superficie,
+            modelo.ProgresivaOrigenKm,
+            modelo.ProgresivaDestinoKm);
+        resultado = await Cliente.DarDeAltaAsync(enviado);
+
+        estado = resultado.Estado;
+        tramo = resultado.Tramo;
+        if (estado == EstadoDelAlta.ErrorDeEntrada)
+            MarcarLosCampos(resultado);
+        contexto.NotifyValidationStateChanged();
+    }
+
+    // Cada mensaje de la API va al lado del campo que nombra. Un 422 trae el texto de la regla, y se muestra tal cual;
+    // un 400 dice que falta un dato, y el panel pone su texto. Lo que no nombra un campo va arriba, en el aviso.
+    private void MarcarLosCampos(ResultadoDelAlta r)
+    {
+        foreach (var (clave, textos) in r.Errores ?? new Dictionary<string, string[]>())
+        {
+            var campo = CampoDelFormulario(clave);
+            if (campo is null)
+            {
+                otrosErrores.Add(r.CodigoHttp == 422 ? string.Join(" ", textos) : TextosDelAlta.PedidoNoEntendido);
+                continue;
+            }
+            if (r.CodigoHttp == 422)
+                mensajes.Add(contexto.Field(campo), textos);
+            else
+                mensajes.Add(contexto.Field(campo), TextosDelAlta.FaltaElDato(campo));
+        }
+        if (r.Errores is null or { Count: 0 })
+            otrosErrores.Add(r.Detalle ?? TextosDelAlta.PedidoNoEntendido);
+    }
+
+    private static string? CampoDelFormulario(string clave) => clave.ToLowerInvariant() switch
+    {
+        "codigo" => nameof(FormularioDeAlta.Codigo),
+        "superficie" => nameof(FormularioDeAlta.Superficie),
+        "progresivaorigenkm" => nameof(FormularioDeAlta.ProgresivaOrigenKm),
+        "progresivadestinokm" => nameof(FormularioDeAlta.ProgresivaDestinoKm),
+        _ => null,
+    };
+
+    private void CargarOtro()
+    {
+        Preparar();
+        estado = EstadoDelAlta.Vacio;
+        resultado = null;
+        tramo = null;
+        enviado = null;
+    }
+
+    // El aviso de arriba del formulario: qué pasó y qué hacer. Indisponible es un aviso (probar de nuevo puede andar);
+    // los demás, un error.
+    private string? Aviso => estado switch
+    {
+        EstadoDelAlta.ErrorDeEntrada => TextosDelAlta.ResumenDeEntrada,
+        EstadoDelAlta.SinPermiso => TextosDelAlta.SinPermiso,
+        EstadoDelAlta.Indisponible => TextosDelAlta.Indisponible,
+        EstadoDelAlta.ErrorInesperado => TextosDelAlta.Inesperado(resultado?.CodigoHttp),
+        _ => null,
+    };
+}

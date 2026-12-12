@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application tiene los casos de uso y el puerto del asistente (IAsistente). No referencia ningún paquete de IA. -->
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N12.22.Tramos.Domain\EJ-N12.22.Tramos.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Application</RootNamespace>
+    <AssemblyName>Tramos.Application</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,81 @@
+# Tu ecosistema de IA local.
+#   motor         Ollama: carga el modelo y responde por su API (/api y /v1). Obligatorio.
+#   gateway       nginx: el único puerto publicado, sólo en tu máquina (127.0.0.1).
+#                 Fija el tiempo de espera y deja un renglón de log por pedido.
+#   descarga      Baja el modelo al volumen, una vez (perfil «descarga»).
+#   interfaz-web  Chat en el navegador, sin escribir código (perfil «web», opcional).
+# Los valores salen de .env (copiá .env.example); cada uno tiene su valor por omisión.
+name: guias-ia
+
+services:
+  motor:
+    image: ollama/ollama:0.40.11
+    container_name: guias-ia-motor
+    environment:
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-8192}       # más contexto, más memoria
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}              # pedidos a la vez por modelo
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-1}    # modelos en memoria a la vez
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}                # cuánto queda cargado sin pedidos
+      OLLAMA_FLASH_ATTENTION: ${OLLAMA_FLASH_ATTENTION:-0}        # atención optimizada (1 = sí)
+    volumes:
+      - modelos:/root/.ollama
+    networks: [interna]          # red sin salida: el motor no se publica ni sale a internet
+    cpus: ${MOTOR_CPUS:-4}
+    mem_limit: ${MOTOR_MEMORIA:-8g}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  gateway:
+    image: nginx:1.27.5-alpine
+    container_name: guias-ia-gateway
+    depends_on:
+      motor:
+        condition: service_healthy
+    environment:
+      TIEMPO_DE_LECTURA: ${GATEWAY_TIEMPO_DE_LECTURA:-3600s}
+    volumes:
+      - ./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "127.0.0.1:${PUERTO_LOCAL:-11435}:80"   # sólo tu máquina; nunca 0.0.0.0
+    networks: [interna, publica]
+
+  descarga:
+    image: ollama/ollama:0.40.11
+    profiles: [descarga]
+    environment:
+      MODELO: ${MODELO:-qwen3.5:4b}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - ollama serve >/dev/null 2>&1 & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull "$$MODELO"
+    volumes:
+      - modelos:/root/.ollama
+    networks: [publica]          # ésta sí sale a internet, sólo mientras descarga
+
+  interfaz-web:
+    image: ghcr.io/open-webui/open-webui:v0.10.2
+    container_name: guias-ia-web
+    profiles: [web]
+    depends_on:
+      motor:
+        condition: service_healthy
+    environment:
+      OLLAMA_BASE_URL: http://motor:11434
+    volumes:
+      - web:/app/backend/data
+    networks: [interna]
+
+networks:
+  interna:
+    name: guias-ia-interna
+    internal: true
+  publica:
+    name: guias-ia-publica
+
+volumes:
+  modelos:
+    name: guias-ia-modelos
+  web:
+    name: guias-ia-web

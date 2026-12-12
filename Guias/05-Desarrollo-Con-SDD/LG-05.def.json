@@ -1,0 +1,1331 @@
+{
+ "meta": {
+  "id": "LG-05",
+  "version": "2.1",
+  "fecha": "2026-12-08",
+  "pieza": "Guía 5 · Desarrollo con SDD"
+ },
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 40,
+  "separacion_items": 16,
+  "separacion_filas": 22,
+  "separacion_artefactos": 26
+ },
+ "columnas": {
+  "izq": [
+   40,
+   880
+  ],
+  "cen": [
+   920,
+   1400
+  ],
+  "carriles": [
+   1428,
+   1462
+  ],
+  "der": [
+   1500,
+   2360
+  ]
+ },
+ "paleta": {
+  "tinta": "#111111",
+  "fondo": "#FFFFFF",
+  "blanco": "#FFFFFF",
+  "gris": "#EBEBEB",
+  "nota": "#F2F2F2",
+  "barra": "#9A9A9A",
+  "barra-suave": "#BDBDBD",
+  "linea-suave": "#AFAFAF",
+  "gris-texto": "#4A4A4A",
+  "remision-borde": "#7A7A7A"
+ },
+ "estilos": {
+  "titulo": {
+   "px": 46,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "arco": {
+   "px": 30,
+   "fam": "sans"
+  },
+  "entrada": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "lectura": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "paso": {
+   "px": 32,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "id": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "rotulo": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "pregunta": {
+   "px": 25,
+   "fam": "sans"
+  },
+  "tema": {
+   "px": 25,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "cuerpo": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "noes": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "nota-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-raiz": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rama-titulo": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "marca": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b",
+   "color": "gris-texto"
+  },
+  "fuente": {
+   "px": 22,
+   "fam": "sans",
+   "color": "gris-texto"
+  },
+  "cita": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "cita-mono": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "art-titulo": {
+   "px": 24,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "art-linea": {
+   "px": 22,
+   "fam": "mono"
+  },
+  "quien": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "remision": {
+   "px": 22,
+   "fam": "sans",
+   "color": "tinta"
+  },
+  "remision-rot": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "tabla": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "tabla-enc": {
+   "px": 22,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-titulo": {
+   "px": 26,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "banda-art": {
+   "px": 23,
+   "fam": "mono",
+   "peso": "b"
+  },
+  "banda-preg": {
+   "px": 22,
+   "fam": "sans"
+  },
+  "bajada": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "vuelta": {
+   "px": 23,
+   "fam": "sans",
+   "peso": "b"
+  },
+  "rotulo-lamina": {
+   "px": 24,
+   "fam": "sans",
+   "peso": "b"
+  }
+ },
+ "cabecera": [
+  {
+   "t": "texto",
+   "id": "TITULO",
+   "estilo": "titulo",
+   "texto": "Guía 5 · Variante: SDD continuo · el mapa en dos niveles"
+  },
+  {
+   "t": "texto",
+   "id": "ARCO",
+   "estilo": "arco",
+   "texto": "Cómo una historia elegida para el período baja a una spec, y de la spec al código verificado contra ella, sin que cambie el descenso del producto."
+  },
+  {
+   "t": "texto",
+   "id": "ENTRADA",
+   "estilo": "entrada",
+   "texto": "Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?",
+   "ancla": "guía 5, «La lámina de la guía», lámina complementaria; T-N8.0.1"
+  },
+  {
+   "t": "texto",
+   "id": "PARTES",
+   "estilo": "lectura",
+   "texto": "Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.",
+   "ancla": "temario, N8, «La guía 5 en dos partes»; guía 5, «La lámina de la guía», lámina complementaria"
+  },
+  {
+   "t": "texto",
+   "id": "LECTURA",
+   "estilo": "lectura",
+   "texto": "Cómo se lee: a la izquierda, el paso, su pregunta y sus temas · en el centro, el artefacto que deja, en caja gris; la flecha une los de la porción, desde que baja la historia · a la derecha, el ejemplo del caso vial («ILUSTRATIVO» si no sale de una fuente), las notas y las remisiones (→ guía n). «Paso n» es un capítulo de la guía; el ciclo de la porción se divide en fases (en los títulos de T-N8.0.3 y T-N8.0.4, «paso» es la fase)."
+  }
+ ],
+ "banda": {
+  "t": "banda",
+  "id": "BANDA",
+  "titulo": "Nivel de producto (numeración de la guía 3): igual que el mapa-simple; no cambia con SDD",
+  "ancla": "guía 5, «La lámina de la guía», lámina complementaria; LG-03 1.1 pastillas 1–6 y 9; temario, U-N8.0, tabla del mapa",
+  "cajas": [
+   {
+    "id": "P1",
+    "artefacto": "1 · Problema",
+    "pregunta": "¿Qué problema queremos resolver?"
+   },
+   {
+    "id": "P2",
+    "artefacto": "2 · Visión",
+    "pregunta": "¿Qué producto imaginamos para resolverlo?"
+   },
+   {
+    "id": "P3",
+    "artefacto": "3 · Product Goal",
+    "pregunta": "¿Cuál es el gran objetivo del producto en esta etapa?"
+   },
+   {
+    "id": "P4",
+    "artefacto": "4 · Épicas",
+    "pregunta": "¿Qué grandes capacidades necesita el producto?"
+   },
+   {
+    "id": "P5",
+    "artefacto": "5 · Funcionalidades descubiertas",
+    "pregunta": "¿Cómo sabemos qué necesita cada rol del sistema?"
+   },
+   {
+    "id": "P6",
+    "artefacto": "6 · Historia con criterios",
+    "pregunta": "¿Qué puede hacer un usuario concreto?"
+   },
+   {
+    "id": "P9",
+    "artefacto": "9 · Período (Sprint): hasta el próximo Encuentro",
+    "pregunta": "¿Qué subconjunto de ese trabajo vamos a completar ahora?"
+   },
+   {
+    "id": "PS",
+    "artefacto": "10–11 · Sprint Goal y Sprint Backlog: la historia elegida",
+    "pregunta": "¿Qué historias entran en este período?",
+    "destacada": true
+   }
+  ],
+  "remisiones_rotulo": "Se lee en:",
+  "remisiones": [
+   "→ guía 3, U-N7.3 a U-N7.6",
+   "7 y 8, tareas y Product Backlog: → guía 3"
+  ]
+ },
+ "bajada": {
+  "desde": "PS",
+  "hasta": "A-NOTAS",
+  "carril_x": 900,
+  "texto": "Cada historia elegida baja a una spec. La historia del Sprint es la porción: una funcionalidad que atraviesa todas las capas. La flecha baja por la izquierda hasta el paso 3, donde la porción entra al ciclo: research y spec.md."
+ },
+ "pasos": [
+  {
+   "id": "U-N8.0",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "U-N8.0",
+       "n": 1,
+       "nombre": "Del mapa-simple al SDD: el mapa en dos niveles",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Dónde está mi porción, y qué cambia cuando se construye con SDD?",
+       "ancla": "guía 5, U-N8.0"
+      },
+      {
+       "t": "texto",
+       "texto": "Abre la guía para quien viene del mapa-simple. El descenso del producto no cambia: cambia cómo se ejecuta cada porción.",
+       "ancla": "temario, U-N8.0 Propósito"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 4, U-N11.2 y U-N11.3"
+       ],
+       "ancla": "temario, U-N8.0, columna «Prerreq.»"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-MAPA",
+       "titulo": "mapa de la porción",
+       "cadena": false,
+       "lineas": [
+        "- fase del ciclo en que está",
+        "- artefacto que le falta",
+        "- pieza del asistente que actúa",
+        "- paso del mapa-simple que le toca",
+        "(lo deja el capítulo; no es una fase del ciclo)"
+       ],
+       "ancla": "temario, U-N8.0, objetivo y evaluación de U-N8.0 (EJ-N8.11)"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "La porción del caso (escenario E1):",
+       "cita": "«Alta de un tramo con superficie y consulta de sólo lectura.»",
+       "fuente": "temario, §2.1"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "Ubicarla en los dos niveles:",
+       "cita": "«La historia del alta de tramo ya tiene sus criterios, pero no hay spec.md: está en la fase 2, Specify; en el mapa-simple le tocan las Historias de usuario.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.0.1",
+       "titulo": "Qué cambia con el SDD",
+       "es": "El descenso de producto no cambia; la spec pasa a ser el artefacto del que se deriva el código y contra el que se lo verifica.",
+       "no_es": "abandonar Scrum ni la historia; tampoco cascada: es una spec «suficiente para la próxima porción de trabajo».",
+       "ancla": "temario, U-N8.0, T-N8.0.1"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Lo dice el curso de SDD:",
+       "cita": "«the spec is the source of truth, and code is a build output»",
+       "fuente": "el curso de SDD, citado en el temario §5.5.1",
+       "ancla": "temario, U-N8.0, T-N8.0.1"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.0.2",
+       "titulo": "El mapa en dos niveles",
+       "es": "Una porción a la vez en el descenso del producto y en el ciclo de su spec.",
+       "no_es": "dos procesos que se eligen, ni bajar de producto a código de una vez.",
+       "ancla": "temario, U-N8.0, T-N8.0.2"
+      },
+      {
+       "t": "rama",
+       "raiz": "Los dos niveles:",
+       "ramas": [
+        {
+         "titulo": "Producto",
+         "texto": "Igual que el mapa-simple: del problema al Sprint (guía 3)."
+        },
+        {
+         "titulo": "Porción",
+         "texto": "El ciclo del curso: constitución y cuatro fases, con sus artefactos. Sale de una historia elegida para el período."
+        }
+       ],
+       "ancla": "temario, U-N8.0, T-N8.0.2"
+      }
+     ],
+     "der": [
+      {
+       "t": "tabla",
+       "titulo": "Cada fase del ciclo, en el mapa-simple:",
+       "anchos": [
+        0.42,
+        0.58
+       ],
+       "encabezado": [
+        "Fase del ciclo",
+        "En el mapa-simple"
+       ],
+       "filas": [
+        [
+         "0 · Constitución",
+         "No está; lo más cercano es la definición de terminado"
+        ],
+        [
+         "1 · Research",
+         "Análisis funcional y técnico"
+        ],
+        [
+         "2 · Specify",
+         "Historias de usuario (los criterios los suma la guía 3)"
+        ],
+        [
+         "3 · Clarify",
+         "Refinamiento del ítem"
+        ],
+        [
+         "4 · Build: plan",
+         "Análisis técnico de la historia"
+        ],
+        [
+         "4 · Build: tareas",
+         "Tareas de la historia"
+        ],
+        [
+         "4 · Build: implementar",
+         "Desarrollo del Sprint"
+        ],
+        [
+         "4 · Build: verificar",
+         "No está: terminado y revisión del compañero"
+        ],
+        [
+         "↺ Volver",
+         "Backlog vivo: spec corregida o ítem nuevo"
+        ],
+        [
+         "↺ Mejorar el cómo",
+         "Retrospective"
+        ]
+       ],
+       "ancla": "temario, U-N8.0, tabla «El mapa en dos niveles», columna «Mapa-simple (B)»"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.0.3",
+       "titulo": "Ubicarse: qué paso aplico",
+       "es": "El artefacto que falta decide el paso: ¿qué artefacto de esta porción todavía no existe, o no está aprobado?",
+       "no_es": "la pregunta identificadora de cada paso, que es de su tema.",
+       "ancla": "temario, U-N8.0, T-N8.0.3"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Ubicarse por el artefacto:",
+       "cita": "«Hay plan.md, pero nadie lo aprobó: la porción sigue en la fase 4, Build: plan.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.0.4",
+       "titulo": "Quién hace qué en cada paso",
+       "es": "Qué decide la persona y qué pieza del asistente actúa en cada paso: lo dicen «Persona» y «Asistente» en cada caja gris.",
+       "no_es": "delegar la decisión.",
+       "ancla": "temario, U-N8.0, T-N8.0.4"
+      },
+      {
+       "t": "nota",
+       "titulo": "Lo que decide la persona no se delega",
+       "lineas": [
+        "La persona firma la spec, aprueba el plan antes del código, y revisa y firma la matriz.",
+        "El asistente investiga, redacta, propone, ejecuta y corre las pruebas."
+       ],
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria; temario, U-N8.0, columnas «Persona» y «Asistente»"
+      }
+     ],
+     "der": [
+      {
+       "t": "nota",
+       "titulo": "Lo que se parece y no es",
+       "lineas": [
+        "Verificar no es la Sprint Review.",
+        "tasks.md no es el Sprint Backlog.",
+        "La spec no reemplaza a la historia: la vuelve verificable."
+       ],
+       "ancla": "temario, U-N8.0, párrafo bajo la tabla (ENM-B §2, desacuerdo 3)"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Las piezas se construyen en la guía 4:",
+       "items": [
+        "→ guía 4, T-N11.2.2 subagente",
+        "→ guía 4, T-N11.3.1 skill",
+        "→ guía 4, T-N11.3.2 memoria"
+       ],
+       "ancla": "temario, N8, «Las piezas del asistente…»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U-N8.1",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "U-N8.1",
+       "n": 2,
+       "nombre": "Qué es SDD y por qué existe",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Qué artefacto manda, en qué orden se produce y cuánto tiene que vivir?",
+       "ancla": "guía 5, U-N8.1"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 1, U-N1.2"
+       ],
+       "ancla": "temario, U-N8.1, columna «Prerreq.»"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Recomendadas, no requisito:",
+       "items": [
+        "→ guía 3, U-N7.3 a U-N7.5"
+       ],
+       "ancla": "temario, U-N8.1, columna «Prerreq.»"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CICLO",
+       "titulo": "ciclo adoptado",
+       "cadena": false,
+       "lineas": [
+        "0 Constitución",
+        "1 Research",
+        "2 Specify",
+        "3 Clarify",
+        "4 Build: plan · tareas · implementar · verificar",
+        "↺ volver a la spec",
+        "↺ mejorar el cómo",
+        "+ el nivel de la spec, elegido",
+        "(lo deja el capítulo; vale para todas las porciones)"
+       ],
+       "ancla": "temario, N8, T-N8.1.3 y objetivo de U-N8.1; temario, U-N8.0, tabla"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "La porción E1, pedida de tres formas:",
+       "cita": "«Pedido suelto: agregá el alta de tramos, sin nada escrito antes. Cascada: todo el sistema especificado al inicio. SDD: la spec de RF-TRA-01, Alta de un tramo con superficie, antes del código y sólo para esta porción.»",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.1.1",
+       "titulo": "SDD y sus vecinos",
+       "es": "La spec es el artefacto primario: se escribe antes del código y fija qué debe hacer el sistema y por qué.",
+       "no_es": "cascada, ni prompt suelto, ni el fin de la revisión.",
+       "ancla": "temario, N8, T-N8.1.1"
+      },
+      {
+       "t": "rama",
+       "raiz": "En qué difiere de sus vecinos:",
+       "ramas": [
+        {
+         "titulo": "Pedido suelto",
+         "texto": "Un prompt, sin un artefacto escrito antes del código."
+        },
+        {
+         "titulo": "Cascada",
+         "texto": "Todo especificado al inicio; SDD pide una spec para la próxima porción."
+        },
+        {
+         "titulo": "Doc generada",
+         "texto": "Trazada al código: no lo conduce (EJ-N8.4, contraejemplo)."
+        }
+       ]
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El patrón, en otro dominio:",
+       "cita": "«RF-014», una spec en versión inservible y en versión ejecutable, con su plan y sus tareas. Es de reserva de salas: se copia el patrón, no el dominio.",
+       "fuente": "guía de SDD de referencia (EJ-N8.1)"
+      },
+      {
+       "t": "nota",
+       "titulo": "Tradicional frente a SDD: la dueña es esta sección",
+       "lineas": [
+        "Tradicional-Frente-A-SDD.md resume la tabla del mapa y remite acá; la comparación medida de la misma porción hecha en la línea tradicional y con SDD es EJ-N8.10, que se arma en la etapa de integración del caso."
+       ],
+       "ancla": "guía 5, T-N8.1.1 (EJ-N8.12 y EJ-N8.10); temario, las guías y su núcleo dueño"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.1.3",
+       "titulo": "El ciclo adoptado",
+       "es": "Constitución y las fases del curso, en ese orden, con arcos de vuelta.",
+       "no_es": "cascada: el trabajo vuelve.",
+       "ancla": "temario, N8, T-N8.1.3"
+      }
+     ],
+     "der": [
+      {
+       "t": "texto",
+       "texto": "Dos vueltas: si el código descubre un caso que nadie previó, primero la spec; si repetimos mal una regla, se corrige la constitución o la skill.",
+       "ancla": "temario, U-N8.0, filas ↺ de la tabla"
+      },
+      {
+       "t": "remisiones",
+       "items": [
+        "→ paso 5, T-N8.4.2"
+       ]
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.1.2",
+       "titulo": "Los tres niveles",
+       "es": "Cuánto tiene que vivir la spec después de la tarea.",
+       "no_es": "el ciclo (T-N8.1.3): el ciclo da el orden, no cuánto vive la spec. La deriva va después (→ paso 5, T-N8.4.2).",
+       "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2"
+      },
+      {
+       "t": "rama",
+       "ramas": [
+        {
+         "titulo": "Spec-First",
+         "texto": "Según Böckeler, todos los enfoques que encontró lo son."
+        },
+        {
+         "titulo": "Spec-Anchored",
+         "texto": "La spec vive con el código: meta del equipo (terminado, punto 6)."
+        },
+        {
+         "titulo": "Spec-as-Source",
+         "texto": "La que menos evidencia de campo tiene."
+        }
+       ],
+       "ancla": "N8 §4.1 (T-N8.1.2) y §4.4 (T-N8.4.2); N8 §1, tabla «Fuera»"
+      }
+     ],
+     "der": [
+      {
+       "t": "nota",
+       "titulo": "Sin ejemplo y SIN VERIFICAR",
+       "lineas": [
+        "La tabla que dice cuándo elegir cada nivel es SIN VERIFICAR.",
+        "No hay ejemplo asignado: es un hueco declarado en el temario."
+       ],
+       "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2 (la tabla de decisión, SIN VERIFICAR)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U-N8.2",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "U-N8.2",
+       "n": 3,
+       "nombre": "Constitución y especificación",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Qué reglas valen siempre, y qué debe hacer esta porción sin decir cómo?",
+       "ancla": "guía 5, U-N8.2"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 1, U-N1.2 y U-N1.6"
+       ],
+       "ancla": "temario, U-N8.2, columna «Prerreq.»"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "La porción conducida:",
+       "cita": "«E1, alta de un tramo con superficie.» La superficie del tramo es el único contexto que cambia el cálculo (en el temario, el contexto C4).",
+       "fuente": "temario, §2.1 y §2.2"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.2.1",
+       "titulo": "Constitución",
+       "es": "CLAUDE.md o AGENTS.md, citando el Plan: las reglas que valen para todas las porciones. Como mecanismo es la memoria del proyecto, que escribe la persona.",
+       "no_es": "la spec de una funcionalidad.",
+       "ancla": "temario, N8, T-N8.2.1"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Lo que se necesita a veces:",
+       "items": [
+        "→ guía 4, T-N11.3.1 skill"
+       ],
+       "ancla": "temario, N8, T-N8.2.1"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CONST",
+       "titulo": "CLAUDE.md o AGENTS.md",
+       "cadena": false,
+       "lineas": [
+        "una por proyecto: vale para todas las porciones",
+        "- stack y capas",
+        "- código abierto del producto",
+        "- terminado, citado del Plan"
+       ],
+       "persona": "la escribe y la cura.",
+       "asistente": "la lee al empezar cada sesión: memoria del proyecto (→ guía 4, T-N11.3.2).",
+       "ancla": "temario, U-N8.0, fila 0; N8 §5, EJ-N8.5"
+      }
+     ],
+     "der": [
+      {
+       "t": "malobueno",
+       "titulo": "¿Esta regla vale para todas las porciones, o sólo para una fase?",
+       "malo": "«Al especificar, usar la plantilla de spec»: es de una fase; va a una skill de especificar.",
+       "bueno": "«Toda escritura lleva fecha y autor»: vale para todas.",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.2.2",
+       "titulo": "Research y Specify",
+       "es": "El qué y el porqué, nunca el cómo; las siete propiedades de la spec.",
+       "no_es": "Research no es la tarea 1 del Plan, el relevamiento del proceso actual.",
+       "ancla": "temario, N8, T-N8.2.2; N8 §4.2"
+      },
+      {
+       "t": "rama",
+       "ramas": [
+        {
+         "titulo": "Fase 1 · Research (investigar)",
+         "texto": "¿Qué existe, qué opciones hay y qué no sé? Subagentes que investigan un área cada uno; en claude.ai, sin subagentes, un documento de hallazgos."
+        },
+        {
+         "titulo": "Fase 2 · Specify (especificar)",
+         "texto": "¿Qué debe hacer y por qué, sin decir cómo? La spec.md, que firma la persona."
+        }
+       ],
+       "ancla": "temario, U-N8.0, filas 1 y 2; temario, N8, T-N8.2.2"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-NOTAS",
+       "titulo": "notas de research",
+       "lineas": [
+        "- una página, con fuente"
+       ],
+       "persona": "decide qué se investiga.",
+       "asistente": "subagentes con su propio contexto devuelven un resumen (→ guía 4, T-N11.2.2).",
+       "ancla": "temario, U-N8.0, fila 1"
+      },
+      {
+       "t": "artefacto",
+       "id": "A-SPEC",
+       "titulo": "spec.md",
+       "lineas": [
+        "- objetivo",
+        "- escenarios",
+        "- requisitos DEBE / NO DEBE",
+        "- casos borde",
+        "- fuera de alcance",
+        "- criterios con id"
+       ],
+       "persona": "la firma.",
+       "asistente": "redacta con una skill de especificar (→ guía 4, T-N11.3.1).",
+       "ancla": "temario, U-N8.0, fila 2; guía 5, Plantilla-Spec.md"
+      }
+     ],
+     "der": [
+      {
+       "t": "malobueno",
+       "titulo": "La spec dice el qué y el porqué:",
+       "malo": "«Hacé el alta de tramos en Blazor.»",
+       "bueno": "«RF-TRA-01. El sistema DEBE registrar un tramo de una ruta existente con su geometría y su tipo de superficie. NO DEBE aceptar una escritura sin fecha y autor. CA-TRA-01-1: Dado…, cuando…, entonces…»",
+       "marca": "ILUSTRATIVO · los separan los ids, los criterios y lo prohibido",
+       "fuente": "núcleo N8, §4.2",
+       "ancla": "N8 §4.2, ejemplo trabajado RF-TRA-01 (ILUSTRATIVO) y «Malo/Bueno»"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Los criterios:",
+       "items": [
+        "→ guía 3, T-N7.3.4"
+       ],
+       "ancla": "temario, U-N8.0, fila 2, columna «Mapa-simple»"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.2.3",
+       "titulo": "Clarify",
+       "es": "La IA pregunta antes del plan («have it interview you»): ¿qué quedó sin decidir en la spec?",
+       "no_es": "revisión del código.",
+       "ancla": "temario, N8, T-N8.2.3; temario, U-N8.0, fila 3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-CLAR",
+       "titulo": "spec corregida",
+       "lineas": [
+        "registro de Clarify:",
+        "pregunta de la IA → decisión → quién firma"
+       ],
+       "persona": "responde y decide.",
+       "asistente": "entrevista.",
+       "ancla": "temario, U-N8.0, fila 3; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Una pregunta de Clarify sobre E1:",
+       "cita": "«IA: ¿qué tipos de superficie acepta el alta? Persona: los del catálogo v1; se suma a la spec como requisito y como criterio.»",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "nota",
+       "titulo": "SIN VERIFICAR",
+       "lineas": [
+        "Cómo corre Clarify en Spec Kit; si OpenCode corre con el servidor Ollama local, y con qué calidad para Clarify."
+       ],
+       "ancla": "lámina complementaria: pregunta abierta de la variante, que la guía 5 no desarrolla (clarify: T-N8.2.3)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U-N8.3",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "U-N8.3",
+       "n": 4,
+       "nombre": "Del plan al código sobre Clean",
+       "parte": "Parte 1, el diseño",
+       "pregunta": "¿Cómo paso de la spec al código por capas, sin que el asistente decida?",
+       "ancla": "guía 5, U-N8.3"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 1, U-N1.4 a U-N1.6",
+        "→ guía 2, U-N5.2",
+        "→ Entorno, U-N6.1"
+       ],
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.3; la guía 5 da lo suyo en «Qué hay que saber antes»"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El orden lo da el Plan:",
+       "cita": "«regla con pruebas, después API, después pantalla»",
+       "fuente": "Plan de Trabajo, citado en el núcleo N8, §4.3"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.3.1",
+       "titulo": "Plan",
+       "es": "El enfoque técnico con nuestro stack y nuestras capas. Detecta ambigüedad y la sube a la spec antes de implementar.",
+       "no_es": "repetir la spec.",
+       "ancla": "temario, N8, T-N8.3.1; N8 §4.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-PLAN",
+       "titulo": "plan.md",
+       "lineas": [
+        "- spec que aborda",
+        "- enfoque con el stack",
+        "- capas, y en qué orden",
+        "- decisiones que firma una persona",
+        "- ambigüedades subidas a la spec",
+        "- contexto del agente (traces)"
+       ],
+       "persona": "lo aprueba antes del código.",
+       "asistente": "propone el enfoque.",
+       "ancla": "temario, U-N8.0, fila 4 plan; guía 5, Plantilla-Plan.md"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Lo dice el curso de SDD (fase 4):",
+       "cita": "«plan first. Have the agent propose the approach, and review it before any code»",
+       "fuente": "el curso de SDD, citado en el temario §5.5.1",
+       "ancla": "temario, U-N8.0, fila 4 plan"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.3.2",
+       "titulo": "Tareas",
+       "es": "Lista ordenada, cada tarea con el criterio que la cierra; orden regla → API → pantalla. La genera el agente y el novel la revisa contra el plan.",
+       "no_es": "una tarea cuya terminación depende de la opinión.",
+       "ancla": "temario, N8, T-N8.3.2; N8 §4.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-TASKS",
+       "titulo": "tasks.md",
+       "lineas": [
+        "- id · tarea · capa",
+        "- criterio que la cierra",
+        "- quién la generó",
+        "- quién la revisó · estado"
+       ],
+       "persona": "revisa el orden y el criterio de cada una.",
+       "asistente": "la genera: «The agent maintains its own task list; you supervise it».",
+       "ancla": "temario, U-N8.0, fila 4 tareas; guía 5, Plantilla-Tasks.md"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "tasks.md de E1:",
+       "estilo": "cita-mono",
+       "cita": "T1 Application: regla del alta, con prueba unitaria · cierra CA-TRA-01-1\nT2 API: alta de tramo, en el contrato · cierra CA-TRA-01-2\nT3 Pantalla: formulario de alta · cierra CA-TRA-01-3",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "malobueno",
+       "malo": "«Hacer el alta»: termina cuando alguien opina.",
+       "bueno": "«T1 · regla del alta · cierra CA-TRA-01-1».",
+       "marca": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.3.3",
+       "titulo": "Implementar con un asistente",
+       "es": "Primero en un modo que no escribe; después tarea por tarea, cerrando cada una con su criterio. Las herramientas, con una condición del temario: datos inventados del caso, nunca reales.",
+       "no_es": "delegar la decisión.",
+       "ancla": "temario, N8, T-N8.3.3; N8 §4.3; guía 5, T-N8.3.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-COD",
+       "titulo": "código de la tarea",
+       "lineas": [
+        "- rama corta, de 8 h o menos",
+        "- cerrada con su criterio"
+       ],
+       "persona": "confirma cada paso.",
+       "asistente": "ejecuta."
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "El modo que no escribe, en Claude Code:",
+       "cita": "«Shift+Tab into plan mode puts Claude in read-only»",
+       "fuente": "el curso de SDD, citado en el núcleo N8, §4.3",
+       "ancla": "N8 §4.3, T-N8.3.3 (R6 §1)"
+      },
+      {
+       "t": "nota",
+       "titulo": "Cuándo sobra el ciclo",
+       "lineas": [
+        "En un cambio que se dice en una frase: «just ask for it. Skip the plan».",
+        "Böckeler halló el flujo completo desproporcionado para un problema chico."
+       ],
+       "ancla": "temario, U-N8.0, Metodología, cierre; N8 §4.3, «El costo»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U-N8.4",
+   "filas": [
+    {
+     "izq": [
+      {
+       "t": "paso",
+       "id": "U-N8.4",
+       "n": 5,
+       "nombre": "Verificar contra la spec",
+       "parte": "Parte 2, las pruebas",
+       "pregunta": "¿Cómo sé que el código hace lo que la spec pide, y qué hago cuando no?",
+       "ancla": "guía 5, U-N8.4"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Antes:",
+       "items": [
+        "→ guía 2, U-N5.2, U-N5.3 y U-N5.5",
+        "→ guía 1, U-N3.2"
+       ],
+       "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.4; la guía 5 da lo suyo en «Qué hay que saber antes»"
+      }
+     ],
+     "der": [
+      {
+       "t": "ejemplo",
+       "rotulo": "Los dos escenarios del paso:",
+       "cita": "«E1, alta de un tramo» deja el tramo; «E2, alta de un activo (bacheo) con valores de catálogo» lo reutiliza y cambia el comportamiento.",
+       "fuente": "temario, §2.1; núcleo N8, §4.4"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.4.1",
+       "titulo": "Verificación de conformidad",
+       "es": "Un caso de prueba por criterio, y la matriz sin filas vacías. Se revisa contra los criterios, no contra el diff.",
+       "no_es": "juzgar si el código es bueno: es condición necesaria, no suficiente.",
+       "ancla": "temario, N8, T-N8.4.1; N8 §4.4"
+      },
+      {
+       "t": "remisiones",
+       "rotulo": "Opcional:",
+       "items": [
+        "contrato OpenAPI en el pipeline → Entorno, U-N6.6"
+       ],
+       "ancla": "guía 5, T-N8.4.1: remite a U-N6.6 (complemento de entorno)"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-MATRIZ",
+       "titulo": "matriz criterio → prueba",
+       "lineas": [
+        "- criterio",
+        "- prueba",
+        "- tipo, según la capa",
+        "- resultado",
+        "- fila vacía, marcada"
+       ],
+       "persona": "revisa y firma.",
+       "asistente": "corre las pruebas; un subagente revisor puede preparar la matriz.",
+       "ancla": "temario, U-N8.0, fila 4 verificar; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"
+      }
+     ],
+     "der": [
+      {
+       "t": "tabla",
+       "titulo": "Matriz de E1:",
+       "anchos": [
+        0.3,
+        0.38,
+        0.32
+       ],
+       "encabezado": [
+        "Criterio",
+        "Prueba",
+        "Resultado"
+       ],
+       "filas": [
+        [
+         "CA-TRA-01-1",
+         "unitaria (Application)",
+         "pasa"
+        ],
+        [
+         "CA-TRA-01-2",
+         "integración contra PostGIS",
+         "pasa"
+        ],
+        [
+         "CA-TRA-01-3",
+         "—",
+         "fila vacía: falta la prueba"
+        ]
+       ]
+      },
+      {
+       "t": "texto",
+       "estilo": "marca",
+       "texto": "ILUSTRATIVO"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "texto",
+       "estilo": "tema",
+       "texto": "Las pruebas de la guía 2, aplicadas a la matriz",
+       "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"
+      },
+      {
+       "t": "texto",
+       "texto": "Bloque sin id: la guía 5 las aplica a su matriz; la dueña es la guía 2.",
+       "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"
+      },
+      {
+       "t": "remisiones",
+       "items": [
+        "→ guía 2, U-N5.2 unitarias",
+        "U-N5.3 y U-N5.4 integración",
+        "U-N5.5 E2E",
+        "U-N5.8 verificar la spec",
+        "contraste con la línea tradicional: U-N5.6 y U-N5.7"
+       ],
+       "ancla": "temario, N8, «La guía 5 en dos partes»"
+      }
+     ],
+     "der": [
+      {
+       "t": "nota",
+       "titulo": "Una prueba generada con IA",
+       "lineas": [
+        "Se la ve fallar antes de aceptarla (T-N5.8.2, guía 2)."
+       ],
+       "ancla": "guía 5, U-N8.4: remite a T-N5.8.2 (guía 2)"
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.4.3",
+       "titulo": "Revisión humana y firma",
+       "es": "Recorrer los criterios. Un subagente revisor puede preparar la matriz y marcar criterios sin prueba; la firma sigue siendo de la persona.",
+       "no_es": "leer el diff.",
+       "ancla": "temario, N8, T-N8.4.3"
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-FIRMA",
+       "titulo": "revisión contra la spec",
+       "lineas": [
+        "- criterios recorridos",
+        "- qué es decisión firmada y qué es inferencia del agente"
+       ],
+       "persona": "el compañero revisa; la persona firma.",
+       "asistente": "un subagente revisor marca criterios sin prueba (→ guía 4, T-N11.2.2).",
+       "ancla": "temario, U-N8.0, fila 4 verificar; N8 §4.4, T-N8.4.3"
+      }
+     ],
+     "der": [
+      {
+       "t": "nota",
+       "titulo": "La falsa completitud",
+       "lineas": [
+        "«La forma no acredita cobertura»: una spec que se lee completa puede no cubrir el dominio."
+       ]
+      }
+     ]
+    },
+    {
+     "izq": [
+      {
+       "t": "tema",
+       "id": "T-N8.4.2",
+       "titulo": "Deriva y arcos de vuelta",
+       "es": "Ningún cambio de comportamiento entra por el código.",
+       "no_es": "el nivel de la spec: la deriva dice qué cambia, no cuánto dura la spec.",
+       "ancla": "temario, N8, T-N8.4.2; N8 §4.4"
+      },
+      {
+       "t": "rama",
+       "raiz": "Si el código no hace lo que dice la spec, ¿cuál se corrige?",
+       "ramas": [
+        {
+         "titulo": "Defecto de implementación",
+         "texto": "La spec está bien: se corrige el código."
+        },
+        {
+         "titulo": "Defecto de spec",
+         "texto": "La spec no lo previó: primero la spec, después el código."
+        }
+       ]
+      }
+     ],
+     "cen": [
+      {
+       "t": "artefacto",
+       "id": "A-VUELTA",
+       "titulo": "spec actualizada",
+       "lineas": [
+        "- la spec corregida",
+        "- o un ítem nuevo del backlog",
+        "- o la constitución o la skill, corregidas"
+       ],
+       "persona": "decide.",
+       "asistente": "actualiza lo que se le pide.",
+       "ancla": "temario, U-N8.0, filas ↺"
+      },
+      {
+       "t": "texto",
+       "estilo": "vuelta",
+       "texto": "↺ se realimenta: primero la spec, después el código (vuelve a spec.md)",
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria"
+      },
+      {
+       "t": "texto",
+       "estilo": "vuelta",
+       "texto": "↺ se realimenta: constitución o skill corregida (vuelve a CLAUDE.md)",
+       "ancla": "guía 5, «La lámina de la guía», lámina complementaria"
+      }
+     ],
+     "der": [
+      {
+       "t": "malobueno",
+       "malo": "La spec de museo, o la corrección hecha sólo en el código.",
+       "bueno": "Spec-Anchored: la spec vive con el código y se actualiza (terminado, punto 6).",
+       "fuente": "guía de SDD de referencia, antipatrones"
+      },
+      {
+       "t": "ejemplo",
+       "rotulo": "El cambio de E2:",
+       "cita": "«El bacheo reutiliza el tramo de E1 y pide un comportamiento nuevo: primero se cambia spec.md; después, el código y la matriz.»",
+       "marca": "ILUSTRATIVO"
+      },
+      {
+       "t": "nota",
+       "titulo": "En el mapa-simple",
+       "lineas": [
+        "Esta vuelta es el Backlog vivo y la Retrospective: «se realimenta»."
+       ],
+       "ancla": "temario, U-N8.0, filas ↺, columna «Mapa-simple»"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vueltas": [
+  {
+   "id": "V1",
+   "desde": "A-VUELTA",
+   "hasta": "A-SPEC",
+   "carril": 0,
+   "desde_y": 0.3,
+   "hasta_y": 0.5,
+   "rotulo": "↺ se realimenta: primero la spec, después el código"
+  },
+  {
+   "id": "V2",
+   "desde": "A-VUELTA",
+   "hasta": "A-CONST",
+   "carril": 1,
+   "desde_y": 0.7,
+   "hasta_y": 0.5,
+   "rotulo": "↺ se realimenta: constitución o skill corregida"
+  }
+ ],
+ "pie": {
+  "texto": "Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
+  "rotulo": "LG-05 2.1 · pizarra · 2026-12-10",
+  "rotulo_ancho": 760
+ }
+}

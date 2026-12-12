@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    La WebAPI de ID-3: la de ID-1 en I5, compilada desde su carpeta y sin copiarla (los controladores de ID-1 y los que
+    ID-1 toma de EJ-N4.20 y EJ-N3.15), más dos cosas propias de ID-3:
+    - Program.cs: el de ID-1 con tres líneas más (la baja lógica, la capa publicada y su cadena de conexión);
+    - Controllers/CapaController.cs: GET /api/capa, la capa publicada como GeoJSON, para quien tiene sesión.
+  -->
+  <PropertyGroup>
+    <W>$(ID1)src/ID-1.Tramos.WebAPI/</W>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.WebAPI/</A>
+    <C>$(EJ315)src/EJ-N3.15.Tramos.WebAPI/</C>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- De ID-1: sus controladores y la matriz nivel × operación. -->
+    <Compile Include="$(W)Controllers/*.cs;$(W)Cuentas/*.cs" Link="ID-1/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Lo que ID-1 toma de EJ-N4.20 y de EJ-N3.15: las mismas líneas que ID-1.Tramos.WebAPI.csproj. -->
+    <Compile Include="$(A)Controllers/TramosController.cs" Link="EJ-N4.20/Controllers/TramosController.cs" />
+    <Compile Include="$(C)Controllers/CuentasController.cs" Link="EJ-N3.15/Controllers/CuentasController.cs" />
+    <Compile Include="$(C)Cuentas/*.cs;$(C)OpenApi/*.cs" Link="EJ-N3.15/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(A)appsettings.json;$(A)appsettings.Development.json" Link="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ID1)src/ID-1.Tramos.Application/ID-1.Tramos.Application.csproj" />
+    <ProjectReference Include="$(ID1)src/ID-1.Tramos.Contracts/ID-1.Tramos.Contracts.csproj" />
+    <ProjectReference Include="..\ID-3.Tramos.Infrastructure\ID-3.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

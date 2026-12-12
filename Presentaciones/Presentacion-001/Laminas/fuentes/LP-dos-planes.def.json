@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "id": "LP-dos-planes",
+  "archivo": "32-Dos-planes.png",
+  "que_es": "La comparación de los dos planes de ejecución (tradicional y SDD) sobre el mismo alcance. Completada con la tabla «Qué cambia y qué no» de los dos planes."
+ },
+ "bloques": [
+  {
+   "nombre": "cabecera",
+   "tipo": "columna",
+   "x": 48,
+   "y": 36,
+   "w": 1824,
+   "sep": 8,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Dos maneras de planificar el mismo proyecto",
+     "cuerpo": 56,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "El mismo alcance y la misma arquitectura: cambia el camino, no el resultado.",
+     "cuerpo": 40,
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "regla"
+    }
+   ]
+  },
+  {
+   "nombre": "tabla",
+   "tipo": "tabla",
+   "x": 48,
+   "y": 196,
+   "w": 1824,
+   "anchos": [
+    430,
+    697,
+    697
+   ],
+   "pad": 10,
+   "sep": 8,
+   "cuerpo": 40,
+   "filas": [
+    {
+     "encabezado": true,
+     "celdas": [
+      "",
+      "Tradicional (Scrum)",
+      "SDD (Spec Kit)"
+     ]
+    },
+    {
+     "celdas": [
+      "Arranca de",
+      "El problema y la visión",
+      "Una funcionalidad"
+     ]
+    },
+    {
+     "celdas": [
+      "Se baja a",
+      "Épica, historia y tarea",
+      "Spec, plan y tareas"
+     ]
+    },
+    {
+     "celdas": [
+      "Lo hace",
+      "Cada uno su porción, a mano",
+      "Cada uno su spec, con su agente"
+     ]
+    },
+    {
+     "celdas": [
+      "En Jira",
+      "Una épica por capacidad; subtareas por capa",
+      "Una épica por spec; el detalle, en el repo"
+     ]
+    },
+    {
+     "celdas": [
+      "Sprints",
+      "Cuatro, entre los encuentros",
+      "Los mismos; en el 2, las specs"
+     ]
+    }
+   ],
+   "hasta": 900
+  },
+  {
+   "nombre": "igual",
+   "tipo": "caja",
+   "x": 48,
+   "y": 900,
+   "w": 1818,
+   "relleno": "nota",
+   "pad": 14,
+   "hasta": 1044,
+   "contenido": [
+    {
+     "tipo": "texto",
+     "texto": "Igual en los dos: el alcance, las nueve historias, las porciones, los cuatro sprints, la definición de terminado y los datos inventados.",
+     "cuerpo": 40
+    }
+   ]
+  }
+ ]
+}

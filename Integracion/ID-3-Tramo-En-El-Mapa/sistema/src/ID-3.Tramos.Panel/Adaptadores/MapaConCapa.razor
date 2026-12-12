@@ -1,0 +1,95 @@
+@namespace Tramos.Panel.Adaptadores
+@implements IAsyncDisposable
+@using System.Text.Json
+@using Microsoft.JSInterop
+@using Microsoft.Extensions.Configuration
+@using Tramos.Panel.Mapa
+@inject IJSRuntime JS
+@inject IConfiguration Configuracion
+
+@* Propio de ID-3. El adaptador del mapa con capa: el de Leaflet de EJ-N9.7, pero con el bundle de EJ-N9.6 detrás de la
+   costura de EJ-N4.21 (wwwroot/js/capa/main.js importa ./mapa.js). Traduce la capa del puerto a la vista con capa
+   (versión 1): un GeoJSON con posiciones en [longitud, latitud], más el fondo si la configuración lo trae.
+   Es el único archivo del panel que sabe que hay JavaScript y una librería de mapas. *@
+<div @ref="contenedor" class="mapa-con-capa" role="region" aria-label="Mapa de tramos" style="height: 420px; max-width: 760px;"></div>
+<p id="estado-del-mapa" data-dibujados="@(dibujado ? Capa.Tramos.Count : -1)">
+    @(dibujado ? $"Tramos enviados al mapa: {Capa.Tramos.Count}" : "Cargando el mapa…")
+    @if (ultimoAcuse is not null) { <span id="acuse"> · tocado: @ultimoAcuse</span> }
+</p>
+
+@code {
+    private const string RutaDelModulo = "./js/capa/main.js";
+
+    private ElementReference contenedor;
+    private IJSObjectReference? modulo;
+    private DotNetObjectReference<MapaConCapa>? referencia;
+    private bool dibujado;
+    private string? ultimoAcuse;
+
+    [Parameter, EditorRequired] public CapaParaElMapa Capa { get; set; } = default!;
+
+    protected override async Task OnAfterRenderAsync(bool primeraVez)
+    {
+        if (!primeraVez) return;
+        modulo = await JS.InvokeAsync<IJSObjectReference>("import", RutaDelModulo);
+        referencia = DotNetObjectReference.Create(this);
+        await modulo.InvokeVoidAsync("montar", contenedor, referencia);
+        await modulo.InvokeVoidAsync("render", contenedor, new { version = 1, capa = ComoGeoJson(Capa), fondo = Fondo() });
+        dibujado = true;
+        StateHasChanged();
+    }
+
+    // La capa del puerto no trae la superficie ni el largo: el adaptador los manda vacíos, y el mapa pinta el tramo con
+    // el color de «sin dato». Un tramo sin código es un tramo incompleto (punteado).
+    private static object ComoGeoJson(CapaParaElMapa capa) => new
+    {
+        type = "FeatureCollection",
+        features = capa.Tramos.Select(t => new
+        {
+            type = "Feature",
+            geometry = new { type = "LineString", coordinates = t.Puntos.Select(p => new[] { p.Longitud, p.Latitud }) },
+            properties = new
+            {
+                tipo = "tramo",
+                id = t.Id,
+                codigo = t.Codigo,
+                superficie = (string?)null,
+                incompleto = t.Codigo is null,
+                largoDelDibujoM = 0,
+            },
+        }),
+    };
+
+    // El fondo de calles entra sólo por configuración (Mapa__FondoUrl y Mapa__FondoAtribucion) y siempre con su
+    // atribución: sin las dos, el mapa no pide teselas a ningún servidor.
+    private object? Fondo()
+    {
+        var url = Configuracion["Mapa:FondoUrl"];
+        var atribucion = Configuracion["Mapa:FondoAtribucion"];
+        return string.IsNullOrWhiteSpace(url) || string.IsNullOrWhiteSpace(atribucion) ? null : new { url, atribucion };
+    }
+
+    [JSInvokable("TramoActivado")]
+    public Task RecibirAcuse(JsonElement acuse)
+    {
+        ultimoAcuse = acuse.TryGetProperty("codigo", out var codigo) ? codigo.ToString() : acuse.ToString();
+        return InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (modulo is not null)
+            {
+                await modulo.InvokeVoidAsync("destruir", contenedor);
+                await modulo.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // El circuito ya se cerró: no hay navegador al que avisarle.
+        }
+        referencia?.Dispose();
+    }
+}

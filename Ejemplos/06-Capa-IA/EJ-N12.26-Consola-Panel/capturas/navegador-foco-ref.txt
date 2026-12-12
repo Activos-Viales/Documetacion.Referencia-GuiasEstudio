@@ -1,0 +1,5 @@
+R 1280: campo en la página: 0; foco después de «no disponible»: body
+R 768: campo en la página: 0; foco después de «no disponible»: body
+R 390: campo en la página: 0; foco después de «no disponible»: body
+panel R, errores en el registro: 15       Unhandled exception rendering component: Unable to focus an invalid element. |       Microsoft.JSInterop.JSException: Unable to focus an invalid element. | fail: Microsoft.AspNetCore.Components.Server.Circuits.CircuitHost[111]
+[ref rc=0]

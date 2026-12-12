@@ -1,0 +1,9 @@
+# Respuestas del practicante para la segunda vuelta de clarify (ILUSTRATIVO)
+
+Escritas antes de correr /speckit-clarify por segunda vez, después de leer el informe de la primera vuelta y sin ver las preguntas nuevas. Salen de la hoja de requisitos del caso (la historia del alta del tramo, la de la consulta, el diccionario v1 y la matriz de permisos). Los datos son inventados.
+
+1. **Código con formato inválido** (`RX12`, `RN9999004`). El formato del código es una regla del dominio: el alta se rechaza con 422 y el mensaje dice cuál es el formato esperado. Un código que falta, vacío o sólo con espacios, sigue siendo un dato obligatorio que falta: 400.
+2. **Superficie fuera del catálogo** (`Asfalto`, `pavimentada`, ` Pavimentada`). La superficie la valida el contrato de la API: 400, con las superficies admitidas en el mensaje y sin guardar nada. Lo mismo si falta.
+3. **Motivos de las dos clases en un mismo pedido.** Primero se valida la forma del pedido (el contrato): si falla, se responde 400 con todos los motivos de la forma y no se evalúan las reglas. Si la forma está bien, se evalúan las reglas y se responde 422 con todos los motivos de las reglas juntos.
+4. **La consulta entra en esta funcionalidad** (la historia de consulta del caso): un tramo por su identificador, el que asigna el sistema al darlo de alta, y los tramos de una ruta, ordenados por progresiva de origen. Muestra el identificador, el código, la superficie como palabra del catálogo y las dos progresivas, y nada más: ni la fecha ni el autor (quedan guardados), ni la longitud. Un identificador que no existe responde «no encontrado» (404). Consultan el usuario de consulta y el de carga (200); uno sin identificar recibe 401. Esto reemplaza la respuesta 10 de la primera vuelta.
+5. **Fuera de alcance:** la geometría, la baja, la modificación, los bacheos y el alta desde QGIS.

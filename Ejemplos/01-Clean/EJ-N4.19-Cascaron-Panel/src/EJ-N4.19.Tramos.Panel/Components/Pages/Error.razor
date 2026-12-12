@@ -1,0 +1,43 @@
+@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>Error · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">Error</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Ocurrió <em>un error</em></h1>
+        <p>El pedido no se pudo completar.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Detalle</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+<p class="msg-state">
+    @if (ShowRequestId)
+    {
+        <span>Identificador del pedido: <code>@RequestId</code></span>
+    }
+    else
+    {
+        <span>Volvé a intentarlo en unos minutos.</span>
+    }
+</p>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

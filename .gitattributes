@@ -1,0 +1,55 @@
+# Finales de línea del repo de guías.
+# Regla general: Git detecta el texto, lo guarda con LF y lo entrega con el final
+# de línea nativo de cada sistema (CRLF en Windows, LF en Linux y macOS).
+* text=auto
+
+# Visual Studio: la solución va siempre con CRLF, también en Linux.
+*.sln       text eol=crlf
+
+# C# y MSBuild: texto normalizado, final de línea nativo de cada sistema.
+*.cs        text diff=csharp
+*.csproj    text
+*.props     text
+*.targets   text
+*.razor     text
+*.cshtml    text diff=html
+*.json      text
+*.md        text diff=markdown
+*.yml       text
+*.yaml      text
+*.xml       text
+*.mmd       text
+*.py        text diff=python
+
+# Guiones de Windows con CRLF; guiones de Linux con LF, aunque se clonen en Windows.
+*.cmd       text eol=crlf
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+*.sh        text eol=lf
+
+# Archivos sin extensión que se copian a contenedores Linux: LF siempre.
+Dockerfile  text eol=lf
+
+# Binarios: sin conversión ni diff de texto.
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.bmp       binary
+*.pdf       binary
+*.zip       binary
+*.dll       binary
+*.exe       binary
+
+# Fuentes de MAUI (guía 7), imágenes web y datos de mapas y GIS (complemento de mapas).
+*.ttf       binary
+*.otf       binary
+*.woff      binary
+*.woff2     binary
+*.webp      binary
+*.qgz       binary
+*.gpkg      binary
+*.mbtiles   binary
+*.sqlite    binary
+*.db        binary

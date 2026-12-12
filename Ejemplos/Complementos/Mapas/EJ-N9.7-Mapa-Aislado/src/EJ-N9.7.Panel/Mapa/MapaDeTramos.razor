@@ -1,0 +1,12 @@
+@inject IProveedorDeMapa Proveedor
+
+@* El único mapa que conocen las páginas. No dibuja: le pasa la capa al adaptador registrado. *@
+<DynamicComponent Type="Proveedor.Componente" Parameters="parametros" />
+
+@code {
+    [Parameter, EditorRequired] public CapaParaElMapa Capa { get; set; } = default!;
+
+    private Dictionary<string, object?> parametros = new();
+
+    protected override void OnParametersSet() => parametros = new() { ["Capa"] = Capa };
+}

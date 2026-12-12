@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Las pruebas del panel de ID-1 en I3, con una API falsa (bUnit y la fábrica del panel). Las de categoría «Api», contra
+    la API de verdad, quedan ignoradas sin la variable Api__BaseUrl.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel.Tests</RootNamespace>
+    <AssemblyName>Tramos.Panel.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <A>$(EJ420)tests/EJ-N4.20.Tramos.Panel.Tests/</A>
+    <B>$(EJ411)tests/EJ-N4.11.Tramos.Panel.Tests/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- De EJ-N4.20, todas menos dos, que aquí son propias: la fábrica con API falsa (registra los tres clientes) y
+         Fuentes, que dice dónde está el código del panel (en ID-1, en tres carpetas). Con la propia, HojaTests mide
+         el panel que se compila de verdad. -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)PanelConApiFalsa.cs;$(A)Fuentes.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- De EJ-N4.11, las del bacheo con la API falsa. -->
+    <Compile Include="$(B)ListaDeBacheosTests.cs;$(B)FormularioDeBacheoTests.cs" Link="EJ-N4.11/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Las versiones salen del Directory.Packages.props de la raíz del repo. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="bunit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ID-1.Tramos.Panel\ID-1.Tramos.Panel.csproj" />
+  </ItemGroup>
+
+</Project>

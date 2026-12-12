@@ -1,0 +1,48 @@
+<Solution>
+  <!-- La solución de ID-1. Desde I5 suma el catálogo v1 de EJ-N2.I y los casos de EJ-N5.9, por su ruta. Desde I4 suma la porción C (EJ-N3.15 y EJ-N4.12), también por su ruta. Desde I3 tiene proyectos propios, que compilan los archivos de los ejemplos por su ruta,
+       sin copiarlos: el tramo de EJ-N4.20 y el bacheo de EJ-N4.11 (ver Directory.Build.props y cada .csproj). -->
+  <Folder Name="/src/">
+    <Project Path="src/ID-1.Tramos.Domain/ID-1.Tramos.Domain.csproj" />
+    <Project Path="src/ID-1.Tramos.Application/ID-1.Tramos.Application.csproj" />
+    <Project Path="src/ID-1.Tramos.Infrastructure/ID-1.Tramos.Infrastructure.csproj" />
+    <Project Path="src/ID-1.Tramos.Contracts/ID-1.Tramos.Contracts.csproj" />
+    <Project Path="src/ID-1.Tramos.WebAPI/ID-1.Tramos.WebAPI.csproj" />
+    <Project Path="src/ID-1.Tramos.Panel/ID-1.Tramos.Panel.csproj" />
+    <!-- La biblioteca de componentes del ABM, tal cual, por su ruta (como en I2). -->
+    <Project Path="../../Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ID-1.Tramos.Domain.Tests/ID-1.Tramos.Domain.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Application.Tests/ID-1.Tramos.Application.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Infrastructure.Tests/ID-1.Tramos.Infrastructure.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.WebAPI.Tests/ID-1.Tramos.WebAPI.Tests.csproj" />
+    <Project Path="tests/ID-1.Tramos.Panel.Tests/ID-1.Tramos.Panel.Tests.csproj" />
+    <!-- Desde I4: las escrituras con la cuenta de la aplicación, contra la base del sistema (EJ-N5.8). -->
+    <Project Path="tests/ID-1.Tramos.PostGIS.Tests/ID-1.Tramos.PostGIS.Tests.csproj" />
+  </Folder>
+  <!-- Lo que no es .NET entra como archivo de la solución. -->
+  <Folder Name="/sistema/">
+    <File Path="Directory.Build.props" />
+    <File Path="compose.yaml" />
+    <File Path=".env.example" />
+    <File Path="imagenes/api/Dockerfile" />
+    <File Path="imagenes/panel/Dockerfile" />
+    <File Path="db/20-cuentas.sh" />
+    <File Path="db/30-esquema.sh" />
+    <File Path="db/esquema.sql" />
+    <File Path="pruebas/compilar.sh" />
+    <File Path="pruebas/integracion.yaml" />
+    <File Path="pruebas/integracion.sh" />
+    <File Path="pruebas/probar.sh" />
+    <File Path="db/50-datos.sh" />
+    <File Path="db/cuentas.sql" />
+    <File Path="pruebas/cuentas-de-prueba.yaml" />
+    <File Path="SALIDA-I4.md" />
+    <!-- Desde I5: la aceptación del compromiso (los criterios, la matriz y el guion que arma el informe). -->
+    <File Path="aceptacion/criterios.psv" />
+    <File Path="aceptacion/matriz.psv" />
+    <File Path="pruebas/aceptacion.sh" />
+    <File Path="db/generar-esquema.sh" />
+    <File Path="SALIDA-I5.md" />
+  </Folder>
+</Solution>

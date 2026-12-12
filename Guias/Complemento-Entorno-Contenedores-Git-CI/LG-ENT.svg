@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="8268" viewBox="0 0 2400 8268">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#3C3C3C"/></marker><marker id="puntag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#3C3C3C"/></marker></defs>
+<rect x="0" y="0" width="2400" height="8268" fill="#FFFFFF"/>
+<rect x="40" y="404.2" width="6" height="31.1" fill="#B5B5B5"/>
+<rect x="40" y="496.2" width="6" height="58.2" fill="#B5B5B5"/>
+<rect x="1540" y="44" width="790" height="183.2" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="247.2" width="790" height="214.3" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="40" y="883.2" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="972.5" width="10" height="10" fill="#141414"/>
+<rect x="44" y="1079.4" width="10" height="10" fill="#141414"/>
+<rect x="44" y="1216.8" width="10" height="10" fill="#141414"/>
+<rect x="44" y="1450.6" width="10" height="10" fill="#141414"/>
+<rect x="64" y="1583.9" width="6" height="22.9" fill="#B5B5B5"/>
+<rect x="64" y="1618.3" width="6" height="22.9" fill="#B5B5B5"/>
+<rect x="64" y="1771.9" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="527" y="1771.9" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="1000" y="792.6" width="480" height="304.7" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1540" y="829" width="6" height="87.4" fill="#B5B5B5"/>
+<rect x="1540" y="999.4" width="726" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="1055.2" width="610.4" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="1110.9" width="449.2" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="1166.7" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="2109.1" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="2198.4" width="10" height="10" fill="#141414"/>
+<rect x="44" y="2335.8" width="10" height="10" fill="#141414"/>
+<rect x="44" y="2473.1" width="10" height="10" fill="#141414"/>
+<rect x="44" y="2708.2" width="10" height="10" fill="#141414"/>
+<rect x="64" y="2946.8" width="433" height="167.2" fill="#EDEDED"/>
+<rect x="527" y="2946.8" width="433" height="167.2" fill="#EDEDED"/>
+<rect x="1000" y="1971.1" width="480" height="217.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1540" y="2007.4" width="6" height="87.4" fill="#B5B5B5"/>
+<rect x="1540" y="2145.5" width="790" height="125.1" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="2321" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="3323.7" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="3412.9" width="10" height="10" fill="#141414"/>
+<rect x="44" y="3519.9" width="10" height="10" fill="#141414"/>
+<rect x="44" y="3687.6" width="10" height="10" fill="#141414"/>
+<rect x="44" y="3824.9" width="10" height="10" fill="#141414"/>
+<rect x="64" y="4129.7" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="527" y="4129.7" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="1000" y="3204.1" width="480" height="246.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1540" y="3240.4" width="6" height="119.1" fill="#B5B5B5"/>
+<rect x="1540" y="3410.2" width="790" height="156.2" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="3584.4" width="790" height="154.2" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="3788.9" width="667" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="3844.6" width="611.3" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="4527.8" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="4617.1" width="10" height="10" fill="#141414"/>
+<rect x="44" y="4851" width="10" height="10" fill="#141414"/>
+<rect x="64" y="5157" width="433" height="138.2" fill="#EDEDED"/>
+<rect x="527" y="5157" width="433" height="138.2" fill="#EDEDED"/>
+<rect x="1000" y="4437.3" width="480" height="246.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1540" y="4473.6" width="6" height="55.8" fill="#B5B5B5"/>
+<rect x="1540" y="4612.4" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="4697.2" width="552.7" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="4752.9" width="557.5" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="5504.8" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="5594.1" width="10" height="10" fill="#141414"/>
+<rect x="44" y="5701" width="10" height="10" fill="#141414"/>
+<rect x="44" y="5934.9" width="10" height="10" fill="#141414"/>
+<rect x="44" y="6072.2" width="10" height="10" fill="#141414"/>
+<rect x="64" y="6205.5" width="6" height="22.9" fill="#B5B5B5"/>
+<rect x="64" y="6239.9" width="6" height="53.3" fill="#B5B5B5"/>
+<rect x="1000" y="5385.2" width="480" height="246.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1000" y="5701.8" width="480" height="217.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="1540" y="5421.6" width="6" height="87.4" fill="#B5B5B5"/>
+<rect x="1540" y="5559.6" width="790" height="156.2" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="5766.2" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="5851" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="5935.7" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="6464.1" width="6" height="53.3" fill="#B5B5B5"/>
+<rect x="40" y="6532.9" width="6" height="22.9" fill="#B5B5B5"/>
+<rect x="1000" y="6406.6" width="1330" height="336.1" fill="#F4F4F4" stroke="#141414" stroke-width="3.5"/>
+<rect x="40" y="7050.8" width="6" height="63.2" fill="#B5B5B5"/>
+<rect x="44" y="7140.1" width="10" height="10" fill="#141414"/>
+<rect x="44" y="7277.4" width="10" height="10" fill="#141414"/>
+<rect x="64" y="7485.6" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="527" y="7485.6" width="433" height="109.1" fill="#EDEDED"/>
+<rect x="1000" y="6931.2" width="480" height="217.6" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="8 6"/>
+<rect x="1540" y="6967.5" width="6" height="55.8" fill="#B5B5B5"/>
+<rect x="1540" y="7073.9" width="790" height="123.1" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="1540" y="7247.4" width="549.5" height="45.7" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="7303.2" width="790" height="74.8" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="40" y="8002.1" width="84" height="34" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4"/>
+<rect x="40" y="8064.1" width="84" height="34" fill="#EDEDED" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="8 6"/>
+<rect x="760" y="7940.1" width="6" height="34" fill="#B5B5B5"/>
+<rect x="760" y="8002.1" width="84" height="34" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1.5"/>
+<rect x="760" y="8064.1" width="84" height="34" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2" rx="6"/>
+<rect x="1540" y="7929.2" width="790" height="133.1" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+<polyline points="40,590.2 2330,590.2" fill="none" stroke="#141414" stroke-width="3"/>
+<polyline points="524,1313.2 524,1424.1" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="512,1727.9 512,1747.9 280.5,1747.9 280.5,1771.9" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="512,1727.9 512,1747.9 743.5,1747.9 743.5,1771.9" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="40,1941.1 2330,1941.1" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="524,2599.9 524,2681.7" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="512,2902.8 512,2922.8 280.5,2922.8 280.5,2946.8" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="512,2902.8 512,2922.8 743.5,2922.8 743.5,2946.8" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="1240,1097.3 1240,1971.1" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="40,3174.1 2330,3174.1" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="524,3921.4 524,4032.2" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="512,4085.7 512,4105.7 280.5,4105.7 280.5,4129.7" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="512,4085.7 512,4105.7 743.5,4105.7 743.5,4129.7" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="1240,2188.6 1240,3204.1" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="40,4298.8 2330,4298.8" fill="none" stroke="#141414" stroke-width="3"/>
+<polyline points="524,4713.5 524,4824.4" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="524,4977.7 524,5059.6" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="512,5113 512,5133 280.5,5133 280.5,5157" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="512,5113 512,5133 743.5,5133 743.5,5157" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="1240,3450.7 1240,4437.3" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="40,5355.2 2330,5355.2" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="524,5797.5 524,5908.3" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="1240,4683.9 1240,5385.2" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="1240,5631.8 1240,5701.8" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="40,6366.6 2330,6366.6" fill="none" stroke="#9A9A9A" stroke-width="1.2"/>
+<polyline points="1240,5919.4 1240,6406.6" fill="none" stroke="#3C3C3C" stroke-width="2.2" marker-end="url(#puntag)"/>
+<polyline points="40,6792.7 2330,6792.7" fill="none" stroke="#141414" stroke-width="3"/>
+<polyline points="512,7441.6 512,7461.6 280.5,7461.6 280.5,7485.6" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="512,7441.6 512,7461.6 743.5,7461.6 743.5,7485.6" fill="none" stroke="#3C3C3C" stroke-width="1.4" marker-end="url(#punta)"/>
+<polyline points="1240,7148.8 1240,7632.8 2368,7632.8 2368,742.6 1240,742.6 1240,792.6" fill="none" stroke="#3C3C3C" stroke-width="2.2" stroke-dasharray="12 7" marker-end="url(#puntag)"/>
+<polyline points="40,7654.8 2330,7654.8" fill="none" stroke="#141414" stroke-width="3"/>
+<polyline points="40,8143.1 124,8143.1" fill="none" stroke="#3C3C3C" stroke-width="1.8" marker-end="url(#punta)"/>
+<polyline points="40,8218.1 124,8218.1 124,8192.1 50,8192.1" fill="none" stroke="#3C3C3C" stroke-width="2.2" stroke-dasharray="12 7" marker-end="url(#puntag)"/>
+<text x="40" y="73.8" font-family="DejaVu Sans" font-size="32" fill="#4A4A4A" xml:space="preserve">Cómo se pasa de un repositorio que comparten tres personas a un sistema que otra</text>
+<text x="40" y="116" font-family="DejaVu Sans" font-size="32" fill="#4A4A4A" xml:space="preserve">persona levanta desde cero, en una computadora que nunca lo tuvo</text>
+<text x="40" y="193" font-family="DejaVu Sans" font-size="50" fill="#141414" font-weight="bold" xml:space="preserve">Entorno, contenedores, Git y CI: el mismo</text>
+<text x="40" y="259" font-family="DejaVu Sans" font-size="50" fill="#141414" font-weight="bold" xml:space="preserve">repositorio, el mismo sistema</text>
+<text x="40" y="304.8" font-family="DejaVu Sans" font-size="24" fill="#4A4A4A" xml:space="preserve">Complemento de entorno (núcleo N6) · 6 capítulos, 20 temas y la ficha H-2 · no tiene número de guía: se lee en el</text>
+<text x="40" y="336.5" font-family="DejaVu Sans" font-size="24" fill="#4A4A4A" xml:space="preserve">paso de cada ruta que lo usa</text>
+<text x="40" y="389.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">La pregunta que abre:</text>
+<text x="62" y="430.1" font-family="DejaVu Sans" font-size="30" fill="#141414" xml:space="preserve">¿Cómo levanta el sistema en una computadora que nunca lo tuvo?</text>
+<text x="40" y="481.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">La tesis:</text>
+<text x="62" y="517.4" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">«El mismo repositorio, en otra computadora, da el mismo sistema»: el mismo SDK y las mismas etiquetas de</text>
+<text x="62" y="550.4" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">imagen, no la misma imagen byte a byte.</text>
+<text x="1558" y="83.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Lo que no tiene unidad</text>
+<text x="1558" y="114.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">CD, SBOM, Kubernetes y GitFlow con ramas de versión exceden</text>
+<text x="1558" y="143.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">al proyecto.</text>
+<text x="1558" y="174.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">La guía los nombra sólo como «qué no es» (T-N6.1.2, T-N6.5.1,</text>
+<text x="1558" y="203.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">T-N6.6.1) y no los enseña.</text>
+<text x="1558" y="286.6" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Escenarios</text>
+<text x="1558" y="318" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">E4 es el propio: demostración en otra computadora,</text>
+<text x="1558" y="347.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">contenedores desde cero.</text>
+<text x="1558" y="378.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">E1 y E2 se demuestran encima del sistema levantado; E7 entra</text>
+<text x="1558" y="407.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">por la rutina de ramas y revisión.</text>
+<text x="1558" y="438.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">No toca E3, E5 ni E6.</text>
+<text x="40" y="637.9" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">Parte 1 · Antes de la guía 1: el repositorio, la</text>
+<text x="40" y="680.2" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">base y el entorno</text>
+<text x="40" y="826.1" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 1: Git y ramas cortas</text>
+<text x="40" y="862.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.1 · esencial · E7, E4 · C1 · EJ-N6.1 a EJ-N6.3</text>
+<text x="62" y="906.3" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Cómo trabajamos tres personas sobre el mismo código sin</text>
+<text x="62" y="942" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">pisarnos y sabiendo quién cambió qué?</text>
+<text x="64" y="986.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.1.1</text>
+<text x="64" y="1018.4" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Repositorio, commit, historia</text>
+<text x="64" y="1049.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Registro de cambios con autor · no es un respaldo.</text>
+<text x="64" y="1093.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.1.2</text>
+<text x="64" y="1125.4" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">GitHub flow</text>
+<text x="64" y="1156.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Rama de 8 h de trabajo o menos, y 7 días corridos como tope, y PR</text>
+<text x="64" y="1187.3" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">(pedido de integración) revisado · no es GitFlow.</text>
+<text x="64" y="1231.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.1.3</text>
+<text x="64" y="1262.7" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Secretos y .gitignore</text>
+<text x="64" y="1294.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Fuera del repositorio aun si el repositorio es privado.</text>
+<text x="88" y="1331.7" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="1360.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Un archivo de configuración</text>
+<text x="88" y="1389.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">versionado con la clave «de</text>
+<text x="88" y="1418.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">prueba».</text>
+<text x="536" y="1331.7" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="1360.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">.env.example dice qué variable hace</text>
+<text x="536" y="1389.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">falta, sin valor; el valor no viaja con</text>
+<text x="536" y="1418.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">el clon.</text>
+<text x="64" y="1465.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.1.4</text>
+<text x="64" y="1496.5" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Licencia, autoría, avisos</text>
+<text x="64" y="1528.1" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Licencia OSI y avisos de terceros: quien recibe el sistema sabe de quién es</text>
+<text x="64" y="1558.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">cada parte y bajo qué licencia.</text>
+<text x="86" y="1603.3" font-family="DejaVu Sans" font-size="23" fill="#4A4A4A" xml:space="preserve">Pregunta guía: ¿qué archivo no debería estar en el repositorio?</text>
+<text x="86" y="1637.7" font-family="DejaVu Sans" font-size="23" fill="#4A4A4A" xml:space="preserve">Cierre: la prueba exploratoria vive en una rama sin integrar.</text>
+<text x="64" y="1692" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Una historia del equipo se vuelve trabajo en Git según la</text>
+<text x="64" y="1722.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">metodología:</text>
+<text x="78" y="1805.3" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• En B (tradicional)</text>
+<text x="78" y="1834.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">la historia y sus criterios se</text>
+<text x="78" y="1863.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">vuelven una rama y un PR.</text>
+<text x="541" y="1805.3" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• En C (con SDD)</text>
+<text x="541" y="1834.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">además se versionan la spec, el</text>
+<text x="541" y="1863.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">plan y las tareas.</text>
+<text x="1240" y="833" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">Repositorio del caso</text>
+<text x="1018" y="870.8" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">historia: quién, qué y cuándo</text>
+<text x="1018" y="899.8" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">rama corta → PR revisado → main</text>
+<text x="1018" y="928.9" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">.gitignore</text>
+<text x="1018" y="957.9" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">.env.example (sin valores)</text>
+<text x="1018" y="986.9" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">LICENSE · autores</text>
+<text x="1018" y="1016" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">avisos de terceros:</text>
+<text x="1018" y="1045" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  componente, versión, licencia,</text>
+<text x="1018" y="1074.1" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  URL de la licencia, condición</text>
+<text x="1540" y="814" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="849.3" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«El commit “Agrega el catálogo de tipos de activo” dice</text>
+<text x="1562" y="881" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">quién lo hizo y cuándo; si rompe el alta del bacheo, se</text>
+<text x="1562" y="912.7" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">revierte sin perder lo demás.»</text>
+<text x="1562" y="942.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— ILUSTRATIVO</text>
+<text x="1540" y="988.5" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="1029.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, T-N3.5.2 (dónde vive el secreto y cómo lo lee la API)</text>
+<text x="1550" y="1085.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 3, U-N7.3 · U-N7.4 (la historia y sus criterios)</text>
+<text x="1550" y="1141.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 5, U-N8.3 (spec, plan y tareas)</text>
+<text x="1550" y="1197.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">← la piden: guía 1, U-N2.3 · guía 3 (su metodología) · guía 5,</text>
+<text x="1550" y="1226.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   U-N8.3 · guía 7, U-N13.7</text>
+<text x="1540" y="733.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold" xml:space="preserve">↓ se realimenta: vuelve desde el paso 6 (CI)</text>
+<text x="40" y="2004.5" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 2: Contenedores, imágenes,</text>
+<text x="40" y="2052.1" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">volúmenes</text>
+<text x="40" y="2088.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.2 · esencial · E4, E1 · C3 · EJ-N6.4 a EJ-N6.6</text>
+<text x="62" y="2132.3" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Cómo tengo la base de datos del caso en mi equipo, igual que</text>
+<text x="62" y="2167.9" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">en el de mis compañeros, sin instalarla?</text>
+<text x="64" y="2212.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.1</text>
+<text x="64" y="2244.3" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Contenedor frente a VM</text>
+<text x="64" y="2275.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Un proceso aislado que corre una imagen inmutable · no es una VM</text>
+<text x="64" y="2306.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">(máquina virtual).</text>
+<text x="64" y="2350.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.2</text>
+<text x="64" y="2381.7" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Imagen de PostGIS</text>
+<text x="64" y="2413.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Basada en la imagen oficial de postgres; trae PostGIS. Versión fija:</text>
+<text x="64" y="2443.6" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">postgis/postgis:18-3.7.</text>
+<text x="64" y="2487.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.3</text>
+<text x="64" y="2519" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Volumen y bind mount</text>
+<text x="64" y="2550.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">El volumen sobrevive al contenedor · no es la capa escribible del</text>
+<text x="64" y="2580.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">contenedor, que se pierde con él.</text>
+<text x="88" y="2618.3" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="2647.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Dejar los datos en la capa escribible:</text>
+<text x="88" y="2676.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">se borran con el contenedor.</text>
+<text x="536" y="2618.3" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="2647.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Un volumen nombrado: sobrevive a</text>
+<text x="536" y="2676.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">borrar y recrear (EJ-N6.6).</text>
+<text x="64" y="2722.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.2.4</text>
+<text x="64" y="2754.2" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">El motor</text>
+<text x="64" y="2785.7" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Docker Engine 29.10.1 y Compose v5.8.1, licencia Apache 2.0 (las</text>
+<text x="64" y="2816" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">confirma el piloto) · no es Docker Desktop, que no va en el organismo. En</text>
+<text x="64" y="2846.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Windows, el motor lo fija el organismo (pregunta abierta L-3).</text>
+<text x="64" y="2897.3" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Dónde quedan los datos que escribe el contenedor:</text>
+<text x="78" y="2980.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• Volumen nombrado</text>
+<text x="78" y="3009.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">sobrevive al contenedor; es el que</text>
+<text x="78" y="3038.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">usa la base (EJ-N6.6).</text>
+<text x="541" y="2980.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• Bind mount</text>
+<text x="541" y="3009.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">una carpeta del equipo montada</text>
+<text x="541" y="3038.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">adentro; lo que el contenedor</text>
+<text x="541" y="3067.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">escribe como root queda de root</text>
+<text x="541" y="3096.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">(EJ-N6.5).</text>
+<text x="1240" y="2011.4" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">PostGIS en un contenedor</text>
+<text x="1018" y="2049.2" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">imagen: postgis/postgis:18-3.7</text>
+<text x="1018" y="2078.2" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  (candidata, SIN VERIFICAR)</text>
+<text x="1018" y="2107.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">volumen nombrado → los datos</text>
+<text x="1018" y="2136.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">borrar y recrear el contenedor:</text>
+<text x="1018" y="2165.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  los datos siguen ahí</text>
+<text x="1540" y="1992.5" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="2027.7" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«Clono el repositorio, levanto PostGIS y tengo los tramos de</text>
+<text x="1562" y="2059.4" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">prueba igual que mis compañeros. Borro el contenedor, lo</text>
+<text x="1562" y="2091.1" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">recreo y los tramos siguen ahí.»</text>
+<text x="1562" y="2120.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— ILUSTRATIVO</text>
+<text x="1558" y="2184.9" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Un contenedor no es una VM</text>
+<text x="1558" y="2216.3" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">No trae un sistema operativo propio que arranca.</text>
+<text x="1558" y="2247.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Es un proceso aislado sobre una imagen que no cambia.</text>
+<text x="1540" y="2310" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="2351.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">← la piden: guía 1, U-N2.2 · U-N2.6 · guía 4, U-N11.4 · guía 6,</text>
+<text x="1550" y="2380.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   U-N12.3 · guía 7, U-N13.5 · Mapas, U-N9.3</text>
+<text x="40" y="3237.5" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 3: Entorno fijado</text>
+<text x="40" y="3274" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.3 · esencial T-N6.3.1 y T-N6.3.2 · opcional T-N6.3.3 y T-N6.3.4 · E4 ·</text>
+<text x="40" y="3303.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">EJ-N6.7, 6.8, 6.16, 6.17</text>
+<text x="62" y="3346.8" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Qué tiene que declarar el repositorio para que un clon ajeno</text>
+<text x="62" y="3382.4" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">compile igual?</text>
+<text x="64" y="3427.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.3.1</text>
+<text x="64" y="3458.9" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Capas del entorno</text>
+<text x="64" y="3490.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Seis capas; bastan las 1 a 4 (al costado) para que el código dé lo mismo.</text>
+<text x="64" y="3534.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.3.2</text>
+<text x="64" y="3565.8" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">global.json, .gitattributes</text>
+<text x="64" y="3597.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Fijan «mismo SDK» y el mismo fin de línea · no es «misma imagen». Dos</text>
+<text x="64" y="3627.7" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">imágenes «de .NET 10» traen SDK distintos; global.json rechaza la</text>
+<text x="64" y="3658.1" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">desalineada (EJ-N6.17).</text>
+<text x="64" y="3702.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.3.3</text>
+<text x="64" y="3733.5" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Devcontainer (opcional)</text>
+<text x="64" y="3765" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Herramientas dentro de un contenedor definido por devcontainer.json · no</text>
+<text x="64" y="3795.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">lo resuelve todo (EJ-N6.8, contraejemplo).</text>
+<text x="64" y="3839.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.3.4</text>
+<text x="64" y="3870.8" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Etiqueta y digest (opcional)</text>
+<text x="64" y="3902.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">El digest no se mueve; la etiqueta, sí.</text>
+<text x="88" y="3939.8" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="3968.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Suponer que una etiqueta «fija» no</text>
+<text x="88" y="3997.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">cambia: sdk:8.0.425 hoy apunta a</text>
+<text x="88" y="4026.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">otro contenido (EJ-N6.16).</text>
+<text x="536" y="3939.8" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="3968.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Fijar el digest, que no se mueve (y</text>
+<text x="536" y="3997.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">por eso tampoco recibe parches).</text>
+<text x="64" y="4080.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Quién corre dentro del entorno fijado, según la metodología:</text>
+<text x="78" y="4163.1" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• En B (tradicional)</text>
+<text x="78" y="4192.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">el equipo compila con lo que</text>
+<text x="78" y="4221.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">declara el repositorio.</text>
+<text x="541" y="4163.1" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• En C (con SDD)</text>
+<text x="541" y="4192.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">además, el asistente corre dentro</text>
+<text x="541" y="4221.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">del entorno fijado.</text>
+<text x="1240" y="3244.4" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">Entorno fijado</text>
+<text x="1018" y="3282.2" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">global.json → el SDK</text>
+<text x="1018" y="3311.2" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">imágenes con etiqueta y versión</text>
+<text x="1018" y="3340.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">.gitattributes → fin de línea</text>
+<text x="1018" y="3369.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">.editorconfig      (opcional)</text>
+<text x="1018" y="3398.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">devcontainer.json  (opcional)</text>
+<text x="1018" y="3427.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">digest de imagen   (opcional)</text>
+<text x="1540" y="3225.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="3260.7" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«Un clon hecho en Windows y montado en Linux muestra</text>
+<text x="1562" y="3292.4" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">archivos “modificados” sin cambios, bash\r y Permission</text>
+<text x="1562" y="3324.1" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">denied. Con .gitattributes (eol=lf) y el bit de ejecución en el</text>
+<text x="1562" y="3355.8" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">repo, el mismo clon queda limpio.»</text>
+<text x="1562" y="3385.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— EJ-N6.7 · existente</text>
+<text x="1558" y="3449.6" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Las capas 1 a 4 (T-N6.3.1)</text>
+<text x="1558" y="3481" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">1 bytes del fuente · 2 toolchain (SDK)</text>
+<text x="1558" y="3512" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">3 dependencias · 4 SO e imagen base</text>
+<text x="1558" y="3543.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">La falla de una capa inferior no se arregla en una superior.</text>
+<text x="1558" y="3623.7" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Mismo SDK no es misma imagen</text>
+<text x="1558" y="3655.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">La etiqueta sdk:8.0.425 trae hoy el mismo SDK con otro OpenSSL</text>
+<text x="1558" y="3684.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">y otro tzdata (EJ-N6.16).</text>
+<text x="1558" y="3715.3" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Eso pide digest (opcional).</text>
+<text x="1540" y="3777.9" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="3819.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, T-N1.7.3 (las versiones de los paquetes NuGet)</text>
+<text x="1550" y="3875.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">← la piden: guía 7, U-N13.5 (sólo para los ejercicios)</text>
+<text x="40" y="4346.6" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">Parte 2 · Después de la guía 1: el sistema en</text>
+<text x="40" y="4388.8" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">contenedores</text>
+<text x="40" y="4470.8" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 4: Imagen de la aplicación</text>
+<text x="40" y="4507.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.4 · esencial · E1, E2, E4 · EJ-N6.9, EJ-N6.10</text>
+<text x="62" y="4551" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Cómo empaqueto la API y el panel para que corran donde no</text>
+<text x="62" y="4586.6" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">hay SDK?</text>
+<text x="64" y="4631.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.4.1</text>
+<text x="64" y="4663.1" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Dockerfile multi-stage</text>
+<text x="64" y="4694.6" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">El SDK para compilar, el runtime para correr · no es copiar bin.</text>
+<text x="88" y="4732" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="4761" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Copiar la carpeta bin a una imagen</text>
+<text x="88" y="4790.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">armada a mano.</text>
+<text x="536" y="4732" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="4761" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Una etapa de compilación con el</text>
+<text x="536" y="4790.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">SDK y una de ejecución con el</text>
+<text x="536" y="4819.1" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">runtime.</text>
+<text x="64" y="4865.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.4.2</text>
+<text x="64" y="4896.9" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Configuración por variables</text>
+<text x="64" y="4928.4" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">La cadena de conexión le llega a la API por variables de entorno, no escrita</text>
+<text x="64" y="4958.8" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">en un archivo versionado.</text>
+<text x="88" y="4996.2" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="5025.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">La clave en claro en compose.yaml</text>
+<text x="88" y="5054.3" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">(EJ-N6.9, contraejemplo).</text>
+<text x="536" y="4996.2" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="5025.2" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Variables desde .env, que no se</text>
+<text x="536" y="5054.3" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">versiona.</text>
+<text x="64" y="5107.5" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">La imagen se arma en dos etapas:</text>
+<text x="78" y="5190.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• Compilación</text>
+<text x="78" y="5219.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">imagen del SDK (sdk:10.0.404 en</text>
+<text x="78" y="5248.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">EJ-N6.9): compila y publica.</text>
+<text x="541" y="5190.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• Ejecución</text>
+<text x="541" y="5219.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">imagen del runtime</text>
+<text x="541" y="5248.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">(aspnet:10.0.15 en EJ-N6.9): corre</text>
+<text x="541" y="5277.9" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">sin SDK.</text>
+<text x="1240" y="4477.6" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">Dockerfile multi-stage</text>
+<text x="1018" y="4515.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">etapa 1: imagen sdk → compila</text>
+<text x="1018" y="4544.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">etapa 2: imagen aspnet → corre</text>
+<text x="1018" y="4573.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">usuario · puerto</text>
+<text x="1018" y="4602.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">configuración por variables</text>
+<text x="1018" y="4631.6" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">→ imagen de la API</text>
+<text x="1018" y="4660.6" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">→ imagen del panel</text>
+<text x="1540" y="4458.7" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="4494" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«La API de activos viales corre en una imagen sin SDK; la</text>
+<text x="1562" y="4525.6" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">cadena de conexión a PostGIS le llega por una variable.»</text>
+<text x="1562" y="4555.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— ILUSTRATIVO</text>
+<text x="1540" y="4601.4" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="4642.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, U-N1.6 · U-N3.1 · U-N4.1 (el esqueleto, la API y el panel</text>
+<text x="1550" y="4671.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   que se empaquetan)</text>
+<text x="1550" y="4727.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, T-N3.5.2 (cómo lee la API la variable)</text>
+<text x="1550" y="4783.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 2, N5 (la prueba de humo de la imagen)</text>
+<text x="40" y="5418.7" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 5: El sistema desde cero con Compose</text>
+<text x="40" y="5455.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.5 · esencial T-N6.5.1, T-N6.5.2, T-N6.5.4 y H-2 · complementario T-N6.5.3 ·</text>
+<text x="40" y="5484.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">E4 · EJ-N6.11, EJ-N6.12</text>
+<text x="62" y="5527.9" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Cómo levanta otra persona, en otra computadora, la base, la</text>
+<text x="62" y="5563.5" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">API y el panel con un solo comando?</text>
+<text x="64" y="5608.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.5.1</text>
+<text x="64" y="5640" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">compose.yaml</text>
+<text x="64" y="5671.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">La base, la API y el panel juntos, con un solo comando · no es Kubernetes.</text>
+<text x="64" y="5715.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.5.2</text>
+<text x="64" y="5747" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Arranque ordenado</text>
+<text x="64" y="5778.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">service_healthy · no es depends_on solo.</text>
+<text x="88" y="5815.9" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Malo:</text>
+<text x="88" y="5845" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">depends_on solo: la API arranca</text>
+<text x="88" y="5874" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">antes de que la base acepte</text>
+<text x="88" y="5903" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">conexiones.</text>
+<text x="536" y="5815.9" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Bueno:</text>
+<text x="536" y="5845" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">depends_on con condition:</text>
+<text x="536" y="5874" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">service_healthy y un healthcheck en</text>
+<text x="536" y="5903" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">la base.</text>
+<text x="64" y="5949.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.5.3</text>
+<text x="64" y="5980.8" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Respaldo y restauración (complementario)</text>
+<text x="64" y="6012.3" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">El procedimiento es de la guía 1; aquí sólo se suma restaurar sobre el</text>
+<text x="64" y="6042.7" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">servicio y el volumen del Compose.</text>
+<text x="64" y="6086.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.5.4</text>
+<text x="64" y="6118.1" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Guía de instalación</text>
+<text x="64" y="6149.7" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Entregable de la tarea 9: lo que lee alguien del organismo para instalar sin</text>
+<text x="64" y="6180" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">los practicantes · no es la guía de usuario.</text>
+<text x="86" y="6224.9" font-family="DejaVu Sans" font-size="23" fill="#4A4A4A" xml:space="preserve">Pregunta guía: ¿cómo sé que la base está lista y no sólo corriendo?</text>
+<text x="86" y="6259.3" font-family="DejaVu Sans" font-size="23" fill="#4A4A4A" xml:space="preserve">Ensayo de E4 entre pares: otro practicante levanta el sistema con la guía</text>
+<text x="86" y="6289.6" font-family="DejaVu Sans" font-size="23" fill="#4A4A4A" xml:space="preserve">de instalación.</text>
+<text x="1240" y="5425.5" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">compose.yaml</text>
+<text x="1018" y="5463.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">servicios: base → API → panel</text>
+<text x="1018" y="5492.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">imagen con etiqueta</text>
+<text x="1018" y="5521.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">volumen · variables por .env</text>
+<text x="1018" y="5550.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">healthcheck en la base</text>
+<text x="1018" y="5579.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">depends_on:</text>
+<text x="1018" y="5608.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  condition: service_healthy</text>
+<text x="1240" y="5742.1" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">Guía de instalación</text>
+<text x="1018" y="5780" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">qué tiene que existir antes</text>
+<text x="1018" y="5809" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">pasos</text>
+<text x="1018" y="5838" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">comprobación de E4</text>
+<text x="1018" y="5867.1" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">respaldo</text>
+<text x="1018" y="5896.1" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">avisos</text>
+<text x="1540" y="5406.6" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="5441.9" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«Otro practicante clona en su computadora, sigue la guía de</text>
+<text x="1562" y="5473.6" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">instalación y levanta base → API → panel; encima se</text>
+<text x="1562" y="5505.2" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">demuestra el alta de un tramo (E1) y de un bacheo (E2).»</text>
+<text x="1562" y="5535.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— ILUSTRATIVO</text>
+<text x="1558" y="5599" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">H-2 · El manual técnico</text>
+<text x="1558" y="5630.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Entregable de la tarea 9, junto a la guía de instalación.</text>
+<text x="1558" y="5661.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">No es tema ni unidad: es una ficha de hueco.</text>
+<text x="1558" y="5692.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">A CONSTRUIR, en el incremento I5.</text>
+<text x="1540" y="5755.2" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="5796.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, U-N2.2 a U-N2.4 (esquema, migraciones y semilla del</text>
+<text x="1550" y="5825.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   arranque)</text>
+<text x="1550" y="5881.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 1, T-N2.6.1 · T-N2.6.2 · EJ-N2.12 (el procedimiento de</text>
+<text x="1550" y="5910.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   respaldo)</text>
+<text x="1550" y="5966.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">← la piden: guía 1, U-N1.6 (DoD 4) · guía 2, U-N5.4 · guía 6,</text>
+<text x="1550" y="5995.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   U-N12.7</text>
+<text x="40" y="6440.1" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Llegada</text>
+<text x="62" y="6483.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Se comprueba con la cláusula del compromiso: «Desde otra computadora,</text>
+<text x="62" y="6513.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">sistema levantado con contenedores desde cero».</text>
+<text x="62" y="6552.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Y con el punto 4 de la definición de terminado.</text>
+<text x="1030" y="6477.5" font-family="DejaVu Sans" font-size="44" fill="#141414" font-weight="bold" xml:space="preserve">Otra computadora: sistema desde cero (E4)</text>
+<text x="1030" y="6527.9" font-family="DejaVu Sans" font-size="25" fill="#141414" font-weight="bold" xml:space="preserve">El lector llega con:</text>
+<text x="1030" y="6562.9" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">• el repositorio con licencia, autores, avisos, .gitignore y .env.example, y un PR revisado</text>
+<text x="1030" y="6597.9" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">• PostGIS en un contenedor con volumen, que sobrevive a borrar y recrear</text>
+<text x="1030" y="6632.9" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">• el entorno fijado: global.json, etiquetas con versión, .gitattributes</text>
+<text x="1030" y="6667.9" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">• las imágenes de la API y del panel</text>
+<text x="1030" y="6702.9" font-family="DejaVu Sans" font-size="25" fill="#141414" xml:space="preserve">• compose.yaml y la guía de instalación, con las que otro levanta el sistema</text>
+<text x="40" y="6840.5" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">Parte 3 · Con la guía 2: la integración continua</text>
+<text x="40" y="6882.7" font-family="DejaVu Sans" font-size="32" fill="#141414" font-weight="bold" xml:space="preserve">(después de U-N5.4)</text>
+<text x="40" y="6964.7" font-family="DejaVu Sans" font-size="36" fill="#141414" font-weight="bold" xml:space="preserve">Paso 6: Integración continua (opcional)</text>
+<text x="40" y="7001.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">U-N6.6 · opcional, condicionado: «CI si se provee» · E7 · C1 · EJ-N6.2, EJ-N6.13 a</text>
+<text x="40" y="7030.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">EJ-N6.15</text>
+<text x="62" y="7073.9" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">¿Quién comprueba cada cambio antes de integrarlo sin</text>
+<text x="62" y="7109.5" font-family="DejaVu Sans" font-size="27" fill="#141414" xml:space="preserve">depender de que alguien corra las pruebas a mano?</text>
+<text x="64" y="7154.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.6.1</text>
+<text x="64" y="7186" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Qué es CI</text>
+<text x="64" y="7217.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">CI (integración continua): integración verificada por una construcción</text>
+<text x="64" y="7247.9" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">automatizada · no es CD (entrega continua).</text>
+<text x="64" y="7291.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">T-N6.6.2</text>
+<text x="64" y="7323.3" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">Anatomía de un workflow</text>
+<text x="64" y="7354.8" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">on, jobs, runs-on, steps. GitHub Actions es un supuesto de la comisión: el</text>
+<text x="64" y="7385.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Plan no nombra plataforma.</text>
+<text x="64" y="7436.1" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Quién decide qué en la CI:</text>
+<text x="78" y="7519" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• La guía 2</text>
+<text x="78" y="7548.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">decide qué suites corren en cada</text>
+<text x="78" y="7577.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">integración (U-N5.8).</text>
+<text x="541" y="7519" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">• Este complemento</text>
+<text x="541" y="7548.4" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">dice dónde está escrito y cuándo</text>
+<text x="541" y="7577.5" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">corre.</text>
+<text x="1240" y="6971.5" font-family="DejaVu Sans Mono" font-size="24" fill="#141414" font-weight="bold" text-anchor="middle" xml:space="preserve">Workflow de CI</text>
+<text x="1018" y="7009.3" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">on: cada PR</text>
+<text x="1018" y="7038.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">jobs:</text>
+<text x="1018" y="7067.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  runs-on: …</text>
+<text x="1018" y="7096.4" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">  steps: compila · prueba</text>
+<text x="1018" y="7125.5" font-family="DejaVu Sans Mono" font-size="22" fill="#141414" xml:space="preserve">→ PR en verde o en rojo</text>
+<text x="1540" y="6952.6" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Ejemplo del caso:</text>
+<text x="1562" y="6987.9" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">«Un PR rompe una prueba del alta del bacheo: la CI lo deja</text>
+<text x="1562" y="7019.5" font-family="DejaVu Sans" font-size="24" fill="#141414" xml:space="preserve">en rojo y no se integra hasta que vuelve a verde.»</text>
+<text x="1562" y="7049.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">— ILUSTRATIVO</text>
+<text x="1558" y="7113.3" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Contraste (EJ-N6.2)</text>
+<text x="1558" y="7144.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Un control de secretos de un repositorio documental no es la CI</text>
+<text x="1558" y="7173.8" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">del sistema.</text>
+<text x="1540" y="7236.5" font-family="DejaVu Sans" font-size="23" fill="#141414" font-weight="bold" xml:space="preserve">Remisiones:</text>
+<text x="1550" y="7277.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ guía 2, U-N5.8 · T-N5.8.1 (qué suites corren)</text>
+<text x="1550" y="7333.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">← la piden: guía 2, U-N5.8 · guía 5 (CI del contrato OpenAPI,</text>
+<text x="1550" y="7362.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">   opcional) · guía 7, U-N13.7</text>
+<text x="1540" y="7420.1" font-family="DejaVu Sans" font-size="26" fill="#141414" font-weight="bold" xml:space="preserve">↺ se realimenta</text>
+<text x="1540" y="7451.7" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">Un PR en rojo no se integra: vuelve a su rama (paso 1) hasta</text>
+<text x="1540" y="7482" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">quedar en verde.</text>
+<text x="40" y="7710.8" font-family="DejaVu Sans" font-size="28" fill="#141414" font-weight="bold" xml:space="preserve">Quién llega a este complemento (rutas de lectura)</text>
+<text x="64" y="7747.1" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">• RL-1: los pasos 1 a 3 antes de la guía 1; los pasos 4 y 5 entre la guía 1 y la 2; el paso 6 dentro de la guía 2, entre U-N5.4 y U-N5.8.</text>
+<text x="64" y="7781.5" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">• RL-2: igual que RL-1; la guía 5 pide el paso 1 en U-N8.3. RL-3: igual, más el paso 2 antes de U-N12.3 y la lectura del paso 5 en U-N12.7.</text>
+<text x="64" y="7815.8" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">• RL-4 (la PPS): paso 1 desde el inicio; pasos 2 y 3 en T5; pasos 4 y 5 en T6–T7; T-N6.5.4 y H-2 en T9–T10; el paso 6, opcional condicionado.</text>
+<text x="64" y="7850.2" font-family="DejaVu Sans" font-size="23" fill="#141414" xml:space="preserve">• RL-5: por pregunta, a la sección dueña. RL-6 (la app de captura): los seis pasos enteros.</text>
+<text x="40" y="7915.2" font-family="DejaVu Sans" font-size="28" fill="#141414" font-weight="bold" xml:space="preserve">Cómo se lee</text>
+<text x="40" y="7964.6" font-family="DejaVu Sans" font-size="22" fill="#141414" font-weight="bold" xml:space="preserve">Paso n</text>
+<text x="144" y="7956.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Paso n = un capítulo de la guía (una unidad), con su</text>
+<text x="144" y="7985.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">pregunta</text>
+<text x="144" y="8018.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Caja gris monoespaciada = el artefacto que deja el</text>
+<text x="144" y="8047.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">paso</text>
+<text x="144" y="8080.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Caja punteada = opcional</text>
+<text x="144" y="8142.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Flecha = de un artefacto al siguiente</text>
+<text x="144" y="8204.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Flecha de vuelta = se realimenta</text>
+<text x="780" y="7964.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">«…»</text>
+<text x="864" y="7956.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Entre comillas = ejemplo del caso vial</text>
+<text x="864" y="7985.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">(ILUSTRATIVO si no sale de una fuente)</text>
+<text x="864" y="8018.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Recuadro blanco = nota: qué no es</text>
+<text x="768" y="8089.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">→ g. n</text>
+<text x="864" y="8080.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">→ guía n = remisión; ← = quién la pide</text>
+<text x="760" y="8150.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">E4 · C1</text>
+<text x="864" y="8142.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">Ficha: E = escenario · C = contexto (C1 método, C3</text>
+<text x="864" y="8171.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">alcance) · DoD = definición de terminado · Tn =</text>
+<text x="864" y="8200.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">tarea del plan · In = incremento</text>
+<text x="1560" y="7972.4" font-family="DejaVu Sans" font-size="25" fill="#141414" font-weight="bold" xml:space="preserve">LG-ENT 2.0 · pizarra · 2026-12-08</text>
+<text x="1560" y="8008.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">Fuentes: el complemento de entorno (capítulos U-N6.1 a U-N6.6 y</text>
+<text x="1560" y="8037.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">sus temas) y el temario 2.1.1, §5.8.1</text>
+</svg>

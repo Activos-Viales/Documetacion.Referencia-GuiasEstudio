@@ -1,0 +1,68 @@
+inicio: 2026-12-09T19:42:56Z
+$ node --version
+v24.18.1
+IA__Endpoint=http://guias-ia-gateway IA__Modelo=qwen3.5:4b
+$ npm install --no-audit --no-fund playwright-core@1.62.1
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ node navegador-modelo.mjs
+[   0.0 s] GET /api/version 200 {"version":"0.40.11"}
+[   0.0 s] GET /api/tags 200 [{"nombre":"qwen3.5:4b","digest":"d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04","tamano":3324173934}]
+[   0.0 s] panel M (redacción con modelo) en http://127.0.0.1:5085 {"Consola__Redaccion":"modelo","IA__Proveedor":"ollama","IA__Endpoint":"http://guias-ia-gateway","IA__Modelo":"qwen3.5:4b","IA__Contexto":"2048"}
+[   0.9 s] Chromium 151.0.7922.34
+[   0.9 s] ===== 1280 px · ¿Qué es una progresiva? =====
+[   1.3 s] OK    1280 progresiva: la IA está encendida encendida
+[   3.0 s] OK    1280 progresiva: data-estado mientras llegan las partes Redactando
+[   3.0 s] 1280 progresiva: borrador «Una progresiva es el número»
+[   3.0 s] 1280 progresiva: más de 20 caracteres del modelo a los 1.7 s
+[   3.0 s] captura capturas/n12.26-m1-redactando-progresiva-1280.png
+[  16.4 s] 1280 progresiva: terminó a los 15.1 s · data-estado Respuesta
+[  16.4 s] 1280 progresiva: fija     «Progresiva: el kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo.»
+[  16.4 s] 1280 progresiva: mostrada «Una progresiva es el número que indica el kilómetro exacto de la ruta donde comienza o termina un tramo vial, o la ubicación específica de un bacheo. Este dato permite a los técnicos identificar con precisión la posición del defecto en la carretera para su reparación.»
+[  16.4 s] 1280 progresiva: origen «Redactado con IA: verificá» · aviso «(sin aviso)»
+[  16.4 s] OK    1280 progresiva: lo mostrado es la redacción con su rótulo, o la fija con el suyo 
+[  16.4 s] OK    1280 progresiva: no queda borrador 
+[  16.5 s] captura capturas/n12.26-m1-resultado-progresiva-1280.png
+[  16.5 s] ===== 1280 px · ¿Qué es un bacheo? =====
+[  16.7 s] OK    1280 bacheo: la IA está encendida encendida
+[  18.7 s] OK    1280 bacheo: data-estado mientras llegan las partes Redactando
+[  18.7 s] 1280 bacheo: borrador «El bacheo se refiere al»
+[  18.7 s] 1280 bacheo: más de 20 caracteres del modelo a los 2.0 s
+[  18.7 s] captura capturas/n12.26-m2-redactando-bacheo-1280.png
+[  31.3 s] 1280 bacheo: terminó a los 14.6 s · data-estado Respuesta
+[  31.3 s] 1280 bacheo: fija     «Bacheo: un daño del pavimento registrado sobre un tramo, en un kilómetro y con su área. No es la obra de repararlo.»
+[  31.3 s] 1280 bacheo: mostrada «El bacheo se refiere al estado de deterioro o daño existente en el pavimento que requiere reparación. Es importante distinguir este concepto del trabajo de reparación, ya que el bacheo describe la condición actual del camino y no la acción de arreglarlo.»
+[  31.3 s] 1280 bacheo: origen «Redactado con IA: verificá» · aviso «(sin aviso)»
+[  31.3 s] OK    1280 bacheo: lo mostrado es la redacción con su rótulo, o la fija con el suyo 
+[  31.3 s] OK    1280 bacheo: no queda borrador 
+[  31.3 s] captura capturas/n12.26-m2-resultado-bacheo-1280.png
+[  31.3 s] ===== 390 px · ¿Qué es una progresiva? =====
+[  31.5 s] OK    390 progresiva: la IA está encendida encendida
+[  33.3 s] OK    390 progresiva: data-estado mientras llegan las partes Redactando
+[  33.3 s] 390 progresiva: borrador «Una progresiva es el kil»
+[  33.3 s] 390 progresiva: más de 20 caracteres del modelo a los 1.8 s
+[  33.3 s] captura capturas/n12.26-m3-redactando-progresiva-390.png
+[  40.8 s] 390 progresiva: terminó a los 9.2 s · data-estado Respuesta
+[  40.8 s] 390 progresiva: fija     «Progresiva: el kilómetro de la ruta donde empieza o termina un tramo, o donde está un bacheo.»
+[  40.8 s] 390 progresiva: mostrada «Una progresiva es el kilómetro exacto de la ruta donde comienza o finaliza un tramo vial o se ubica un bacheo.»
+[  40.8 s] 390 progresiva: origen «Redactado con IA: verificá» · aviso «(sin aviso)»
+[  40.8 s] OK    390 progresiva: lo mostrado es la redacción con su rótulo, o la fija con el suyo 
+[  40.8 s] OK    390 progresiva: no queda borrador 
+[  40.8 s] captura capturas/n12.26-m3-resultado-progresiva-390.png
+[  40.8 s] ===== 390 px · ¿Qué es un bacheo? =====
+[  41.0 s] OK    390 bacheo: la IA está encendida encendida
+[  43.1 s] OK    390 bacheo: data-estado mientras llegan las partes Redactando
+[  43.1 s] 390 bacheo: borrador «El bacheo es el nombre»
+[  43.1 s] 390 bacheo: más de 20 caracteres del modelo a los 2.1 s
+[  43.1 s] captura capturas/n12.26-m4-redactando-bacheo-390.png
+[  56.2 s] 390 bacheo: terminó a los 15.2 s · data-estado Respuesta
+[  56.2 s] 390 bacheo: fija     «Bacheo: un daño del pavimento registrado sobre un tramo, en un kilómetro y con su área. No es la obra de repararlo.»
+[  56.2 s] 390 bacheo: mostrada «El bacheo es el nombre técnico para los daños registrados en el pavimento que se encuentran dentro de un tramo específico de un kilómetro y una determinada área. Este término describe únicamente el estado deteriorado del camino y no hace referencia a la ejecución de las obras necesarias para repararlo.»
+[  56.2 s] 390 bacheo: origen «Redactado con IA: verificá» · aviso «(sin aviso)»
+[  56.2 s] OK    390 bacheo: lo mostrado es la redacción con su rótulo, o la fija con el suyo 
+[  56.2 s] OK    390 bacheo: no queda borrador 
+[  56.2 s] captura capturas/n12.26-m4-resultado-bacheo-390.png
+[  56.3 s] comprobaciones con FALLA: 0
+[código de salida: 0]
+fin: 2026-12-09T19:43:54Z

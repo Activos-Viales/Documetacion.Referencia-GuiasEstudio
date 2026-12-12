@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "codigo": "RN99990020" },
+      "geometry": { "type": "LineString", "coordinates": [[-58.4, -34.6], [-58.35, -34.62]] }
+    }
+  ]
+}

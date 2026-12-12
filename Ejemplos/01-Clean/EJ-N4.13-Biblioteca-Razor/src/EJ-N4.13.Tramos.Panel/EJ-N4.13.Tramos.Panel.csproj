@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- El panel: la aplicación de la cadena (Panel → Contracts) más la biblioteca de componentes. -->
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N4.13.Tramos.Contracts\EJ-N4.13.Tramos.Contracts.csproj" />
+    <ProjectReference Include="..\EJ-N4.13.Componentes\EJ-N4.13.Componentes.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel</RootNamespace>
+    <AssemblyName>Tramos.Panel</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- Una etiqueta de componente que el compilador no encuentra es sólo un aviso (RZ10012) y se
+         dibuja como HTML vacío. Aquí es un error. -->
+    <WarningsAsErrors>$(WarningsAsErrors);RZ10012</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

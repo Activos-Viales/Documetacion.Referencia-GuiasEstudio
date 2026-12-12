@@ -1,0 +1,93 @@
+/* =============================================================================================
+   La hoja de la biblioteca de componentes: los tokens, el tema oscuro y los botones.
+
+   Es la fuente única de los valores visuales que usan los componentes: ningún .razor ni .razor.css
+   de la biblioteca escribe un color, un tamaño o una capa; todos piden un token con var(--…).
+   Los valores son neutros de ejemplo (ILUSTRATIVOS): la marca de cada producto los cambia acá.
+   Las aplicaciones la enlazan una vez: _content/Componentes/componentes.css.
+   ============================================================================================= */
+
+:root {
+    /* Texto */
+    --ink: #0d2622;
+    --ink-soft: #3b524e;
+    /* Superficies */
+    --bg: #eef3f1;
+    --surface: #ffffff;
+    --line: #c9d4d0;
+    /* Marca (neutra de ejemplo) */
+    --primario: #1d5c7a;
+    --primario-tint: #dcebf2;
+    --sobre-primario: #ffffff;
+    /* Estado */
+    --danger: #a3262f;
+    --sobre-danger: #ffffff;
+    /* Forma, sombra y velo */
+    --radius: 13px;
+    --shadow: 0 8px 24px rgba(13, 38, 34, 0.18);
+    --velo: rgba(13, 38, 34, 0.45);
+    /* Espaciado */
+    --espacio-1: 4px;
+    --espacio-2: 8px;
+    --espacio-4: 16px;
+    --espacio-6: 28px;
+    /* Tipografía */
+    --texto-titulo: 1.25rem;
+    /* Capas: un token por capa, de abajo hacia arriba. La consola conversacional tiene su lugar
+       entre la barra superior y los paneles de menú; el modal tapa todo lo demás. */
+    --capa-barra: 50;
+    --capa-consola: 100;
+    --capa-menu: 200;
+    --capa-modal: 900;
+}
+
+/* El tema oscuro redefine los tokens de texto, superficie y tinte; la marca y el estado no cambian.
+   Se activa con el atributo en <html>; su ausencia es el tema claro. */
+html[data-theme="dark"] {
+    --ink: #e6efec;
+    --ink-soft: #b5c4bf;
+    --bg: #0d1715;
+    --surface: #16221f;
+    --line: #34463f;
+    --primario-tint: #1f3a48;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Botones: un bloque y sus variantes por modificador. Lo que cambia estado es un botón, no un enlace. */
+.btn {
+    padding: var(--espacio-2) var(--espacio-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn--primario {
+    background: var(--primario);
+    color: var(--sobre-primario);
+}
+
+.btn--secundario {
+    border-color: var(--ink-soft);
+    background: transparent;
+    color: var(--ink);
+}
+
+.btn--danger {
+    background: var(--danger);
+    color: var(--sobre-danger);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 2px;
+}

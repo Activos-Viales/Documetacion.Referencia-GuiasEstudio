@@ -1,0 +1,38 @@
+# La base de las pruebas y el SDK, juntos. Desde esta carpeta, con un .env al lado (copia de .env.example):
+#   docker compose up -d db
+#   docker compose run --rm pruebas        # corre correr-aceptacion.sh
+#   docker compose down -v                 # apaga y borra la base
+# El repo entero se monta en /repo: la prueba de aceptación usa EJ-N4.11 por ruta relativa.
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en .env}
+    volumes:
+      - base:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+
+  pruebas:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "${UID_GID:-1000:1000}"
+    working_dir: /repo/Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion
+    volumes:
+      - ../../..:/repo
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      ConnectionStrings__TramosPruebas: "Host=db;Port=5432;Database=tramos_pruebas;Username=postgres;Password=${POSTGRES_PASSWORD}"
+      IMAGEN_DE_LA_BASE: postgis/postgis:18-3.7
+      # La revisión del código, para el informe. Sale del .env o de la terminal; sin ella, el informe dice «sin dato».
+      VERSION_DEL_CODIGO: ${VERSION_DEL_CODIGO:-sin dato}
+    command: ["bash", "correr-aceptacion.sh"]
+
+volumes:
+  base:

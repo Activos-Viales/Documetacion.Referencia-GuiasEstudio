@@ -1,0 +1,79 @@
+@page "/tramos/nuevo"
+@inject ClienteDeTramos Cliente
+
+<PageTitle>Nuevo tramo</PageTitle>
+
+<h1>Nuevo tramo</h1>
+
+@* El panel no valida nada ni decide permisos: manda el pedido y muestra lo que responde la API (constitución III). *@
+<form @onsubmit="GuardarAsync">
+    <div>
+        <label for="codigo">Código</label>
+        <input id="codigo" @bind="codigo" placeholder="RN99990040" />
+        <Motivos Lista="@respuesta?.MotivosDe("codigo")" />
+    </div>
+    <div>
+        <label for="superficie">Superficie</label>
+        <select id="superficie" @bind="superficie">
+            <option value="">(elegir)</option>
+            @foreach (var valor in CatalogoDeSuperficies.Valores)
+            {
+                <option value="@valor">@valor</option>
+            }
+        </select>
+        <Motivos Lista="@respuesta?.MotivosDe("superficie")" />
+    </div>
+    <div>
+        <label for="inicial">Progresiva inicial (km)</label>
+        <input id="inicial" type="number" step="any" @bind="progresivaInicial" />
+        <Motivos Lista="@respuesta?.MotivosDe("progresivaInicial")" />
+    </div>
+    <div>
+        <label for="final">Progresiva final (km)</label>
+        <input id="final" type="number" step="any" @bind="progresivaFinal" />
+        <Motivos Lista="@respuesta?.MotivosDe("progresivaFinal")" />
+    </div>
+    <button type="submit" disabled="@enviando">Guardar</button>
+</form>
+
+@if (respuesta is { Exito: true, Valor: { } creado })
+{
+    <section role="status">
+        <h2>Tramo creado</h2>
+        <dl>
+            <dt>Identificador</dt><dd>@creado.Id</dd>
+            <dt>Código</dt><dd>@creado.Codigo</dd>
+            <dt>Superficie</dt><dd>@creado.Superficie</dd>
+            <dt>Progresiva inicial</dt><dd>@creado.ProgresivaInicial km</dd>
+            <dt>Progresiva final</dt><dd>@creado.ProgresivaFinal km</dd>
+        </dl>
+        <p><a href="tramos/@creado.Id">Ver el tramo</a></p>
+    </section>
+}
+else if (respuesta?.Aviso is { } aviso)
+{
+    <p role="alert" class="validation-message">@aviso</p>
+}
+
+@code {
+    private string? codigo;
+    private string? superficie;
+    private decimal? progresivaInicial;
+    private decimal? progresivaFinal;
+    private bool enviando;
+    private RespuestaDeLaApi<TramoRespuesta>? respuesta;
+
+    private async Task GuardarAsync()
+    {
+        enviando = true;
+        try
+        {
+            respuesta = await Cliente.DarDeAltaAsync(new AltaDeTramoPedido(
+                codigo, string.IsNullOrEmpty(superficie) ? null : superficie, progresivaInicial, progresivaFinal));
+        }
+        finally
+        {
+            enviando = false;
+        }
+    }
+}

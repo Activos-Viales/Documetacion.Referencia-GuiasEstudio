@@ -1,0 +1,760 @@
+{
+ "id": "LG-03",
+ "version": "2.2",
+ "lienzo": {
+  "ancho": 2400,
+  "margen": 40,
+  "col_izq": [
+   40,
+   1000
+  ],
+  "col_centro": [
+   1050,
+   1550
+  ],
+  "col_der": [
+   1600,
+   2360
+  ],
+  "x_lazo": 1022,
+  "caja_ancho": 500,
+  "costado": [
+   30,
+   280
+  ]
+ },
+ "tipos": {
+  "titulo": 48,
+  "arco": 28,
+  "paso": 36,
+  "pregunta": 26,
+  "tema": 26,
+  "cuerpo": 22,
+  "id": 22,
+  "mono": 22,
+  "minimo": 22
+ },
+ "colores": {
+  "fondo": "#FFFFFF",
+  "tinta": "#111111",
+  "gris_texto": "#555555",
+  "caja": "#EEEEEE",
+  "borde_caja": "#B5B5B5",
+  "linea": "#333333",
+  "separador": "#9A9A9A",
+  "barra_cita": "#BBBBBB"
+ },
+ "cabecera": {
+  "titulo": "Guía 3 · Desarrollo tradicional: del problema a las tareas del equipo",
+  "subtitulo": "Lo dibujado a trazos es opcional para la PPS",
+  "arco": "Cómo se desciende desde un problema del organismo hasta las tareas que implementa el equipo, y cómo cada período entrega una versión demostrable que realimenta el backlog.",
+  "como_leer": {
+   "titulo": "Cómo leer esta pizarra (capítulo 0)",
+   "lineas": [
+    "Cada paso es un capítulo de la guía, de arriba abajo.",
+    "Izquierda: el paso, su pregunta y todos sus temas, con «qué es · qué no es».",
+    "Centro, caja gris: el artefacto que deja el paso; la flecha lleva al siguiente.",
+    "Derecha: un ejemplo del caso vial; ILUSTRATIVO si no sale de una fuente.",
+    "A trazos: opcional para la PPS. «→ guía n»: se explica en esa guía.",
+    "Período (Sprint): el Plan cuenta en horas; el período va hasta el próximo Encuentro.",
+    "Encuentro: punto de control del Plan por horas.",
+    "Terminado: las condiciones para dar un ítem por hecho."
+   ]
+  }
+ },
+ "pasos": [
+  {
+   "id": "P1",
+   "unidad": "U-N7.1",
+   "capitulo": 1,
+   "nombre": "Disciplinas, marcos y «tradicional»",
+   "pregunta": "¿Quién estudia cada parte del problema, y qué es un marco de trabajo?",
+   "temas": [
+    {
+     "id": "T-N7.1.1",
+     "titulo": "Seis disciplinas",
+     "linea": "Dimensiones de un mismo problema · no son un orden de trabajo"
+    },
+    {
+     "id": "T-N7.1.2",
+     "titulo": "Disciplina no es marco",
+     "linea": "Scrum organiza, no dice cómo investigar"
+    },
+    {
+     "id": "T-N7.1.3",
+     "titulo": "Tradicional frente a Scrum",
+     "linea": "Definir todo al inicio frente a conocimiento progresivo; contraste, no juicio"
+    },
+    {
+     "id": "T-N7.1.4",
+     "titulo": "Seis etapas del recorrido",
+     "linea": "Del problema a la mejora continua; pueden solaparse · no es una disciplina"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A-DISC",
+     "texto": "Disciplinas",
+     "lista": [
+      "Negocio      (esencial)",
+      "Producto     (esencial)",
+      "Proyectos    (esencial)",
+      "Sistemas     (opcional)",
+      "Procesos     (opcional)",
+      "Software     → guía 1, guía 2",
+      "             y entorno"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P1",
+     "rotulo": "Quién estudia qué, en el caso vial:",
+     "texto": "«Negocio: por qué hoy se pierden los datos de los tramos. Producto: qué módulo va primero. Proyectos: qué se entrega en cada Encuentro.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "rama",
+     "id": "R-P1",
+     "titulo": "Dos formas de trabajar (contraste, no juicio)",
+     "ramas": [
+      {
+       "caja": "Tradicional",
+       "texto": "Intenta definir al inicio todos los requisitos, las etapas y el cronograma."
+      },
+      {
+       "caja": "Scrum",
+       "texto": "El conocimiento aparece progresivamente: se refina mientras se aprende."
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "id": "N-P1",
+     "titulo": "Disciplina no es marco",
+     "lineas": [
+      "Una disciplina estudia una parte del problema;",
+      "un marco (Scrum) organiza el trabajo.",
+      "Las disciplinas no son un orden de trabajo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "unidad": "U-N7.2",
+   "capitulo": 2,
+   "nombre": "Del problema al Product Goal",
+   "pregunta": "¿Qué problema resolvemos y qué objetivo tiene esta etapa?",
+   "glosa": "(Product Goal: el objetivo del producto en esta etapa)",
+   "temas": [
+    {
+     "id": "T-N7.2.1",
+     "titulo": "Problema",
+     "linea": "«Reemplazar el sistema actual por un sistema web propio…» · no es la solución",
+     "adaptado": "ART dice el nombre del sistema actual del organismo; la guía no nombra sistemas del organismo (guía 3, T-N7.2.1)"
+    },
+    {
+     "id": "T-N7.2.2",
+     "titulo": "Visión",
+     "linea": "Si sirve para cualquier producto, es vaga"
+    },
+    {
+     "id": "T-N7.2.3",
+     "titulo": "Product Goal",
+     "linea": "«Iniciar el módulo de red vial e inventario» · no es toda la visión"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A1",
+     "pastilla": 1,
+     "texto": "Problema",
+     "pregunta": "¿Qué problema queremos resolver?"
+    },
+    {
+     "id": "A2",
+     "pastilla": 2,
+     "texto": "Visión",
+     "pregunta": "¿Qué producto imaginamos para resolverlo?"
+    },
+    {
+     "id": "A3",
+     "pastilla": 3,
+     "texto": "Product Goal",
+     "pregunta": "¿Cuál es el gran objetivo del producto en esta etapa?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P2a",
+     "rotulo": "El problema, según el Plan de Trabajo:",
+     "texto": "«Reemplazar el sistema actual por un sistema web propio…»",
+     "ilustrativo": false
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P2a",
+     "titulo": "¿Problema o solución?",
+     "malo": "«Necesitamos un sistema web.» (es una solución)",
+     "bueno": "«Hoy se pierden los datos de los tramos.» (es un dolor)",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P2",
+     "titulo": "La visión",
+     "malo": "«Un sistema moderno y eficiente.» (sirve para cualquier producto)",
+     "bueno": "«Un sistema web propio donde se da de alta cada tramo y cada activo, y se consulta.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P2b",
+     "rotulo": "El Product Goal de la etapa base:",
+     "texto": "«Iniciar el módulo de red vial e inventario.»",
+     "ilustrativo": false
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "unidad": "U-N7.3",
+   "capitulo": 3,
+   "nombre": "Épicas, descubrimiento e historias",
+   "pregunta": "¿Qué necesita cada rol, y cómo sabemos que está cumplido?",
+   "temas": [
+    {
+     "id": "T-N7.3.1",
+     "titulo": "Épica",
+     "linea": "Capacidad que no cabe en un período; no está en la Scrum Guide"
+    },
+    {
+     "id": "T-N7.3.2",
+     "titulo": "Descubrir funcionalidades",
+     "linea": "La entrevista de T1 · no es copiar los «Quiero…» de la idea",
+     "remite": "→ complemento de mapas, U-N9.1 y U-N9.2"
+    },
+    {
+     "id": "T-N7.3.3",
+     "titulo": "Historia de usuario",
+     "linea": "Requisito desde quien usa · no es una tarea ni una tecnología"
+    },
+    {
+     "id": "T-N7.3.4",
+     "titulo": "Criterio de aceptación",
+     "linea": "«dado, cuando, entonces»; entrada de N5 · no es la definición de terminado",
+     "remite": "→ guía 2, U-N5.6 (T-N5.6.3)"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A4",
+     "pastilla": 4,
+     "texto": "Épicas",
+     "lista": [
+      "capacidades que no caben",
+      "en un período"
+     ],
+     "pregunta": "¿Qué grandes capacidades necesita el producto?"
+    },
+    {
+     "id": "A5",
+     "pastilla": 5,
+     "texto": "Funcionalidades descubiertas",
+     "lista": [
+      "por rol, en la entrevista"
+     ],
+     "pregunta": "¿Cómo sabemos qué necesita cada rol del sistema?"
+    },
+    {
+     "id": "A6",
+     "pastilla": 6,
+     "texto": "Historia con criterios",
+     "lista": [
+      "Como…, quiero…, para…",
+      "CA-1: dado, cuando, entonces",
+      "CA-2: …"
+     ],
+     "pregunta": "¿Qué puede hacer un usuario concreto?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P3a",
+     "rotulo": "Épicas del caso:",
+     "texto": "«Red vial (tramos) · Inventario de activos · Relevamiento en campo»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P3b",
+     "rotulo": "En la entrevista de T1, un inspector dice:",
+     "texto": "«Quiero dar de alta un tramo con su superficie.» «Quiero ver los bacheos de un tramo.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P3c",
+     "rotulo": "La historia, con su criterio (E1):",
+     "texto": "«Como inspector, quiero dar de alta un tramo con su superficie, para consultarlo después.» CA-1: «Dado un tramo sin superficie, cuando lo guardo, entonces el sistema me pide la superficie.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P3",
+     "titulo": "¿El actor es un rol o un componente?",
+     "malo": "«Como API, quiero una tabla de tramos.»",
+     "bueno": "«Como inspector, quiero dar de alta un tramo…»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "nota",
+     "id": "N-P3",
+     "titulo": "Fuera de la Scrum Guide",
+     "lineas": [
+      "Épica, historia de usuario, DoR e hito",
+      "no están en la Scrum Guide:",
+      "son prácticas que se suman."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "unidad": "U-N7.4",
+   "capitulo": 4,
+   "nombre": "De la historia a la tarea técnica",
+   "pregunta": "¿Qué trabajo de implementación pide una historia, capa por capa?",
+   "glosa": "(porción vertical: atraviesa todas las capas y entrega una funcionalidad)",
+   "temas": [
+    {
+     "id": "T-N7.4.1",
+     "titulo": "Análisis funcional y técnico",
+     "linea": "Ocurren en paralelo · no es una fase posterior"
+    },
+    {
+     "id": "T-N7.4.2",
+     "titulo": "Tarea técnica",
+     "linea": "Sub-task de una historia · no es el trabajo técnico sin historia",
+     "remite": "→ guía 1, T-N1.9.4 y U-N1.5"
+    },
+    {
+     "id": "T-N7.4.3",
+     "titulo": "Porción vertical",
+     "linea": "Atraviesa todas las capas · no es repartir capas entre personas",
+     "remite": "→ guía 1, U-N1.2 (las capas)"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A7",
+     "pastilla": 7,
+     "texto": "Tareas por capa: una porción vertical",
+     "lista": [
+      "Dominio",
+      "Aplicación",
+      "Infraestructura",
+      "API",
+      "Panel"
+     ],
+     "pregunta": "¿Qué trabajo de implementación hace falta?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "rama",
+     "id": "R-P4",
+     "titulo": "Mientras se escriben las historias, dos análisis en paralelo",
+     "ramas": [
+      {
+       "caja": "Análisis funcional",
+       "texto": "Afina qué pide cada rol: de él salen las historias."
+      },
+      {
+       "caja": "Análisis técnico",
+       "texto": "¿Hace falta una API? ¿Hay requisitos de seguridad? De él salen las tareas técnicas."
+      }
+     ],
+     "pie": "Los dos generan trabajo que termina en el Product Backlog (paso 5)."
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P4",
+     "rotulo": "Alta de tramo (E1), capa por capa:",
+     "texto": "«Dominio: el tramo y su superficie. Aplicación: el caso de uso de alta. Infraestructura: la tabla de tramos. API: el alta de un tramo. Panel: el formulario de alta.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P4",
+     "titulo": "La porción vertical",
+     "malo": "«Ana hace la base, Luis la API y Eva el panel.» (capas repartidas)",
+     "bueno": "«Una porción: alta de tramo, de la base al panel.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "remisiones",
+     "id": "RM-P4",
+     "lineas": [
+      "→ complemento de entorno, U-N6.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "unidad": "U-N7.5",
+   "capitulo": 5,
+   "nombre": "Backlog, priorización e incrementos",
+   "pregunta": "¿En qué orden se hace, y qué versión demostrable sale?",
+   "glosa": "(Bloques: grupos de prioridad del Plan; terminado: las condiciones para dar un ítem por hecho)",
+   "temas": [
+    {
+     "id": "T-N7.5.1",
+     "titulo": "Product Backlog",
+     "linea": "Lista ordenada y emergente · no es un plan completo"
+    },
+    {
+     "id": "T-N7.5.2",
+     "titulo": "Refinamiento",
+     "linea": "Actividad continua · no es un evento al final",
+     "extra": "La DoR, opcional, va dentro del refinamiento.",
+     "adaptado": "ART cierra con la sigla interna «(K9)», que no se dibuja"
+    },
+    {
+     "id": "T-N7.5.3",
+     "titulo": "Incremento y terminado",
+     "linea": "Nace cuando un ítem cumple la definición de terminado",
+     "extra": "Su caja aparece en el paso 7, donde nace.",
+     "remite": "→ guía 2, T-N5.6.3 (el terminado)"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A8",
+     "pastilla": 8,
+     "texto": "Product Backlog · refinamiento continuo",
+     "lista": [
+      "1. Compromiso",
+      "2. Bloques 1 y 2",
+      "3. Bloque 3",
+      "4. Horizonte"
+     ],
+     "pregunta": "¿Qué trabajo conocido existe para hacer evolucionar el producto?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P5",
+     "rotulo": "El backlog del caso, ordenado:",
+     "texto": "«Compromiso: alta de tramo (E1) y alta de bacheo (E2). Bloque 1: geometría y mapa. Horizonte: reportes.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P5",
+     "titulo": "El Product Backlog",
+     "malo": "«Estos son todos los requisitos y el cronograma.» (plan completo)",
+     "bueno": "«Sabemos hacia dónde vamos; la lista se ordena y crece mientras aprendemos.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "nota",
+     "id": "N-P5",
+     "titulo": "El backlog está vivo",
+     "lineas": [
+      "Después de cada período se incorpora lo aprendido:",
+      "aparecen necesidades, cambian prioridades",
+      "y se refinan los ítems (se realimenta)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "unidad": "U-N7.7",
+   "capitulo": 6,
+   "nombre": "Hitos, dependencias y riesgos por horas",
+   "pregunta": "¿Dónde cae mi porción en los Encuentros, y qué la puede frenar?",
+   "glosa": "(va antes del Sprint porque el Sprint usa sus Encuentros)",
+   "temas": [
+    {
+     "id": "T-N7.7.1",
+     "titulo": "Hito",
+     "linea": "«No es trabajo.» «No tiene duración.»"
+    },
+    {
+     "id": "T-N7.7.2",
+     "titulo": "Plan por horas",
+     "linea": "Encuentros a 16, 32, 51 y 60 h · no es un calendario"
+    },
+    {
+     "id": "T-N7.7.3",
+     "titulo": "Dependencias y riesgos",
+     "linea": "Se declaran y se vigilan · no son tareas"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A-PLAN",
+     "texto": "Plan por horas (gantt)",
+     "lista": [
+      "0 h  inicio",
+      "16 h ◆ Encuentro",
+      "32 h ◆ Encuentro",
+      "51 h ◆ Encuentro",
+      "60 h ◆ Encuentro",
+      "Review:",
+      "el Encuentro 3"
+     ],
+     "costado": "A8"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "nota",
+     "id": "N-P6",
+     "titulo": "El hito",
+     "lineas": [
+      "Un punto de control que indica que se",
+      "alcanzó un objetivo significativo.",
+      "No es trabajo · No tiene duración."
+     ]
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P6a",
+     "rotulo": "Mi porción en los Encuentros:",
+     "texto": "«Las historias y las tareas del alta de tramo, listas antes del Encuentro de las 32 h.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P6b",
+     "rotulo": "Dependencia y riesgo, declarados:",
+     "texto": "«El alta por la API depende de la tabla de tramos. Riesgo: que la superficie no tenga catálogo a tiempo.»",
+     "ilustrativo": true
+    }
+   ]
+  },
+  {
+   "id": "P7",
+   "unidad": "U-N7.6",
+   "capitulo": 7,
+   "nombre": "El Sprint",
+   "pregunta": "¿Qué se entrega en este período, y cómo se sigue y se revisa?",
+   "glosa": "(Sprint: el período; Planning: su planificación; Goal: su objetivo; Backlog: su plan; Daily: el seguimiento; Review: el resultado; Retrospective: la forma de trabajar)",
+   "temas": [
+    {
+     "id": "T-N7.6.1",
+     "titulo": "Sprint Planning (opcional)",
+     "linea": "Porqué, qué y cómo · no es sólo seleccionar",
+     "opcional": true
+    },
+    {
+     "id": "T-N7.6.2",
+     "titulo": "Sprint Goal",
+     "linea": "Un solo objetivo · «No es una lista de tareas»"
+    },
+    {
+     "id": "T-N7.6.3",
+     "titulo": "Sprint Backlog (opcional)",
+     "linea": "Goal, ítems y plan · no está separado del Goal",
+     "opcional": true
+    },
+    {
+     "id": "T-N7.6.4",
+     "titulo": "Daily Scrum",
+     "linea": "En el Plan: apertura y cierre de sesión y seguimiento de ≤ 30 min cada 8 h"
+    },
+    {
+     "id": "T-N7.6.5",
+     "titulo": "Sprint Review",
+     "linea": "En el Plan: el Encuentro 3 · no es el Daily Scrum"
+    },
+    {
+     "id": "T-N7.6.6",
+     "titulo": "Retrospective (opcional)",
+     "linea": "Mira la forma de trabajar; sin análogo en el Plan",
+     "opcional": true
+    }
+   ],
+   "centro": [
+    {
+     "id": "A9",
+     "pastilla": 9,
+     "texto": "Período (Sprint): hasta el próximo Encuentro",
+     "pregunta": "¿Qué subconjunto de ese trabajo vamos a completar ahora?"
+    },
+    {
+     "id": "A10",
+     "pastilla": 10,
+     "texto": "Sprint Goal: un resultado, no una lista de tareas",
+     "pregunta": "¿Qué valor concreto queremos entregar al finalizar este período (Sprint)?"
+    },
+    {
+     "id": "A11",
+     "pastilla": 11,
+     "texto": "Planning → Sprint Backlog (a trazos: opcionales)",
+     "opcional": true,
+     "lista": [
+      "porqué → Sprint Goal",
+      "qué   → ítems elegidos",
+      "cómo  → plan de trabajo"
+     ],
+     "pregunta": "¿Qué plan reúne el porqué, el qué y el cómo de este período (Sprint)?"
+    },
+    {
+     "id": "A12",
+     "pastilla": 12,
+     "texto": "Incidencia al día",
+     "lista": [
+      "Daily Scrum"
+     ],
+     "pregunta": "¿Cómo vamos hacia el objetivo del período y qué hay que ajustar?"
+    },
+    {
+     "id": "A13",
+     "pastilla": 13,
+     "texto": "Casos y plan de pruebas (guía 2)",
+     "lista": [
+      "→ paso 8"
+     ],
+     "pregunta": "¿Cómo demuestro que la historia cumple sus criterios?"
+    },
+    {
+     "id": "A14",
+     "pastilla": 14,
+     "texto": "Incremento: sólo lo que cumple el terminado",
+     "pregunta": "¿Qué versión demostrable sale de este período?"
+    },
+    {
+     "id": "A15",
+     "pastilla": 15,
+     "texto": "Compromiso validado",
+     "lista": [
+      "Sprint Review · Encuentro 3"
+     ],
+     "pregunta": "¿Qué resultado dio el período y qué se adapta?"
+    },
+    {
+     "id": "A-RETRO",
+     "placa": true,
+     "opcional": true,
+     "texto": "se realimenta · Retrospective (opcional): ¿Cómo trabajamos mejor el próximo período?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "nota",
+     "id": "N-P7a",
+     "titulo": "El Sprint no aplica en un plan por horas",
+     "lineas": [
+      "El Plan cuenta en horas: acá el período",
+      "va hasta el próximo Encuentro."
+     ]
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P7",
+     "titulo": "¿Mi Goal es un resultado o una lista?",
+     "malo": "«Login, API, Base de datos.»",
+     "bueno": "«El inspector podrá dar de alta un tramo y consultarlo.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "sdd",
+     "id": "SDD",
+     "titulo": "Con C (guía 5): otra línea, como contraste",
+     "texto": "C es el desarrollo con SDD de la guía 5, con Spec Kit: parte de una funcionalidad, con un desarrollador y su agente. No baja de la historia elegida ni sigue este recorrido.",
+     "remite": "→ guía 5, T-N8.1.1 (tabla B frente a C)"
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-P7",
+     "rotulo": "En la Review (Encuentro 3):",
+     "texto": "«Se muestra el alta de tramo funcionando; el alta de bacheo vuelve al backlog con lo aprendido.»",
+     "ilustrativo": true
+    }
+   ]
+  },
+  {
+   "id": "P8",
+   "unidad": "",
+   "capitulo": 8,
+   "nombre": "Las pruebas en la línea tradicional",
+   "pregunta": "¿Cómo se demuestra que la porción cumple?",
+   "glosa": "(aplica la guía 2; no tiene id propio)",
+   "temas": [
+    {
+     "id": "8.1",
+     "titulo": "De la historia al caso",
+     "linea": "El criterio pertenece a la historia; el caso, a la prueba",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.1"
+    },
+    {
+     "id": "8.2",
+     "titulo": "Qué prueba lleva cada tarea",
+     "linea": "Cada capa con su prueba; lo enseña la guía 2",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.2",
+     "remite": "→ guía 2, T-N5.1.4"
+    },
+    {
+     "id": "8.3",
+     "titulo": "El plan de pruebas de la línea",
+     "linea": "La plantilla es de la guía 2; acá se aplica a la porción",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.3",
+     "remite": "→ guía 2, U-N5.7"
+    },
+    {
+     "id": "8.4",
+     "titulo": "Ver fallar la prueba antes de aceptarla, y cerrar con el terminado",
+     "linea": "El cierre usa el terminado de la guía 2",
+     "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.4",
+     "remite": "→ guía 2, T-N5.6.3"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A-PRUE",
+     "texto": "Plan de pruebas de la línea",
+     "lista": [
+      "CA-n  → caso",
+      "tarea → su prueba",
+      "falla → implemento → pasa",
+      "terminado → ítem cerrado"
+     ]
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P8",
+     "rotulo": "Del criterio al caso (E1):",
+     "texto": "«CA-1 → Caso 1: guardo un tramo sin superficie y el sistema la pide. Falla antes de implementar; pasa después.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "remisiones",
+     "id": "RM-P8",
+     "lineas": [
+      "→ guía 2, T-N5.1.4, U-N5.6 y U-N5.7"
+     ]
+    }
+   ]
+  }
+ ],
+ "lazo": {
+  "desde": "A-RETRO",
+  "hasta": "A8",
+  "rotulo": "se realimenta",
+  "a_trazos": true,
+  "desplazar": -560
+ },
+ "rotulo": "LG-03 2.2 · pizarra · 2026-12-10"
+}

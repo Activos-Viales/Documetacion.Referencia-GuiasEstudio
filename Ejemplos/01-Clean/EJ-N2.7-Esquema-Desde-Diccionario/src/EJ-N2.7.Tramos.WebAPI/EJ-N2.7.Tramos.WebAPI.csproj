@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N2.7.Tramos.Application\EJ-N2.7.Tramos.Application.csproj" />
+    <ProjectReference Include="..\EJ-N2.7.Tramos.Infrastructure\EJ-N2.7.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\EJ-N2.7.Tramos.Contracts\EJ-N2.7.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+  <!--
+    Design lo pide la herramienta dotnet ef en el proyecto de inicio: arranca este programa para leer el contexto ya
+    configurado, con su proveedor. PrivateAssets: no viaja a quien referencie este proyecto.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,64 @@
+{
+  "datos": "ILUSTRATIVO: el conjunto de ejemplo de las guías, no datos del organismo",
+  "tramos": [
+    {
+      "codigo": "RN99990020",
+      "superficie": "Pavimentada",
+      "progresivaOrigenKm": 0,
+      "progresivaDestinoKm": 12.5
+    },
+    {
+      "codigo": "RN99990030",
+      "superficie": "NoPavimentada",
+      "progresivaOrigenKm": 12.5,
+      "progresivaDestinoKm": 20
+    }
+  ],
+  "bacheos": [
+    {
+      "id": "3f2a7c10-0000-4000-8000-000000000001",
+      "tramo": "RN99990020",
+      "progresivaKm": 3.25,
+      "areaM2": 1.8,
+      "estado": "Detectado",
+      "fechaAlta": "2026-11-02T09:15:00-03:00",
+      "autorAlta": "carga.ejemplo"
+    },
+    {
+      "id": "3f2a7c10-0000-4000-8000-000000000002",
+      "tramo": "RN99990020",
+      "progresivaKm": 7.4,
+      "areaM2": 0.95,
+      "estado": "Detectado",
+      "fechaAlta": "2026-11-05T11:40:00-03:00",
+      "autorAlta": "carga.ejemplo"
+    },
+    {
+      "id": "3f2a7c10-0000-4000-8000-000000000003",
+      "tramo": "RN99990020",
+      "progresivaKm": 9.1,
+      "areaM2": 2.3,
+      "estado": "Reparado",
+      "fechaAlta": "2026-10-20T08:05:00-03:00",
+      "autorAlta": "carga.ejemplo"
+    },
+    {
+      "id": "3f2a7c10-0000-4000-8000-000000000004",
+      "tramo": "RN99990030",
+      "progresivaKm": 15.0,
+      "areaM2": 1.1,
+      "estado": "Detectado",
+      "fechaAlta": "2026-11-07T16:30:00-03:00",
+      "autorAlta": "carga.ejemplo"
+    },
+    {
+      "id": "3ab1a6ac-6852-49f8-83b5-1fd641ad38bb",
+      "tramo": "RN99990020",
+      "progresivaKm": 3.2,
+      "areaM2": 0.6,
+      "estado": "Detectado",
+      "fechaAlta": "2026-12-09T15:03:01+00:00",
+      "autorAlta": "inspector.ejemplo"
+    }
+  ]
+}

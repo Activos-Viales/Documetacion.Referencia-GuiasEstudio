@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    La raíz de composición de la IA con tres proveedores. Parte del puerto de EJ-N12.20 sin tocarlo:
+    usa su caso de uso (Application) y su adaptador ExtractorDeBacheo (Infrastructure), y suma la elección
+    del cliente de chat por configuración. Las versiones salen del Directory.Packages.props de la raíz del repo.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\EJ-N12.20-Puerto-Extractor\src\EJ-N12.20.Tramos.Infrastructure\EJ-N12.20.Tramos.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IChatClient y la salida estructurada. -->
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <!-- Servidor Ollama local, por su API nativa (/api/chat). -->
+    <PackageReference Include="OllamaSharp" />
+    <!-- Gemini, por su endpoint compatible con la API de OpenAI. -->
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <!-- Claude, con el SDK oficial de C#. -->
+    <PackageReference Include="Anthropic" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Proveedores</RootNamespace>
+    <AssemblyName>Tramos.Proveedores</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

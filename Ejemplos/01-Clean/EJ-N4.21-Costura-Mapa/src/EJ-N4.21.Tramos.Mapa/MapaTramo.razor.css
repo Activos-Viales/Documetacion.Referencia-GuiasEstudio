@@ -1,0 +1,5 @@
+/* El mapa necesita alto: Leaflet ocupa el contenedor y no le da tamaño. */
+.mapa-tramo {
+    height: 20rem;
+    border: 1px solid #c8c8c8;
+}

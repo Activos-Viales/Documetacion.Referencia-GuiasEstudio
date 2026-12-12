@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- El panel de EJ-N4.20, copiado sin bin ni obj, con la consola montada en el layout. Lo que cambió está en el
+       README («Lo que se suma»). Contracts y la biblioteca de componentes no se copian: se usan desde EJ-N4.20. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\01-Clean\EJ-N4.20-ABM-Tramos\src\EJ-N4.20.Tramos.Contracts\EJ-N4.20.Tramos.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\..\01-Clean\EJ-N4.20-ABM-Tramos\src\EJ-N4.20.Componentes\EJ-N4.20.Componentes.csproj" />
+    <!-- La consola: una biblioteca Razor que no conoce el panel. -->
+    <ProjectReference Include="..\EJ-N12.26.Consola\EJ-N12.26.Consola.csproj" />
+    <!-- Con modelo: la raíz de IA de EJ-N12.25 da el IChatClient del proveedor que diga la configuración. -->
+    <ProjectReference Include="..\..\..\EJ-N12.25-Tres-Proveedores\src\EJ-N12.25.Proveedores\EJ-N12.25.Proveedores.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel</RootNamespace>
+    <AssemblyName>Tramos.Panel</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+</Project>

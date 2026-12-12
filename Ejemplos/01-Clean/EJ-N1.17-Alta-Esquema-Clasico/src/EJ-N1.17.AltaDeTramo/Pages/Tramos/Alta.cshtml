@@ -1,0 +1,19 @@
+@page
+@model AltaDeTramo.Pages.Tramos.AltaModel
+@{
+    ViewData["Title"] = "Alta de tramo";
+}
+<h1>Alta de tramo</h1>
+<form method="post">
+    <div asp-validation-summary="All"></div>
+    <label>Código <input asp-for="Tramo.Codigo" /></label>
+    <label>Superficie
+        <select asp-for="Tramo.Superficie">
+            <option>Pavimentada</option>
+            <option>No pavimentada</option>
+        </select>
+    </label>
+    <label>Progresiva de origen (km) <input asp-for="Tramo.ProgresivaOrigenKm" /></label>
+    <label>Progresiva de destino (km) <input asp-for="Tramo.ProgresivaDestinoKm" /></label>
+    <button type="submit">Guardar</button>
+</form>

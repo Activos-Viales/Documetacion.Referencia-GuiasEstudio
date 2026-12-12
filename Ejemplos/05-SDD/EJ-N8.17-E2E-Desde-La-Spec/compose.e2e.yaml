@@ -1,0 +1,57 @@
+# EJ-N8.17 · Se suma al compose.yaml del sistema (la carpeta b/): la base, la API y el panel, sin puertos publicados en el
+# equipo, más un navegador y un contenedor para correr las pruebas E2E. Todo se habla por la red del proyecto.
+# Desde la carpeta b/:
+#   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml up -d --build --wait db api panel navegador
+#   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml exec db psql -U tramos -d tramos -c "INSERT INTO rutas (codigo) VALUES ('RN9999');"
+#   parte a: E2E_FUENTE=../a docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N8.17.Tramos.E2E --logger "console;verbosity=normal"
+#   parte b:                 docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml run --rm pruebas dotnet test tests/EJ-N1.11.Tramos.E2E --logger "console;verbosity=normal"
+#   docker compose -p guias-sdd-e1 -f compose.yaml -f ../compose.e2e.yaml --profile pruebas down -v
+# E2E_FUENTE es la carpeta que se monta en el contenedor de pruebas (por omisión, b/). E2E_USUARIO, el usuario que corre
+# el navegador y las pruebas (por omisión 1000:1000; conviene el de quien corre, «$(id -u):$(id -g)»).
+services:
+  db:
+    ports: !reset []
+    volumes: !override
+      # Con PostgreSQL 18 el volumen va en /var/lib/postgresql. Se borra con «down -v».
+      - guias-sdd-e1-db:/var/lib/postgresql
+  api:
+    ports: !reset []
+  panel:
+    ports: !reset []
+
+  navegador:
+    # Chromium, con el servidor de Playwright en la versión del cliente de las pruebas (Microsoft.Playwright 1.62.0).
+    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    user: ${E2E_USUARIO:-1000:1000}
+    init: true
+    environment:
+      HOME: /tmp
+      npm_config_update_notifier: "false"
+    command: ["npx", "-y", "playwright@1.62.0", "run-server", "--port", "3000", "--host", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+
+  pruebas:
+    # Sólo con «run»: compila y corre las pruebas E2E desde la carpeta montada en /w.
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    profiles: ["pruebas"]
+    user: ${E2E_USUARIO:-1000:1000}
+    working_dir: /w
+    volumes:
+      - ${E2E_FUENTE:-.}:/w
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      E2E__Panel: http://panel:8080/
+      E2E__Navegador: ws://navegador:3000/
+      E2E__Api: http://api:8080/
+
+volumes:
+  guias-sdd-e1-db:
+    name: guias-sdd-e1-db

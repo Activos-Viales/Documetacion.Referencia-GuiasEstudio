@@ -1,0 +1,722 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="8995" viewBox="0 0 2400 8995">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111111"/></marker></defs>
+<rect x="0" y="0" width="2400" height="8995" fill="#FFFFFF"/>
+<rect x="2099.8" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" stroke="#111111" stroke-width="2" id="PS"/>
+<rect x="1805.5" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P9"/>
+<rect x="1511.2" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P6"/>
+<rect x="1217" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P5"/>
+<rect x="922.8" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P4"/>
+<rect x="628.5" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P3"/>
+<rect x="334.2" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P2"/>
+<rect x="40" y="434.8" width="260.2" height="262" rx="3" fill="#EBEBEB" id="P1"/>
+<rect x="180.5" y="710.8" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="509.5" y="710.8" width="489.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="1078" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="136.4" y="1268.8" width="347.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="920" y="952.2" width="480" height="267.4" rx="3" fill="#EBEBEB" id="A-MAPA"/>
+<rect x="1502" y="984.8" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="1502" y="1090.6" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="1447.1" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1502" y="1378" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="1613.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="470" y="1748.5" width="410" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="1748.5" width="410" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="42" y="2201" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="1502" y="2131.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="2367.3" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="40" y="2409.9" width="840" height="159.7" rx="4" fill="#F2F2F2"/>
+<rect x="1500" y="2265.6" width="860" height="161.7" rx="4" fill="#F2F2F2"/>
+<rect x="1500" y="2477.9" width="373.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1883.3" y="2477.9" width="297.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1500" y="2524.5" width="354.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="2721.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="136.4" y="2839.4" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="2928.6" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="920" y="2637.6" width="480" height="381.8" rx="3" fill="#EBEBEB" id="A-CICLO"/>
+<rect x="1502" y="2670.2" width="4" height="110.4" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="3159.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="613.3" y="3265.6" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="326.7" y="3265.6" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="3265.6" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1502" y="3090" width="4" height="81.8" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="3220.4" width="860" height="186.3" rx="4" fill="#F2F2F2"/>
+<rect x="42" y="3543" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="1500" y="3543.1" width="236.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="42" y="3692.8" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="613.3" y="3798" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="326.7" y="3798" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="3798" width="266.7" height="166.3" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="1500" y="3619.7" width="860" height="131.1" rx="4" fill="#F2F2F2"/>
+<rect x="40" y="4116.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="136.4" y="4234.1" width="318.5" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1502" y="4064.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="4441" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="40" y="4518.2" width="297.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="920" y="4310.7" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-CONST"/>
+<rect x="1500" y="4375.9" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="4375.9" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="42" y="4764.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="470" y="4869.6" width="410" height="224.8" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="4869.6" width="410" height="224.8" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="920" y="4691.3" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-NOTAS"/>
+<rect x="920" y="4961.5" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-SPEC"/>
+<rect x="1500" y="4756.5" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="4756.5" width="4" height="196.2" rx="0" fill="#BDBDBD"/>
+<rect x="1681" y="5033.9" width="231.8" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="42" y="5443.8" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="5342.1" width="480" height="228.2" rx="3" fill="#EBEBEB" id="A-CLAR"/>
+<rect x="1502" y="5374.7" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="5478.5" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
+<rect x="40" y="5759.8" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="136.4" y="5877.4" width="318.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="465.4" y="5877.4" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="5924" width="231.3" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1502" y="5708.2" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="6102.3" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="6000.6" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-PLAN"/>
+<rect x="1502" y="6033.2" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="6482.9" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="6381.2" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-TASKS"/>
+<rect x="1502" y="6413.8" width="4" height="110.4" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="6607.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="6607.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="42" y="6892.1" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="6761.8" width="480" height="199.6" rx="3" fill="#EBEBEB" id="A-COD"/>
+<rect x="1502" y="6794.4" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="6867.6" width="860" height="159.7" rx="4" fill="#F2F2F2"/>
+<rect x="40" y="7179.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
+<rect x="136.4" y="7297.1" width="410.6" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="557" y="7297.1" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1502" y="7127.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="42" y="7475.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="174.5" y="7546.6" width="597.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="920" y="7373.7" width="480" height="342.6" rx="3" fill="#EBEBEB" id="A-MATRIZ"/>
+<rect x="40" y="7847.4" width="319.2" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="369.2" y="7847.4" width="342.6" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="721.8" y="7847.4" width="152" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="7894" width="289" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="40" y="7940.6" width="593.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="1500" y="7754.3" width="860" height="100.5" rx="4" fill="#F2F2F2"/>
+<rect x="42" y="8118.9" width="4" height="24.6" rx="0" fill="#BDBDBD"/>
+<rect x="920" y="8017.2" width="480" height="314" rx="3" fill="#EBEBEB" id="A-FIRMA"/>
+<rect x="1500" y="8017.2" width="860" height="129.1" rx="4" fill="#F2F2F2"/>
+<rect x="42" y="8442.3" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="470" y="8577.4" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="40" y="8577.4" width="410" height="109.1" rx="4" fill="#FFFFFF" stroke="#AFAFAF" stroke-width="1.5"/>
+<rect x="920" y="8369.2" width="480" height="256.8" rx="3" fill="#EBEBEB" id="A-VUELTA"/>
+<rect x="1500" y="8401.8" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
+<rect x="1942" y="8401.8" width="4" height="81.8" rx="0" fill="#BDBDBD"/>
+<rect x="1502" y="8564.8" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
+<rect x="1500" y="8668.6" width="860" height="100.5" rx="4" fill="#F2F2F2"/>
+<rect x="1600" y="8869.5" width="760" height="59.2" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="2" id="ROTULO"/>
+<polyline points="40,367 2360,367" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="302.2,460.8 332.2,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="596.5,460.8 626.5,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="890.8,460.8 920.8,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="1185,460.8 1215,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="1479.2,460.8 1509.2,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="1773.5,460.8 1803.5,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="2067.8,460.8 2097.8,460.8" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#flecha)"/>
+<polyline points="40,922.2 2360,922.2" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="460,1716.5 460,1730.5" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,1730.5 675,1730.5" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,1730.5 245,1748.5" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="675,1730.5 675,1748.5" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="1500,1609.5 2360,1609.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1674.7 2360,1674.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1711.3 2360,1711.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1776.5 2360,1776.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1813.1 2360,1813.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1849.7 2360,1849.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1886.3 2360,1886.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1922.9 2360,1922.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,1988.1 2360,1988.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,2024.7 2360,2024.7" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,2061.3 2360,2061.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,2607.6 2360,2607.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="460,3233.6 460,3247.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="173.3,3247.6 746.7,3247.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="173.3,3247.6 173.3,3265.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="460,3247.6 460,3265.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="746.7,3247.6 746.7,3265.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="460,3766 460,3780" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="173.3,3780 746.7,3780" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="173.3,3780 173.3,3798" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="460,3780 460,3798" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="746.7,3780 746.7,3798" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="40,4002.3 2360,4002.3" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,4512.9 1384,4512.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="460,4837.6 460,4851.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,4851.6 675,4851.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,4851.6 245,4869.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="675,4851.6 675,4869.6" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="936,4779.1 1384,4779.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,5192.3 1384,5192.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,5487.1 1384,5487.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,5645.6 2360,5645.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,6260 1384,6260" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,6554.8 1384,6554.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,6878.2 1384,6878.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="40,7065.3 2360,7065.3" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="936,7575.9 1384,7575.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,7442.9 2360,7442.9" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,7479.5 2360,7479.5" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,7516.1 2360,7516.1" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="1500,7581.3 2360,7581.3" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="936,8162.2 1384,8162.2" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="460,8545.4 460,8559.4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,8559.4 675,8559.4" fill="none" stroke="#111111" stroke-width="1.5"/>
+<polyline points="245,8559.4 245,8577.4" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="675,8559.4 675,8577.4" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#flecha)"/>
+<polyline points="936,8542.8 1384,8542.8" fill="none" stroke="#AFAFAF" stroke-width="1"/>
+<polyline points="2229.9,698.8 2229.9,789.4 900,789.4 900,4805.4 918,4805.4" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,4921.5 1160,4959.5" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,5306.1 1160,5340.1" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,5572.3 1160,5998.6" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,6345.2 1160,6379.2" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,6725.8 1160,6759.8" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,6963.4 1160,7371.7" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,7718.3 1160,8015.2" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1160,8333.2 1160,8367.2" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#flecha)"/>
+<polyline points="1402,8446.2 1428,8446.2 1428,5132.8 1402,5132.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
+<polyline points="1402,8549 1462,8549 1462,4482 1402,4482" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
+<polyline points="40,8845.5 2360,8845.5" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 5 · Variante: SDD continuo · el mapa en dos niveles</text>
+<text x="40" y="145.8" font-family="DejaVu Sans" font-size="30" fill="#111111">Cómo una historia elegida para el período baja a una spec, y de la spec al código verificado contra ella, sin que cambie el descenso del producto.</text>
+<text x="40" y="196.8" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?</text>
+<text x="40" y="242.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.</text>
+<text x="40" y="287.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Cómo se lee: a la izquierda, el paso, su pregunta y sus temas · en el centro, el artefacto que deja, en caja gris; la flecha une los de la porción, desde que baja la historia · a la derecha, el ejemplo del caso</text>
+<text x="40" y="315.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">vial («ILUSTRATIVO» si no sale de una fuente), las notas y las remisiones (→ guía n). «Paso n» es un capítulo de la guía; el ciclo de la porción se divide en fases (en los títulos de T-N8.0.3 y T-N8.0.4,</text>
+<text x="40" y="344.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">«paso» es la fase).</text>
+<text x="40" y="417" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Nivel de producto (numeración de la guía 3): igual que el mapa-simple; no cambia con SDD</text>
+<text x="52" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">1 · Problema</text>
+<text x="52" y="502.7" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué problema</text>
+<text x="52" y="531.3" font-family="DejaVu Sans" font-size="22" fill="#111111">queremos resolver?</text>
+<text x="346.2" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">2 · Visión</text>
+<text x="346.2" y="502.7" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué producto</text>
+<text x="346.2" y="531.3" font-family="DejaVu Sans" font-size="22" fill="#111111">imaginamos para</text>
+<text x="346.2" y="559.9" font-family="DejaVu Sans" font-size="22" fill="#111111">resolverlo?</text>
+<text x="640.5" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">3 · Product Goal</text>
+<text x="640.5" y="502.7" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Cuál es el gran</text>
+<text x="640.5" y="531.3" font-family="DejaVu Sans" font-size="22" fill="#111111">objetivo del</text>
+<text x="640.5" y="559.9" font-family="DejaVu Sans" font-size="22" fill="#111111">producto en esta</text>
+<text x="640.5" y="588.5" font-family="DejaVu Sans" font-size="22" fill="#111111">etapa?</text>
+<text x="934.8" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">4 · Épicas</text>
+<text x="934.8" y="502.7" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué grandes</text>
+<text x="934.8" y="531.3" font-family="DejaVu Sans" font-size="22" fill="#111111">capacidades</text>
+<text x="934.8" y="559.9" font-family="DejaVu Sans" font-size="22" fill="#111111">necesita el</text>
+<text x="934.8" y="588.5" font-family="DejaVu Sans" font-size="22" fill="#111111">producto?</text>
+<text x="1229" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">5 ·</text>
+<text x="1229" y="499.7" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Funcionalidades</text>
+<text x="1229" y="529.6" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">descubiertas</text>
+<text x="1229" y="562.5" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Cómo sabemos</text>
+<text x="1229" y="591.1" font-family="DejaVu Sans" font-size="22" fill="#111111">qué necesita cada</text>
+<text x="1229" y="619.7" font-family="DejaVu Sans" font-size="22" fill="#111111">rol del sistema?</text>
+<text x="1523.2" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">6 · Historia con</text>
+<text x="1523.2" y="499.7" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">criterios</text>
+<text x="1523.2" y="532.6" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué puede hacer</text>
+<text x="1523.2" y="561.2" font-family="DejaVu Sans" font-size="22" fill="#111111">un usuario</text>
+<text x="1523.2" y="589.8" font-family="DejaVu Sans" font-size="22" fill="#111111">concreto?</text>
+<text x="1817.5" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">9 · Período</text>
+<text x="1817.5" y="499.7" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">(Sprint): hasta</text>
+<text x="1817.5" y="529.6" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">el próximo</text>
+<text x="1817.5" y="559.5" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Encuentro</text>
+<text x="1817.5" y="592.4" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué subconjunto</text>
+<text x="1817.5" y="621" font-family="DejaVu Sans" font-size="22" fill="#111111">de ese trabajo</text>
+<text x="1817.5" y="649.6" font-family="DejaVu Sans" font-size="22" fill="#111111">vamos a completar</text>
+<text x="1817.5" y="678.2" font-family="DejaVu Sans" font-size="22" fill="#111111">ahora?</text>
+<text x="2111.8" y="469.8" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">10–11 · Sprint</text>
+<text x="2111.8" y="499.7" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Goal y Sprint</text>
+<text x="2111.8" y="529.6" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">Backlog: la</text>
+<text x="2111.8" y="559.5" font-family="DejaVu Sans Mono" font-size="23" fill="#111111" font-weight="bold">historia elegida</text>
+<text x="2111.8" y="592.4" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué historias</text>
+<text x="2111.8" y="621" font-family="DejaVu Sans" font-size="22" fill="#111111">entran en este</text>
+<text x="2111.8" y="649.6" font-family="DejaVu Sans" font-size="22" fill="#111111">período?</text>
+<text x="40" y="737.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Se lee en:</text>
+<text x="192.5" y="737.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3 a U-N7.6</text>
+<text x="521.5" y="737.8" font-family="DejaVu Sans" font-size="22" fill="#111111">7 y 8, tareas y Product Backlog: → guía 3</text>
+<text x="40" y="791.4" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">Cada historia elegida baja a una spec. La historia del Sprint</text>
+<text x="40" y="822.6" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">es la porción: una funcionalidad que atraviesa todas las</text>
+<text x="40" y="853.8" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">capas. La flecha baja por la izquierda hasta el paso 3,</text>
+<text x="40" y="885" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">donde la porción entra al ciclo: research y spec.md.</text>
+<text x="40" y="984.2" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 1: Del mapa-simple al SDD: el mapa en</text>
+<text x="40" y="1025.8" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">dos niveles</text>
+<text x="40" y="1059.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N8.0 · Parte 1, el diseño</text>
+<text x="62" y="1104" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="1135.6" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Dónde está mi porción, y qué cambia cuando se construye</text>
+<text x="62" y="1168.1" font-family="DejaVu Sans" font-size="25" fill="#111111">con SDD?</text>
+<text x="40" y="1217.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Abre la guía para quien viene del mapa-simple. El descenso del producto</text>
+<text x="40" y="1246.2" font-family="DejaVu Sans" font-size="22" fill="#111111">no cambia: cambia cómo se ejecuta cada porción.</text>
+<text x="40" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="148.4" y="1295.8" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, U-N11.2 y U-N11.3</text>
+<text x="936" y="992.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">mapa de la porción</text>
+<text x="936" y="1025.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- fase del ciclo en que está</text>
+<text x="936" y="1054" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- artefacto que le falta</text>
+<text x="936" y="1082.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- pieza del asistente que actúa</text>
+<text x="936" y="1111.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- paso del mapa-simple que le</text>
+<text x="936" y="1139.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">toca</text>
+<text x="936" y="1168.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">(lo deja el capítulo; no es una</text>
+<text x="936" y="1197" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">fase del ciclo)</text>
+<text x="1500" y="974.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La porción del caso (escenario E1):</text>
+<text x="1520" y="1004.8" font-family="DejaVu Sans" font-size="22" fill="#111111">«Alta de un tramo con superficie y consulta de sólo lectura.»</text>
+<text x="1520" y="1035.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: temario, §2.1</text>
+<text x="1500" y="1080" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Ubicarla en los dos niveles:</text>
+<text x="1520" y="1110.6" font-family="DejaVu Sans" font-size="22" fill="#111111">«La historia del alta de tramo ya tiene sus criterios, pero no hay spec.md:</text>
+<text x="1520" y="1139.2" font-family="DejaVu Sans" font-size="22" fill="#111111">está en la fase 2, Specify; en el mapa-simple le tocan las Historias de</text>
+<text x="1520" y="1167.8" font-family="DejaVu Sans" font-size="22" fill="#111111">usuario.»</text>
+<text x="1520" y="1200.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="1370.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Qué cambia con el SDD</text>
+<text x="390.5" y="1370.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.1</text>
+<text x="40" y="1403.9" font-family="DejaVu Sans" font-size="22" fill="#111111">El descenso de producto no cambia; la spec pasa a ser el artefacto del</text>
+<text x="40" y="1432.5" font-family="DejaVu Sans" font-size="22" fill="#111111">que se deriva el código y contra el que se lo verifica.</text>
+<text x="60" y="1467.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: abandonar Scrum ni la historia; tampoco cascada: es una spec</text>
+<text x="60" y="1495.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">«suficiente para la próxima porción de trabajo».</text>
+<text x="1500" y="1367.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Lo dice el curso de SDD:</text>
+<text x="1520" y="1398" font-family="DejaVu Sans" font-size="22" fill="#111111">«the spec is the source of truth, and code is a build output»</text>
+<text x="1520" y="1428.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: el curso de SDD, citado en el temario §5.5.1</text>
+<text x="40" y="1565.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">El mapa en dos niveles</text>
+<text x="386.6" y="1565.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.2</text>
+<text x="40" y="1598.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Una porción a la vez en el descenso del producto y en el ciclo de su spec.</text>
+<text x="60" y="1633.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: dos procesos que se eligen, ni bajar de producto a código de una</text>
+<text x="60" y="1662" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">vez.</text>
+<text x="40" y="1707.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Los dos niveles:</text>
+<text x="52" y="1781.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Producto</text>
+<text x="52" y="1812.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Igual que el mapa-simple: del</text>
+<text x="52" y="1841" font-family="DejaVu Sans" font-size="22" fill="#111111">problema al Sprint (guía 3).</text>
+<text x="482" y="1781.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Porción</text>
+<text x="482" y="1812.4" font-family="DejaVu Sans" font-size="22" fill="#111111">El ciclo del curso: constitución y</text>
+<text x="482" y="1841" font-family="DejaVu Sans" font-size="22" fill="#111111">cuatro fases, con sus artefactos.</text>
+<text x="482" y="1869.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Sale de una historia elegida para</text>
+<text x="482" y="1898.2" font-family="DejaVu Sans" font-size="22" fill="#111111">el período.</text>
+<text x="1500" y="1562.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Cada fase del ciclo, en el mapa-simple:</text>
+<text x="1506" y="1598.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Fase del ciclo</text>
+<text x="1867.2" y="1598.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">En el mapa-simple</text>
+<text x="1506" y="1635.5" font-family="DejaVu Sans" font-size="22" fill="#111111">0 · Constitución</text>
+<text x="1867.2" y="1635.5" font-family="DejaVu Sans" font-size="22" fill="#111111">No está; lo más cercano es la definición</text>
+<text x="1867.2" y="1664.1" font-family="DejaVu Sans" font-size="22" fill="#111111">de terminado</text>
+<text x="1506" y="1700.7" font-family="DejaVu Sans" font-size="22" fill="#111111">1 · Research</text>
+<text x="1867.2" y="1700.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Análisis funcional y técnico</text>
+<text x="1506" y="1737.3" font-family="DejaVu Sans" font-size="22" fill="#111111">2 · Specify</text>
+<text x="1867.2" y="1737.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Historias de usuario (los criterios los suma</text>
+<text x="1867.2" y="1765.9" font-family="DejaVu Sans" font-size="22" fill="#111111">la guía 3)</text>
+<text x="1506" y="1802.5" font-family="DejaVu Sans" font-size="22" fill="#111111">3 · Clarify</text>
+<text x="1867.2" y="1802.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Refinamiento del ítem</text>
+<text x="1506" y="1839.1" font-family="DejaVu Sans" font-size="22" fill="#111111">4 · Build: plan</text>
+<text x="1867.2" y="1839.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Análisis técnico de la historia</text>
+<text x="1506" y="1875.7" font-family="DejaVu Sans" font-size="22" fill="#111111">4 · Build: tareas</text>
+<text x="1867.2" y="1875.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Tareas de la historia</text>
+<text x="1506" y="1912.3" font-family="DejaVu Sans" font-size="22" fill="#111111">4 · Build: implementar</text>
+<text x="1867.2" y="1912.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Desarrollo del Sprint</text>
+<text x="1506" y="1948.9" font-family="DejaVu Sans" font-size="22" fill="#111111">4 · Build: verificar</text>
+<text x="1867.2" y="1948.9" font-family="DejaVu Sans" font-size="22" fill="#111111">No está: terminado y revisión del</text>
+<text x="1867.2" y="1977.5" font-family="DejaVu Sans" font-size="22" fill="#111111">compañero</text>
+<text x="1506" y="2014.1" font-family="DejaVu Sans" font-size="22" fill="#111111">↺ Volver</text>
+<text x="1867.2" y="2014.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Backlog vivo: spec corregida o ítem nuevo</text>
+<text x="1506" y="2050.7" font-family="DejaVu Sans" font-size="22" fill="#111111">↺ Mejorar el cómo</text>
+<text x="1867.2" y="2050.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Retrospective</text>
+<text x="40" y="2124.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Ubicarse: qué paso aplico</text>
+<text x="427" y="2124.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.3</text>
+<text x="40" y="2157.8" font-family="DejaVu Sans" font-size="22" fill="#111111">El artefacto que falta decide el paso: ¿qué artefacto de esta porción</text>
+<text x="40" y="2186.4" font-family="DejaVu Sans" font-size="22" fill="#111111">todavía no existe, o no está aprobado?</text>
+<text x="60" y="2221" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: la pregunta identificadora de cada paso, que es de su tema.</text>
+<text x="1500" y="2121.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Ubicarse por el artefacto:</text>
+<text x="1520" y="2151.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hay plan.md, pero nadie lo aprobó: la porción sigue en la fase 4, Build:</text>
+<text x="1520" y="2180.5" font-family="DejaVu Sans" font-size="22" fill="#111111">plan.»</text>
+<text x="1520" y="2213.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="2290.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Quién hace qué en cada paso</text>
+<text x="479.4" y="2290.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.0.4</text>
+<text x="40" y="2324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Qué decide la persona y qué pieza del asistente actúa en cada paso: lo</text>
+<text x="40" y="2352.7" font-family="DejaVu Sans" font-size="22" fill="#111111">dicen «Persona» y «Asistente» en cada caja gris.</text>
+<text x="60" y="2387.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: delegar la decisión.</text>
+<text x="58" y="2450.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que decide la persona no se delega</text>
+<text x="58" y="2485.8" font-family="DejaVu Sans" font-size="22" fill="#111111">La persona firma la spec, aprueba el plan antes del código, y revisa y</text>
+<text x="58" y="2514.4" font-family="DejaVu Sans" font-size="22" fill="#111111">firma la matriz.</text>
+<text x="58" y="2545" font-family="DejaVu Sans" font-size="22" fill="#111111">El asistente investiga, redacta, propone, ejecuta y corre las pruebas.</text>
+<text x="1518" y="2306.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Lo que se parece y no es</text>
+<text x="1518" y="2341.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Verificar no es la Sprint Review.</text>
+<text x="1518" y="2372.1" font-family="DejaVu Sans" font-size="22" fill="#111111">tasks.md no es el Sprint Backlog.</text>
+<text x="1518" y="2402.7" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec no reemplaza a la historia: la vuelve verificable.</text>
+<text x="1500" y="2465.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Las piezas se construyen en la guía 4:</text>
+<text x="1512" y="2504.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, T-N11.2.2 subagente</text>
+<text x="1895.3" y="2504.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, T-N11.3.1 skill</text>
+<text x="1512" y="2551.5" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, T-N11.3.2 memoria</text>
+<text x="40" y="2669.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 2: Qué es SDD y por qué existe</text>
+<text x="40" y="2703.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N8.1 · Parte 1, el diseño</text>
+<text x="62" y="2747.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="2779.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué artefacto manda, en qué orden se produce y cuánto</text>
+<text x="62" y="2811.9" font-family="DejaVu Sans" font-size="25" fill="#111111">tiene que vivir?</text>
+<text x="40" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="148.4" y="2866.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2</text>
+<text x="40" y="2916" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Recomendadas, no requisito:</text>
+<text x="52" y="2955.6" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, U-N7.3 a U-N7.5</text>
+<text x="936" y="2677.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">ciclo adoptado</text>
+<text x="936" y="2710.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">0 Constitución</text>
+<text x="936" y="2739.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">1 Research</text>
+<text x="936" y="2768" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">2 Specify</text>
+<text x="936" y="2796.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">3 Clarify</text>
+<text x="936" y="2825.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">4 Build: plan · tareas ·</text>
+<text x="936" y="2853.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">implementar · verificar</text>
+<text x="936" y="2882.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">↺ volver a la spec</text>
+<text x="936" y="2911" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">↺ mejorar el cómo</text>
+<text x="936" y="2939.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">+ el nivel de la spec, elegido</text>
+<text x="936" y="2968.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">(lo deja el capítulo; vale para</text>
+<text x="936" y="2996.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">todas las porciones)</text>
+<text x="1500" y="2659.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La porción E1, pedida de tres formas:</text>
+<text x="1520" y="2690.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«Pedido suelto: agregá el alta de tramos, sin nada escrito antes.</text>
+<text x="1520" y="2718.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Cascada: todo el sistema especificado al inicio. SDD: la spec de</text>
+<text x="1520" y="2747.4" font-family="DejaVu Sans" font-size="22" fill="#111111">RF-TRA-01, Alta de un tramo con superficie, antes del código y sólo para</text>
+<text x="1520" y="2776" font-family="DejaVu Sans" font-size="22" fill="#111111">esta porción.»</text>
+<text x="1520" y="2808.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="3082.4" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">SDD y sus vecinos</text>
+<text x="317.6" y="3082.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.1.1</text>
+<text x="40" y="3115.9" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec es el artefacto primario: se escribe antes del código y fija qué</text>
+<text x="40" y="3144.5" font-family="DejaVu Sans" font-size="22" fill="#111111">debe hacer el sistema y por qué.</text>
+<text x="60" y="3179.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: cascada, ni prompt suelto, ni el fin de la revisión.</text>
+<text x="40" y="3224.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">En qué difiere de sus vecinos:</text>
+<text x="52" y="3298.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Pedido suelto</text>
+<text x="52" y="3329.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Un prompt, sin un</text>
+<text x="52" y="3358.1" font-family="DejaVu Sans" font-size="22" fill="#111111">artefacto escrito</text>
+<text x="52" y="3386.7" font-family="DejaVu Sans" font-size="22" fill="#111111">antes del código.</text>
+<text x="338.7" y="3298.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Cascada</text>
+<text x="338.7" y="3329.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Todo especificado al</text>
+<text x="338.7" y="3358.1" font-family="DejaVu Sans" font-size="22" fill="#111111">inicio; SDD pide una</text>
+<text x="338.7" y="3386.7" font-family="DejaVu Sans" font-size="22" fill="#111111">spec para la próxima</text>
+<text x="338.7" y="3415.3" font-family="DejaVu Sans" font-size="22" fill="#111111">porción.</text>
+<text x="625.3" y="3298.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Doc generada</text>
+<text x="625.3" y="3329.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Trazada al código:</text>
+<text x="625.3" y="3358.1" font-family="DejaVu Sans" font-size="22" fill="#111111">no lo conduce</text>
+<text x="625.3" y="3386.7" font-family="DejaVu Sans" font-size="22" fill="#111111">(EJ-N8.4,</text>
+<text x="625.3" y="3415.3" font-family="DejaVu Sans" font-size="22" fill="#111111">contraejemplo).</text>
+<text x="1500" y="3079.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El patrón, en otro dominio:</text>
+<text x="1520" y="3110" font-family="DejaVu Sans" font-size="22" fill="#111111">«RF-014», una spec en versión inservible y en versión ejecutable, con su</text>
+<text x="1520" y="3138.6" font-family="DejaVu Sans" font-size="22" fill="#111111">plan y sus tareas. Es de reserva de salas: se copia el patrón, no el</text>
+<text x="1520" y="3167.2" font-family="DejaVu Sans" font-size="22" fill="#111111">dominio.</text>
+<text x="1520" y="3197.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: guía de SDD de referencia (EJ-N8.1)</text>
+<text x="1518" y="3261.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Tradicional frente a SDD: la dueña es esta sección</text>
+<text x="1518" y="3296.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Tradicional-Frente-A-SDD.md resume la tabla del mapa y remite acá; la</text>
+<text x="1518" y="3324.9" font-family="DejaVu Sans" font-size="22" fill="#111111">comparación medida de la misma porción hecha en la línea tradicional</text>
+<text x="1518" y="3353.5" font-family="DejaVu Sans" font-size="22" fill="#111111">y con SDD es EJ-N8.10, que se arma en la etapa de integración del</text>
+<text x="1518" y="3382.1" font-family="DejaVu Sans" font-size="22" fill="#111111">caso.</text>
+<text x="40" y="3494.9" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">El ciclo adoptado</text>
+<text x="302" y="3494.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.1.3</text>
+<text x="40" y="3528.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Constitución y las fases del curso, en ese orden, con arcos de vuelta.</text>
+<text x="60" y="3563" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: cascada: el trabajo vuelve.</text>
+<text x="1500" y="3491.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Dos vueltas: si el código descubre un caso que nadie previó, primero la</text>
+<text x="1500" y="3520.5" font-family="DejaVu Sans" font-size="22" fill="#111111">spec; si repetimos mal una regla, se corrige la constitución o la skill.</text>
+<text x="1512" y="3570.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ paso 5, T-N8.4.2</text>
+<text x="40" y="3644.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Los tres niveles</text>
+<text x="282.2" y="3644.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.1.2</text>
+<text x="40" y="3678.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Cuánto tiene que vivir la spec después de la tarea.</text>
+<text x="60" y="3712.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el ciclo (T-N8.1.3): el ciclo da el orden, no cuánto vive la spec. La</text>
+<text x="60" y="3741.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">deriva va después (→ paso 5, T-N8.4.2).</text>
+<text x="52" y="3831" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Spec-First</text>
+<text x="52" y="3861.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Según Böckeler,</text>
+<text x="52" y="3890.5" font-family="DejaVu Sans" font-size="22" fill="#111111">todos los enfoques</text>
+<text x="52" y="3919.1" font-family="DejaVu Sans" font-size="22" fill="#111111">que encontró lo son.</text>
+<text x="338.7" y="3831" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Spec-Anchored</text>
+<text x="338.7" y="3861.9" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec vive con el</text>
+<text x="338.7" y="3890.5" font-family="DejaVu Sans" font-size="22" fill="#111111">código: meta del</text>
+<text x="338.7" y="3919.1" font-family="DejaVu Sans" font-size="22" fill="#111111">equipo (terminado,</text>
+<text x="338.7" y="3947.7" font-family="DejaVu Sans" font-size="22" fill="#111111">punto 6).</text>
+<text x="625.3" y="3831" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Spec-as-Source</text>
+<text x="625.3" y="3861.9" font-family="DejaVu Sans" font-size="22" fill="#111111">La que menos</text>
+<text x="625.3" y="3890.5" font-family="DejaVu Sans" font-size="22" fill="#111111">evidencia de campo</text>
+<text x="625.3" y="3919.1" font-family="DejaVu Sans" font-size="22" fill="#111111">tiene.</text>
+<text x="1518" y="3660.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Sin ejemplo y SIN VERIFICAR</text>
+<text x="1518" y="3695.6" font-family="DejaVu Sans" font-size="22" fill="#111111">La tabla que dice cuándo elegir cada nivel es SIN VERIFICAR.</text>
+<text x="1518" y="3726.2" font-family="DejaVu Sans" font-size="22" fill="#111111">No hay ejemplo asignado: es un hueco declarado en el temario.</text>
+<text x="40" y="4064.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 3: Constitución y especificación</text>
+<text x="40" y="4097.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N8.2 · Parte 1, el diseño</text>
+<text x="62" y="4142.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="4174.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Qué reglas valen siempre, y qué debe hacer esta porción sin</text>
+<text x="62" y="4206.6" font-family="DejaVu Sans" font-size="25" fill="#111111">decir cómo?</text>
+<text x="40" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="148.4" y="4261.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.2 y U-N1.6</text>
+<text x="1500" y="4054.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La porción conducida:</text>
+<text x="1520" y="4084.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«E1, alta de un tramo con superficie.» La superficie del tramo es el único</text>
+<text x="1520" y="4113.5" font-family="DejaVu Sans" font-size="22" fill="#111111">contexto que cambia el cálculo (en el temario, el contexto C4).</text>
+<text x="1520" y="4144.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: temario, §2.1 y §2.2</text>
+<text x="40" y="4335.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Constitución</text>
+<text x="236.1" y="4335.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.1</text>
+<text x="40" y="4369.2" font-family="DejaVu Sans" font-size="22" fill="#111111">CLAUDE.md o AGENTS.md, citando el Plan: las reglas que valen para</text>
+<text x="40" y="4397.8" font-family="DejaVu Sans" font-size="22" fill="#111111">todas las porciones. Como mecanismo es la memoria del proyecto, que</text>
+<text x="40" y="4426.4" font-family="DejaVu Sans" font-size="22" fill="#111111">escribe la persona.</text>
+<text x="60" y="4461" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: la spec de una funcionalidad.</text>
+<text x="40" y="4505.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Lo que se necesita a veces:</text>
+<text x="52" y="4545.2" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 4, T-N11.3.1 skill</text>
+<text x="936" y="4350.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">CLAUDE.md o AGENTS.md</text>
+<text x="936" y="4383.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">una por proyecto: vale para</text>
+<text x="936" y="4412.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">todas las porciones</text>
+<text x="936" y="4441.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- stack y capas</text>
+<text x="936" y="4469.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- código abierto del producto</text>
+<text x="936" y="4498.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- terminado, citado del Plan</text>
+<text x="936" y="4542.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: la escribe y la cura.</text>
+<text x="936" y="4573.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: la lee al empezar cada</text>
+<text x="936" y="4602.1" font-family="DejaVu Sans" font-size="22" fill="#111111">sesión: memoria del proyecto (→ guía</text>
+<text x="936" y="4630.7" font-family="DejaVu Sans" font-size="22" fill="#111111">4, T-N11.3.2).</text>
+<text x="1500" y="4332.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">¿Esta regla vale para todas las porciones, o sólo para una fase?</text>
+<text x="1500" y="4365.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="4395.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Al especificar, usar la plantilla de</text>
+<text x="1518" y="4424.5" font-family="DejaVu Sans" font-size="22" fill="#111111">spec»: es de una fase; va a una</text>
+<text x="1518" y="4453.1" font-family="DejaVu Sans" font-size="22" fill="#111111">skill de especificar.</text>
+<text x="1942" y="4365.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="4395.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«Toda escritura lleva fecha y</text>
+<text x="1960" y="4424.5" font-family="DejaVu Sans" font-size="22" fill="#111111">autor»: vale para todas.</text>
+<text x="1500" y="4485.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="4716.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Research y Specify</text>
+<text x="329" y="4716.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.2</text>
+<text x="40" y="4749.8" font-family="DejaVu Sans" font-size="22" fill="#111111">El qué y el porqué, nunca el cómo; las siete propiedades de la spec.</text>
+<text x="60" y="4784.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: Research no es la tarea 1 del Plan, el relevamiento del proceso</text>
+<text x="60" y="4813" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">actual.</text>
+<text x="52" y="4902.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Fase 1 · Research</text>
+<text x="52" y="4932.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">(investigar)</text>
+<text x="52" y="4963.4" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué existe, qué opciones hay y</text>
+<text x="52" y="4992" font-family="DejaVu Sans" font-size="22" fill="#111111">qué no sé? Subagentes que</text>
+<text x="52" y="5020.6" font-family="DejaVu Sans" font-size="22" fill="#111111">investigan un área cada uno; en</text>
+<text x="52" y="5049.2" font-family="DejaVu Sans" font-size="22" fill="#111111">claude.ai, sin subagentes, un</text>
+<text x="52" y="5077.8" font-family="DejaVu Sans" font-size="22" fill="#111111">documento de hallazgos.</text>
+<text x="482" y="4902.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Fase 2 · Specify (especificar)</text>
+<text x="482" y="4933.5" font-family="DejaVu Sans" font-size="22" fill="#111111">¿Qué debe hacer y por qué, sin</text>
+<text x="482" y="4962.1" font-family="DejaVu Sans" font-size="22" fill="#111111">decir cómo? La spec.md, que</text>
+<text x="482" y="4990.7" font-family="DejaVu Sans" font-size="22" fill="#111111">firma la persona.</text>
+<text x="936" y="4731.3" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">notas de research</text>
+<text x="936" y="4764.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- una página, con fuente</text>
+<text x="936" y="4809.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: decide qué se investiga.</text>
+<text x="936" y="4839.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: subagentes con su propio</text>
+<text x="936" y="4868.3" font-family="DejaVu Sans" font-size="22" fill="#111111">contexto devuelven un resumen (→</text>
+<text x="936" y="4896.9" font-family="DejaVu Sans" font-size="22" fill="#111111">guía 4, T-N11.2.2).</text>
+<text x="936" y="5001.5" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec.md</text>
+<text x="936" y="5034.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- objetivo</text>
+<text x="936" y="5063.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- escenarios</text>
+<text x="936" y="5091.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- requisitos DEBE / NO DEBE</text>
+<text x="936" y="5120.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- casos borde</text>
+<text x="936" y="5149.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- fuera de alcance</text>
+<text x="936" y="5177.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- criterios con id</text>
+<text x="936" y="5222.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: la firma.</text>
+<text x="936" y="5252.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: redacta con una skill de</text>
+<text x="936" y="5281.5" font-family="DejaVu Sans" font-size="22" fill="#111111">especificar (→ guía 4, T-N11.3.1).</text>
+<text x="1500" y="4713.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">La spec dice el qué y el porqué:</text>
+<text x="1500" y="4745.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="4776.5" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hacé el alta de tramos en</text>
+<text x="1518" y="4805.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Blazor.»</text>
+<text x="1942" y="4745.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="4776.5" font-family="DejaVu Sans" font-size="22" fill="#111111">«RF-TRA-01. El sistema DEBE</text>
+<text x="1960" y="4805.1" font-family="DejaVu Sans" font-size="22" fill="#111111">registrar un tramo de una ruta</text>
+<text x="1960" y="4833.7" font-family="DejaVu Sans" font-size="22" fill="#111111">existente con su geometría y su</text>
+<text x="1960" y="4862.3" font-family="DejaVu Sans" font-size="22" fill="#111111">tipo de superficie. NO DEBE</text>
+<text x="1960" y="4890.9" font-family="DejaVu Sans" font-size="22" fill="#111111">aceptar una escritura sin fecha y</text>
+<text x="1960" y="4919.5" font-family="DejaVu Sans" font-size="22" fill="#111111">autor. CA-TRA-01-1: Dado…,</text>
+<text x="1960" y="4948.1" font-family="DejaVu Sans" font-size="22" fill="#111111">cuando…, entonces…»</text>
+<text x="1500" y="4980.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO · los separan los ids, los criterios y lo prohibido</text>
+<text x="1500" y="5011.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: núcleo N8, §4.2</text>
+<text x="1500" y="5060.9" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Los criterios:</text>
+<text x="1693" y="5060.9" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 3, T-N7.3.4</text>
+<text x="40" y="5367.1" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Clarify</text>
+<text x="148.6" y="5367.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.2.3</text>
+<text x="40" y="5400.6" font-family="DejaVu Sans" font-size="22" fill="#111111">La IA pregunta antes del plan («have it interview you»): ¿qué quedó sin</text>
+<text x="40" y="5429.2" font-family="DejaVu Sans" font-size="22" fill="#111111">decidir en la spec?</text>
+<text x="60" y="5463.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: revisión del código.</text>
+<text x="936" y="5382.1" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec corregida</text>
+<text x="936" y="5415.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">registro de Clarify:</text>
+<text x="936" y="5443.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">pregunta de la IA → decisión →</text>
+<text x="936" y="5472.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">quién firma</text>
+<text x="936" y="5517.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: responde y decide.</text>
+<text x="936" y="5547.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: entrevista.</text>
+<text x="1500" y="5364.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Una pregunta de Clarify sobre E1:</text>
+<text x="1520" y="5394.7" font-family="DejaVu Sans" font-size="22" fill="#111111">«IA: ¿qué tipos de superficie acepta el alta? Persona: los del catálogo v1;</text>
+<text x="1520" y="5423.3" font-family="DejaVu Sans" font-size="22" fill="#111111">se suma a la spec como requisito y como criterio.»</text>
+<text x="1520" y="5455.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1518" y="5519.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">SIN VERIFICAR</text>
+<text x="1518" y="5554.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Cómo corre Clarify en Spec Kit; si OpenCode corre con el servidor</text>
+<text x="1518" y="5583" font-family="DejaVu Sans" font-size="22" fill="#111111">Ollama local, y con qué calidad para Clarify.</text>
+<text x="40" y="5707.6" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 4: Del plan al código sobre Clean</text>
+<text x="40" y="5741.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N8.3 · Parte 1, el diseño</text>
+<text x="62" y="5785.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="5817.4" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Cómo paso de la spec al código por capas, sin que el</text>
+<text x="62" y="5849.9" font-family="DejaVu Sans" font-size="25" fill="#111111">asistente decida?</text>
+<text x="40" y="5904.4" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="148.4" y="5904.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N1.4 a U-N1.6</text>
+<text x="477.4" y="5904.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2, U-N5.2</text>
+<text x="52" y="5951" font-family="DejaVu Sans" font-size="22" fill="#111111">→ Entorno, U-N6.1</text>
+<text x="1500" y="5697.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El orden lo da el Plan:</text>
+<text x="1520" y="5728.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«regla con pruebas, después API, después pantalla»</text>
+<text x="1520" y="5758.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: Plan de Trabajo, citado en el núcleo N8, §4.3</text>
+<text x="40" y="6025.6" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Plan</text>
+<text x="117.4" y="6025.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.1</text>
+<text x="40" y="6059.1" font-family="DejaVu Sans" font-size="22" fill="#111111">El enfoque técnico con nuestro stack y nuestras capas. Detecta</text>
+<text x="40" y="6087.7" font-family="DejaVu Sans" font-size="22" fill="#111111">ambigüedad y la sube a la spec antes de implementar.</text>
+<text x="60" y="6122.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: repetir la spec.</text>
+<text x="936" y="6040.6" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">plan.md</text>
+<text x="936" y="6073.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- spec que aborda</text>
+<text x="936" y="6102.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- enfoque con el stack</text>
+<text x="936" y="6131" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- capas, y en qué orden</text>
+<text x="936" y="6159.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- decisiones que firma una</text>
+<text x="936" y="6188.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">persona</text>
+<text x="936" y="6216.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- ambigüedades subidas a la spec</text>
+<text x="936" y="6245.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- contexto del agente (traces)</text>
+<text x="936" y="6290" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: lo aprueba antes del código.</text>
+<text x="936" y="6320.6" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: propone el enfoque.</text>
+<text x="1500" y="6022.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Lo dice el curso de SDD (fase 4):</text>
+<text x="1520" y="6053.2" font-family="DejaVu Sans" font-size="22" fill="#111111">«plan first. Have the agent propose the approach, and review it before</text>
+<text x="1520" y="6081.8" font-family="DejaVu Sans" font-size="22" fill="#111111">any code»</text>
+<text x="1520" y="6112.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: el curso de SDD, citado en el temario §5.5.1</text>
+<text x="40" y="6406.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Tareas</text>
+<text x="151.8" y="6406.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.2</text>
+<text x="40" y="6439.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Lista ordenada, cada tarea con el criterio que la cierra; orden regla → API</text>
+<text x="40" y="6468.3" font-family="DejaVu Sans" font-size="22" fill="#111111">→ pantalla. La genera el agente y el novel la revisa contra el plan.</text>
+<text x="60" y="6502.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: una tarea cuya terminación depende de la opinión.</text>
+<text x="936" y="6421.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">tasks.md</text>
+<text x="936" y="6454.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- id · tarea · capa</text>
+<text x="936" y="6483" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- criterio que la cierra</text>
+<text x="936" y="6511.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- quién la generó</text>
+<text x="936" y="6540.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- quién la revisó · estado</text>
+<text x="936" y="6584.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa el orden y el criterio de</text>
+<text x="936" y="6613.4" font-family="DejaVu Sans" font-size="22" fill="#111111">cada una.</text>
+<text x="936" y="6644" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: la genera: «The agent</text>
+<text x="936" y="6672.6" font-family="DejaVu Sans" font-size="22" fill="#111111">maintains its own task list; you</text>
+<text x="936" y="6701.2" font-family="DejaVu Sans" font-size="22" fill="#111111">supervise it».</text>
+<text x="1500" y="6403.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">tasks.md de E1:</text>
+<text x="1520" y="6433.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T1 Application: regla del alta, con prueba unitaria · cierra</text>
+<text x="1520" y="6462.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">CA-TRA-01-1</text>
+<text x="1520" y="6491" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T2 API: alta de tramo, en el contrato · cierra CA-TRA-01-2</text>
+<text x="1520" y="6519.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">T3 Pantalla: formulario de alta · cierra CA-TRA-01-3</text>
+<text x="1520" y="6552.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1500" y="6596.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="6627.4" font-family="DejaVu Sans" font-size="22" fill="#111111">«Hacer el alta»: termina cuando</text>
+<text x="1518" y="6656" font-family="DejaVu Sans" font-size="22" fill="#111111">alguien opina.</text>
+<text x="1942" y="6596.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="6627.4" font-family="DejaVu Sans" font-size="22" fill="#111111">«T1 · regla del alta · cierra</text>
+<text x="1960" y="6656" font-family="DejaVu Sans" font-size="22" fill="#111111">CA-TRA-01-1».</text>
+<text x="1500" y="6688.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="6786.8" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Implementar con un asistente</text>
+<text x="489.7" y="6786.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.3.3</text>
+<text x="40" y="6820.3" font-family="DejaVu Sans" font-size="22" fill="#111111">Primero en un modo que no escribe; después tarea por tarea, cerrando</text>
+<text x="40" y="6848.9" font-family="DejaVu Sans" font-size="22" fill="#111111">cada una con su criterio. Las herramientas, con una condición del</text>
+<text x="40" y="6877.5" font-family="DejaVu Sans" font-size="22" fill="#111111">temario: datos inventados del caso, nunca reales.</text>
+<text x="60" y="6912.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: delegar la decisión.</text>
+<text x="936" y="6801.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">código de la tarea</text>
+<text x="936" y="6835" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- rama corta, de 8 h o menos</text>
+<text x="936" y="6863.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cerrada con su criterio</text>
+<text x="936" y="6908.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: confirma cada paso.</text>
+<text x="936" y="6938.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: ejecuta.</text>
+<text x="1500" y="6783.8" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El modo que no escribe, en Claude Code:</text>
+<text x="1520" y="6814.4" font-family="DejaVu Sans" font-size="22" fill="#111111">«Shift+Tab into plan mode puts Claude in read-only»</text>
+<text x="1520" y="6845" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: el curso de SDD, citado en el núcleo N8, §4.3</text>
+<text x="1518" y="6908.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Cuándo sobra el ciclo</text>
+<text x="1518" y="6943.5" font-family="DejaVu Sans" font-size="22" fill="#111111">En un cambio que se dice en una frase: «just ask for it. Skip the plan».</text>
+<text x="1518" y="6974.1" font-family="DejaVu Sans" font-size="22" fill="#111111">Böckeler halló el flujo completo desproporcionado para un problema</text>
+<text x="1518" y="7002.7" font-family="DejaVu Sans" font-size="22" fill="#111111">chico.</text>
+<text x="40" y="7127.3" font-family="DejaVu Sans" font-size="32" fill="#111111" font-weight="bold">Paso 5: Verificar contra la spec</text>
+<text x="40" y="7160.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N8.4 · Parte 2, las pruebas</text>
+<text x="62" y="7205.5" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Pregunta que responde:</text>
+<text x="62" y="7237.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Cómo sé que el código hace lo que la spec pide, y qué hago</text>
+<text x="62" y="7269.6" font-family="DejaVu Sans" font-size="25" fill="#111111">cuando no?</text>
+<text x="40" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
+<text x="148.4" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2, U-N5.2, U-N5.3 y U-N5.5</text>
+<text x="569" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N3.2</text>
+<text x="1500" y="7117.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Los dos escenarios del paso:</text>
+<text x="1520" y="7147.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«E1, alta de un tramo» deja el tramo; «E2, alta de un activo (bacheo) con</text>
+<text x="1520" y="7176.5" font-family="DejaVu Sans" font-size="22" fill="#111111">valores de catálogo» lo reutiliza y cambia el comportamiento.</text>
+<text x="1520" y="7207.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: temario, §2.1; núcleo N8, §4.4</text>
+<text x="40" y="7398.7" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Verificación de conformidad</text>
+<text x="462.3" y="7398.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.1</text>
+<text x="40" y="7432.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Un caso de prueba por criterio, y la matriz sin filas vacías. Se revisa</text>
+<text x="40" y="7460.8" font-family="DejaVu Sans" font-size="22" fill="#111111">contra los criterios, no contra el diff.</text>
+<text x="60" y="7495.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: juzgar si el código es bueno: es condición necesaria, no</text>
+<text x="60" y="7524" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">suficiente.</text>
+<text x="40" y="7573.6" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Opcional:</text>
+<text x="186.5" y="7573.6" font-family="DejaVu Sans" font-size="22" fill="#111111">contrato OpenAPI en el pipeline → Entorno, U-N6.6</text>
+<text x="936" y="7413.7" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">matriz criterio → prueba</text>
+<text x="936" y="7446.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- criterio</text>
+<text x="936" y="7475.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- prueba</text>
+<text x="936" y="7504.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- tipo, según la capa</text>
+<text x="936" y="7532.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- resultado</text>
+<text x="936" y="7561.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- fila vacía, marcada</text>
+<text x="936" y="7605.9" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: revisa y firma.</text>
+<text x="936" y="7636.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: corre las pruebas; un</text>
+<text x="936" y="7665.1" font-family="DejaVu Sans" font-size="22" fill="#111111">subagente revisor puede preparar la</text>
+<text x="936" y="7693.7" font-family="DejaVu Sans" font-size="22" fill="#111111">matriz.</text>
+<text x="1500" y="7395.7" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Matriz de E1:</text>
+<text x="1506" y="7432.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Criterio</text>
+<text x="1764" y="7432.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Prueba</text>
+<text x="2090.8" y="7432.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Resultado</text>
+<text x="1506" y="7468.9" font-family="DejaVu Sans" font-size="22" fill="#111111">CA-TRA-01-1</text>
+<text x="1764" y="7468.9" font-family="DejaVu Sans" font-size="22" fill="#111111">unitaria (Application)</text>
+<text x="2090.8" y="7468.9" font-family="DejaVu Sans" font-size="22" fill="#111111">pasa</text>
+<text x="1506" y="7505.5" font-family="DejaVu Sans" font-size="22" fill="#111111">CA-TRA-01-2</text>
+<text x="1764" y="7505.5" font-family="DejaVu Sans" font-size="22" fill="#111111">integración contra PostGIS</text>
+<text x="2090.8" y="7505.5" font-family="DejaVu Sans" font-size="22" fill="#111111">pasa</text>
+<text x="1506" y="7542.1" font-family="DejaVu Sans" font-size="22" fill="#111111">CA-TRA-01-3</text>
+<text x="1764" y="7542.1" font-family="DejaVu Sans" font-size="22" fill="#111111">—</text>
+<text x="2090.8" y="7542.1" font-family="DejaVu Sans" font-size="22" fill="#111111">fila vacía: falta la</text>
+<text x="2090.8" y="7570.7" font-family="DejaVu Sans" font-size="22" fill="#111111">prueba</text>
+<text x="1500" y="7619.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="40" y="7779.3" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Las pruebas de la guía 2, aplicadas a la matriz</text>
+<text x="40" y="7824.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Bloque sin id: la guía 5 las aplica a su matriz; la dueña es la guía 2.</text>
+<text x="52" y="7874.4" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2, U-N5.2 unitarias</text>
+<text x="381.2" y="7874.4" font-family="DejaVu Sans" font-size="22" fill="#111111">U-N5.3 y U-N5.4 integración</text>
+<text x="733.8" y="7874.4" font-family="DejaVu Sans" font-size="22" fill="#111111">U-N5.5 E2E</text>
+<text x="52" y="7921" font-family="DejaVu Sans" font-size="22" fill="#111111">U-N5.8 verificar la spec</text>
+<text x="52" y="7967.6" font-family="DejaVu Sans" font-size="22" fill="#111111">contraste con la línea tradicional: U-N5.6 y U-N5.7</text>
+<text x="1518" y="7795.3" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Una prueba generada con IA</text>
+<text x="1518" y="7830.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Se la ve fallar antes de aceptarla (T-N5.8.2, guía 2).</text>
+<text x="40" y="8042.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Revisión humana y firma</text>
+<text x="414.3" y="8042.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.3</text>
+<text x="40" y="8075.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Recorrer los criterios. Un subagente revisor puede preparar la matriz y</text>
+<text x="40" y="8104.3" font-family="DejaVu Sans" font-size="22" fill="#111111">marcar criterios sin prueba; la firma sigue siendo de la persona.</text>
+<text x="60" y="8138.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: leer el diff.</text>
+<text x="936" y="8057.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">revisión contra la spec</text>
+<text x="936" y="8090.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- criterios recorridos</text>
+<text x="936" y="8119" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- qué es decisión firmada y qué</text>
+<text x="936" y="8147.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">es inferencia del agente</text>
+<text x="936" y="8192.2" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: el compañero revisa; la</text>
+<text x="936" y="8220.8" font-family="DejaVu Sans" font-size="22" fill="#111111">persona firma.</text>
+<text x="936" y="8251.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: un subagente revisor marca</text>
+<text x="936" y="8280" font-family="DejaVu Sans" font-size="22" fill="#111111">criterios sin prueba (→ guía 4,</text>
+<text x="936" y="8308.6" font-family="DejaVu Sans" font-size="22" fill="#111111">T-N11.2.2).</text>
+<text x="1518" y="8058.2" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">La falsa completitud</text>
+<text x="1518" y="8093.1" font-family="DejaVu Sans" font-size="22" fill="#111111">«La forma no acredita cobertura»: una spec que se lee completa puede</text>
+<text x="1518" y="8121.7" font-family="DejaVu Sans" font-size="22" fill="#111111">no cubrir el dominio.</text>
+<text x="40" y="8394.2" font-family="DejaVu Sans" font-size="25" fill="#111111" font-weight="bold">Deriva y arcos de vuelta</text>
+<text x="406.5" y="8394.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">T-N8.4.2</text>
+<text x="40" y="8427.7" font-family="DejaVu Sans" font-size="22" fill="#111111">Ningún cambio de comportamiento entra por el código.</text>
+<text x="60" y="8462.3" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">No es: el nivel de la spec: la deriva dice qué cambia, no cuánto dura la</text>
+<text x="60" y="8490.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">spec.</text>
+<text x="40" y="8536.5" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Si el código no hace lo que dice la spec, ¿cuál se corrige?</text>
+<text x="52" y="8610.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Defecto de implementación</text>
+<text x="52" y="8641.3" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec está bien: se corrige el</text>
+<text x="52" y="8669.9" font-family="DejaVu Sans" font-size="22" fill="#111111">código.</text>
+<text x="482" y="8610.4" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Defecto de spec</text>
+<text x="482" y="8641.3" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec no lo previó: primero la</text>
+<text x="482" y="8669.9" font-family="DejaVu Sans" font-size="22" fill="#111111">spec, después el código.</text>
+<text x="936" y="8409.2" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">spec actualizada</text>
+<text x="936" y="8442.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- la spec corregida</text>
+<text x="936" y="8471" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- o un ítem nuevo del backlog</text>
+<text x="936" y="8499.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- o la constitución o la skill,</text>
+<text x="936" y="8528.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">corregidas</text>
+<text x="936" y="8572.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Persona: decide.</text>
+<text x="936" y="8603.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Asistente: actualiza lo que se le pide.</text>
+<text x="920" y="8665" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: primero la spec,</text>
+<text x="920" y="8694.9" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">después el código (vuelve a</text>
+<text x="920" y="8724.8" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">spec.md)</text>
+<text x="920" y="8770.7" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">↺ se realimenta: constitución o skill</text>
+<text x="920" y="8800.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">corregida (vuelve a CLAUDE.md)</text>
+<text x="1500" y="8391.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Malo:</text>
+<text x="1518" y="8421.8" font-family="DejaVu Sans" font-size="22" fill="#111111">La spec de museo, o la corrección</text>
+<text x="1518" y="8450.4" font-family="DejaVu Sans" font-size="22" fill="#111111">hecha sólo en el código.</text>
+<text x="1942" y="8391.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Bueno:</text>
+<text x="1960" y="8421.8" font-family="DejaVu Sans" font-size="22" fill="#111111">Spec-Anchored: la spec vive con el</text>
+<text x="1960" y="8450.4" font-family="DejaVu Sans" font-size="22" fill="#111111">código y se actualiza (terminado,</text>
+<text x="1960" y="8479" font-family="DejaVu Sans" font-size="22" fill="#111111">punto 6).</text>
+<text x="1500" y="8509.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: guía de SDD de referencia, antipatrones</text>
+<text x="1500" y="8554.2" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">El cambio de E2:</text>
+<text x="1520" y="8584.8" font-family="DejaVu Sans" font-size="22" fill="#111111">«El bacheo reutiliza el tramo de E1 y pide un comportamiento nuevo:</text>
+<text x="1520" y="8613.4" font-family="DejaVu Sans" font-size="22" fill="#111111">primero se cambia spec.md; después, el código y la matriz.»</text>
+<text x="1520" y="8646" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+<text x="1518" y="8709.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">En el mapa-simple</text>
+<text x="1518" y="8744.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Esta vuelta es el Backlog vivo y la Retrospective: «se realimenta».</text>
+<text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas:</text>
+<text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas</text>
+<text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
+<text x="1618" y="8907.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05 2.1 · pizarra · 2026-12-10</text>
+</svg>

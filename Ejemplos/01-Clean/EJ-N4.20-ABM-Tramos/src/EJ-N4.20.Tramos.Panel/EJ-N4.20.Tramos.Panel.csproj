@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N4.20.Tramos.Contracts\EJ-N4.20.Tramos.Contracts.csproj" />
+    <!-- La biblioteca de componentes (Dialog y Wizard), copia de la de EJ-N4.13: el panel la usa sin copiar sus componentes. -->
+    <ProjectReference Include="..\EJ-N4.20.Componentes\EJ-N4.20.Componentes.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel</RootNamespace>
+    <AssemblyName>Tramos.Panel</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+</Project>

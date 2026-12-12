@@ -1,0 +1,24 @@
+@* Pieza 2, el chip de contexto: sobre qué pantalla se pregunta. Se puede quitar y reponer. Nunca muestra filas,
+   filtros ni ids, y si la pantalla no está entre las que el servidor conoce, no se dibuja. *@
+
+@if (Pantalla is not null)
+{
+    @if (Puesto)
+    {
+        <span class="consola__chip" data-chip>
+            <span>Pantalla: @Pantalla.Rotulo</span>
+            <button type="button" class="consola__chip-quitar" aria-label="Quitar la pantalla @Pantalla.Rotulo" @onclick="OnQuitar">×</button>
+        </span>
+    }
+    else
+    {
+        <button type="button" class="consola__chip consola__chip--reponer" data-chip-reponer @onclick="OnReponer">Usar esta pantalla</button>
+    }
+}
+
+@code {
+    [Parameter] public PantallasDelPanel.Pantalla? Pantalla { get; set; }
+    [Parameter] public bool Puesto { get; set; }
+    [Parameter] public EventCallback OnQuitar { get; set; }
+    [Parameter] public EventCallback OnReponer { get; set; }
+}

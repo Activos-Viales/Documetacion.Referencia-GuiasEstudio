@@ -1,0 +1,47 @@
+@page "/tramos/{Codigo}"
+
+<PageTitle>Tramo @Codigo · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="tramos">Tramos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">@Codigo</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Tramo <em>@Codigo</em></h1>
+        <p>Los datos del tramo, como los publica la API.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Datos</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+    <span class="section-label__count"><span class="badge">datos de ejemplo</span></span>
+</div>
+
+@if (tramo is null)
+{
+    <p class="msg-state">No hay un tramo «@Codigo» en los datos de ejemplo.</p>
+}
+else
+{
+    <div class="panel">
+        <div class="panel__body">
+            <div class="field"><div class="field__label">Código</div><div class="field__value">@tramo.Codigo</div></div>
+            <div class="field"><div class="field__label">Superficie</div><div class="field__value">@tramo.Superficie</div></div>
+            <div class="field"><div class="field__label">Desde</div><div class="field__value">@Formato.Km(tramo.ProgresivaOrigenKm)</div></div>
+            <div class="field"><div class="field__label">Hasta</div><div class="field__value">@Formato.Km(tramo.ProgresivaDestinoKm)</div></div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string Codigo { get; set; } = "";
+
+    private TramoResponse? tramo;
+
+    protected override void OnParametersSet() => tramo = DatosDeEjemplo.TramoPorCodigo(Codigo);
+}

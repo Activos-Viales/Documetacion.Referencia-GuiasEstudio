@@ -1,0 +1,20 @@
+# Igual que el de la API: el contexto es la raíz del repositorio y sólo entra lo que el panel usa.
+# Desde I3, el panel de ID-1 compila su proyecto propio con los archivos de EJ-N4.20 y EJ-N4.11 por su ruta.
+*
+!global.json
+!Directory.Packages.props
+!Integracion/ID-1-Compromiso-Desde-Cero/Directory.Build.props
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Contracts/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Panel/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/
+**/bin/
+**/obj/
+# Desde I4: los contratos de la sesión (EJ-N3.15) y el panel con sesión (EJ-N4.12).
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/src/EJ-N4.12.Tramos.Panel/
+**/bin/
+**/obj/

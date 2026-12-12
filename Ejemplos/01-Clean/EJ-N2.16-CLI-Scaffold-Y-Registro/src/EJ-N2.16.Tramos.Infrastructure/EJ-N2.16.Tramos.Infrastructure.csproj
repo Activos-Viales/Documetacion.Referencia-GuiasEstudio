@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N2.16.Tramos.Application\EJ-N2.16.Tramos.Application.csproj" />
+  </ItemGroup>
+
+  <!--
+    EF Core y su proveedor de PostgreSQL. Con el proveedor llega lo relacional: tablas, columnas, restricciones
+    y migraciones. Las versiones salen del Directory.Packages.props de la raíz del repo.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <!--
+    Relational, directo: el proveedor pide una versión mínima más vieja que la de EF Core, y NuGet toma la
+    mínima. Referenciada aquí, queda en la misma versión que EF Core, aquí y en quien referencie este proyecto.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Infrastructure</RootNamespace>
+    <AssemblyName>Tramos.Infrastructure</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

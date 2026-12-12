@@ -1,0 +1,37 @@
+# EJ-N6.15 · El workflow de integración continua de las pruebas con base (las de EJ-N5.8).
+#
+# Este archivo está aquí para leerlo: GitHub Actions sólo corre los workflows que están en .github/workflows/ de la raíz
+# del repositorio. Para que corra, se copia a .github/workflows/ci.yml.
+#
+# No repite los pasos: llama a ci.sh, el mismo guion que corrés en tu equipo. Lo que la CI comprueba es exactamente lo
+# que podés comprobar vos antes de abrir el PR.
+
+name: CI · pruebas con base                   # el nombre que se ve en la pestaña Actions y en el PR
+
+on:                                           # cuándo corre
+  pull_request:                               # en cada PR (y en cada push a la rama del PR), sin filtro de rutas:
+                                              # si la protección de main exige este check, todo PR tiene que darlo
+  push:                                       # y al integrar en main...
+    branches: [main]
+    paths:                                    # ...sólo si el cambio toca algo de lo que se prueba
+      - "Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App/**"
+      - "Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/**"
+      - "Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/sql/**"
+      - "Ejemplos/Complementos/Entorno/EJ-N6.15/**"
+      - "Directory.Packages.props"
+      - "global.json"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read                              # sólo lee el código: no escribe en el repositorio
+
+jobs:
+  pruebas:                                    # un trabajo, con un nombre propio
+    runs-on: ubuntu-latest                    # una máquina nueva de GitHub, con Docker y Compose; se borra al terminar
+    timeout-minutes: 20
+    steps:                                    # los pasos, en orden; si uno falla, los siguientes no corren
+      - name: Traer el código del cambio
+        uses: actions/checkout@v7             # una acción ya hecha: baja el commit que se está probando
+
+      - name: Restaurar, compilar y probar contra PostGIS (ci.sh)
+        run: bash Ejemplos/Complementos/Entorno/EJ-N6.15/ci.sh   # su código de salida decide verde o rojo

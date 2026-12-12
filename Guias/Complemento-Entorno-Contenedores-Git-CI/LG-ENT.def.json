@@ -1,0 +1,586 @@
+{
+ "meta": {
+  "id": "LG-ENT",
+  "version": "2.0",
+  "fecha": "2026-12-08",
+  "ancho": 2400,
+  "ancho_impresion": 3600,
+  "pie_fuentes": "el complemento de entorno (capítulos U-N6.1 a U-N6.6 y sus temas) y el temario 2.1.1, §5.8.1",
+  "arco": "cómo se pasa de un repositorio que comparten tres personas a un sistema que otra persona levanta desde cero, en una computadora que nunca lo tuvo",
+  "titulo": "Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema",
+  "subtitulo": "Complemento de entorno (núcleo N6) · 6 capítulos, 20 temas y la ficha H-2 · no tiene número de guía: se lee en el paso de cada ruta que lo usa",
+  "pregunta": "¿Cómo levanta el sistema en una computadora que nunca lo tuvo?",
+  "tesis": "«El mismo repositorio, en otra computadora, da el mismo sistema»: el mismo SDK y las mismas etiquetas de imagen, no la misma imagen byte a byte.",
+  "rotulo": "LG-ENT 2.0 · pizarra · 2026-12-08"
+ },
+ "paleta": {
+  "fondo": "#FFFFFF",
+  "tinta": "#141414",
+  "secundario": "#4A4A4A",
+  "caja": "#EDEDED",
+  "cajaBorde": "#9A9A9A",
+  "nota": "#FFFFFF",
+  "notaBorde": "#6E6E6E",
+  "linea": "#3C3C3C",
+  "separador": "#9A9A9A",
+  "barra": "#B5B5B5",
+  "destino": "#F4F4F4"
+ },
+ "notas_cabecera": [
+  {
+   "id": "N-SIN-UNIDAD",
+   "titulo": "Lo que no tiene unidad",
+   "lineas": [
+    "CD, SBOM, Kubernetes y GitFlow con ramas de versión exceden al proyecto.",
+    "La guía los nombra sólo como «qué no es» (T-N6.1.2, T-N6.5.1, T-N6.6.1) y no los enseña."
+   ]
+  },
+  {
+   "id": "N-ESCENARIOS",
+   "titulo": "Escenarios",
+   "lineas": [
+    "E4 es el propio: demostración en otra computadora, contenedores desde cero.",
+    "E1 y E2 se demuestran encima del sistema levantado; E7 entra por la rutina de ramas y revisión.",
+    "No toca E3, E5 ni E6."
+   ]
+  }
+ ],
+ "partes": [
+  {
+   "id": "P1",
+   "titulo": "Parte 1 · Antes de la guía 1: el repositorio, la base y el entorno",
+   "pasos": [
+    {
+     "id": "U-N6.1",
+     "n": 1,
+     "nombre": "Git y ramas cortas",
+     "pregunta": "¿Cómo trabajamos tres personas sobre el mismo código sin pisarnos y sabiendo quién cambió qué?",
+     "ficha": "U-N6.1 · esencial · E7, E4 · C1 · EJ-N6.1 a EJ-N6.3",
+     "artefactos": [
+      {
+       "id": "A1",
+       "titulo": "Repositorio del caso",
+       "lineas": [
+        "historia: quién, qué y cuándo",
+        "rama corta → PR revisado → main",
+        ".gitignore",
+        ".env.example (sin valores)",
+        "LICENSE · autores",
+        "avisos de terceros:",
+        "  componente, versión, licencia,",
+        "  URL de la licencia, condición"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.1.1",
+       "titulo": "Repositorio, commit, historia",
+       "es": "Registro de cambios con autor · no es un respaldo."
+      },
+      {
+       "id": "T-N6.1.2",
+       "titulo": "GitHub flow",
+       "es": "Rama de 8 h de trabajo o menos, y 7 días corridos como tope, y PR (pedido de integración) revisado · no es GitFlow."
+      },
+      {
+       "id": "T-N6.1.3",
+       "titulo": "Secretos y .gitignore",
+       "es": "Fuera del repositorio aun si el repositorio es privado.",
+       "malo": "Un archivo de configuración versionado con la clave «de prueba».",
+       "bueno": ".env.example dice qué variable hace falta, sin valor; el valor no viaja con el clon."
+      },
+      {
+       "id": "T-N6.1.4",
+       "titulo": "Licencia, autoría, avisos",
+       "es": "Licencia OSI y avisos de terceros: quien recibe el sistema sabe de quién es cada parte y bajo qué licencia."
+      }
+     ],
+     "guias": [
+      "Pregunta guía: ¿qué archivo no debería estar en el repositorio?",
+      "Cierre: la prueba exploratoria vive en una rama sin integrar."
+     ],
+     "ramas": {
+      "id": "R1",
+      "de": "Una historia del equipo se vuelve trabajo en Git según la metodología:",
+      "items": [
+       {
+        "titulo": "En B (tradicional)",
+        "texto": "la historia y sus criterios se vuelven una rama y un PR."
+       },
+       {
+        "titulo": "En C (con SDD)",
+        "texto": "además se versionan la spec, el plan y las tareas."
+       }
+      ]
+     },
+     "ejemplo": {
+      "texto": "«El commit “Agrega el catálogo de tipos de activo” dice quién lo hizo y cuándo; si rompe el alta del bacheo, se revierte sin perder lo demás.»",
+      "marca": "ILUSTRATIVO"
+     },
+     "notas": [],
+     "remisiones": [
+      "→ guía 1, T-N3.5.2 (dónde vive el secreto y cómo lo lee la API)",
+      "→ guía 3, U-N7.3 · U-N7.4 (la historia y sus criterios)",
+      "→ guía 5, U-N8.3 (spec, plan y tareas)",
+      "← la piden: guía 1, U-N2.3 · guía 3 (su metodología) · guía 5, U-N8.3 · guía 7, U-N13.7"
+     ]
+    },
+    {
+     "id": "U-N6.2",
+     "n": 2,
+     "nombre": "Contenedores, imágenes, volúmenes",
+     "pregunta": "¿Cómo tengo la base de datos del caso en mi equipo, igual que en el de mis compañeros, sin instalarla?",
+     "ficha": "U-N6.2 · esencial · E4, E1 · C3 · EJ-N6.4 a EJ-N6.6",
+     "artefactos": [
+      {
+       "id": "A2",
+       "titulo": "PostGIS en un contenedor",
+       "lineas": [
+        "imagen: postgis/postgis:18-3.7",
+        "  (candidata, SIN VERIFICAR)",
+        "volumen nombrado → los datos",
+        "borrar y recrear el contenedor:",
+        "  los datos siguen ahí"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.2.1",
+       "titulo": "Contenedor frente a VM",
+       "es": "Un proceso aislado que corre una imagen inmutable · no es una VM (máquina virtual)."
+      },
+      {
+       "id": "T-N6.2.2",
+       "titulo": "Imagen de PostGIS",
+       "es": "Basada en la imagen oficial de postgres; trae PostGIS. Versión fija: postgis/postgis:18-3.7."
+      },
+      {
+       "id": "T-N6.2.3",
+       "titulo": "Volumen y bind mount",
+       "es": "El volumen sobrevive al contenedor · no es la capa escribible del contenedor, que se pierde con él.",
+       "malo": "Dejar los datos en la capa escribible: se borran con el contenedor.",
+       "bueno": "Un volumen nombrado: sobrevive a borrar y recrear (EJ-N6.6)."
+      },
+      {
+       "id": "T-N6.2.4",
+       "titulo": "El motor",
+       "es": "Docker Engine 29.10.1 y Compose v5.8.1, licencia Apache 2.0 (las confirma el piloto) · no es Docker Desktop, que no va en el organismo. En Windows, el motor lo fija el organismo (pregunta abierta L-3)."
+      }
+     ],
+     "guias": [],
+     "ramas": {
+      "id": "R2",
+      "de": "Dónde quedan los datos que escribe el contenedor:",
+      "items": [
+       {
+        "titulo": "Volumen nombrado",
+        "texto": "sobrevive al contenedor; es el que usa la base (EJ-N6.6)."
+       },
+       {
+        "titulo": "Bind mount",
+        "texto": "una carpeta del equipo montada adentro; lo que el contenedor escribe como root queda de root (EJ-N6.5)."
+       }
+      ]
+     },
+     "ejemplo": {
+      "texto": "«Clono el repositorio, levanto PostGIS y tengo los tramos de prueba igual que mis compañeros. Borro el contenedor, lo recreo y los tramos siguen ahí.»",
+      "marca": "ILUSTRATIVO"
+     },
+     "notas": [
+      {
+       "id": "N-VM",
+       "titulo": "Un contenedor no es una VM",
+       "lineas": [
+        "No trae un sistema operativo propio que arranca.",
+        "Es un proceso aislado sobre una imagen que no cambia."
+       ]
+      }
+     ],
+     "remisiones": [
+      "← la piden: guía 1, U-N2.2 · U-N2.6 · guía 4, U-N11.4 · guía 6, U-N12.3 · guía 7, U-N13.5 · Mapas, U-N9.3"
+     ]
+    },
+    {
+     "id": "U-N6.3",
+     "n": 3,
+     "nombre": "Entorno fijado",
+     "pregunta": "¿Qué tiene que declarar el repositorio para que un clon ajeno compile igual?",
+     "ficha": "U-N6.3 · esencial T-N6.3.1 y T-N6.3.2 · opcional T-N6.3.3 y T-N6.3.4 · E4 · EJ-N6.7, 6.8, 6.16, 6.17",
+     "artefactos": [
+      {
+       "id": "A3",
+       "titulo": "Entorno fijado",
+       "lineas": [
+        "global.json → el SDK",
+        "imágenes con etiqueta y versión",
+        ".gitattributes → fin de línea",
+        ".editorconfig      (opcional)",
+        "devcontainer.json  (opcional)",
+        "digest de imagen   (opcional)"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.3.1",
+       "titulo": "Capas del entorno",
+       "es": "Seis capas; bastan las 1 a 4 (al costado) para que el código dé lo mismo."
+      },
+      {
+       "id": "T-N6.3.2",
+       "titulo": "global.json, .gitattributes",
+       "es": "Fijan «mismo SDK» y el mismo fin de línea · no es «misma imagen». Dos imágenes «de .NET 10» traen SDK distintos; global.json rechaza la desalineada (EJ-N6.17)."
+      },
+      {
+       "id": "T-N6.3.3",
+       "titulo": "Devcontainer (opcional)",
+       "es": "Herramientas dentro de un contenedor definido por devcontainer.json · no lo resuelve todo (EJ-N6.8, contraejemplo)."
+      },
+      {
+       "id": "T-N6.3.4",
+       "titulo": "Etiqueta y digest (opcional)",
+       "es": "El digest no se mueve; la etiqueta, sí.",
+       "malo": "Suponer que una etiqueta «fija» no cambia: sdk:8.0.425 hoy apunta a otro contenido (EJ-N6.16).",
+       "bueno": "Fijar el digest, que no se mueve (y por eso tampoco recibe parches)."
+      }
+     ],
+     "guias": [],
+     "ramas": {
+      "id": "R3",
+      "de": "Quién corre dentro del entorno fijado, según la metodología:",
+      "items": [
+       {
+        "titulo": "En B (tradicional)",
+        "texto": "el equipo compila con lo que declara el repositorio."
+       },
+       {
+        "titulo": "En C (con SDD)",
+        "texto": "además, el asistente corre dentro del entorno fijado."
+       }
+      ]
+     },
+     "ejemplo": {
+      "texto": "«Un clon hecho en Windows y montado en Linux muestra archivos “modificados” sin cambios, bash\\r y Permission denied. Con .gitattributes (eol=lf) y el bit de ejecución en el repo, el mismo clon queda limpio.»",
+      "marca": "EJ-N6.7 · existente"
+     },
+     "notas": [
+      {
+       "id": "N-CAPAS",
+       "titulo": "Las capas 1 a 4 (T-N6.3.1)",
+       "lineas": [
+        "1 bytes del fuente · 2 toolchain (SDK)",
+        "3 dependencias · 4 SO e imagen base",
+        "La falla de una capa inferior no se arregla en una superior."
+       ]
+      },
+      {
+       "id": "N-DIGEST",
+       "titulo": "Mismo SDK no es misma imagen",
+       "lineas": [
+        "La etiqueta sdk:8.0.425 trae hoy el mismo SDK con otro OpenSSL y otro tzdata (EJ-N6.16).",
+        "Eso pide digest (opcional)."
+       ]
+      }
+     ],
+     "remisiones": [
+      "→ guía 1, T-N1.7.3 (las versiones de los paquetes NuGet)",
+      "← la piden: guía 7, U-N13.5 (sólo para los ejercicios)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "titulo": "Parte 2 · Después de la guía 1: el sistema en contenedores",
+   "pasos": [
+    {
+     "id": "U-N6.4",
+     "n": 4,
+     "nombre": "Imagen de la aplicación",
+     "pregunta": "¿Cómo empaqueto la API y el panel para que corran donde no hay SDK?",
+     "ficha": "U-N6.4 · esencial · E1, E2, E4 · EJ-N6.9, EJ-N6.10",
+     "artefactos": [
+      {
+       "id": "A4",
+       "titulo": "Dockerfile multi-stage",
+       "lineas": [
+        "etapa 1: imagen sdk → compila",
+        "etapa 2: imagen aspnet → corre",
+        "usuario · puerto",
+        "configuración por variables",
+        "→ imagen de la API",
+        "→ imagen del panel"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.4.1",
+       "titulo": "Dockerfile multi-stage",
+       "es": "El SDK para compilar, el runtime para correr · no es copiar bin.",
+       "malo": "Copiar la carpeta bin a una imagen armada a mano.",
+       "bueno": "Una etapa de compilación con el SDK y una de ejecución con el runtime."
+      },
+      {
+       "id": "T-N6.4.2",
+       "titulo": "Configuración por variables",
+       "es": "La cadena de conexión le llega a la API por variables de entorno, no escrita en un archivo versionado.",
+       "malo": "La clave en claro en compose.yaml (EJ-N6.9, contraejemplo).",
+       "bueno": "Variables desde .env, que no se versiona."
+      }
+     ],
+     "guias": [],
+     "ramas": {
+      "id": "R4",
+      "de": "La imagen se arma en dos etapas:",
+      "items": [
+       {
+        "titulo": "Compilación",
+        "texto": "imagen del SDK (sdk:10.0.404 en EJ-N6.9): compila y publica."
+       },
+       {
+        "titulo": "Ejecución",
+        "texto": "imagen del runtime (aspnet:10.0.15 en EJ-N6.9): corre sin SDK."
+       }
+      ]
+     },
+     "ejemplo": {
+      "texto": "«La API de activos viales corre en una imagen sin SDK; la cadena de conexión a PostGIS le llega por una variable.»",
+      "marca": "ILUSTRATIVO"
+     },
+     "notas": [],
+     "remisiones": [
+      "→ guía 1, U-N1.6 · U-N3.1 · U-N4.1 (el esqueleto, la API y el panel que se empaquetan)",
+      "→ guía 1, T-N3.5.2 (cómo lee la API la variable)",
+      "→ guía 2, N5 (la prueba de humo de la imagen)"
+     ]
+    },
+    {
+     "id": "U-N6.5",
+     "n": 5,
+     "nombre": "El sistema desde cero con Compose",
+     "pregunta": "¿Cómo levanta otra persona, en otra computadora, la base, la API y el panel con un solo comando?",
+     "ficha": "U-N6.5 · esencial T-N6.5.1, T-N6.5.2, T-N6.5.4 y H-2 · complementario T-N6.5.3 · E4 · EJ-N6.11, EJ-N6.12",
+     "artefactos": [
+      {
+       "id": "A5",
+       "titulo": "compose.yaml",
+       "lineas": [
+        "servicios: base → API → panel",
+        "imagen con etiqueta",
+        "volumen · variables por .env",
+        "healthcheck en la base",
+        "depends_on:",
+        "  condition: service_healthy"
+       ]
+      },
+      {
+       "id": "A6",
+       "titulo": "Guía de instalación",
+       "lineas": [
+        "qué tiene que existir antes",
+        "pasos",
+        "comprobación de E4",
+        "respaldo",
+        "avisos"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.5.1",
+       "titulo": "compose.yaml",
+       "es": "La base, la API y el panel juntos, con un solo comando · no es Kubernetes."
+      },
+      {
+       "id": "T-N6.5.2",
+       "titulo": "Arranque ordenado",
+       "es": "service_healthy · no es depends_on solo.",
+       "malo": "depends_on solo: la API arranca antes de que la base acepte conexiones.",
+       "bueno": "depends_on con condition: service_healthy y un healthcheck en la base."
+      },
+      {
+       "id": "T-N6.5.3",
+       "titulo": "Respaldo y restauración (complementario)",
+       "es": "El procedimiento es de la guía 1; aquí sólo se suma restaurar sobre el servicio y el volumen del Compose."
+      },
+      {
+       "id": "T-N6.5.4",
+       "titulo": "Guía de instalación",
+       "es": "Entregable de la tarea 9: lo que lee alguien del organismo para instalar sin los practicantes · no es la guía de usuario."
+      }
+     ],
+     "guias": [
+      "Pregunta guía: ¿cómo sé que la base está lista y no sólo corriendo?",
+      "Ensayo de E4 entre pares: otro practicante levanta el sistema con la guía de instalación."
+     ],
+     "ramas": null,
+     "ejemplo": {
+      "texto": "«Otro practicante clona en su computadora, sigue la guía de instalación y levanta base → API → panel; encima se demuestra el alta de un tramo (E1) y de un bacheo (E2).»",
+      "marca": "ILUSTRATIVO"
+     },
+     "notas": [
+      {
+       "id": "H-2",
+       "titulo": "H-2 · El manual técnico",
+       "lineas": [
+        "Entregable de la tarea 9, junto a la guía de instalación.",
+        "No es tema ni unidad: es una ficha de hueco.",
+        "A CONSTRUIR, en el incremento I5."
+       ]
+      }
+     ],
+     "remisiones": [
+      "→ guía 1, U-N2.2 a U-N2.4 (esquema, migraciones y semilla del arranque)",
+      "→ guía 1, T-N2.6.1 · T-N2.6.2 · EJ-N2.12 (el procedimiento de respaldo)",
+      "← la piden: guía 1, U-N1.6 (DoD 4) · guía 2, U-N5.4 · guía 6, U-N12.7"
+     ]
+    }
+   ],
+   "destino": {
+    "id": "DESTINO",
+    "titulo": "Otra computadora: sistema desde cero (E4)",
+    "lineas": [
+     "Se comprueba con la cláusula del compromiso: «Desde otra computadora, sistema levantado con contenedores desde cero».",
+     "Y con el punto 4 de la definición de terminado."
+    ],
+    "lista_titulo": "El lector llega con:",
+    "lista": [
+     "el repositorio con licencia, autores, avisos, .gitignore y .env.example, y un PR revisado",
+     "PostGIS en un contenedor con volumen, que sobrevive a borrar y recrear",
+     "el entorno fijado: global.json, etiquetas con versión, .gitattributes",
+     "las imágenes de la API y del panel",
+     "compose.yaml y la guía de instalación, con las que otro levanta el sistema"
+    ]
+   }
+  },
+  {
+   "id": "P3",
+   "titulo": "Parte 3 · Con la guía 2: la integración continua (después de U-N5.4)",
+   "pasos": [
+    {
+     "id": "U-N6.6",
+     "n": 6,
+     "nombre": "Integración continua (opcional)",
+     "pregunta": "¿Quién comprueba cada cambio antes de integrarlo sin depender de que alguien corra las pruebas a mano?",
+     "ficha": "U-N6.6 · opcional, condicionado: «CI si se provee» · E7 · C1 · EJ-N6.2, EJ-N6.13 a EJ-N6.15",
+     "artefactos": [
+      {
+       "id": "A7",
+       "titulo": "Workflow de CI",
+       "punteado": true,
+       "lineas": [
+        "on: cada PR",
+        "jobs:",
+        "  runs-on: …",
+        "  steps: compila · prueba",
+        "→ PR en verde o en rojo"
+       ]
+      }
+     ],
+     "temas": [
+      {
+       "id": "T-N6.6.1",
+       "titulo": "Qué es CI",
+       "es": "CI (integración continua): integración verificada por una construcción automatizada · no es CD (entrega continua)."
+      },
+      {
+       "id": "T-N6.6.2",
+       "titulo": "Anatomía de un workflow",
+       "es": "on, jobs, runs-on, steps. GitHub Actions es un supuesto de la comisión: el Plan no nombra plataforma."
+      }
+     ],
+     "guias": [],
+     "ramas": {
+      "id": "R6",
+      "de": "Quién decide qué en la CI:",
+      "items": [
+       {
+        "titulo": "La guía 2",
+        "texto": "decide qué suites corren en cada integración (U-N5.8)."
+       },
+       {
+        "titulo": "Este complemento",
+        "texto": "dice dónde está escrito y cuándo corre."
+       }
+      ]
+     },
+     "ejemplo": {
+      "texto": "«Un PR rompe una prueba del alta del bacheo: la CI lo deja en rojo y no se integra hasta que vuelve a verde.»",
+      "marca": "ILUSTRATIVO"
+     },
+     "notas": [
+      {
+       "id": "N-CONTRASTE",
+       "titulo": "Contraste (EJ-N6.2)",
+       "lineas": [
+        "Un control de secretos de un repositorio documental no es la CI del sistema."
+       ]
+      }
+     ],
+     "remisiones": [
+      "→ guía 2, U-N5.8 · T-N5.8.1 (qué suites corren)",
+      "← la piden: guía 2, U-N5.8 · guía 5 (CI del contrato OpenAPI, opcional) · guía 7, U-N13.7"
+     ]
+    }
+   ]
+  }
+ ],
+ "ciclo": {
+  "id": "CICLO",
+  "de": "A7",
+  "a": "A1",
+  "texto": "se realimenta",
+  "explicacion": "Un PR en rojo no se integra: vuelve a su rama (paso 1) hasta quedar en verde."
+ },
+ "entrantes": {
+  "id": "ENTRANTES",
+  "titulo": "Quién llega a este complemento (rutas de lectura)",
+  "lineas": [
+   "RL-1: los pasos 1 a 3 antes de la guía 1; los pasos 4 y 5 entre la guía 1 y la 2; el paso 6 dentro de la guía 2, entre U-N5.4 y U-N5.8.",
+   "RL-2: igual que RL-1; la guía 5 pide el paso 1 en U-N8.3. RL-3: igual, más el paso 2 antes de U-N12.3 y la lectura del paso 5 en U-N12.7.",
+   "RL-4 (la PPS): paso 1 desde el inicio; pasos 2 y 3 en T5; pasos 4 y 5 en T6–T7; T-N6.5.4 y H-2 en T9–T10; el paso 6, opcional condicionado.",
+   "RL-5: por pregunta, a la sección dueña. RL-6 (la app de captura): los seis pasos enteros."
+  ]
+ },
+ "leyenda": [
+  {
+   "simbolo": "paso",
+   "texto": "Paso n = un capítulo de la guía (una unidad), con su pregunta"
+  },
+  {
+   "simbolo": "caja",
+   "texto": "Caja gris monoespaciada = el artefacto que deja el paso"
+  },
+  {
+   "simbolo": "punteada",
+   "texto": "Caja punteada = opcional"
+  },
+  {
+   "simbolo": "flecha",
+   "texto": "Flecha = de un artefacto al siguiente"
+  },
+  {
+   "simbolo": "vuelta",
+   "texto": "Flecha de vuelta = se realimenta"
+  },
+  {
+   "simbolo": "cita",
+   "texto": "Entre comillas = ejemplo del caso vial (ILUSTRATIVO si no sale de una fuente)"
+  },
+  {
+   "simbolo": "nota",
+   "texto": "Recuadro blanco = nota: qué no es"
+  },
+  {
+   "simbolo": "remision",
+   "texto": "→ guía n = remisión; ← = quién la pide"
+  },
+  {
+   "simbolo": "ficha",
+   "texto": "Ficha: E = escenario · C = contexto (C1 método, C3 alcance) · DoD = definición de terminado · Tn = tarea del plan · In = incremento"
+  }
+ ]
+}

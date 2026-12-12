@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain de ID-1 en I3: el tramo de EJ-N4.20 (con su modificación, HC-4) y el bacheo de EJ-N4.11 (con las precisiones
+    del diccionario y el dato de cada rechazo). Los archivos se compilan desde su carpeta, sin copiarlos.
+    Propio de ID-1: el puerto ITramoRepository, que junta lo que pide cada porción, y IBacheoRepository, que suma la
+    búsqueda por Id que pide la modificación del bacheo (HC-6).
+  -->
+  <PropertyGroup>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.Domain/</A>
+    <B>$(EJ411)src/EJ-N4.11.Tramos.Domain/</B>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- De EJ-N4.20, todo menos el bacheo (el de EJ-N4.11 tiene las precisiones) y el puerto del tramo (aquí, el propio). -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)Bacheo.cs;$(A)ITramoRepository.cs"
+             Link="EJ-N4.20/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- De EJ-N4.11, el bacheo. Ya trae CorregirArea y MarcarReparado, las reglas de HC-6 (EJ-N2.14). -->
+    <Compile Include="$(B)Bacheo.cs" Link="EJ-N4.11/Bacheo.cs" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Domain</RootNamespace>
+    <AssemblyName>Tramos.Domain</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

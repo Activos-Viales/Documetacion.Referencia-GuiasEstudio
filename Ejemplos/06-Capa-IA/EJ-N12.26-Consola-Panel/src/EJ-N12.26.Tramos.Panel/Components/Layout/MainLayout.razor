@@ -1,0 +1,19 @@
+@inherits LayoutComponentBase
+
+<div class="shell">
+    <Navegacion @rendermode="InteractiveServer" />
+
+    <main class="wrap">
+        @Body
+    </main>
+</div>
+
+@* La consola conversacional (EJ-N12.26): una sola vez, en el layout, para que se vea en todas las pantallas.
+   Se pone debajo de la barra: el menú de sesión y el principal quedan siempre alcanzables. *@
+<ConsolaConversacional @rendermode="InteractiveServer" SelectorDeLaBarra=".topbar" />
+
+<div id="blazor-error-ui" data-nosnippet>
+    Ocurrió un error que la aplicación no manejó.
+    <a href="." class="reload">Recargar</a>
+    <span class="dismiss">🗙</span>
+</div>

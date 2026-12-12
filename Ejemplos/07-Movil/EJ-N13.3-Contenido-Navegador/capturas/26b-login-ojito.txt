@@ -1,0 +1,3 @@
+Login tradicional: ojito activo, la clave se ve en monoespaciada.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:07.166Z; NO es el cascarón ni el teléfono.
+Comprobado: aria-pressed=true, puerta-icono-ojo data-estado=visible, puerta-clave-visible.

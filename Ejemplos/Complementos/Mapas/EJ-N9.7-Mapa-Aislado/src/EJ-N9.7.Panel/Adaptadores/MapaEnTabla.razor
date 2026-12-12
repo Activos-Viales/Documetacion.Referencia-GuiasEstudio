@@ -1,0 +1,21 @@
+@namespace Tramos.Panel.Adaptadores
+
+@* Otro adaptador, sin JavaScript: la misma capa como tabla. Ocupa el lugar del mapa sin que la página cambie.
+   Un adaptador de MapLibre GL JS ocuparía el mismo lugar; no se construyó. *@
+<table class="mapa-en-tabla">
+    <thead><tr><th>Tramo</th><th>Puntos</th><th>Desde (lat, lon)</th></tr></thead>
+    <tbody>
+        @foreach (var t in Capa.Tramos)
+        {
+            <tr>
+                <td>@(t.Codigo ?? "(sin código)")</td>
+                <td>@t.Puntos.Count</td>
+                <td>@(t.Puntos.Count > 0 ? $"{t.Puntos[0].Latitud}, {t.Puntos[0].Longitud}" : "")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired] public CapaParaElMapa Capa { get; set; } = default!;
+}

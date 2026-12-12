@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Hallazgos.Receptor</RootNamespace>
+    <AssemblyName>Hallazgos.Receptor</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Los secretos de desarrollo (la clave que firma los tokens de prueba de dotnet user-jwts) van fuera del repo. -->
+    <UserSecretsId>ej-n13-14-hallazgos-receptor</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- Las versiones, en Ejemplos/07-Movil/Directory.Packages.props, que importa el de la raíz. -->
+  <ItemGroup>
+    <!-- Quién manda: el token Bearer que trae el pedido. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- Dónde queda cada envío: una base SQLite, con un índice único sobre la clave. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- No se usa directo: llega con JwtBearer en 10.0.2, que tiene un aviso de seguridad (NU1903). Referenciarlo
+         acá lo sube a la versión de ../../../Directory.Packages.props (10.0.16), como el receptor de UICascaron v0.1.5. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="referencias\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

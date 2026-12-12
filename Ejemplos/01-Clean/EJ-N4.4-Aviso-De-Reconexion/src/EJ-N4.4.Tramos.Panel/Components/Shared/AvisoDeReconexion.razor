@@ -1,0 +1,34 @@
+@* Aviso de reconexión del circuito. Reemplaza al modal de la plantilla (ReconnectModal).
+   No es un modal: no tapa la pantalla mientras el circuito vuelve, y lo dice en una región
+   activa (role="status") para que también lo oiga quien usa un lector de pantalla.
+   El framework busca este elemento por su id, components-reconnect-modal, y le avisa cada
+   cambio de estado con el evento components-reconnect-state-changed. El módulo JS de al lado
+   traduce ese estado a un atributo, data-estado, y el CSS de al lado muestra el texto que
+   corresponde. Ningún código C# llama a ese JS. *@
+
+<script src="@Assets["Components/Shared/AvisoDeReconexion.razor.js"]" type="module"></script>
+
+<div id="components-reconnect-modal" class="aviso-reconexion" role="status" aria-live="polite"
+     data-estado="oculto" data-nosnippet>
+    <span data-visible-en="reconectando">
+        Se perdió la conexión con el servidor. Estamos reconectando.
+    </span>
+    <span data-visible-en="reintentando">
+        La reconexión falló. Volvemos a intentar en <span id="components-seconds-to-next-attempt"></span> segundos.
+    </span>
+    <span data-visible-en="fallo">
+        No pudimos reconectar con el servidor.
+    </span>
+    <span data-visible-en="pausada">
+        El servidor puso la sesión en pausa.
+    </span>
+    <span data-visible-en="fallo-al-retomar">
+        No pudimos retomar la sesión.
+    </span>
+    <button id="components-reconnect-button" type="button" data-visible-en="fallo">
+        Reintentar la conexión
+    </button>
+    <button id="components-resume-button" type="button" data-visible-en="pausada fallo-al-retomar">
+        Retomar la sesión
+    </button>
+</div>

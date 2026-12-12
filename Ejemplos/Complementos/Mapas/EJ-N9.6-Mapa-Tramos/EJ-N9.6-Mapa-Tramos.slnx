@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/mapa-capa/">
+    <File Path="mapa-capa/package.json" />
+    <File Path="mapa-capa/src/capa.ts" />
+    <File Path="mapa-capa/src/mapa.ts" />
+    <File Path="mapa-capa/fixture/capa.geojson" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N9.6.Capa/EJ-N9.6.Capa.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N9.6.Capa.Tests/EJ-N9.6.Capa.Tests.csproj" />
+  </Folder>
+</Solution>

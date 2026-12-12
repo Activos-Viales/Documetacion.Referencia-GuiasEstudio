@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    Desde I3, ID-1 tiene proyectos propios (src/ y tests/), pero casi no tiene código propio: cada proyecto compila los
+    archivos de los ejemplos de la guía 1 por su ruta en el repositorio, sin copiarlos (Compile, Content y Link).
+    Sólo viven aquí los archivos que juntan dos ejemplos (el tramo de EJ-N4.20 y el bacheo de EJ-N4.11) y lo que
+    ningún ejemplo tiene todavía (la modificación del bacheo, HC-6). Cada uno dice de dónde sale.
+    Estas propiedades nombran las carpetas de los ejemplos una sola vez.
+  -->
+  <PropertyGroup>
+    <RaizDelRepo>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</RaizDelRepo>
+    <!-- La porción A: el ABM del tramo (HC-1 a HC-4), el paso de la cadena que usa ID-1 desde I2. -->
+    <EJ420>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/</EJ420>
+    <!-- La porción B: el alta del bacheo (HC-5), con el catálogo de EJ-N2.9 y las reglas de EJ-N2.14. -->
+    <EJ411>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/</EJ411>
+    <!-- Desde I4, la porción C: el ingreso con la cookie, los niveles como políticas y el autor de la sesión
+         (EJ-N3.9 → EJ-N3.11 → EJ-N3.15, el último paso de esa cadena), y el panel con sesión de EJ-N4.12. -->
+    <EJ315>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/</EJ315>
+    <EJ412>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/</EJ412>
+    <!-- Desde I5, el cierre desde cero: las tablas del catálogo v1 con sus filas (HasData), de EJ-N2.I (que las trae
+         de EJ-N2.9), para que la semilla del catálogo viaje con las migraciones. -->
+    <EJ2I>$(RaizDelRepo)Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/</EJ2I>
+    <!-- Desde I5, la aceptación del compromiso (U-N5.6): los casos de EJ-N5.9 y su herramienta del informe. -->
+    <EJ59>$(RaizDelRepo)Ejemplos/02-Pruebas/EJ-N5.9-Matriz-Y-Aceptacion/</EJ59>
+  </PropertyGroup>
+</Project>

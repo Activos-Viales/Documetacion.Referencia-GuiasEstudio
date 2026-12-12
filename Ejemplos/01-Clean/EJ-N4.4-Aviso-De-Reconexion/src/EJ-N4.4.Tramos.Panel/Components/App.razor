@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["Tramos.Panel.styles.css"]" />
+    <ImportMap />
+    @* El modo se declara una vez, para toda la aplicación: en Routes, que contiene todas las
+       páginas, y en HeadOutlet, que pinta el <title> que pide cada página. *@
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    @* El aviso propio en lugar del modal de la plantilla. *@
+    <AvisoDeReconexion />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

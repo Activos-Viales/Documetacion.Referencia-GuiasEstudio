@@ -1,0 +1,35 @@
+/* El aviso de EJ-N4.4, con los tokens del panel: no se ve mientras el estado es «oculto»; en cualquier otro
+   estado, aparece abajo, sin tapar la pantalla, por encima del cajón (z-index 1041). Dentro del aviso, sólo se
+   ve el texto del estado actual. Los textos van en línea (inline), para que el contador conserve sus espacios. */
+
+.aviso-reconexion {
+    display: none;
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1100;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--warning);
+    border-radius: var(--radius-sm);
+    background: var(--warning-tint);
+    color: var(--ink);
+}
+
+.aviso-reconexion:not([data-estado="oculto"]) {
+    display: flex;
+}
+
+[data-visible-en] {
+    display: none;
+}
+
+[data-estado="reconectando"] [data-visible-en~="reconectando"],
+[data-estado="reintentando"] [data-visible-en~="reintentando"],
+[data-estado="fallo"] [data-visible-en~="fallo"],
+[data-estado="pausada"] [data-visible-en~="pausada"],
+[data-estado="fallo-al-retomar"] [data-visible-en~="fallo-al-retomar"] {
+    display: inline;
+}

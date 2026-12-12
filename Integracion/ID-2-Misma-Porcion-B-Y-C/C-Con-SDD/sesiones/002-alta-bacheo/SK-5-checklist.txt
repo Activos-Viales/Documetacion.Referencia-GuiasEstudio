@@ -1,0 +1,32 @@
+modelo informado: claude-opus-5-5; modelos usados: claude-opus-5-5; Claude Code 2.1.310; turnos 8; duración 88 s; permiso acceptEdits
+[herramienta Bash] ls .specify/extensions.yml 2>&1; .specify/scripts/bash/check-prerequisites.sh --json --template checklist-template
+  [resultado] ls: no se puede acceder a '.specify/extensions.yml': No existe el fichero o el directorio ⏎ {"FEATURE_DIR":"specs/002-alta-bacheo","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickstart.md"],"TEMPLATE_CONTENT":"# [CHECKLIST TYPE] Checklist: [FEATURE NAME]\n\n**Purpose**: [Brief des…
+[herramienta Bash] find specs/002-alta-bacheo -type f | xargs wc -l; ls .specify/memory
+  [resultado]    189 specs/002-alta-bacheo/data-model.md ⏎     39 specs/002-alta-bacheo/checklists/requirements.md ⏎    308 specs/002-alta-bacheo/plan.md ⏎    133 specs/002-alta-bacheo/quickstart.md ⏎    333 specs/002-alta-bacheo/research.md ⏎    451 specs/002-alta-bacheo/spec.md ⏎    271 specs/002-alta-bacheo/co…
+[herramienta Read] specs/002-alta-bacheo/spec.md
+  [resultado] 1	# Feature Specification: Alta de bacheo sobre un tramo ⏎ 2	 ⏎ 3	**Feature Branch**: `002-alta-bacheo` ⏎ 4	 ⏎ 5	**Created**: 2026-12-09 ⏎ 6	 ⏎ 7	**Status**: Draft ⏎ 8	 ⏎ 9	**Input**: User description: "Como persona de carga, quiero dar de alta un bacheo sobre un tramo que ya existe, con su progresi…
+[herramienta Read] .specify/memory/constitution.md
+  [resultado] 1	<!-- ⏎ 2	Informe de impacto de sincronización (borrador para revisión; se quita antes del commit) ⏎ 3	- Versión: (plantilla sin completar) → 1.0.0 ⏎ 4	- Principios: los cinco marcadores de la plantilla se reemplazan por nueve principios: ⏎ 5	  I. Código abierto sin excepciones ⏎ 6	  II. C# sobre .…
+[herramienta Read] specs/002-alta-bacheo/contracts/openapi.yaml
+  [resultado] 1	# Contrato esperado de la API para 002-alta-bacheo: sólo lo que esta funcionalidad suma. ⏎ 2	# Es la referencia de diseño: el documento real es uno solo (/openapi/v1.json, generado por ⏎ 3	# Microsoft.AspNetCore.OpenApi) y debe contener estos puntos junto con los de ⏎ 4	# specs/001-alta-tramo/cont…
+[herramienta Grep] sub|nombre de la cuenta|Trait|CA-|uuid|precedencia|orden|decimal|400|JSON
+  [resultado] 17:por la API. Rechazo en dos pasos (forma → 400, reglas → 422, con todos los motivos de cada ⏎ 65:**Constraints**: validación en dos pasos 400/422 con todos los motivos (FR-007); una sola ⏎ 71:ninguna pantalla. 38 criterios de aceptación (`CA-1.1` a `CA-5.6`). ⏎ 84:| **IV. Regla → API → pantalla** …
+[herramienta Write] specs/002-alta-bacheo/checklists/api.md
+  [resultado] File created successfully at: specs/002-alta-bacheo/checklists/api.md (file state is current in your context — no need to Read it back)
+[agente] Hice la lista de control en un archivo nuevo: `specs/002-alta-bacheo/checklists/api.md`. Tiene 38 puntos (CHK001 a CHK038), todos sin marcar, porque marcarlos te toca a vos como revisor. No hay `.specify/extensions.yml`, así que no corrió ningún hook.
+
+**Qué cubre:** los códigos de respuesta, los motivos de rechazo, los permisos y las pruebas que pide la spec, como pediste. Agregué una sección de bordes del alta y de la modificación. La profundidad es estándar y la audiencia sos vos como autor, antes de `/speckit-tasks`. Revisé contra `spec.md`, `contracts/openapi.yaml`, la tabla de cobertura de `plan.md` y la constitución. Todos los puntos citan una sección de la spec o un marcador (`[Gap]`, `[Conflict]`, `[Ambiguity]`).
+
+**Elecciones que hice por mi cuenta, eligiendo lo más simple:**
+- No te hice preguntas de aclaración y usé tu pedido tal cual.
+- El archivo se llama `api.md` y no lo separé en varias listas.
+- Escribí los puntos en castellano, como la spec, y dejé en inglés el texto fijo de la plantilla (las notas de uso y de marcado).
+- Me quedé en 38 puntos, debajo del tope de 40. Junté los bordes de poco peso en un mismo punto.
+
+**Los puntos que más conviene mirar antes de las tareas:**
+- **CHK031:** varios criterios fijan un 400 o un 422 pero están marcados sólo **[U]**: CA-2.1, CA-2.4 a CA-2.8, CA-4.3 y CA-4.4. Así ninguna prueba verifica esos códigos a través de la API, y el principio VI de la constitución pide probar la API como la ve quien la llama.
+- **CHK002 y CHK003:** la spec no dice qué código gana cuando un pedido cae en varios casos a la vez. Por ejemplo, un usuario de consulta que corrige un bacheo inexistente: ¿recibe 403 o 404? El contrato fija ese orden sólo para la corrección.
+- **CHK020:** el autor es «nombre de la cuenta» en la spec y el claim `sub` («identificador de la persona») en el contrato. Hay que confirmar que son lo mismo.
+- **CHK013:** no está dicho si `3.750` cuenta como tres decimales. El plan lo acepta como área bien formada y la spec no lo resuelve.
+- **CHK032:** los bordes del área (0,01 y 9.999.999,99 aceptadas, 10.000.000,00 rechazada) aparecen sólo en Edge Cases, sin identificador de criterio, así que FR-020 no obliga a probarlos.
+- **CHK029:** la pregunta de la 1.ª vuelta dice «¿`Detectado` o `Detectado`?» y así no se entiende qué alternativa se descartó.

@@ -1,0 +1,18 @@
+# El resultado de cada sesión de la prueba de usabilidad, una fila por participante y por parte de la tarea.
+# ILUSTRATIVO: con este ejemplo no se condujo ninguna sesión. La fila muestra cómo se anota, no lo que pasó.
+# Las filas imaginan el panel integrado, con las dos pantallas: el bacheo va en el tramo recién cargado.
+#
+# La tarea es una sola, como la fija el plan: dar de alta un tramo y un bacheo. Tiene dos partes, y la tarea
+# cuenta como completada sin ayuda sólo si sus dos partes lo fueron.
+# Con dos paneles (Guion-De-Usabilidad.md, §1), antes de las filas del participante va un comentario
+# «# Pn: dos paneles; bacheo en RN99990020», y cada parte se anota en su fila, como aquí.
+#
+# participante  P1, P2…: nunca el nombre ni un dato personal.
+# parte         tramo o bacheo.
+# resultado     sin ayuda, con ayuda o no completó (las tres de Guion-De-Usabilidad.md, §3).
+# tiempo        mm:ss, opcional: sirve para comparar con otra versión, no para juzgar esta.
+# ayuda         si hubo ayuda, qué se dijo y cuándo; si no, vacío.
+#
+# participante | parte | resultado | tiempo | ayuda
+P1 | tramo  | sin ayuda | 03:40 |
+P1 | bacheo | con ayuda | 05:10 | a los 02:30, tras dos pedidos: «el tramo es el que acabás de cargar»

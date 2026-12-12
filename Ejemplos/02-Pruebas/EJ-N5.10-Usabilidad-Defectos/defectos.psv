@@ -1,0 +1,28 @@
+# El registro de defectos: una fila por defecto, con lo que se vio y su solución.
+# ILUSTRATIVO: DEF-001 a DEF-003 son las dudas que la revisión heurística de EJ-N4.14 anticipa (H2, H3 y H4),
+# escritas como si una sesión en el panel integrado las hubiera observado (el bacheo en el tramo recién cargado,
+# RN99990040); no describen lo que hace el panel. DEF-004 sale de una corrida: es la falla provocada C de EJ-N5.9
+# (sin la regla del rango, la API guarda un bacheo en el km 13); su fecha, su origen y su responsable son
+# ILUSTRATIVOS.
+#
+# id            DEF-nnn, único y estable.
+# fecha         aaaa-mm-dd, el día en que se vio.
+# origen        usabilidad Pn, revisión cruzada o prueba automática.
+# pantalla      la pantalla, o el pedido a la API, donde se vio.
+# pasos         lo necesario para volver a verlo.
+# esperado      lo que dice el criterio, o lo que la persona esperaba.
+# obtenido      lo que pasó, sin opinar ni proponer el arreglo.
+# severidad     crítico, mayor o menor (README.md, «La escala»).
+# traza         el criterio que no se cumple (HC-x.y, de criterios.psv de EJ-N5.9), o «heurística n» si no rompe
+#               ningún criterio (las diez de Nielsen, numeradas como en la revisión heurística de EJ-N4.14).
+# estado        abierto, corregido, cerrado o rechazado.
+# responsable   quién lo arregla o decide.
+# solución      qué se cambió; si se rechaza, por qué.
+# verificación  lo que muestra que está resuelto: el caso (TC-) de la matriz si la traza es un criterio, o la
+#               sesión (Pn) que lo volvió a mirar si es una heurística.
+#
+# id | fecha | origen | pantalla | pasos | esperado | obtenido | severidad | traza | estado | responsable | solución | verificación
+DEF-001 | 2026-12-09 | usabilidad P1 | /tramos/nuevo | escribir la progresiva de destino 31,5 | saber cómo se escribe un decimal | dudó en voz alta entre coma y punto y tardó unos 20 s en seguir | menor | heurística 10 | abierto | practicante A | |
+DEF-002 | 2026-12-09 | usabilidad P1 | /bacheos/nuevo | dar de alta un bacheo en el tramo recién cargado | elegir el tramo sin recordar su código | no supo qué escribir en «Tramo» y pidió ayuda dos veces | mayor | heurística 6 | abierto | practicante C | |
+DEF-003 | 2026-12-09 | usabilidad P1 | /bacheos/nuevo | dar de alta un bacheo en el km 35 del tramo de 20 a 31,5 | saber el rango antes de guardar | el sistema lo rechazó y dijo entre qué progresivas; corrigió sin ayuda | menor | heurística 5 | rechazado | practicante B | HC-5.2 se cumple: el rechazo dice el rango. Anticipar el rango es una historia nueva, va a la lista priorizada |
+DEF-004 | 2026-12-09 | prueba automática | POST /api/bacheos | alta de un bacheo en el km 13 del tramo RN99990020, de 0 a 12,5 km | rechazo que dice entre qué progresivas tiene que estar (HC-5.2) | 201: el bacheo quedó guardado fuera del tramo | crítico | HC-5.2 | cerrado | practicante C | se restituyó en Bacheo.Crear la regla «el bacheo tiene que estar dentro del tramo» | TC-502

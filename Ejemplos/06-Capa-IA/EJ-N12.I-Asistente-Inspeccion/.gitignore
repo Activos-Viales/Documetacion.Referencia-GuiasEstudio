@@ -1,0 +1,5 @@
+# ID-1 extraída con preparar-base.sh: se arma de nuevo desde git, no se versiona.
+base/
+# La copia de las claves nunca entra, aunque alguien la deje aquí.
+.env
+*.env

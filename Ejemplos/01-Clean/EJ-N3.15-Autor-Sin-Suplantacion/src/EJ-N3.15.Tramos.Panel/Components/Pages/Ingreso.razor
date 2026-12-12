@@ -1,0 +1,54 @@
+@page "/ingreso"
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+@layout IngresoLayout
+
+@* Sin @rendermode: se dibuja en el servidor y no abre circuito. El formulario viaja por POST a un endpoint, porque la
+   cookie se escribe en la respuesta HTTP. Lleva su token antifalsificación, y data-enhance="false" deja que el
+   navegador haga el envío completo. *@
+
+<PageTitle>Ingresar · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <span class="crumb__here" aria-current="page">Ingresar</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Ingresar <em>al panel</em></h1>
+        <p>Con el usuario y la clave que te dio quien administra el panel.</p>
+    </div>
+</div>
+
+@if (Estado == "rechazado")
+{
+    @* Un solo mensaje para todo rechazo: no dice si falló el usuario o la clave. *@
+    <p class="msg-state" role="alert">Usuario o clave incorrectos.</p>
+}
+else if (Estado == "salida")
+{
+    <p class="msg-state">Cerraste la sesión.</p>
+}
+
+<form method="post" action="cuenta/ingreso" data-enhance="false" class="form-ingreso">
+    <AntiforgeryToken />
+    <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+
+    <label class="field__label" for="usuario">Usuario</label>
+    <input class="form-ingreso__campo" id="usuario" name="usuario" type="text" autocomplete="username" required />
+
+    <label class="field__label" for="clave">Clave</label>
+    <input class="form-ingreso__campo" id="clave" name="clave" type="password" autocomplete="current-password" required />
+
+    <button type="submit" class="btn btn--primario">Ingresar</button>
+</form>
+
+@code {
+    /// <summary>Cómo terminó el intento anterior: «rechazado» o «salida».</summary>
+    [SupplyParameterFromQuery(Name = "estado")]
+    public string? Estado { get; set; }
+
+    /// <summary>La página que la persona pidió antes de que el panel la mandara a ingresar.</summary>
+    [SupplyParameterFromQuery(Name = "ReturnUrl")]
+    public string? ReturnUrl { get; set; }
+}

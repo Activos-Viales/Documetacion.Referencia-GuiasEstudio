@@ -1,0 +1,25 @@
+# El contexto es la raíz del repositorio: entra sólo lo que el panel usa. Las líneas de ID-1 son las de su
+# imagenes/panel/Dockerfile.dockerignore; después, las de ID-3 y las del mapa (sin node_modules ni dist).
+*
+!global.json
+!Directory.Packages.props
+!Integracion/ID-1-Compromiso-Desde-Cero/Directory.Build.props
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Contracts/
+!Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Panel/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Componentes/
+!Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/src/EJ-N4.20.Tramos.Panel/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/src/EJ-N4.11.Tramos.Panel/
+!Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/src/EJ-N3.15.Tramos.Contracts/
+!Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/src/EJ-N4.12.Tramos.Panel/
+!Integracion/ID-3-Tramo-En-El-Mapa/sistema/Directory.Build.props
+!Integracion/ID-3-Tramo-En-El-Mapa/sistema/src/ID-3.Tramos.Panel/
+!Ejemplos/Complementos/Mapas/EJ-N9.7-Mapa-Aislado/src/EJ-N9.7.Panel/Mapa/
+!Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/mapa-tramo/
+!Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/mapa-capa/
+**/node_modules/
+**/dist/
+**/build/
+**/bin/
+**/obj/

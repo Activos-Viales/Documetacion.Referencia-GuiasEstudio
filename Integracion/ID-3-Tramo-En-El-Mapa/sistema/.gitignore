@@ -1,0 +1,7 @@
+# Las claves nunca se versionan: el archivo de variables va FUERA del repositorio (copia de .env.example).
+.env
+*.env
+!.env.example
+bin/
+obj/
+capturas/*.tmp.png

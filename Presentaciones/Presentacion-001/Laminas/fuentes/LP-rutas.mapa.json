@@ -1,0 +1,398 @@
+[
+{
+"id": "r001",
+"texto": "Qué lee cada uno, y en qué orden",
+"cuerpo": 60,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "Son guías de consulta: se lee lo que pide la tarea, no todo de corrido.",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Las rutas de lectura",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r004",
+"texto": "RL-1",
+"cuerpo": 40,
+"contenedor": [
+48,
+267.48,
+134,
+110.0
+]
+},
+{
+"id": "r005",
+"texto": "Si empezás: el caso, 1, 2 y 3;",
+"cuerpo": 40,
+"contenedor": [
+188,
+267.48,
+784,
+110.0
+]
+},
+{
+"id": "r006",
+"texto": "4 y 5 con SDD; 8 en equipo",
+"cuerpo": 40,
+"contenedor": [
+188,
+267.48,
+784,
+110.0
+]
+},
+{
+"id": "r007",
+"texto": "RL-2",
+"cuerpo": 40,
+"contenedor": [
+48,
+385.48,
+134,
+110.0
+]
+},
+{
+"id": "r008",
+"texto": "De tradicional a SDD: 1, 2, 4 y 5;",
+"cuerpo": 40,
+"contenedor": [
+188,
+385.48,
+784,
+110.0
+]
+},
+{
+"id": "r009",
+"texto": "8 en equipo",
+"cuerpo": 40,
+"contenedor": [
+188,
+385.48,
+784,
+110.0
+]
+},
+{
+"id": "r010",
+"texto": "RL-3",
+"cuerpo": 40,
+"contenedor": [
+48,
+503.48,
+134,
+62.8
+]
+},
+{
+"id": "r011",
+"texto": "IA en la app: 1, 2, 4 y 6",
+"cuerpo": 40,
+"contenedor": [
+188,
+503.48,
+784,
+62.8
+]
+},
+{
+"id": "r012",
+"texto": "RL-4",
+"cuerpo": 40,
+"contenedor": [
+48,
+574.28,
+134,
+62.8
+]
+},
+{
+"id": "r013",
+"texto": "La práctica: la de su plan →",
+"cuerpo": 40,
+"contenedor": [
+188,
+574.28,
+784,
+62.8
+]
+},
+{
+"id": "r014",
+"texto": "RL-5",
+"cuerpo": 40,
+"contenedor": [
+48,
+645.08,
+134,
+62.8
+]
+},
+{
+"id": "r015",
+"texto": "Un tema suelto: por pregunta",
+"cuerpo": 40,
+"contenedor": [
+188,
+645.08,
+784,
+62.8
+]
+},
+{
+"id": "r016",
+"texto": "RL-6",
+"cuerpo": 40,
+"contenedor": [
+48,
+715.8800000000001,
+134,
+62.8
+]
+},
+{
+"id": "r017",
+"texto": "App móvil: 1, 2, Entorno, Mapas y 7",
+"cuerpo": 40,
+"contenedor": [
+188,
+715.8800000000001,
+784,
+62.8
+]
+},
+{
+"id": "r018",
+"texto": "Con SDD: antes, las guías 4 y 5.",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+236.0
+]
+},
+{
+"id": "r019",
+"texto": "El plan de la práctica no nombra las guías",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+236.0
+]
+},
+{
+"id": "r020",
+"texto": "4, 5 y 6, ni la 8 salvo T-N14.2.1, T-N14.2.4",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+236.0
+]
+},
+{
+"id": "r021",
+"texto": "y T-N14.6.1 a 6.3; la 7 es opcional.",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+236.0
+]
+},
+{
+"id": "r022",
+"texto": "RL-4, por tareas y horas del plan",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r023",
+"texto": "Base",
+"cuerpo": 40,
+"contenedor": [
+1030,
+267.48,
+200,
+66.8
+]
+},
+{
+"id": "r024",
+"texto": "C# y Git",
+"cuerpo": 40,
+"contenedor": [
+1254,
+267.48,
+618,
+66.8
+]
+},
+{
+"id": "r025",
+"texto": "T1–T2",
+"cuerpo": 40,
+"contenedor": [
+1030,
+356.28000000000003,
+200,
+66.8
+]
+},
+{
+"id": "r026",
+"texto": "Guía 3 y Mapas · 16 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+356.28000000000003,
+618,
+66.8
+]
+},
+{
+"id": "r027",
+"texto": "T3",
+"cuerpo": 40,
+"contenedor": [
+1030,
+445.08000000000004,
+200,
+66.8
+]
+},
+{
+"id": "r028",
+"texto": "Guía 1: Clean y .NET · 32 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+445.08000000000004,
+618,
+66.8
+]
+},
+{
+"id": "r029",
+"texto": "T4",
+"cuerpo": 40,
+"contenedor": [
+1030,
+533.88,
+200,
+66.8
+]
+},
+{
+"id": "r030",
+"texto": "Scrum y pruebas",
+"cuerpo": 40,
+"contenedor": [
+1254,
+533.88,
+618,
+66.8
+]
+},
+{
+"id": "r031",
+"texto": "T5",
+"cuerpo": 40,
+"contenedor": [
+1030,
+622.6800000000001,
+200,
+66.8
+]
+},
+{
+"id": "r032",
+"texto": "Entorno y esqueleto · 36 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+622.6800000000001,
+618,
+66.8
+]
+},
+{
+"id": "r033",
+"texto": "T6–T8",
+"cuerpo": 40,
+"contenedor": [
+1030,
+711.48,
+200,
+66.8
+]
+},
+{
+"id": "r034",
+"texto": "Datos, API y panel · 51 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+711.48,
+618,
+66.8
+]
+},
+{
+"id": "r035",
+"texto": "T9–T10",
+"cuerpo": 40,
+"contenedor": [
+1030,
+800.28,
+200,
+66.8
+]
+},
+{
+"id": "r036",
+"texto": "Instalación y manual · 60 h",
+"cuerpo": 40,
+"contenedor": [
+1254,
+800.28,
+618,
+66.8
+]
+}
+]

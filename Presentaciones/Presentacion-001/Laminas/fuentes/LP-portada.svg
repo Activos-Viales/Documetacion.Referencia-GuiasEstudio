@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text id="r001" x="140.0" y="294.6" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Guías de estudio · Activos viales</text>
+<text id="r002" x="140.0" y="430.9" font-family="DejaVu Sans" font-size="104" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El material y el proyecto</text>
+<line x1="140.0" y1="485.8" x2="1780.0" y2="485.8" stroke="#9A9A9A" stroke-width="3"/>
+<text id="r003" x="140.0" y="560.5" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Primera parte: qué material hay, cómo se lee y qué lee cada uno.</text>
+<text id="r004" x="140.0" y="644.6" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Segunda parte: el proyecto que tienen que construir y cómo se</text>
+<text id="r005" x="140.0" y="701.3" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">organiza el trabajo.</text>
+<text id="r006" x="140.0" y="997.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Para el equipo de la práctica · temario 2.1</text>
+</svg>

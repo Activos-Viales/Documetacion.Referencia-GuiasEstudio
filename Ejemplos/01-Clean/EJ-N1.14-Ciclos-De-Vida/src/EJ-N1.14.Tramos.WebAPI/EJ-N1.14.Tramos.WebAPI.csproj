@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N1.14.Tramos.Application\EJ-N1.14.Tramos.Application.csproj" />
+    <ProjectReference Include="..\EJ-N1.14.Tramos.Infrastructure\EJ-N1.14.Tramos.Infrastructure.csproj" />
+    <ProjectReference Include="..\EJ-N1.14.Tramos.Contracts\EJ-N1.14.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.WebAPI</RootNamespace>
+    <AssemblyName>Tramos.WebAPI</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

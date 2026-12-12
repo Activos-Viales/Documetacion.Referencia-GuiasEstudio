@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    El panel de ID-3: el de ID-1 en I5, compilado desde su carpeta y sin copiarlo, más el mapa.
+    - De ID-1: sus archivos propios (App, _Imports, el bacheo) y, con las mismas líneas que ID-1.Tramos.Panel.csproj,
+      lo que ID-1 toma de EJ-N4.20, EJ-N4.11 y EJ-N4.12.
+    - De EJ-N9.7: el mapa aislado en un componente (el puerto IProveedorDeMapa, CapaParaElMapa y MapaDeTramos).
+    - De EJ-N4.21 y EJ-N9.6: los dos bundles, que se sirven juntos desde wwwroot/js/capa/: main.js, la capa de interop
+      de la costura, importa ./mapa.js, que aquí es el mapa con capa GeoJSON. El repositorio no guarda los dist/: hay
+      que construirlos antes (la imagen lo hace en su primera etapa).
+    Propio de ID-3: Program.cs, el cliente de la capa, la página /mapa y el adaptador MapaConCapa.
+  -->
+  <PropertyGroup>
+    <I>$(ID1)src/ID-1.Tramos.Panel/</I>
+    <A>$(EJ420)src/EJ-N4.20.Tramos.Panel/</A>
+    <B>$(EJ411)src/EJ-N4.11.Tramos.Panel/</B>
+    <C>$(EJ412)src/EJ-N4.12.Tramos.Panel/</C>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- De ID-1: lo suyo. -->
+    <Compile Include="$(I)Api/*.cs" Link="Api/%(Filename)%(Extension)" />
+    <Content Include="$(I)Components/**/*.razor" Link="Components/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(I)wwwroot/css/bacheo.css" Link="wwwroot/css/bacheo.css" />
+    <!-- Lo que ID-1 toma de EJ-N4.20, EJ-N4.11 y EJ-N4.12 (ver ID-1.Tramos.Panel.csproj, que explica cada línea). -->
+    <Compile Include="$(A)**/*.cs" Exclude="$(A)bin/**;$(A)obj/**;$(A)Program.cs"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(A)Components/**/*.razor;$(A)Components/**/*.razor.css"
+             Exclude="$(A)Components/App.razor;$(A)Components/_Imports.razor;$(A)Components/Pages/ListaDeBacheos.razor;$(A)Components/Routes.razor"
+             Link="Components/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(A)Components/Layout/ReconnectModal.razor.js" Link="wwwroot/Components/Layout/ReconnectModal.razor.js" />
+    <Content Include="$(A)wwwroot/**" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(A)appsettings.json;$(A)appsettings.Development.json" Link="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="$(B)Api/ClienteDeBacheos.cs" Link="Api/ClienteDeBacheos.cs" />
+    <Content Include="$(B)Components/Pages/AltaDeBacheo.razor" Link="Components/Pages/AltaDeBacheo.razor" />
+    <Content Include="$(B)Components/Formularios/FormularioDeBacheo.razor" Link="Components/Formularios/FormularioDeBacheo.razor" />
+    <Compile Include="$(C)Cuentas/*.cs" Link="Cuentas/%(Filename)%(Extension)" />
+    <Content Include="$(C)Components/Routes.razor" Link="Components/Routes.razor" />
+    <Content Include="$(C)Components/Pages/Ingreso.razor;$(C)Components/Pages/SinPermisoPagina.razor" Link="Components/Pages/%(Filename)%(Extension)" />
+    <Content Include="$(C)Components/Layout/IngresoLayout.razor" Link="Components/Layout/IngresoLayout.razor" />
+    <Content Include="$(C)Components/Estados/*.razor" Link="Components/Estados/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- De EJ-N9.7: el puerto del mapa y el único mapa que conocen las páginas. -->
+    <Compile Include="$(EJ97)src/EJ-N9.7.Panel/Mapa/*.cs" Link="Mapa/%(Filename)%(Extension)" />
+    <Content Include="$(EJ97)src/EJ-N9.7.Panel/Mapa/MapaDeTramos.razor" Link="Mapa/MapaDeTramos.razor" />
+    <!-- Los bundles construidos (npm ci y npm run build en cada carpeta): la costura y el mapa con capa, juntos. -->
+    <Content Include="$(EJ421)mapa-tramo/dist/main.js" Link="wwwroot/js/capa/main.js" />
+    <Content Include="$(EJ96)mapa-capa/dist/mapa.js" Link="wwwroot/js/capa/mapa.js" />
+    <Content Include="$(EJ96)mapa-capa/dist/leaflet.css" Link="wwwroot/css/leaflet.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ID1)src/ID-1.Tramos.Contracts/ID-1.Tramos.Contracts.csproj" />
+    <ProjectReference Include="$(EJ420)src/EJ-N4.20.Componentes/EJ-N4.20.Componentes.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Panel</RootNamespace>
+    <AssemblyName>Tramos.Panel</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <JSModulesEnabled>false</JSModulesEnabled>
+  </PropertyGroup>
+
+</Project>

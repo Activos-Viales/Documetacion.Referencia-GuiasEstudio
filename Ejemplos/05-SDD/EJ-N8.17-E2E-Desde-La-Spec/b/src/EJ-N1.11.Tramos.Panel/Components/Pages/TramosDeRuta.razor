@@ -1,0 +1,78 @@
+@page "/rutas/{Codigo?}"
+@inject ClienteDeTramos Cliente
+@inject NavigationManager Navegacion
+
+<PageTitle>Tramos de una ruta</PageTitle>
+
+<h1>Tramos de una ruta</h1>
+
+<form @onsubmit="Buscar">
+    <label for="ruta">Ruta</label>
+    <input id="ruta" @bind="busqueda" placeholder="RN9999" />
+    <button type="submit">Buscar</button>
+</form>
+
+@if (cargando)
+{
+    <p>Cargando…</p>
+}
+else if (respuesta is { Exito: true, Valor: { } tramos })
+{
+    @if (tramos.Length == 0)
+    {
+        <p>La ruta @Codigo no tiene tramos cargados.</p>
+    }
+    else
+    {
+        @* En el orden que devuelve la API: progresiva de origen ascendente. *@
+        <table>
+            <thead>
+                <tr><th>Código</th><th>Superficie</th><th>Progresiva inicial (km)</th><th>Progresiva final (km)</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var tramo in tramos)
+                {
+                    <tr>
+                        <td><a href="tramos/@tramo.Id">@tramo.Codigo</a></td>
+                        <td>@tramo.Superficie</td>
+                        <td>@tramo.ProgresivaInicial</td>
+                        <td>@tramo.ProgresivaFinal</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+else if (respuesta?.Aviso is { } aviso)
+{
+    <p role="alert" class="validation-message">@aviso</p>
+}
+
+@code {
+    [Parameter]
+    public string? Codigo { get; set; }
+
+    private string? busqueda;
+    private bool cargando;
+    private RespuestaDeLaApi<TramoRespuesta[]>? respuesta;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        busqueda = Codigo;
+        respuesta = null;
+        if (string.IsNullOrWhiteSpace(Codigo))
+            return;
+
+        cargando = true;
+        try
+        {
+            respuesta = await Cliente.ListarDeRutaAsync(Codigo);
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    private void Buscar() => Navegacion.NavigateTo($"rutas/{Uri.EscapeDataString(busqueda ?? string.Empty)}");
+}

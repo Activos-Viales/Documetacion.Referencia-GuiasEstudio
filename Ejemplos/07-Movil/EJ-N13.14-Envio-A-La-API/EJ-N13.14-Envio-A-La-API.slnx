@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj" />
+  </Folder>
+</Solution>

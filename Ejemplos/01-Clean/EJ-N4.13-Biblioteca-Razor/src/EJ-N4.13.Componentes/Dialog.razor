@@ -1,0 +1,54 @@
+@* Diálogo de confirmación. Es estado del componente, no una función global de JavaScript: la
+   página lo monta una vez, guarda su referencia con @ref y llama a ConfirmAsync donde ocurre el
+   acto. ConfirmAsync devuelve la decisión de la persona: true si confirmó, false si canceló. *@
+
+@if (_request is { } request)
+{
+    <div class="modal-overlay is-open">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo"
+             aria-describedby="dialogo-aviso">
+            <h2 class="modal__titulo" id="dialogo-titulo">@request.Title</h2>
+            <p class="modal__aviso" id="dialogo-aviso">@request.Notice</p>
+            <div class="modal__pie">
+                @* Cancelar va primero y es la acción segura. *@
+                <button type="button" class="btn btn--secundario" data-accion="cancelar"
+                        @onclick="() => Close(false)">Cancelar</button>
+                <button type="button" class="btn @ActionClass" data-accion="confirmar"
+                        @onclick="() => Close(true)">@request.ActionLabel</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private ConfirmationRequest? _request;
+    private TaskCompletionSource<bool>? _decision;
+
+    private string ActionClass => _request?.Destructive == true ? "btn--danger" : "btn--primario";
+
+    /// <summary>Si el diálogo está abierto.</summary>
+    public bool IsOpen => _request is not null;
+
+    /// <summary>
+    /// Abre el diálogo y espera la decisión. Un segundo pedido mientras hay uno abierto se rechaza:
+    /// dos preguntas a la vez no se pueden responder.
+    /// </summary>
+    public Task<bool> ConfirmAsync(ConfirmationRequest request)
+    {
+        if (_request is not null)
+            throw new InvalidOperationException("Ya hay una confirmación abierta.");
+
+        _request = request;
+        _decision = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        StateHasChanged();
+        return _decision.Task;
+    }
+
+    private void Close(bool confirmed)
+    {
+        var decision = _decision;
+        _request = null;
+        _decision = null;
+        decision?.SetResult(confirmed);
+    }
+}

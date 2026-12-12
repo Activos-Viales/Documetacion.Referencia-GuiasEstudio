@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N5.9.Informe/EJ-N5.9.Informe.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N5.9.Aceptacion.Tests/EJ-N5.9.Aceptacion.Tests.csproj" />
+  </Folder>
+</Solution>

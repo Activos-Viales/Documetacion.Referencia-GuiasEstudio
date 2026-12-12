@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EJ-N9.10.LeerKmz/EJ-N9.10.LeerKmz.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EJ-N9.10.LeerKmz.Tests/EJ-N9.10.LeerKmz.Tests.csproj" />
+  </Folder>
+</Solution>

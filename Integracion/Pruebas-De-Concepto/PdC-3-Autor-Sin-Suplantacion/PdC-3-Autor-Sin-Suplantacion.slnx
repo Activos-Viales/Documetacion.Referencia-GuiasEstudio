@@ -1,0 +1,10 @@
+<Solution>
+  <!-- PdC-3 · Autor sin suplantación. Una sola prueba, que compone las de ID-1 (I4) por su ruta y les suma el modelo
+       malo. Ver pruebas/probar.sh. -->
+  <Folder Name="/tests/">
+    <Project Path="tests/PdC-3.Tramos.Autor.Tests/PdC-3.Tramos.Autor.Tests.csproj" />
+  </Folder>
+  <Folder Name="/sistema/">
+    <File Path="pruebas/probar.sh" />
+  </Folder>
+</Solution>

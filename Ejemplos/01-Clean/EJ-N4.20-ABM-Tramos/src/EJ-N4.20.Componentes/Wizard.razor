@@ -1,0 +1,79 @@
+@* Asistente de pasos, para un acto divisible. El asistente sólo lleva la cuenta del paso y dibuja
+   la navegación: lo cargado vive en la página, en un único modelo que comparten todos los pasos,
+   así que volver un paso no borra nada. La página decide si concede el cambio (OnStepChange): por
+   ejemplo, no deja avanzar con el paso vigente inválido. *@
+
+<CascadingValue Value="this" IsFixed="true">
+    <section class="wizard" aria-labelledby="asistente-titulo">
+        <header class="wizard__cabecera">
+            <h2 class="wizard__titulo" id="asistente-titulo">@Title</h2>
+            <ol class="wizard__pasos">
+                @for (var numero = 1; numero <= Total; numero++)
+                {
+                    var paso = numero;
+                    <li class="wizard__paso @StepClass(paso)" aria-current="@(paso == CurrentStep ? "step" : null)">
+                        <span class="wizard__marca" aria-hidden="true">@paso</span>
+                        <span class="wizard__rotulo">@Labels[paso - 1]</span>
+                    </li>
+                }
+            </ol>
+            <p class="wizard__contador" role="status">Paso @CurrentStep de @Total</p>
+        </header>
+
+        <div class="wizard__cuerpo">@ChildContent</div>
+
+        <footer class="wizard__pie">
+            <button type="button" class="btn btn--secundario" data-accion="anterior"
+                    disabled="@(CurrentStep == 1 || Busy)" @onclick="PreviousAsync">Anterior</button>
+            @if (CurrentStep < Total)
+            {
+                <button type="button" class="btn btn--primario" data-accion="siguiente"
+                        disabled="@Busy" @onclick="NextAsync">Siguiente</button>
+            }
+            else
+            {
+                @* En curso: el mismo botón, deshabilitado y con el rótulo del acto que corre; sin
+                   spinner. La persona no puede mandarlo dos veces. *@
+                <button type="button" class="btn btn--primario" data-accion="confirmar"
+                        disabled="@Busy" aria-busy="@(Busy ? "true" : null)"
+                        @onclick="OnConfirm">@(Busy ? BusyLabel : ConfirmLabel)</button>
+            }
+        </footer>
+    </section>
+</CascadingValue>
+
+@code {
+    /// <summary>El nombre del acto completo; lo pone la aplicación.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+
+    /// <summary>Un rótulo por paso, en orden. Su cantidad es el total de pasos.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<string> Labels { get; set; } = [];
+
+    /// <summary>El paso vigente, contado desde 1.</summary>
+    [Parameter, EditorRequired] public int CurrentStep { get; set; } = 1;
+
+    /// <summary>Los pasos, cada uno con <see cref="WizardStep" />.</summary>
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Pedido de cambio de paso: la página decide si lo concede.</summary>
+    [Parameter] public EventCallback<int> OnStepChange { get; set; }
+
+    /// <summary>El acto del último paso.</summary>
+    [Parameter] public EventCallback OnConfirm { get; set; }
+
+    [Parameter] public string ConfirmLabel { get; set; } = "Confirmar";
+
+    [Parameter] public string BusyLabel { get; set; } = "Confirmando…";
+
+    /// <summary>El acto del último paso está corriendo.</summary>
+    [Parameter] public bool Busy { get; set; }
+
+    public int Total => Labels.Count;
+
+    private string StepClass(int paso) =>
+        paso < CurrentStep ? "wizard__paso--hecho" : paso == CurrentStep ? "is-active" : string.Empty;
+
+    private Task PreviousAsync() => OnStepChange.InvokeAsync(CurrentStep - 1);
+
+    private Task NextAsync() => OnStepChange.InvokeAsync(CurrentStep + 1);
+}

@@ -1,0 +1,33 @@
+/* El aviso no se ve mientras el estado es «oculto»; en cualquier otro estado, aparece abajo,
+   sin tapar la pantalla. Dentro del aviso, sólo se ve el texto del estado actual. */
+
+.aviso-reconexion {
+    display: none;
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #8a6d00;
+    background: #fff4c2;
+    color: #3d3000;
+}
+
+.aviso-reconexion:not([data-estado="oculto"]) {
+    display: flex;
+}
+
+[data-visible-en] {
+    display: none;
+}
+
+[data-estado="reconectando"] [data-visible-en~="reconectando"],
+[data-estado="reintentando"] [data-visible-en~="reintentando"],
+[data-estado="fallo"] [data-visible-en~="fallo"],
+[data-estado="pausada"] [data-visible-en~="pausada"],
+[data-estado="fallo-al-retomar"] [data-visible-en~="fallo-al-retomar"] {
+    display: inline-flex;
+}

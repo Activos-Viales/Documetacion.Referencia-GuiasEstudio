@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Id3.Api</RootNamespace>
+    <AssemblyName>Tramos.Id3.Api</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Npgsql con su complemento de NetTopologySuite: la columna "Geometria" se lee como LineString, con su SRID.
+         Npgsql llega con el paquete de EF Core, porque el repositorio no fija Npgsql suelto (como EJ-N9.10). -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" />
+    <PackageReference Include="NetTopologySuite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La capa GeoJSON de EJ-N9.6, por su ruta en el repositorio y sin copiarla: la API la compila tal cual. -->
+    <Compile Include="../../../Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos/src/EJ-N9.6.Capa/CapaGeoJson.cs"
+             Link="Capa/CapaGeoJson.cs" />
+  </ItemGroup>
+
+</Project>

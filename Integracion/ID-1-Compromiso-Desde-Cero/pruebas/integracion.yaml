@@ -1,0 +1,27 @@
+# Las pruebas de integración contra la base del sistema, con el sistema arriba. Se suma al compose.yaml:
+#   docker compose --env-file ../../../viales.env -f compose.yaml -f pruebas/integracion.yaml run --rm integracion
+# Las de «Base» usan la cuenta de administración (postgres), porque cada prueba crea y borra su propia base de pruebas.
+# Desde I4, las de «CuentaDeLaApp» escriben en la base del sistema con la cuenta de la API, tramos_app, que no borra.
+services:
+  integracion:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.403
+    profiles: ["pruebas"]                   # no se levanta con «up»: sólo con «run»
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "${UID_GID:-1000:1000}"           # el usuario del equipo, no root (UID_GID=$(id -u):$(id -g))
+    environment:
+      HOME: /tmp
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      ConnectionStrings__TramosPruebas: Host=db;Port=5432;Database=tramos_pruebas;Username=postgres;Password=${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el archivo de variables}
+      # Desde I4 (EJ-N5.8): las escrituras con la cuenta de la aplicación, contra la base del sistema, «tramos».
+      ConnectionStrings__TramosCuentaDeLaApp: Host=db;Port=5432;Database=tramos;Username=tramos_app;Password=${TRAMOS_APP_CLAVE:?falta TRAMOS_APP_CLAVE en el archivo de variables}
+      # Desde I5 (HC-9): la API del sistema, por el nombre del servicio, y la clave de la cuenta de prueba «carga». Sin
+      # la clave, el recorrido por la API queda ignorado.
+      Sistema__Api: http://api:8080/
+      Sistema__ClaveDeCarga: ${CUENTAS_DE_PRUEBA_CLAVE:-}
+    volumes:
+      - ../..:/repo:ro                      # la raíz del repositorio, de sólo lectura
+    working_dir: /repo
+    command: ["bash", "/repo/Integracion/ID-1-Compromiso-Desde-Cero/pruebas/integracion.sh"]

@@ -1,0 +1,116 @@
+﻿CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+    "MigrationId" character varying(150) NOT NULL,
+    "ProductVersion" character varying(32) NOT NULL,
+    CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+);
+
+START TRANSACTION;
+CREATE TABLE "Zonas" (
+    "Id" integer NOT NULL,
+    "Nombre" character varying(60) NOT NULL,
+    CONSTRAINT "PK_Zonas" PRIMARY KEY ("Id")
+);
+
+CREATE TABLE "Rutas" (
+    "Codigo" character varying(6) NOT NULL,
+    "Nombre" character varying(100) NOT NULL,
+    "ZonaId" integer NOT NULL,
+    CONSTRAINT "PK_Rutas" PRIMARY KEY ("Codigo"),
+    CONSTRAINT "FK_Rutas_Zonas_ZonaId" FOREIGN KEY ("ZonaId") REFERENCES "Zonas" ("Id") ON DELETE RESTRICT
+);
+
+CREATE TABLE "Tramos" (
+    "Id" uuid NOT NULL,
+    "Codigo" character varying(10),
+    "Superficie" integer NOT NULL,
+    "ProgresivaOrigenKm" numeric(9,3) NOT NULL,
+    "ProgresivaDestinoKm" numeric(9,3) NOT NULL,
+    "RutaCodigo" character varying(6),
+    CONSTRAINT "PK_Tramos" PRIMARY KEY ("Id"),
+    CONSTRAINT "CK_Tramos_Superficie" CHECK ("Superficie" IN (1, 2)),
+    CONSTRAINT "FK_Tramos_Rutas_RutaCodigo" FOREIGN KEY ("RutaCodigo") REFERENCES "Rutas" ("Codigo") ON DELETE RESTRICT
+);
+
+CREATE INDEX "IX_Rutas_ZonaId" ON "Rutas" ("ZonaId");
+
+CREATE UNIQUE INDEX "IX_Tramos_Codigo" ON "Tramos" ("Codigo");
+
+CREATE INDEX "IX_Tramos_RutaCodigo" ON "Tramos" ("RutaCodigo");
+
+CREATE UNIQUE INDEX "IX_Zonas_Nombre" ON "Zonas" ("Nombre");
+
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209052518_Inicial', '10.0.12');
+
+COMMIT;
+
+START TRANSACTION;
+CREATE TABLE "Bacheos" (
+    "Id" uuid NOT NULL,
+    "TramoId" uuid NOT NULL,
+    "ProgresivaKm" numeric(9,3) NOT NULL,
+    "AreaM2" numeric(7,2) NOT NULL,
+    "Estado" integer NOT NULL,
+    CONSTRAINT "PK_Bacheos" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Bacheos_Tramos_TramoId" FOREIGN KEY ("TramoId") REFERENCES "Tramos" ("Id") ON DELETE RESTRICT
+);
+
+CREATE INDEX "IX_Bacheos_TramoId" ON "Bacheos" ("TramoId");
+
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209054648_Bacheos', '10.0.12');
+
+COMMIT;
+
+START TRANSACTION;
+ALTER TABLE "Tramos" ADD "AutorDeLaModificacion" character varying(100) NOT NULL DEFAULT '';
+
+ALTER TABLE "Tramos" ADD "AutorDelAlta" character varying(100) NOT NULL DEFAULT '';
+
+ALTER TABLE "Tramos" ADD "FechaDeAlta" timestamp with time zone NOT NULL DEFAULT (now());
+
+ALTER TABLE "Tramos" ADD "FechaDeModificacion" timestamp with time zone NOT NULL DEFAULT (now());
+
+ALTER TABLE "Tramos" ALTER COLUMN "AutorDelAlta" DROP DEFAULT,
+                     ALTER COLUMN "AutorDeLaModificacion" DROP DEFAULT;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tramos_aplicacion') THEN
+    CREATE ROLE tramos_aplicacion NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'tramos_qgis') THEN
+    CREATE ROLE tramos_qgis NOLOGIN;
+  END IF;
+END $$;
+
+GRANT SELECT ON "Zonas", "Rutas" TO tramos_aplicacion, tramos_qgis;
+GRANT SELECT, INSERT, UPDATE ON "Tramos" TO tramos_aplicacion, tramos_qgis;
+GRANT SELECT, INSERT, UPDATE ON "Bacheos" TO tramos_aplicacion;
+
+CREATE FUNCTION tramos_trazabilidad() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    NEW."FechaDeAlta" := now();
+  ELSE
+    NEW."FechaDeAlta" := OLD."FechaDeAlta";
+    NEW."AutorDelAlta" := OLD."AutorDelAlta";
+  END IF;
+  NEW."FechaDeModificacion" := now();
+  IF NOT pg_has_role(session_user, 'tramos_aplicacion', 'MEMBER') THEN
+    IF TG_OP = 'INSERT' THEN
+      NEW."AutorDelAlta" := session_user;
+    END IF;
+    NEW."AutorDeLaModificacion" := session_user;
+  END IF;
+  RETURN NEW;
+END $$;
+
+CREATE TRIGGER "TR_Tramos_Trazabilidad" BEFORE INSERT OR UPDATE ON "Tramos"
+  FOR EACH ROW EXECUTE FUNCTION tramos_trazabilidad();
+
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209113244_Trazabilidad', '10.0.12');
+
+COMMIT;
+

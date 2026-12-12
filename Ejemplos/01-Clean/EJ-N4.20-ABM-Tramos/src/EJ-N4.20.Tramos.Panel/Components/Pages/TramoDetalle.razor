@@ -1,0 +1,54 @@
+@page "/tramos/{Id:guid}"
+@inject ClienteDeTramos Api
+
+<PageTitle>Tramo @Nombre · Panel vial</PageTitle>
+
+<nav class="crumb" aria-label="Miga de pan">
+    <a href="">Inicio</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <a href="tramos">Tramos</a><span class="crumb__sep" aria-hidden="true">/</span>
+    <span class="crumb__here" aria-current="page">@Nombre</span>
+</nav>
+
+<div class="head">
+    <div>
+        <h1>Tramo <em>@Nombre</em></h1>
+        <p>Los datos del tramo, como los publica la API.</p>
+    </div>
+</div>
+
+<div class="section-label">
+    <h2>Datos</h2>
+    <span class="section-label__rule" aria-hidden="true"></span>
+</div>
+
+@if (sinRespuesta)
+{
+    <p class="msg-state msg-state--error" role="alert">No se pudo leer el tramo: el servidor no respondió.</p>
+}
+else if (tramo is null)
+{
+    <p class="msg-state">No hay un tramo con ese identificador. <a href="tramos">Volver a la lista</a></p>
+}
+else
+{
+    <div class="panel">
+        <div class="panel__body">
+            <div class="field"><div class="field__label">Código</div><div class="field__value">@Nombre</div></div>
+            <div class="field"><div class="field__label">Superficie</div><div class="field__value">@Superficies.Rotulo(tramo.Superficie)</div></div>
+            <div class="field"><div class="field__label">Desde</div><div class="field__value">@Formato.Km(tramo.ProgresivaOrigenKm)</div></div>
+            <div class="field"><div class="field__label">Hasta</div><div class="field__value">@Formato.Km(tramo.ProgresivaDestinoKm)</div></div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private TramoResponse? tramo;
+    private bool sinRespuesta;
+
+    private string Nombre => tramo?.Codigo ?? (tramo is null ? "desconocido" : "sin código");
+
+    protected override async Task OnParametersSetAsync() => (sinRespuesta, tramo) = await Api.ObtenerAsync(Id);
+}

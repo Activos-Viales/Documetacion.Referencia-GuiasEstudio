@@ -1,0 +1,173 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Tramos — API",
+    "version": "1.0.0",
+    "description": "El contrato del tramo y del bacheo, escrito antes del código (desarrollo con SDD). Sale de las historias HC-2, HC-3 y HC-5 del caso de estudio, del diccionario de datos v1 y de la matriz nivel × operación. Toda operación pide un token Bearer; sin él, 401. El 403 es el nivel sin permiso (nivel 1 en un alta)."
+  },
+  "paths": {
+    "/api/tramos": {
+      "get": {
+        "summary": "Los tramos de una ruta (HC-3)",
+        "parameters": [
+          { "name": "ruta", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Los tramos de la ruta, por progresiva de origen; [] si no tiene.",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/TramoResponse" } } } }
+          },
+          "400": {
+            "description": "Falta la ruta.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ValidationProblemDetails" } } }
+          },
+          "401": { "description": "Sin identificar." }
+        },
+        "security": [ { "Bearer": [] } ]
+      },
+      "post": {
+        "summary": "El alta de un tramo con su superficie (HC-2)",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AltaDeTramoRequest" } } }
+        },
+        "responses": {
+          "201": { "description": "Registrado; Location apunta a la consulta del tramo." },
+          "400": {
+            "description": "La forma del pedido: falta un dato o la superficie no es del catálogo.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ValidationProblemDetails" } } }
+          },
+          "401": { "description": "Sin identificar." },
+          "403": { "description": "Identificado, sin permiso: el nivel 1 no da altas." },
+          "422": {
+            "description": "Una regla del alta: código repetido o sin formato, ruta que no existe, progresivas fuera del diccionario.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ProblemDetails" } } }
+          }
+        },
+        "security": [ { "Bearer": [] } ]
+      }
+    },
+    "/api/tramos/{id}": {
+      "get": {
+        "summary": "Un tramo (HC-3)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "El tramo.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TramoResponse" } } }
+          },
+          "401": { "description": "Sin identificar." },
+          "404": {
+            "description": "No hay un tramo con ese identificador.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ProblemDetails" } } }
+          }
+        },
+        "security": [ { "Bearer": [] } ]
+      }
+    },
+    "/api/tramos/{tramoId}/bacheos": {
+      "post": {
+        "summary": "El alta de un bacheo sobre un tramo (HC-5)",
+        "parameters": [
+          { "name": "tramoId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AltaDeBacheoRequest" } } }
+        },
+        "responses": {
+          "201": { "description": "Registrado como detectado; Location apunta a la consulta del bacheo." },
+          "400": {
+            "description": "La forma del pedido: falta un dato.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ValidationProblemDetails" } } }
+          },
+          "401": { "description": "Sin identificar." },
+          "403": { "description": "Identificado, sin permiso: el nivel 1 no da altas." },
+          "404": {
+            "description": "No hay un tramo con ese identificador.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ProblemDetails" } } }
+          },
+          "422": {
+            "description": "Una regla del alta: la progresiva fuera del tramo o el área de cero o negativa.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ProblemDetails" } } }
+          }
+        },
+        "security": [ { "Bearer": [] } ]
+      }
+    },
+    "/api/bacheos/{id}": {
+      "get": {
+        "summary": "Un bacheo (matriz: consultar un bacheo)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "El bacheo.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BacheoResponse" } } }
+          },
+          "401": { "description": "Sin identificar." },
+          "404": {
+            "description": "No hay un bacheo con ese identificador.",
+            "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/ProblemDetails" } } }
+          }
+        },
+        "security": [ { "Bearer": [] } ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AltaDeTramoRequest": {
+        "type": "object",
+        "required": [ "superficie", "progresivaOrigenKm", "progresivaDestinoKm" ],
+        "properties": {
+          "codigo": { "type": [ "null", "string" ] },
+          "superficie": { "type": "string", "enum": [ "Pavimentada", "NoPavimentada" ] },
+          "progresivaOrigenKm": { "type": "number" },
+          "progresivaDestinoKm": { "type": "number" }
+        }
+      },
+      "TramoResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "codigo": { "type": [ "null", "string" ] },
+          "superficie": { "type": "string" },
+          "progresivaOrigenKm": { "type": "number" },
+          "progresivaDestinoKm": { "type": "number" }
+        }
+      },
+      "AltaDeBacheoRequest": {
+        "type": "object",
+        "required": [ "progresivaKm", "areaM2" ],
+        "properties": {
+          "progresivaKm": { "type": "number" },
+          "areaM2": { "type": "number" }
+        }
+      },
+      "BacheoResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "tramoId": { "type": "string", "format": "uuid" },
+          "progresivaKm": { "type": "number" },
+          "areaM2": { "type": "number" },
+          "estado": { "type": "string", "enum": [ "Detectado", "Reparado" ] }
+        }
+      },
+      "ProblemDetails": { "type": "object" },
+      "ValidationProblemDetails": { "type": "object" }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "El token de acceso, sin la palabra «Bearer» delante."
+      }
+    }
+  }
+}
