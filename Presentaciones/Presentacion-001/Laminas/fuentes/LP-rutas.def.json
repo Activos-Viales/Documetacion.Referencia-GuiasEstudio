@@ -20,7 +20,7 @@
   ]},
   {"nombre": "nota", "tipo": "caja", "x": 48, "y": 790, "w": 930, "relleno": "nota", "pad": 16, "hasta": 1044, "contenido": [
    {"tipo": "texto", "texto": "Con SDD: antes, las guías 4 y 5.", "cuerpo": 40, "peso": "b"},
-   {"tipo": "texto", "texto": "El plan de la práctica no nombra las guías 4, 5 y 6; la 7 es opcional.", "cuerpo": 40}
+   {"tipo": "texto", "texto": "El plan de la práctica no nombra las guías 4, 5 y 6, ni la 8 salvo T-N14.2.1, T-N14.2.4 y T-N14.6.1 a 6.3; la 7 es opcional.", "cuerpo": 40}
   ]},
   {"nombre": "ruta de la práctica", "tipo": "columna", "x": 1030, "y": 200, "w": 842, "sep": 16, "bloques": [
    {"tipo": "texto", "texto": "RL-4, por tareas y horas del plan", "cuerpo": 44, "peso": "b"},

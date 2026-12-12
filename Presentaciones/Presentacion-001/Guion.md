@@ -90,7 +90,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 **Qué decir:**
 - La pregunta: ¿cómo sé, sin abrir la pantalla, que lo que prometimos sigue siendo cierto después de cada cambio?
 - Es la guía de las pruebas automáticas: qué prueba lleva cada capa.
-- Hoy está trazada: el recorrido está definido y se está escribiendo.
+- Hoy está escrita y armada, con sus ejemplos.
 
 ### 3.3 Guía 3: desarrollo tradicional (4 min)
 
@@ -100,7 +100,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta es la más simple de todas: ¿qué problema queremos resolver?
 - De ahí se baja, paso a paso, hasta las tareas del equipo: el problema, la visión, el objetivo, las épicas, las historias, las tareas, el backlog y los sprints.
 - Esta guía la van a usar sí o sí: el relevamiento de requerimientos y la planificación con Scrum son parte de la práctica.
-- Hoy está trazada y se está escribiendo.
+- Hoy está escrita y armada, con sus ejemplos.
 
 ### 3.4 Guía 4: agentes (4 min)
 
@@ -112,15 +112,19 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Es la primera parte del camino con SDD: si van a trabajar con un agente, empiezan por acá.
 - Está en escritura: cuatro de sus seis capítulos ya están.
 
-### 3.5 Guía 5: desarrollo con SDD (4 min)
+### 3.5 Guía 5: desarrollo con SDD (5 min)
 
-**Qué mostrar:** `Laminas/16-LC-00-guia-5.png`, en el mapa, y `Laminas/17-LG-05E-especificar.png`, por dentro: el paso de especificar.
+**Qué mostrar:** `Laminas/16-LC-00-guia-5.png`, en el mapa, y `Laminas/17-LG-05E-especificar.png`, por dentro: el paso de especificar. Para la guía 8, el último minuto, `Laminas/17a-LG-08-pedido-como-issue.png`, por dentro: su primer paso.
 
 **Qué decir:**
 - La pregunta: quiero que el sistema haga esto, ¿cómo lo llevo, con mi agente, a un código que cumpla la especificación?
 - SDD quiere decir desarrollo guiado por especificaciones. Se escribe primero qué tiene que hacer el sistema, y el código sale de ahí.
 - Usamos Spec Kit, una herramienta que se usa en la industria.
-- Hoy está trazada de nuevo sobre Spec Kit, y se va a escribir. En el bloque 4 la comparamos con la forma tradicional.
+- Hoy está escrita y armada sobre Spec Kit, con sus ejemplos. En el bloque 4 la comparamos con la forma tradicional.
+- La guía 8, SDD en equipo, es una especialización de la 5: tiene su cuerpo completo y profundiza este mismo tema. En el mapa es la ciudad satélite, la franja chica colgada de la 5.
+- Su pregunta: llega un pedido y somos varios, ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?
+- Agrega el trabajo en equipo: el pedido entra como issue, el issue se vuelve una spec con su dueño, y la spec, un cambio que otro revisa y que se fusiona.
+- Hoy está escrita y armada, con sus ejemplos.
 
 ### 3.6 Guía 6: la IA dentro de la aplicación (3 min)
 
@@ -140,7 +144,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿cómo anota la cuadrilla un problema del camino sin señal, y cómo llega a la oficina sin perderse ni repetirse?
 - Es una aplicación de celular que trabaja sin conexión y sincroniza cuando vuelve la señal.
 - El plan deja la captura móvil para una etapa posterior. Es opcional, pero la guía está, por si la práctica se extiende.
-- Hoy está trazada.
+- Hoy tiene la parte 1 escrita y armada, con sus ejemplos, y la parte 2 trazada.
 
 ### 3.8 Complemento: Entorno (4 min)
 
@@ -152,7 +156,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Esto lo van a necesitar todos, y temprano: el cierre de la práctica se prueba en otra computadora, desde cero.
 - Está casi entero: cinco de seis capítulos.
 
-### 3.9 Complemento: Mapas y GIS (4 min)
+### 3.9 Complemento: Mapas y GIS (3 min)
 
 **Qué mostrar:** `Laminas/24-LG-MAP-paso-1.png`, Mapas por dentro (en el mapa, sigue la 22).
 
@@ -160,7 +164,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿sólo mostrar dónde está, o también gestionarlo por su ubicación?
 - Es lo geográfico: la base con PostGIS, el mapa en la web y QGIS.
 - Las dos primeras unidades se leen temprano, junto con la guía 3. Lo demás, cuando la práctica llegue a la geometría.
-- Hoy está trazado.
+- Hoy está escrito y armado, con sus ejemplos.
 
 **Cierre del bloque.** De apoyo, si alguien pregunta cómo se ve el sistema terminado: `Laminas/25-LC-00-panel-v2.png`, el panel y su asistente.
 - Resumiendo: la guía 1 está escrita; el Entorno y la guía 4, casi; las demás se van completando mientras ustedes avanzan.

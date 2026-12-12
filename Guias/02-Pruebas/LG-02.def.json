@@ -284,7 +284,7 @@
     {
      "tipo": "ejemplo",
      "id": "X2",
-     "rotulo": "Ejemplo · EJ-N5.7 Tramo incompleto (A CONSTRUIR)",
+     "rotulo": "Ejemplo · EJ-N5.7 Tramo incompleto (existente)",
      "texto": "«Alta del tramo RN99990020 sin código → queda incompleto.» Se ve en verde; se rompe la regla y se ve en rojo.",
      "marca": "ILUSTRATIVO (valor sintético; la regla: Plan de Trabajo, alta de tramos; si el alta entra por QGIS, se prueba en la base, paso 4)"
     },
@@ -433,14 +433,14 @@
     {
      "tipo": "ejemplo",
      "id": "X4",
-     "rotulo": "Ejemplo · EJ-N5.8 PostGIS con la cuenta de la app (A CONSTRUIR)",
+     "rotulo": "Ejemplo · EJ-N5.8 PostGIS con la cuenta de la app (existente)",
      "texto": "«Alta de un tramo con la cuenta de la app → en la base queda con fecha y autor. Si el cuerpo trae otro autor, no lo toma: el autor sale de la identidad.»",
      "marca": "ILUSTRATIVO (lo que se verifica: fecha, autor y suplantación, U-N5.4; el autor desde la identidad, U-N3.6)"
     },
     {
      "tipo": "ejemplo",
      "id": "X4b",
-     "rotulo": "Complementario · EJ-N5.13 Casos de los Bloques (A CONSTRUIR)",
+     "rotulo": "Complementario · EJ-N5.13 Casos de los Bloques (existente)",
      "texto": "«fuera de la provincia, capa sin bajas, la aplicación no pisa a QGIS»",
      "marca": "Fuente: criterios del complemento de Mapas, T-N9.3.3 y T-N9.3.4; el caso de QGIS, en T-N5.4.2"
     },
@@ -549,7 +549,7 @@
     {
      "tipo": "ejemplo",
      "id": "X5",
-     "rotulo": "Ejemplo · EJ-N5.11 Alta de tramo (A CONSTRUIR, opcional)",
+     "rotulo": "Ejemplo · EJ-N5.11 Alta de tramo (existente, opcional)",
      "texto": "«Desde el panel, doy de alta un tramo y lo veo en la lista.»",
      "marca": "ILUSTRATIVO"
     },
@@ -665,7 +665,7 @@
     {
      "tipo": "ejemplo",
      "id": "X6",
-     "rotulo": "Ejemplo · EJ-N5.9 Matriz y aceptación (A CONSTRUIR)",
+     "rotulo": "Ejemplo · EJ-N5.9 Matriz y aceptación (existente)",
      "texto": "«Dado un tramo sin ruta, cuando lo guardo, entonces queda incompleto» → TC-01, unitaria, en Domain.",
      "marca": "ILUSTRATIVO"
     },
@@ -757,7 +757,7 @@
      "titulo": "Registro de defectos",
      "items": [
       "de una sesión de usabilidad",
-      "formato: EJ-N5.10, A CONSTRUIR"
+      "formato: EJ-N5.10 (existente)"
      ]
     },
     {
@@ -775,7 +775,7 @@
     {
      "tipo": "ejemplo",
      "id": "X7",
-     "rotulo": "Ejemplo · EJ-N5.10 Usabilidad y defectos (A CONSTRUIR)",
+     "rotulo": "Ejemplo · EJ-N5.10 Usabilidad y defectos (existente)",
      "texto": "«¿Puede una persona dar de alta un tramo y un bacheo sin ayuda?»",
      "marca": "Fuente: la pregunta de T-N5.7.2, literal"
     },
@@ -851,7 +851,7 @@
     {
      "tipo": "ejemplo",
      "id": "X8",
-     "rotulo": "Ejemplo · EJ-N5.12 Suites en CI (A CONSTRUIR)",
+     "rotulo": "Ejemplo · EJ-N5.12 Suites en CI (existente)",
      "texto": "«Cada integración corre unitarias e integración en proceso; la suite contra PostGIS va con su categoría.»",
      "marca": "ILUSTRATIVO"
     },

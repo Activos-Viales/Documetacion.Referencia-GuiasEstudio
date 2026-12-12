@@ -9,7 +9,7 @@
    9525.1,
    4961.0
   ],
-  "textos": 438,
+  "textos": 444,
   "cuerpo_min_px": 9.3,
   "eh_min": 0.0047,
   "vista": true,
@@ -41,7 +41,7 @@
    2242,
    1167.7
   ],
-  "textos": 26,
+  "textos": 25,
   "cuerpo_min_px": 39.4,
   "eh_min": 0.0201,
   "vista": false,
@@ -240,6 +240,22 @@
   "fallas": []
  },
  {
+  "id": "LG08-paso1",
+  "archivo": "17a-LG-08-pedido-como-issue.png",
+  "escala": 2.138,
+  "region": [
+   6.0,
+   933.6,
+   898,
+   467.7
+  ],
+  "textos": 10,
+  "cuerpo_min_px": 47.0,
+  "eh_min": 0.024,
+  "vista": false,
+  "fallas": []
+ },
+ {
   "id": "LC00-G6",
   "archivo": "18-LC-00-guia-6.png",
   "escala": 0.858,
@@ -313,7 +329,7 @@
    1386.2,
    722
   ],
-  "textos": 18,
+  "textos": 17,
   "cuerpo_min_px": 63.7,
   "eh_min": 0.0324,
   "vista": false,

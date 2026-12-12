@@ -228,7 +228,8 @@ class Lamina:
             w = (W - gap * (k - 1)) / k
             filas = [hijos[i:i + k] for i in range(0, len(hijos), k)]
             return sum(max(self.medir(h, w) for h in f) for f in filas) + gap * (len(filas) - 1)
-        return sum(self.medir(h, W) for h in hijos) + gap * (len(hijos) - 1)
+        # en una pila, un hijo puede pedir otra separación arriba de él (`gap_antes`)
+        return sum(self.medir(h, W) for h in hijos) + sum(h.get('gap_antes', gap) for h in hijos[1:])
 
     # ---------------------------------------------------------- colocación
     def fondo(self, n, heredado):
@@ -303,13 +304,15 @@ class Lamina:
         else:
             altos = [self.medir(h, W) for h in hijos]
             libre = (ay1 - ay0) - sum(a for a, h in zip(altos, hijos) if not h.get('estirar')) \
-                - gap * (len(hijos) - 1)
+                - sum(h.get('gap_antes', gap) for h in hijos[1:])
             yy = ay0
-            for h, a in zip(hijos, altos):
+            for i, (h, a) in enumerate(zip(hijos, altos)):
                 if h.get('estirar'):
                     a = libre
+                if i:
+                    yy += h.get('gap_antes', gap)
                 self.colocar(h, (ax0, yy, ax1, yy + a), n, fondo)
-                yy += a + gap
+                yy += a
         for h in n.get('hijos', []):
             if 'rect' in h or 'rel' in h:
                 self.colocar(h, self.rect_fijo(n, h), n, fondo)
@@ -732,6 +735,12 @@ class Dibujo:
         c = self.c
         if k == 'ciudad':
             self.rect((x0 + 4, cy - 24, x1 - 4, cy + 24), c('ciudad'), c('ciudadBorde'), 5, 14)
+        elif k == 'satelite':
+            # la ciudad, a la izquierda, y su satélite, chica, unida por un camino corto
+            self.rect((x0 + 2, cy - 24, x0 + 38, cy + 24), c('ciudad'), c('ciudadBorde'), 4, 10)
+            self.o.append('<path d="M%s %s H%s" stroke="%s" stroke-width="6"/>' % (
+                f2(x0 + 38), f2(cy), f2(x0 + 50), c('ciudadBorde')))
+            self.rect((x0 + 50, cy - 13, x1 - 2, cy + 13), c('ciudad'), c('ciudadBorde'), 3, 6)
         elif k == 'parador':
             self.rect((x0 + 4, cy - 24, x1 - 4, cy + 24), c('parador'), None, 0, 8)
         elif k == 'servicio':

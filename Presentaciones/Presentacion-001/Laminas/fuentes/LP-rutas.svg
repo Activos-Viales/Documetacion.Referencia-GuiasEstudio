@@ -31,32 +31,33 @@
 <text id="r016" x="56.0" y="761.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">RL-6</text>
 <rect x="188.0" y="715.9" width="784.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
 <text id="r017" x="196.0" y="761.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">App móvil: 1, 2, Entorno, Mapas y 7</text>
-<rect x="48.0" y="790.0" width="930.0" height="188.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<rect x="48.0" y="790.0" width="930.0" height="236.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
 <text id="r018" x="64.0" y="843.2" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Con SDD: antes, las guías 4 y 5.</text>
 <text id="r019" x="64.0" y="906.0" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El plan de la práctica no nombra las guías</text>
-<text id="r020" x="64.0" y="953.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">4, 5 y 6; la 7 es opcional.</text>
-<text id="r021" x="1030.0" y="240.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">RL-4, por tareas y horas del plan</text>
+<text id="r020" x="64.0" y="953.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">4, 5 y 6, ni la 8 salvo T-N14.2.1, T-N14.2.4</text>
+<text id="r021" x="64.0" y="1000.4" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">y T-N14.6.1 a 6.3; la 7 es opcional.</text>
+<text id="r022" x="1030.0" y="240.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">RL-4, por tareas y horas del plan</text>
 <rect x="1030.0" y="267.5" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r022" x="1040.0" y="314.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Base</text>
-<text id="r023" x="1254.0" y="314.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">C# y Git</text>
+<text id="r023" x="1040.0" y="314.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Base</text>
+<text id="r024" x="1254.0" y="314.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">C# y Git</text>
 <rect x="1030.0" y="356.3" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r024" x="1040.0" y="403.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T1–T2</text>
-<text id="r025" x="1254.0" y="403.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Guía 3 y Mapas · 16 h</text>
+<text id="r025" x="1040.0" y="403.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T1–T2</text>
+<text id="r026" x="1254.0" y="403.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Guía 3 y Mapas · 16 h</text>
 <rect x="1030.0" y="445.1" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r026" x="1040.0" y="492.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T3</text>
-<text id="r027" x="1254.0" y="492.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Guía 1: Clean y .NET · 32 h</text>
+<text id="r027" x="1040.0" y="492.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T3</text>
+<text id="r028" x="1254.0" y="492.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Guía 1: Clean y .NET · 32 h</text>
 <rect x="1030.0" y="533.9" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r028" x="1040.0" y="581.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T4</text>
-<text id="r029" x="1254.0" y="581.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Scrum y pruebas</text>
+<text id="r029" x="1040.0" y="581.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T4</text>
+<text id="r030" x="1254.0" y="581.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Scrum y pruebas</text>
 <rect x="1030.0" y="622.7" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r030" x="1040.0" y="669.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T5</text>
-<text id="r031" x="1254.0" y="669.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Entorno y esqueleto · 36 h</text>
+<text id="r031" x="1040.0" y="669.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T5</text>
+<text id="r032" x="1254.0" y="669.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Entorno y esqueleto · 36 h</text>
 <rect x="1030.0" y="711.5" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r032" x="1040.0" y="758.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T6–T8</text>
-<text id="r033" x="1254.0" y="758.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Datos, API y panel · 51 h</text>
+<text id="r033" x="1040.0" y="758.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T6–T8</text>
+<text id="r034" x="1254.0" y="758.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Datos, API y panel · 51 h</text>
 <rect x="1030.0" y="800.3" width="200.0" height="66.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
-<text id="r034" x="1040.0" y="847.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T9–T10</text>
-<text id="r035" x="1254.0" y="847.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Instalación y manual · 60 h</text>
+<text id="r035" x="1040.0" y="847.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">T9–T10</text>
+<text id="r036" x="1254.0" y="847.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Instalación y manual · 60 h</text>
 <line x1="1130.0" y1="334.3" x2="1130.0" y2="354.3" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>
 <line x1="1130.0" y1="423.1" x2="1130.0" y2="443.1" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>
 <line x1="1130.0" y1="511.9" x2="1130.0" y2="531.9" stroke="#111111" stroke-width="2" marker-end="url(#punta)"/>

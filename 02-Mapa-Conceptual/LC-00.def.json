@@ -1,8 +1,8 @@
 {
  "lamina": "LC-00",
  "titulo": "El mapa de las guías — lámina del conjunto",
- "version": "2.1",
- "fecha": "2026-12-09",
+ "version": "2.2",
+ "fecha": "2026-12-12",
  "lienzo": {
   "ancho": 7016,
   "alto": 4961,
@@ -538,6 +538,18 @@
    "txt": {
     "fam": "cond"
    }
+  },
+  "satelite": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 5,
+   "rx": 28,
+   "pad": 18,
+   "valign": "middle",
+   "sangria_der": 120,
+   "txt": {
+    "fam": "cond"
+   }
   }
  },
  "trazos": {
@@ -619,6 +631,10 @@
    "flecha_ancho": 26,
    "flecha_color": "tinta",
    "dash": "30 8 6 8"
+  },
+  "camino": {
+   "color": "ciudadBorde",
+   "ancho": 16
   }
  },
  "zonas": [
@@ -735,7 +751,7 @@
      ],
      "texto": [
       {
-       "t": "7 guías · 2 complementos · 91 unidades · temario 2.1",
+       "t": "8 guías · 2 complementos · 98 unidades · temario 2.1",
        "n": "T4",
        "color": "secundario"
       }
@@ -753,7 +769,7 @@
     700
    ],
    "pad": 14,
-   "gap": 8,
+   "gap": 14,
    "hijos": [
     {
      "id": "Z1-T1",
@@ -1780,7 +1796,7 @@
            "peso": "b"
           },
           "Git · contenedores · Compose desde cero · CI",
-          "Lo usan las guías 1, 2, 3, 5 y 7"
+          "Lo usan las guías 1, 2, 3, 5, 7 y 8"
          ],
          "peso": 1.5
         },
@@ -1798,7 +1814,7 @@
            "peso": "b"
           },
           "QGIS · PostGIS · Leaflet · el tramo en el mapa",
-          "Lo usan las guías 3, 5 y 7 · ID-3"
+          "Lo usan las guías 3 y 7 · ID-3"
          ]
         }
        ]
@@ -1834,31 +1850,12 @@
          }
         },
         {
-         "id": "G5-N9",
-         "tipo": "servicio",
-         "texto": [
-          "N9"
-         ],
-         "sobre": true,
-         "rel": {
-          "esquina": "sd",
-          "dx": -120,
-          "dy": -54,
-          "w": 80,
-          "h": 56
-         },
-         "pad": 0,
-         "txt": {
-          "fam": "cond"
-         }
-        },
-        {
          "id": "G5-CAB",
          "tipo": "cabecera",
          "numero": 5,
          "texto": [
           {
-           "t": "Desarrollo con SDD",
+           "t": "SDD (Spec Kit)",
            "n": "T2",
            "peso": "b",
            "fam": "cond"
@@ -1891,10 +1888,41 @@
        ]
       },
       {
-       "id": "ID2",
-       "tipo": "placa_id",
+       "id": "G8",
+       "tipo": "satelite",
+       "alto": 122.4,
+       "gap_antes": 36,
        "texto": [
-        "ID-2 · el caso completo por las dos líneas, B y C · `Comparacion.md` · PdC-6"
+        [
+         {
+          "t": "8 · SDD en equipo",
+          "n": "T3",
+          "peso": "b"
+         },
+         {
+          "t": "   7 unidades · N14"
+         }
+        ]
+       ],
+       "hijos": [
+        {
+         "id": "G8-N6",
+         "tipo": "servicio",
+         "texto": [
+          "N6"
+         ],
+         "rel": {
+          "esquina": "sd",
+          "dx": -110,
+          "dy": 33.2,
+          "w": 80,
+          "h": 56
+         },
+         "pad": 0,
+         "txt": {
+          "fam": "cond"
+         }
+        }
        ]
       },
       {
@@ -2005,7 +2033,8 @@
           }
          ]
         }
-       ]
+       ],
+       "gap_antes": 100
       }
      ]
     },
@@ -2476,11 +2505,24 @@
      ]
     },
     {
+     "id": "ID2",
+     "tipo": "placa_id",
+     "texto": [
+      "ID-2 · el caso completo por las dos líneas, B y C · `Comparacion.md` · PdC-6"
+     ],
+     "rect": [
+      3800,
+      3896,
+      4500,
+      4145
+     ]
+    },
+    {
      "id": "OBRADOR",
      "tipo": "obrador",
      "rect": [
       3800,
-      3896,
+      "ID2.y1+40",
       4500,
       4821
      ],
@@ -2501,8 +2543,7 @@
        "n": "T3",
        "peso": "b"
       },
-      "Unos 170 ejemplos puntuales",
-      "80 se construyen, uno por carpeta, en `Ejemplos.sln`",
+      "200 ejemplos; 117 con su salida",
       "Las integraciones demostrativas",
       "Las plantillas de cada guía"
      ]
@@ -3396,7 +3437,7 @@
       4620,
       3734,
       6876,
-      4170
+      4202
      ],
      "gap": 6,
      "hijos": [
@@ -3437,7 +3478,7 @@
           }
          ],
          "texto": [
-          "RL-4 · la PPS: según su plan, con las marcas PPS (no se traza)"
+          "RL-4 · la PPS: según su plan, con las marcas PPS (no se traza) · RL-1 y RL-2 llegan a la 8 por el camino corto de la 5"
          ],
          "ancho": 1460
         },
@@ -3490,7 +3531,7 @@
           }
          ],
          "texto": [
-          "ciudad = guía"
+          "ciudad = guía (8 guías, 98 unidades)"
          ]
         },
         {
@@ -3511,7 +3552,7 @@
           }
          ],
          "texto": [
-          "parador = complemento"
+          "parador = complemento (2)"
          ]
         },
         {
@@ -3703,6 +3744,27 @@
          "texto": [
           "doble línea verde = mismo ejemplo"
          ]
+        },
+        {
+         "id": "LEY-14",
+         "tipo": "item",
+         "hijos": [
+          {
+           "id": "LEY-14-I",
+           "tipo": "icono",
+           "icono": "satelite",
+           "rel": {
+            "esquina": "si",
+            "dx": 0,
+            "dy": 0,
+            "w": 72,
+            "h": 55
+           }
+          }
+         ],
+         "texto": [
+          "satélite = guía que especializa otra"
+         ]
         }
        ]
       }
@@ -3713,9 +3775,9 @@
      "tipo": "grupo",
      "rect": [
       4620,
-      4184,
+      4214,
       6876,
-      4656
+      4670
      ],
      "gap": 4,
      "hijos": [
@@ -3938,13 +4000,13 @@
      "tipo": "rotulo",
      "rect": [
       4600,
-      4674,
+      4682,
       6896,
       4841
      ],
      "pad": 20,
      "texto": [
-      "LC-00 · Lámina del conjunto · temario 2.1 · lámina 2.1, 2026-12-09 · A2 apaisado · generada desde `LC-00.def.json`"
+      "LC-00 · Lámina del conjunto · temario 2.1 · lámina 2.2, 2026-12-12 · A2 apaisado · generada desde `LC-00.def.json`"
      ]
     }
    ]
@@ -4202,16 +4264,16 @@
      "G3.y1-80"
     ],
     [
-     4527,
+     4581,
      "G3.y1-80"
     ],
     [
-     4527,
-     "ID2.cy-16"
+     4581,
+     "ID2.cy+16"
     ],
     [
      "ID2.x1",
-     "ID2.cy-16"
+     "ID2.cy+16"
     ]
    ]
   },
@@ -4231,11 +4293,11 @@
     ],
     [
      4553,
-     "ID2.cy+16"
+     "ID2.cy-16"
     ],
     [
      "ID2.x1",
-     "ID2.cy+16"
+     "ID2.cy-16"
     ]
    ]
   },
@@ -4374,16 +4436,32 @@
      "N9.y1-60"
     ],
     [
-     4581,
+     4527,
      "N9.y1-60"
     ],
     [
-     4581,
+     4527,
      "G7.y0+220"
     ],
     [
      "G7.x1",
      "G7.y0+220"
+    ]
+   ]
+  },
+  {
+   "id": "C14",
+   "de": "G5",
+   "a": "G8",
+   "estilo": "camino",
+   "puntos": [
+    [
+     "G5.x0+300",
+     "G5.y1"
+    ],
+    [
+     "G5.x0+300",
+     "G8.y0"
     ]
    ]
   }

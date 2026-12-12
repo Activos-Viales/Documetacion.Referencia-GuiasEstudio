@@ -27,6 +27,7 @@ El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en 
 | 15 | `15-LG-04-paso-1.png` | Guía 4 por dentro: modelo, contexto y herramienta | Una línea por pieza |
 | 16 | `16-LC-00-guia-5.png` | Guía 5, SDD (Spec Kit), en el mapa | Una línea por pieza |
 | 17 | `17-LG-05E-especificar.png` | Guía 5 por dentro, SDD (Spec Kit): el paso de especificar | Una línea por pieza |
+| 17a | `17a-LG-08-pedido-como-issue.png` | Guía 8, SDD en equipo, la especialización de la 5: el primer paso, el pedido entra como issue | Una línea por pieza |
 | 18 | `18-LC-00-guia-6.png` | Guía 6, Capa de IA, en el mapa | Una línea por pieza |
 | 19 | `19-LG-06-donde-vive-la-ia.png` | Guía 6 por dentro: ¿hace falta un modelo, y dónde vive? | Una línea por pieza |
 | 20 | `20-LC-00-guia-7.png` | Guía 7, Aplicaciones móviles, en el mapa | Una línea por pieza |
@@ -79,7 +80,7 @@ python3 Generadores/verificar.py --pizarras <carpeta> --prohibidos <archivo> [--
 `--prohibidos <archivo>` es un JSON con dos listas de expresiones regulares, `prohibidos` y `jerga`: los términos que las láminas no pueden nombrar. No está en este repositorio, porque la lista misma los nombraría; sin ella, el verificador avisa y no hace ese control.
 
 **El verificador** comprueba:
-- que estén las 32 láminas del orden y midan 1920 × 1080;
+- que estén las 33 láminas del orden y midan 1920 × 1080;
 - en las nuevas, con las cajas reales que da Inkscape: que ningún renglón se salga de su caja ni se pise con otro, y que todos pasen la compuerta;
 - en los recortes: que ningún texto quede cortado por el borde y que todos pasen la compuerta;
 - la calibración de la altura de la x;

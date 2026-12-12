@@ -85,8 +85,8 @@
 <rect x="1502" y="6794.4" width="4" height="24.6" rx="0" fill="#9A9A9A"/>
 <rect x="1500" y="6867.6" width="860" height="159.7" rx="4" fill="#F2F2F2"/>
 <rect x="40" y="7179.5" width="6" height="101.6" rx="0" fill="#9A9A9A"/>
-<rect x="136.4" y="7297.1" width="318.5" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
-<rect x="464.9" y="7297.1" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="136.4" y="7297.1" width="410.6" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+<rect x="557" y="7297.1" width="212.9" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
 <rect x="1502" y="7127.9" width="4" height="53.2" rx="0" fill="#9A9A9A"/>
 <rect x="42" y="7475.4" width="4" height="53.2" rx="0" fill="#BDBDBD"/>
 <rect x="174.5" y="7546.6" width="597.7" height="38.6" rx="19.3" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
@@ -612,8 +612,8 @@
 <text x="62" y="7237.1" font-family="DejaVu Sans" font-size="25" fill="#111111">¿Cómo sé que el código hace lo que la spec pide, y qué hago</text>
 <text x="62" y="7269.6" font-family="DejaVu Sans" font-size="25" fill="#111111">cuando no?</text>
 <text x="40" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Antes:</text>
-<text x="148.4" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2, U-N5.2 y U-N5.3</text>
-<text x="476.9" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N3.2</text>
+<text x="148.4" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 2, U-N5.2, U-N5.3 y U-N5.5</text>
+<text x="569" y="7324.1" font-family="DejaVu Sans" font-size="22" fill="#111111">→ guía 1, U-N3.2</text>
 <text x="1500" y="7117.3" font-family="DejaVu Sans" font-size="22" fill="#111111" font-weight="bold">Los dos escenarios del paso:</text>
 <text x="1520" y="7147.9" font-family="DejaVu Sans" font-size="22" fill="#111111">«E1, alta de un tramo» deja el tramo; «E2, alta de un activo (bacheo) con</text>
 <text x="1520" y="7176.5" font-family="DejaVu Sans" font-size="22" fill="#111111">valores de catálogo» lo reutiliza y cambia el comportamiento.</text>

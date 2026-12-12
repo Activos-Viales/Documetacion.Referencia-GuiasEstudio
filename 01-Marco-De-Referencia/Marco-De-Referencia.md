@@ -194,7 +194,7 @@ B y C se leen lado a lado, como contraste: ninguna de las dos baja a la otra. B 
 <a id="mr-lectura"></a>
 ## 8. Cómo se leen las guías
 
-**Las guías y sus núcleos**. Un núcleo es un bloque de temas del temario. Se dice «guía 1» a «guía 7» porque G1 a G5 son las compuertas de calidad.
+**Las guías y sus núcleos**. Un núcleo es un bloque de temas del temario. Se dice «guía 1» a «guía 8» porque G1 a G5 son las compuertas de calidad.
 
 | Guía | Núcleos | De qué trata |
 | --- | --- | --- |
@@ -205,10 +205,13 @@ B y C se leen lado a lado, como contraste: ninguna de las dos baja a la otra. B 
 | 5 · SDD (Spec Kit) | N8, con U-N8.0 | Línea C |
 | 6 · Capa de IA y aplicaciones conversacionales | N12 | IA en la aplicación de la guía 1 |
 | 7 · Aplicaciones móviles con UICascaron | N13 | Captura en campo con el framework UICascaron; 8 unidades; usa la 1, la 2 y los dos complementos |
-| Complemento · Entorno, contenedores, Git y CI | N6 | Lo usan las guías 1, 2, 3, 5 y 7 |
+| 8 · SDD en equipo | N14 | Especialización de la 5: SDD en un equipo, con issues, reparto y PR |
+| Complemento · Entorno, contenedores, Git y CI | N6 | Lo usan las guías 1, 2, 3, 5, 7 y 8 |
 | Complemento · Mapas y GIS | N9 | Lo usan la guía 3, sólo en T-N7.3.2 (U-N9.1 y U-N9.2), y la 7 (U-N9.5); ni la 3 ni la 5 usan E3 |
 
 N10 es el método con que se escriben todas, no una guía.
+
+**Tres tipos de pieza.** Una **guía** enseña un tema con su cuerpo completo. Un **complemento** es transversal: lo usan varias guías. Una **especialización** es una guía con su cuerpo completo que especializa la temática de otra: la 8 especializa la 5. La 8 conserva su número y se cuenta entre las ocho guías. En el mapa del conjunto se dibuja como «ciudad satélite» de la 5.
 
 **Las rutas de lectura**. El orden de las guías es por tema, de la 1 a la 8, y cada una se apoya en las anteriores; la 8 va después de la 5 y del complemento de entorno, que es lo que pide en el temario, y la 7 espera a UICascaron. Cada lector recorre sólo lo que necesita:
 

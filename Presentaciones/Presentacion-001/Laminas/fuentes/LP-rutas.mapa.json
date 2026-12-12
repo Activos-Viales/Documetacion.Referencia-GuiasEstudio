@@ -194,7 +194,7 @@
 48,
 790,
 930,
-188.8
+236.0
 ]
 },
 {
@@ -205,22 +205,33 @@
 48,
 790,
 930,
-188.8
+236.0
 ]
 },
 {
 "id": "r020",
-"texto": "4, 5 y 6; la 7 es opcional.",
+"texto": "4, 5 y 6, ni la 8 salvo T-N14.2.1, T-N14.2.4",
 "cuerpo": 40,
 "contenedor": [
 48,
 790,
 930,
-188.8
+236.0
 ]
 },
 {
 "id": "r021",
+"texto": "y T-N14.6.1 a 6.3; la 7 es opcional.",
+"cuerpo": 40,
+"contenedor": [
+48,
+790,
+930,
+236.0
+]
+},
+{
+"id": "r022",
 "texto": "RL-4, por tareas y horas del plan",
 "cuerpo": 44,
 "contenedor": [
@@ -231,7 +242,7 @@
 ]
 },
 {
-"id": "r022",
+"id": "r023",
 "texto": "Base",
 "cuerpo": 40,
 "contenedor": [
@@ -242,7 +253,7 @@
 ]
 },
 {
-"id": "r023",
+"id": "r024",
 "texto": "C# y Git",
 "cuerpo": 40,
 "contenedor": [
@@ -253,7 +264,7 @@
 ]
 },
 {
-"id": "r024",
+"id": "r025",
 "texto": "T1–T2",
 "cuerpo": 40,
 "contenedor": [
@@ -264,7 +275,7 @@
 ]
 },
 {
-"id": "r025",
+"id": "r026",
 "texto": "Guía 3 y Mapas · 16 h",
 "cuerpo": 40,
 "contenedor": [
@@ -275,7 +286,7 @@
 ]
 },
 {
-"id": "r026",
+"id": "r027",
 "texto": "T3",
 "cuerpo": 40,
 "contenedor": [
@@ -286,7 +297,7 @@
 ]
 },
 {
-"id": "r027",
+"id": "r028",
 "texto": "Guía 1: Clean y .NET · 32 h",
 "cuerpo": 40,
 "contenedor": [
@@ -297,7 +308,7 @@
 ]
 },
 {
-"id": "r028",
+"id": "r029",
 "texto": "T4",
 "cuerpo": 40,
 "contenedor": [
@@ -308,7 +319,7 @@
 ]
 },
 {
-"id": "r029",
+"id": "r030",
 "texto": "Scrum y pruebas",
 "cuerpo": 40,
 "contenedor": [
@@ -319,7 +330,7 @@
 ]
 },
 {
-"id": "r030",
+"id": "r031",
 "texto": "T5",
 "cuerpo": 40,
 "contenedor": [
@@ -330,7 +341,7 @@
 ]
 },
 {
-"id": "r031",
+"id": "r032",
 "texto": "Entorno y esqueleto · 36 h",
 "cuerpo": 40,
 "contenedor": [
@@ -341,7 +352,7 @@
 ]
 },
 {
-"id": "r032",
+"id": "r033",
 "texto": "T6–T8",
 "cuerpo": 40,
 "contenedor": [
@@ -352,7 +363,7 @@
 ]
 },
 {
-"id": "r033",
+"id": "r034",
 "texto": "Datos, API y panel · 51 h",
 "cuerpo": 40,
 "contenedor": [
@@ -363,7 +374,7 @@
 ]
 },
 {
-"id": "r034",
+"id": "r035",
 "texto": "T9–T10",
 "cuerpo": 40,
 "contenedor": [
@@ -374,7 +385,7 @@
 ]
 },
 {
-"id": "r035",
+"id": "r036",
 "texto": "Instalación y manual · 60 h",
 "cuerpo": 40,
 "contenedor": [

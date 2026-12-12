@@ -51,8 +51,8 @@
 <rect x="342.0" y="5423.5" width="276.0" height="102.5" fill="#EEEEEE"/>
 <rect x="634.0" y="5423.5" width="276.0" height="102.5" fill="#EEEEEE"/>
 <rect x="960.0" y="4541.5" width="580.0" height="174.0" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5" stroke-dasharray="12 8"/>
-<rect x="1620.0" y="4973.0" width="208.9" height="37.5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.2"/>
-<rect x="1838.9" y="4973.0" width="223.3" height="37.5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.2"/>
+<rect x="1620.0" y="4945.5" width="208.9" height="37.5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.2"/>
+<rect x="1838.9" y="4945.5" width="223.3" height="37.5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1.2"/>
 <rect x="324.8" y="6290.5" width="310.5" height="43.5" fill="#EEEEEE"/>
 <rect x="50.0" y="6378.0" width="422.0" height="102.5" fill="#EEEEEE"/>
 <rect x="488.0" y="6378.0" width="422.0" height="102.5" fill="#EEEEEE"/>
@@ -104,9 +104,9 @@
 <rect x="1622.0" y="3930.5" width="5.0" height="56.0" fill="#9E9E9E"/>
 <rect x="1622.0" y="4171.0" width="4.0" height="56.0" fill="#9E9E9E"/>
 <rect x="1999.0" y="4171.0" width="4.0" height="56.0" fill="#9E9E9E"/>
-<rect x="1622.0" y="4606.5" width="5.0" height="56.0" fill="#9E9E9E"/>
-<rect x="1622.0" y="4789.5" width="4.0" height="126.0" fill="#9E9E9E"/>
-<rect x="1999.0" y="4789.5" width="4.0" height="126.0" fill="#9E9E9E"/>
+<rect x="1622.0" y="4579.0" width="5.0" height="56.0" fill="#9E9E9E"/>
+<rect x="1622.0" y="4762.0" width="4.0" height="126.0" fill="#9E9E9E"/>
+<rect x="1999.0" y="4762.0" width="4.0" height="126.0" fill="#9E9E9E"/>
 <rect x="1622.0" y="5623.5" width="5.0" height="56.0" fill="#9E9E9E"/>
 <rect x="1622.0" y="5806.5" width="4.0" height="26.0" fill="#9E9E9E"/>
 <rect x="1999.0" y="5806.5" width="4.0" height="56.0" fill="#9E9E9E"/>
@@ -316,7 +316,7 @@
 <text x="978.0" y="2140.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- salida esperada</text>
 <text x="978.0" y="2168.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- la falla provocada, vista una vez</text>
 <text x="978.0" y="2195.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- el doble elegido, si hay colaborador</text>
-<text x="1620.0" y="2033.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.7 Tramo incompleto (A CONSTRUIR)</text>
+<text x="1620.0" y="2033.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.7 Tramo incompleto (existente)</text>
 <text x="1642.0" y="2068.8" font-family="DejaVu Sans" font-size="24" fill="#111111">«Alta del tramo RN99990020 sin código → queda</text>
 <text x="1642.0" y="2098.8" font-family="DejaVu Sans" font-size="24" fill="#111111">incompleto.» Se ve en verde; se rompe la regla y se ve</text>
 <text x="1642.0" y="2128.8" font-family="DejaVu Sans" font-size="24" fill="#111111">en rojo.</text>
@@ -391,15 +391,15 @@
 <text x="978.0" y="3757.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- verifica fecha y autor</text>
 <text x="978.0" y="3785.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- rechaza la suplantación</text>
 <text x="978.0" y="3812.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- corre contra la base desde cero</text>
-<text x="1620.0" y="3650.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.8 PostGIS con la cuenta de la app (A</text>
-<text x="1620.0" y="3677.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">CONSTRUIR)</text>
+<text x="1620.0" y="3650.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.8 PostGIS con la cuenta de la app</text>
+<text x="1620.0" y="3677.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">(existente)</text>
 <text x="1642.0" y="3713.3" font-family="DejaVu Sans" font-size="24" fill="#111111">«Alta de un tramo con la cuenta de la app → en la base</text>
 <text x="1642.0" y="3743.3" font-family="DejaVu Sans" font-size="24" fill="#111111">queda con fecha y autor. Si el cuerpo trae otro autor, no</text>
 <text x="1642.0" y="3773.3" font-family="DejaVu Sans" font-size="24" fill="#111111">lo toma: el autor sale de la identidad.»</text>
 <text x="1642.0" y="3805.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">ILUSTRATIVO (lo que se verifica: fecha, autor y suplantación,</text>
 <text x="1642.0" y="3832.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N5.4; el autor desde la identidad, U-N3.6)</text>
-<text x="1620.0" y="3886.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Complementario · EJ-N5.13 Casos de los Bloques (A</text>
-<text x="1620.0" y="3913.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">CONSTRUIR)</text>
+<text x="1620.0" y="3886.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Complementario · EJ-N5.13 Casos de los Bloques</text>
+<text x="1620.0" y="3913.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">(existente)</text>
 <text x="1642.0" y="3949.3" font-family="DejaVu Sans" font-size="24" fill="#111111">«fuera de la provincia, capa sin bajas, la aplicación no</text>
 <text x="1642.0" y="3979.3" font-family="DejaVu Sans" font-size="24" fill="#111111">pisa a QGIS»</text>
 <text x="1642.0" y="4011.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: criterios del complemento de Mapas, T-N9.3.3 y</text>
@@ -462,25 +462,24 @@
 <text x="978.0" y="4639.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- aserciones que esperan</text>
 <text x="978.0" y="4667.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- datos sembrados</text>
 <text x="978.0" y="4694.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- estado aislado en el servidor</text>
-<text x="1620.0" y="4562.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.11 Alta de tramo (A CONSTRUIR,</text>
-<text x="1620.0" y="4589.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">opcional)</text>
-<text x="1642.0" y="4625.3" font-family="DejaVu Sans" font-size="24" fill="#111111">«Desde el panel, doy de alta un tramo y lo veo en la</text>
-<text x="1642.0" y="4655.3" font-family="DejaVu Sans" font-size="24" fill="#111111">lista.»</text>
-<text x="1642.0" y="4687.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">ILUSTRATIVO</text>
-<text x="1620.0" y="4742.8" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">Malo frente a bueno · Una E2E que falla sola</text>
-<text x="1620.0" y="4776.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Malo:</text>
-<text x="1640.0" y="4808.3" font-family="DejaVu Sans" font-size="24" fill="#111111">• reintentar hasta que</text>
-<text x="1663.5" y="4838.3" font-family="DejaVu Sans" font-size="24" fill="#111111">pase</text>
-<text x="1640.0" y="4878.3" font-family="DejaVu Sans" font-size="24" fill="#111111">• probar una regla del</text>
-<text x="1663.5" y="4908.3" font-family="DejaVu Sans" font-size="24" fill="#111111">dominio por la pantalla</text>
-<text x="1997.0" y="4776.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Bueno:</text>
-<text x="2017.0" y="4808.3" font-family="DejaVu Sans" font-size="24" fill="#111111">• localizador accesible y</text>
-<text x="2040.5" y="4838.3" font-family="DejaVu Sans" font-size="24" fill="#111111">aserción que espera</text>
-<text x="2017.0" y="4878.3" font-family="DejaVu Sans" font-size="24" fill="#111111">• la regla va «Abajo, no</text>
-<text x="2040.5" y="4908.3" font-family="DejaVu Sans" font-size="24" fill="#111111">acá»</text>
-<text x="1620.0" y="4940.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">criterio: T-N5.5.4</text>
-<text x="1630.0" y="4998.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">→ guía 1, U-N4.1</text>
-<text x="1848.9" y="4998.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">→ guía 7, U-N13.7</text>
+<text x="1620.0" y="4562.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.11 Alta de tramo (existente, opcional)</text>
+<text x="1642.0" y="4597.8" font-family="DejaVu Sans" font-size="24" fill="#111111">«Desde el panel, doy de alta un tramo y lo veo en la</text>
+<text x="1642.0" y="4627.8" font-family="DejaVu Sans" font-size="24" fill="#111111">lista.»</text>
+<text x="1642.0" y="4659.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">ILUSTRATIVO</text>
+<text x="1620.0" y="4715.3" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">Malo frente a bueno · Una E2E que falla sola</text>
+<text x="1620.0" y="4749.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Malo:</text>
+<text x="1640.0" y="4780.8" font-family="DejaVu Sans" font-size="24" fill="#111111">• reintentar hasta que</text>
+<text x="1663.5" y="4810.8" font-family="DejaVu Sans" font-size="24" fill="#111111">pase</text>
+<text x="1640.0" y="4850.8" font-family="DejaVu Sans" font-size="24" fill="#111111">• probar una regla del</text>
+<text x="1663.5" y="4880.8" font-family="DejaVu Sans" font-size="24" fill="#111111">dominio por la pantalla</text>
+<text x="1997.0" y="4749.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Bueno:</text>
+<text x="2017.0" y="4780.8" font-family="DejaVu Sans" font-size="24" fill="#111111">• localizador accesible y</text>
+<text x="2040.5" y="4810.8" font-family="DejaVu Sans" font-size="24" fill="#111111">aserción que espera</text>
+<text x="2017.0" y="4850.8" font-family="DejaVu Sans" font-size="24" fill="#111111">• la regla va «Abajo, no</text>
+<text x="2040.5" y="4880.8" font-family="DejaVu Sans" font-size="24" fill="#111111">acá»</text>
+<text x="1620.0" y="4912.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">criterio: T-N5.5.4</text>
+<text x="1630.0" y="4971.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">→ guía 1, U-N4.1</text>
+<text x="1848.9" y="4971.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">→ guía 7, U-N13.7</text>
 <text x="50.0" y="5618.3" font-family="DejaVu Sans" font-size="34" fill="#111111" font-weight="bold">Paso 6: Del criterio al caso; terminado</text>
 <text x="50.0" y="5651.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">U-N5.6 · esencial</text>
 <text x="50.0" y="5690.7" font-family="DejaVu Sans" font-size="26" fill="#111111">¿Cuándo puedo decir que una historia está hecha?</text>
@@ -535,7 +534,7 @@
 <text x="1005.3" y="6214.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">cero</text>
 <text x="978.0" y="6242.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- 5 fecha y autor en toda escritura</text>
 <text x="978.0" y="6269.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- 6 documentación y avance al día</text>
-<text x="1620.0" y="5606.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.9 Matriz y aceptación (A CONSTRUIR)</text>
+<text x="1620.0" y="5606.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.9 Matriz y aceptación (existente)</text>
 <text x="1642.0" y="5642.3" font-family="DejaVu Sans" font-size="24" fill="#111111">«Dado un tramo sin ruta, cuando lo guardo, entonces</text>
 <text x="1642.0" y="5672.3" font-family="DejaVu Sans" font-size="24" fill="#111111">queda incompleto» → TC-01, unitaria, en Domain.</text>
 <text x="1642.0" y="5704.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">ILUSTRATIVO</text>
@@ -590,14 +589,14 @@
 <text x="978.0" y="6806.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- defectos: dónde y quién los cierra</text>
 <text x="978.0" y="6917.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">Registro de defectos</text>
 <text x="978.0" y="6951.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- de una sesión de usabilidad</text>
-<text x="978.0" y="6979.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- formato: EJ-N5.10, A CONSTRUIR</text>
+<text x="978.0" y="6979.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- formato: EJ-N5.10 (existente)</text>
 <text x="978.0" y="7090.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">Informe de aceptación y de</text>
 <text x="978.0" y="7120.8" font-family="DejaVu Sans Mono" font-size="24" fill="#111111" font-weight="bold">usabilidad (U-N5.6)</text>
 <text x="978.0" y="7154.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- cada historia con sus pruebas</text>
 <text x="1005.3" y="7182.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">(T-N5.6.4)</text>
 <text x="978.0" y="7209.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- suma el de usabilidad (arriba)</text>
 <text x="978.0" y="7237.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111">- se escribe al cerrar el compromiso</text>
-<text x="1620.0" y="6561.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.10 Usabilidad y defectos (A CONSTRUIR)</text>
+<text x="1620.0" y="6561.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.10 Usabilidad y defectos (existente)</text>
 <text x="1642.0" y="6596.8" font-family="DejaVu Sans" font-size="24" fill="#111111">«¿Puede una persona dar de alta un tramo y un bacheo</text>
 <text x="1642.0" y="6626.8" font-family="DejaVu Sans" font-size="24" fill="#111111">sin ayuda?»</text>
 <text x="1642.0" y="6658.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuente: la pregunta de T-N5.7.2, literal</text>
@@ -635,7 +634,7 @@
 <text x="976.0" y="7610.7" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">se realimenta</text>
 <text x="976.0" y="7641.4" font-family="DejaVu Sans" font-size="22" fill="#111111">Una suite en rojo vuelve al cambio: escribir, ver</text>
 <text x="976.0" y="7668.9" font-family="DejaVu Sans" font-size="22" fill="#111111">en rojo, corregir.</text>
-<text x="1620.0" y="7366.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.12 Suites en CI (A CONSTRUIR)</text>
+<text x="1620.0" y="7366.9" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">Ejemplo · EJ-N5.12 Suites en CI (existente)</text>
 <text x="1642.0" y="7402.3" font-family="DejaVu Sans" font-size="24" fill="#111111">«Cada integración corre unitarias e integración en</text>
 <text x="1642.0" y="7432.3" font-family="DejaVu Sans" font-size="24" fill="#111111">proceso; la suite contra PostGIS va con su categoría.»</text>
 <text x="1642.0" y="7464.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">ILUSTRATIVO</text>

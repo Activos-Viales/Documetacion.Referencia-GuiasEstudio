@@ -84,9 +84,10 @@ Son las líneas A, B y C del [marco, §7](../01-Marco-De-Referencia/Marco-De-Ref
 | 2 · Pruebas: unitarias, de integración y E2E | 8 · N5 | ¿Qué prueba lleva cada capa? |
 | 3 · Desarrollo tradicional | 7 · N7 · foco B · Scrum | ¿Qué problema queremos resolver? |
 | 4 · Agentes, orquestación, skills y memoria | 6 · N11 | ¿El agente va a vivir dentro de mi aplicación o va a trabajar sobre mi proyecto? |
-| 5 · Desarrollo con SDD | 5 · N8 · foco C · Spec Kit | Una funcionalidad: ¿cómo la llevo, con mi agente, a un código que cumple la spec? |
+| 5 · SDD (Spec Kit) | 5 · N8 · foco C · Spec Kit | Una funcionalidad: ¿cómo la llevo, con mi agente, a un código que cumple la spec? |
 | 6 · Capa de IA y aplicaciones conversacionales | 9 · N12 | ¿Hace falta un modelo, y dónde vive la capa de IA? |
 | 7 · Aplicaciones móviles con UICascaron | 8 · N13 | ¿Cómo se registra un hallazgo sin señal y sin detenerse? |
+| 8 · SDD en equipo, satélite de la 5 | 7 · N14 | Sin cartel en esta lámina: su pregunta y sus temas están en su lámina, la LG-08 |
 
 Las preguntas de los carteles resumen la de cada guía; la pregunta completa está en la apertura de la guía.
 
@@ -100,19 +101,21 @@ Las preguntas de los carteles resumen la de cada guía; la pregunta completa est
 - **La guía 4** separa sus seis marcos en dos familias: los que construyen agentes con código (LangChain, OpenAI Agents SDK y Semantic Kernel, con su sucesor, Microsoft Agent Framework) y los que organizan agentes de desarrollo (BMAD Method, Agent OS y Agent Skills). Su ejemplo común es el asistente de inspección de tramos.
 - **La guía 5** lleva su lámina propia, la LG-05E, y sus cinco unidades, del mapa de la estructura a verificar contra la spec.
 - **La guía 7** lleva el rótulo «nueva · espera a UICascaron»: depende de que el framework UICascaron publique lo que la guía usa.
-- **Entre las guías 5 y 7** está ID-2, una de las tres integraciones demostrativas, que juntan varios ejemplos en una aplicación ([sección 2.4](#mc-tramo)). ID-2 es el caso completo recorrido por las dos líneas, B y C, con su `Comparacion.md` y la prueba de concepto PdC-6, «dos métodos». Una prueba de concepto valida algo que ningún ejemplo prueba solo.
+- **Pegada a la guía 5**, debajo, está la guía 8, «SDD en equipo», como **ciudad satélite**: una guía con su cuerpo completo que especializa otra, en este caso la 5. Un camino corto la une con la 5. Muestra sólo su nombre, sus 7 unidades, su núcleo, N14, y la insignia N6; su cartel y sus temas están en su lámina, la LG-08.
 
 **Los paradores.** Son los dos complementos, cada uno con sus unidades:
-- **Entorno, contenedores, Git y CI** (N6, 6 unidades): Git, contenedores, Compose desde cero e integración continua (CI). Lo usan las guías 1, 2, 3, 5 y 7.
-- **Mapas y GIS** (N9, 5 unidades; GIS es sistema de información geográfica): QGIS, el programa de escritorio para editar mapas; PostGIS, la extensión geográfica de PostgreSQL; Leaflet, que muestra el mapa en el panel; y el tramo en el mapa. Lo usan la guía 3, sólo en un tema ([T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2), que toma [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) y [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2)), y la guía 7 ([U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5)), y también la integración ID-3, el tramo en el mapa. La guía 5 no lo pide.
+- **Entorno, contenedores, Git y CI** (N6, 6 unidades): Git, contenedores, Compose desde cero e integración continua (CI). Lo usan las guías 1, 2, 3, 5, 7 y 8.
+- **Mapas y GIS** (N9, 5 unidades; GIS es sistema de información geográfica): QGIS, el programa de escritorio para editar mapas; PostGIS, la extensión geográfica de PostgreSQL; Leaflet, que muestra el mapa en el panel; y el tramo en el mapa. Lo usan la guía 3, sólo en un tema ([T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2), que toma [U-N9.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) y [U-N9.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-2)), y la guía 7 ([U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5)), y también la integración ID-3, el tramo en el mapa.
 
-Una ciudad que usa un complemento lleva su insignia, N6 o N9, sobre el techo.
+Una ciudad que usa un complemento lleva su insignia, N6 o N9, sobre el techo; la satélite la lleva adentro, a la derecha.
 
 **Las rutas.** Las líneas de colores unen las ciudades en el orden de cada ruta de lectura:
 - RL-1, el novato: entra por el caso; lee las guías 1, 2 y 3, y después la 4 y la 5;
 - RL-2, quien pasa de tradicional a SDD: 1, 2, 4 y 5;
 - RL-3, quien integra IA: 1, 2, 4 y 6;
 - RL-6, la aplicación móvil de la PPS: 1, 2, Entorno, Mapas y 7.
+
+RL-1 y RL-2 llegan a la guía 8 por el camino corto de la 5.
 
 RL-4, la ruta de la PPS, no se dibuja: depende de su plan, y cada unidad lleva su marca PPS. RL-5 no es un recorrido sino una consulta. Las seis rutas, con sus pasos, están en [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md).
 
@@ -124,7 +127,8 @@ La franja de abajo es el caso de estudio: un organismo vial que «tiene que cono
 - **Los mojones** son los incrementos I0 a I7, las etapas en que crece el caso ([marco, §5](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos)). Sobre ellos corre ID-1, «el compromiso desde cero, por incrementos», y ID-3, «el tramo en el mapa», cruza como un puente. ID-1, ID-2 e ID-3 son las integraciones demostrativas: juntan varios ejemplos en una aplicación ([marco, §6](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-integraciones)).
 - **Las señales** son los escenarios E1 a E7, cada una con su nombre corto: el alta del tramo, el alta del bacheo, la edición desde QGIS, la demostración en otra computadora, el relevamiento sin señal, la revisión en oficina y el paso del problema a las tareas.
 - **Los peajes** son las ocho pruebas de concepto, PdC-1 a PdC-8: las que validan lo que ningún ejemplo prueba solo, como levantar el sistema desde cero o que el panel pase por la API.
-- **El obrador**, al final del tramo, resume el material práctico: los ejemplos puntuales (los que se construyen van uno por carpeta, en una sola solución, `Ejemplos.sln`), las integraciones demostrativas y las plantillas de cada guía. Las cifras de la lámina, «unos 170» ejemplos y «80 se construyen», son de una versión anterior del temario; los ejemplos que se construyen están en la carpeta `Ejemplos/` de este repositorio.
+- **ID-2**, al final del tramo, arriba del obrador, es una de las tres integraciones demostrativas: el caso completo recorrido por las dos líneas, B y C, con su `Comparacion.md` y la prueba de concepto PdC-6, «dos métodos». Una prueba de concepto valida algo que ningún ejemplo prueba solo. A ID-2 llegan las dos líneas de método que salen de las guías 3 y 5.
+- **El obrador**, debajo de ID-2, resume el material práctico: los ejemplos puntuales, las integraciones demostrativas y las plantillas de cada guía. Dice «200 ejemplos; 117 con su salida»: 200 son los ejemplos distintos que nombra el temario, y 117, los que tienen en `Ejemplos/` o `Integracion/` de este repositorio su carpeta con la salida que dio al correr (`SALIDA.md`).
 
 <a id="mc-metodo"></a>
 ### 2.5 El método: dos descensos, lado a lado
@@ -186,6 +190,7 @@ Arriba a la derecha, la lámina muestra cómo se hace el conjunto, sin marcar av
 | Doble línea verde | El mismo ejemplo en dos lugares |
 | Ícono de la PPS | RL-4, la ruta de la PPS: según su plan, con las marcas PPS; no se traza |
 | Ícono «i» | RL-5, la consulta por pregunta |
+| Ciudad satélite, chica y unida a otra por un camino corto | Una guía que especializa otra; la leyenda dice también que RL-1 y RL-2 llegan a la 8 por el camino corto de la 5 |
 
 Debajo de los símbolos, la leyenda explica las siglas que aparecen en la hoja, y cierra con el rótulo de la lámina.
 
@@ -200,6 +205,6 @@ Debajo de los símbolos, la leyenda explica las siglas que aparecen en la hoja, 
 <a id="mc-fuentes"></a>
 ## 4. Fuentes
 
-- La lámina del conjunto LC-00, versión 2.1, y su definición `LC-00.def.json`, de donde salen los textos citados en la [sección 2](#mc-conjunto).
+- La lámina del conjunto LC-00, versión 2.2, y su definición `LC-00.def.json`, de donde salen los textos citados en la [sección 2](#mc-conjunto).
 - El temario de las guías, versión 2.1.2 (`00-Temario/`): las guías y sus unidades, los complementos y quién los usa, las rutas de lectura y la cuenta de ejemplos.
 - `01-Marco-De-Referencia/Marco-De-Referencia.md` y `01-Marco-De-Referencia/Caso-De-Estudio.md`, de este repositorio.
