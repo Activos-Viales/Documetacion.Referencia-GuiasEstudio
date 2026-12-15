@@ -87,6 +87,22 @@
     <PackageVersion Include="Anthropic" Version="13.18.0" />
   </ItemGroup>
 
+  <!-- Guía 6, vectores y almacén (EJ-N12.27, T-N12.4.4 y T-N12.4.5). Fuente: nuget.org, consultada el 2026-12-14.
+       - https://www.nuget.org/packages/CommunityToolkit.VectorData.InMemory/1.0.1 (estable, publicada el 2026-08-10);
+       - Microsoft.Extensions.VectorData.Abstractions: la menor de la serie 10 que aceptan los dos conectores del ejemplo.
+         El .nuspec de InMemory 1.0.1 y el de CommunityToolkit.VectorData.PgVector 1.0.2 piden «>= 10.8.2» en net10.0;
+         https://www.nuget.org/packages/Microsoft.Extensions.VectorData.Abstractions/10.8.2 (publicada el 2026-08-07).
+         No se sube a 11.x: es otra versión mayor. 10.8.2 pide Microsoft.Extensions.AI.Abstractions >= 10.8.2, y
+         Microsoft.Extensions.AI 10.11.0 (arriba) trae la 10.11.0. -->
+  <ItemGroup Label="Guia 6 - vectores y almacen (nuget.org 2026-12-14)">
+    <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="10.8.2" />
+    <PackageVersion Include="CommunityToolkit.VectorData.InMemory" Version="1.0.1" />
+    <!-- https://www.nuget.org/packages/CommunityToolkit.VectorData.PgVector/1.0.2 (estable). Probado con la imagen
+         pgvector/pgvector:0.8.7-pg18-bookworm: colección, escritura, SearchAsync con filtro e HybridSearchAsync.
+         Trae Npgsql >= 10.0.3 (la serie que fija la guía 1) y Pgvector >= 0.3.2. -->
+    <PackageVersion Include="CommunityToolkit.VectorData.PgVector" Version="1.0.2" />
+  </ItemGroup>
+
   <!-- Guía 7, móvil: temario §5.7.1, «Versiones»: la que fija UICascaron en e63fe48 (2026-12-08).
        EF Core Sqlite: la guía 7 fija 10.0.11; el laboratorio de la guía 1 usa 10.0.12 (§5.1.3, columna
        «De referencia»). Sin medir todavía: SIN VERIFICAR.

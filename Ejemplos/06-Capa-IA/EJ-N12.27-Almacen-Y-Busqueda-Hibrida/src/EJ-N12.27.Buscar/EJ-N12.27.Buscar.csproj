@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Un programa de línea de órdenes: busca las preguntas del oro con lo que diga la configuración, y mide. -->
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N12.27.Busqueda\EJ-N12.27.Busqueda.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Inspeccion.Buscar</RootNamespace>
+    <AssemblyName>Inspeccion.Buscar</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
