@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="7016" height="4961" viewBox="0 0 7016 4961">
+<title>LG-06E · Embeddings y búsqueda vectorial en .NET</title>
+<defs><pattern id="rayas" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#FFFFFF"/><rect width="10.0" height="20" fill="#E3A33B"/></pattern></defs>
+<rect width="7016" height="4961" fill="#FAF8F3"/>
+<rect x="80" y="1140" width="1680" height="2620" rx="24" fill="#EEF2F7"/>
+<rect x="4320" y="1140" width="2616" height="2620" rx="24" fill="#F8F0E8"/>
+<polyline points="440,1900.1 440,1930.1" fill="none" stroke="#1D3F6E" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="820,2206.1 820,2250.1" fill="none" stroke="#1D3F6E" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="1760,2360.1 1920,2360.1" fill="none" stroke="#1D3F6E" stroke-width="14" stroke-linejoin="round"/>
+<polyline points="4380,1655.1 4307,1655.1 4307,2848.6 4340,2848.6" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="4307,2258.6 4340,2258.6" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="5180,2482.6 5200,2482.6" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="5180,3072.6 5200,3072.6" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="5680,2746.9 5700,2746.9" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="6300,2818 6320,2818" fill="none" stroke="#B5560A" stroke-width="14" stroke-linejoin="round" stroke-dasharray="40 24"/>
+<polyline points="2940,1010.6 2940,1112 1650,1112 1650,2268.1" fill="none" stroke="#3B4150" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="2940,1112 5100,1112 5100,2180.6" fill="none" stroke="#3B4150" stroke-width="8" stroke-linejoin="round"/>
+<polyline points="6648,2576.9 6648,1897.4" fill="none" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="6696,1568.6 6696,849.2" fill="none" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="2040,570 2140,570" fill="none" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="4710,1486.6 4710,1426.6" fill="none" stroke="#5A6170" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="6020,2281.2 6020,2596.9" fill="none" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="6020,2896.9 6020,3099.1" fill="none" stroke="#1F2328" stroke-width="3" stroke-linejoin="round"/>
+<rect x="5160" y="130" width="1776" height="83.8" rx="40" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="80" y="520" width="1960" height="362.8" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="2140" y="500" width="1600" height="510.6" rx="18" fill="#3B4150"/>
+<rect x="2892" y="460" width="26" height="42" rx="4" fill="#3B4150"/>
+<rect x="2962" y="460" width="26" height="42" rx="4" fill="#3B4150"/>
+<rect x="5700" y="560" width="1236" height="279.2" rx="18" fill="#3B4150"/>
+<rect x="6270" y="520" width="26" height="42" rx="4" fill="#3B4150"/>
+<rect x="6340" y="520" width="26" height="42" rx="4" fill="#3B4150"/>
+<rect x="4380" y="1170" width="660" height="246.6" rx="12" fill="#E4E6EA" stroke="#5A6170" stroke-width="3"/>
+<rect x="4380" y="1486.6" width="660" height="337" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="5200" y="1568.6" width="1220" height="712.6" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="4380" y="2202.6" width="800" height="560" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="4380" y="2792.6" width="800" height="560" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="4180" y="1867.6" width="120" height="1485" rx="10" fill="#5A6170"/>
+<rect x="5240" y="2311.2" width="440" height="831.4" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="5740" y="2596.9" width="560" height="300" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="6360" y="2576.9" width="576" height="482.2" rx="28" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="6456" y="1568.6" width="480" height="318.8" rx="28" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="1960" y="2068.7" width="2220" height="571.2" rx="0" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="4"/>
+<rect x="1960" y="1972.7" width="1700" height="96" rx="12" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="4"/>
+<rect x="1960" y="2679.9" width="1340" height="179.2" rx="0" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1960" y="3028.7" width="1340" height="155.6" rx="0" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1960" y="3184.3" width="1340" height="254.6" rx="0" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1960" y="3438.9" width="1340" height="103.4" rx="0" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="3360" y="2679.9" width="820" height="946.8" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="700" y="2290.1" width="1060" height="140" rx="28" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="6"/>
+<rect x="320" y="1970.1" width="1000" height="236" rx="28" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="6"/>
+<rect x="120" y="1760.1" width="640" height="140" rx="28" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="6"/>
+<rect x="80" y="3800" width="2400" height="860" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="2540" y="3800" width="1400" height="642.8" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="5" stroke-dasharray="4 12"/>
+<rect x="4000" y="3800" width="1280" height="731.4" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="5340" y="3800" width="1596" height="891.4" rx="16" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="112" y="629.4" width="1853.6" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="112" y="781" width="417.9" height="79.8" rx="39.9" fill="url(#rayas)" stroke="#1F2328" stroke-width="4" stroke-dasharray="12 8"/>
+<rect x="138" y="789" width="365.9" height="63.8" rx="8" fill="#FFFFFF"/>
+<path d="M2763.3,668.5 H2868.8 V712.5 Q2868.8,733.7 2816.1,744.3 Q2763.3,733.7 2763.3,712.5 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="2892.4" y="672.5" width="655.6" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2176" y="767.2" width="1311.6" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2577.7" y="849" width="598.5" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2301.5" y="916.8" width="183.5" height="67.8" rx="33.9" fill="#1F2328" stroke="#FFFFFF" stroke-width="4"/>
+<path d="M6043.5,728.5 H6149 V772.5 Q6149,793.7 6096.2,804.3 Q6043.5,793.7 6043.5,772.5 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="1990" y="1343.2" width="627" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2686.8" y="1343.2" width="227.7" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2973.6" y="1343.2" width="256.2" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="4402" y="1608.2" width="627" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="4654.3" y="1973.2" width="170.6" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="5232" y="2127.6" width="1106.1" height="131.6" rx="10" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<rect x="4406" y="2338.1" width="254" height="44" fill="#FFFFFF" stroke="#B5560A" stroke-width="4"/>
+<rect x="4408" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="1"/>
+<rect x="4440" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.45"/>
+<rect x="4472" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.8"/>
+<rect x="4504" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.3"/>
+<rect x="4536" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.65"/>
+<rect x="4568" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.9"/>
+<rect x="4600" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.4"/>
+<rect x="4632" y="2340.1" width="26" height="40" fill="#B5560A" fill-opacity="0.7"/>
+<rect x="4900.9" y="2326.2" width="199.2" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="4404" y="2394" width="341.8" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="4404" y="2473.8" width="594.1" height="131.6" rx="10" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<rect x="4490.5" y="2920.2" width="170.6" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<path d="M4676.2,2916.2 H4781.7 V2960.2 Q4781.7,2981.4 4728.9,2992 Q4676.2,2981.4 4676.2,2960.2 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="4404" y="3004" width="750.9" height="131.6" rx="10" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<path d="M4187.3,2572.2 H4292.7 V2616.2 Q4292.7,2637.4 4240,2648 Q4187.3,2637.4 4187.3,2616.2 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M5407.3,2616.2 H5512.7 V2660.2 Q5512.7,2681.4 5460,2692 Q5407.3,2681.4 5407.3,2660.2 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="5779.6" y="3099.1" width="512.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="6480" y="1672" width="427.4" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="1960" y="2068.7" width="2220" height="155.6" fill="#EDEBE6"/>
+<rect x="1960" y="2068.7" width="2220" height="155.6" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2460" y1="2068.7" x2="2460" y2="2224.3" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="3090" y1="2068.7" x2="3090" y2="2224.3" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1967.8" y="2112.6" width="484.4" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2518.5" y="2112.6" width="512.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="3121.8" y="2078.7" width="1026.4" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="3472.3" y="2146.5" width="541.5" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="1960" y="2224.3" width="2220" height="95.8" fill="#FFFFFF"/>
+<rect x="1960" y="2224.3" width="2220" height="95.8" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2460" y1="2224.3" x2="2460" y2="2320.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2830" y1="2224.3" x2="2830" y2="2320.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="3090" y1="2224.3" x2="3090" y2="2320.1" stroke="#3A3A3A" stroke-width="3"/>
+<path d="M3340.7,2234.3 H3446.2 V2278.3 Q3446.2,2299.5 3393.5,2310.1 Q3340.7,2299.5 3340.7,2278.3 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M3467,2234.3 H3572.4 V2278.3 Q3572.4,2299.5 3519.7,2310.1 Q3467,2299.5 3467,2278.3 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="1960" y="2320.1" width="2220" height="80" fill="#FFFFFF"/>
+<rect x="1960" y="2320.1" width="2220" height="80" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2460" y1="2320.1" x2="2460" y2="2400.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2830" y1="2320.1" x2="2830" y2="2400.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="3090" y1="2320.1" x2="3090" y2="2400.1" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="3108" y="2338.1" width="254" height="44" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="4"/>
+<rect x="3110" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="1"/>
+<rect x="3142" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.45"/>
+<rect x="3174" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.8"/>
+<rect x="3206" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.3"/>
+<rect x="3238" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.65"/>
+<rect x="3270" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.9"/>
+<rect x="3302" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.4"/>
+<rect x="3334" y="2340.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.7"/>
+<rect x="1960" y="2400.1" width="2220" height="80" fill="#FFFFFF"/>
+<rect x="1960" y="2400.1" width="2220" height="80" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2460" y1="2400.1" x2="2460" y2="2480.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2830" y1="2400.1" x2="2830" y2="2480.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="3090" y1="2400.1" x2="3090" y2="2480.1" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="3108" y="2418.1" width="254" height="44" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="4"/>
+<rect x="3110" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="1"/>
+<rect x="3142" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.45"/>
+<rect x="3174" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.8"/>
+<rect x="3206" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.3"/>
+<rect x="3238" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.65"/>
+<rect x="3270" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.9"/>
+<rect x="3302" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.4"/>
+<rect x="3334" y="2420.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.7"/>
+<rect x="1960" y="2480.1" width="2220" height="80" fill="#FFFFFF"/>
+<rect x="1960" y="2480.1" width="2220" height="80" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2460" y1="2480.1" x2="2460" y2="2560.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="2830" y1="2480.1" x2="2830" y2="2560.1" stroke="#3A3A3A" stroke-width="3"/>
+<line x1="3090" y1="2480.1" x2="3090" y2="2560.1" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="3108" y="2498.1" width="254" height="44" fill="#FFFFFF" stroke="#1D3F6E" stroke-width="4"/>
+<rect x="3110" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="1"/>
+<rect x="3142" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.45"/>
+<rect x="3174" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.8"/>
+<rect x="3206" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.3"/>
+<rect x="3238" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.65"/>
+<rect x="3270" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.9"/>
+<rect x="3302" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.4"/>
+<rect x="3334" y="2500.1" width="26" height="40" fill="#1D3F6E" fill-opacity="0.7"/>
+<rect x="1960" y="2560.1" width="2220" height="79.8" fill="#EDEBE6"/>
+<rect x="1960" y="2560.1" width="2220" height="79.8" fill="none" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1984" y="1984.7" width="1054.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="1984" y="2777.3" width="512.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2373" y="2879.1" width="912.3" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="2020.1" y="2946.9" width="341.8" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="1984" y="3042.7" width="1054.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="1984" y="3357.1" width="1054.9" height="67.8" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<rect x="3388" y="2977.9" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path d="M3399.2,3007 L3411.5,3020.5 L3433.9,2992.5" fill="none" stroke="#2D6A4F" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="3388" y="3215.1" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="3388" y="3320.7" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="3388" y="3426.3" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="3388" y="3531.9" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path d="M116,4033.4 H221.5 V4077.4 Q221.5,4098.6 168.7,4109.2 Q116,4098.6 116,4077.4 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4121.2 H221.5 V4165.2 Q221.5,4186.4 168.7,4197 Q116,4186.4 116,4165.2 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4209 H221.5 V4253 Q221.5,4274.2 168.7,4284.8 Q116,4274.2 116,4253 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4296.8 H221.5 V4340.8 Q221.5,4362 168.7,4372.6 Q116,4362 116,4340.8 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4384.6 H221.5 V4428.6 Q221.5,4449.8 168.7,4460.4 Q116,4449.8 116,4428.6 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4472.4 H221.5 V4516.4 Q221.5,4537.6 168.7,4548.2 Q116,4537.6 116,4516.4 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M116,4560.2 H221.5 V4604.2 Q221.5,4625.4 168.7,4636 Q116,4625.4 116,4604.2 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="4036" y="3827.8" width="183.5" height="67.8" rx="33.9" fill="#1F2328" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="4036" y="3996.8" width="417.9" height="79.8" rx="39.9" fill="url(#rayas)" stroke="#1F2328" stroke-width="4" stroke-dasharray="12 8"/>
+<rect x="4062" y="4004.8" width="365.9" height="63.8" rx="8" fill="#FFFFFF"/>
+<line x1="5364" y1="3941.3" x2="5470" y2="3941.3" stroke="#1D3F6E" stroke-width="14"/>
+<path d="M5494,3941.3 L5464,3925.3 L5464,3957.3 Z" fill="#1D3F6E"/>
+<line x1="6138" y1="3941.3" x2="6244" y2="3941.3" stroke="#B5560A" stroke-width="14" stroke-dasharray="40 24"/>
+<path d="M6268,3941.3 L6238,3925.3 L6238,3957.3 Z" fill="#B5560A"/>
+<rect x="5368" y="3997.1" width="122" height="48" rx="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="6"/>
+<rect x="6142" y="3999.1" width="122" height="44" rx="10" fill="#E4E6EA" stroke="#8A909C" stroke-width="2"/>
+<path d="M5364,4071 H5436.5 V4115 Q5436.5,4136.2 5400.2,4146.8 Q5364,4136.2 5364,4115 Z" fill="#1F2328" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="6142" y="4084.9" width="122" height="48" rx="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="5" stroke-dasharray="4 12"/>
+<rect x="5364" y="4192.7" width="183.5" height="67.8" rx="33.9" fill="#1F2328" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="6142" y="4172.7" width="122" height="48" rx="24" fill="url(#rayas)" stroke="#1F2328" stroke-width="4" stroke-dasharray="12 8"/>
+<rect x="6142" y="4314.3" width="122" height="44" rx="10" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<rect x="5599.1" y="4388.1" width="32" height="56" rx="8" fill="#5A6170"/>
+<path d="M440,1970.1 L421.8,1928.1 L458.2,1928.1 Z" fill="#1D3F6E"/>
+<path d="M820,2290.1 L801.8,2248.1 L838.2,2248.1 Z" fill="#1D3F6E"/>
+<path d="M1960,2360.1 L1918,2378.3 L1918,2341.9 Z" fill="#1D3F6E"/>
+<path d="M4380,2848.6 L4338,2866.8 L4338,2830.4 Z" fill="#B5560A"/>
+<path d="M4380,2258.6 L4338,2276.8 L4338,2240.4 Z" fill="#B5560A"/>
+<path d="M5240,2482.6 L5198,2500.8 L5198,2464.4 Z" fill="#B5560A"/>
+<path d="M5240,3072.6 L5198,3090.8 L5198,3054.4 Z" fill="#B5560A"/>
+<path d="M5740,2746.9 L5698,2765.1 L5698,2728.7 Z" fill="#B5560A"/>
+<path d="M6360,2818 L6318,2836.2 L6318,2799.8 Z" fill="#B5560A"/>
+<path d="M1650,2290.1 L1639.6,2266.1 L1660.4,2266.1 Z" fill="#3B4150"/>
+<path d="M5100,2202.6 L5089.6,2178.6 L5110.4,2178.6 Z" fill="#3B4150"/>
+<path d="M6648,1887.4 L6653.2,1899.4 L6642.8,1899.4 Z" fill="#1F2328"/>
+<path d="M6696,839.2 L6701.2,851.2 L6690.8,851.2 Z" fill="#1F2328"/>
+<path d="M4710,1416.6 L4715.2,1428.6 L4704.8,1428.6 Z" fill="#5A6170"/>
+<polyline points="3814,2360.1 4382,2360.1" fill="none" stroke="#B5560A" stroke-width="8" stroke-linejoin="round" stroke-dasharray="24 14"/>
+<path d="M4404,2360.1 L4380,2370.5 L4380,2349.7 Z" fill="#B5560A"/>
+<text id="t1" x="80" y="286" font-family="DejaVu Sans" font-size="200" fill="#1F2328" font-weight="bold">Embeddings y búsqueda vectorial en .NET</text>
+<text id="t2" x="80" y="418" font-family="DejaVu Sans" font-size="58" fill="#1F2328">¿Qué sabe el modelo? La escalera de conocimiento · guía 6 (Capa de IA) · U-N12.4 · T-N12.4.3 a T-N12.4.5</text>
+<text id="t3" x="5403.3" y="188" font-family="DejaVu Sans" font-size="46" fill="#1F2328">viene de la LG-06, paso 5: RAG con citas (fragmentos)</text>
+<text id="t4" x="112" y="600" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-style="italic">«Anthropic does not offer its own embedding model.»</text>
+<text id="t5" x="126" y="679.4" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">https://platform.claude.com/docs/en/build-with-claude/embeddings</text>
+<text id="t6" x="112" y="755.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">consultada el 2026-12-14 · La página nombra a Voyage AI</text>
+<text id="t7" x="146" y="837" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold">SIN VERIFICAR</text>
+<text id="t8" x="545" y="837" font-family="DejaVu Sans" font-size="46" fill="#1F2328">(pide clave)</text>
+<text id="t9" x="2176" y="618" font-family="DejaVu Sans" font-size="92" fill="#FFFFFF" font-weight="bold">Modelo de embeddings</text>
+<text id="t10" x="2176" y="731.6" font-family="DejaVu Sans" font-size="72" fill="#FFFFFF">da los vectores</text>
+<text id="t11" x="2781.3" y="722.5" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R1</text>
+<text id="t12" x="2906.4" y="722.5" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">IA__Embeddings__Modelo</text>
+<text id="t13" x="2190" y="817.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">IEmbeddingGenerator&lt;string, Embedding&lt;float&gt;&gt;</text>
+<text id="t14" x="2176" y="899" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF">en los ejemplos:</text>
+<text id="t15" x="2591.7" y="899" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">qwen3-embedding:0.6b</text>
+<text id="t16" x="3176.2" y="899" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF">, servidor Ollama</text>
+<text id="t17" x="2176" y="966.8" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF">local</text>
+<text id="t18" x="2323.5" y="966.8" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">corre</text>
+<text id="t19" x="2980" y="1076.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328">el mismo modelo indexa y consulta</text>
+<text id="t20" x="3885.4" y="566" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Quién convierte el texto en números cuando el proveedor que redacta las</text>
+<text id="t21" x="4341.5" y="625.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">respuestas no ofrece ese servicio?</text>
+<text id="t22" x="4238.7" y="735.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">un modelo por función</text>
+<text id="t23" x="4333.9" y="815.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">pueden ser de dos proveedores</text>
+<text id="t24" x="3999.9" y="911" font-family="DejaVu Sans" font-size="58" fill="#5A6170">✕ No es: pedirle los vectores al modelo de chat</text>
+<text id="t25" x="5736" y="678" font-family="DejaVu Sans" font-size="92" fill="#FFFFFF" font-weight="bold">Modelo de chat</text>
+<text id="t26" x="5736" y="791.6" font-family="DejaVu Sans" font-size="72" fill="#FFFFFF">redacta</text>
+<text id="t27" x="6061.5" y="782.5" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R7</text>
+<text id="t28" x="1990" y="1294" font-family="DejaVu Sans" font-size="124" fill="#1F2328" font-weight="bold">Donde viven los vectores</text>
+<text id="t29" x="2004" y="1393.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">IA__Busqueda__Almacen</text>
+<text id="t30" x="2632.1" y="1393.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">=</text>
+<text id="t31" x="2700.8" y="1393.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">memoria</text>
+<text id="t32" x="2929.6" y="1393.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">o</text>
+<text id="t33" x="2987.6" y="1393.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">pgvector</text>
+<text id="t34" x="1990" y="1469" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Dónde quedan los vectores entre una pregunta y la siguiente, y qué pasa con ellos cuando la</text>
+<text id="t35" x="1990" y="1528.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">aplicación se reinicia?</text>
+<text id="t36" x="1990" y="1630.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328">La tabla es la forma de los datos, no una base: los vectores pueden</text>
+<text id="t37" x="1990" y="1706" font-family="DejaVu Sans" font-size="58" fill="#1F2328">vivir en memoria</text>
+<text id="t38" x="4406" y="1242" font-family="DejaVu Sans" font-size="58" fill="#5A6170" font-weight="bold">El dato exacto se</text>
+<text id="t39" x="4406" y="1317.4" font-family="DejaVu Sans" font-size="58" fill="#5A6170" font-weight="bold">consulta</text>
+<text id="t40" x="4406" y="1388.8" font-family="DejaVu Sans" font-size="46" fill="#5A6170">T-N12.4.1 ·</text>
+<text id="t41" x="4683.4" y="1388.8" font-family="DejaVu Sans Mono" font-size="46" fill="#5A6170">SELECT</text>
+<text id="t42" x="4402" y="1574.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">pregunta</text>
+<text id="t43" x="4416" y="1658.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">IBuscadorDeFragmentos</text>
+<text id="t44" x="4402" y="1734" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">el núcleo define su puerto y</text>
+<text id="t45" x="4402" y="1793.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">no conoce el almacén</text>
+<text id="t46" x="5200" y="1294" font-family="DejaVu Sans" font-size="124" fill="#8E4308" font-weight="bold">Preguntar</text>
+<text id="t47" x="5945.7" y="1270.9" font-family="DejaVu Sans" font-size="58" fill="#1F2328">· por pedido</text>
+<text id="t48" x="5200" y="1395.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Qué hacés cuando la pregunta trae un código que el</text>
+<text id="t49" x="5200" y="1455" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">parecido de significado no distingue, o un sinónimo que</text>
+<text id="t50" x="5200" y="1514.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">la coincidencia de palabras no encuentra?</text>
+<text id="t51" x="4380" y="1939.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">permiso antes</text>
+<text id="t52" x="4380" y="2023.2" font-family="DejaVu Sans Mono" font-size="46" fill="#5A6170">WHERE</text>
+<text id="t53" x="4537.7" y="2023.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">· lee</text>
+<text id="t54" x="4668.3" y="2023.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">nivel</text>
+<text id="t55" x="4380" y="2099" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿En qué momento se aplica</text>
+<text id="t56" x="4380" y="2158.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">el permiso de quien pregunta?</text>
+<text id="t57" x="5232" y="1636.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Cómo juntás dos listas cuyas puntuaciones no</text>
+<text id="t58" x="5232" y="1696.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">están en la misma escala?</text>
+<text id="t59" x="5232" y="1782.2" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">puntaje de un fragmento = suma,</text>
+<text id="t60" x="5232" y="1857.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">en cada lista, de 1/(60 + puesto),</text>
+<text id="t61" x="5232" y="1933" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">con el puesto desde 1</text>
+<text id="t62" x="5232" y="2010.4" font-family="DejaVu Sans" font-size="46" fill="#1F2328">60 = la constante de RRF</text>
+<text id="t63" x="5232" y="2096.2" font-family="DejaVu Sans" font-size="58" fill="#5A6170">✕ No es promediar puntajes.</text>
+<text id="t64" x="5248" y="2179.6" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">A = 1/61 · B = 1/63 + 1/62 · B queda delante</text>
+<text id="t65" x="5248" y="2239.4" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">de A ·</text>
+<text id="t66" x="5399.9" y="2239.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+<text id="t67" x="4404" y="2292.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">lista por coseno</text>
+<text id="t68" x="4677.1" y="2376.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">compara</text>
+<text id="t69" x="4914.9" y="2376.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">vector</text>
+<text id="t70" x="5115.1" y="2376.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">·</text>
+<text id="t71" x="4418" y="2444" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">SearchAsync</text>
+<text id="t72" x="4420" y="2525.8" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">«grietas a lo largo de la</text>
+<text id="t73" x="4420" y="2585.6" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">calzada»</text>
+<text id="t74" x="4645.6" y="2585.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+<text id="t75" x="4404" y="2882.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">lista por términos</text>
+<text id="t76" x="4404" y="2970.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">lee</text>
+<text id="t77" x="4504.5" y="2970.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">texto</text>
+<text id="t78" x="4694.2" y="2970.2" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R6</text>
+<text id="t79" x="4420" y="3056" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">«¿Qué dice el manual sobre la</text>
+<text id="t80" x="4420" y="3115.8" font-family="DejaVu Sans" font-size="46" fill="#1F2328" font-style="italic">fisura FL-3?»</text>
+<text id="t81" x="4738.5" y="3115.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+<text id="t82" x="4404" y="3193.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Qué contesta la búsqueda si el</text>
+<text id="t83" x="4404" y="3253.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">servicio que da los vectores no</text>
+<text id="t84" x="4404" y="3313.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">responde?</text>
+<text id="t85" x="4205.3" y="2626.2" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R4</text>
+<text id="t86" x="5260.2" y="2582.6" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">evidencia</text>
+<text id="t87" x="5425.3" y="2670.2" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R5</text>
+<text id="t88" x="5262" y="2750" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Qué devuelve</text>
+<text id="t89" x="5262" y="2809.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">la búsqueda</text>
+<text id="t90" x="5262" y="2869.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">cuando nada del</text>
+<text id="t91" x="5262" y="2929.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">corpus contesta?</text>
+<text id="t92" x="5760" y="2725.3" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">fusión por</text>
+<text id="t93" x="5760" y="2818.9" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">puesto</text>
+<text id="t94" x="6384" y="2666.9" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">los k</text>
+<text id="t95" x="6384" y="2760.5" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">primeros</text>
+<text id="t96" x="6384" y="2854.1" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">con su</text>
+<text id="t97" x="6384" y="2947.7" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">fuente</text>
+<text id="t98" x="6384" y="3027.3" font-family="DejaVu Sans Mono" font-size="46" fill="#5A6170">TOP k</text>
+<text id="t99" x="5740" y="3149.1" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">o</text>
+<text id="t100" x="5793.6" y="3149.1" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">HybridSearchAsync</text>
+<text id="t101" x="6292.5" y="3149.1" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">: el conector arma las dos</text>
+<text id="t102" x="5740" y="3212.9" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">listas y su fusión, sólo si el conector la trae</text>
+<text id="t103" x="6480" y="1644.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">contexto</text>
+<text id="t104" x="6494" y="1722" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">[Fuente: &lt;id&gt;]</text>
+<text id="t105" x="6480" y="1795.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">el ejemplo sólo</text>
+<text id="t106" x="6480" y="1855.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">recupera</text>
+<text id="t107" x="1981.8" y="2162.6" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">[VectorStoreKey]</text>
+<text id="t108" x="2532.5" y="2162.6" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">[VectorStoreData]</text>
+<text id="t109" x="3135.8" y="2128.7" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">[VectorStoreVector(Dimensiones, …)]</text>
+<text id="t110" x="3256.2" y="2196.5" font-family="DejaVu Sans" font-size="46" fill="#1F2328">recorte ·</text>
+<text id="t111" x="3486.3" y="2196.5" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">Dimensiones = 1024</text>
+<text id="t112" x="1976" y="2292.5" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">clave</text>
+<text id="t113" x="2476" y="2292.5" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">texto</text>
+<text id="t114" x="2846" y="2292.5" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">nivel</text>
+<text id="t115" x="3106" y="2292.5" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">vector</text>
+<text id="t116" x="3358.7" y="2288.3" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R2</text>
+<text id="t117" x="3485" y="2288.3" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R3</text>
+<text id="t118" x="3379.1" y="2376.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">aquí se encuentran</text>
+<text id="t119" x="1976" y="2616.1" font-family="DejaVu Sans" font-size="46" fill="#1F2328">Cada fragmento es una fila con su clave, su texto, su nivel y su vector</text>
+<text id="t120" x="1998" y="2034.7" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">VectorStoreCollection&lt;TKey, TRecord&gt;</text>
+<text id="t121" x="3054" y="2034.7" font-family="DejaVu Sans" font-size="46" fill="#1F2328">· si es un almacén</text>
+<text id="t122" x="1984" y="2751.9" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">memoria, a mano ✓</text>
+<text id="t123" x="1998" y="2827.3" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">BuscadorEnMemoria</text>
+<text id="t124" x="2512" y="2827.3" font-family="DejaVu Sans" font-size="46" fill="#1F2328">· la respuesta del caso</text>
+<text id="t125" x="1990" y="2929.1" font-family="DejaVu Sans" font-size="46" fill="#1F2328">en un almacén:</text>
+<text id="t126" x="2387" y="2929.1" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">Microsoft.Extensions.VectorData</text>
+<text id="t127" x="1990" y="2996.9" font-family="DejaVu Sans" font-size="46" fill="#1F2328">·</text>
+<text id="t128" x="2034.1" y="2996.9" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">VectorStore</text>
+<text id="t129" x="1998" y="3092.7" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">CommunityToolkit.VectorData.InMemory</text>
+<text id="t130" x="3054" y="3092.7" font-family="DejaVu Sans" font-size="46" fill="#1F2328">· sólo</text>
+<text id="t131" x="1984" y="3156.5" font-family="DejaVu Sans" font-size="46" fill="#1F2328">para prototipos</text>
+<text id="t132" x="2363.3" y="3156.5" font-family="DejaVu Sans" font-size="46" fill="#5A6170">✕ No es «memoria, a mano»</text>
+<text id="t133" x="1984" y="3256.3" font-family="DejaVu Sans" font-size="58" fill="#1F2328">la base que la aplicación ya tiene, con su</text>
+<text id="t134" x="1984" y="3331.7" font-family="DejaVu Sans" font-size="58" fill="#1F2328">conector</text>
+<text id="t135" x="1998" y="3407.1" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">CommunityToolkit.VectorData.PgVector</text>
+<text id="t136" x="1984" y="3510.9" font-family="DejaVu Sans" font-size="58" fill="#1F2328">un motor dedicado</text>
+<text id="t137" x="3388" y="2745.9" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Con qué criterios elegís entre</text>
+<text id="t138" x="3388" y="2805.7" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">guardar los vectores en la memoria</text>
+<text id="t139" x="3388" y="2865.5" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">del proceso y guardarlos en una</text>
+<text id="t140" x="3388" y="2925.3" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">base?</text>
+<text id="t141" x="3467.6" y="3031.1" font-family="DejaVu Sans" font-size="72" fill="#1F2328">Origen</text>
+<text id="t142" x="3464" y="3110.7" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">Sale de la aplicación y cambia</text>
+<text id="t143" x="3464" y="3170.5" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">con el despliegue: memoria</text>
+<text id="t144" x="3467.6" y="3268.3" font-family="DejaVu Sans" font-size="72" fill="#1F2328">Tamaño</text>
+<text id="t145" x="3467.6" y="3373.9" font-family="DejaVu Sans" font-size="72" fill="#1F2328">Instancias</text>
+<text id="t146" x="3467.6" y="3479.5" font-family="DejaVu Sans" font-size="72" fill="#1F2328">Híbrida</text>
+<text id="t147" x="3467.6" y="3585.1" font-family="DejaVu Sans" font-size="72" fill="#1F2328">Permisos</text>
+<text id="t148" x="120" y="1294" font-family="DejaVu Sans" font-size="124" fill="#1D3F6E" font-weight="bold">Indexar</text>
+<text id="t149" x="687" y="1270.9" font-family="DejaVu Sans" font-size="58" fill="#1F2328">· al arrancar o por lote</text>
+<text id="t150" x="120" y="1407.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿En qué se convierte un texto para que un programa pueda</text>
+<text id="t151" x="120" y="1467" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">compararlo por su significado con la pregunta, aunque use otras</text>
+<text id="t152" x="120" y="1526.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">palabras?</text>
+<text id="t153" x="747.1" y="2385.3" font-family="DejaVu Sans" font-size="72" fill="#1F2328">vector de cada fragmento</text>
+<text id="t154" x="397.4" y="2066.5" font-family="DejaVu Sans" font-size="72" fill="#1F2328">fragmentos con id, por</text>
+<text id="t155" x="550.4" y="2160.1" font-family="DejaVu Sans" font-size="72" fill="#1F2328">título con tope</text>
+<text id="t156" x="319.8" y="1855.3" font-family="DejaVu Sans" font-size="72" fill="#1F2328">fuente</text>
+<text id="t157" x="1774" y="2428.1" font-family="DejaVu Sans Mono" font-size="46" fill="#5A6170">INSERT</text>
+<text id="t158" x="116" y="3916" font-family="DejaVu Sans" font-size="92" fill="#1F2328" font-weight="bold">Lo que fija el código</text>
+<text id="t159" x="116" y="4001.6" font-family="DejaVu Sans" font-size="46" fill="#1F2328">se prueban sin modelo</text>
+<text id="t160" x="134" y="4087.4" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R1</text>
+<text id="t161" x="240.4" y="4091.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328">el mismo modelo indexa y consulta</text>
+<text id="t162" x="134" y="4175.2" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R2</text>
+<text id="t163" x="240.4" y="4179.4" font-family="DejaVu Sans" font-size="58" fill="#1F2328">cambiar de modelo obliga a reindexar</text>
+<text id="t164" x="134" y="4263" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R3</text>
+<text id="t165" x="240.4" y="4267.2" font-family="DejaVu Sans" font-size="58" fill="#1F2328">la dimensión se comprueba al arrancar</text>
+<text id="t166" x="134" y="4350.8" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R4</text>
+<text id="t167" x="240.4" y="4355" font-family="DejaVu Sans" font-size="58" fill="#1F2328">el permiso va antes de puntuar</text>
+<text id="t168" x="134" y="4438.6" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R5</text>
+<text id="t169" x="240.4" y="4442.8" font-family="DejaVu Sans" font-size="58" fill="#1F2328">sin evidencia, vacío</text>
+<text id="t170" x="134" y="4526.4" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R6</text>
+<text id="t171" x="240.4" y="4530.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328">sin modelo de embeddings, sólo términos</text>
+<text id="t172" x="134" y="4614.2" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R7</text>
+<text id="t173" x="240.4" y="4618.4" font-family="DejaVu Sans" font-size="58" fill="#1F2328">la cita se valida en código, y «No sé» es un camino previsto</text>
+<text id="t174" x="2576" y="3916" font-family="DejaVu Sans" font-size="92" fill="#1F2328" font-weight="bold">Lo que se mide</text>
+<text id="t175" x="2576" y="4001.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿Cómo sabés si la búsqueda trae el fragmento correcto,</text>
+<text id="t176" x="2576" y="4061.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">antes de culpar al modelo?</text>
+<text id="t177" x="2576" y="4151.2" font-family="DejaVu Sans" font-size="58" fill="#1F2328">tasa de acierto en k</text>
+<text id="t178" x="2576" y="4238.6" font-family="DejaVu Sans" font-size="58" fill="#1F2328">rango recíproco medio (MRR)</text>
+<text id="t179" x="2576" y="4326" font-family="DejaVu Sans" font-size="58" fill="#1F2328">contra líneas base: el azar y la búsqueda</text>
+<text id="t180" x="2576" y="4401.4" font-family="DejaVu Sans" font-size="58" fill="#1F2328">por palabras compartidas</text>
+<text id="t181" x="4058" y="3877.8" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">corre</text>
+<text id="t182" x="4238.5" y="3882" font-family="DejaVu Sans" font-size="58" fill="#1F2328">las pruebas sin modelo · el</text>
+<text id="t183" x="4036" y="3957.4" font-family="DejaVu Sans" font-size="58" fill="#1F2328">servidor Ollama local</text>
+<text id="t184" x="4070" y="4052.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold">SIN VERIFICAR</text>
+<text id="t185" x="4036" y="4134.6" font-family="DejaVu Sans" font-size="46" fill="#1F2328">los proveedores con clave (Voyage AI)</text>
+<text id="t186" x="4036" y="4206.4" font-family="DejaVu Sans" font-size="46" fill="#1F2328">los vectores del modelo en el almacén</text>
+<text id="t187" x="4036" y="4278.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">la fusión del conector con el modelo</text>
+<text id="t188" x="4036" y="4350" font-family="DejaVu Sans" font-size="46" fill="#1F2328">los tiempos</text>
+<text id="t189" x="4036" y="4421.8" font-family="DejaVu Sans" font-size="46" fill="#1F2328">el umbral de coseno (sin calibrar)</text>
+<text id="t190" x="4036" y="4493.6" font-family="DejaVu Sans" font-size="46" fill="#1F2328">dónde deja de alcanzar la memoria</text>
+<text id="t191" x="5364" y="3878" font-family="DejaVu Sans" font-size="58" fill="#1F2328" font-weight="bold">Leyenda</text>
+<text id="t192" x="5507.5" y="3957.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">azul continuo = indexar</text>
+<text id="t193" x="6281.5" y="3957.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">ocre a rayas = preguntar</text>
+<text id="t194" x="5507.5" y="4037.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">caja redondeada = un paso</text>
+<text id="t195" x="6281.5" y="4037.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">placa gris = nombre de .NET</text>
+<text id="t196" x="5382" y="4125" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R</text>
+<text id="t197" x="5450" y="4125" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">escudo = lo fija el código</text>
+<text id="t198" x="6281.5" y="4125" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">borde punteado = se mide</text>
+<text id="t199" x="5386" y="4242.7" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">corre</text>
+<text id="t200" x="5561" y="4242.7" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">sello lleno = corre</text>
+<text id="t201" x="6281.5" y="4212.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">sello rayado = SIN</text>
+<text id="t202" x="6138" y="4272.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">VERIFICAR</text>
+<text id="t203" x="5364" y="4352.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#2D6A4F" font-style="italic">-- ¿…?</text>
+<text id="t204" x="5509.7" y="4352.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">verde = pregunta de la guía</text>
+<text id="t205" x="6281.5" y="4352.4" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">amarillo = ILUSTRATIVO</text>
+<text id="t206" x="5364" y="4432.2" font-family="DejaVu Sans" font-size="46" fill="#5A6170">✕</text>
+<text id="t207" x="5417.2" y="4432.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">= no es</text>
+<text id="t208" x="5648.6" y="4432.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">= el permiso, un paso</text>
+<text id="t209" x="6138" y="4432.2" font-family="DejaVu Sans Mono" font-size="46" fill="#5A6170">SQL</text>
+<text id="t210" x="6237.1" y="4432.2" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">gris Mono = eco de SQL</text>
+<text id="t211" x="5364" y="4514" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">RAG = recuperar fragmentos y responder con ellos (de la LG-06)</text>
+<text id="t212" x="5364" y="4585.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">RRF = Reciprocal Rank Fusion, fusión por rango recíproco</text>
+<text id="t213" x="5364" y="4657.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">MRR = rango recíproco medio · k = los k primeros</text>
+<text id="t214" x="4479.7" y="4846" font-family="DejaVu Sans" font-size="46" fill="#1F2328">LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · en revisión · datos ILUSTRATIVOS, sin cifras de calidad</text>
+</svg>

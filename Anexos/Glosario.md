@@ -24,6 +24,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Agente** (en la guía 4): un programa con un modelo adentro en el que el modelo decide qué sigue y cuándo terminó. *No es:* un workflow, aunque tenga un modelo adentro, porque ahí el camino lo escribió el programador; ni un asistente que sólo responde texto; ni el agente de código, el programa que ejecuta al modelo. → [T-N11.2.1](../Guias/04-Agentes/Agentes.md#t-n11-2-1)
 - **Agente de código**: el programa que ejecuta al modelo: lee el repositorio, escribe archivos y corre órdenes guiado por él (Claude Code, por ejemplo). En la guía 5 se lo llama, corto, «el agente». *No es:* el modelo, que no abre nada por su cuenta, ni la herramienta, ni el asistente conversacional. → [T-N11.1.1](../Guias/04-Agentes/Agentes.md#t-n11-1-1)
 - **Agregado**: un grupo de entidades que se modifica como una unidad, con una entidad raíz que es la única que se referencia desde afuera. → [T-N1.5.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-5-2)
+- **Almacén vectorial**: una base que conserva los vectores entre un arranque y el siguiente, a la que la aplicación llega por las clases de `Microsoft.Extensions.VectorData` y el conector de esa base. *No es:* la memoria del proceso, donde código propio los recalcula al arrancar. → [T-N12.4.4](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-4)
 - **Alternativa nativa**: hacer lo mismo que un paquete con la plataforma o con código propio, sin el paquete. → [T-N1.7.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-3)
 - **Ámbito** (*scope*): lo que en una aplicación web hace cada pedido: el período en que vive un servicio Scoped. → [T-N1.10.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-5)
 - **Análisis funcional**: mira lo que el usuario ve y pide: los criterios de la historia, los datos y sus reglas, y qué responde el sistema ante un error. *No es:* el análisis técnico. → [T-N7.4.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-4-1)
@@ -72,6 +73,8 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **`buildx`**: el complemento de construcción de Docker. → [T-N6.3.4](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-3-4)
 - **Bundle**: un único archivo de JavaScript que trae adentro el código propio y Leaflet; no conoce Blazor ni .NET. → [T-N4.10.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-10-1)
 - **bUnit**: una biblioteca de pruebas que pinta componentes Razor en memoria, sin navegador ni circuito. → [T-N5.5.2](../Guias/02-Pruebas/Pruebas.md#t-n5-5-2)
+- **Búsqueda híbrida**: dos búsquedas sobre los mismos fragmentos, una por términos y otra por coseno, que dan dos listas ordenadas y se fusionan por el puesto. *No es:* pegar una lista debajo de la otra, que relega la segunda entera. → [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5)
+- **Búsqueda por términos**: la que ordena los fragmentos por las palabras que comparten con la pregunta. *No es:* un filtro: ordena, no descarta ni cuenta. → [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5)
 
 ## C
 
@@ -117,6 +120,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Componente bajo prueba**: el componente que la prueba de bUnit dibuja. → [T-N5.5.2](../Guias/02-Pruebas/Pruebas.md#t-n5-5-2)
 - **Componente Razor**: un archivo `.razor` que mezcla HTML y C#; la página es un componente con ruta propia. → [T-N4.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-1)
 - **Compuerta** (en una entrega): una prueba que frena la entrega si una condición no se cumple. *No es:* las compuertas G1 a G5 del material (glosario del caso). → [T-N9.4.6](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-6)
+- **Conector** (de un almacén vectorial): la biblioteca que implementa, para una base, las clases abstractas `VectorStore` y `VectorStoreCollection<TKey, TRecord>` de `Microsoft.Extensions.VectorData`; con otro conector cambia la base sin cambiar la lógica de la aplicación. → [T-N12.4.4](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-4)
 - **Consistencia eventual**: durante un rato, dos partes del sistema pueden ver datos distintos, y se ponen de acuerdo después. → [U-N1.8](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-8)
 - **Constitución** (en Spec Kit): el archivo `.specify/memory/constitution.md` con las reglas que valen siempre en el proyecto; lo escribe `/speckit.constitution` una vez por proyecto y lo leen los pasos siguientes. → [T-N8.2.1](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-2-1)
 - **Contenedor** (Docker): un proceso que corre aislado y arranca desde un paquete ya armado, la imagen. *No es:* una máquina virtual, que arranca su propio sistema operativo; ni el contenedor de servicios, ni el contenedor nativo. → [T-N6.2.1](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-2-1)
@@ -216,10 +220,12 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Firma** (de un documento OpenAPI): una línea por cada cosa que quien llama necesita saber (operación, seguridad, parámetro, cuerpo, código, campo y tipo), para comparar dos documentos restando una lista de la otra. → [T-N3.2.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-2-3)
 - **Fixture**: un archivo de datos que varias pruebas leen igual. → [T-N4.10.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-10-4)
 - **Foco**: el elemento de la página que recibe lo que se teclea; `Tab` lo mueve al siguiente. → [T-N4.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-7-4)
+- **Fragmento**: cada pedazo de texto que se indexa con su identificador. → [T-N12.4.3](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-3)
 - **Función de ventana**: una función de SQL que calcula sobre un grupo de filas sin juntarlas; `OVER (PARTITION BY …)` dice el grupo. → [T-N9.5.3](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-3)
 - **Función lambda**: una función sin nombre escrita en el lugar, `() => …`. → [T-N3.1.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-4)
 - **Funcionalidad** (en la guía 3): algo que el sistema hace para alguien, dicho todavía sin la forma de una historia. → [T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2)
 - **Funcionalidad** (en la guía 5; *feature*, en Spec Kit): lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo. *No es:* la porción del compromiso (glosario del caso). → [T-N8.0.1](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-0-1)
+- **Fusión por rango recíproco** (*Reciprocal Rank Fusion*, RRF): juntar varias listas por el puesto: cada fragmento suma, por cada lista en la que aparece, 1 dividido por la constante de RRF (60) más su puesto en esa lista, contado desde 1. *No es:* sumar las puntuaciones, que no tienen la misma escala. → [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5)
 
 ## G
 
@@ -320,6 +326,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Mitigación**: lo que se hace antes para que un riesgo sea menos probable o cueste menos si ocurre. → [T-N7.7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-7-3)
 - **Mock**: un doble que, como el spy, sirve para verificar la llamada que la regla promete. → [T-N5.2.2](../Guias/02-Pruebas/Pruebas.md#t-n5-2-2)
 - **Modal**: una ventana que se pone por encima de la página y no deja usar lo de abajo hasta que se cierra; el **velo** es la capa semitransparente que tapa la página detrás. → [T-N4.4.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-4-2)
+- **Modelo de embeddings**: el modelo que da los vectores, elegido aparte del modelo de chat, que redacta; pueden ser de dos proveedores. → [T-N12.4.4](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-4)
 - **Modelo de lectura**: lo que devuelve una consulta de Application, para que el controlador no reciba la entidad. → [T-N3.1.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-5)
 - **Modelo de lenguaje** (o **modelo**): el programa entrenado que recibe un texto y produce una continuación de ese texto. → [T-N11.1.1](../Guias/04-Agentes/Agentes.md#t-n11-1-1)
 - **Modo de render**: lo que decide, para cada componente de Blazor, dónde se dibuja y si es interactivo. → [T-N4.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-1)
@@ -393,6 +400,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 ## R
 
+- **RAG** (*Retrieval-Augmented Generation*, generación aumentada con recuperación): recuperar, en cada pregunta, sólo los fragmentos que importan y responder con ellos. → [T-N12.4.3](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-3)
 - **Ráster**: una imagen georreferenciada: cada píxel tiene coordenadas. → [T-N9.5.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-1)
 - **`record`**: un tipo cuyos objetos son iguales cuando guardan los mismos datos. → [T-N1.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-1-3)
 - **Recurso** (en una API HTTP): lo que identifica una dirección: `/api/tramos` es la colección de tramos y `/api/tramos/{id}`, un tramo. → [T-N3.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-1)
@@ -436,6 +444,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Setter privado**: `{ get; private set; }`: la propiedad se lee desde cualquier lado y se cambia sólo desde adentro de la clase. → [T-N1.4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-4-1)
 - **Severidad** (de un defecto): cuánto impide; en los ejemplos, crítico, mayor o menor. → [T-N5.7.2](../Guias/02-Pruebas/Pruebas.md#t-n5-7-2)
 - **SignalR**: la biblioteca de ASP.NET Core con que el servidor y el navegador mantienen una conexión abierta en las dos direcciones. → [T-N4.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-1)
+- **Similitud coseno**: la función con que se comparan dos vectores; con ella, más alto es más parecido, y una función de distancia invierte el sentido. → [T-N12.4.4](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-4)
 - **Sin pantalla**: QGIS corriendo sin ventana. → [T-N9.3.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-3-1)
 - **Sincrónico**: quien hace un pedido espera la respuesta antes de seguir. → [U-N1.8](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-8)
 - **Sistema bajo prueba** (SUT): lo que la prueba ejercita, delimitado: un método, una clase con sus colaboradores, un proceso entero. → [T-N5.1.2](../Guias/02-Pruebas/Pruebas.md#t-n5-1-2)

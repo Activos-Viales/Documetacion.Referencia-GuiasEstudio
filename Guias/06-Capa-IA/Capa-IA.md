@@ -16,14 +16,14 @@ traces: [U-N12.1, U-N12.2, U-N12.9, U-N12.3, U-N12.4, U-N12.5, U-N12.6, U-N12.7,
          T-N12.2.1, T-N12.2.2, T-N12.2.3, T-N12.2.4,
          T-N12.9.1, T-N12.9.2, T-N12.9.3, T-N12.9.4, T-N12.9.5,
          T-N12.3.1, T-N12.3.2, T-N12.3.3, T-N12.3.4, T-N12.3.5, T-N12.3.6,
-         T-N12.4.1, T-N12.4.2, T-N12.4.3,
+         T-N12.4.1, T-N12.4.2, T-N12.4.3, T-N12.4.4, T-N12.4.5,
          T-N12.5.2, T-N12.5.3,
          T-N12.6.1, T-N12.6.2, T-N12.6.3, T-N12.6.4,
          T-N12.7.1, T-N12.7.2, T-N12.7.3, T-N12.7.4,
          T-N12.8.1, T-N12.8.2,
          EJ-N12.1, EJ-N12.2, EJ-N12.3, EJ-N12.4, EJ-N12.5, EJ-N12.6, EJ-N12.7, EJ-N12.8, EJ-N12.9,
          EJ-N12.10, EJ-N12.11, EJ-N12.12, EJ-N12.13, EJ-N12.14, EJ-N12.15, EJ-N12.16, EJ-N12.17, EJ-N12.18,
-         EJ-N12.19, EJ-N12.20, EJ-N12.21, EJ-N12.22, EJ-N12.23, EJ-N12.24, EJ-N12.25, EJ-N12.26, EJ-N12.I]
+         EJ-N12.19, EJ-N12.20, EJ-N12.21, EJ-N12.22, EJ-N12.23, EJ-N12.24, EJ-N12.25, EJ-N12.26, EJ-N12.27, EJ-N12.I]
 related: [Guias/01-Arquitectura-NET-Clean/, Guias/02-Pruebas/, Guias/03-Desarrollo-Tradicional/, Guias/04-Agentes/, Guias/05-Desarrollo-Con-SDD/, Guias/Complemento-Entorno-Contenedores-Git-CI/, Ejemplos/06-Capa-IA/, Ejemplos/01-Clean/, Integracion/ID-1-Compromiso-Desde-Cero/, "Lab-Documentos en 19fa5b9 (EJ-N12.1 a EJ-N12.18)", "Lab-E2E.WebBlazor en 1f02f40 (EJ-N12.19)"]
 guia: 6
 nucleos: [N12]
@@ -62,6 +62,8 @@ escenarios: [E1, E2, E4]
   - [T-N12.4.1 El dato exacto se consulta](#t-n12-4-1)
   - [T-N12.4.2 Contexto fijo y prefijo](#t-n12-4-2)
   - [T-N12.4.3 RAG con citas](#t-n12-4-3)
+  - [T-N12.4.4 Dos modelos y un almacén](#t-n12-4-4)
+  - [T-N12.4.5 Búsqueda híbrida con RRF](#t-n12-4-5)
 - [U-N12.5 ¿Qué puede hacer el modelo? Herramientas, aprobación y agencia](#u-n12-5)
   - [T-N12.5.2 Caso de uso como herramienta](#t-n12-5-2)
   - [T-N12.5.3 Aprobación humana](#t-n12-5-3)
@@ -113,6 +115,14 @@ La lámina es una pizarra de la guía entera, para tenerla a mano mientras se le
 - **Derecha:** un ejemplo del caso vial, entre comillas y con su marca ILUSTRATIVO; un par «malo frente a bueno»; y las remisiones a otras guías, como «→ guía 1, U-N1.2 · U-N1.3 · U-N1.5», que dicen dónde se explica algo que el paso sólo nombra.
 
 **La vuelta y el ecosistema.** Al pie de los pasos, «Medición en uso (etapa 7 del CDF)», con una flecha por el borde derecho que sube hasta el paso 2: lo que la medición muestra, como preguntas sin respuesta o pedidos fuera de alcance, vuelve al mapa de anillos, y la frontera se corre ([T-N12.2.1](#t-n12-2-1)). Debajo, la zona «Tu ecosistema de IA local», que abre con «¿Está listo mi servidor?» y resume [T-N12.3.5](#t-n12-3-5) y [T-N12.3.6](#t-n12-3-6): qué modelo entra en la máquina, qué servicios se montan, quién llega al servidor y por qué puerta, cómo se sabe que está listo y qué tan rápido responde, medido en la máquina de cada uno. El cierre dice lo que queda fuera de la guía (entrenar modelos, marcos que no son .NET, datos reales) y explica las siglas.
+
+**Lámina complementaria, LG-06E.**
+
+![LG-06E](LG-06E-pantalla.png)
+
+Es el póster «Embeddings y búsqueda vectorial en .NET», el panorama de [T-N12.4.3](#t-n12-4-3) a [T-N12.4.5](#t-n12-4-5): dos modelos, el de embeddings que da los vectores y el de chat que redacta; dos caminos, Indexar y Preguntar, que salen del mismo modelo de embeddings y se encuentran en la tabla donde viven los vectores, con el permiso en medio; las cuatro maneras de guardar los vectores con sus cinco criterios; la fusión por puesto; las reglas que fija el código, lo que se mide y lo que queda SIN VERIFICAR. Viene del paso 5 de la LG-06, «RAG con citas (fragmentos)».
+
+Archivos: [LG-06E-pantalla.png](LG-06E-pantalla.png) (pantalla), [LG-06E.png](LG-06E.png) (impresión), [LG-06E.svg](LG-06E.svg) y su definición, [LG-06E.def.json](LG-06E.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
 
 <a id="g6-como-leer-2"></a>
 ### 0.2 El orden de lectura y los ids
@@ -193,7 +203,9 @@ Algunas palabras de los títulos se explican en su primer uso y no antes: CDF, e
 
 Los adaptadores de Gemini y de Claude se escriben y se compilan, y sus pruebas llevan su propia categoría, pero no corren en la guía: para correrlos hace falta la clave propia de cada pasante, y su `SALIDA.md` dice SIN VERIFICAR. Ningún ejemplo usa una suscripción de consumo como motor de la aplicación.
 
-**Dónde están.** Los ejemplos propios de la guía van en `Ejemplos/06-Capa-IA/`, cada uno en su carpeta, con un `README.md` que dice qué demuestra y cómo se corre, y un `SALIDA.md` con las órdenes y su salida, la imagen o el SDK y la fecha. Los existentes son de la guía de la capa de IA y de la guía de diseño conversacional del repositorio público Lab-Documentos, en la revisión `19fa5b9`, y de Lab-E2E.WebBlazor en `1f02f40`. Las dos guías de Lab-Documentos se citan por sigla en toda la guía: `AIL` es *Integración de una capa de IA en aplicaciones .NET — guía de estudio y de criterios*, versión 1.2.0 (`Dot-Net-Integration-AI-Layer-Guide.md`), y CDF, por *Conversational Design Framework*, es *Diseño conversacional de un asistente de producto — un método por competencia*, versión 1.6.0 (`Conversational-Design-Framework-Guide.md`); las dos están en `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/`. Usan otro caso, Movilidad Urbana, y la guía los cita con su ruta y su revisión, sin copiarlos.
+Los vectores de la búsqueda ([T-N12.4.4](#t-n12-4-4)) también los da el servidor Ollama local, con un modelo de embeddings aparte del que redacta; sin él, EJ-N12.27 busca sólo por términos. Anthropic no ofrece un modelo de embeddings propio, y su documentación nombra a Voyage AI: la guía también lo nombra, sin adaptador.
+
+**Dónde están.** Los ejemplos propios de la guía van en `Ejemplos/06-Capa-IA/`, cada uno en su carpeta, con un `README.md` que dice qué demuestra y cómo se corre, y un `SALIDA.md` con las órdenes y su salida, la imagen o el SDK y la fecha. Los existentes son de la guía de la capa de IA y de la guía de diseño conversacional del repositorio público Lab-Documentos, en la revisión `19fa5b9`, y de Lab-E2E.WebBlazor en `1f02f40`. Las dos guías de Lab-Documentos se citan por sigla en toda la guía: `AIL` es *Integración de una capa de IA en aplicaciones .NET — guía de estudio y de criterios*, versión 1.2.0 (`Dot-Net-Integration-AI-Layer-Guide.md`), y CDF, por *Conversational Design Framework*, es *Diseño conversacional de un asistente de producto — un método por competencia*, versión 1.6.0 (`Conversational-Design-Framework-Guide.md`); las dos están en `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/`. Usan otro caso, Movilidad Urbana, y la guía los cita con su ruta y su revisión, sin copiarlos. Los temas [T-N12.4.4](#t-n12-4-4) y [T-N12.4.5](#t-n12-4-5) citan `AIL` en la revisión `9572a63`, versión 1.3.0, y sus números de línea son los de esa revisión.
 
 **Las marcas de cada ejemplo,** en la línea de cabecera de cada sección:
 
@@ -7178,7 +7190,7 @@ Marca PPS: sin fuente en el Plan
 
 **Para quién.** El practicante que ya conectó la aplicación con un modelo ([U-N12.3](#u-n12-3)) y tiene que decidir qué le pasa al asistente conversacional para que conteste las preguntas del inspector: el usuario de consulta (nivel 1) o de carga (nivel 2) de la guía 6. El escenario es E1, el alta de un tramo con superficie y su consulta de sólo lectura (esta guía usa la consulta, ahora hecha por el asistente); E1 y los contextos C1 y C2 y CTX-EXISTENTE (la capa de IA que se agrega a una aplicación que ya existe) están en el marco de referencia ([§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios) y [§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)).
 
-**Qué deja.** Para una pregunta del inspector, el lector elige el escalón más bajo que alcanza (consulta por caso de uso, contexto fijo, prefijo estable o recuperación con citas), lo deja escrito en una ficha del escalón y nombra el escalón vecino que descartó y por qué. Corre sin modelo las pruebas de los tres ejemplos y explica qué garantiza cada una. Se comprueba con la evaluación de la unidad: identificar el escalón de una pregunta nueva y su vecino, ante un compañero.
+**Qué deja.** Para una pregunta del inspector, el lector elige el escalón más bajo que alcanza (consulta por caso de uso, contexto fijo, prefijo estable o recuperación con citas), lo deja escrito en una ficha del escalón y nombra el escalón vecino que descartó y por qué; si el escalón es el de recuperación, dice además qué modelo da los vectores, dónde se guardan y cómo se busca. Corre sin modelo las pruebas de los cuatro ejemplos y explica qué garantiza cada una. Se comprueba con la evaluación de la unidad: identificar el escalón de una pregunta nueva y su vecino, ante un compañero, y, en el de recuperación, la ficha con el modelo, el almacén y la búsqueda.
 
 **Qué hay que saber antes.**
 - [U-N12.3](#u-n12-3) (esta guía): `IChatClient`, la interfaz con que la aplicación le habla al modelo ([T-N12.3.1](#t-n12-3-1)), y el servidor Ollama local ([T-N12.3.5](#t-n12-3-5)).
@@ -7186,7 +7198,7 @@ Marca PPS: sin fuente en el Plan
 - [U-N11.1](../04-Agentes/Agentes.md#u-n11-1) (guía 4): qué es el contexto de un modelo y qué es una herramienta; el ejemplo común del asistente de inspección, [T-N11.6.1](../04-Agentes/Agentes.md#t-n11-6-1).
 - Docker y una terminal, para correr los ejemplos: los de [U-N6.2](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) (complemento de Entorno).
 
-**Temas.** [T-N12.4.1 El dato exacto se consulta](#t-n12-4-1) · [T-N12.4.2 Contexto fijo y prefijo](#t-n12-4-2) · [T-N12.4.3 RAG con citas](#t-n12-4-3)
+**Temas.** [T-N12.4.1 El dato exacto se consulta](#t-n12-4-1) · [T-N12.4.2 Contexto fijo y prefijo](#t-n12-4-2) · [T-N12.4.3 RAG con citas](#t-n12-4-3) · [T-N12.4.4 Dos modelos y un almacén](#t-n12-4-4) · [T-N12.4.5 Búsqueda híbrida con RRF](#t-n12-4-5)
 
 <a id="t-n12-4-1"></a>
 ### T-N12.4.1 El dato exacto se consulta
@@ -7526,7 +7538,7 @@ Resuelve que una fuente inventada nunca llegue a la persona. En EJ-N12.7 «es un
 
 Resuelve separar los dos errores. La *tasa de acierto en k* (hit rate@k) es la fracción de preguntas con algún fragmento correcto entre los k primeros; el *rango recíproco medio* (MRR) promedia 1 dividido por la posición del primer fragmento correcto (`AIL` §8.5, L1725). Las líneas base son el azar y una búsqueda por palabras compartidas: «Una cifra sola no dice nada» si no se compara con ellas (L1727). El conjunto de preguntas con su respuesta esperada se llama *conjunto de oro*, e incluye preguntas *no respondibles*, que el corpus no contesta y ante las que se espera «No sé»; su diseño es de [T-N12.6.3](#t-n12-6-3). **Qué no es:** medir si la respuesta es correcta: «Ninguna de las dos mide si la respuesta es correcta» (L1725).
 
-El artefacto de esta sección es la ficha de la recuperación (parte 7), y la respuesta aceptada o rechazada por el código. La pregunta siguiente es la de [U-N12.5](#u-n12-5): ¿el modelo sólo redacta, o también actúa?
+El artefacto de esta sección es la ficha de la recuperación (parte 7), y la respuesta aceptada o rechazada por el código. La pregunta siguiente es la de [T-N12.4.4](#t-n12-4-4): ¿quién da los vectores cuando el proveedor que redacta no los ofrece, y dónde se guardan cuando el índice no puede rearmarse en cada arranque?
 
 #### 3. Aplicación por escenario
 
@@ -7664,11 +7676,11 @@ La ficha de la recuperación no tiene un archivo propio en la guía: se comenta 
 | --- | --- |
 | Fuente | ¿De dónde sale cada fragmento? ¿Qué identificador estable lo cita? ¿Conserva los permisos de su origen? |
 | Fragmentación | ¿Cuál es la unidad de sentido? ¿El texto que se convierte en vector sale de una plantilla con versión? |
-| Modelo de embeddings | ¿Indexa y consulta el mismo modelo? ¿Se comprueba la dimensión al arrancar? |
+| Modelo de embeddings | ¿Indexa y consulta el mismo modelo? ¿Se comprueba la dimensión al arrancar? ¿De qué proveedor es, y adónde viajan los fragmentos y las preguntas? ([T-N12.4.4](#t-n12-4-4)) |
 | Registro | ¿El texto y la fuente van aparte del vector, para poder leerlos de vuelta? |
-| Almacén | ¿Cuál, y qué pasa al reiniciar la aplicación? |
+| Almacén | ¿Cuál, y qué pasa al reiniciar la aplicación? ¿Memoria a mano o almacén con conector, y por cuál de los cinco criterios? ([T-N12.4.4](#t-n12-4-4)) |
 | Permiso | ¿Qué condición va en la consulta, antes de comparar? |
-| Consulta | ¿Qué k? ¿Qué función de similitud, y en qué sentido se lee un umbral? |
+| Consulta | ¿Qué k? ¿Qué función de similitud, y en qué sentido se lee un umbral? ¿Una lista o dos? Si son dos, ¿cuáles se fusionan, con qué constante de RRF y desde qué puesto se cuenta? ¿Qué cuenta como evidencia, y qué queda sin modelo de embeddings? ([T-N12.4.5](#t-n12-4-5)) |
 | Contexto | ¿Cada fragmento lleva su fuente? ¿La pregunta va al final? |
 | Validación | ¿Qué ve la persona si la respuesta cita algo no recuperado? ¿El «No sé» es un camino previsto? |
 | Medición | ¿Con qué conjunto de oro y contra qué líneas base? |
@@ -7680,8 +7692,476 @@ La ficha de la recuperación no tiene un archivo propio en la guía: se comenta 
 - [ ] El «No sé» está previsto en el código y en el conjunto de oro.
 - [ ] La recuperación se midió sola, contra dos líneas base.
 - [ ] Un cambio de modelo de embeddings obliga a volver a indexar, y está escrito.
+- [ ] Sin modelo de embeddings la búsqueda sigue por términos, y hay una prueba.
 
 **Fuentes.** `AIL` §1.2 (P-5), §8.1, §8.4 a §8.6, §8.11, §8.12 y Anexo A.7. EJ-N12.6, `Examples/06-Embeddings-Y-Busqueda-Semantica/` (`README.md`, `Pruebas/MetricasTests.cs`), y EJ-N12.7, `Examples/07-RAG-Con-Citas/` (`README.md`, `Application/RespuestaConCitas.cs`, `Pruebas/RagConCitasTests.cs`), en Lab-Documentos, revisión `19fa5b9`; la demo, `Demos/MovilidadUrbana.Asistente/README.md`. Corrida de las pruebas sin modelo y de `--fake --verificar` con `mcr.microsoft.com/dotnet/sdk:10.0.403`, 2026-12-09, en `Ejemplos/06-Capa-IA/EJ-N12.5-a-7-SALIDA.md` de este repositorio.
+
+<a id="t-n12-4-4"></a>
+### T-N12.4.4 Dos modelos y un almacén
+
+Marca PPS: sin fuente en el Plan · Escenarios: E1 · Ejemplos: EJ-N12.27 (AC), EJ-N12.7 (E; ver [T-N12.4.3](#t-n12-4-3))
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A separar los dos papeles de una recuperación, el del modelo que redacta y el del modelo que da los vectores, aunque sean de proveedores distintos; y a decidir dónde viven los vectores entre una pregunta y la siguiente: en la memoria del proceso, con código propio, o en un almacén detrás de `Microsoft.Extensions.VectorData` y su conector.
+
+**Qué se necesita.** La ficha de la recuperación de [T-N12.4.3](#t-n12-4-3), parte 7, y Docker, para correr las pruebas de EJ-N12.27 y, si se quiere ver el almacén real, su base en un contenedor.
+
+[T-N12.4.3](#t-n12-4-3) convirtió cada fragmento en un vector con `IEmbeddingGenerator<string, Embedding<float>>` y los buscó en un índice que se rearma al arrancar. Quedaron dos preguntas sin contestar: quién da esos vectores cuando el proveedor que redacta no los ofrece, y dónde se guardan cuando el índice no puede rearmarse en cada arranque. Esta sección contesta las dos, con un ejemplo que corre sin modelo y cambia de almacén sin tocar el núcleo. El artefacto que deja son dos filas de la ficha de la recuperación, «Modelo de embeddings» y «Almacén», respondidas con su motivo, y la tabla de cinco criterios de la parte 7. En esta sección, `AIL` es la versión 1.3.0 de la guía de la capa de IA de Lab-Documentos, en la revisión `9572a63`, y sus números de línea son los de esa revisión; los temas anteriores de la guía citan la revisión `19fa5b9`.
+
+#### 2. Definición
+
+**¿Quién convierte el texto en números cuando el proveedor que redacta las respuestas no ofrece ese servicio?**
+
+**Respuesta: un modelo de embeddings elegido aparte: un modelo por función, el de chat para redactar y el de embeddings para dar los vectores, que pueden ser de dos proveedores.**
+
+Resuelve que la recuperación no dependa de lo que ofrezca el proveedor del chat. `AIL` lo pone como criterio de su guía: «un modelo por función» (chat, embeddings), «que pueden ser de dos proveedores» (`AIL` §8.1, L1678). El caso que lo vuelve obligatorio es el de Anthropic, que en su documentación dice: «Anthropic does not offer its own embedding model. One embeddings provider with a wide variety of models and capabilities is Voyage AI by MongoDB.» Y a continuación: «you should assess a variety of embeddings vendors to find the best fit for your specific use case» (Anthropic, «Embeddings», [platform.claude.com/docs/en/build-with-claude/embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings), consultada el 2026-12-12 y el 2026-12-14). La página nombra a Voyage AI y pide evaluar varios; esta guía también lo nombra, y nada más. No tiene adaptador: la página de clientes de Voyage AI presenta como oficiales uno de Python y uno de TypeScript, y no nombra .NET ([mongodb.com/docs/voyageai/api-and-clients](https://www.mongodb.com/docs/voyageai/api-and-clients/), consultada el 2026-12-12); correrlo pide una clave, y su ejecución queda SIN VERIFICAR. En los ejemplos, los vectores los da el servidor Ollama local con `qwen3-embedding:0.6b` ([T-N12.3.5](#t-n12-3-5)). **Qué no es:** pedirle los vectores al modelo de chat. «El modelo de chat no sirve para esto: que dé embeddings útiles para recuperar no está verificado», y aun con el mismo servidor los dos papeles «se configuran, se miden y se cambian por separado» (`AIL` §8.1, L1674). Tampoco es un detalle interno: con embeddings en la nube, «fragmentos y preguntas van al de embeddings aunque el chat vaya a otro», o sea, son dos destinos de los datos (L1678), y qué datos pueden ir a cada uno es de [T-N12.7.2](#t-n12-7-2).
+
+En EJ-N12.27 cada papel tiene su variable, bajo el prefijo `IA__` de [T-N12.1.3](#t-n12-1-3): `IA__Embeddings__Endpoint` e `IA__Embeddings__Modelo`, aparte de las del chat. Sin modelo configurado, la búsqueda sigue sólo por términos ([T-N12.4.5](#t-n12-4-5)). No hay variable de clave de embeddings: el único proveedor que el ejemplo corre no la pide (criterio de esta guía).
+
+**¿Dónde quedan los vectores entre una pregunta y la siguiente, y qué pasa con ellos cuando la aplicación se reinicia?**
+
+**Respuesta: en la memoria del proceso, con código propio que los recalcula al arrancar, o en un almacén que los conserva: una base a la que la aplicación llega por las clases de `Microsoft.Extensions.VectorData` y el conector de esa base.**
+
+Resuelve no recalcular lo caro en cada arranque cuando el corpus no lo permite, y poder cambiar de base sin reescribir la aplicación. `Microsoft.Extensions.VectorData` «define las clases abstractas `VectorStore` y `VectorStoreCollection<TKey, TRecord>`; cada conector las implementa», y por eso la base se cambia «without changing your application logic» (`AIL` §8.3, L1694); Microsoft lo dice así: «All providers implement the same VectorStore and VectorStoreCollection<TKey,TRecord> abstract classes» ([learn.microsoft.com/en-us/dotnet/ai/vector-stores/overview](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/overview), consultada el 2026-12-12). El *registro* es la clase que describe cada fila, con tres atributos: `[VectorStoreKey]`, `[VectorStoreData]` (con `IsIndexed` para filtrar) y `[VectorStoreVector(dimensiones)]`, con su `DistanceFunction` (L1694). Hay dos maneras de cargar el vector. Con un generador configurado en el almacén, el conector calcula el embedding al escribir y al buscar, pero «no se pueden leer de vuelta ni el embedding ni el texto de origen» (L1696); es la de EJ-N12.7, que por eso guarda el texto en una propiedad aparte. La que enseña esta sección es la otra: la aplicación precalcula el vector, guarda `ReadOnlyMemory<float>` y deja el texto en su propia propiedad (L1696). El puntaje se lee según la función declarada: «Con `CosineSimilarity`, más alto es más parecido; una función de distancia invierte el sentido» (L1711). **Qué no es:** el conector `InMemory`, que Microsoft recomienda sólo para prototipos. Los vectores en memoria, a mano, son «código propio con reglas de producción, para un corpus chico que sale de la aplicación y cambia con cada despliegue» (`AIL` §8.8, L1755), con su costo: tras un reinicio se recalculan, la memoria crece con fragmentos × dimensión, el recorrido es lineal, cada instancia guarda los suyos, y «dónde deja de alcanzar no está medido» (L1765). Tampoco reemplaza a EF Core: si la base ya tiene vectores y EF Core los traduce, la biblioteca «isn't necessarily needed» (L1694).
+
+Dos reglas valen en los dos lugares. El vector tiene la dimensión del modelo, y se comprueba al arrancar (L1711). Y el índice es del modelo que lo armó: cambiar de modelo «obliga a reindexar» (`AIL` §14.6, L3045). EJ-N12.27 resuelve la segunda con una colección por modelo y dimensión (`fragmentos_guion_1024`, `fragmentos_qwen3_embedding_0_6b_1024`, que arma `RegistroDeFragmento.NombreDeColeccion`): los vectores de dos modelos nunca comparten colección, y cambiar de modelo es llenar otra.
+
+**¿Con qué criterios elegís entre guardar los vectores en la memoria del proceso y guardarlos en una base?**
+
+**Respuesta: con los cinco del registro de decisión del almacén vectorial (ADR-05): origen, tamaño, instancias, búsqueda híbrida y permisos, cada uno con lo que haría cambiar la decisión.**
+
+Resuelve elegir por el corpus y no por la herramienta. Los cinco son criterio de `AIL` (§14.6, L3039-L3043):
+- **Origen.** «Si el corpus sale de la aplicación y cambia con el despliegue, memoria; si lo cargan las personas o crece en ejecución, almacén.»
+- **Tamaño.** «Memoria mientras el recorrido lineal y el recálculo después de un reinicio entren en el tiempo de respuesta; si no, un almacén con índice.»
+- **Instancias.** «Cada instancia calcula y guarda sus vectores; si ese costo repetido importa, almacén o caché compartida.»
+- **Híbrida.** «En memoria se escribe con RRF; en un almacén, sólo si el conector la trae.» Qué es la búsqueda híbrida y cómo se fusiona es de [T-N12.4.5](#t-n12-4-5).
+- **Permisos.** «Van antes de comparar en los dos casos: en memoria, como código; en un almacén, en el `Filter`.»
+
+La decisión de memoria, la alternativa (e) de `AIL` §14.6, deja de valer «si el corpus deja de salir de la aplicación, si el recorrido o el recálculo se notan en el tiempo de respuesta, o si el cálculo repetido en cada instancia se vuelve un costo» (L3047). **Qué no es:** elegir el almacén por la tecnología que se quiere probar, el antipatrón de [T-N12.4.1](#t-n12-4-1). EJ-N12.27 lo aplica a sí mismo y lo declara en la primera línea de su README: su corpus, 24 fragmentos que salen de la aplicación y cambian con el despliegue, va a memoria por el criterio de origen, y `BuscadorEnMemoria` es la respuesta del caso. El almacén está para mostrar el cambio de adaptador y qué cambia cuando un criterio se da vuelta, no porque el caso lo pida; `AIL` hace lo mismo con RAG y lo declara (`AIL` §8.11, L1795).
+
+La regla de [T-N12.1.2](#t-n12-1-2) sigue valiendo: el núcleo define su puerto, `IBuscadorDeFragmentos`, y no conoce el almacén; `IEmbeddingGenerator`, `VectorStoreCollection<TKey, TRecord>` y el conector quedan en Infrastructure, armados en la raíz de composición. El artefacto de los tres bloques son las filas «Modelo de embeddings» y «Almacén» de la ficha de [T-N12.4.3](#t-n12-4-3), parte 7, y la tabla de criterios de la parte 7 de esta sección. La pregunta siguiente es la de [T-N12.4.5](#t-n12-4-5): con los vectores guardados, ¿cómo se busca un fragmento que el parecido de significado no distingue?
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1, C2, CTX-EXISTENTE) |
+| --- | --- | --- |
+| E1 | Si el asistente contesta desde un manual de inspección (hipotético), el lector decide qué modelo da los vectores de sus fragmentos y dónde quedan, y lo escribe en la ficha | CTX-EXISTENTE: la decisión parte del origen del corpus. Si sale de la aplicación, memoria; si lo cargan las personas, la base que la aplicación ya tiene, con su conector. C2: el panel no cambia la decisión; con embeddings en la nube, la tabla de datos de [T-N12.7.2](#t-n12-7-2) suma un destino |
+| E2 a E7 · No aplica | Por los mismos motivos que en [T-N12.4.1](#t-n12-4-1), parte 3 | — |
+
+En C1, con SDD, el modelo de embeddings y el almacén van al `plan.md` con el criterio que los decide, y la elección del almacén se registra como ADR-05 ([T-N12.7.4](#t-n12-7-4)); con el desarrollo tradicional, a la nota técnica de la historia.
+
+#### 4. Ejemplos concretos
+
+**EJ-N12.27 (AC).** Demuestra una búsqueda de fragmentos que sólo recupera, sin modelo de chat: el mismo contrato de búsqueda contra dos adaptadores, `BuscadorEnMemoria` y `BuscadorEnAlmacen`, elegidos por variable, con un generador de vectores guionado o con el modelo de embeddings del servidor Ollama local. La búsqueda por dos listas y su fusión se enseñan en [T-N12.4.5](#t-n12-4-5); aquí se mira el registro, la dimensión, la colección y el cambio de almacén. Responder con citas sigue siendo EJ-N12.7. Precondiciones: Docker y la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para el almacén real, además, la imagen de PostgreSQL con pgvector de `almacen/compose.yaml`, `pgvector/pgvector:0.8.7-pg18-bookworm`; para la corrida con modelo, el servidor de [T-N12.3.5](#t-n12-3-5) con `qwen3-embedding:0.6b`. Resultado esperado sin modelo: las 55 pruebas pasan y `--guion --verificar` sale con 0. Dónde: repositorio de guías, revisión `eee92fb`: `Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-14, SDK 10.0.403).
+
+```text
+EJ-N12.27-Almacen-Y-Busqueda-Hibrida.slnx · README.md · SALIDA.md
+corpus/manual-de-inspeccion.md   ILUSTRATIVO: 23 fichas, 24 fragmentos por título con tope, con códigos y nivel
+oro/oro.v1.json                  las 30 preguntas, fijadas antes de correr (T-N12.4.5)
+almacen/compose.yaml             PostgreSQL con pgvector, pgvector/pgvector:0.8.7-pg18-bookworm
+src/EJ-N12.27.Busqueda/          Application: IBuscadorDeFragmentos, FusionRrf, ListaPorTerminos, Evidencia, Medicion
+                                 Infrastructure: RegistroDeFragmento, GeneradorGuionado, BuscadorEnMemoria,
+                                 BuscadorEnAlmacen, CorpusDelManual, OpcionesDeBusqueda, RaizDeBusqueda
+src/EJ-N12.27.Buscar/Program.cs  el programa
+tests/EJ-N12.27.Busqueda.Tests/  las pruebas
+```
+
+El corpus se parte por título, con un tope de largo por fragmento, como el caso real de `AIL` (§8.8, L1759); cada fragmento lleva su nivel de lectura, que el filtro usa antes de comparar. Es la fila «Fragmentación» de la ficha de [T-N12.4.3](#t-n12-4-3), y no se repite aquí.
+
+**El registro.** Cada fragmento es una fila con su clave, su texto, su nivel y su vector, con la forma del registro de `AIL` (§8.3, L1700-L1708). La dimensión va en una constante, y la función de similitud, en el atributo (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Infrastructure/RegistroDeFragmento.cs`, L14-L35):
+
+```csharp
+public sealed class RegistroDeFragmento
+{
+    public const int Dimensiones = 1024;
+
+    [VectorStoreKey]
+    public string Id { get; set; } = "";
+
+    [VectorStoreData]
+    public string Titulo { get; set; } = "";
+
+    [VectorStoreData(IsFullTextIndexed = true)]
+    public string Texto { get; set; } = "";
+
+    [VectorStoreData(IsIndexed = true)]
+    public int Nivel { get; set; }
+
+    [VectorStoreVector(Dimensiones, DistanceFunction = DistanceFunction.CosineSimilarity)]
+    public ReadOnlyMemory<float> Vector { get; set; }
+    // …
+}
+```
+
+Los atributos y `IsFullTextIndexed` son los de Microsoft ([learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search), consultada el 2026-12-12).
+
+Qué mirar: el texto va aparte del vector, para poder leerlo de vuelta y citarlo; `Texto` guarda el título y el cuerpo, porque la híbrida de un conector mira un solo campo y el código de la ficha («FL-3») está en el título (L55-L61); `Nivel` está indexado porque el permiso va en el `Filter`, antes de comparar (`AIL` §14.6, L3043); `IsFullTextIndexed` lo pide la búsqueda híbrida del conector, que es de [T-N12.4.5](#t-n12-4-5). `Dimensiones` es la del modelo: `qwen3-embedding:0.6b` llega a 1024 (`AIL` §8.1, L1672). Al arrancar, el programa le pide un vector de prueba al generador y compara su largo con la constante; si difiere, no arranca, con el mensaje «El generador da vectores de {largo}; la colección espera 1024 (RegistroDeFragmento.Dimensiones). No arranca.» (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Infrastructure/RaizDeBusqueda.cs`, L65-L66, donde el 1024 sale de la constante).
+
+**El generador guionado.** `GeneradorGuionado` es un `IEmbeddingGenerator<string, Embedding<float>>` estable, de 1024 dimensiones, como el `--fake` de `AIL`, que prueba «el cableado y las métricas, no la calidad» (`AIL` §8.10, L1781): el vector sale del texto por una regla fija, más una tabla corta de sinónimos del guion. Sus métricas van rotuladas «NO calidad».
+
+**El cambio de almacén.** `RaizDeBusqueda`, en Infrastructure, lee `IA__Busqueda__Almacen` (`memoria` o `pgvector`) e `IA__Busqueda__Cadena`, y arma el adaptador; el núcleo sólo ve `IBuscadorDeFragmentos`. Los paquetes, con versión fija en el `Directory.Packages.props` del repositorio: `Microsoft.Extensions.VectorData.Abstractions` 10.8.2 (la menor de la serie 10 que piden los dos conectores; la 10.11.0 está publicada desde el 2026-10-14, según nuget.org), `CommunityToolkit.VectorData.InMemory` 1.0.1 y `CommunityToolkit.VectorData.PgVector` 1.0.2, las dos estables en nuget.org (consultado el 2026-12-12). El conector de PostgreSQL implementa `VectorStoreCollection<TKey, TRecord>` y también la búsqueda híbrida; el de `InMemory` no la trae (CommunityToolkit/AI, [github.com/CommunityToolkit/AI](https://github.com/CommunityToolkit/AI), commit `7e5a53ff76`, consultado el 2026-12-12). El conector anduvo con la imagen fijada, `pgvector/pgvector:0.8.7-pg18-bookworm` (PostgreSQL 18.7, extensión `vector` 0.8.7), sin reemplazo (`SALIDA.md`: la imagen, su digest y su versión, en «Qué se corrió»; la corrida, en el paso 3b).
+
+**Las pruebas sin modelo y sin almacén.** Desde la carpeta del ejemplo; se monta el repositorio entero porque las versiones están en el `Directory.Packages.props` de la raíz:
+
+```bash
+docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp \
+  -v "$PWD/../../..":/repo -w /repo/Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 dotnet test --filter "Category!=LLM&Category!=Almacen"
+```
+
+Es la orden de `SALIDA.md` (L31-L33). La corrida registrada no la corrió tal cual: montó el repositorio en sólo lectura y copió la carpeta del ejemplo, `global.json` y `Directory.Packages.props` a `/tmp/repo`, dentro del contenedor, y por eso las rutas de su salida empiezan así (`SALIDA.md`, «Qué se corrió»).
+
+El final de la salida, en la corrida de esta guía (2026-12-14, SDK 10.0.403; la completa, en `SALIDA.md`, paso 1):
+
+```text
+Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 407 ms - Inspeccion.Busqueda.Tests.dll (net10.0)
+```
+
+Entre esas pruebas, las de esta sección: el mismo contrato pasa con `BuscadorEnMemoria` y con `BuscadorEnAlmacen` sobre `InMemory` (`ContratoEnMemoriaTests` y `ContratoEnAlmacenTests`, sobre `ContratoDelBuscador`); la dimensión distinta se rechaza al arrancar y hay una colección por modelo y dimensión (`RaizDeBusquedaTests`); el núcleo no nombra vectores ni almacén (`ArquitecturaTests`). Las de la fusión, la evidencia y el filtro son de [T-N12.4.5](#t-n12-4-5).
+
+**El almacén real.** Con `almacen/compose.yaml` levantado, las pruebas de la categoría `Almacen` (`AlmacenPgVectorTests`) comprueban el filtro por nivel en `SearchAsync` y el rechazo de la dimensión distinta contra la base real: son garantías, no calidad. La clave del almacén la elegís vos y va por variable, nunca en el repositorio; el SDK llega a la base por la red del compose (`SALIDA.md`, paso 3b):
+
+```bash
+export ALMACEN_CLAVE=...                       # la elegís vos
+docker compose -f almacen/compose.yaml up -d --wait
+… --network <red del compose> -e IA__Busqueda__Cadena="Host=almacen;Port=5432;Username=inspeccion;Password=$ALMACEN_CLAVE;Database=inspeccion" \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 dotnet test --filter "Category=Almacen"
+```
+
+```text
+  Passed FL3_QueSoloCoincidePorTermino_EntraConLaHibridaDelConector [471 ms]
+  Passed LaDimensionDistinta_SeRechaza [31 ms]
+  Passed SearchAsync_FiltraPorNivel_AntesDePuntuar [70 ms]
+Total tests: 3
+     Passed: 3
+```
+
+La imagen fue `pgvector/pgvector:0.8.7-pg18-bookworm`, con digest `sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782`. El programa, con `--guion --almacen pgvector`, dejó una tabla, `fragmentos_guion_1024`, con un índice por `Nivel` y otro de texto completo sobre `Texto`; la tercera corrida encontró la colección escrita (24 filas, no 48) y dio la misma salida que la primera: lo caro persiste. Con el mismo guion, memoria y almacén dieron la misma fusión en las 30 preguntas (`SALIDA.md`, paso 3c). Al terminar, `docker compose -f almacen/compose.yaml down -v`. Para levantar la base desde las pruebas existe Testcontainers, que Microsoft sugiere para probar contra la base de producción (`AIL` §8.3, L1713); el ejemplo no lo usa.
+
+**La corrida con el modelo de embeddings (opcional).** Con el servidor de [T-N12.3.5](#t-n12-3-5), el modelo se baja con su perfil de descarga (`MODELO=qwen3-embedding:0.6b docker compose --profile descarga up descarga`, en `servidor-local/` de EJ-N12.25) y el programa corre con `IA__Embeddings__Endpoint` e `IA__Embeddings__Modelo`. Es el modelo que ya piden EJ-N12.6 y EJ-N12.7; su digest en la estación de `AIL` fue `ac6da0dfba84` (`AIL`, L4858), y el de la corrida de esta guía también: `ac6da0dfba84`, 639 MB. Como el ejemplo no usa chat, el servidor no tiene que alternar dos modelos cargados. Si el modelo no baja, el reemplazo es `bge-m3:567m`, de 1024 dimensiones según su tarjeta ([huggingface.co/BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3), consultada el 2026-12-12); en la corrida no hizo falta. El rótulo de la corrida, de una sola corrida: `qwen3-embedding:0.6b`, digest `ac6da0dfba84`, servidor Ollama 0.40.11, 2026-12-14 (`SALIDA.md`, paso 4). Lo que mostró para esta sección: la colección `fragmentos_qwen3_embedding_0_6b_1024`, con la dimensión 1024 comprobada al arrancar, y 32 pedidos a `/api/embed`, todos con 200: uno de prueba al arrancar, uno con los 24 fragmentos (19,0 s) y uno por pregunta. Esa corrida fue en memoria: los vectores del modelo en el almacén (`--almacen pgvector`) no se corrieron, y quedan SIN VERIFICAR. `SALIDA.md`, paso 5, lista lo que no se corrió: Voyage AI y todo proveedor con clave.
+
+**EJ-N12.7 (E), para comparar.** Usa `InMemory` con el generador configurado en el almacén y por eso guarda el texto en una propiedad aparte (`AIL` §8.3, L1696; §8.10, L1786). EJ-N12.27 precalcula y guarda el vector: el texto se lee de vuelta siempre, y el modelo que lo calculó queda en el nombre de la colección.
+
+#### 5. Preguntas guía
+
+- Tu equipo cambia el modelo de chat de Ollama a Claude. ¿Qué le pasa al índice de los fragmentos? ¿Y si lo que cambia es el modelo de embeddings?
+  Pista: parte 2, el primer bloque («un modelo por función») y las dos reglas del segundo; la colección por modelo de EJ-N12.27 en la parte 4.
+- Un compañero propone pedirle los vectores al mismo modelo que redacta, «así hay un servidor menos». ¿Qué responde `AIL`, y qué cambia en la tabla de datos si el de embeddings está en la nube?
+  Pista: parte 2, el «qué no es» del primer bloque, y [T-N12.7.2](#t-n12-7-2).
+- El corpus son 200 fragmentos que salen del código de la aplicación. En otro proyecto, son 50.000 textos que cargan los inspectores desde el panel, en tres instancias. ¿Dónde guardás los vectores en cada caso, y por qué criterio?
+  Pista: parte 2, el tercer bloque, y la tabla de la parte 7.
+- Tu almacén devuelve un puntaje de 0,12 para el mejor fragmento. ¿Es mucho o poco? ¿Qué mirás antes de contestar?
+  Pista: parte 2, el segundo bloque (la función declarada y el sentido del puntaje), y el atributo del registro en la parte 4.
+- `RegistroDeFragmento` declara 1024 y el modelo nuevo da 768. ¿Qué hace EJ-N12.27, y en qué momento?
+  Pista: parte 4, «Qué mirar» del registro, y las pruebas sin modelo.
+- ¿Cuándo no aplica? Cuando la respuesta es un dato exacto, cuando el corpus entra en el pedido sin necesidad de citar, o cuando la recuperación no usa vectores: sin modelo de embeddings, la búsqueda sigue sólo por términos y no hay vectores que guardar.
+  Pista: [T-N12.4.1](#t-n12-4-1), [T-N12.4.2](#t-n12-4-2) y, para la búsqueda por términos, [T-N12.4.5](#t-n12-4-5).
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «Usamos el modelo de chat para todo» | Un modelo por función, cada uno con su variable (`IA__Embeddings__Modelo`, aparte de la del chat) |
+| «Con Claude hay que usar Voyage AI» | «La documentación de Anthropic nombra a Voyage AI y pide evaluar varios proveedores», con la cita y su fecha |
+| Instalar `Microsoft.SemanticKernel.Connectors.*` «porque lo dice un tutorial» | `CommunityToolkit.VectorData.*`, que los reemplaza (`AIL` §8.13, L1831) |
+| «Pusimos una base vectorial porque escala» | La decisión por los cinco criterios, con su «deja de valer si» |
+| `InMemory` en producción, «porque es en memoria» | Vectores en memoria a mano, con reglas de producción, o un almacén con su conector (`AIL` §8.8, L1755) |
+| Vectores de dos modelos en la misma colección | Una colección por modelo y dimensión; cambiar de modelo es reindexar |
+
+**Antipatrones.** Dejar que el núcleo referencie `VectorStoreCollection<TKey, TRecord>` o el conector; guardar sólo el vector, sin el texto, y no poder citar; leer un umbral sin mirar la función de similitud declarada; filtrar los permisos sobre los k primeros que ya se recuperaron.
+
+**Puntos clave.**
+- Un modelo redacta y otro da los vectores; pueden ser de dos proveedores, y entonces son dos destinos de los datos.
+- Anthropic no ofrece un modelo de embeddings propio: nombra a Voyage AI y pide evaluar varios.
+- Memoria a mano o almacén se elige por origen, tamaño, instancias, híbrida y permisos.
+- `Microsoft.Extensions.VectorData` deja cambiar de base sin tocar la lógica; el núcleo ve sólo su puerto.
+- El índice es del modelo que lo armó: la dimensión se comprueba al arrancar y cambiar de modelo obliga a reindexar.
+
+#### 7. Anexo
+
+La ficha de la recuperación sigue en [T-N12.4.3](#t-n12-4-3), parte 7: esta sección responde sus filas «Modelo de embeddings» (¿de qué proveedor es, y adónde viajan los fragmentos y las preguntas?) y «Almacén» (¿memoria a mano o almacén con conector, y por cuál de los cinco criterios?). Su artefacto propio es la tabla de los criterios de ADR-05, llena para el corpus. Así queda para EJ-N12.27:
+
+| Criterio | Pregunta que lo completa | En EJ-N12.27 | Deja de valer si |
+| --- | --- | --- | --- |
+| Origen | ¿El corpus sale de la aplicación, o lo cargan las personas? | Sale de la aplicación y cambia con el despliegue: memoria | Los inspectores empiezan a cargar textos desde el panel |
+| Tamaño | ¿El recorrido lineal y el recálculo tras un reinicio entran en el tiempo de respuesta? | 24 fragmentos: entran; el tiempo no se midió (SIN VERIFICAR) | El recorrido o el recálculo se notan en la respuesta |
+| Instancias | ¿Cuántas instancias calculan los mismos vectores, y ese costo importa? | Una | Hay varias y el cálculo repetido se vuelve un costo |
+| Híbrida | ¿Hace falta? ¿En memoria se escribe, o el conector la trae? | Sí: en memoria se escribe ([T-N12.4.5](#t-n12-4-5)) | Se pasa a un almacén cuyo conector no la trae |
+| Permisos | ¿Qué condición va antes de comparar, y dónde? | El nivel de lectura, en código, antes de puntuar | Se pasa a un almacén: el nivel va en el `Filter` |
+| Decisión | ¿Memoria o almacén? ¿Qué alternativa de ADR-05 se descartó y por qué? | Memoria a mano, alternativa (e) de `AIL` §14.6 (L3037); el almacén queda como demostración declarada | — |
+
+**Lista de verificación.**
+- [ ] La ficha dice qué modelo da los vectores, de qué proveedor es y adónde viajan los fragmentos y las preguntas.
+- [ ] El modelo de embeddings tiene su variable, aparte de la del chat.
+- [ ] La dimensión del registro se comprueba al arrancar, y la colección lleva el modelo en su nombre.
+- [ ] El texto y la fuente se guardan aparte del vector.
+- [ ] La elección entre memoria y almacén nombra el criterio que la decide y su «deja de valer si».
+- [ ] El núcleo no referencia `Microsoft.Extensions.VectorData`, y una prueba lo fija.
+
+**Fuentes.** Lab-Documentos, repositorio público [`hdcm-dev/Lab-Documentos`](https://github.com/hdcm-dev/Lab-Documentos), revisión `9572a63` (versión 1.3.0), consultado el 2026-12-14: `AIL` = `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md`, §8.1 (L1672-L1678), §8.3 (L1694-L1713), §8.8 (L1755-L1765, ancla `c8-8`), §8.10 (L1781-L1786), §8.11 (L1795), §8.13 (L1831), §14.6 (ADR-05, L3037-L3047) y la tabla de estaciones (L4858). Anthropic, «Embeddings», [platform.claude.com/docs/en/build-with-claude/embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings), consultada el 2026-12-12 y el 2026-12-14. Voyage AI, «API and clients», [mongodb.com/docs/voyageai/api-and-clients](https://www.mongodb.com/docs/voyageai/api-and-clients/), consultada el 2026-12-12. Microsoft Learn, [«Vector stores overview»](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/overview) (2026-12-03) y [«Vector search»](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search) (2026-04-08), consultadas el 2026-12-12. nuget.org: `Microsoft.Extensions.VectorData.Abstractions`, `CommunityToolkit.VectorData.InMemory` 1.0.1 y `CommunityToolkit.VectorData.PgVector` 1.0.2, consultados el 2026-12-12. CommunityToolkit/AI, [github.com/CommunityToolkit/AI](https://github.com/CommunityToolkit/AI), commit `7e5a53ff76`, consultado el 2026-12-12. BAAI, [huggingface.co/BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3), consultada el 2026-12-12. EJ-N12.27, repositorio de guías, revisión `eee92fb`: `Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida/` (`README.md`, `SALIDA.md`, `Infrastructure/RegistroDeFragmento.cs` y `Infrastructure/RaizDeBusqueda.cs`), corrido el 2026-12-14 con `mcr.microsoft.com/dotnet/sdk:10.0.403`. SIN VERIFICAR: Voyage AI (pide clave), los vectores del modelo en el almacén y el tiempo del recorrido y del recálculo. EJ-N12.7, `Examples/07-RAG-Con-Citas/` de Lab-Documentos, revisión `19fa5b9` ([T-N12.4.3](#t-n12-4-3)).
+
+<a id="t-n12-4-5"></a>
+### T-N12.4.5 Búsqueda híbrida con RRF
+
+Marca PPS: sin fuente en el Plan · Escenarios: E1 · Ejemplos: EJ-N12.27 (AC)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A buscar los fragmentos por los términos que comparten con la pregunta y por el parecido de sus vectores, a juntar las dos listas por el puesto y a decir de esa fusión sólo lo que el código garantiza o lo que se pudo medir: vacío cuando nada contesta, términos si el servicio de los vectores se cae y el permiso antes de puntuar.
+
+**Qué se necesita.** [T-N12.4.4](#t-n12-4-4), con el modelo de embeddings elegido y los vectores en memoria o en un almacén; la ficha de la recuperación y la medición de [T-N12.4.3](#t-n12-4-3); y Docker, para correr las pruebas de EJ-N12.27.
+
+El parecido de significado de [T-N12.4.3](#t-n12-4-3) encuentra un fragmento aunque use otras palabras, pero puede no distinguir dos fragmentos que sólo difieren en un código como «FL-3»; la coincidencia de palabras encuentra el código, pero no «fisura longitudinal» si el inspector escribió «grietas a lo largo de la calzada» (criterio de esta guía: cuánto pasa con un modelo dado se mide). Esta sección arma las dos búsquedas sobre los mismos fragmentos y las fusiona con RRF (*Reciprocal Rank Fusion*, fusión por rango recíproco). Como en [T-N12.4.4](#t-n12-4-4), `AIL` es la versión 1.3.0 de la guía de la capa de IA de Lab-Documentos, en la revisión `9572a63`, y sus números de línea son los de esa revisión. En el texto, «k» quiere decir siempre «los k primeros» de una lista; el número de la fórmula de la fusión se llama «la constante de RRF».
+
+#### 2. Definición
+
+**¿Qué hacés cuando la pregunta trae un código que el parecido de significado no distingue, o un sinónimo que la coincidencia de palabras no encuentra?**
+
+**Respuesta: dos búsquedas sobre los mismos fragmentos, una por términos y otra por coseno, que dan dos listas ordenadas; eso es la búsqueda híbrida.**
+
+Resuelve que cada búsqueda cubra lo que a la otra se le escapa. `AIL` la arma así para un corpus chico en memoria: «Léxico y coseno, fusionados por RRF», y cada lista da un puesto (`AIL` §8.8, L1761). En un almacén, la búsqueda «por palabras y por similitud» existe sólo si el conector la trae (`AIL` §8.3, L1713); si no, «en memoria se escribe» (L1761). La lista por términos ordena los fragmentos por las palabras que comparten con la pregunta, como la línea base léxica de [T-N12.4.3](#t-n12-4-3), que «cuenta palabras compartidas» (`AIL` §8.5, L1729). Cómo se normalizan los términos (mayúsculas, tildes, el guion de «FL-3») es criterio de esta guía, y en EJ-N12.27 lo fija `ListaPorTerminos`: minúsculas, sin tildes, sin palabras vacías y con un plural simple quitado, y un código como «FL-3» queda entero («fl-3»); cada término que la pregunta comparte suma 1 + ln(N/df), con N los fragmentos que quien pregunta puede leer, así que un código raro pesa más que una palabra que está en todas las fichas (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Application/ListaPorTerminos.cs`, L7-L17). No es BM25. **Qué no es:** pegar una lista debajo de la otra, que relega la segunda entera. Tampoco es un filtro: la lista por términos ordena, no descarta ni cuenta (criterio de esta guía). Si la pregunta pide contar o listar por un código que es un dato («¿Qué bacheos tiene RN99990020?»), va por el caso de uso ([T-N12.4.1](#t-n12-4-1)).
+
+**¿Cómo juntás dos listas cuyas puntuaciones no están en la misma escala?**
+
+**Respuesta: por el puesto. Cada fragmento suma, por cada lista en la que aparece, 1 dividido por la constante de RRF más su puesto en esa lista, con el puesto contado desde 1; la constante es 60.**
+
+Resuelve juntar números que no se pueden comparar: un coseno y una cuenta de términos no tienen la misma escala, y el puesto sí. `AIL` suma esa inversa en cada lista, con la constante en 60, y dice: «como usa puestos, las escalas no necesitan ser comparables» (criterio de esa guía; `AIL` §8.8, L1761, que cita la página de Azure AI Search sobre RRF). La fórmula sale de Cormack, Clarke y Büttcher, «Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods», SIGIR 2009 (DOI 10.1145/1571941.1572114; PDF del autor, [plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), consultado el 2026-12-12): «where k = 60 was fixed during a pilot investigation and not altered during subsequent validation» (allí, k es la constante de RRF), y los puestos van sobre «a permutation on 1..|D|», o sea, desde 1.
+
+Un cálculo a mano, ILUSTRATIVO, con la constante en 60. El fragmento A sale primero en la lista por términos y no está en la del coseno: suma 1/61 ≈ 0,0164. El fragmento B sale tercero por términos y segundo por coseno: suma 1/63 + 1/62 ≈ 0,0320. B queda delante de A: aparecer arriba en las dos listas pesa más que ganar una sola. Un fragmento que está en una sola lista igual suma, y por eso el código exacto que sólo encuentra la lista por términos puede entrar en los k primeros de la fusión.
+
+**Qué no es:** promediar puntajes, que mezcla escalas distintas. Tampoco es suponer que todo motor usa 60 y cuenta desde 1: la constante se declara y se lee en la documentación de cada motor. Qdrant dice «k is a constant (set to 2 by default)» y «Qdrant uses zero-based rank positions; the top result has r_d = 0» (allí también k es la constante de RRF; [qdrant.tech/documentation/concepts/hybrid-queries](https://qdrant.tech/documentation/concepts/hybrid-queries/), consultada el 2026-12-14). Con 60 y desde 1, el primer puesto pesa 62/61, apenas un 1,6 % más que el segundo; con 2 y desde 0, pesa 3/2, un 50 % más (cálculo, no medición). El conector de PostgreSQL con pgvector (`CommunityToolkit.VectorData.PgVector` 1.0.2) declara en su código que «combines vector similarity search with full-text keyword search using RRF», con `const int RrfConstant = 60;` (`PostgresSqlBuilder.cs`, [github.com/CommunityToolkit/AI](https://github.com/CommunityToolkit/AI), commit `7e5a53ff76`, consultado el 2026-12-12). Y cuenta el puesto desde 1: en las pruebas de la categoría `Almacen` de EJ-N12.27, la híbrida del conector dio 0.032266 = 1/63 + 1/61; desde 0 habría dado 0.032796 (`SALIDA.md`, paso 3b; una corrida).
+
+**¿Qué devuelve la búsqueda cuando nada del corpus contesta?**
+
+**Respuesta: vacío. La fusión siempre tiene un primer puesto, así que antes de fusionar se exige evidencia, y un fragmento sin evidencia no entra.**
+
+Resuelve que la búsqueda no le pase al resto de la aplicación un fragmento que sólo «salió primero». `AIL` lo define así: «Es evidencia lo que pasa un umbral de coseno o lo que comparte términos y está en una de las primeras páginas del léxico» (`AIL` §8.8, L1761); EJ-N12.27 no tiene la lista de páginas, así que ahí es evidencia lo que pasa el umbral o comparte términos. Sin evidencia en ninguna lista, la búsqueda devuelve vacío, y el «No sé» de [T-N12.4.3](#t-n12-4-3) es el camino previsto. El umbral se lee según la función de similitud declarada: «Con `CosineSimilarity`, más alto es más parecido; una función de distancia invierte el sentido» (`AIL` §8.3, L1711). Su valor va en `IA__Busqueda__UmbralCoseno` y en EJ-N12.27 es 0.30, sin calibrar. En la corrida con `qwen3-embedding:0.6b` (una sola corrida, `SALIDA.md`, paso 4), el coseno del mejor fragmento fue de 0,35 a 0,65 en las respondibles y de 0,33 a 0,48 en las no respondibles: los rangos se solapan, y con esos números ningún umbral de coseno separa las dos clases; calibrarlo pide más preguntas y otro oro. **Qué no es:** un umbral sobre el puntaje fusionado. Ese puntaje sale sólo de puestos: 1/61 dice que el fragmento fue primero en una lista, no que contesta la pregunta, y la lista que tiene un primer puesto lo tiene aunque nada se parezca.
+
+**¿Qué contesta la búsqueda si el servicio que da los vectores no responde?**
+
+**Respuesta: sigue por términos. Sin modelo de embeddings, o si falla, queda la lista por términos sola.**
+
+`AIL` lo pone entre sus cinco decisiones: «Sin modelo de embeddings, sólo léxico. Si no hay modelo o falla, la búsqueda sigue por términos» (`AIL` §8.8, L1763), y lo repite como criterio de calidad (§8.13, L1830). Resuelve que un servicio caído no tire abajo la búsqueda, y pesa más cuando los vectores los da otro proveedor que el del chat ([T-N12.4.4](#t-n12-4-4)): «Anthropic does not offer its own embedding model. One embeddings provider with a wide variety of models and capabilities is Voyage AI by MongoDB» (Anthropic, «Embeddings», [platform.claude.com/docs/en/build-with-claude/embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings), consultada el 2026-12-14). La página nombra a Voyage AI y agrega «you should assess a variety of embeddings vendors»; esta guía lo nombra y no lo corre: pide clave, y queda SIN VERIFICAR. En EJ-N12.27 la configuración lo hace visible: sin `IA__Embeddings__Modelo`, la búsqueda va sólo por términos. **Qué no es:** fallar la pregunta entera, ni esconder la caída: `SALIDA.md` muestra la falla provocada en el paso 3a. Con el modelo configurado y una dirección donde no escucha nadie, el programa no falla y su cabecera dice por qué:
+
+```text
+embeddings: ninguno · colección: (ninguna: sólo términos) · SÓLO TÉRMINOS: el generador no respondió al arrancar: sólo términos
+```
+
+Sale con `verificar: ok` y código 0. Como la raíz apaga al arrancar el generador que no respondió, el renglón de cada pregunta dice «sin modelo de embeddings configurado».
+
+**¿En qué momento se aplica el permiso de quien pregunta?**
+
+**Respuesta: antes de puntuar, en las dos listas. Lo que quien pregunta no puede leer no se puntúa.**
+
+`AIL` lo dice en su segunda decisión: «Se puntúa sólo lo que quien pregunta puede leer [...]; nunca se filtra el top-k» (`AIL` §8.8, L1760). En un almacén, el permiso va en el `Filter`, que «restringe los registros **antes** de comparar» (`AIL` §8.4, L1718); y para elegir entre memoria y almacén, los permisos «van antes de comparar en los dos casos: en memoria, como código; en un almacén, en el `Filter`» (`AIL` §14.6, L3043). En el caso, el permiso es el nivel de usuario: el de consulta (nivel 1) no puntúa los fragmentos de nivel 2. **Qué no es:** filtrar los k primeros, que «deja que un fragmento ajeno ocupe el top-k» (criterio de `AIL`, §8.6, L1740), ni filtrar sólo la lista del coseno y dejar abierta la de términos. La híbrida del conector de PostgreSQL acepta el filtro: EJ-N12.27 le pasa el nivel en el `Filter` de `HybridSearchOptions` (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Infrastructure/BuscadorEnAlmacen.cs`, L160-L162), y con `--fusion conector` sobre el almacén, `--verificar` dio ok: en las 30 preguntas, nada por encima del nivel de quien pregunta en ninguna lista (`SALIDA.md`, paso 3c; una corrida).
+
+**Cómo se mide.** La medición continúa la de [T-N12.4.3](#t-n12-4-3) y no inventa una regla: las tres búsquedas, términos, coseno y fusión, se miden contra el mismo conjunto de oro, con la tasa de acierto en k y el rango recíproco medio, frente al azar. Con N fragmentos y uno correcto por pregunta, el azar da una tasa de acierto en k de k/N y un rango recíproco medio de (1 + 1/2 + … + 1/N)/N; con N = 12 da ≈ 0,259, el valor de `AIL` (§8.5, L1729), y para el N del ejemplo se calcula igual (cálculo). En EJ-N12.27, N es la cantidad de fragmentos que quien pregunta puede leer, de los 24 del manual, y el programa promedia sobre las preguntas: da 0,05 y 0,14 de acierto en 1 y en 3, y 0,172 de rango recíproco medio (`SALIDA.md`, paso 2). Una ventaja se afirma sólo con la regla pareada, sobre las mismas preguntas (L1729): la binomial exacta bilateral sobre los pares discordantes, con p < 0,05, que sin pares en contra pide al menos 6 a favor (`AIL` §11.4, L2430). Se desagrega por tipo de pregunta, de término y de significado, porque cada búsqueda gana en uno; y con 12 preguntas o menos, la tasa es descriptiva (`AIL` §0.4, L157). Las no respondibles se cuentan aparte, como vacíos correctos, y nunca solas: una búsqueda que siempre devuelve vacío las acierta todas.
+
+El artefacto de esta sección es la planilla de las tres mediciones (parte 7), y en la ficha de la recuperación de [T-N12.4.3](#t-n12-4-3) crece la fila «Consulta». La pregunta siguiente es la de [U-N12.5](#u-n12-5): ¿el modelo sólo redacta, o también actúa?
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1, C2, CTX-EXISTENTE) |
+| --- | --- | --- |
+| E1 | Sobre el manual de inspección hipotético, «¿Qué dice el manual sobre la fisura FL-3?» la gana la lista por términos, y «grietas a lo largo de la calzada», la del coseno (ILUSTRATIVO). La fusión trae las dos, filtradas por el nivel de quien pregunta, o vacío si nada tiene evidencia | CTX-EXISTENTE: si el corpus sale de la aplicación, memoria y fusión en el código ([T-N12.4.4](#t-n12-4-4)); si ya hay un almacén cuyo conector trae la híbrida, se puede usar la del conector, con su constante leída y declarada (`AIL` §14.6, L3042). C2: la consola del panel no cambia la búsqueda; muestra lo que la validación de citas aceptó ([T-N12.4.3](#t-n12-4-3)) |
+| E2 a E7 · No aplica | Por los mismos motivos que en [T-N12.4.1](#t-n12-4-1), parte 3 | — |
+
+En C1, las preguntas del conjunto de oro, separadas por tipo, se fijan antes de construir: con SDD son criterios de la especificación, y la constante de RRF, el umbral de coseno y dónde se fusiona van al `plan.md`; con el desarrollo tradicional, salen de los criterios de la historia y van a su nota técnica ([T-N12.6.3](#t-n12-6-3)).
+
+#### 4. Ejemplos concretos
+
+**EJ-N12.27 (AC).** Demuestra la búsqueda híbrida entera, sin modelo de chat: dos listas, la evidencia, la fusión por puesto, el permiso antes de puntuar, la caída del modelo de embeddings y la medición de las tres búsquedas. Sólo recupera; responder con citas sigue siendo EJ-N12.7 ([T-N12.4.3](#t-n12-4-3)), y la fusión no cambia la regla: `Validar` recibe los ids de la lista fusionada de esa pregunta. Precondiciones: Docker; para la categoría `Almacen`, el contenedor de PostgreSQL con pgvector de `almacen/compose.yaml`; contra un modelo, además, el servidor Ollama local con `qwen3-embedding:0.6b`. Resultado esperado sin modelo: las 55 pruebas pasan y `--verificar` sale con 0. Dónde: repositorio de guías, revisión `eee92fb`: `Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-14, SDK 10.0.403).
+
+```text
+EJ-N12.27-Almacen-Y-Busqueda-Hibrida.slnx · README.md · SALIDA.md
+corpus/manual-de-inspeccion.md   ILUSTRATIVO: 23 fichas, 24 fragmentos por título con tope, con códigos (FL-3) y nivel
+oro/oro.v1.json                  30 preguntas, fijadas antes de correr: 12 de término, 12 de significado y 6 no respondibles
+almacen/compose.yaml             PostgreSQL con pgvector, pgvector/pgvector:0.8.7-pg18-bookworm
+src/EJ-N12.27.Busqueda/          Application: IBuscadorDeFragmentos, FusionRrf, ListaPorTerminos, Evidencia, Medicion
+                                 Infrastructure: RegistroDeFragmento, GeneradorGuionado, BuscadorEnMemoria,
+                                 BuscadorEnAlmacen, CorpusDelManual, OpcionesDeBusqueda, RaizDeBusqueda
+src/EJ-N12.27.Buscar/Program.cs  --guion o con modelo · --almacen · --fusion · --verificar
+tests/EJ-N12.27.Busqueda.Tests/  las pruebas
+```
+
+El tope es de 500 caracteres por fragmento: una ficha lo pasa y se parte, y por eso son 24 fragmentos y no 23. Tres fichas son de supervisión, de nivel 2; las demás, de nivel 1.
+
+**El README abre con su decisión.** Por los criterios de ADR-05 ([T-N12.4.4](#t-n12-4-4); `AIL` §14.6, L3039-L3043), este corpus, que sale de la aplicación, va a memoria: `BuscadorEnMemoria` es la respuesta del caso, y el almacén está para mostrar el cambio de adaptador detrás del puerto `IBuscadorDeFragmentos` ([T-N12.1.2](#t-n12-1-2)), no porque el caso lo pida.
+
+**Las tres maneras de armar las dos listas.**
+- `BuscadorEnMemoria`: todo en el proceso: `ListaPorTerminos`, el coseno a mano, `Evidencia` y `FusionRrf`. Ahí la regla de esta sección (la constante 60, el puesto desde 1) es una garantía con prueba.
+- `BuscadorEnAlmacen` con `IA__Busqueda__Fusion=codigo`, por omisión: el almacén guarda vectores, texto y nivel, y da la lista por coseno con `SearchAsync` y el nivel en el `Filter`; la lista por términos sale de un índice en el proceso, armado al arrancar con el texto que el almacén guarda, leído con `GetAsync` y un filtro, sin vector; y la fusión es la del código. Anda con cualquier conector (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Infrastructure/BuscadorEnAlmacen.cs`, L13-L18).
+- `BuscadorEnAlmacen` con `IA__Busqueda__Fusion=conector`: `HybridSearchAsync` sobre el campo `Texto`, que lleva `IsFullTextIndexed`. «Only providers for these databases implement the IKeywordHybridSearchable<TRecord> interface» ([learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search), consultada el 2026-12-12): con `InMemory`, que no la trae, el programa no arranca y lo dice. El motor ordena el texto completo con su propia función: la lista por términos que se fusiona la arma PostgreSQL con `plainto_tsquery`, que pide todas las palabras de la pregunta a la vez, ordenada con `ts_rank_cd` y con la configuración de idioma `english`, la que el conector usa por omisión y muestra el índice creado; el ejemplo no la cambia, y su efecto sobre un manual en español queda a la vista. `SALIDA.md` muestra los dos órdenes y no afirma que sean iguales: con el mismo guion, la fusión del conector difiere de la de `FusionRrf` en 17 de las 30 preguntas, y el primer puesto coincide en 21 (paso 3c; una corrida, con vectores del guion, que no dice cuál es mejor).
+
+**La fusión, en código.** Es la regla del segundo bloque, con el puesto desde 1 (`EJ-N12.27-…/src/EJ-N12.27.Busqueda/Application/FusionRrf.cs`, L10-L40):
+
+```csharp
+public sealed class FusionRrf(int constante = FusionRrf.ConstanteDeRrf)
+{
+    public const int ConstanteDeRrf = 60;
+
+    public int Constante { get; } = constante;
+
+    public IReadOnlyList<Puntuado> Fusionar(IEnumerable<IReadOnlyList<Puntuado>> listas, int k)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(k);
+        var suma = new Dictionary<string, double>(StringComparer.Ordinal);
+        foreach (var lista in listas)
+        {
+            for (var i = 0; i < lista.Count; i++)
+            {
+                var puesto = i + 1;
+                suma[lista[i].Id] = suma.GetValueOrDefault(lista[i].Id) + 1.0 / (Constante + puesto);
+            }
+        }
+
+        return suma
+            .OrderByDescending(p => p.Value)
+            .ThenBy(p => p.Key, StringComparer.Ordinal)
+            .Take(k)
+            .Select(p => new Puntuado(p.Key, p.Value))
+            .ToList();
+    }
+}
+```
+
+Qué mirar: usa sólo el orden de cada lista, nunca su puntaje; un empate se ordena por id, para que la salida no dependa del orden de llegada; y la constante se declara. A `Fusionar` le llegan listas que ya pasaron el permiso y la evidencia (`Evidencia.Fusionar`, en `Application/Evidencia.cs`), y si una llega vacía (el modelo de embeddings caído), la otra se fusiona sola.
+
+**Las pruebas sin modelo.** Desde la carpeta del ejemplo, con el SDK de las demás secciones y el repositorio entero montado, como en [T-N12.4.4](#t-n12-4-4):
+
+```bash
+docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp \
+  -v "$PWD/../../..":/repo -w /repo/Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida \
+  mcr.microsoft.com/dotnet/sdk:10.0.403 dotnet test --filter "Category!=LLM&Category!=Almacen"
+```
+
+Como en [T-N12.4.4](#t-n12-4-4), la corrida registrada no corrió esta orden tal cual: copió la carpeta a `/tmp/repo`, dentro del contenedor (`SALIDA.md`, «Qué se corrió»).
+
+Lo que fijan (`FusionRrfTests`, `ListaPorTerminosTests`, `EvidenciaTests`, `ContratoDelBuscador`, `BuscadorEnAlmacenTests` y `MedicionTests`, entre otras):
+- la fusión, con dos listas dadas y el orden esperado calculado a mano: una prueba falla si se la cambia por un promedio, y otra, si el puesto empieza en 0;
+- un fragmento que sólo está en la lista por términos entra en los k fusionados, y el generador que falla deja la búsqueda por términos;
+- sin evidencia en ninguna lista, la búsqueda devuelve vacío, y ningún fragmento sin evidencia entra en la fusión;
+- el fragmento de nivel 2 nunca se puntúa para el nivel 1, y una dimensión distinta se rechaza al arrancar;
+- el mismo contrato pasa con `BuscadorEnMemoria` y con `BuscadorEnAlmacen` sobre `InMemory`; pedir la fusión del conector sobre `InMemory` falla al arrancar; y el núcleo no referencia `VectorData`.
+
+El final de la salida, en la corrida de esta guía (2026-12-14, SDK 10.0.403; la completa, en `SALIDA.md`, paso 1):
+
+```text
+Passed!  - Failed:     0, Passed:    55, Skipped:     0, Total:    55, Duration: 407 ms - Inspeccion.Busqueda.Tests.dll (net10.0)
+```
+
+Sin modelo, el vector lo da `GeneradorGuionado`: una regla fija sobre el texto, de la misma dimensión que el modelo, con una tabla corta de sinónimos del guion para que «grietas a lo largo» quede cerca de la fisura longitudinal. Está rotulado «NO calidad»: prueba el cableado, no que el coseno encuentre sinónimos. La orden, con el mismo `docker run`, es `dotnet run --project src/EJ-N12.27.Buscar -- --guion --verificar`, y su salida empieza y termina así (`SALIDA.md`, paso 2):
+
+```text
+EJ-N12.27 · búsqueda híbrida sobre el manual de inspección (ILUSTRATIVO) · sólo recupera
+embeddings: guion (NO calidad) · colección: fragmentos_guion_1024 · dimensión 1024, comprobada al arrancar
+almacén: memoria · fusión: codigo (RRF, constante 60, puesto desde 1) · k = 3 · umbral de coseno 0.30 (sin calibrar)
+corpus: 24 fragmentos (tope 500) · oro v1: 30 preguntas, sha256 8d205a02a123
+
+t01 [termino, nivel 1] «¿Qué dice el manual sobre la fisura FL-3?»
+  términos: FL-1 (5.45), FL-3 (5.45), DF-2 (2.10)
+  coseno:   FL-3 (0.400), FL-1 (0.364), FL-5 (0.236)
+  fusión:   FL-1, FL-3, DF-2
+  relevantes FL-3: puesto en términos 2, coseno 1, fusión 2
+…
+verificar: ok. Oro 12 + 12 + 6, con relevantes que existen y se pueden leer; en las 30 preguntas, nada por encima del nivel de quien pregunta en ninguna lista, todo lo fusionado con evidencia y a lo sumo k.
+(código de salida: 0)
+```
+
+Lo que vale de este paso son las garantías de `verificar: ok`; las cifras de su medición salen de vectores guionados y no dicen nada de la calidad.
+
+**Las pruebas de la categoría `Almacen`,** contra `almacen/compose.yaml`: el filtro por nivel en `SearchAsync`, que un fragmento que sólo coincide por término (FL-3) entre con la híbrida del conector, y que una dimensión distinta se rechace. Son garantías, no calidad. Las tres pasan con `pgvector/pgvector:0.8.7-pg18-bookworm` (PostgreSQL 18.7), y la híbrida del conector muestra su cuenta:
+
+```text
+híbrida del conector: FL-3 0.032266 · DS-1 0.016393
+1/63 + 1/61 = 0.032266
+```
+
+0.032266 es 1/(60 + 3) + 1/(60 + 1); con los puestos desde 0 habría dado 0.032796: el conector usa la constante 60 y cuenta el puesto desde 1 (`SALIDA.md`, paso 3b, con las órdenes; el digest de la imagen está en «Qué se corrió», y la falla provocada, en el 3a).
+
+**La corrida con un modelo de embeddings,** opcional, con el servidor Ollama local de EJ-N12.25 y `qwen3-embedding:0.6b`, el de EJ-N12.6 y EJ-N12.7 (dimensión 1024: `AIL` §8.1, L1672), configurada por `IA__Embeddings__Endpoint` e `IA__Embeddings__Modelo` ([T-N12.1.3](#t-n12-1-3)) y sin la instrucción de consulta, que se declara. Rótulo, de una sola corrida: `qwen3-embedding:0.6b`, digest `ac6da0dfba84`, servidor Ollama 0.40.11, 2026-12-14; almacén en memoria y fusión en el código; k = 3; el oro es del mismo autor que el corpus (`SALIDA.md`, paso 4). Con esas cifras se llena la planilla de la parte 7:
+
+| Búsqueda | De término (12): acierto en 1, en 3, MRR | De significado (12) | Todas (24) |
+| --- | --- | --- | --- |
+| Términos | 0,75 · 1,00 · 0,861 | 0,33 · 0,42 · 0,410 | 0,54 · 0,71 · 0,635 |
+| Coseno | 0,58 · 0,67 · 0,686 | 0,58 · 0,83 · 0,732 | 0,58 · 0,75 · 0,709 |
+| Fusión | 0,58 · 0,92 · 0,736 | 0,50 · 0,83 · 0,653 | 0,54 · 0,88 · 0,694 |
+| Azar | 0,05 · 0,14 · 0,172 | 0,05 · 0,14 · 0,172 | 0,05 · 0,14 · 0,172 |
+
+- **La regla pareada no afirma ninguna ventaja**, ni de la fusión frente a los términos ni frente al coseno, por tipo de pregunta ni en total. La mejor diferencia es «de significado», fusión frente a términos: 6 a favor y 1 en contra, p = 0,125, no se pudo afirmar. En todas, fusión frente a términos da 6 a 2 (p = 0,289) y frente al coseno, 5 a 2 (p = 0,453): no se pudo afirmar. El 0,88 de acierto en 3 de la fusión, contra 0,71 y 0,75, describe esta corrida; no se afirma que la fusión sea mejor.
+- **Por tipo de pregunta,** la lista por términos acierta en 3 las 12 «de término» y el coseno, 8; en las «de significado» se invierte: 5 contra 10. La fusión queda en 11 y 10.
+- **Las no respondibles, aparte:** 0 de 6 vacíos correctos, y ninguna respondible quedó vacía (0 de 24). Con el umbral de 0,30, todas las no respondibles tienen evidencia por coseno, y además comparten palabras con algún fragmento.
+
+Es una corrida: lo que muestra vale para esa corrida ([T-N12.6.1](#t-n12-6-1)).
+
+**Lo que no se corrió.** Voyage AI y todo proveedor que pide clave: SIN VERIFICAR (`SALIDA.md`, paso 5). Tampoco la medición con el modelo sobre el almacén ni con la fusión del conector: la corrida del paso 4 fue en memoria y con la fusión del código.
+
+#### 5. Preguntas guía
+
+- El fragmento A sale primero por términos y no aparece por coseno; el B sale tercero por términos y segundo por coseno. ¿Cuál queda adelante en la fusión, y por qué?
+  Pista: parte 2, el segundo bloque y su cálculo a mano.
+- Un compañero propone normalizar el coseno y la cuenta de términos entre 0 y 1 y promediarlos; otro, usar la híbrida de un motor que «ya trae RRF». ¿Qué revisás en cada caso?
+  Pista: parte 2, el «qué no es» del segundo bloque (la constante de Qdrant); parte 4, las pruebas sin modelo.
+- El inspector pregunta algo que el manual no contesta, y la lista fusionada igual tiene un primer puesto. ¿Qué devuelve la búsqueda, y por qué no alcanza con un umbral sobre el puntaje fusionado?
+  Pista: parte 2, el tercer bloque.
+- El servidor de embeddings no responde. ¿Qué recibe el inspector, y qué preguntas del conjunto de oro esperás perder?
+  Pista: parte 2, el cuarto bloque, y la desagregación por tipo en «Cómo se mide».
+- Sobre las mismas preguntas, la fusión acierta en tres que el coseno pierde, y no pierde ninguna que el coseno acierte (ILUSTRATIVO). ¿Podés decir que la fusión es mejor?
+  Pista: «Cómo se mide», la regla pareada y cuántos pares a favor pide.
+- ¿Cuándo no aplica? Cuando la respuesta es un dato exacto, cuando el corpus entra en el pedido, o cuando el conjunto de oro no tiene preguntas que una sola lista pierda.
+  Pista: [T-N12.4.1](#t-n12-4-1) y [T-N12.4.2](#t-n12-4-2), parte 2; y la desagregación por tipo en «Cómo se mide» (criterio de esta guía).
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «Híbrida, porque es mejor» | Se adopta por lo que garantiza (el código exacto puede entrar en los k primeros; sin modelo de embeddings, sigue por términos), y de la calidad se dice lo que la regla pareada permite: si no alcanza, «no se pudo afirmar» |
+| Promediar el coseno y la cuenta de términos | Fusionar por puesto, con la constante de RRF declarada y el puesto desde 1, y una prueba que falla si se cambia por un promedio |
+| Suponer que todo motor usa 60 y cuenta desde 1 | Leer la constante y la base del puesto en la documentación del motor, y declararlas |
+| Un umbral sobre el puntaje fusionado | Evidencia antes de fusionar, con el umbral de coseno leído según la función declarada |
+| Filtrar por nivel los k primeros | El permiso antes de puntuar, en las dos listas (`AIL` §8.8, L1760) |
+| Si el modelo de embeddings no responde, la pregunta falla | Sigue por términos (`AIL` §8.8, L1763), y la falla provocada está en `SALIDA.md` |
+| Informar sólo las no respondibles acertadas | Contarlas aparte y junto con las respondibles: siempre vacío las acierta todas |
+
+**Antipatrones.** Usar la lista por términos como filtro, que deja afuera el sinónimo; pedir la híbrida a un conector que no la trae y seguir sin avisar; afirmar que la fusión gana sin desagregar por tipo de pregunta.
+
+**Puntos clave.**
+- Dos listas sobre los mismos fragmentos: por términos y por coseno.
+- La fusión es por puesto: 1/(constante de RRF + puesto), con la constante en 60 y el puesto desde 1.
+- La fusión siempre tiene un primer puesto: la evidencia va antes, y sin evidencia, vacío.
+- Sin modelo de embeddings, sólo términos.
+- El permiso va antes de puntuar.
+- Qué búsqueda acierta más se mide, contra el mismo conjunto de oro y con la regla pareada.
+
+#### 7. Anexo
+
+**La planilla de las tres mediciones.** No tiene un archivo propio en la guía: se comenta aquí y se llena una por corrida, con el conjunto de oro fijado antes de correr.
+
+| Campo | Pregunta que lo completa |
+| --- | --- |
+| Rótulo | ¿Qué modelo de embeddings (con su digest), qué servidor con su versión, qué fecha? ¿O es el generador guionado, «NO calidad»? |
+| Conjunto de oro | ¿Qué versión? ¿Cuántas preguntas de término, de significado y no respondibles? |
+| k | ¿Qué k se mide, y por qué ese? |
+| Términos | Tasa de acierto en k y rango recíproco medio, por tipo de pregunta |
+| Coseno | Lo mismo, con el umbral de coseno, su función de similitud y si está calibrado; los cosenos del mejor fragmento de las respondibles y de las no respondibles |
+| Fusión | Lo mismo, con la constante de RRF, la base del puesto y dónde se fusiona (en el código o en el conector) |
+| Azar | k/N y (1 + 1/2 + … + 1/N)/N para el N del corpus: ¿es un cálculo o una permutación fija con semilla? |
+| Comparación pareada | ¿Fusión contra coseno y contra términos, sobre las mismas preguntas? ¿Cuántos pares discordantes a favor y en contra, y qué p? |
+| No respondibles | ¿Cuántos vacíos correctos? ¿Cuántas respondibles quedaron vacías por la evidencia? |
+| Lo que no se puede afirmar | ¿Qué diferencia no alcanzó la regla pareada? Se escribe «no se pudo afirmar» |
+
+La ficha de la recuperación de [T-N12.4.3](#t-n12-4-3) no se duplica: su fila «Consulta» suma qué listas se fusionan, con qué constante de RRF y desde qué puesto, qué cuenta como evidencia y qué pasa sin modelo de embeddings.
+
+**Lista de verificación.**
+- [ ] La fusión es por puesto, con la constante de RRF y la base del puesto declaradas, y una prueba sin modelo fija el orden calculado a mano.
+- [ ] Ningún fragmento sin evidencia entra en la fusión, y sin evidencia la búsqueda devuelve vacío.
+- [ ] El permiso se aplica antes de puntuar, en las dos listas.
+- [ ] Sin modelo de embeddings, o con el servicio caído, la búsqueda sigue por términos, y una prueba lo fija.
+- [ ] Si se usa la híbrida de un conector, su constante y su base del puesto están leídas en su documentación o en su código.
+- [ ] Términos, coseno y fusión se midieron contra el mismo conjunto de oro, por tipo de pregunta, frente al azar y con la regla pareada.
+
+**Fuentes.** Lab-Documentos, revisión `9572a63` (versión 1.3.0; ver [T-N12.4.4](#t-n12-4-4)), consultado el 2026-12-14: `AIL`, §0.4 (L157), §8.1 (L1672), §8.3 (L1711, L1713), §8.4 (L1718), §8.5 (L1729), §8.6 (L1740), §8.8 (L1760, L1761, L1763), §8.13 (L1830), §11.4 (L2430) y §14.6 (L3039-L3043). Cormack, Clarke y Büttcher, «Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods», SIGIR 2009, DOI 10.1145/1571941.1572114, [plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), consultado el 2026-12-12. Qdrant, [qdrant.tech/documentation/concepts/hybrid-queries](https://qdrant.tech/documentation/concepts/hybrid-queries/), consultada el 2026-12-14. Microsoft Learn, [«Vector search»](https://learn.microsoft.com/en-us/dotnet/ai/vector-stores/vector-search), consultada el 2026-12-12. CommunityToolkit/AI, [github.com/CommunityToolkit/AI](https://github.com/CommunityToolkit/AI), commit `7e5a53ff76`: `CommunityToolkit.VectorData.PgVector` 1.0.2, `PostgresSqlBuilder.cs`, consultado el 2026-12-12. Anthropic, «Embeddings», [platform.claude.com/docs/en/build-with-claude/embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings), consultada el 2026-12-14. EJ-N12.27, repositorio de guías, revisión `eee92fb`: `Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida/` (`README.md`, `SALIDA.md`, `Application/FusionRrf.cs`, `Application/ListaPorTerminos.cs`, `Infrastructure/BuscadorEnAlmacen.cs` y las pruebas), corrido el 2026-12-14 con `mcr.microsoft.com/dotnet/sdk:10.0.403`. SIN VERIFICAR: Voyage AI (pide clave); la medición con el modelo sobre el almacén y con la fusión del conector; el umbral de coseno, sin calibrar; y dónde deja de alcanzar la memoria (`AIL` §8.8, L1765: «no está medido»).
 
 <a id="u-n12-5"></a>
 ## U-N12.5 ¿Qué puede hacer el modelo? Herramientas, aprobación y agencia
@@ -11553,7 +12033,7 @@ Los trece ADR de `AIL` (§14.2 a §14.14) y dónde los aplica esta guía:
 | ADR-02 | Contrato de acceso y adaptador del proveedor | [T-N12.3.4](#t-n12-3-4); ADR 0004 |
 | ADR-03 | Local, servidor de varias aplicaciones o nube | [T-N12.7.2](#t-n12-7-2); ADR 0004 |
 | ADR-04 | Herramienta, contexto fijo, prefijo estable o RAG | [U-N12.4](#u-n12-4) |
-| ADR-05 | Almacén vectorial | [T-N12.4.3](#t-n12-4-3) |
+| ADR-05 | Almacén vectorial | [T-N12.4.4](#t-n12-4-4) |
 | ADR-06 | Herramientas sobre casos de uso y aprobación | [U-N12.5](#u-n12-5); ADR 0003 |
 | ADR-07 | Escalón de agencia | [U-N12.5](#u-n12-5) |
 | ADR-08 | La salida del modelo es una propuesta | [T-N12.3.3](#t-n12-3-3) |
