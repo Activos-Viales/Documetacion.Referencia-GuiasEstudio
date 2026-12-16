@@ -65,3 +65,29 @@ BEGIN
     UPDATE "Tramos" SET "Codigo" = p_codigo, "RutaCodigo" = left(p_codigo, 6) WHERE "Id" = p_tramo;
 END
 $$;
+
+-- SQL propio desde EF Core (variantes Q, F-1, F-2 y P-OUT). Tres objetos chicos, ILUSTRATIVOS:
+-- una función con resultado tabular, una escalar y un procedimiento con un parámetro INOUT.
+
+-- Los bacheos de un tramo. Devuelve filas: se lee con FromSql sobre una entidad sin clave, y se compone.
+CREATE OR REPLACE FUNCTION bacheos_de_tramo(p_tramo uuid)
+RETURNS TABLE ("ProgresivaKm" numeric, "AreaM2" numeric, "Estado" integer)
+LANGUAGE sql STABLE AS $$
+    SELECT "ProgresivaKm", "AreaM2", "Estado" FROM "Bacheos" WHERE "TramoId" = p_tramo
+$$;
+
+-- El área bacheada de un tramo, en m². Un valor: SqlQuery<decimal>, o HasDbFunction dentro de una consulta.
+CREATE OR REPLACE FUNCTION area_bacheada_m2(p_tramo uuid)
+RETURNS numeric
+LANGUAGE sql STABLE AS $$
+    SELECT coalesce(sum("AreaM2"), 0) FROM "Bacheos" WHERE "TramoId" = p_tramo
+$$;
+
+-- Cuántos bacheos tiene un tramo, en un parámetro INOUT. En PostgreSQL un procedimiento no devuelve un valor:
+-- si tiene parámetros de salida, el CALL devuelve una fila con ellos.
+CREATE OR REPLACE PROCEDURE contar_bacheos_de_tramo(p_tramo uuid, INOUT cantidad integer)
+LANGUAGE plpgsql AS $$
+BEGIN
+    SELECT count(*) INTO cantidad FROM "Bacheos" WHERE "TramoId" = p_tramo;
+END
+$$;
