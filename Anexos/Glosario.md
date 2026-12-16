@@ -225,7 +225,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Función lambda**: una función sin nombre escrita en el lugar, `() => …`. → [T-N3.1.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-4)
 - **Funcionalidad** (en la guía 3): algo que el sistema hace para alguien, dicho todavía sin la forma de una historia. → [T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2)
 - **Funcionalidad** (en la guía 5; *feature*, en Spec Kit): lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo. *No es:* la porción del compromiso (glosario del caso). → [T-N8.0.1](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-0-1)
-- **Fusión por rango recíproco** (*Reciprocal Rank Fusion*, RRF): juntar varias listas por el puesto: cada fragmento suma, por cada lista en la que aparece, 1 dividido por la constante de RRF (60) más su puesto en esa lista, contado desde 1. *No es:* sumar las puntuaciones, que no tienen la misma escala. → [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5)
+- **Fusión por rango recíproco** (*Reciprocal Rank Fusion*, RRF): juntar varias listas por el puesto: cada fragmento suma, por cada lista en la que aparece, 1 dividido por la constante de RRF más su puesto en esa lista; la constante y desde dónde se cuenta el puesto los declara cada motor. *No es:* promediar puntajes, que mezcla escalas distintas. → [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5)
 
 ## G
 

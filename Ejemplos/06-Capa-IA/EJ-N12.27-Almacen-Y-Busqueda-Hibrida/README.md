@@ -72,6 +72,7 @@ Desde el contenedor del SDK, el almacén se alcanza por su red (`ej-n12-27-almac
 - Los vectores del guion y los del modelo nunca comparten colección: la colección se llama por modelo y dimensión (`fragmentos_guion_1024`, `fragmentos_qwen3_embedding_0_6b_1024`). Cambiar de modelo es otra colección, o sea, reindexar.
 - Al arrancar se pide un vector de prueba: si su largo no es 1024, no arranca; si el servicio no responde, sigue sólo por términos y lo dice en la primera línea.
 - Con `--fusion conector`, la lista por términos la arma PostgreSQL con su texto completo: `plainto_tsquery` sobre todas las palabras de la pregunta, ordenado con `ts_rank_cd`, y con la configuración de idioma `english` por omisión del conector. Este ejemplo no la cambia: su efecto sobre un manual en español queda a la vista en `SALIDA.md`, donde el orden de la fusión del conector no coincide con el de `FusionRrf`.
+- Con `--fusion conector`, la evidencia se exige después de fusionar, no antes: el conector devuelve la lista ya fusionada y de ella quedan, hasta k, sólo los fragmentos con evidencia en alguna de las dos listas del proceso (`BuscadorEnAlmacen`). Con `--fusion codigo`, y siempre en memoria, la evidencia se exige antes de fusionar.
 - La pregunta va al modelo sin la instrucción de consulta que la tarjeta de `qwen3-embedding` sugiere: se declara, y la medición es la de esa forma de preguntar.
 
 ## Lo que garantiza cada prueba

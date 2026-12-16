@@ -4,8 +4,7 @@
   "version": "1.1",
   "titulo": "LG-06E · Embeddings y búsqueda vectorial en .NET",
   "formato": "póster A2 apaisado",
-  "fecha": "2026-12-15",
-  "estado": "en revisión"
+  "fecha": "2026-12-15"
  },
  "lienzo": {
   "ancho": 7016,
@@ -752,7 +751,7 @@
    "c": [
     {
      "e": "zona",
-     "t": "Donde viven los vectores"
+     "t": "Dónde viven los vectores"
     },
     {
      "e": "t5",
@@ -1883,7 +1882,7 @@
    "c": [
     {
      "e": "t5",
-     "t": "LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · en revisión · datos ILUSTRATIVOS, sin cifras de calidad"
+     "t": "LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · datos ILUSTRATIVOS, sin cifras de calidad"
     }
    ]
   }

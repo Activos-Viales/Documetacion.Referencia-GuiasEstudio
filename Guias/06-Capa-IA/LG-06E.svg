@@ -224,7 +224,7 @@
 <text id="t25" x="5736" y="678" font-family="DejaVu Sans" font-size="92" fill="#FFFFFF" font-weight="bold">Modelo de chat</text>
 <text id="t26" x="5736" y="791.6" font-family="DejaVu Sans" font-size="72" fill="#FFFFFF">redacta</text>
 <text id="t27" x="6061.5" y="782.5" font-family="DejaVu Sans" font-size="46" fill="#FFFFFF" font-weight="bold">R7</text>
-<text id="t28" x="1990" y="1294" font-family="DejaVu Sans" font-size="124" fill="#1F2328" font-weight="bold">Donde viven los vectores</text>
+<text id="t28" x="1990" y="1294" font-family="DejaVu Sans" font-size="124" fill="#1F2328" font-weight="bold">Dónde viven los vectores</text>
 <text id="t29" x="2004" y="1393.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">IA__Busqueda__Almacen</text>
 <text id="t30" x="2632.1" y="1393.2" font-family="DejaVu Sans" font-size="46" fill="#1F2328">=</text>
 <text id="t31" x="2700.8" y="1393.2" font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">memoria</text>
@@ -410,5 +410,5 @@
 <text id="t211" x="5364" y="4514" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">RAG = recuperar fragmentos y responder con ellos (de la LG-06)</text>
 <text id="t212" x="5364" y="4585.8" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">RRF = Reciprocal Rank Fusion, fusión por rango recíproco</text>
 <text id="t213" x="5364" y="4657.6" font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328">MRR = rango recíproco medio · k = los k primeros</text>
-<text id="t214" x="4479.7" y="4846" font-family="DejaVu Sans" font-size="46" fill="#1F2328">LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · en revisión · datos ILUSTRATIVOS, sin cifras de calidad</text>
+<text id="t214" x="4785.8" y="4846" font-family="DejaVu Sans" font-size="46" fill="#1F2328">LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · datos ILUSTRATIVOS, sin cifras de calidad</text>
 </svg>

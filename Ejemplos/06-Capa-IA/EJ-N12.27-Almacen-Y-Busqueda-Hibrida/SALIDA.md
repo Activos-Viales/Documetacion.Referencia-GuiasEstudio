@@ -7,7 +7,7 @@ La búsqueda de las 30 preguntas del oro sobre el manual de inspección (ILUSTRA
 - **Fecha:** 2026-12-14 (hora de Argentina; las marcas de los registros van en UTC). Pasos 1 a 3, de 20:33:53 a 20:39; paso 4, de 20:56:14 a 20:58.
 - **SDK:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (`sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`); `dotnet --version` = `10.0.403`. Con `--user` y `HOME=/tmp`, 2 CPU y 4 GB, en una máquina Linux.
 - **Paquetes**, los de `Directory.Packages.props` de la raíz: `Microsoft.Extensions.VectorData.Abstractions` 10.8.2 (la menor de la serie 10 que piden los dos conectores), `CommunityToolkit.VectorData.InMemory` 1.0.1, `CommunityToolkit.VectorData.PgVector` 1.0.2, `Microsoft.Extensions.AI` 10.11.0 y `OllamaSharp` 5.5.0; para las pruebas, `NUnit` 4.3.2, `NUnit3TestAdapter` 5.0.0 y `Microsoft.NET.Test.Sdk` 17.14.0.
-- **El almacén:** `almacen/compose.yaml`, `pgvector/pgvector:0.8.7-pg18-bookworm` (`sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782`; PostgreSQL 18.7, extensión `vector` 0.8.7), 1 CPU y 1 GB, sin puerto publicado: el SDK entró a la red del compose y llegó al almacén como `almacen`.
+- **El almacén:** `almacen/compose.yaml`, `pgvector/pgvector:0.8.7-pg18-bookworm` (`sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782`; PostgreSQL 18.7, extensión `vector` 0.8.7), 1 CPU y 1 GB. El compose publica el puerto sólo en `127.0.0.1`, pero el SDK no pasó por él: entró a la red del compose y llegó al almacén como `almacen`, en su puerto 5432.
 - **El servidor Ollama local:** el `servidor-local/` de EJ-N12.25, con los valores por omisión de su compose: `ollama/ollama:0.40.11` (`sha256:dea72d1e22270fe095b68fdf756d2b489d615643c5a2eaebbc5f569181e322d8`), 4 CPU y 8 GB para el motor, y `nginx:1.27.5-alpine` (`sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10`) como gateway. El SDK entró a la red `guias-ia-publica` y llegó al gateway como `http://gateway`.
 - **Cómo se corrió:** el repositorio se montó en sólo lectura, y esta carpeta, `global.json` y `Directory.Packages.props` se copiaron dentro del contenedor a `/tmp/repo`; por eso las rutas de la salida empiezan así. La caché de NuGet fue un volumen aparte (`NUGET_PACKAGES`). Al terminar, los dos compose se bajaron con `down -v`: no quedó ningún contenedor, red ni volumen, y el volumen con el modelo se borró.
 
@@ -32,6 +32,8 @@ docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp \
   -v "$PWD/../../..":/repo -w /repo/Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida \
   mcr.microsoft.com/dotnet/sdk:10.0.403 dotnet test --filter "Category!=LLM&Category!=Almacen"
 ```
+
+Así, con el repositorio montado en escritura, la compilación deja `bin/` y `obj/` dentro del repositorio. La salida de abajo no salió de esta orden sino de la copia que cuenta «Cómo se corrió»: el repositorio montado en sólo lectura y esta carpeta, `global.json` y `Directory.Packages.props` copiados a `/tmp/repo` dentro del contenedor; por eso las rutas empiezan con `/tmp/repo`. Para no dejar nada en el repositorio, copiá esas tres cosas a una carpeta temporal, con la misma estructura, y corré el mismo `dotnet test` desde la copia.
 
 ```text
 An issue was encountered verifying workloads. For more information, run "dotnet workload update".
