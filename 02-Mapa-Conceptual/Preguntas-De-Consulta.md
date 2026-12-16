@@ -8,7 +8,7 @@ Este documento **resume y remite**: no enseña ningún tema. Es la entrada de la
 2. [El criterio: las preguntas que las guías tienen que responder](#2-el-criterio-las-preguntas-que-las-guías-tienen-que-responder)
 3. [CON-1 · ¿Cómo diseño la capa de aplicación?](#3-con-1--cómo-diseño-la-capa-de-aplicación)
 4. [CON-2 · ¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?](#4-con-2--cómo-traduzco-el-backlog-funcional-en-clases-c-en-qué-capa-van)
-5. [Las candidatas: CON-4 a CON-10](#5-las-candidatas-con-4-a-con-10)
+5. [Las candidatas: CON-4 a CON-12](#5-las-candidatas-con-4-a-con-12)
 6. [Si tu pregunta no está](#6-si-tu-pregunta-no-está)
 7. [Fuentes](#7-fuentes)
 
@@ -65,7 +65,7 @@ Cruza tres guías: de la historia a las tareas, en la 3; de las tareas a las cla
 
 **Para tener a mano:** [`Historia-Clase-Capa-Pregunta.md`](../03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md), la tabla historia → clase → capa → pregunta del alta de un tramo, en los dos esquemas.
 
-## 5. Las candidatas: CON-4 a CON-10
+## 5. Las candidatas: CON-4 a CON-12
 
 Se responden igual, con el mismo instrumento, pero no forman parte del criterio de aceptación. Las cuatro primeras llegan juntas, en una misma frase sobre el [mapa-simple](Mapa-Simple.md):
 
@@ -80,8 +80,10 @@ Se responden igual, con el mismo instrumento, pero no forman parte del criterio 
 | CON-8 | PARÁFRASIS: «¿Cómo se identifican las clases?» | [U-N1.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-9) (apertura) → [U-N1.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-4) → [U-N1.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-5) → U-N1.9 (cierre) (guía 1) |
 | CON-9 | «¿Dónde guardo los vectores?» | [T-N12.4.4](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-4) (guía 6) |
 | CON-10 | «La búsqueda no encuentra un código» | si el código es un dato, [T-N12.4.1](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-1); si está dentro de un texto, [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5) (guía 6) |
+| CON-11 | «migraciones para cuando hay cambios de esquemas desde la clase primero y despues base - y que pasa cuando hay base primero y despues clase» | [T-N2.8.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-4) → [T-N2.8.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-5) (guía 1) |
+| CON-12 | «como llamos [llamamos] los procedimientos almacenados desde EF» | [T-N2.7.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6) (guía 1) |
 
-CON-9 y CON-10 no llegan con esa frase: las suma la guía 6, con sus temas de embeddings y búsqueda.
+CON-9 y CON-10 no llegan con esa frase: las suma la guía 6, con sus temas de embeddings y búsqueda. CON-11 y CON-12 tampoco: llegan juntas, en un mismo pedido sobre EF Core, y las suma la guía 1. Van recortadas de ese pedido, con su ortografía; el corchete de CON-12 completa la palabra.
 
 ### CON-4 · «¿qué cambia con el uso de spec?»
 
@@ -128,6 +130,17 @@ Se bifurca según dónde está el código.
 
 1. **Si el código es un dato,** como el tramo RN99990020: [T-N12.4.1](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-1) **El dato exacto se consulta** (guía 6). Contar o listar por un código no es buscar: lo calcula un caso de uso, y la recuperación no interviene.
 2. **Si está dentro de un texto,** como «FL-3» en el manual: [T-N12.4.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-5) **Búsqueda híbrida con RRF** (guía 6). La búsqueda por significado puede no distinguir dos fragmentos que sólo difieren en un código; la búsqueda por términos lo encuentra, y la fusión por puesto junta las dos listas.
+
+### CON-11 · «migraciones para cuando hay cambios de esquemas desde la clase primero y despues base - y que pasa cuando hay base primero y despues clase»
+
+Se recorre en dos pasos.
+
+1. [T-N2.8.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-4) **Tres estrategias para el esquema** (guía 1), la sección dueña. Primero se decide quién manda en el esquema, la clase o la base. Si manda la clase, el cambio va por una migración ([U-N2.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-3)); si manda la base, el cambio se hace en la base y el código la sigue, con el *scaffold* regenerado o a mano. La tercera: la base se lee una vez y desde ahí manda la clase; Model First, la del diseñador de EF6, se nombra como antecedente.
+2. [T-N2.8.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-5) **De una base existente a migraciones: la línea base** (guía 1). Cómo se pasa una base que ya tiene datos de la base primero a la clase primero sin recrearla: la primera migración se anota en la base sin correrla, y una base nueva tiene que salir igual.
+
+### CON-12 · «como llamos [llamamos] los procedimientos almacenados desde EF»
+
+[T-N2.7.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6) **SQL propio desde EF Core: consultas, funciones y procedimientos** (guía 1), la sección dueña. En PostgreSQL, un procedimiento se llama con `ExecuteSql($"CALL …")`, y entra en la transacción del contexto si se la abre antes de guardar; lo que devuelve filas es una función, que se lee con `FromSql` o `SqlQuery<T>`, y una función escalar se mapea con `HasDbFunction` para usarla en LINQ. Cada `{…}` viaja como un parámetro, no como texto. Antes pide [T-N2.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-1-3): la unidad de trabajo. Quien venga de SQL Server encuentra la diferencia en un recuadro del mismo tema. El procedimiento del ejemplo se escribe en [T-N2.9.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-9-3) (opcional).
 
 ## 6. Si tu pregunta no está
 

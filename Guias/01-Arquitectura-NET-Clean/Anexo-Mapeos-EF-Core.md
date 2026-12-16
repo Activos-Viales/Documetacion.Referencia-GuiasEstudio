@@ -7,7 +7,7 @@ Marca PPS: la del tema dueño de cada fila · Escenarios: los del tema dueño ·
 
 **Para quién.** Para quien ya leyó los temas de la parte 2 y, al configurar una entidad del caso (un tramo, un bacheo, un valor de catálogo), quiere la forma corta sin volver a leer el tema. También para quien revisa la configuración de otro y quiere saber qué tiene que aparecer en la base.
 
-**Cómo se lee.** Se busca la fila por el caso, o por el ejemplo del caso vial que se parece al propio. Si se busca por lo que se necesita: que la base rechace un repetido, filas 2, 8 y 9; que rechace una referencia a algo que no existe, filas 5 y 6 (y la 7, donde no puede); guardar un tipo de C# con otra forma en la base, filas 4, 10 y 11; ocultar filas sin borrarlas, fila 12.
+**Cómo se lee.** Se busca la fila por el caso, o por el ejemplo del caso vial que se parece al propio. Si se busca por lo que se necesita: que la base rechace un repetido, filas 2, 8 y 9; que rechace una referencia a algo que no existe, filas 5 y 6 (y la 7, donde no puede); guardar un tipo de C# con otra forma en la base, filas 4, 10 y 11; ocultar filas sin borrarlas, fila 12; leer lo que calcula la base, con una función, filas 14 y 15.
 - «Configuración» es la línea que se escribe al configurar el modelo, tal como la compiló EJ-N2.15.
 - «Qué queda en la base» es lo que se leyó en el catálogo de PostgreSQL después de aplicar la migración de esa fila. Entre paréntesis va la línea de `SALIDA.md` de EJ-N2.15 que lo muestra.
 - Las palabras técnicas (clave foránea, índice único, discriminador, migración, SRID) las define el tema dueño, y aquí no se repiten.
@@ -35,6 +35,8 @@ Dos números aparecen en la tabla. Son los códigos con que PostgreSQL rechazó 
 | 11 | Geometría | Línea del tramo | `UseNpgsql(…, o => o.UseNetTopologySuite())` al configurar el proveedor (pide el paquete `Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite` 10.0.3, `Directory.Packages.props:L22`), y `HasColumnType("geometry(LineString, 4326)")`; SRID ILUSTRATIVO (nota 4) | La migración crea la extensión `postgis` (L890). `Linea` es `geometry(LineString,4326)`; una propiedad sin tipo declarado queda `geometry` y acepta otro tipo, un polígono (L894-L906) | [T-N2.2.3](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-2-3) |
 | 12 | Filtro global | Baja lógica | `HasQueryFilter(b => !b.DadoDeBaja)` | Sólo la columna `DadoDeBaja`: el filtro no está en la base, sino en el SQL de cada consulta de EF (L944). Con el filtro, 1 bacheo; sin él, 2; quien lee la tabla directo, como QGIS, ve 2 (L948-L949) | [T-N2.5.2](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-5-2) |
 | 13 | Proyección a DTO | Tramo que devuelve la API | `Select(t => new TramoResponse(…))` | Nada: no es un mapeo de EF. Leer la entidad entera trae también `CostoInternoPorKm` (L991); la proyección pide sólo `Codigo` y calcula la longitud en la base, como resta de las dos progresivas (L994), y no queda ninguna entidad seguida (L997). Lo que el DTO evita publicar es ese costo interno | [T-N3.1.5](Arquitectura-NET-Clean-3-API.md#t-n3-1-5) |
+| 14 | Entidad sin clave | Bacheos de un tramo que devuelve una función de la base | `HasNoKey().ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations())`, y la lectura con `FromSql($"SELECT * FROM bacheos_de_tramo({tramoId})")` | Ninguna tabla `BacheosDeTramo` (L2000); la función `bacheos_de_tramo`, que crea la migración con `migrationBuilder.Sql` (L2001). El `Where` de LINQ va alrededor de la función, con el `Guid` como parámetro (L2002-L2008), y no queda ninguna entidad seguida (L2011). Con sólo `HasNoKey()`, la migración crea la tabla `BacheosDeTramo` (paso 24, L2094-L2095) | [T-N2.7.6](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6) |
+| 15 | Función mapeada | Área bacheada de un tramo, calculada en la base | `HasDbFunction(…).HasName("area_bacheada_m2")` sobre un método estático, que fuera de una consulta lanza `NotSupportedException` | La función `area_bacheada_m2`, que crea la migración con `migrationBuilder.Sql` (L2071). El `Select` la llama dentro del SQL: `area_bacheada_m2(t."Id")` (L2073); un tramo sin bacheos da 0 (L2077). Fuera de LINQ, `NotSupportedException` (L2078) | [T-N2.7.6](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6) |
 
 ### Notas
 
@@ -54,7 +56,7 @@ Por eso las filas 6 y 7 llevan la progresiva en columnas propias. Microsoft lo d
 
 ### El ejemplo que la respalda
 
-**EJ-N2.15 (AC: construido y corrido el 2026-12-09).** Demuestra que cada fila compila, migra y corre: un contexto de EF Core por fila, con su migración `…_Inicial` generada con `dotnet ef migrations add`, aplicada a una base PostgreSQL con PostGIS, y una comprobación por fila (datos de prueba, el SQL de una consulta o un rechazo de la base). Precondiciones: el SDK de `global.json`; los paquetes de `Directory.Packages.props`; para el programa, PostgreSQL con PostGIS en `localhost:5432`; las pruebas no piden base. Resultado esperado: 13 pruebas en verde y las 13 filas migradas (`SALIDA.md`, pasos 3 y 4). Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, con `README.md` y `SALIDA.md`, revisión `aa7a889`.
+**EJ-N2.15 (AC: construido y corrido el 2026-12-09).** Demuestra que cada fila compila, migra y corre: un contexto de EF Core por fila, con su migración `…_Inicial` generada con `dotnet ef migrations add`, aplicada a una base PostgreSQL con PostGIS, y una comprobación por fila (datos de prueba, el SQL de una consulta o un rechazo de la base). Precondiciones: el SDK de `global.json`; los paquetes de `Directory.Packages.props`; para el programa, PostgreSQL con PostGIS en `localhost:5432`; las pruebas no piden base. Resultado esperado: 13 pruebas en verde y las 13 filas migradas (`SALIDA.md`, pasos 3 y 4); con las filas 14 y 15, sumadas el 2026-12-16, 17 pruebas en verde, las 15 filas y 2 de la función (`SALIDA.md`, pasos 22 y 28). Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, con `README.md` y `SALIDA.md`, revisión `022dbbd`.
 
 Entorno de la corrida: SDK 10.0.403 (`mcr.microsoft.com/dotnet/sdk:10.0.403`); base `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7.0, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`); `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio. Los dos contenedores se abren desde la raíz del repositorio (`SALIDA.md`, «Qué se corrió»):
 
@@ -79,7 +81,7 @@ Desde la carpeta del ejemplo, dentro del contenedor del SDK:
 dotnet tool restore                                          # dotnet-ef 10.0.12, del manifiesto de la raíz
 dotnet build EJ-N2.15-Anexo-Mapeos.slnx
 dotnet test EJ-N2.15-Anexo-Mapeos.slnx --no-build            # sin base: cada fila con su migración
-dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas      # las 13 filas contra la base
+dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- filas      # las 15 filas contra la base («filas 14 15» para algunas)
 dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- falla-tpt  # la falla de la nota 2
 ```
 
@@ -90,7 +92,7 @@ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- falla-tpt  # la fal
 - [ ] su dueño: un tema que la enseña, enlazado por su id.
 
 **Fuentes.**
-- EJ-N2.15: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, revisión `aa7a889`, corrida el 2026-12-09.
+- EJ-N2.15: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, revisión `022dbbd`, corrida el 2026-12-09.
 - Documentación de EF Core, consultada el 2026-12-08: relaciones, https://learn.microsoft.com/en-us/ef/core/modeling/relationships; tipos complejos, https://learn.microsoft.com/en-us/ef/core/modeling/complex-types; herencia, https://learn.microsoft.com/en-us/ef/core/modeling/inheritance; claves, https://learn.microsoft.com/en-us/ef/core/modeling/keys; índices, https://learn.microsoft.com/en-us/ef/core/modeling/indexes; conversiones, https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions; filtros globales, https://learn.microsoft.com/en-us/ef/core/querying/filters.
 - *What's New in EF Core 11*, https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew, abierta el 2026-12-09.
 - nuget.org, consultada el 2026-12-09: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/10.0.16 y https://www.nuget.org/packages/Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4 (historial de versiones y dependencias).

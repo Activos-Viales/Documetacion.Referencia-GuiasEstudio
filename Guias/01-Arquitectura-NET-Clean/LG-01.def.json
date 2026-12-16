@@ -1,6 +1,6 @@
 {
  "id": "LG-01",
- "version": "2.2.1",
+ "version": "2.2.2",
  "forma": "pizarra",
  "lienzo": {
   "ancho": 2400,
@@ -202,7 +202,7 @@
   "titulo": "Guía 1 · Arquitectura .NET Clean",
   "arco": "cómo se pasa del alta de un tramo escrita en el esquema que ya conocés (pantalla, servicio y acceso a datos) a una aplicación .NET 10 en capas Clean, con su base, su API y su panel, sabiendo en qué capa va cada pieza y por qué.",
   "pregunta": "¿Dónde va cada pieza del alta de un tramo, y quién puede depender de quién?",
-  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 123 temas · 3 partes",
+  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 127 temas · 3 partes",
   "como_leer": [
    "De arriba abajo, un paso por capítulo, en el orden de lectura de la guía.",
    "A la izquierda, el paso, su pregunta y todos sus temas (id en chico).",
@@ -1221,6 +1221,11 @@
        "T-N2.7.5",
        "Consulta con relaciones y proyección",
        "Include o un Select al DTO · no es la consulta de sólo lectura."
+      ],
+      [
+       "T-N2.7.6",
+       "SQL propio desde EF Core: consultas, funciones y procedimientos",
+       "FromSql, SqlQuery y ExecuteSql; CALL a un procedimiento y una función, con el dato como parámetro · no es el camino por omisión: la regla vive en el código."
       ]
      ]
     },
@@ -1285,17 +1290,19 @@
      "n": 20,
      "u": "U-N2.8",
      "nombre": "Herramientas de EF Core: la CLI dotnet ef, el scaffold y el registro del SQL",
-     "preg": "¿Qué programa genera la migración, cómo leo una base ajena y qué SQL mandó EF?",
+     "preg": "¿Qué programa genera la migración, cómo leo una base ajena y qué SQL mandó EF, ¿y quién manda en el esquema?",
      "capa": "Infrastructure (diseño)",
      "art": {
-      "t": "EJ-N2.16 CLI, scaffold y registro",
-      "ej": "existente",
+      "t": "EJ-N2.16 · EJ-N2.19 CLI, scaffold, registro y línea base",
+      "ej": "existentes · CLI, línea base",
       "l": [
        "dotnet ef, herramienta",
        "  local y versionada",
        "EntityFrameworkCore.Design",
        "dbcontext scaffold",
-       "LogTo(...)"
+       "LogTo(...)",
+       "migración inicial anotada",
+       "  como aplicada: línea base"
       ]
      },
      "ejemplo": {
@@ -1326,6 +1333,16 @@
        "T-N2.8.3",
        "El registro del SQL",
        "LogTo y el registro de .NET · no es la auditoría de fecha y autor."
+      ],
+      [
+       "T-N2.8.4",
+       "Tres estrategias para el esquema",
+       "Quién es la fuente de verdad: la clase, la base o el camino mixto · no se mezclan dos sobre las mismas tablas."
+      ],
+      [
+       "T-N2.8.5",
+       "De una base existente a migraciones: la línea base",
+       "Scaffold, primera migración y su anotación como aplicada · no es volver al scaffold después."
       ]
      ]
     },
@@ -2549,5 +2566,5 @@
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
- "rotulo": "LG-01 2.2.1 · pizarra · 2026-12-12"
+ "rotulo": "LG-01 2.2.2 · pizarra · 2026-12-16"
 }
