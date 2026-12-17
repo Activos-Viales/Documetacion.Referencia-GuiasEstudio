@@ -1869,7 +1869,7 @@ $ psql -h 127.0.0.1 -U postgres -d anexo_fila11 -c "SELECT Find_SRID('public', '
 | 14 Entidad sin clave | Con sólo `HasNoKey()`, `migrations add` **crea una tabla** para la clase de lectura (`BacheosDeTramo`, paso 24). Con `.ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations())`, la migración crea `Tramos`, `Bacheos` y la función, y **no** la tabla (en la base, 0 tablas `BacheosDeTramo`). `FromSql($"SELECT * FROM bacheos_de_tramo({tramoId})")` manda el `Guid` como parámetro (`@p0`), y el `Where` de LINQ se compone encima: `SELECT … FROM (SELECT * FROM bacheos_de_tramo(@p0)) AS a WHERE a."AreaM2" > 1.0`. Después de leer, 0 entidades seguidas. La base guarda la función con `numeric` sin precisión en el resultado: los `(9,3)` y `(7,2)` del `RETURNS TABLE` no quedan |
 | 15 Función mapeada | `HasDbFunction(…).HasName("area_bacheada_m2")` sobre un método estático: el `Select` se traduce a `SELECT t."Codigo", area_bacheada_m2(t."Id") AS "AreaM2" FROM "Tramos" AS t`. Un tramo sin bacheos da 0 (el `coalesce` de la función). Llamado fuera de una consulta, el método lanza `NotSupportedException` |
 
-- **Quitar `ExcludeFromMigrations` no lo ve la prueba de la migración y el modelo** (paso 25): `HasPendingModelChanges` sigue en `False`; se espera que sea porque la tabla ya está en la instantánea del modelo (no medido). La prueba de la función no se corrió en ese paso, y no debería verlo: lee la migración, que no cambia. Sí lo vería la próxima migración de una base nueva (paso 24). Una prueba que mire el modelo de diseño queda pendiente.
+- **Quitar `ExcludeFromMigrations` no lo ve la prueba de la migración y el modelo** (paso 25): `HasPendingModelChanges` sigue en `False`; se espera que sea porque la tabla ya está en la instantánea del modelo (no medido). La prueba de la función no se corrió en ese paso, y no debería verlo: lee la migración, que no cambia. Sí lo vería la próxima migración de una base nueva (paso 24). Una prueba que mire el modelo de diseño quedaba pendiente: la agrega la quinta corrida (paso 35).
 - **Lo que no muestra:** `ToView(null)` como otra forma de dejar la entidad fuera, una función tabular mapeada con `HasDbFunction` y los procedimientos (EJ-N2.17 y EJ-N2.19).
 
 ### Salida completa
@@ -2239,4 +2239,123 @@ Failed!  - Failed:     1, Passed:    14, Skipped:     0, Total:    15, Duration:
 $ cp /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Filas/Fila15FuncionMapeada.cs && echo repuesto
 repuesto
 [rc=0]
+```
+
+## Quinta corrida · la prueba de la función mira también el modelo de diseño (T-N2.7.6)
+
+### Qué se corrió
+
+- **Fecha:** 2026-12-17, de 07:34:46 a 07:35:19 (hora de Argentina; 10:34:46 a 10:35:19 UTC, como la muestra el contenedor).
+- **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; `postgis/postgis:18-3.7`, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, las mismas de las otras corridas.
+- **Cómo:** la base y el SDK como en la primera corrida. **Qué cambió:** la prueba `La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave` suma una aserción: en el modelo de diseño (`db.GetService<IDesignTimeModel>().Model`, del espacio de nombres `Microsoft.EntityFrameworkCore.Metadata`, en el paquete `Microsoft.EntityFrameworkCore`), toda entidad sin clave con tabla tiene `IsTableExcludedFromMigrations()`. Es el modelo que usa `migrations add`; `db.Model`, el de ejecución, no sirve para esto: leída ahí, la aserción daba rojo también con la fila correcta. La cuenta no cambia: 17 pruebas.
+- **Los rojos** (pasos 35 y 36) se provocaron en una copia del ejemplo, con `sed`, y se repusieron desde su copia; el paso 37 corre las 17 otra vez.
+
+### Resultado, paso por paso
+
+| Paso | Qué | rc | Resultado |
+| --- | --- | --- | --- |
+| 32 | `dotnet build` | 0 | 0 avisos, 0 errores |
+| 33 | `dotnet test` | 0 | **17 de 17** |
+| 34 | `filas 14 15` contra la base | 1 | el programa sale con 0; el rc 1 es del `grep -c FALLA`, que cuenta 0 líneas |
+| 35 | Rojo 1 otra vez: la fila 14 sin `ExcludeFromMigrations` | 0 | **ahora rojo:** 1 de 17, la fila 14 en la prueba de la función (`But was: < "BacheosDeTramo" >`). La prueba de la migración y el modelo sigue sin verlo, como en el paso 25 |
+| 36 | Rojo 5: la migración de la fila 14 crea la tabla `BacheosDeTramo` | 0 | rojo: 1 de 2, la fila 14 (`tablas.Intersect(sinClave)`) |
+| 37 | Repuesto: las 17 pruebas | 0 | 17 de 17 |
+
+- **Lo que mide cada cláusula de la prueba de la función:** la función que crea la migración (paso 26), ninguna tabla para una entidad sin clave en la migración escrita (paso 36), la entidad sin clave fuera de las migraciones en el modelo (paso 35) y el nombre de la función mapeada (paso 27).
+
+### Salida completa
+
+Como las de arriba: cada orden empieza con `$` y termina con `[rc=…]`; los `###` separan los pasos. En esta corrida las líneas `$` muestran la orden tal como se escribió, con sus comillas.
+
+```text
+2026-12-17T10:34:46+00:00
+### 32. La compilación, con la prueba del modelo de diseño
+$ dotnet tool restore > /dev/null && dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | tail -n 4
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.49
+[rc=0]
+
+### 33. Las pruebas
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx --no-build --logger 'console;verbosity=normal' 2>&1 | grep -E '^ *(Passed|Failed) |Total|Passed!|Failed!'
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 01 · Uno a muchos · Tramo y sus bacheos) [390 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 02 · Uno a uno · Tramo y su ficha de superficie) [21 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 03 · Muchos a muchos · Tramos y campañas) [51 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 04 · Objeto de valor · Progresiva de inicio y fin) [17 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 05 · Herencia TPH · Elementos en una tabla) [30 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 06 · Herencia TPT · Una tabla por tipo) [12 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 07 · Herencia TPC · Una tabla por tipo concreto) [14 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 08 · Clave compuesta · Valor de catálogo por catálogo y código) [3 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 09 · Índice único · Código del tramo) [2 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 10 · Conversión · Estado del bacheo como texto) [8 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 11 · Geometría · Línea del tramo) [56 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 12 · Filtro global · Baja lógica) [4 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 13 · Proyección a DTO · Tramo que devuelve la API) [2 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 14 · Entidad sin clave · Lo que devuelve una función de la base) [6 ms]
+  Passed La_fila_tiene_su_migracion_y_el_modelo_no_cambio_desde_entonces(Fila 15 · Función mapeada · El área bacheada de un tramo, calculada en la base) [11 ms]
+  Passed La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave(Fila 14 · Entidad sin clave) [5 ms]
+  Passed La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave(Fila 15 · Función mapeada) [2 ms]
+Total tests: 17
+ Total time: 1.2564 Seconds
+[rc=0]
+
+### 34. Las filas 14 y 15 contra la base
+$ dotnet run --no-build --project src/EJ-N2.15.Anexo.Mapeos -- filas 14 15 > /tmp/f1415.txt 2>&1; echo "rc del programa: $?"; grep -c FALLA /tmp/f1415.txt
+rc del programa: 0
+0
+[rc=1]
+
+### 35. Rojo 1 otra vez: la fila 14 sin ExcludeFromMigrations (en una copia)
+$ dotnet tool restore > /dev/null && dotnet build EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | grep -E ' (Warning|Error)\(s\)'
+    0 Warning(s)
+    0 Error(s)
+[rc=0]
+
+$ cp src/EJ-N2.15.Anexo.Mapeos/Filas/Fila14EntidadSinClave.cs /tmp/copia.cs && sed -i 's|            .ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations());|            ;|' src/EJ-N2.15.Anexo.Mapeos/Filas/Fila14EntidadSinClave.cs && diff /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Filas/Fila14EntidadSinClave.cs
+47c47
+<             .ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations());
+---
+>             ;
+[rc=1]
+
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | grep -E '^ *(Failed|Passed|Expected|But was|  Expected|Assert)|Failed!|Passed!|error CS' | head -n 12
+  Failed La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave(Fila 14 · Entidad sin clave) [18 ms]
+     Assert.That(sinClaveEnMigraciones, Is.Empty)
+  Expected: <empty>
+  But was:  < "BacheosDeTramo" >
+Failed!  - Failed:     1, Passed:    16, Skipped:     0, Total:    17, Duration: 929 ms - Anexo.Mapeos.Tests.dll (net10.0)
+[rc=0]
+
+$ cp /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Filas/Fila14EntidadSinClave.cs && echo repuesto
+repuesto
+[rc=0]
+
+### 36. Rojo 5: la migración de la fila 14 crea la tabla de la entidad sin clave
+$ cp src/EJ-N2.15.Anexo.Mapeos/Migraciones/Fila14/20261216163400_Inicial.cs /tmp/copia.cs && sed -i 's|name: "Bacheos",|name: "BacheosDeTramo",|' src/EJ-N2.15.Anexo.Mapeos/Migraciones/Fila14/20261216163400_Inicial.cs && diff /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Migraciones/Fila14/20261216163400_Inicial.cs
+27c27
+<                 name: "Bacheos",
+---
+>                 name: "BacheosDeTramo",
+[rc=1]
+
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx -nologo --filter 'FullyQualifiedName~La_migracion_crea_la_funcion' 2>&1 | grep -E '^ *(Failed|Passed|Expected|But was|  Expected|Assert)|Failed!|Passed!|error CS' | head -n 12
+  Failed La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave(Fila 14 · Entidad sin clave) [510 ms]
+     Assert.That(tablas.Intersect(sinClave), Is.Empty)
+  Expected: <empty>
+  But was:  < "BacheosDeTramo" >
+Failed!  - Failed:     1, Passed:     1, Skipped:     0, Total:     2, Duration: 528 ms - Anexo.Mapeos.Tests.dll (net10.0)
+[rc=0]
+
+$ cp /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Migraciones/Fila14/20261216163400_Inicial.cs && echo repuesto
+repuesto
+[rc=0]
+
+### 37. Repuesto: las 17 pruebas otra vez
+$ dotnet test EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | grep -E 'Passed!|Failed!'
+Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 977 ms - Anexo.Mapeos.Tests.dll (net10.0)
+[rc=0]
+
+2026-12-17T10:35:19+00:00
 ```

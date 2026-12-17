@@ -58,7 +58,7 @@ dotnet ef database update --project src/EJ-N2.19.LineaBase
 
 # 8. los dos caminos: una base vacía y el diff de los esquemas
 dotnet ef database update --project src/EJ-N2.19.LineaBase \
-  --connection "Host=localhost;Port=5432;Database=tramos_nueva;Username=postgres;Password=guias"
+  --connection "${ConnectionStrings__Tramos/Database=tramos;/Database=tramos_nueva;}"   # la misma cadena, otra base
 docker exec ej-n2-19-pg pg_dump -U postgres -s -d tramos | grep -v '^\\\(un\)\?restrict ' > tramos.sql
 docker exec ej-n2-19-pg pg_dump -U postgres -s -d tramos_nueva | grep -v '^\\\(un\)\?restrict ' > tramos_nueva.sql
 diff -u tramos.sql tramos_nueva.sql

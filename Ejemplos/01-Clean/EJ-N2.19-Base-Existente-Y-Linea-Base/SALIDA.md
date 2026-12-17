@@ -27,7 +27,7 @@ docker stop ej-n2-19-pg
 
 - **Desde dónde se corrió:** sobre una copia de la carpeta que empezó sólo con el `.slnx`, el `.csproj` y `sql/`. Lo que se escribe a mano (`Program.cs`, `FabricaDeDiseno.cs`, `Tramo.Propio.cs`, las propiedades de los pasos 3b y 7 y el bloque del paso 8) se copió de una carpeta aparte, montada en `/a-mano`, y dos guiones de `awk` (`agregar-antes.sh` y `reponer.sh`) insertaron los bloques; cada inserción se muestra con `diff -u`. La carpeta publicada es el estado final de esa copia, sin `bin/` ni `obj/`.
 - **Las tres bases** viven en el mismo contenedor: `tramos`, la heredada (pasos 1 a 7); `tramos_nueva`, creada desde cero con la línea base sin reponer (paso 8a), y `tramos_nueva_2`, con la línea base repuesta (paso 8d). El usuario y la clave son los del contenedor de prueba, ILUSTRATIVOS.
-- **La cadena del *scaffold*** sale de la variable de entorno (`"$ConnectionStrings__Tramos"`, que expande el *shell*): la clave no se escribe en la orden y, con `--no-onconfiguring`, tampoco queda en el código generado (paso 2: `grep -c "Password"` da 0). La forma `"Name=ConnectionStrings:Tramos"` de EJ-N2.16 se resuelve con la configuración de un programa con *host*; este proyecto de consola no tiene *host*, y esa forma no se probó aquí: SIN VERIFICAR.
+- **La cadena del *scaffold*** sale de la variable de entorno (`"$ConnectionStrings__Tramos"`, que expande el *shell*): la clave no se escribe en la orden y, con `--no-onconfiguring`, tampoco queda en el código generado (paso 2: `grep -c "Password"` da 0). La forma `"Name=ConnectionStrings:Tramos"` de EJ-N2.16 se resuelve con la configuración de un programa con *host*; este proyecto de consola no tiene *host*, y esa forma no se probó aquí: SIN VERIFICAR. La de las bases nuevas (pasos 8a y 8d) sale de la misma variable: `"${ConnectionStrings__Tramos/Database=tramos;/Database=tramos_nueva;}"` le cambia sólo el nombre de la base al expandirla, y la clave tampoco se escribe en la orden. La corrida registrada escribió la cadena entera, con la clave del contenedor de prueba; expandida, la forma de la variable da la misma cadena, así que la salida es la misma.
 - **`psql` y `pg_dump`** corren en la base, con `docker exec`. La imagen del SDK no trae `psql`: desde el SDK, los cambios de la base (pasos 3a, 3b y 6) los manda el programa del ejemplo (`dotnet run -- sql <archivo>`), con Npgsql, el archivo entero como una sola orden.
 - **`pg_dump` 18.7** escribe una línea `\restrict` al principio y `\unrestrict` al final, con una clave al azar distinta en cada volcado; el `grep -v` de los pasos 8b y 8e las saca para que el `diff` compare sólo el esquema.
 - **Dos intentos que no quedaron en la salida:** el primero de la corrida de los pasos 0 a 8a falló en el *scaffold* (`NETSDK1004: Assets file … not found`: el proyecto no se había restaurado); se sumó el `dotnet build` del paso 2, antes del *scaffold*, y la base no había cambiado (se comprobó: las mismas tablas y columnas). El primero de los pasos 8c y 8d escribió la reposición y compiló (eso es el paso 8c de abajo), y las tres órdenes `dotnet ef` siguientes dieron `Run "dotnet tool restore" to make the "dotnet-ef" command available.`: el SDK nuevo no tenía la herramienta; el paso 8d la restaura y las repite.
@@ -773,7 +773,7 @@ RN99990020  RN9999  km 20.000 a 32.500  ripio
 [rc=0]
 
 ### 8a. Los dos caminos: una base vacía con database update (la línea base, sin reponer)
-$ dotnet ef database update --project src/EJ-N2.19.LineaBase --no-build --connection "Host=localhost;Port=5432;Database=tramos_nueva;Username=postgres;Password=guias"
+$ dotnet ef database update --project src/EJ-N2.19.LineaBase --no-build --connection "${ConnectionStrings__Tramos/Database=tramos;/Database=tramos_nueva;}"
 An error occurred using the connection to database 'tramos_nueva' on server 'tcp://localhost:5432'.
 Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
 Applying migration '20261216164201_LineaBase'.
@@ -942,7 +942,7 @@ $ dotnet ef migrations list --project src/EJ-N2.19.LineaBase --no-build
 20261216164213_SumaFechaDeRelevamiento
 [rc=0]
 
-$ dotnet ef database update --project src/EJ-N2.19.LineaBase --no-build --connection "Host=localhost;Port=5432;Database=tramos_nueva_2;Username=postgres;Password=guias"
+$ dotnet ef database update --project src/EJ-N2.19.LineaBase --no-build --connection "${ConnectionStrings__Tramos/Database=tramos;/Database=tramos_nueva_2;}"
 An error occurred using the connection to database 'tramos_nueva_2' on server 'tcp://localhost:5432'.
 Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
 Applying migration '20261216164201_LineaBase'.

@@ -244,7 +244,7 @@ dotnet run --no-build --project src/EJ-N2.17.Contraste -- D-EF D-EF-1 INY Q F-1 
 ```
 
 - **Códigos de salida:** 0, 0 y 0. `dotnet build`: 0 avisos, 0 errores (el `FromSqlRaw` armado con `+` de INY no dio ningún aviso del analizador). **Lo de antes sigue andando:** la salida de `-- A B C B-1 B-2 C-1 D` es la «Salida completa» de arriba, con `diff` vacío después de normalizar los milisegundos.
-- **Las comprobaciones.** Cada variante nueva termina en una o más líneas «Comprobación: bien» o «EN ROJO»; si una queda en rojo, el programa sale con 1. Para verlas fallar, en una copia del ejemplo se cambió: D-EF sin transacción y D-EF-1 con ella, y sin `CommitAsync`; INY con `FromSqlRaw` y el `+` en lugar del texto interpolado; `max` en lugar de `sum` en `area_bacheada_m2`; `"AreaM2" * 2` en `bacheos_de_tramo`; `count(*) + 1` en el procedimiento. Resultado: «Comprobaciones en rojo: 8» (las ocho, una vez cada una), código de salida 1. El ejemplo publicado no lleva esos cambios.
+- **Las comprobaciones.** Cada variante nueva termina en una o más líneas «Comprobación: bien» o «EN ROJO»; si una queda en rojo, el programa sale con 1. Para verlas fallar, en una copia del ejemplo se cambió: D-EF sin transacción y D-EF-1 con ella, y sin `CommitAsync`; INY con `FromSqlRaw` y el `+` en lugar del texto interpolado; `max` en lugar de `sum` en `area_bacheada_m2`; `"AreaM2" * 2` en `bacheos_de_tramo`; `count(*) + 1` en el procedimiento. Resultado: «Comprobaciones en rojo: 8», código de salida 1. El programa emite nueve comprobaciones: quedan en rojo todas menos la de D-EF con el código libre, que es de control. Esa da bien con la transacción y sin ella, así que no separa D-EF de D-EF-1: lo que los separa es el código repetido. El ejemplo publicado no lleva esos cambios.
 
 ### Lo que se lee
 
@@ -258,7 +258,7 @@ dotnet run --no-build --project src/EJ-N2.17.Contraste -- D-EF D-EF-1 INY Q F-1 
 
 **SIN VERIFICAR** (no se corrió): la forma (2) de P-OUT; un `SqlQuery` compuesto sobre el `CALL`; si el analizador avisa ante un `FromSqlRaw` con texto interpolado (con `+` no avisó); el error cuando un procedimiento confirma dentro de una transacción; nada de esto en SQL Server.
 
-### Salida (D-EF-1 con el código libre, recortada)
+### Salida de las siete variantes (recortada: D-EF-1 con el código libre)
 
 ```text
 $ dotnet run --no-build --project src/EJ-N2.17.Contraste -- D-EF D-EF-1 INY Q F-1 F-2 P-OUT

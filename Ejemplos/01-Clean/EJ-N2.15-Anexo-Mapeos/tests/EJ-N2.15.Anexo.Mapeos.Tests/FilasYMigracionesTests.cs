@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
 
@@ -48,7 +49,9 @@ public class FilasYMigracionesTests
 
     /// <summary>
     /// Falla si la migración no crea la función que la fila usa, si crea una tabla para una entidad
-    /// sin clave, o si la función que el modelo mapea (HasDbFunction) no es la que crea la migración.
+    /// sin clave, si el modelo deja una entidad sin clave dentro de las migraciones (sin ExcludeFromMigrations,
+    /// la próxima migración le crearía su tabla), o si la función que el modelo mapea (HasDbFunction)
+    /// no es la que crea la migración.
     /// </summary>
     [TestCaseSource(nameof(FilasConFuncion))]
     public void La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave(FilaContext db, string funcion, bool mapeada)
@@ -64,6 +67,15 @@ public class FilasYMigracionesTests
 
             Assert.That(sql, Has.Some.Contains($"CREATE FUNCTION {funcion}("));
             Assert.That(tablas.Intersect(sinClave), Is.Empty);
+
+            // ExcludeFromMigrations se lee en el modelo de diseño (IDesignTimeModel), el que usa «migrations add»:
+            // leída en db.Model, el modelo de ejecución, esta comprobación da rojo también con la fila correcta.
+            var diseno = db.GetService<IDesignTimeModel>().Model;
+            var sinClaveEnMigraciones = diseno.GetEntityTypes()
+                .Where(e => e.FindPrimaryKey() is null && e.GetTableName() is not null && !e.IsTableExcludedFromMigrations())
+                .Select(e => e.GetTableName()).ToList();
+            Assert.That(sinClaveEnMigraciones, Is.Empty);
+
             if (mapeada)
                 Assert.That(db.Model.GetDbFunctions().Select(f => f.Name), Has.Member(funcion));
         }
