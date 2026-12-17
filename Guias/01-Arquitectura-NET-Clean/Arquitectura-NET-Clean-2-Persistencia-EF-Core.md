@@ -2642,7 +2642,7 @@ Lo rechaza la base, no EF Core: el `DELETE` salió, y PostgreSQL devolvió el er
 - **Demuestra** las 13 filas del anexo de mapeos, cada una un contexto de EF Core con su migración: el script, lo que queda en PostgreSQL (leído del catálogo de la base) y una comprobación (datos, el SQL de una consulta o un rechazo de la base). Más la falla provocada de [T-N2.7.4](#t-n2-7-4). No es parte de la cadena del tramo: las clases son mínimas, con propiedades públicas, y los nombres son ILUSTRATIVOS.
 - **Precondiciones.** El SDK 10.0.403; `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio (`dotnet tool restore`); un PostgreSQL con PostGIS en `localhost:5432` o la conexión en `ANEXO_PG`. **El programa borra y vuelve a crear las bases `anexo_filaNN`.** Las pruebas no piden base.
 - **Resultado esperado.** 13 pruebas en verde (cada fila tiene su migración, y su modelo no cambió desde que se generó); las 13 filas migran y corren contra la base; con EF Core 10.0.12 y Npgsql 10.0.3, y también con 10.0.16 y 10.0.4, con el mismo resultado salvo la versión que queda en el historial de migraciones.
-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` del repositorio de guías (`README.md` y `SALIDA.md`), revisión `022dbbd`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest que EJ-N2.14.
+- **Dónde.** `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` del repositorio de guías (`README.md` y `SALIDA.md`), revisión `c8a6e00`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest que EJ-N2.14.
 
 ```bash
 dotnet tool restore                                          # dotnet-ef 10.0.12, del manifiesto de la raíz
@@ -2829,7 +2829,7 @@ En C1, con B el practicante corre las filas 5 a 7 de EJ-N2.15, compara lo que qu
 
 #### 4. Ejemplos concretos
 
-**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 5 a 7 y la falla.** Corrida: `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- filas 5 6 7` y `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- falla-tpt`. Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, pasos 4 a 7, revisión `022dbbd`.
+**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 5 a 7 y la falla.** Corrida: `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- filas 5 6 7` y `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- falla-tpt`. Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, pasos 4 a 7, revisión `c8a6e00`.
 
 **Fila 5, TPH** (`src/EJ-N2.15.Anexo.Mapeos/Filas/Fila05HerenciaTph.cs`). La jerarquía:
 
@@ -2996,7 +2996,7 @@ Las filas 5 a 7 del anexo de mapeos ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF
 - Microsoft Learn, [*Inheritance - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/inheritance), consultada el 2026-12-09.
 - Microsoft Learn, [*What's New in EF Core 11*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew), consultada el 2026-12-09 (la cita está también en `EJ-N2.15-Anexo-Mapeos/SALIDA.md`).
 - Microsoft Learn, [*Complex Types - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/complex-types), consultada el 2026-12-09.
-- Repositorio de guías, revisión `022dbbd`: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (filas 5 a 7, `Fallas/` y `SALIDA.md`, 2026-12-09).
+- Repositorio de guías, revisión `c8a6e00`: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (filas 5 a 7, `Fallas/` y `SALIDA.md`, 2026-12-09).
 - `Caso-De-Estudio.md`, catálogo v1, §5.1 (tipos de activo).
 
 <a id="t-n2-7-5"></a>
@@ -3241,7 +3241,7 @@ Las tres, en [*SQL Queries*](https://learn.microsoft.com/en-us/ef/core/querying/
 
 Microsoft: «While this syntax may look like regular C# string interpolation, the supplied value is wrapped in a `DbParameter`… This makes FromSql safe from SQL injection attacks»; en cambio, «the FromSqlRaw method can be vulnerable to SQL injection attacks, if improperly used»; y `ExecuteSql` «protects against SQL injection by using safe parameterization, just like FromSql» ([*SQL Queries*](https://learn.microsoft.com/en-us/ef/core/querying/sql-queries)). Las variantes `…Raw` (`FromSqlRaw`, `SqlQueryRaw`, `ExecuteSqlRaw`) reciben un texto ya armado, para cuando una parte no puede ser parámetro, como el nombre de una columna; la responsabilidad pasa a quien escribe: «always make sure values are either from a safe origin, or are properly sanitized» (misma página). Las dos que la guía ya usó están bien, porque no entra nada de afuera: la prueba de QGIS de [T-N2.2.2](#t-n2-2-2) («los valores son constantes de la prueba») y el texto fijo de [T-N2.9.4](#t-n2-9-4).
 
-**Qué no es:** una protección del compilador. En la corrida de EJ-N2.17, el `FromSqlRaw` armado con `+` compiló con 0 avisos (`EJ-N2.17/SALIDA.md` L246). Si el analizador avisa ante un `FromSqlRaw` con texto interpolado queda SIN VERIFICAR: no se corrió.
+**Qué no es:** una protección del compilador con la que se pueda contar. El analizador de EF Core avisa (EF1002) cuando el texto de `ExecuteSqlRawAsync` se arma interpolado, como ya mostró [T-N2.2.2](#t-n2-2-2): su prueba lo apaga con `#pragma warning disable EF1002` (`EJ-N2.10/…/ConBase/GeometriaTests.cs` L13-L15). Con `+` no avisa: en la corrida de EJ-N2.17, el `FromSqlRaw` armado con `+` compiló con 0 avisos (`EJ-N2.17/SALIDA.md` L246). Si avisa ante un `FromSqlRaw` con texto interpolado queda SIN VERIFICAR: no se corrió.
 
 **(c) Si guardo con `SaveChangesAsync` y después llamo a un procedimiento, ¿quedan los dos en la misma transacción?**
 
@@ -3298,7 +3298,7 @@ En EJ-N2.17 la función y el procedimiento van en `Base/esquema.sql`, porque ese
 
 #### 4. Ejemplos concretos
 
-**EJ-N2.17 (ver [T-N2.9.1](#t-n2-9-1)), sección «SQL propio desde EF».** Siete variantes del mismo programa, sin `tests/`: cada una termina en una o más líneas «Comprobación: bien» o «EN ROJO», y con un rojo el programa sale con 1. Dónde: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (en adelante `EJ-N2.17/`), código en `src/EJ-N2.17.Contraste/Application/SqlPropioConEf.cs` e `Infrastructure/Ef/BacheoDeTramo.cs`, salida en `EJ-N2.17/SALIDA.md` L230-L365 (2026-12-16, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7; revisión `022dbbd`). Los contenedores se abren como en `EJ-N2.17/SALIDA.md` L12-L26; adentro del SDK:
+**EJ-N2.17 (ver [T-N2.9.1](#t-n2-9-1)), sección «SQL propio desde EF».** Siete variantes del mismo programa, sin `tests/`: cada una termina en una o más líneas «Comprobación: bien» o «EN ROJO», y con un rojo el programa sale con 1. Dónde: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (en adelante `EJ-N2.17/`), código en `src/EJ-N2.17.Contraste/Application/SqlPropioConEf.cs` e `Infrastructure/Ef/BacheoDeTramo.cs`, salida en `EJ-N2.17/SALIDA.md` L230-L365 (2026-12-16, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7; revisión `c8a6e00`). Los contenedores se abren como en `EJ-N2.17/SALIDA.md` L12-L26; adentro del SDK:
 
 ```bash
 dotnet build EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo.slnx
@@ -3343,13 +3343,13 @@ El método `AreaBacheadaM2` lanza `NotSupportedException` si se llama fuera de u
 
 **P-OUT: el parámetro `INOUT`.** El programa tiene dos formas, en orden fijo, y corrió la primera (`EJ-N2.17/SALIDA.md` L257, L358-L365): `SqlQuery<CantidadDeBacheos>($"CALL contar_bacheos_de_tramo({tramoId}, NULL)").ToListAsync()`, con `NULL` en el lugar del `INOUT`, devuelve una fila con la columna `cantidad` («cantidad=2»), que se lee con `[Column("cantidad")]` (`SqlPropioConEf.cs` L234-L238) y sin componer. La segunda forma, un `NpgsqlParameter` con `Direction = InputOutput` en `ExecuteSqlRaw`, no hizo falta: SIN VERIFICAR. Tampoco se corrió un `SqlQuery` compuesto sobre un `CALL` (`SALIDA.md` L259).
 
-**Las comprobaciones fallan cuando deben.** En una copia, con los dos `CALL` intercambiados, `FromSqlRaw` y `+` en INY y las tres funciones alteradas: «Comprobaciones en rojo: 8», código de salida 1 (`EJ-N2.17/SALIDA.md` L247). Lo de antes sigue andando: `-- A B C B-1 B-2 C-1 D` da la «Salida completa» publicada (L246).
+**Las comprobaciones fallan cuando deben.** En una copia, con D-EF sin transacción y D-EF-1 con ella, `FromSqlRaw` y `+` en INY y las tres funciones alteradas: «Comprobaciones en rojo: 8», código de salida 1 (`EJ-N2.17/SALIDA.md` L247). El programa emite nueve: la de D-EF con el código libre es de control, da bien con la transacción y sin ella, y no separa D-EF de D-EF-1; los separa el código repetido (misma línea). Lo de antes sigue andando: `-- A B C B-1 B-2 C-1 D` da la «Salida completa» publicada (L246).
 
 **EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 14 y 15, con su migración.** Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, «Cuarta corrida» (L1838-L2242; 2026-12-16; EF Core 10.0.12 con Npgsql 10.0.3, y 10.0.16 con 10.0.4). Cada fila tiene su contexto en `src/EJ-N2.15.Anexo.Mapeos/Filas/` y una migración `Inicial` a la que se agregó a mano el `migrationBuilder.Sql` que crea la función en `Up` y la borra en `Down` (`Migraciones/Fila14/20261216163400_Inicial.cs` L52 y L65; `Fila15/20261216163402_Inicial.cs` L51 y L64).
 
 - **La falla provocada (paso 24, L2088-L2114):** con sólo `HasNoKey()`, `dotnet ef migrations add` genera `migrationBuilder.CreateTable(name: "BacheosDeTramo", …)` con sus tres columnas: la clase de lectura gana una tabla que nadie va a llenar. Con `.ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations())` la migración crea `Tramos`, `Bacheos` y la función, y en la base quedan «tablas "BacheosDeTramo" en la base: 0» (L2000).
 - **La fila 15:** `HasDbFunction(…).HasName("area_bacheada_m2")` traduce el `Select` a `SELECT t."Codigo", area_bacheada_m2(t."Id") AS "AreaM2" FROM "Tramos" AS t`; un tramo sin bacheos da 0, por el `coalesce` de la función (L1870).
-- **Las pruebas:** 17 de 17 (L1852), entre ellas `La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave`, que se pone en rojo si cambia el nombre de la función (L1858-L1859). **No ve** que se quite `ExcludeFromMigrations` después de generar la migración: siguen 15 de 15 (paso 25, L1857), y el motivo no se midió. Hasta que una prueba lo vea, lo mira quien lee la migración (parte 6).
+- **Las pruebas:** 17 de 17 (L1852), entre ellas `La_migracion_crea_la_funcion_y_ninguna_tabla_para_una_entidad_sin_clave`, que se pone en rojo si cambia el nombre de la función (L1858-L1859). La prueba de la migración y el modelo **no ve** que se quite `ExcludeFromMigrations` después de generar la migración: siguen 15 de 15 (paso 25, L1857), y el motivo no se midió. Lo ve la de la función, que mira también el modelo de diseño (`IDesignTimeModel`): quitarlo da 1 de 17 en rojo (paso 35, L2324-L2328).
 
 **EJ-N2.19, paso 8** (`SALIDA.md`, pasos 8b a 8e): la función y el procedimiento de la base heredada, que el *scaffold* no lee, se reponen en la línea base con `migrationBuilder.Sql`. El detalle, en [T-N2.8.5](#t-n2-8-5).
 
@@ -3381,7 +3381,7 @@ El método `AreaBacheadaM2` lanza `NotSupportedException` si se llama fuera de u
 
 **No es malo, y se dice:** un `ExecuteSqlRaw` con un texto armado sólo con constantes, como la prueba de QGIS de [T-N2.2.2](#t-n2-2-2): no recibe nada de afuera.
 
-**Antipatrones.** Confiar en que el compilador avise ante SQL armado; un procedimiento que confirma por dentro llamado desde una transacción; esconder en la base una regla del dominio.
+**Antipatrones.** Confiar en que el analizador avise ante SQL armado: con `+` no avisó (`EJ-N2.17/SALIDA.md` L246); un procedimiento que confirma por dentro llamado desde una transacción; esconder en la base una regla del dominio.
 
 **Puntos clave.**
 - `FromSql` para entidades, `SqlQuery<T>` para un valor o un tipo suelto, `ExecuteSql` para una orden sin filas.
@@ -3417,7 +3417,7 @@ La tabla del tema, una fila por objeto de la base que usa la aplicación:
 **Fuentes** (todas consultadas el 2026-12-16).
 - Microsoft Learn: [*SQL Queries*](https://learn.microsoft.com/en-us/ef/core/querying/sql-queries) (actualizada el 2026-11-04); [*ExecuteSql*](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.relationaldatabasefacadeextensions.executesql); [*Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions); [*Keyless Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/keyless-entity-types); [*Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/entity-types); [*User-defined function mapping*](https://learn.microsoft.com/en-us/ef/core/querying/user-defined-function-mapping); [*What's New in EF Core 7.0*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-7.0/whatsnew); [*EXECUTE (Transact-SQL)*](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql).
 - PostgreSQL 18: [*User-Defined Procedures*](https://www.postgresql.org/docs/18/xproc.html), [*CALL*](https://www.postgresql.org/docs/18/sql-call.html). Npgsql: [*Basic usage*](https://www.npgsql.org/doc/basic-usage.html), [*EF Core 7.0 release notes*](https://www.npgsql.org/efcore/release-notes/7.0.html).
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (revisión `022dbbd`; `SALIDA.md`, «SQL propio desde EF», L230-L365, 2026-12-16; `Base/esquema.sql` L69-L93; `Application/SqlPropioConEf.cs`; `Infrastructure/Ef/ContrasteDbContext.cs` L20-L22 y L56-L62); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `022dbbd`; `SALIDA.md`, «Cuarta corrida», L1838-L2242, 2026-12-16); `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (revisión `022dbbd`; `SALIDA.md`, pasos 8b a 8e).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (revisión `c8a6e00`; `SALIDA.md`, «SQL propio desde EF», L230-L365, 2026-12-16; `Base/esquema.sql` L69-L93; `Application/SqlPropioConEf.cs`; `Infrastructure/Ef/ContrasteDbContext.cs` L20-L22 y L56-L62); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `c8a6e00`; `SALIDA.md`, «Cuarta corrida», L1838-L2242, 2026-12-16, y «Quinta corrida», L2244-L2361, 2026-12-17); `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (revisión `c8a6e00`; `SALIDA.md`, pasos 8b a 8e).
 
 <a id="u-n2-3"></a>
 ## U-N2.3 Evolución versionada del esquema
@@ -4926,7 +4926,7 @@ En C1, con el método tradicional (B) o con SDD (C), las estrategias son las mis
 
 #### 4. Ejemplos concretos
 
-**EJ-N2.19, pasos 1 a 3 y 7.** Una base que se hereda, la de quien viene de procedimientos almacenados, pasa por las tres estrategias. Dónde: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` del repositorio de guías (`README.md` y `SALIDA.md`; revisión `022dbbd`). Corrida del 2026-12-16 con el SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3, `dotnet-ef` 10.0.12 del manifiesto y `postgis/postgis:18-3.7`, que arrancó con PostgreSQL 18.7 (`SALIDA.md:L7`-`L9`). La base corre sin puertos publicados y con los datos en memoria, y el SDK en su red; las órdenes para abrir los dos contenedores están en `SALIDA.md:L12`-`L26`. Los datos (rutas `RN9999` y `RN9998`, tres tramos) son ILUSTRATIVOS.
+**EJ-N2.19, pasos 1 a 3 y 7.** Una base que se hereda, la de quien viene de procedimientos almacenados, pasa por las tres estrategias. Dónde: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` del repositorio de guías (`README.md` y `SALIDA.md`; revisión `c8a6e00`). Corrida del 2026-12-16 con el SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3, `dotnet-ef` 10.0.12 del manifiesto y `postgis/postgis:18-3.7`, que arrancó con PostgreSQL 18.7 (`SALIDA.md:L7`-`L9`). La base corre sin puertos publicados y con los datos en memoria, y el SDK en su red; las órdenes para abrir los dos contenedores están en `SALIDA.md:L12`-`L26`. Los datos (rutas `RN9999` y `RN9998`, tres tramos) son ILUSTRATIVOS.
 
 **Paso 1: la base heredada.** `sql/base-existente.sql` crea `rutas` y `tramos` con nombres en minúsculas, la restricción `ck_tramos_superficie`, un índice único, la vista `tramos_por_ruta`, la función `km_de_ruta` y el procedimiento `registrar_tramo`, y carga los tres tramos con `CALL registrar_tramo(…)`. Con `psql`, `\df` muestra las dos rutinas (`SALIDA.md:L103`-`L108`; recortada: sin la columna `Type`, que dice `func` y `proc`, y con los argumentos cortados):
 
@@ -5090,7 +5090,7 @@ La tabla de decisión es el artefacto del tema; se completa una vez por base, an
 - Microsoft Learn, [*Reverse Engineering - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), secciones «Repeated scaffolding» y «Scaffold once only», consultada el 2026-12-16.
 - Microsoft Learn, [*Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultada el 2026-12-16.
 - Microsoft Learn, [*Creating a Model*](https://learn.microsoft.com/en-us/ef/ef6/modeling/) y [*Compare EF Core & EF6*](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/), consultadas el 2026-12-16.
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (`README.md` y `SALIDA.md`, pasos 1 a 3 y 7, 2026-12-16; revisión `022dbbd`); [T-N2.8.2](#t-n2-8-2), paso 10 y «Criterios de calidad».
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (`README.md` y `SALIDA.md`, pasos 1 a 3 y 7, 2026-12-16; revisión `c8a6e00`); [T-N2.8.2](#t-n2-8-2), paso 10 y «Criterios de calidad».
 
 <a id="t-n2-8-5"></a>
 ### T-N2.8.5 De una base existente a migraciones: la línea base
@@ -5127,7 +5127,7 @@ Hay otra forma oficial, y esta guía no la enseña: vaciar la primera migración
 
 **Respuesta: creando una base vacía con las migraciones y comparando el esquema de las dos, con `pg_dump -s` y `diff`. Es la compuerta del tema: todo lo demás sale en verde con una línea base incompleta.**
 
-Es el «Test both paths before deployment» de la cita: la base existente, anotada, y la nueva, creada desde cero. `migrations list` sin pendientes y `has-pending-model-changes` sin cambios ([T-N2.3.3](#t-n2-3-3)) miran el modelo contra las migraciones, no contra la base: los dos dieron verde en EJ-N2.19 antes de la reposición (pasos 6 y 8d, `SALIDA.md:L710`-`L716` y `L936`-`L942`). Lo que falta en la base nueva lo muestra sólo la comparación de los dos esquemas (paso 8b).
+Es el «Test both paths before deployment» de la cita: la base existente, anotada, y la nueva, creada desde cero. `migrations list` sin pendientes y `has-pending-model-changes` sin cambios ([T-N2.3.3](#t-n2-3-3)) miran el modelo contra las migraciones, no contra la base: los dos dieron verde en EJ-N2.19 antes de la reposición (paso 6, `SALIDA.md:L710`-`L716`) y otra vez después (paso 8d, `L936`-`L942`). Lo que falta en la base nueva lo muestra sólo la comparación de los dos esquemas (paso 8b).
 
 **¿Cómo vuelve lo que el *scaffold* no leyó?**
 
@@ -5150,7 +5150,7 @@ En C1, con B o con C, los pasos son los mismos. Con C, la tarea de la línea bas
 
 #### 4. Ejemplos concretos
 
-**EJ-N2.19 (ver [T-N2.8.4](#t-n2-8-4)), pasos 4 a 8.** La base `tramos` llega al paso 4 con el código del *scaffold* dentro del proyecto y dos columnas que sumó la base (`ancho_m` y `observaciones`). Dónde: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/SALIDA.md`, pasos 4 a 8e (2026-12-16, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7; revisión `022dbbd`). Las tres bases viven en el mismo contenedor: `tramos`, la heredada; `tramos_nueva`, creada desde cero sin la reposición, y `tramos_nueva_2`, con ella (`SALIDA.md:L29`).
+**EJ-N2.19 (ver [T-N2.8.4](#t-n2-8-4)), pasos 4 a 8.** La base `tramos` llega al paso 4 con el código del *scaffold* dentro del proyecto y dos columnas que sumó la base (`ancho_m` y `observaciones`). Dónde: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/SALIDA.md`, pasos 4 a 8e (2026-12-16, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7; revisión `c8a6e00`). Las tres bases viven en el mismo contenedor: `tramos`, la heredada; `tramos_nueva`, creada desde cero sin la reposición, y `tramos_nueva_2`, con ella (`SALIDA.md:L29`).
 
 **Paso 4: la primera migración.** `dotnet ef migrations add LineaBase --project src/EJ-N2.19.LineaBase --output-dir Migrations` termina con 0 (`SALIDA.md:L501`-`L505`). Su `Up` crea `rutas` y `tramos` con los nombres de la base (`rutas_pkey`, `tramos_ruta_codigo_fkey`, `ix_tramos_codigo`, `ix_tramos_ruta_codigo`) y las dos columnas nuevas (`SALIDA.md:L527`-`L572`). Lo que no tiene: `grep` de `km_de_ruta`, `registrar_tramo`, `tramos_por_ruta`, `ck_tramos_superficie` y `Sql(` termina con 1 (`SALIDA.md:L588`-`L589`). En la instantánea, la vista va con `ToView("tramos_por_ruta")` (`SALIDA.md:L595`).
 
@@ -5250,8 +5250,8 @@ Los avisos `An error occurred using the connection to database 'tramos_nueva'` d
 | Malo | Bueno |
 | --- | --- |
 | Se anota la línea base y se da por terminada con `migrations list` sin pendientes | Se anota, se crea una base vacía con `database update` y el `diff` de los dos esquemas queda vacío |
-| Se vacían `Up` y `Down` de la primera migración, y otra computadora levanta una base sin tablas | `Up` entero, anotado en la base existente; una base nueva lo ejecuta todo |
-| Se insertan las tablas del historial a mano, con un `MigrationId` copiado de memoria | El `INSERT` sale del `migrations script`, con el nombre y la versión que escribió la herramienta |
+| Se vacían `Up` y `Down` de la primera migración, y otra computadora levanta una base sin tablas (deducción de la parte 2; no se corrió) | `Up` entero, anotado en la base existente; una base nueva lo ejecuta todo |
+| Se inserta la fila del historial a mano, con un `MigrationId` copiado de memoria | El `INSERT` sale del `migrations script`, con el nombre y la versión que escribió la herramienta |
 | La función y el procedimiento de la base heredada se dan por migrados porque la base vieja los tiene | Repuestos en la primera migración con `migrationBuilder.Sql`, con su `DROP` en `Down`, y comprobados en la base nueva |
 | Después de la línea base, un cambio de la base se trae con `scaffold --force` | Después de la línea base, todo cambio es una migración: manda la clase |
 
@@ -5283,7 +5283,7 @@ Los avisos `An error occurred using the connection to database 'tramos_nueva'` d
 - Microsoft Learn, [*Porting from EF6 to EF Core - Porting a Code-Based Model*](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/porting/port-code), consultada el 2026-12-16.
 - Microsoft Learn, [*Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/entity-types), consultada el 2026-12-16.
 - Microsoft Learn, [*Reverse Engineering - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), sección «Scaffold once only», consultada el 2026-12-16.
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (`README.md` y `SALIDA.md`, pasos 4 a 8e, 2026-12-16; revisión `022dbbd`).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (`README.md` y `SALIDA.md`, pasos 4 a 8e, 2026-12-16; revisión `c8a6e00`).
 
 <a id="u-n2-4"></a>
 ## U-N2.4 Catálogo y semilla repetible
@@ -5923,7 +5923,7 @@ Npgsql.PostgresException (0x80004005): 23001: update or delete on table "Estados
 
 **Contraste: cambiar la descripción** (paso 11). `"Registrado como reparado"` por `"Reparado en obra"` genera un solo `UpdateData` sobre la fila de código 2. Es la manera de cambiar el texto de un valor sin tocar los datos que lo usan; el nombre, en este ejemplo, sale del `enum` (parte 2).
 
-**EJ-N2.15 (AC, contraste).** La fila 10 del [anexo de mapeos](Anexo-Mapeos-EF-Core.md#anexo-mapeos) ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF-Core.md#anexo-mapeos)) guarda el estado como texto (`HasConversion<string>().HasMaxLength(20)`, columna `character varying(20)`); su salida está en `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, revisión `022dbbd`. Esta sección no la repite.
+**EJ-N2.15 (AC, contraste).** La fila 10 del [anexo de mapeos](Anexo-Mapeos-EF-Core.md#anexo-mapeos) ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF-Core.md#anexo-mapeos)) guarda el estado como texto (`HasConversion<string>().HasMaxLength(20)`, columna `character varying(20)`); su salida está en `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, revisión `c8a6e00`. Esta sección no la repite.
 
 #### 5. Preguntas guía
 
@@ -7580,7 +7580,7 @@ Marca PPS: opcional (el Plan de Trabajo de la PPS no lo necesita, como las trans
 - **Precondiciones:** el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; los paquetes de `Directory.Packages.props` de la raíz del repo (`Microsoft.EntityFrameworkCore` y `Microsoft.EntityFrameworkCore.Relational` 10.0.12, `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; `Npgsql` 10.0.3 llega con el proveedor); una base PostgreSQL vacía (la corrida usó `postgis/postgis:18-3.7`, PostgreSQL 18.7). El programa borra y vuelve a crear sus cuatro tablas: no se corre contra una base con datos.
 - **Resultado esperado** (medido en su `SALIDA.md`): con un código libre, las siete variantes escriben las dos tablas; con un código repetido, la base rechaza el `UPDATE` del tramo con `23505 duplicate key value violates unique constraint "IX_Tramos_Codigo"`, y quedan a medias A, B-2 y C-1, mientras que en B, C, B-1 y D no queda nada.
 - **No es una copia de la cadena:** es un solo proyecto de consola, con una carpeta por capa y un tramo y un bacheo reducidos a lo que el contraste necesita. Las cuatro tablas son las que dejan las migraciones `Inicial` y `Bacheos` de la cadena (EJ-N3.3), escritas a mano en `Base/esquema.sql`, porque en el mundo del DAO el SQL lo escribe uno.
-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` del repo de guías, con su `README.md` y su `SALIDA.md`, capturada el 2026-12-09 con el SDK 10.0.403; revisión `022dbbd` del repo de guías.
+- **Dónde:** `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` del repo de guías, con su `README.md` y su `SALIDA.md`, capturada el 2026-12-09 con el SDK 10.0.403; revisión `c8a6e00` del repo de guías.
 
 | Letra | Variante | Sección que la usa |
 | --- | --- | --- |
@@ -7812,7 +7812,7 @@ Resultado de la variante A (`SALIDA.md`, «Salida completa»). Con el código li
 
 El bacheo quedó y el tramo sigue incompleto: la base está a medias. 23505 es el código de PostgreSQL para una clave única repetida, y `IX_Tramos_Codigo` es el índice único del código del tramo.
 
-Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variante A; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `022dbbd`.
+Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variante A; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `c8a6e00`.
 
 Para correrlo (`SALIDA.md`, «Qué se corrió»), desde la raíz del repo de guías se abren dos contenedores, la base y el SDK; las órdenes que siguen al primer bloque se escriben adentro del segundo. El programa corre las siete variantes, cada una con el código libre y con el repetido (las opciones de `docker run` se explican en [U-N6.2](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2), la unidad dueña):
 
@@ -7886,7 +7886,7 @@ Plantilla comentada de un DAO, una por tabla:
 - [ ] El DAO no abre ni confirma una transacción por su cuenta.
 - [ ] Las escrituras que van juntas no usan la firma sin transacción.
 
-**Fuentes.** `ARQ`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09; [PostgreSQL 18, *psql*](https://www.postgresql.org/docs/18/app-psql.html), variable `AUTOCOMMIT`, consultado el 2026-12-09; `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/SALIDA.md`, variante A, revisión `022dbbd`; `Caso-De-Estudio.md`, §4.3 y §4.4.
+**Fuentes.** `ARQ`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09; [PostgreSQL 18, *psql*](https://www.postgresql.org/docs/18/app-psql.html), variable `AUTOCOMMIT`, consultado el 2026-12-09; `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/SALIDA.md`, variante A, revisión `c8a6e00`; `Caso-De-Estudio.md`, §4.3 y §4.4.
 
 <a id="t-n2-9-2"></a>
 ### T-N2.9.2 La transacción propagada
@@ -8045,7 +8045,7 @@ Resultado con el código repetido `RN99990020` (`SALIDA.md`, «Salida completa»
 
 B no deja nada: el servicio deshizo la transacción. B-1 tampoco, medido con Npgsql 10.0.3 y PostgreSQL 18.7: las órdenes fueron por la conexión del servicio y corrieron dentro de su transacción aunque no se la pasaran. B-2 deja el bacheo: su `INSERT` fue por otra conexión, la base lo confirmó solo, y el `ROLLBACK` del servicio deshizo sólo el `UPDATE`.
 
-Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variantes B, B-1 y B-2; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `022dbbd`.
+Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variantes B, B-1 y B-2; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `c8a6e00`.
 
 #### 5. Preguntas guía
 
@@ -8311,7 +8311,7 @@ El `CALL` es una sola orden y el procedimiento no confirma por dentro, así que 
 | C-1 · EF Core, dos `SaveChangesAsync` | En ningún lado: dos confirmaciones | **a medias**, como A |
 | D · el procedimiento en la base | La base | nada: la base deshizo el `CALL` entero |
 
-Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variantes C, C-1 y D y tabla «Resultado»; SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7, 2026-12-09; revisión `022dbbd`.
+Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variantes C, C-1 y D y tabla «Resultado»; SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3, PostgreSQL 18.7, 2026-12-09; revisión `c8a6e00`.
 
 #### 5. Preguntas guía
 
