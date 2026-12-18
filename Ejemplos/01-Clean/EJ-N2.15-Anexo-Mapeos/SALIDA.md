@@ -2170,12 +2170,12 @@ $ cp /tmp/copia.cs src/EJ-N2.15.Anexo.Mapeos/Filas/Fila15FuncionMapeada.cs && ec
 repuesto
 [rc=0]
 
-### 28. Repuesto: las 17 pruebas otra vez
+### 29. Repuesto: las 17 pruebas otra vez
 $ dotnet test EJ-N2.15-Anexo-Mapeos.slnx -nologo 2>&1 | grep -E 'Passed!|Failed!'
 Passed!  - Failed:     0, Passed:    17, Skipped:     0, Total:    17, Duration: 851 ms - Anexo.Mapeos.Tests.dll (net10.0)
 [rc=0]
 
-### 29. La combinación vigente, en una copia: se cambian las versiones, las filas 14 y 15 a otro archivo
+### 30. La combinación vigente, en una copia: se cambian las versiones, las filas 14 y 15 a otro archivo
 $ mkdir -p /tmp/w/Ejemplos/01-Clean && cp -r /repo/global.json /repo/Directory.Packages.props /repo/.config /tmp/w/ && cp -r /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos /tmp/w/Ejemplos/01-Clean/ && find /tmp/w -name bin -o -name obj | xargs rm -rf && echo copia
 copia
 [rc=0]
@@ -2200,7 +2200,7 @@ rc del programa: 0
 EF Core 10.0.16 · Npgsql.EntityFrameworkCore.PostgreSQL 10.0.4
 [rc=0]
 
-### 30. Diferencias entre las dos combinaciones, sin la primera línea
+### 31. Diferencias entre las dos combinaciones, sin la primera línea
 $ diff <(tail -n +2 /tmp/anexo-a.txt) <(tail -n +2 /tmp/anexo-b.txt)
 37c37
 <    VALUES ('20261216163400_Inicial', '10.0.12');

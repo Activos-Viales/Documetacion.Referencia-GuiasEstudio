@@ -16,6 +16,6 @@ Con la 0.2.0 (etiqueta `v0.2.0`, commit `252f9ca`), la versión que instala el l
 
 No hay `src/` ni `tests/`: el código es el de la demo del repositorio, en `e63fe48`.
 
-**Cómo se corre.** Con la 0.2.0, `SALIDA.md` §10.3; con la 0.1.5, §9.3; las órdenes de §3 son las de la corrida sobre `e63fe48`. Hace falta Docker y `git`; .NET no hace falta, porque la compuerta corre dentro de la imagen de compilación de la demo. La primera vez, `scripts/contenedor.sh` construye esa imagen (varios minutos).
+**Cómo se corre.** Con la 0.2.0, `SALIDA.md` §11.3, con `FC_BASE_REF=v0.2.0`: el paso 0 toma la base de `origin/main`, que avanza con cada versión (hoy es la 0.3.0), y las órdenes de §10.3, sin esa variable, ya no dan verde (§11.1); con la 0.1.5, §9.3; las órdenes de §3 son las de la corrida sobre `e63fe48`. Hace falta Docker y `git`; .NET no hace falta, porque la compuerta corre dentro de la imagen de compilación de la demo. La primera vez, `scripts/contenedor.sh` construye esa imagen (varios minutos).
 
 **Fuentes.** UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48` (`e63fe48b4c1180ab682072d0063acd50c38a1a72`): `Developer-Guide.md` (ejercicios 2 a 4, L286-L340, y §7, L487-L501), `Demo/etapas/README.md` y sus tres parches, `Demo/scripts/ci-local.sh`, `Demo/scripts/contenedor.sh` y `Demo/scripts/imagen.sh`. Para §9, la etiqueta `v0.1.5` (`492255b`).

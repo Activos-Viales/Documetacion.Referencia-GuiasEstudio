@@ -940,7 +940,7 @@ Las órdenes de §10.3 con la versión 0.2.0 de UICascaron, sin el rodeo que esa
 Lo que muestra la corrida:
 
 1. **El permiso lo da `dotnet new`.** La primera llamada ya no necesita `bash`: `scripts/guion.sh claves` corre directo.
-2. **El canal es el del puente 2.** La carpeta es `dev/puente-2` y `publicar` imprime el rango nuevo y `auth.session` como requerido. Aparece un aviso que con la 0.1.5 no estaba: «aviso P12: optional «camera.capture» no está en el catálogo de este cascarón».
+2. **El canal es el del puente 2.** La carpeta es `dev/puente-2` y `publicar` imprime el rango nuevo y `auth.session` como requerido. Aparece el aviso «aviso P12: optional «camera.capture» no está en el catálogo de este cascarón», el mismo que con la 0.1.5 (§10) y la 0.1.3 (§9).
 3. **Los dos cortes dicen qué usar:** `FC_INGRESO=Api` o `FC_INGRESO=Oidc` con `FC_OIDC_AUTORIDAD`, y `-p:FcIngreso=Api` u `Oidc`. El ingreso con `Api`, corrido, está en EJ-N13.9.
 
 ### 11.3 Las órdenes, como las corre el lector
