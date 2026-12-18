@@ -2,12 +2,12 @@
 doc_id: guia-01-arquitectura-net-clean
 doc_type: study-guide
 title: Guía 1 · Arquitectura .NET Clean
-version: 0.1.0
+version: 0.2.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-19
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
@@ -33,6 +33,12 @@ escenarios: [E1, E2, E3, E4, E5, E6, E7]
 Es una sola hoja que reúne **todos los capítulos y todos los temas** de la guía 1, con el lenguaje del mapa-simple. Quien la recorre de arriba abajo ve el arco de la guía, del alta de un tramo escrita en el esquema clásico a la aplicación .NET 10 en capas Clean, con su base, su API y su panel. Ve también cada paso con su pregunta, el artefacto que deja, un ejemplo del caso vial y lo que no es cada concepto.
 
 Archivos: [LG-01-pantalla.png](LG-01-pantalla.png) (pantalla), [LG-01.png](LG-01.png) (impresión), [LG-01.svg](LG-01.svg) y su definición, [LG-01.def.json](LG-01.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
+
+**Lámina complementaria, LG-01E.** ![LG-01E](LG-01E-pantalla.png)
+
+Es el póster «Mapeos de EF Core», la tabla del anexo de mapeos de la guía 1 dibujada para buscar: cada fila con su línea de configuración, lo que queda en la base y su tema dueño. Un pórtico de autopista con cuatro paneles, uno por lo que se necesita (que la base rechace un repetido, que rechace una referencia a algo que no existe, guardar un tipo de C# con otra forma, ocultar filas sin borrarlas), un carril por panel y un poste por fila; las filas 1 y 3 cuelgan del panel blanco «por el caso», la 13 va aparte porque no es un mapeo, y las 14 y 15, «leer lo que calcula la base, con una función», entran en el tramo en obra con su caso y su dueño. Arriba a la derecha, el tablero lleva por caso o por ejemplo vial al carril de cada fila. Sirve para buscar, no para enseñar: cada fila remite a su dueño, como el anexo.
+
+Archivos: [LG-01E-pantalla.png](LG-01E-pantalla.png) (pantalla), [LG-01E.png](LG-01E.png) (impresión), [LG-01E.svg](LG-01E.svg) y su definición, [LG-01E.def.json](LG-01E.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
 
 <a id="partes"></a>
 ## Los cuatro documentos

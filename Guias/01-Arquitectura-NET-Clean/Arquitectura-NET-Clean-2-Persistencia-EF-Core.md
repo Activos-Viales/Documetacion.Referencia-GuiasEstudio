@@ -2,12 +2,12 @@
 doc_id: guia-01-arquitectura-net-clean-parte-2
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 2 · Persistencia con EF Core"
-version: 0.1.0
+version: 0.2.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-19
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
@@ -2642,7 +2642,7 @@ Lo rechaza la base, no EF Core: el `DELETE` salió, y PostgreSQL devolvió el er
 - **Demuestra** las 13 filas del anexo de mapeos, cada una un contexto de EF Core con su migración: el script, lo que queda en PostgreSQL (leído del catálogo de la base) y una comprobación (datos, el SQL de una consulta o un rechazo de la base). Más la falla provocada de [T-N2.7.4](#t-n2-7-4). No es parte de la cadena del tramo: las clases son mínimas, con propiedades públicas, y los nombres son ILUSTRATIVOS.
 - **Precondiciones.** El SDK 10.0.403; `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio (`dotnet tool restore`); un PostgreSQL con PostGIS en `localhost:5432` o la conexión en `ANEXO_PG`. **El programa borra y vuelve a crear las bases `anexo_filaNN`.** Las pruebas no piden base.
 - **Resultado esperado.** 13 pruebas en verde (cada fila tiene su migración, y su modelo no cambió desde que se generó); las 13 filas migran y corren contra la base; con EF Core 10.0.12 y Npgsql 10.0.3, y también con 10.0.16 y 10.0.4, con el mismo resultado salvo la versión que queda en el historial de migraciones.
-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` del repositorio de guías (`README.md` y `SALIDA.md`), revisión `c8a6e00`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest que EJ-N2.14.
+- **Dónde.** `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` del repositorio de guías (`README.md` y `SALIDA.md`), revisión `af1043c`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest que EJ-N2.14.
 
 ```bash
 dotnet tool restore                                          # dotnet-ef 10.0.12, del manifiesto de la raíz
@@ -2829,7 +2829,7 @@ En C1, con B el practicante corre las filas 5 a 7 de EJ-N2.15, compara lo que qu
 
 #### 4. Ejemplos concretos
 
-**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 5 a 7 y la falla.** Corrida: `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- filas 5 6 7` y `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- falla-tpt`. Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, pasos 4 a 7, revisión `c8a6e00`.
+**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 5 a 7 y la falla.** Corrida: `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- filas 5 6 7` y `dotnet run --project src/EJ-N2.15.Anexo.Mapeos -- falla-tpt`. Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, pasos 4 a 7, revisión `af1043c`.
 
 **Fila 5, TPH** (`src/EJ-N2.15.Anexo.Mapeos/Filas/Fila05HerenciaTph.cs`). La jerarquía:
 
@@ -2996,7 +2996,7 @@ Las filas 5 a 7 del anexo de mapeos ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF
 - Microsoft Learn, [*Inheritance - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/inheritance), consultada el 2026-12-09.
 - Microsoft Learn, [*What's New in EF Core 11*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew), consultada el 2026-12-09 (la cita está también en `EJ-N2.15-Anexo-Mapeos/SALIDA.md`).
 - Microsoft Learn, [*Complex Types - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/complex-types), consultada el 2026-12-09.
-- Repositorio de guías, revisión `c8a6e00`: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (filas 5 a 7, `Fallas/` y `SALIDA.md`, 2026-12-09).
+- Repositorio de guías, revisión `af1043c`: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (filas 5 a 7, `Fallas/` y `SALIDA.md`, 2026-12-09).
 - `Caso-De-Estudio.md`, catálogo v1, §5.1 (tipos de activo).
 
 <a id="t-n2-7-5"></a>
@@ -3224,7 +3224,7 @@ Quien viene de procedimientos almacenados no deja de tenerlos el día que adopta
 
 Dos términos de apoyo. Una **función** de la base devuelve un valor o un conjunto de filas y se usa dentro de una consulta; un **procedimiento** se llama solo, con `CALL`: «While a function is called as part of a query or DML command, a procedure is called in isolation using the CALL command» ([PostgreSQL 18, *User-Defined Procedures*](https://www.postgresql.org/docs/18/xproc.html), consultada el 2026-12-16). Y una **entidad sin clave** es una clase del modelo que EF lee y no guarda nunca: «never inserted, updated or deleted on the database» ([Microsoft Learn, *Keyless Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/keyless-entity-types), consultada el 2026-12-16).
 
-**(a) ¿Qué método uso para mandar mi propio SQL, según lo que devuelve?**
+**¿Qué método uso para mandar mi propio SQL, según lo que devuelve?**
 
 **Respuesta: `FromSql` si devuelve filas de una entidad del modelo, `SqlQuery<T>` si devuelve un valor o un tipo que no está en el modelo, y `ExecuteSql` si no devuelve filas.**
 
@@ -3235,7 +3235,7 @@ Las tres, en [*SQL Queries*](https://learn.microsoft.com/en-us/ef/core/querying/
 
 **Qué no es:** un reemplazo de LINQ: es para cuando «the query you want can't be expressed using LINQ, or if a LINQ query causes EF to generate inefficient SQL» (misma página).
 
-**(b) ¿Por qué `$"… {codigo}"` es seguro y `"…" + codigo` no, si los dos se ven iguales?**
+**¿Por qué `$"… {codigo}"` es seguro y `"…" + codigo` no, si los dos se ven iguales?**
 
 **Respuesta: porque el texto interpolado que recibe `FromSql`, `SqlQuery` o `ExecuteSql` no se arma como texto: cada `{…}` viaja como un parámetro de la base. El texto armado con `+` llega a la base con el valor adentro, y el valor puede cambiar la consulta.**
 
@@ -3243,7 +3243,7 @@ Microsoft: «While this syntax may look like regular C# string interpolation, th
 
 **Qué no es:** una protección del compilador con la que se pueda contar. El analizador de EF Core avisa (EF1002) cuando el texto de `ExecuteSqlRawAsync` se arma interpolado, como ya mostró [T-N2.2.2](#t-n2-2-2): su prueba lo apaga con `#pragma warning disable EF1002` (`EJ-N2.10/…/ConBase/GeometriaTests.cs` L13-L15). Con `+` no avisa: en la corrida de EJ-N2.17, el `FromSqlRaw` armado con `+` compiló con 0 avisos (`EJ-N2.17/SALIDA.md` L246). Si avisa ante un `FromSqlRaw` con texto interpolado queda SIN VERIFICAR: no se corrió.
 
-**(c) Si guardo con `SaveChangesAsync` y después llamo a un procedimiento, ¿quedan los dos en la misma transacción?**
+**Si guardo con `SaveChangesAsync` y después llamo a un procedimiento, ¿quedan los dos en la misma transacción?**
 
 **Respuesta: sólo si abrís la transacción antes, con `BeginTransactionAsync`, y la confirmás después de las dos. `ExecuteSql` no abre ninguna, y `SaveChangesAsync` abre y confirma la suya.**
 
@@ -3267,7 +3267,7 @@ Una condición del lado de PostgreSQL: el procedimiento no puede confirmar por d
 
 **Qué no es:** un aviso al contexto. El `CALL` no pasa por el seguimiento: lo que el contexto tiene en memoria no cambia hasta `ReloadAsync`; y si la transacción falla, el contexto sigue creyendo guardado lo que guardó `SaveChangesAsync` (parte 4). Criterio de esta guía: después de un fallo, ese contexto se descarta.
 
-**(d) ¿Cómo leo una función de la base, y cuándo me conviene una entidad sin clave y cuándo `SqlQuery<T>`?**
+**¿Cómo leo una función de la base, y con qué tipo de C# recibo sus filas?**
 
 **Respuesta: en PostgreSQL, lo que devuelve filas es una función, y se lee con `FromSql` sobre una entidad sin clave o con `SqlQuery<T>`; una función escalar se mapea con `HasDbFunction` para usarla dentro de LINQ.**
 
@@ -3356,17 +3356,17 @@ El método `AreaBacheadaM2` lanza `NotSupportedException` si se llama fuera de u
 #### 5. Preguntas guía
 
 - Guardaste un bacheo con `SaveChangesAsync` y después el `CALL` falló: ¿qué quedó en la base si no abriste una transacción antes, y qué si la abriste?
-  - *Pista:* el bloque (c) de [T-N2.7.6, parte 2](#t-n2-7-6) y D-EF frente a D-EF-1 en la parte 4.
+  - *Pista:* el bloque «¿quedan los dos en la misma transacción?» de [T-N2.7.6, parte 2](#t-n2-7-6) y D-EF frente a D-EF-1 en la parte 4.
 - La base deshizo todo, pero seguís usando el mismo contexto: ¿qué cree el contexto del bacheo que guardaste, y qué hacés con él?
   - *Pista:* las líneas `Unchanged` y `Detached` de D-EF en [T-N2.7.6, parte 4](#t-n2-7-6).
 - El código de un tramo llega de un formulario: ¿cómo lo ponés en el SQL para que `x' OR '1'='1` no devuelva todas las filas, y por qué no alcanza con que compile sin avisos?
-  - *Pista:* el bloque (b) de [T-N2.7.6, parte 2](#t-n2-7-6) y la variante INY.
+  - *Pista:* el bloque «¿Por qué `$"… {codigo}"` es seguro…?» de [T-N2.7.6, parte 2](#t-n2-7-6) y la variante INY.
 - Tenés que leer las filas de una función de la base: ¿entidad sin clave o `SqlQuery<T>`? ¿Qué te pide la primera en la migración?
-  - *Pista:* el bloque (d) de [T-N2.7.6, parte 2](#t-n2-7-6), F-1 y la fila 14 de EJ-N2.15.
+  - *Pista:* el bloque «¿Cómo leo una función de la base…?» de [T-N2.7.6, parte 2](#t-n2-7-6), F-1 y la fila 14 de EJ-N2.15.
 - Pasaste una validación del alta a un procedimiento: ¿qué regla quedó escrita dos veces, y quién la saltea?
   - *Pista:* la fila E3 de [T-N2.7.6, parte 3](#t-n2-7-6) y la tabla de tres lugares de [T-N2.9.3](#t-n2-9-3).
 - ¿Cuándo no aplica? Cuando LINQ alcanza: el SQL propio el compilador no lo revisa contra el modelo. Y cuando la regla es del dominio ([T-N1.4.1](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-4-1)).
-  - *Pista:* el resumen de [T-N2.7.6, parte 1](#t-n2-7-6) y el bloque (a) de la parte 2.
+  - *Pista:* el resumen de [T-N2.7.6, parte 1](#t-n2-7-6) y el bloque «¿Qué método uso…?» de la parte 2.
 
 #### 6. Criterios de calidad
 
@@ -3414,10 +3414,10 @@ La tabla del tema, una fila por objeto de la base que usa la aplicación:
 - [ ] Cada entidad sin clave tiene `ExcludeFromMigrations` (o equivalente) y la migración generada no le crea tabla.
 - [ ] Cada función o procedimiento que usa la aplicación tiene su `migrationBuilder.Sql` en `Up` y su `DROP` en `Down`.
 
-**Fuentes** (todas consultadas el 2026-12-16).
+**Fuentes.** Todas consultadas el 2026-12-16.
 - Microsoft Learn: [*SQL Queries*](https://learn.microsoft.com/en-us/ef/core/querying/sql-queries) (actualizada el 2026-11-04); [*ExecuteSql*](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.relationaldatabasefacadeextensions.executesql); [*Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions); [*Keyless Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/keyless-entity-types); [*Entity Types*](https://learn.microsoft.com/en-us/ef/core/modeling/entity-types); [*User-defined function mapping*](https://learn.microsoft.com/en-us/ef/core/querying/user-defined-function-mapping); [*What's New in EF Core 7.0*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-7.0/whatsnew); [*EXECUTE (Transact-SQL)*](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql).
 - PostgreSQL 18: [*User-Defined Procedures*](https://www.postgresql.org/docs/18/xproc.html), [*CALL*](https://www.postgresql.org/docs/18/sql-call.html). Npgsql: [*Basic usage*](https://www.npgsql.org/doc/basic-usage.html), [*EF Core 7.0 release notes*](https://www.npgsql.org/efcore/release-notes/7.0.html).
-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (revisión `c8a6e00`; `SALIDA.md`, «SQL propio desde EF», L230-L365, 2026-12-16; `Base/esquema.sql` L69-L93; `Application/SqlPropioConEf.cs`; `Infrastructure/Ef/ContrasteDbContext.cs` L20-L22 y L56-L62); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `c8a6e00`; `SALIDA.md`, «Cuarta corrida», L1838-L2242, 2026-12-16, y «Quinta corrida», L2244-L2361, 2026-12-17); `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (revisión `c8a6e00`; `SALIDA.md`, pasos 8b a 8e).
+- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/` (revisión `c8a6e00`; `SALIDA.md`, «SQL propio desde EF», L230-L365, 2026-12-16; `Base/esquema.sql` L69-L93; `Application/SqlPropioConEf.cs`; `Infrastructure/Ef/ContrasteDbContext.cs` L20-L22 y L56-L62); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `af1043c`; `SALIDA.md`, «Cuarta corrida», L1838-L2242, 2026-12-16, y «Quinta corrida», L2244-L2361, 2026-12-17); `Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base/` (revisión `c8a6e00`; `SALIDA.md`, pasos 8b a 8e).
 
 <a id="u-n2-3"></a>
 ## U-N2.3 Evolución versionada del esquema
@@ -5923,7 +5923,7 @@ Npgsql.PostgresException (0x80004005): 23001: update or delete on table "Estados
 
 **Contraste: cambiar la descripción** (paso 11). `"Registrado como reparado"` por `"Reparado en obra"` genera un solo `UpdateData` sobre la fila de código 2. Es la manera de cambiar el texto de un valor sin tocar los datos que lo usan; el nombre, en este ejemplo, sale del `enum` (parte 2).
 
-**EJ-N2.15 (AC, contraste).** La fila 10 del [anexo de mapeos](Anexo-Mapeos-EF-Core.md#anexo-mapeos) ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF-Core.md#anexo-mapeos)) guarda el estado como texto (`HasConversion<string>().HasMaxLength(20)`, columna `character varying(20)`); su salida está en `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, revisión `c8a6e00`. Esta sección no la repite.
+**EJ-N2.15 (AC, contraste).** La fila 10 del [anexo de mapeos](Anexo-Mapeos-EF-Core.md#anexo-mapeos) ([`Anexo-Mapeos-EF-Core.md`](Anexo-Mapeos-EF-Core.md#anexo-mapeos)) guarda el estado como texto (`HasConversion<string>().HasMaxLength(20)`, columna `character varying(20)`); su salida está en `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, revisión `af1043c`. Esta sección no la repite.
 
 #### 5. Preguntas guía
 

@@ -8,7 +8,7 @@ Marca PPS: la del tema dueño de cada fila · Escenarios: los del tema dueño ·
 **Para quién.** Para quien ya leyó los temas de la parte 2 y, al configurar una entidad del caso (un tramo, un bacheo, un valor de catálogo), quiere la forma corta sin volver a leer el tema. También para quien revisa la configuración de otro y quiere saber qué tiene que aparecer en la base.
 
 **Cómo se lee.** Se busca la fila por el caso, o por el ejemplo del caso vial que se parece al propio. Si se busca por lo que se necesita: que la base rechace un repetido, filas 2, 8 y 9; que rechace una referencia a algo que no existe, filas 5 y 6 (y la 7, donde no puede); guardar un tipo de C# con otra forma en la base, filas 4, 10 y 11; ocultar filas sin borrarlas, fila 12; leer lo que calcula la base, con una función, filas 14 y 15.
-- «Configuración» es la línea que se escribe al configurar el modelo, tal como la compiló EJ-N2.15.
+- «Configuración» muestra la configuración esencial de cada fila: la línea que se escribe al configurar el modelo. El código completo, que compila y migra, está en EJ-N2.15 (`Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`).
 - «Qué queda en la base» es lo que se leyó en el catálogo de PostgreSQL después de aplicar la migración de esa fila. Entre paréntesis va la línea de `SALIDA.md` de EJ-N2.15 que lo muestra.
 - Las palabras técnicas (clave foránea, índice único, discriminador, migración, SRID) las define el tema dueño, y aquí no se repiten.
 - Los nombres de clases, tablas y datos son ILUSTRATIVOS: cada fila es un modelo mínimo que muestra un solo mapeo. Las reglas del dominio del caso están en sus temas, no aquí.
@@ -56,7 +56,7 @@ Por eso las filas 6 y 7 llevan la progresiva en columnas propias. Microsoft lo d
 
 ### El ejemplo que la respalda
 
-**EJ-N2.15 (AC: construido y corrido el 2026-12-09).** Demuestra que cada fila compila, migra y corre: un contexto de EF Core por fila, con su migración `…_Inicial` generada con `dotnet ef migrations add`, aplicada a una base PostgreSQL con PostGIS, y una comprobación por fila (datos de prueba, el SQL de una consulta o un rechazo de la base). Precondiciones: el SDK de `global.json`; los paquetes de `Directory.Packages.props`; para el programa, PostgreSQL con PostGIS en `localhost:5432`; las pruebas no piden base. Resultado esperado: 13 pruebas en verde y las 13 filas migradas (`SALIDA.md`, pasos 3 y 4); con las filas 14 y 15, sumadas el 2026-12-16, 17 pruebas en verde, las 15 filas y 2 de la función (`SALIDA.md`, pasos 22 y 28). Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, con `README.md` y `SALIDA.md`, revisión `c8a6e00`.
+**EJ-N2.15 (AC: construido y corrido el 2026-12-09).** Demuestra que cada fila compila, migra y corre: un contexto de EF Core por fila, con su migración `…_Inicial` generada con `dotnet ef migrations add`, aplicada a una base PostgreSQL con PostGIS, y una comprobación por fila (datos de prueba, el SQL de una consulta o un rechazo de la base). Precondiciones: el SDK de `global.json`; los paquetes de `Directory.Packages.props`; para el programa, PostgreSQL con PostGIS en `localhost:5432`; las pruebas no piden base. Resultado esperado: 13 pruebas en verde y las 13 filas migradas (`SALIDA.md`, pasos 3 y 4); con las filas 14 y 15, sumadas el 2026-12-16, 17 pruebas en verde, las 15 filas y 2 de la función (`SALIDA.md`, pasos 22 y 29). Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, con `README.md` y `SALIDA.md`, revisión `af1043c`.
 
 Entorno de la corrida: SDK 10.0.403 (`mcr.microsoft.com/dotnet/sdk:10.0.403`); base `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7.0, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`); `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio. Los dos contenedores se abren desde la raíz del repositorio (`SALIDA.md`, «Qué se corrió»):
 
@@ -91,8 +91,16 @@ dotnet run --project src/EJ-N2.15.Anexo.Mapeos --no-build -- falla-tpt  # la fal
 - [ ] su comprobación en el programa y su salida en `SALIDA.md`;
 - [ ] su dueño: un tema que la enseña, enlazado por su id.
 
+**Lámina complementaria, LG-01E.**
+
+![LG-01E](LG-01E-pantalla.png)
+
+Es el póster «Mapeos de EF Core», esta tabla dibujada para buscar: un pórtico con cuatro paneles, uno por lo que se necesita, un carril por panel y un poste por fila, con su línea de configuración, lo que queda en la base y su dueño; las filas 1 y 3 cuelgan del panel «por el caso», la 13 va aparte, y la 14 y la 15 entran en el tramo en obra, con su caso y su dueño. Acompaña a la LG-01, la pizarra de la guía, y cambia cuando cambia esta tabla.
+
+Archivos: [LG-01E-pantalla.png](LG-01E-pantalla.png) (pantalla), [LG-01E.png](LG-01E.png) (impresión), [LG-01E.svg](LG-01E.svg) y su definición, [LG-01E.def.json](LG-01E.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
+
 **Fuentes.**
-- EJ-N2.15: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, revisión `c8a6e00`, corrida el 2026-12-09.
+- EJ-N2.15: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, revisión `af1043c`, corrida el 2026-12-09.
 - Documentación de EF Core, consultada el 2026-12-08: relaciones, https://learn.microsoft.com/en-us/ef/core/modeling/relationships; tipos complejos, https://learn.microsoft.com/en-us/ef/core/modeling/complex-types; herencia, https://learn.microsoft.com/en-us/ef/core/modeling/inheritance; claves, https://learn.microsoft.com/en-us/ef/core/modeling/keys; índices, https://learn.microsoft.com/en-us/ef/core/modeling/indexes; conversiones, https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions; filtros globales, https://learn.microsoft.com/en-us/ef/core/querying/filters.
 - *What's New in EF Core 11*, https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew, abierta el 2026-12-09.
 - nuget.org, consultada el 2026-12-09: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/10.0.16 y https://www.nuget.org/packages/Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4 (historial de versiones y dependencias).
