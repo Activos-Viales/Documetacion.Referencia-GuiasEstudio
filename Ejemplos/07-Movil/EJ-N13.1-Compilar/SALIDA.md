@@ -12,6 +12,7 @@
 8. Volver de segundo plano, en un emulador
 9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app (2026-12-10)
 10. Con la 0.1.5: el camino del lector sin los rodeos de §9 (2026-12-11)
+11. Con la 0.2.0: el camino del lector sin `bash` en la primera llamada, y los dos cortes de la migración (2026-12-18)
 
 ## 1. Qué se corrió
 
@@ -908,4 +909,199 @@ rc=0
 $ ls -l src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/*.apk
 -rw-r--r-- 1 <usuario> <usuario> 49226637 dic 10 23:04 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil.apk
 -rw-r--r-- 1 <usuario> <usuario> 49369678 dic 10 23:04 src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/com.ejemplo.guiamovil-Signed.apk
+```
+
+## 11. Con la 0.2.0: el camino del lector sin `bash` en la primera llamada, y los dos cortes de la migración
+
+### 11.1 Qué se corrió
+
+Las órdenes de §10.3 con la versión 0.2.0 de UICascaron, sin el rodeo que esa versión quita, en una máquina sin `dotnet`; y, en la misma app, las dos órdenes que la 0.2.0 corta a quien viene de la 0.1.5 con el ingreso de ensayo. El framework es `Demo/` de la etiqueta `v0.2.0` (`252f9ca`), exportada en `UICascaron/Demo`; la app, en `lector/`.
+
+- **Lo que cambia la 0.2.0 en este camino:** la plantilla trae una acción posterior que da el permiso de ejecución a `scripts/*.sh` al crear la app (R-0020, `template.json`, `postActions`; no corre en Windows); el canal va a la carpeta `puente-2` (puente 2.0.0) y el contenido declara `compatibleConPuente` `>=2.0.0 <3.0.0` y `auth.session` como `requires`; `FC_OIDC_EMISOR` y `-p:FcModoDeIngreso` ya no existen (ADR-0002).
+- **Imagen:** `fc-demo-build:f327f6144f9b` (id `sha256:46289915b34c…`). La receta de `v0.2.0` da la misma huella: `imagen.sh` no construye nada. Dentro, SDK 10.0.400.
+- **Paquetes:** sin token, `UICascaron.Core`, `.Content.Kit`, `.Tools`, `.Receptor` y `.Templates` 0.2.0 en un feed local armado con `scripts/paquetes.sh salida/feed` desde la máquina (rc 0, 21 s). GitHub Packages: SIN VERIFICAR.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`, `VersionUICascaron` 0.2.0, `VersionAspNetCore` 10.0.16.
+- **Recursos de cada contenedor:** 2 CPU y 4 GB. **Fecha:** 2026-12-18, de 16:02 a 16:06 UTC.
+
+### 11.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| 1. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates::0.2.0` | «UICascaron.Templates@0.2.0 instaló correctamente…» | 0 |
+| 2. `dotnet new uicascaron-app` | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «…se creó correctamente.» y «Procesando acciones posteriores a la creación...» | 0 |
+| 3. Los guiones | `ls -l scripts/` | Los tres con `-rwxr-xr-x` recién creada la app (con la 0.1.5, `-rw-r--r--`: §10.2, paso 4) | 0 |
+| 4. Las claves, directo | `scripts/guion.sh claves` | Clave `demo-2026`, sin `bash` delante | 0 |
+| 5. Herramientas y tokens | `dotnet tool restore`; `grep` | `uicascaron.tools` y `uicascaron.receptor` 0.2.0; `tokens.css` en L17, `app.css` en L18 | 0 |
+| 6. El canal | `publicar v1`, `firmar`, `verificar` | 53 archivos, zip de 3.863.919 B; «verificar: OK — dev/puente-2, firmado por demo-2026» | 0 |
+| 7. Las dos piezas | `dotnet build` del contenido y del contenedor nativo | 0 advertencias y 0 errores en las dos; `com.ejemplo.guiamovil-Signed.apk` (49.377.870 B) en 1 min 14 s | 0 |
+| 8. Corte 1 | `FC_OIDC_EMISOR=… scripts/guion.sh verificar` | «guion: FC_OIDC_EMISOR ya no existe (ADR-0002)…» | **2** |
+| 9. Corte 2 | `dotnet build` del contenedor nativo con `-p:FcModoDeIngreso=Oidc` | `IngresoDelCascaron.targets(26,5): error : FcModoDeIngreso ya no existe (ADR-0002)…` | **1** |
+
+Lo que muestra la corrida:
+
+1. **El permiso lo da `dotnet new`.** La primera llamada ya no necesita `bash`: `scripts/guion.sh claves` corre directo.
+2. **El canal es el del puente 2.** La carpeta es `dev/puente-2` y `publicar` imprime el rango nuevo y `auth.session` como requerido. Aparece un aviso que con la 0.1.5 no estaba: «aviso P12: optional «camera.capture» no está en el catálogo de este cascarón».
+3. **Los dos cortes dicen qué usar:** `FC_INGRESO=Api` o `FC_INGRESO=Oidc` con `FC_OIDC_AUTORIDAD`, y `-p:FcIngreso=Api` u `Oidc`. El ingreso con `Api`, corrido, está en EJ-N13.9.
+
+### 11.3 Las órdenes, como las corre el lector
+
+```bash
+# En la carpeta donde está el clon UICascaron (con la etiqueta v0.2.0), sin dotnet en la máquina
+mkdir -p lector && cd lector
+
+# 1. La plantilla y la app, en dos llamadas (la instalación queda en el volumen fc-home)
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates::0.2.0
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+cd GuiaMovil
+ls -l scripts/                     # los tres con x: dotnet new ya dio el permiso
+
+# 2. Las claves, las herramientas locales y los tokens de estilo
+scripts/guion.sh claves
+scripts/contenedor.sh dotnet tool restore
+grep -n 'tokens.css\|app.css' src/GuiaMovil.Content/wwwroot/index.html
+
+# 3. El canal (carpeta dev/puente-2)
+scripts/guion.sh publicar v1
+scripts/guion.sh firmar
+scripts/guion.sh verificar
+
+# 4. Las dos piezas
+scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
+scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+
+# 5. Si venís de la 0.1.5 con el ingreso de ensayo: las dos formas viejas cortan
+FC_OIDC_EMISOR=https://receptor.example.net/realms/demo scripts/guion.sh verificar     # sale con 2
+scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64 -p:FcModoDeIngreso=Oidc   # sale con 1
+```
+
+### 11.4 El rodeo que la 0.2.0 quita
+
+| Rodeo de §10.3 | Evidencia con la 0.2.0 |
+| --- | --- |
+| `bash scripts/guion.sh claves` como primera llamada, para dar el permiso a `contenedor.sh` e `imagen.sh` (§10.2, pasos 4 y 5) | `ls -l scripts/` recién creada la app da `-rwxr-xr-x` en los tres, y `scripts/guion.sh claves` sale con 0 (§11.6) |
+
+Siguen: `FC_DOCKER` con `-v` y `-w` en las dos primeras órdenes, y `dotnet new install` y `dotnet new` en dos llamadas.
+
+### 11.5 Diferencias entre la corrida y las órdenes del lector
+
+- **La plantilla** se instaló desde el feed local (`--add-source /work/salida/feed`), y el `nuget.config` de la app se cambió como en §10.4 (feed `local` con los cinco paquetes 0.2.0 en `feed-local/`, sin la fuente `uicascaron` ni sus credenciales) después de `ls -l` y antes de `guion.sh claves`.
+- **Volúmenes, contenedores y recursos** con otros nombres (`FC_NUGET`, `FC_HOME`, `FC_NOMBRE`) y las opciones de recursos y etiquetas por `FC_DOCKER`.
+- **El emisor del corte 1** es `receptor.example.net`, un nombre que no resuelve: el guion corta antes de usarlo.
+
+### 11.6 Salida completa
+
+`<usuario>` es el dueño de los archivos y del grupo. Del corte 2 van sólo las líneas de error y el cierre (el mensaje sale dos veces y la ruta del proyecto se corta en el original).
+
+```text
+##### 1. dotnet new install · 2026-12-18T16:02:30Z
+El separador de dos puntos "::" está en desuso en favor del símbolo de "@" para separar el paquete de la versión en la nueva instalación de dotnet. En su caso, esto significa UICascaron.Templates@0.2.0 en lugar de UICascaron.Templates::0.2.0.
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.2.0
+
+UICascaron.Templates@0.2.0 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+rc=0
+##### 2. dotnet new uicascaron-app · 2026-12-18T16:02:31Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### 3. ls -l scripts/ · 2026-12-18T16:02:33Z
+total 60
+-rwxr-xr-x 1 <usuario> <usuario>  4850 dic 18 13:02 contenedor.sh
+-rwxr-xr-x 1 <usuario> <usuario> 45120 dic 18 13:02 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 18 13:02 imagen.sh
+rc=0
+##### feed: nuget.config y feed-local · 2026-12-18T16:02:33Z
+rc=0
+##### 4. scripts/guion.sh claves · 2026-12-18T16:02:33Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkb0nPzcDHRRX33Q7Gc08I8fDQrQ+2eLgVdlj5o4mu4PAIRCoaJwRkLm6VnZaFyEjwPMMrnMCzrbqetmaFM0Oow==
+  huella sha256 del SPKI:   dff3470409064800b4b972825368bc9d2a6c18a5e787ee6f9c267e21106a6624
+rc=0
+##### 5. scripts/contenedor.sh dotnet tool restore · 2026-12-18T16:02:34Z
+Se restauró la herramienta "uicascaron.tools" (versión "0.2.0"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.2.0"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+##### grep tokens · 2026-12-18T16:02:35Z
+17:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+18:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+##### 6. publicar v1 · 2026-12-18T16:02:35Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 4,22 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  Al optimizar el tamaño de los ensamblados, es posible que cambie el comportamiento de la aplicación. Asegúrese de probarla después de su publicación. Visite https://aka.ms/dotnet-illink
+  Optimización del tamaño de los ensamblados. Este proceso puede tardar un momento.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+  aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 53 (9979081 B sin comprimir), zip: 3863919 B
+  sha256: c7a33e09b0262c0bd340e7eb15001963fa7161a9a66d2763baa81b4db1b85631
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 7. firmar · 2026-12-18T16:02:48Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-18 16:02Z · expires 2027-01-17 16:02Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 8. verificar · 2026-12-18T16:02:50Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-17, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 9. build Content · 2026-12-18T16:02:51Z
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.39
+rc=0
+##### 10. build Shell · 2026-12-18T16:02:54Z
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 12,63 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:14.02
+rc=0 (75 s)
+##### apk · 2026-12-18T16:04:09Z
+com.ejemplo.guiamovil-Signed.apk 49377870
+##### fin · 2026-12-18T16:04:09Z
+##### FC_OIDC_EMISOR · 2026-12-18T16:06:12Z
+guion: FC_OIDC_EMISOR ya no existe (ADR-0002): usá FC_INGRESO=Api (receptor con cuentas) o FC_INGRESO=Oidc con FC_OIDC_AUTORIDAD
+rc=2
+##### -p:FcModoDeIngreso · 2026-12-18T16:06:12Z
+/work/src/GuiaMovil.Shell/IngresoDelCascaron.targets(26,5): error : FcModoDeIngreso ya no existe (ADR-0002). El modo sale de FcIngreso: Formulario → -p:FcIngreso=Api (con -p:FcApiUrl, por defecto FcReceptorUrl); Navegador → -p:FcIngreso=Oidc con -p:FcOidcAutoridad. [/work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj::TargetFramework=net10.0-android]
+ERROR al compilar.
+    0 Advertencia(s)
+    1 Errores
+rc=1
 ```

@@ -11,6 +11,7 @@
 7. Salida completa
 8. La foto «No disponible», de cerca
 9. Dos búsquedas con `git grep`
+10. La versión 0.2.0: el puente 2.0.0 y el incompatible 3.0.0
 
 ## 1. Qué se corrió
 
@@ -524,3 +525,196 @@ rc 1
 ```
 
 Ninguna de las cinco imprime una línea: la demo no usa `BlazorWebView` y ninguna pantalla del contenido declara un modo de render, tampoco sin distinguir mayúsculas (`-i`, que cubre también `RenderMode`).
+
+## 10. La versión 0.2.0: el puente 2.0.0 y el incompatible 3.0.0
+
+La etiqueta `v0.2.0` (commit `252f9ca3261a46ad3fcbc454b73d428010c777c5`) cambia el puente: la declaración del contenido pasa a `"compatibleConPuente": ">=2.0.0 <3.0.0"` (leído en `v1/declaracion-del-contenido.json` de la publicación) y el recorrido prueba como incompatible el 3.0.0, ya no el 2.0.0. Se exportó con `git archive v0.2.0` a una carpeta aparte; 2026-12-18.
+
+- **Compilación:** `fc-demo-build:f327f6144f9b` (la huella de `Demo/contenedor/Dockerfile` en `v0.2.0` sigue siendo `f327f6144f9b`), SDK 10.0.400. El contenido se compila desde `Demo/src` (sólo `ProjectReference` a `UICascaron.Core` y `UICascaron.Content.Kit`): no usa paquetes de UICascaron.
+- **Navegador:** la misma imagen de Playwright de §1 (el guion de `v0.2.0` fija el mismo digest).
+- **Contenido:** el guion publica ahora tres variantes: v1 = 1.0.0, v2 = 1.1.0 y `sl` = 1.2.0 con `-p:ContenidoSinListo=true` (no avisa «Listo»).
+
+**Resultado: 108 comprobaciones OK, 0 fallas** (97 en `v0.1.3`). Las líneas del puente:
+
+```text
+OK    v1: Inicio muestra puente 2.0.0
+OK    sobre JSON-RPC 2.0 con v=2.0.0 e id
+OK    Puente 3.0.0: el contenido dice que no es compatible
+OK    Puente incompatible: NO avisa Listo (P2: rollback por marca)
+```
+
+El puente 2.0.0 activa el contenido («avisó Listo(version) tras el primer render (1.0.0)») y el 3.0.0 queda incompatible, como dice el aviso de la versión. El recorrido no tiene un rojo provocado: su código de salida es 1 sólo si falla alguna comprobación (§4).
+
+### Las órdenes
+
+Las del lector, como en `README.md`, con la etiqueta nueva:
+
+```bash
+git checkout -q v0.2.0
+Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
+```
+
+### Diferencias entre la corrida y las órdenes del lector
+
+- **Dos contenedores sueltos en lugar del guion,** como en §5: el paso 1 con `scripts/contenedor.sh` y el mismo texto de publicación del guion, con volúmenes propios en lugar de `fc-nuget` y `fc-home` (`<volumen>-nuget`, `<volumen>-home`); el paso 2 con los mismos argumentos del guion, `playwright-core` en una carpeta propia en lugar del volumen `fc-npm`, y el contenedor con el nombre `<contenedor>` en lugar de `fc-content-navegador-$$`. Marcadores: `<volumen>` y `<contenedor>` reemplazan los nombres propios de la corrida.
+- **Las capturas cambiaron de nombre:** ahora llevan el prefijo `contenido-navegador-` (`contenido-navegador-08-puente-incompatible.png`), 28 en total. Las de `capturas/` siguen siendo las de `v0.1.3` (§2): en esta corrida no se reemplazaron.
+- **La cuenta de la guía sigue vieja:** `Developer-Guide.md:L406` dice «76 de 76 comprobaciones en E03» y `Demo/README.md:L163`, «40 comprobaciones»; el recorrido hace 108.
+
+### Salida completa
+
+Paso 1 (código de salida 0):
+
+```text
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v1/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v2/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/sl/
+```
+
+Paso 2 (código de salida 0):
+
+```text
+OK    v1: Inicio muestra contenido 1.0.0
+OK    v1: Inicio muestra definición v1
+OK    v1: Inicio muestra puente 2.0.0
+OK    v1: sin tarjeta de novedades
+OK    v1: avisó Listo(version) tras el primer render (1.0.0)
+OK    el primer sobre es bridge.handshake (bridge.handshake, network.status, outbox.status)
+OK    sobre JSON-RPC 2.0 con v=2.0.0 e id
+OK    network.status presente → se muestra el estado de red
+OK    sin violaciones de CSP (0)
+OK    sin errores de consola ()
+captura /capturas/contenido-navegador-01-inicio-v1.png
+OK    Notas: arranca sin notas
+OK    Notas: 1 documento en la colección «notas» del puente (1)
+OK    Notas: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-02-notas.png
+OK    Formulario: el paso 1 vacío muestra los errores de la definición
+captura /capturas/contenido-navegador-03-encuesta-errores.png
+OK    Formulario: capacidad opcional camera.capture explicada en el último paso
+OK    Formulario: encolada con {encuestaId, versionDefinicion} = {poc-formulario, 1}
+OK    Formulario: lleva versionContenido 1.0.0
+OK    Formulario: valores con su tipo (etiquetas ["a","c"], medida 12.5)
+OK    Formulario: el evento outbox.changed actualiza «Por enviar: 1»
+OK    Formulario: el evento network.changed cambia el estado a «Sin red»
+OK    Formulario: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-04-encuesta-registrada.png
+OK    P13: la encuesta en curso sigue con la definición v1
+OK    P13: se retoma en el paso 2 desde el borrador
+captura /capturas/contenido-navegador-05-encuesta-p13-en-curso.png
+OK    P13: la respuesta empezada con v1 se envía con versionDefinicion=1
+OK    P13: el próximo formulario empieza con la definición v2
+OK    Definición v2: etiqueta corregida de medida
+OK    Definición v2: aparece la pregunta nueva «comentario» sin contenido nuevo
+captura /capturas/contenido-navegador-06-encuesta-v2-paso3.png
+OK    Sin network.status: el indicador de red se oculta
+OK    Sin device.info: no se llama ni se muestra el dispositivo
+OK    Sin network.status: se explica por qué
+OK    Capacidades faltantes: el contenido no las llama
+captura /capturas/contenido-navegador-07-capacidades-faltantes.png
+OK    Puente 3.0.0: el contenido dice que no es compatible
+OK    Puente incompatible: NO avisa Listo (P2: rollback por marca)
+captura /capturas/contenido-navegador-08-puente-incompatible.png
+OK    Sin puente: el contenido lo dice
+captura /capturas/contenido-navegador-09-sin-puente.png
+OK    v2: Inicio muestra contenido 1.1.0
+OK    v2: tarjeta de novedades con la cuenta de notas
+OK    v2: avisó Listo(1.1.0)
+OK    v2: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-10-inicio-v2.png
+OK    sin-listo: Inicio muestra contenido 1.2.0 (se dibuja)
+OK    sin-listo: marcó primer-render (P1: la métrica TPR sigue para esta versión)
+OK    sin-listo: NO avisa Listo (R-0012; recibido: null)
+OK    sin-listo: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-10b-inicio-sin-listo.png
+OK    Actas sin red ni plan: cartel «sólo consulta» con motivos (Sólo consulta: estas acciones necesitan el servidor Sin conexión · Faltan los datos de «plan»: bajalos con conexión)
+OK    Actas: «Dar de alta» (SoloEnLinea) deshabilitado con «Sin conexión»
+OK    Actas: «según el plan» bloqueado porque falta el plan
+OK    Actas: el doble cerrojo rechaza acciones.ejecutar con AccionBloqueada ({"jsonrpc":"2.0","v":"2.0.0","id":"10","error":{"code":-32005,"message":"Sin conexión"}})
+captura /capturas/contenido-navegador-11-actas-sin-red.png
+OK    Actas: sin errores de consola ni CSP ()
+OK    Actas: sin red, el alta según el plan se encola con la versión del plan
+OK    Actas: la fila encolada lleva {plan: 1} ({"claveIdempotencia":"75e32b7f-3aa2-4a09-b6f9-0e248deaa5eb","accion":"actas.altaConPlan","versionesDeReferencia":{"plan":1}})
+OK    Actas: «Terminé» bloqueado por el envío pendiente
+OK    Actas: con el plan vigente no aparece el cartel (una acción de escritura sigue permitida)
+captura /capturas/contenido-navegador-12-actas-encolada.png
+OK    Actas: con el plan vencido, «según el plan» bloqueado con «vencieron»
+OK    Red: en línea el aviso dice «En línea»
+OK    Red: el contenido pide actions.policy al arrancar
+OK    Red: sin red el aviso dice «Sin conexión»
+OK    Red: el aviso lleva el motivo del cascarón
+OK    Red: el aviso sigue visible al cambiar de página (permanente)
+OK    Red: la encuesta (Encolable) se registra sin red y dice que quedó pendiente
+OK    Red: «Enviar ahora» (SoloEnLinea) deshabilitado sin red
+OK    Red: «Enviar ahora» dice por qué está deshabilitado
+captura /capturas/contenido-navegador-11-red-sin-conexion.png
+OK    Red: outbox.sendNow sin red se rechaza con AccionBloqueada (-32005 Sin conexión)
+OK    Red: sin servidor el aviso dice «Sin acceso al servidor»
+OK    Red: sin servidor «Enviar ahora» dice «El servidor no responde»
+captura /capturas/contenido-navegador-12-red-sin-servidor.png
+OK    Red: al volver en línea el outbox se vacía solo («Por enviar: 0») y el aviso dice «En línea»
+OK    Red: sin pendientes no se ofrece «Enviar ahora»
+captura /capturas/contenido-navegador-13-red-reconexion.png
+OK    Red: en línea medida el aviso dice «datos móviles»
+OK    Red: sin errores de consola ()
+OK    Red: en línea la encuesta no dice «quedó pendiente»
+OK    Red: en línea «Enviar ahora» habilitado y sin motivo
+OK    Red: «Enviar ahora» llamó outbox.sendNow (1) y lo pendiente salió («Por enviar: 0»)
+OK    Sesión: en modo dispositivo no hay puerta ni usuario (como A3)
+OK    Oidc: sin cuenta, «Ingresá con tu cuenta» con el botón del navegador y sin formulario de usuario y clave
+OK    Sesión: sin cuenta y sin red «Ingresar» está deshabilitado
+OK    Sesión: «Ingresar» dice por qué (Sin conexión)
+OK    Sesión: sin cuenta la página no se muestra
+captura /capturas/contenido-navegador-21-sesion-sin-cuenta-sin-red.png
+OK    Sesión: después de ingresar se ve el usuario
+OK    Sesión: activa con desbloqueo disponible ofrece «usar la seguridad del teléfono»
+captura /capturas/contenido-navegador-22-sesion-activa-ofrece-desbloqueo.png
+OK    Sesión: activado el desbloqueo, la oferta desaparece
+OK    Sesión: bloqueada no muestra la página
+captura /capturas/contenido-navegador-23-sesion-bloqueada.png
+OK    Sesión: «Desbloquear» llama auth.unlock y vuelve a la página
+OK    Sesión: sin bloqueo de pantalla no se ofrece el desbloqueo y se dice por qué (D-03)
+OK    Sesión: vencida, la encuesta se registra y queda pendiente hasta reingresar
+OK    Sesión: vencida muestra «Ingresar de nuevo» sin tapar la página
+captura /capturas/contenido-navegador-24-sesion-vencida.png
+OK    Sesión: la confirmación de cierre dice que lo pendiente se conserva
+OK    Sesión: al cerrar, «Quedó 1 pendiente guardado»
+OK    Sesión: cerrar sesión no borra la fila pendiente (outbox 1)
+OK    Sesión: ningún sobre ni la sesión informada llevan tokens (P3)
+OK    Sesión: sin errores de consola ()
+captura /capturas/contenido-navegador-25-sesion-cerrada-conserva.png
+OK    Sesión: ingreso cancelado (-32006) se explica y sigue sin cuenta
+OK    Ingreso Api: el simulador informa modo api con ingreso por formulario (api/formulario)
+OK    Ingreso Api: sin cuenta, la puerta «Ingresá con tu cuenta» muestra el formulario
+OK    Ingreso Api: formulario visible y la página sin montar
+OK    Ingreso Api: tarjeta con emblema
+captura /capturas/contenido-navegador-26a-login-vacio.png
+OK    Ingreso Api: sin red «Ingresar» está deshabilitado
+OK    Ingreso Api: la clave va oculta
+OK    Ingreso Api: «Mostrar» deja ver la clave
+OK    Ingreso Api: el ojito alterna aria-pressed, ícono y aviso
+captura /capturas/contenido-navegador-26b-login-ojito.png
+OK    Ingreso Api: vacío muestra el error junto al campo, enfoca el usuario y no llama a la sesión
+captura /capturas/contenido-navegador-26c-login-campos-vacios.png
+OK    Ingreso Api: el error tiene role=alert, conserva el usuario y enfoca la clave
+captura /capturas/contenido-navegador-26d-login-error.png
+OK    Ingreso Api: clave incorrecta se explica y el campo de la clave queda vacío
+captura /capturas/contenido-navegador-26-login-tradicional.png
+OK    Ingreso Api: no hay «Bloquear» ni oferta de la seguridad del teléfono
+OK    Ingreso Api: la banda dice por qué no se ofrece el desbloqueo
+captura /capturas/contenido-navegador-27-login-tradicional-activa.png
+OK    Ingreso Api: la clave no vuelve en la sesión informada
+OK    Ingreso Api: la encuesta registrada queda en el outbox (1)
+OK    Ingreso Api: al cerrar sesión vuelve el formulario y avisa «Quedó 1 pendiente guardado»
+OK    Ingreso Api: cerrar sesión no borra la fila pendiente (outbox 1)
+OK    Ingreso Api: ningún sobre ni la sesión informada llevan tokens (P3)
+captura /capturas/contenido-navegador-29-api-cerrada-conserva.png
+OK    Ingreso Api: sin errores de consola ()
+
+108 comprobaciones OK, 0 fallas
+```
