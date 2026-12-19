@@ -14,6 +14,7 @@
 10. La versión 0.2.0: el puente 2.0.0 y el incompatible 3.0.0
 11. Corrida con UICascaron 0.5.0
 12. Corrida con UICascaron 0.5.1
+13. Corrida con UICascaron 0.5.2
 
 ## 1. Qué se corrió
 
@@ -1295,4 +1296,295 @@ OK    Cámara sincamara: la banda del campo dice el mensaje del cascarón («Est
 OK    Cámara sincamara: sin errores de consola ()
 
 171 comprobaciones OK, 0 fallas
+```
+
+## 13. Corrida con UICascaron 0.5.2
+
+La etiqueta `v0.5.2` (commit `0d3c710b9682f527995313d1dc6f646604c68d49`), exportada con `git archive v0.5.2` a una carpeta aparte; 2026-12-19. Para el contenido cambian la cabecera, las casillas y el recorrido. En un teléfono (menos de 600 px) la cabecera es un renglón de 60 px: emblema, nombre y versión cortados con «…», los chips del estado y el menú ⋮. La navegación de abajo mide 72 px. Las casillas del paso 2 miden 48 × 48 y la página corta las palabras largas en lugar de ensancharse (`wwwroot/css/app.css`). El recorrido suma ocho comprobaciones de teléfono, a 360 × 800, al 100 % y con la letra al 200 %. El puente sigue en 2.3.0.
+
+- **Compilación:** `fc-demo-build:f327f6144f9b` (la huella de `Demo/contenedor/Dockerfile` en `v0.5.2` sigue siendo `f327f6144f9b`), 2 CPU y 4 GB. El contenido no usa paquetes: se compila con `ProjectReference`.
+- **Navegador:** la misma imagen de Playwright de §1, por su digest; `playwright-core` 1.62.1.
+
+**Resultado: 179 comprobaciones OK, 0 fallas** (171 en `v0.5.1`). Código de salida 0.
+
+### Las órdenes
+
+Las del lector, como en `README.md`, con la etiqueta nueva:
+
+```bash
+git checkout -q v0.5.2
+Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
+```
+
+Y la orden de §8 con `camara-no-disponible.mjs` como quedó en §11.
+
+### Las capturas de `capturas/`
+
+Se compararon las 34 capturas que tienen par en `capturas/` con las de `v0.5.1`, por hash, píxel a píxel y a la vista. Todas tienen otro hash. Todas siguen siendo de 412 × 915.
+
+- **Reemplazadas, con el mismo nombre (25),** junto con su `.txt`: la cabecera de un renglón, los chips y la navegación cambian la pantalla.
+  - `01` a `09`, `10-inicio-v2`, `10b-inicio-sin-listo`, `11-actas-sin-red`, `11-red-sin-conexion`, `12-actas-encolada`, `12-red-sin-servidor`, `13-red-reconexion`, `15-camara-foto`, `16-camara-negada`, `22-sesion-activa-desbloqueo-del-sistema`, `24-sesion-vencida`, `27-login-tradicional-activa`, `40-estado-detalle-abierto`, `41-menu-abierto` y `42-estado-rechazadas`;
+  - `14-formulario-camara-no-disponible`, de `camara-no-disponible.mjs`.
+  - En `04`, `12` y `13` cambian también la hora y el momento, pero se reemplazaron por la cabecera.
+- **Sin reemplazar (10), aunque el hash cambia:** `21`, `25`, `26`, `26a` a `26d`, `29` y `30`. Son las pantallas de ingreso, sin la cabecera de la app. Lo único que cambia es el pie «contenido 1.0.0», corrido 1 px como mucho, entre 342 y 1394 píxeles. A la vista son iguales. En `23-sesion-bloqueada`, además, el botón «Desbloquear» sale en otro tono, que depende del puntero al sacar la captura.
+- **Pantallas nuevas del recorrido, que no se copiaron:** `44-telefono-paso2-letra-200` y `45-telefono-inicio-letra-200` son de 360 × 800, como `43-teclado-abierto` (412 × 520). No son del tamaño de la serie.
+- **`41-menu-abierto` no muestra el menú.** El menú está abierto, pero la cabecera de 60 px tiene `overflow: hidden` y lo recorta. La opción «Diagnóstico» cae en y = 62–110, por debajo de la cabecera, y en ese punto la página está encima. Pasa a 412 y a 360 px de ancho. El recorrido igual comprueba las opciones: mira el marcado.
+
+### `camara-no-disponible.mjs` con la 0.5.2
+
+Sin cambios en el `.mjs`. Código 0, con el mismo texto que en §12. La captura `14` cambia sólo por la cabecera:
+
+```text
+catálogo del puente simulado (config.catalogo): device.info,network.status,auth.session
+texto de [data-testid=capacidad-camara]:
+Foto (opcional)
+La foto llega en una versión próxima de la app.
+Detalle técnico
+captura /capturas/14-formulario-camara-no-disponible.png
+«Detalle técnico», abierto: Esta versión de la app no trae «camera.capture». La función aparece cuando una versión de la app (por tienda) la incorpore.
+```
+
+### Diferencias con la corrida de la 0.5.1
+
+- **Ocho comprobaciones nuevas, todas de «Teléfono»:** a 360 × 800, al 100 % y al 200 %, lo fijo ocupa el 16,5 % del alto en el paso 2 y en Inicio, las tres casillas miden 48 × 48 y `main.fc-principal` no desborda a lo ancho en Inicio. Las demás comprobaciones son las mismas. Cambian también las claves de idempotencia, que son aleatorias.
+- **Contenedores sueltos, como en §11 y §12:** se corrieron con los mismos marcadores. `<volumen>-nuget` y `<volumen>-home` reemplazan `fc-nuget` y `fc-home`, `<tmp>/npm` reemplaza `fc-npm` y `<contenedor>` reemplaza `fc-content-navegador-$$`. `<volumen>`, `<contenedor>` y `<tmp>` reemplazan los nombres y la carpeta de la corrida.
+- **Las capturas** salen con el prefijo `contenido-navegador-`, 37 en total. Se copiaron a `capturas/` sin el prefijo y con los nombres de §11 (`13-camara-foto` → `15`, `14-camara-negada` → `16`).
+
+### Salida completa
+
+Paso 1 (código de salida 0):
+
+```text
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v1/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v2/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/sl/
+```
+
+Paso 2 (código de salida 0):
+
+```text
+OK    v1: Inicio muestra contenido 1.0.0
+OK    v1: Inicio muestra definición v1
+OK    v1: Inicio muestra puente 2.3.0 (el que informa el simulador)
+OK    v1: sin tarjeta de novedades
+OK    v1: avisó Listo(version) tras el primer render (1.0.0)
+OK    el primer sobre es bridge.handshake (bridge.handshake, network.status, outbox.status)
+OK    sobre JSON-RPC 2.0 con v=2.x e id (v=2.3.0)
+OK    network.status presente → se muestra el estado de red
+OK    sin violaciones de CSP (0)
+OK    sin errores de consola ()
+captura /capturas/contenido-navegador-01-inicio-v1.png
+OK    Notas: arranca sin notas
+OK    Notas: 1 documento en la colección «notas» del puente (1)
+OK    Notas: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-02-notas.png
+OK    Formulario: el paso 1 vacío muestra los errores de la definición
+captura /capturas/contenido-navegador-03-encuesta-errores.png
+OK    Formulario: capacidad opcional camera.capture explicada en el último paso
+OK    Sin camera.capture: el campo «Foto» anuncia la versión próxima y no ofrece «Agregar foto»
+OK    Formulario: encolada con {encuestaId, versionDefinicion} = {poc-formulario, 1}
+OK    Formulario: lleva versionContenido 1.0.0
+OK    Formulario: valores con su tipo (etiquetas ["a","c"], medida 12.5)
+OK    Formulario: el evento outbox.changed actualiza «Por enviar: 1»
+OK    Formulario: el evento network.changed cambia el chip de red a «Sin conexión»
+OK    Formulario: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-04-encuesta-registrada.png
+OK    P13: la encuesta en curso sigue con la definición v1
+OK    P13: se retoma en el paso 2 desde el borrador
+captura /capturas/contenido-navegador-05-encuesta-p13-en-curso.png
+OK    P13: la respuesta empezada con v1 se envía con versionDefinicion=1
+OK    P13: el próximo formulario empieza con la definición v2
+OK    Definición v2: etiqueta corregida de medida
+OK    Definición v2: aparece la pregunta nueva «comentario» sin contenido nuevo
+captura /capturas/contenido-navegador-06-encuesta-v2-paso3.png
+OK    Sin network.status: el indicador de red se oculta
+OK    Sin device.info: no se llama ni se muestra el dispositivo
+OK    Sin network.status: se explica por qué
+OK    Capacidades faltantes: el contenido no las llama
+captura /capturas/contenido-navegador-07-capacidades-faltantes.png
+OK    Puente 3.0.0: el contenido dice que no es compatible
+OK    Puente incompatible: NO avisa Listo (P2: rollback por marca)
+captura /capturas/contenido-navegador-08-puente-incompatible.png
+OK    Sin puente: el contenido lo dice
+captura /capturas/contenido-navegador-09-sin-puente.png
+OK    v2: Inicio muestra contenido 1.1.0
+OK    v2: tarjeta de novedades con la cuenta de notas
+OK    v2: la barra superior cambia de color (fc-cabecera--novedades, fondo rgb(87, 83, 78))
+OK    v2: avisó Listo(1.1.0)
+OK    v2: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-10-inicio-v2.png
+OK    sin-listo: Inicio muestra contenido 1.2.0 (se dibuja)
+OK    sin-listo: marcó primer-render (P1: la métrica TPR sigue para esta versión)
+OK    sin-listo: NO avisa Listo (R-0012; recibido: null)
+OK    sin-listo: sin errores de consola ni CSP
+captura /capturas/contenido-navegador-10b-inicio-sin-listo.png
+OK    Actas sin red ni plan: cartel «sólo consulta» con motivos (Sólo consulta: estas acciones necesitan el servidor Sin conexión · Faltan los datos de «plan»: bajalos con conexión)
+OK    Actas: «Dar de alta» (SoloEnLinea) deshabilitado con «Sin conexión»
+OK    Actas: «según el plan» bloqueado porque falta el plan
+OK    Actas: el doble cerrojo rechaza acciones.ejecutar con AccionBloqueada ({"jsonrpc":"2.0","v":"2.3.0","id":"10","error":{"code":-32005,"message":"Sin conexión"}})
+captura /capturas/contenido-navegador-11-actas-sin-red.png
+OK    Actas: sin errores de consola ni CSP ()
+OK    Actas: sin red, el alta según el plan se encola con la versión del plan
+OK    Actas: la fila encolada lleva {plan: 1} ({"claveIdempotencia":"183e4c02-10ab-4f82-b739-3bf883e1f00a","accion":"actas.altaConPlan","versionesDeReferencia":{"plan":1}})
+OK    Actas: «Terminé» bloqueado por el envío pendiente
+OK    Actas: con el plan vigente no aparece el cartel (una acción de escritura sigue permitida)
+captura /capturas/contenido-navegador-12-actas-encolada.png
+OK    Actas: con el plan vencido, «según el plan» bloqueado con «vencieron»
+OK    Estado: sin pendientes ni rechazadas el detalle de envíos arranca cerrado
+OK    Estado: «Por enviar» va en el chip neutro (el rojo queda para lo rechazado)
+OK    Estado: tocando el chip se abre el detalle: «Todo enviado» (0 y 0) y sin «Enviar ahora»
+captura /capturas/contenido-navegador-40-estado-detalle-abierto.png
+OK    Estado: tocando otra vez el chip se cierra el detalle
+OK    Menú ⋮: «Diagnóstico» es la primera opción, antes de «Versiones»
+OK    Menú ⋮: «Diagnóstico» llama una vez a diagnostics.open, cierra el menú y no navega
+captura /capturas/contenido-navegador-41-menu-abierto.png
+OK    Menú ⋮: «Versiones» lleva a Inicio y el menú se cierra
+OK    Estado y menú: sin errores de consola ni CSP ()
+OK    Menú ⋮ con puente 2.2.0: sin «Diagnóstico» y sin errores ()
+OK    Estado: «Rechazadas: 2» a la vista en la barra
+OK    Estado: con rechazadas el detalle arranca abierto y no dice «Todo enviado»
+captura /capturas/contenido-navegador-42-estado-rechazadas.png
+OK    Teclado: con el teclado cerrado se ven las pestañas
+OK    Teclado: foco en un campo y vista de 520 de 915 px (57 %): data-teclado=abierto y sin pestañas
+captura /capturas/contenido-navegador-43-teclado-abierto.png
+OK    Teclado: al volver al alto completo se quita data-teclado y vuelven las pestañas
+OK    Teclado: sin foco en un campo, una vista más baja no se toma por el teclado
+OK    Teléfono 100 %: en el paso 2, lo fijo ocupa menos del 20 % del alto (16.5 %: header.fc-cabecera 60, nav.fc-nav 72)
+OK    Teléfono 100 %: las casillas del paso 2 tienen un área tocable de 48×48 o más (pregunta-etiquetas-a 48×48, pregunta-etiquetas-b 48×48, pregunta-etiquetas-c 48×48)
+OK    Teléfono 100 %: en Inicio, lo fijo ocupa menos del 20 % del alto (16.5 %: header.fc-cabecera 60, nav.fc-nav 72)
+OK    Teléfono 100 %: en Inicio, main.fc-principal no desborda a lo ancho (scrollWidth 360, clientWidth 360)
+OK    Teléfono 200 %: en el paso 2, lo fijo ocupa menos del 20 % del alto (16.5 %: header.fc-cabecera 60, nav.fc-nav 72)
+OK    Teléfono 200 %: las casillas del paso 2 tienen un área tocable de 48×48 o más (pregunta-etiquetas-a 48×48, pregunta-etiquetas-b 48×48, pregunta-etiquetas-c 48×48)
+captura /capturas/contenido-navegador-44-telefono-paso2-letra-200.png
+OK    Teléfono 200 %: en Inicio, lo fijo ocupa menos del 20 % del alto (16.5 %: header.fc-cabecera 60, nav.fc-nav 72)
+OK    Teléfono 200 %: en Inicio, main.fc-principal no desborda a lo ancho (scrollWidth 360, clientWidth 360)
+captura /capturas/contenido-navegador-45-telefono-inicio-letra-200.png
+OK    Red: en línea el chip dice «En línea»
+OK    Red: en línea no hay aviso suelto (el estado se dice una vez) y la región role=status está, vacía
+OK    Red: el contenido pide actions.policy al arrancar
+OK    Red: sin red el aviso dice «Sin conexión»
+OK    Red: el aviso lleva el motivo del cascarón
+OK    Red: el cuerpo del aviso no repite el título «Sin conexión»
+OK    Red: el aviso sigue visible al cambiar de página (permanente)
+OK    Red: la encuesta (Encolable) se registra sin red y dice que quedó pendiente
+OK    Red: «Enviar ahora» (SoloEnLinea) deshabilitado sin red
+OK    Red: «Enviar ahora» dice por qué está deshabilitado
+captura /capturas/contenido-navegador-11-red-sin-conexion.png
+OK    Red: outbox.sendNow sin red se rechaza con AccionBloqueada (-32005 Sin conexión)
+OK    Red: sin servidor el aviso dice «Sin acceso al servidor»
+OK    Red: sin servidor «Enviar ahora» dice «El servidor no responde»
+OK    Red: sin servidor la tarjeta de la encuesta nombra el estado real (no dice «Sin conexión»)
+captura /capturas/contenido-navegador-12-red-sin-servidor.png
+OK    Red: al volver en línea el outbox se vacía solo («Por enviar: 0»), el chip dice «En línea» y el aviso se va
+OK    Red: sin pendientes no se ofrece «Enviar ahora»
+captura /capturas/contenido-navegador-13-red-reconexion.png
+OK    Red: en línea medida el chip dice «datos móviles» y no hay aviso suelto
+OK    Red: sin errores de consola ()
+OK    Red: en línea la encuesta no dice «quedó pendiente»
+OK    Red: en línea «Enviar ahora» habilitado y sin motivo
+OK    Red: «Enviar ahora» llamó outbox.sendNow (1) y lo pendiente salió («Por enviar: 0»)
+OK    Sesión: en modo dispositivo no hay puerta ni usuario (como A3)
+OK    Dispositivo sin la pieza A: «noDisponible» y auth.enableUnlock directo contesta -32002 (-32002)
+OK    Oidc: sin cuenta, «Ingresá con tu cuenta» con el botón del navegador y sin formulario de usuario y clave
+OK    Sesión: sin cuenta y sin red «Ingresar» está deshabilitado
+OK    Sesión: «Ingresar» dice por qué (Sin conexión)
+OK    Sesión: sin cuenta la página no se muestra
+captura /capturas/contenido-navegador-21-sesion-sin-cuenta-sin-red.png
+OK    Sesión: después de ingresar se ve el usuario
+OK    Oidc con el desbloqueo del sistema: activa queda «activado» sin oferta ni aviso (activado)
+OK    Oidc con el desbloqueo del sistema: «Bloquear» al lado de «Cerrar sesión»
+captura /capturas/contenido-navegador-22-sesion-activa-desbloqueo-del-sistema.png
+OK    Sesión: bloqueada no muestra la página
+OK    Sesión: la puerta «Desbloquear» con cuenta saluda al usuario
+OK    Oidc bloqueada: documents.list directo contesta -32005 (-32005 La app está bloqueada: desbloqueala con la seguridad del teléfono.)
+captura /capturas/contenido-navegador-23-sesion-bloqueada.png
+OK    Sesión: «Desbloquear» llama auth.unlock y vuelve a la página
+OK    Sesión: bloqueada por el cascarón, «Desbloquear» vuelve a la página
+OK    Sesión: sin bloqueo de pantalla no se ofrece el desbloqueo y se dice por qué (D-03)
+OK    Sesión: vencida, la encuesta se registra y queda pendiente hasta reingresar
+OK    Sesión: vencida muestra «Ingresar de nuevo» sin tapar la página
+captura /capturas/contenido-navegador-24-sesion-vencida.png
+OK    Sesión: fuera de Inicio la barra de sesión no se dibuja (una sola barra arriba)
+OK    Sesión: el menú ⋮ lleva a Inicio, a la barra de sesión, y se cierra
+OK    Sesión: la confirmación de cierre dice que lo pendiente se conserva
+OK    Sesión: al cerrar, «Quedó 1 pendiente guardado»
+OK    Sesión: cerrar sesión no borra la fila pendiente (outbox 1)
+OK    Sesión: ningún sobre ni la sesión informada llevan tokens (P3)
+OK    Sesión: sin errores de consola ()
+captura /capturas/contenido-navegador-25-sesion-cerrada-conserva.png
+OK    Sesión: ingreso cancelado (-32006) se explica y sigue sin cuenta
+OK    Ingreso Api: el simulador informa modo api con ingreso por formulario (api/formulario)
+OK    Ingreso Api: sin cuenta, la puerta «Ingresá con tu cuenta» muestra el formulario
+OK    Ingreso Api: formulario visible y la página sin montar
+OK    Ingreso Api: tarjeta con emblema
+captura /capturas/contenido-navegador-26a-login-vacio.png
+OK    Ingreso Api: sin red «Ingresar» está deshabilitado
+OK    Ingreso Api: la clave va oculta
+OK    Ingreso Api: «Mostrar» deja ver la clave
+OK    Ingreso Api: el ojito alterna aria-pressed, ícono y aviso
+captura /capturas/contenido-navegador-26b-login-ojito.png
+OK    Ingreso Api: vacío muestra el error junto al campo, enfoca el usuario y no llama a la sesión
+captura /capturas/contenido-navegador-26c-login-campos-vacios.png
+OK    Ingreso Api: el error tiene role=alert, conserva el usuario y enfoca la clave
+captura /capturas/contenido-navegador-26d-login-error.png
+OK    Ingreso Api: clave incorrecta se explica y el campo de la clave queda vacío
+captura /capturas/contenido-navegador-26-login-tradicional.png
+OK    Ingreso Api con el desbloqueo del sistema: activa queda «activado», con «Bloquear» y sin oferta ni aviso (activado)
+captura /capturas/contenido-navegador-27-login-tradicional-activa.png
+OK    Ingreso Api: «Bloquear» tapa la página con la puerta «Desbloquear» y el usuario
+OK    Ingreso Api: «Desbloquear» llama auth.unlock y vuelve a la página
+OK    Ingreso Api: la clave no vuelve en la sesión informada
+OK    Ingreso Api: la encuesta registrada queda en el outbox (1)
+OK    Ingreso Api: al cerrar sesión vuelve el formulario y avisa «Quedó 1 pendiente guardado»
+OK    Ingreso Api: cerrar sesión no borra la fila pendiente (outbox 1)
+OK    Ingreso Api: ningún sobre ni la sesión informada llevan tokens (P3)
+captura /capturas/contenido-navegador-29-api-cerrada-conserva.png
+OK    Ingreso Api: sin errores de consola ()
+OK    Sin cuenta: el simulador arranca en dispositivo bloqueada con el desbloqueo activado (dispositivo/bloqueada/activado)
+OK    Sin cuenta: bloqueada muestra la puerta «Desbloquear» sin usuario y no monta la página
+OK    Sin cuenta bloqueada: documents.list directo contesta -32005 (-32005 La app está bloqueada: desbloqueala con la seguridad del teléfono.)
+OK    Sin cuenta bloqueada: device.info pasa (no muestra datos)
+captura /capturas/contenido-navegador-30-sin-cuenta-bloqueada.png
+OK    Sin cuenta: «Desbloquear» llama auth.unlock y muestra la página, sin barra de sesión
+OK    Sin cuenta desbloqueada: documents.list directo vuelve a contestar
+OK    Sin cuenta: la encuesta registrada sin red queda en el outbox (1)
+OK    Sin cuenta: auth.lock bloquea también sin cuenta (bloqueada)
+OK    Sin cuenta: con la app bloqueada, lo pendiente salió al volver la red y la puerta sigue
+OK    Sin cuenta: sin errores de consola ()
+OK    Sin la pieza A: activa con «noDisponible» y sin motivo (noDisponible, sin motivo)
+OK    Sin la pieza A: ni oferta de la seguridad del teléfono, ni «Bloquear», ni aviso
+OK    Sin la pieza A: auth.enableUnlock directo contesta -32002 (-32002 Esta app no usa la seguridad del teléfono para abrirse.)
+OK    Sin la pieza A: sin errores de consola ()
+OK    Cámara: con camera.capture, el campo ofrece «Agregar foto»
+OK    Cámara: arranca sin miniaturas ni aviso
+OK    Cámara: «Agregar foto» con toque de 48 px como mínimo (48)
+OK    Cámara: camera.capture con maxLado 1600 y calidad 80 ({"maxLado":1600,"calidad":80})
+OK    Cámara: la miniatura es el data URL JPEG que devolvió el puente
+OK    Cámara: la miniatura se dibuja (la CSP deja pasar img-src data:)
+OK    Cámara: «Quitar» llama a camera.discard con el id de la foto (foto-sim-1 / foto-sim-1)
+OK    Cámara: agregada de nuevo, 1 miniatura (foto-sim-2)
+captura /capturas/contenido-navegador-13-camara-foto.png
+OK    Cámara: el sobre de formulario.enviar lleva «envio.fotos» con 1 id y nada al lado de «envio» (["foto-sim-2"])
+OK    Cámara: la foto registrada no se descarta (sacadas 0, enviadas foto-sim-2)
+OK    Cámara: sin errores de consola ni CSP ()
+OK    Cámara: salir sin registrar descarta la foto (foto-sim-1)
+OK    Cámara cancelada: no aparece miniatura ni aviso
+OK    Cámara cancelada: sin errores de consola ()
+OK    Cámara negada: la banda del campo dice el mensaje del cascarón («Sin permiso para usar la cámara, no se puede sacar la foto. Podés volver a intentarlo.»)
+OK    Cámara negada: sin miniatura y sin la banda de error de la página
+captura /capturas/contenido-navegador-14-camara-negada.png
+OK    Cámara negada: se registra igual, sin «fotos» en el sobre
+OK    Cámara negada: sin errores de consola ()
+OK    Cámara negarSiempre: la banda del campo dice el mensaje del cascarón («La app no tiene permiso para usar la cámara. Para sacar la foto, activalo en Ajustes > Apps > esta app > Permisos > Cámara.»)
+OK    Cámara negarSiempre: sin errores de consola ()
+OK    Cámara sincamara: la banda del campo dice el mensaje del cascarón («Este teléfono no tiene una cámara que la app pueda usar.»)
+OK    Cámara sincamara: sin errores de consola ()
+
+179 comprobaciones OK, 0 fallas
 ```

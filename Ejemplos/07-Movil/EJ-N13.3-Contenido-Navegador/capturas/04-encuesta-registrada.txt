@@ -1,3 +1,3 @@
 Formulario registrado con la definición v1, encolada por encuestas.enqueueRespuesta; red cortada por evento.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:20:47.032Z; NO es el cascarón ni el teléfono.
-Comprobado: fila del outbox con encuestaId=poc-formulario, versionDefinicion=1, versionContenido=1.0.0 y clave 862a2aad20e04f74ae226d6bdb821da9; eventos outbox.changed y network.changed.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T13:15:57.818Z; NO es el cascarón ni el teléfono.
+Comprobado: fila del outbox con encuestaId=poc-formulario, versionDefinicion=1, versionContenido=1.0.0 y clave 81d248589d3f49a19dbffab3fe616f9d; eventos outbox.changed y network.changed.

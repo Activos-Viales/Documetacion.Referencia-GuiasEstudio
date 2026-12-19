@@ -1,3 +1,3 @@
 Formulario, paso 2 (el último): la foto, capacidad opcional camera.capture, no está en el catálogo y se explica por qué.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:23:43.301Z; NO es el cascarón ni el teléfono.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T13:18:58.452Z; NO es el cascarón ni el teléfono.
 Comprobado: el bloque capacidad-camara dice «La foto llega en una versión próxima de la app.» y «Detalle técnico» trae el motivo de BridgeSession.

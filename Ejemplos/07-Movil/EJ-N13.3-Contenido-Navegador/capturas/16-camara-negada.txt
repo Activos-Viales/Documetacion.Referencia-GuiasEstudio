@@ -1,3 +1,3 @@
 Último paso con camera.capture y el permiso negado (?camaraFalla=negar): banda informativa con el mensaje del cascarón.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:38.706Z; NO es el cascarón ni el teléfono.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T13:16:50.608Z; NO es el cascarón ni el teléfono.
 Comprobado: camera.capture contesta -32003 y la página muestra el mensaje en el campo, sin cortar el formulario.
