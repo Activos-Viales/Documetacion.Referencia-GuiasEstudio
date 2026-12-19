@@ -1,0 +1,717 @@
+{
+ "id": "LG-01E",
+ "version": "1.3",
+ "fecha": "2026-12-18",
+ "titulo": "Guía 1 · Mapeos de EF Core",
+ "lienzo": {
+  "ancho": 7016,
+  "alto": 4961,
+  "margen": 60,
+  "fondo": "#FBFAF6",
+  "ppp": 300,
+  "png_pantalla": 2400,
+  "png_impresion": 7016
+ },
+ "niveles": {
+  "T0": [
+   140,
+   "sans",
+   true
+  ],
+  "T1": [
+   76,
+   "cond",
+   true
+  ],
+  "T2": [
+   64,
+   "sans",
+   true
+  ],
+  "T2c": [
+   64,
+   "mono",
+   false
+  ],
+  "T3": [
+   52,
+   "cond",
+   false
+  ],
+  "T5": [
+   46,
+   "cond",
+   false
+  ],
+  "Tb": [
+   48,
+   "cond",
+   false
+  ]
+ },
+ "minimo": 46,
+ "codigo_min": 60,
+ "paleta": {
+  "tinta": "#1F2328",
+  "panel": "#00704A",
+  "orla": "#C8102E",
+  "rombo": "#F2C200",
+  "asfalto": "#4A4A4A",
+  "carril": "#E3E1DC",
+  "corte": "#E6DFCF",
+  "codigo": "#EEEEEE",
+  "tarjeta": "#FFFFFF",
+  "borde": "#6B6B6B",
+  "rayado": "#5A6170",
+  "obra": "#E3A33B",
+  "blanco": "#FFFFFF"
+ },
+ "zonas": {
+  "A1": [
+   60,
+   2560,
+   60,
+   545
+  ],
+  "A2": [
+   2620,
+   6956,
+   60,
+   545
+  ],
+  "P": [
+   60,
+   6956,
+   575,
+   935
+  ],
+  "A": [
+   60,
+   1912,
+   965,
+   3048
+  ],
+  "banquina": [
+   60,
+   1912,
+   3128,
+   4040
+  ],
+  "R1": [
+   60,
+   1912,
+   4080,
+   4771
+  ],
+  "B": [
+   1952,
+   3608,
+   965,
+   3859
+  ],
+  "SB": [
+   1952,
+   3608,
+   3939,
+   4771
+  ],
+  "C": [
+   3648,
+   5460,
+   965,
+   3751
+  ],
+  "D": [
+   5500,
+   6956,
+   965,
+   3801
+  ],
+  "S": [
+   3648,
+   6956,
+   3881,
+   4771
+  ],
+  "pie": [
+   60,
+   6956,
+   4801,
+   4901
+  ]
+ },
+ "pasillo": 40,
+ "cabecera": {
+  "supra": "Guías de estudio · Activos viales",
+  "m1": "Una tabla para buscar, cuando ya se aprendió, cómo se escribe en EF Core un caso de mapeo y qué deja en PostgreSQL. No enseña: cada fila enlaza el tema que la explica, su dueño […]",
+  "m3": "**Qué hay que saber antes.** Los temas dueños de la parte 2: U-N2.1, U-N2.7, U-N2.2, U-N2.4 y U-N2.5. La fila 13 remite a T-N3.1.5, de la parte 3; se consulta cuando se llega ahí."
+ },
+ "tablero": {
+  "titulo": "Se busca la fila por el caso, o por el ejemplo del caso vial que se parece al propio.",
+  "columnas": 5,
+  "filas": 3,
+  "celda": [
+   867,
+   130
+  ],
+  "escudo": 90
+ },
+ "portico": {
+  "viga": "Si se busca por lo que se necesita:",
+  "alto_viga": 60,
+  "paneles": [
+   {
+    "letra": "A",
+    "necesidad": "que la base rechace un repetido",
+    "filas_txt": "filas 2, 8 y 9",
+    "filas": [
+     2,
+     8,
+     9
+    ]
+   },
+   {
+    "letra": "B",
+    "necesidad": "que rechace una referencia a algo que no existe",
+    "filas_txt": "filas 5 y 6 (y la 7, donde no puede)",
+    "filas": [
+     5,
+     6
+    ],
+    "no_puede": [
+     7
+    ]
+   },
+   {
+    "letra": "C",
+    "necesidad": "guardar un tipo de C# con otra forma en la base",
+    "filas_txt": "filas 4, 10 y 11",
+    "filas": [
+     4,
+     10,
+     11
+    ]
+   },
+   {
+    "letra": "D",
+    "necesidad": "ocultar filas sin borrarlas",
+    "filas_txt": "fila 12",
+    "filas": [
+     12
+    ]
+   }
+  ],
+  "blanco": {
+   "t1": "por el caso",
+   "t2": "filas 1 y 3 (ad.)",
+   "filas": [
+    1,
+    3
+   ]
+  }
+ },
+ "carriles": {
+  "A": [
+   2,
+   8,
+   9
+  ],
+  "B": [
+   5,
+   6,
+   7
+  ],
+  "C": [
+   4,
+   10,
+   11
+  ],
+  "D": [
+   [
+    12
+   ],
+   [
+    1,
+    3
+   ]
+  ]
+ },
+ "casos": [
+  {
+   "n": 1,
+   "caso": "Uno a muchos",
+   "vial": "Tramo y sus bacheos",
+   "duenio": "T-N2.7.3",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasMany(t => t.Bacheos)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".WithOne(b => b.Tramo)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".HasForeignKey(b => b.TramoId)",
+     "union": ""
+    }
+   ],
+   "base": "Columna `TramoId` en `Bacheos`, con la clave foránea `FK_Bacheos_Tramos_TramoId … ON DELETE CASCADE` (L242) y el índice `IX_Bacheos_TramoId` (L247)",
+   "carril": "D",
+   "notas": [
+    {
+     "etiqueta": "nota 4",
+     "t": "«La fila 1 muestra que la clave foránea declara el borrado en cascada, pero no borra un tramo para verlo.»",
+     "barra": "lisa"
+    },
+    {
+     "etiqueta": "",
+     "t": "`ON DELETE CASCADE` quedó por convención: no es la regla del caso (→ T-N2.7.3) (ad.)",
+     "barra": "lisa"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "caso": "Uno a uno",
+   "vial": "Tramo y su ficha de superficie",
+   "duenio": "T-N2.7.3",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasOne(t => t.Ficha)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".WithOne(f => f.Tramo)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".HasForeignKey<FichaDeTramo>(f => f.TramoId)",
+     "union": ""
+    }
+   ],
+   "base": "Clave foránea en `Fichas` y **índice único** `IX_Fichas_TramoId`: una segunda ficha para el mismo tramo la rechaza la base, 23505 (L297-L320)",
+   "carril": "A",
+   "notas": [
+    {
+     "etiqueta": "nota 1",
+     "t": "«Con esta configuración, EF crea el índice único `IX_Fichas_TramoId` y la base rechaza la segunda ficha (fila 2).»",
+     "barra": "lisa"
+    }
+   ],
+   "sello": {
+    "forma": "disco",
+    "t": "23505"
+   }
+  },
+  {
+   "n": 3,
+   "caso": "Muchos a muchos",
+   "vial": "Tramos y campañas",
+   "duenio": "T-N2.7.3",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasMany(t => t.Campanias)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".WithMany(c => c.Tramos)",
+     "union": ""
+    }
+   ],
+   "base": "Tabla de unión `CampaniaTramo`, con `CampaniasId` y `TramosId` y la clave primaria de las dos (L360-L367). En el código no hay clase para ella: EF la arma sola (L385)",
+   "carril": "D",
+   "notas": []
+  },
+  {
+   "n": 4,
+   "caso": "Objeto de valor",
+   "vial": "Progresiva de inicio y fin",
+   "duenio": "T-N2.1.1",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "ComplexProperty(t => t.Progresiva)",
+     "union": ""
+    }
+   ],
+   "base": "Columnas `Progresiva_InicioKm` y `Progresiva_FinKm`, `numeric(9,3)`, en la tabla del dueño, `Tramos` (L415-L416)",
+   "carril": "C",
+   "notas": [
+    {
+     "etiqueta": "nota 1",
+     "t": "«Las columnas de la progresiva se llamaron `Progresiva_InicioKm` y `Progresiva_FinKm` (fila 4). Es lo que salió en esta fila, no una regla general de nombres.»",
+     "barra": "lisa"
+    }
+   ],
+   "ver": "ver también T-N2.7.4 (ad.)"
+  },
+  {
+   "n": 5,
+   "caso": "Herencia TPH",
+   "vial": "Elementos en una tabla",
+   "duenio": "T-N2.7.4",
+   "config": [
+    {
+     "modo": "texto",
+     "t": "Por omisión;",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": "HasDiscriminator<string>(\"Tipo\")",
+     "union": " "
+    },
+    {
+     "modo": "texto",
+     "t": "con un valor por tipo",
+     "union": " "
+    }
+   ],
+   "base": "Una sola tabla, `Elementos`, con el discriminador `Tipo` (L471). La progresiva puede ir como objeto de valor (L473). La inspección de un elemento que no existe la rechaza la base: 23503 (L505)",
+   "carril": "B",
+   "notas": [],
+   "sello": {
+    "forma": "disco",
+    "t": "23503"
+   }
+  },
+  {
+   "n": 6,
+   "caso": "Herencia TPT",
+   "vial": "Una tabla por tipo",
+   "duenio": "T-N2.7.4",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "UseTptMappingStrategy()",
+     "union": ""
+    },
+    {
+     "modo": "texto",
+     "t": "Con EF Core 10, la progresiva va en columnas propias, no con `ComplexProperty` (nota 2)",
+     "union": ". "
+    }
+   ],
+   "base": "`Elementos` y una tabla por tipo; cada una con clave foránea de su `Id` a `Elementos` (L566, L574). La inspección de un elemento que no existe: 23503 (L629)",
+   "carril": "B",
+   "notas": [
+    {
+     "etiqueta": "nota 2 · con `ComplexProperty` (ad.)",
+     "t": "«**TPT:** las columnas de la progresiva quedan en `Elementos` y el alta guarda las 6 filas (L1099), pero la consulta no se traduce: `InvalidOperationException: Sequence contains more than one element` (L1102).»",
+     "barra": "lisa"
+    }
+   ],
+   "sello": {
+    "forma": "disco",
+    "t": "23503"
+   }
+  },
+  {
+   "n": 7,
+   "caso": "Herencia TPC",
+   "vial": "Una tabla por tipo concreto",
+   "duenio": "T-N2.7.4",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "UseTpcMappingStrategy()",
+     "union": ""
+    },
+    {
+     "modo": "texto",
+     "t": "Con EF Core 10, ídem fila 6 (nota 2)",
+     "union": ". "
+    }
+   ],
+   "base": "**No hay tabla `Elementos`**: cada tipo tiene todas sus columnas, y leer la jerarquía es un `UNION ALL` (L734-L742). No hay clave foránea posible hacia la jerarquía: la inspección de un elemento que no existe, que en las filas 5 y 6 la base rechaza, en cambio **se guarda** (L747-L748)",
+   "carril": "B",
+   "notas": [
+    {
+     "etiqueta": "nota 2 · con `ComplexProperty` (ad.)",
+     "t": "«**TPC:** ninguna tabla tiene las columnas de la progresiva. El alta guarda 3 filas y **pierde la progresiva sin avisar** (L1180); la consulta falla con `NullReferenceException` (L1183).»",
+     "barra": "lisa"
+    }
+   ],
+   "sello": {
+    "forma": "rombo",
+    "t": "se guarda"
+   }
+  },
+  {
+   "n": 8,
+   "caso": "Clave compuesta",
+   "vial": "Valor de catálogo por catálogo y código",
+   "duenio": "T-N2.1.4",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasKey(v => new { v.Catalogo, v.Codigo })",
+     "union": ""
+    }
+   ],
+   "base": "Clave primaria `PK_Valores` de dos columnas (L780): el mismo código en dos catálogos se guarda; repetido en el mismo, 23505 (L783-L785)",
+   "carril": "A",
+   "notas": [],
+   "sello": {
+    "forma": "disco",
+    "t": "23505"
+   }
+  },
+  {
+   "n": 9,
+   "caso": "Índice único",
+   "vial": "Código del tramo",
+   "duenio": "T-N2.1.4",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasIndex(t => t.Codigo).IsUnique()",
+     "union": ""
+    }
+   ],
+   "base": "Índice único `IX_Tramos_Codigo` (L818): el código repetido, 23505 (L822)",
+   "carril": "A",
+   "notas": [],
+   "sello": {
+    "forma": "disco",
+    "t": "23505"
+   }
+  },
+  {
+   "n": 10,
+   "caso": "Conversión",
+   "vial": "Estado del bacheo como texto",
+   "duenio": "T-N2.4.2",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "Property(b => b.Estado)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".HasConversion<string>()",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".HasMaxLength(20)",
+     "union": ""
+    }
+   ],
+   "base": "Columna `Estado` de texto, `character varying(20)` (L851); la base guarda `Reparado`, y la consulta filtra por ese texto (L858-L862).",
+   "carril": "C",
+   "notas": [],
+   "alternativa": "Alternativa: el caso guarda el código del catálogo, no el texto (ver el dueño)"
+  },
+  {
+   "n": 11,
+   "caso": "Geometría",
+   "vial": "Línea del tramo",
+   "duenio": "T-N2.2.3",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "UseNpgsql(…, o => o.UseNetTopologySuite())",
+     "union": ""
+    },
+    {
+     "modo": "texto",
+     "t": "al configurar el proveedor (pide el paquete `Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite` 10.0.3, `Directory.Packages.props:L22`), y",
+     "union": " ",
+     "px_mono": 46
+    },
+    {
+     "modo": "codigo",
+     "t": "HasColumnType(\"geometry(LineString, 4326)\")",
+     "union": " "
+    },
+    {
+     "modo": "texto",
+     "t": "SRID ILUSTRATIVO (nota 4)",
+     "union": "; "
+    }
+   ],
+   "base": "La migración crea la extensión `postgis` (L890). `Linea` es `geometry(LineString,4326)`; una propiedad sin tipo declarado queda `geometry` y acepta otro tipo, un polígono (L894-L906)",
+   "carril": "C",
+   "notas": [
+    {
+     "etiqueta": "nota 4",
+     "t": "«La fila 11 guarda una línea sin SRID (0) en la columna declarada con 4326 (L903-L904), y en la base queda con 4326 […]. Así, quien se olvida del SRID no ve ningún error. La fila no prueba otro tipo de geometría en la columna tipada.»",
+     "barra": "lisa"
+    }
+   ],
+   "sello": {
+    "forma": "rombo",
+    "t": "acepta otro tipo"
+   }
+  },
+  {
+   "n": 12,
+   "caso": "Filtro global",
+   "vial": "Baja lógica",
+   "duenio": "T-N2.5.2",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasQueryFilter(b => !b.DadoDeBaja)",
+     "union": ""
+    }
+   ],
+   "base": "Sólo la columna `DadoDeBaja`: el filtro no está en la base, sino en el SQL de cada consulta de EF (L944). Con el filtro, 1 bacheo; sin él, 2; quien lee la tabla directo, como QGIS, ve 2 (L948-L949)",
+   "carril": "D",
+   "notas": [
+    {
+     "etiqueta": "nota 5",
+     "t": "«[…] no dejan nada propio en la base: cambian el SQL que EF arma.»",
+     "barra": "rayada"
+    }
+   ],
+   "sello": {
+    "forma": "rombo",
+    "t": "QGIS, ve 2"
+   }
+  },
+  {
+   "n": 13,
+   "caso": "Proyección a DTO",
+   "vial": "Tramo que devuelve la API",
+   "duenio": "T-N3.1.5",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "Select(t => new TramoResponse(…))",
+     "union": ""
+    }
+   ],
+   "base": "Nada: no es un mapeo de EF. Leer la entidad entera trae también `CostoInternoPorKm` (L991); la proyección pide sólo `Codigo` y calcula la longitud en la base, como resta de las dos progresivas (L994), y no queda ninguna entidad seguida (L997). Lo que el DTO evita publicar es ese costo interno",
+   "carril": "banquina",
+   "notas": [
+    {
+     "etiqueta": "nota 5",
+     "t": "«El filtro global (fila 12) y la proyección (fila 13) no dejan nada propio en la base: cambian el SQL que EF arma. Están aquí porque se escriben junto al mapeo y se confunden con él.»",
+     "barra": "rayada"
+    }
+   ],
+   "ver": "ver también T-N2.7.5 (ad.)",
+   "no_es_mapeo": true
+  }
+ ],
+ "fichas": {
+  "m2": "**Para quién.** Para quien ya leyó los temas de la parte 2 y, al configurar una entidad del caso (un tramo, un bacheo, un valor de catálogo), quiere la forma corta sin volver a leer el tema. También para quien revisa la configuración de otro y quiere saber qué tiene que aparecer en la base.",
+  "m7": "Las palabras técnicas (clave foránea, índice único, discriminador, migración, SRID) las define el tema dueño, y aquí no se repiten.",
+  "mojon": [
+   "EJ-N2.15 (AC: construido y corrido el 2026-12-09).",
+   "Demuestra que cada fila compila, migra y corre",
+   "17 pruebas en verde, las 15 filas y 2 de la función"
+  ]
+ },
+ "reserva": {
+  "id": "R1",
+  "nombre": "Lugar para una fila nueva (ad.)",
+  "alto_min": 480
+ },
+ "leyenda": {
+  "titulo": "Cómo leer este póster",
+  "items": [
+   [
+    "panel",
+    "Lo que se necesita (L10); el carril lleva a sus filas (ad.)"
+   ],
+   [
+    "panel_blanco",
+    "Filas que se buscan por el caso (ad.)"
+   ],
+   [
+    "escudo",
+    "Número de fila del anexo (ad.)"
+   ],
+   [
+    "placa",
+    "«Configuración» muestra la configuración esencial de cada fila […] El código completo, que compila y migra, está en EJ-N2.15."
+   ],
+   [
+    "corte",
+    "«Qué queda en la base» es lo que se leyó en el catálogo de PostgreSQL después de aplicar la migración de esa fila. Entre paréntesis va la línea de `SALIDA.md` de EJ-N2.15 que lo muestra."
+   ],
+   [
+    "duenio",
+    "El tema que la explica, su dueño (L6)"
+   ],
+   [
+    "disco",
+    "**23505**, un valor repetido donde una restricción pide uno solo (la base lo dice así: «duplicate key value violates unique constraint», `SALIDA.md:L320`); y **23503**, una fila que apunta, por su clave foránea, a otra que no existe (`SALIDA.md:L505`)"
+   ],
+   [
+    "rombo",
+    "Lo que la base no impide (ad.)"
+   ],
+   [
+    "nota",
+    "Nota del anexo que cambia esa fila (ad.)"
+   ],
+   [
+    "rayado",
+    "Filas que no son un mapeo (L55)"
+   ],
+   [
+    "mojon",
+    "El ejemplo que la respalda (L57)"
+   ],
+   [
+    "obra",
+    "Para sumar una fila. Una fila sin compilar no se publica. (L88)"
+   ],
+   [
+    "texto",
+    "ad. = adaptado; lo demás es literal del anexo"
+   ],
+   [
+    "texto",
+    "Los carriles agrupan por necesidad; no son un orden. (ad.)"
+   ]
+  ],
+  "m5": "Algunas filas se apartan del caso de estudio a propósito, para mostrar el mapeo: la fila 4 llama «inicio» y «fin» a las progresivas que el diccionario llama de origen y de destino, y la fila 10 guarda el estado como texto, mientras que el caso guarda su código. Lo que vale para el caso es lo del caso.",
+  "columnas": 3,
+  "muestra": 130,
+  "separacion": 6
+ },
+ "rotulo": [
+  "LG-01E · Guía 1 · Mapeos de EF Core · versión 1.3 · 2026-12-18",
+  "La guía fija EF Core 10.0.12 con Npgsql 10.0.3",
+  "Los nombres de clases, tablas y datos son ILUSTRATIVOS: cada fila es un modelo mínimo que muestra un solo mapeo."
+ ],
+ "banquina": {
+  "rotulo": "Filas que no son un mapeo (L55)"
+ },
+ "obra": {
+  "panel": {
+   "letra": "E",
+   "necesidad": "leer lo que calcula la base, con una función",
+   "filas_txt": "filas 14 y 15: su configuración y lo que queda en la base, en el tema dueño (ad.)"
+  },
+  "casos": [
+   {
+    "n": 14,
+    "caso": "Entidad sin clave",
+    "vial": "Bacheos de un tramo que devuelve una función de la base",
+    "duenio": "T-N2.7.6"
+   },
+   {
+    "n": 15,
+    "caso": "Función mapeada",
+    "vial": "Área bacheada de un tramo, calculada en la base",
+    "duenio": "T-N2.7.6"
+   }
+  ]
+ }
+}

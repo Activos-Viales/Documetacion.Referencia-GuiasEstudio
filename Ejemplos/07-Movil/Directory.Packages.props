@@ -2,7 +2,7 @@
   <!--
     Versiones de los paquetes de la guía 7 (Ejemplos/07-Movil/).
     Importa el Directory.Packages.props de la raíz del repo, con todas sus versiones, y fija acá las de la guía 7:
-    las de Demo/Directory.Build.props de UICascaron v0.1.5, la versión que instala el lector
+    las de Demo/Directory.Build.props de UICascaron v0.2.0, la versión que instala el lector (iguales a las de la v0.1.5)
     (VersionAspNetCore 10.0.16, VersionEfCore 10.0.11). MSBuild toma el primer Directory.Packages.props que
     encuentra subiendo desde el proyecto: éste, para todo lo que está en 07-Movil/.
     La diferencia con la raíz: Microsoft.AspNetCore.Components.WebAssembly va acá en 10.0.16, y en la raíz sigue
@@ -14,16 +14,16 @@
   -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)..'))" />
 
-  <ItemGroup Label="Guia 7 - movil (UICascaron v0.1.5)">
+  <ItemGroup Label="Guia 7 - movil (UICascaron v0.2.0)">
     <PackageVersion Update="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
     <PackageVersion Update="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
   </ItemGroup>
 
   <!-- Microsoft.Bcl.Cryptography llega de forma transitiva con JwtBearer, en 10.0.2, que tiene un aviso de
        seguridad (NU1903). Un PackageVersion no fija un paquete transitivo, porque la raíz no activa el fijado
-       transitivo: el proyecto que lo arrastra lo referencia directo, como hace UICascaron v0.1.5 en su receptor
+       transitivo: el proyecto que lo arrastra lo referencia directo, como hace UICascaron v0.2.0 en su receptor
        (VersionBclCryptography 10.0.16). La raíz no lo declara: va con Include. -->
-  <ItemGroup Label="Guia 7 - transitivos fijados (UICascaron v0.1.5)">
+  <ItemGroup Label="Guia 7 - transitivos fijados (UICascaron v0.2.0)">
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>

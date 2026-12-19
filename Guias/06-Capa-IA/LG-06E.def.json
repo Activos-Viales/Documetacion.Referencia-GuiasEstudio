@@ -1,0 +1,2244 @@
+{
+ "meta": {
+  "id": "LG-06E",
+  "version": "1.1",
+  "titulo": "LG-06E · Embeddings y búsqueda vectorial en .NET",
+  "formato": "póster A2 apaisado",
+  "fecha": "2026-12-15"
+ },
+ "lienzo": {
+  "ancho": 7016,
+  "alto": 4961,
+  "margen": 80,
+  "fondo": "fondo",
+  "ppp": 300,
+  "pantalla": 2400,
+  "impresion": 7016
+ },
+ "niveles": {
+  "T0": 200,
+  "T1": 124,
+  "T2": 92,
+  "T3": 72,
+  "T4": 58,
+  "T5": 46
+ },
+ "minimo": 46,
+ "paleta": {
+  "fondo": "#FAF8F3",
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "blanco": "#FFFFFF",
+  "indexar": "#1D3F6E",
+  "preguntar": "#B5560A",
+  "preguntar_texto": "#8E4308",
+  "tabla": "#EDEBE6",
+  "tabla_borde": "#3A3A3A",
+  "chip": "#E4E6EA",
+  "chip_borde": "#8A909C",
+  "servicio": "#3B4150",
+  "escudo": "#1F2328",
+  "pregunta": "#2D6A4F",
+  "gris": "#5A6170",
+  "ilu": "#FFF4C7",
+  "ilu_borde": "#9A7400",
+  "rayas": "#E3A33B",
+  "zona_indexar": "#EEF2F7",
+  "zona_preguntar": "#F8F0E8"
+ },
+ "estilos": {
+  "titulo": {
+   "n": "T0",
+   "peso": "b"
+  },
+  "zona": {
+   "n": "T1",
+   "peso": "b"
+  },
+  "zona-ind": {
+   "n": "T1",
+   "peso": "b",
+   "color": "indexar"
+  },
+  "zona-preg": {
+   "n": "T1",
+   "peso": "b",
+   "color": "preguntar_texto"
+  },
+  "servicio": {
+   "n": "T2",
+   "peso": "b"
+  },
+  "t2b": {
+   "n": "T2",
+   "peso": "b"
+  },
+  "paso": {
+   "n": "T3"
+  },
+  "paso-b": {
+   "n": "T3",
+   "peso": "b"
+  },
+  "t4": {
+   "n": "T4"
+  },
+  "t4b": {
+   "n": "T4",
+   "peso": "b"
+  },
+  "t4g": {
+   "n": "T4",
+   "peso": "b",
+   "color": "gris"
+  },
+  "t5": {
+   "n": "T5"
+  },
+  "t5b": {
+   "n": "T5",
+   "peso": "b"
+  },
+  "t5c": {
+   "n": "T5",
+   "fam": "cond"
+  },
+  "t5g": {
+   "n": "T5",
+   "color": "gris"
+  },
+  "preg": {
+   "n": "T5",
+   "fam": "cond",
+   "ital": true,
+   "color": "pregunta"
+  },
+  "cita": {
+   "n": "T4",
+   "ital": true
+  },
+  "chip": {
+   "n": "T5",
+   "fam": "mono"
+  },
+  "eco": {
+   "n": "T5",
+   "fam": "mono",
+   "color": "gris"
+  },
+  "noes4": {
+   "n": "T4",
+   "color": "gris"
+  },
+  "noes5": {
+   "n": "T5",
+   "color": "gris"
+  },
+  "ilu": {
+   "n": "T5",
+   "ital": true
+  },
+  "ilu-marca": {
+   "n": "T5",
+   "fam": "cond",
+   "peso": "b"
+  },
+  "escudo": {
+   "n": "T5",
+   "peso": "b",
+   "color": "blanco"
+  },
+  "sello": {
+   "n": "T5",
+   "peso": "b",
+   "color": "blanco"
+  },
+  "rayado": {
+   "n": "T5",
+   "fam": "cond",
+   "peso": "b"
+  }
+ },
+ "figuras": {
+  "chip": {
+   "estilo": "chip",
+   "pad_h": 14,
+   "pad_v": 4,
+   "radio": 10,
+   "fondo": "chip",
+   "borde": "chip_borde",
+   "grosor": 2
+  },
+  "escudo": {
+   "estilo": "escudo",
+   "pad_h": 18,
+   "pad_v": 8,
+   "fondo": "escudo",
+   "contorno": "blanco",
+   "grosor": 5
+  },
+  "sello": {
+   "estilo": "sello",
+   "pad_h": 22,
+   "pad_v": 4,
+   "fondo": "tinta",
+   "contorno": "blanco",
+   "grosor": 4
+  },
+  "rayado": {
+   "estilo": "rayado",
+   "pad_h": 34,
+   "pad_v": 10,
+   "borde": "tinta",
+   "grosor": 4,
+   "interior": "blanco",
+   "inset": 8,
+   "paso": 20,
+   "raya": "rayas"
+  },
+  "glifo": {
+   "celdas": 8,
+   "w": 26,
+   "h": 40,
+   "sep": 6,
+   "borde": 4,
+   "opacidades": [
+    1,
+    0.45,
+    0.8,
+    0.3,
+    0.65,
+    0.9,
+    0.4,
+    0.7
+   ]
+  },
+  "casilla": {
+   "lado": 56,
+   "borde": "tinta",
+   "grosor": 4,
+   "tilde": "pregunta"
+  },
+  "muestra": {
+   "w": 130,
+   "h": 56
+  },
+  "ilu": {
+   "fondo": "ilu",
+   "borde": "ilu_borde",
+   "grosor": 3,
+   "pad_h": 16,
+   "pad_v": 6,
+   "estilo_marca": "ilu-marca"
+  },
+  "flecha": {
+   "largo": 3,
+   "ancho": 2.6
+  }
+ },
+ "formas": {
+  "libre": {
+   "pad": [
+    0,
+    0
+   ],
+   "sep": 12
+  },
+  "op": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 6,
+   "radio": 28,
+   "pad": [
+    28,
+    20
+   ],
+   "sep": 12
+  },
+  "op-fino": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 3,
+   "radio": 28,
+   "pad": [
+    24,
+    18
+   ],
+   "sep": 10
+  },
+  "servicio": {
+   "fondo": "servicio",
+   "radio": 18,
+   "tinta": "blanco",
+   "pad": [
+    36,
+    26
+   ],
+   "sep": 14,
+   "enchufe": {
+    "sep": 70,
+    "ancho": 26,
+    "alto": 40
+   }
+  },
+  "cartel": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 4,
+   "radio": 6,
+   "pad": [
+    32,
+    22
+   ],
+   "sep": 12
+  },
+  "fila": {
+   "fondo": "blanco",
+   "borde": "tabla_borde",
+   "grosor": 3,
+   "radio": 0,
+   "pad": [
+    24,
+    14
+   ],
+   "sep": 8
+  },
+  "tabla": {
+   "fondo": "tabla",
+   "borde": "tabla_borde",
+   "grosor": 4,
+   "radio": 0,
+   "pad": [
+    0,
+    0
+   ],
+   "sep": 0
+  },
+  "pestana": {
+   "fondo": "tabla",
+   "borde": "tabla_borde",
+   "grosor": 4,
+   "radio": 12,
+   "pad": [
+    24,
+    12
+   ],
+   "sep": 0
+  },
+  "panel": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 3,
+   "radio": 16,
+   "pad": [
+    32,
+    22
+   ],
+   "sep": 14
+  },
+  "ficha": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 3,
+   "radio": 16,
+   "pad": [
+    36,
+    24
+   ],
+   "sep": 12
+  },
+  "ficha-punteada": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 5,
+   "radio": 16,
+   "pad": [
+    36,
+    24
+   ],
+   "sep": 12,
+   "dash": "4 12"
+  },
+  "carril": {
+   "fondo": "chip",
+   "borde": "gris",
+   "grosor": 3,
+   "radio": 12,
+   "pad": [
+    26,
+    14
+   ],
+   "sep": 8
+  },
+  "barra": {
+   "fondo": "gris",
+   "radio": 10,
+   "pad": [
+    7,
+    24
+   ],
+   "sep": 0
+  },
+  "pildora": {
+   "fondo": "blanco",
+   "borde": "tinta",
+   "grosor": 3,
+   "radio": 40,
+   "pad": [
+    36,
+    12
+   ],
+   "sep": 0
+  }
+ },
+ "trazos": {
+  "indexar": {
+   "color": "indexar",
+   "ancho": 14
+  },
+  "preguntar": {
+   "color": "preguntar",
+   "ancho": 14,
+   "dash": "40 24"
+  },
+  "brazo": {
+   "color": "servicio",
+   "ancho": 8
+  },
+  "despues": {
+   "color": "tinta",
+   "ancho": 4
+  },
+  "hilo": {
+   "color": "tinta",
+   "ancho": 3
+  },
+  "carril": {
+   "color": "gris",
+   "ancho": 4
+  },
+  "encuentro": {
+   "color": "preguntar",
+   "ancho": 8,
+   "dash": "24 14"
+  }
+ },
+ "zonas": [
+  {
+   "id": "A",
+   "rect": [
+    80,
+    80,
+    6936,
+    440
+   ]
+  },
+  {
+   "id": "B1",
+   "rect": [
+    80,
+    470,
+    2040,
+    1010
+   ]
+  },
+  {
+   "id": "B2",
+   "rect": [
+    2140,
+    470,
+    3740,
+    1010
+   ]
+  },
+  {
+   "id": "B3",
+   "rect": [
+    3840,
+    470,
+    5580,
+    1010
+   ]
+  },
+  {
+   "id": "B4",
+   "rect": [
+    5700,
+    470,
+    6936,
+    1010
+   ]
+  },
+  {
+   "id": "P1",
+   "rect": [
+    80,
+    1010,
+    6936,
+    1140
+   ]
+  },
+  {
+   "id": "C1",
+   "rect": [
+    80,
+    1140,
+    1760,
+    3760
+   ],
+   "fondo": "zona_indexar"
+  },
+  {
+   "id": "P2",
+   "rect": [
+    1760,
+    1140,
+    1960,
+    3760
+   ]
+  },
+  {
+   "id": "C2",
+   "rect": [
+    1960,
+    1140,
+    4180,
+    3760
+   ]
+  },
+  {
+   "id": "BARRA",
+   "rect": [
+    4180,
+    1140,
+    4320,
+    3760
+   ]
+  },
+  {
+   "id": "C3",
+   "rect": [
+    4320,
+    1140,
+    6936,
+    3760
+   ],
+   "fondo": "zona_preguntar"
+  },
+  {
+   "id": "D1",
+   "rect": [
+    80,
+    3800,
+    2480,
+    4700
+   ]
+  },
+  {
+   "id": "D2",
+   "rect": [
+    2540,
+    3800,
+    3940,
+    4700
+   ]
+  },
+  {
+   "id": "D3",
+   "rect": [
+    4000,
+    3800,
+    5280,
+    4700
+   ]
+  },
+  {
+   "id": "D4",
+   "rect": [
+    5340,
+    3800,
+    6936,
+    4700
+   ]
+  },
+  {
+   "id": "E",
+   "rect": [
+    80,
+    4740,
+    6936,
+    4881
+   ]
+  }
+ ],
+ "nodos": [
+  {
+   "id": "n1",
+   "zona": "A",
+   "forma": "libre",
+   "x": 80,
+   "y": 86,
+   "w": 4900,
+   "c": [
+    {
+     "e": "titulo",
+     "t": "Embeddings y búsqueda vectorial en .NET"
+    },
+    {
+     "e": "t4",
+     "t": "¿Qué sabe el modelo? La escalera de conocimiento · guía 6 (Capa de IA) · U-N12.4 · T-N12.4.3 a T-N12.4.5",
+     "antes": 14
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "zona": "A",
+   "forma": "pildora",
+   "x": 5160,
+   "y": 130,
+   "w": 1776,
+   "al": "middle",
+   "c": [
+    {
+     "e": "t5",
+     "t": "viene de la LG-06, paso 5: RAG con citas (fragmentos)"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "zona": "B1",
+   "forma": "cartel",
+   "x": 80,
+   "y": 520,
+   "w": 1960,
+   "c": [
+    {
+     "e": "cita",
+     "t": "«Anthropic does not offer its own embedding model.»"
+    },
+    {
+     "e": "t5",
+     "t": "`https://platform.claude.com/docs/en/build-with-claude/embeddings`"
+    },
+    {
+     "e": "t5",
+     "t": "consultada el 2026-12-14 · La página nombra a Voyage AI"
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "rayado": "SIN VERIFICAR"
+      },
+      " (pide clave)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "zona": "B2",
+   "forma": "servicio",
+   "x": 2140,
+   "y": 500,
+   "w": 1600,
+   "c": [
+    {
+     "e": "servicio",
+     "t": "Modelo de embeddings"
+    },
+    {
+     "e": "paso",
+     "t": [
+      "da los vectores ",
+      {
+       "escudo": "R1"
+      },
+      " `IA__Embeddings__Modelo`"
+     ]
+    },
+    {
+     "e": "t5",
+     "t": "`IEmbeddingGenerator<string, Embedding<float>>`"
+    },
+    {
+     "e": "t5",
+     "t": [
+      "en los ejemplos: `qwen3-embedding:0.6b`, servidor Ollama local ",
+      {
+       "sello": "corre"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "zona": "P1",
+   "forma": "libre",
+   "x": "n6.cx+40",
+   "y": "n6.b+8",
+   "w": 1300,
+   "c": [
+    {
+     "e": "t4",
+     "t": "el mismo modelo indexa y consulta"
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "zona": "B3",
+   "forma": "libre",
+   "x": 3840,
+   "y": 520,
+   "w": 1740,
+   "al": "middle",
+   "c": [
+    {
+     "k": "preg",
+     "t": "¿Quién convierte el texto en números cuando el proveedor que redacta las respuestas no ofrece ese servicio?"
+    },
+    {
+     "e": "paso-b",
+     "t": "un modelo por función",
+     "antes": 24
+    },
+    {
+     "e": "t5",
+     "t": "pueden ser de dos proveedores"
+    },
+    {
+     "k": "noes",
+     "e": "noes4",
+     "t": "No es: pedirle los vectores al modelo de chat",
+     "antes": 24
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "zona": "B4",
+   "forma": "servicio",
+   "x": 5700,
+   "y": 560,
+   "w": 1236,
+   "c": [
+    {
+     "e": "servicio",
+     "t": "Modelo de chat"
+    },
+    {
+     "e": "paso",
+     "t": [
+      "redacta ",
+      {
+       "escudo": "R7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n17",
+   "zona": "C2",
+   "forma": "libre",
+   "x": 1990,
+   "y": 1170,
+   "w": 2170,
+   "c": [
+    {
+     "e": "zona",
+     "t": "Dónde viven los vectores"
+    },
+    {
+     "e": "t5",
+     "t": "`IA__Busqueda__Almacen` = `memoria` o `pgvector`"
+    },
+    {
+     "k": "preg",
+     "t": "¿Dónde quedan los vectores entre una pregunta y la siguiente, y qué pasa con ellos cuando la aplicación se reinicia?"
+    }
+   ]
+  },
+  {
+   "id": "n42",
+   "zona": "C2",
+   "forma": "libre",
+   "x": 1990,
+   "y": "n17.b+30",
+   "w": 2170,
+   "c": [
+    {
+     "e": "t4",
+     "t": "La tabla es la forma de los datos, no una base: los vectores pueden vivir en memoria"
+    }
+   ]
+  },
+  {
+   "id": "n36",
+   "zona": "C3",
+   "forma": "carril",
+   "x": 4380,
+   "y": 1170,
+   "w": 660,
+   "c": [
+    {
+     "e": "t4g",
+     "t": "El dato exacto se consulta"
+    },
+    {
+     "e": "t5g",
+     "t": [
+      "T-N12.4.1 · ",
+      {
+       "e": "eco",
+       "t": "SELECT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n29",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 4380,
+   "y": "n36.b+70",
+   "w": 660,
+   "pad": [
+    22,
+    16
+   ],
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "pregunta"
+    },
+    {
+     "e": "t5",
+     "t": "`IBuscadorDeFragmentos`"
+    },
+    {
+     "e": "t5c",
+     "t": "el núcleo define su puerto y no conoce el almacén"
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "zona": "C3",
+   "forma": "libre",
+   "x": 5200,
+   "y": 1170,
+   "w": 1220,
+   "c": [
+    {
+     "e": "t4",
+     "t": [
+      {
+       "e": "zona-preg",
+       "t": "Preguntar"
+      },
+      " · por pedido"
+     ]
+    },
+    {
+     "k": "preg",
+     "t": "¿Qué hacés cuando la pregunta trae un código que el parecido de significado no distingue, o un sinónimo que la coincidencia de palabras no encuentra?",
+     "antes": 18
+    }
+   ]
+  },
+  {
+   "id": "n25",
+   "zona": "C3",
+   "forma": "libre",
+   "x": 4380,
+   "y": "n29.b+44",
+   "w": 660,
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "permiso antes"
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "e": "eco",
+       "t": "WHERE"
+      },
+      " · lee `nivel`"
+     ]
+    },
+    {
+     "k": "preg",
+     "t": "¿En qué momento se aplica el permiso de quien pregunta?"
+    }
+   ]
+  },
+  {
+   "id": "n32",
+   "zona": "C3",
+   "forma": "panel",
+   "x": 5200,
+   "y": "n13.b+40",
+   "w": 1220,
+   "c": [
+    {
+     "k": "preg",
+     "t": "¿Cómo juntás dos listas cuyas puntuaciones no están en la misma escala?"
+    },
+    {
+     "e": "t4b",
+     "t": "puntaje de un fragmento = suma, en cada lista, de 1/(60 + puesto), con el puesto desde 1"
+    },
+    {
+     "e": "t5",
+     "t": "60 = la constante de RRF"
+    },
+    {
+     "k": "noes",
+     "e": "noes4",
+     "t": "No es promediar puntajes."
+    },
+    {
+     "k": "ilu",
+     "e": "ilu",
+     "t": "A = 1/61 · B = 1/63 + 1/62 · B queda delante de A ·",
+     "lleno": false
+    }
+   ]
+  },
+  {
+   "id": "n27",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 4380,
+   "w": 800,
+   "h": 560,
+   "pad": [
+    24,
+    18
+   ],
+   "y": "n25.b+30",
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "lista por coseno"
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "glifo": "preguntar",
+       "id": "g-ocre"
+      },
+      " compara `vector` · `SearchAsync`"
+     ]
+    },
+    {
+     "k": "ilu",
+     "e": "ilu",
+     "t": "«grietas a lo largo de la calzada»",
+     "lleno": false
+    }
+   ]
+  },
+  {
+   "id": "n28",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 4380,
+   "y": "n27.b+30",
+   "w": 800,
+   "h": 560,
+   "pad": [
+    24,
+    18
+   ],
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "lista por términos"
+    },
+    {
+     "e": "t5",
+     "t": [
+      "lee `texto` ",
+      {
+       "escudo": "R6"
+      }
+     ]
+    },
+    {
+     "k": "ilu",
+     "e": "ilu",
+     "t": "«¿Qué dice el manual sobre la fisura FL-3?»",
+     "lleno": false
+    },
+    {
+     "k": "preg",
+     "t": "¿Qué contesta la búsqueda si el servicio que da los vectores no responde?"
+    }
+   ]
+  },
+  {
+   "id": "nbarra",
+   "zona": "BARRA",
+   "forma": "barra",
+   "x": 4180,
+   "y": "n25.y",
+   "w": 120,
+   "h": "n28.b-n25.y",
+   "al": "middle",
+   "valign": "middle",
+   "c": [
+    {
+     "e": "t5",
+     "t": [
+      {
+       "escudo": "R4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n30",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 5240,
+   "y": "max(n27.y, n32.b+30)",
+   "w": 440,
+   "h": "n28.cy+70-max(n27.y, n32.b+30)",
+   "pad": [
+    22,
+    20
+   ],
+   "valign": "middle",
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "evidencia",
+     "al": "middle"
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "escudo": "R5"
+      }
+     ],
+     "al": "middle"
+    },
+    {
+     "k": "preg",
+     "t": "¿Qué devuelve la búsqueda cuando nada del corpus contesta?"
+    }
+   ]
+  },
+  {
+   "id": "n31",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 5740,
+   "y": "n30.cy-130",
+   "w": 560,
+   "h": 300,
+   "pad": [
+    20,
+    18
+   ],
+   "valign": "middle",
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "fusión por puesto"
+    }
+   ]
+  },
+  {
+   "id": "n34",
+   "zona": "C3",
+   "forma": "op",
+   "clase": "preguntar",
+   "x": 6360,
+   "y": "n30.cy-150",
+   "w": 576,
+   "pad": [
+    24,
+    18
+   ],
+   "c": [
+    {
+     "e": "paso-b",
+     "t": "los k primeros con su fuente"
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "e": "eco",
+       "t": "TOP k"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n43",
+   "zona": "C3",
+   "forma": "libre",
+   "x": 5740,
+   "y": "n34.b+40",
+   "w": 1196,
+   "c": [
+    {
+     "e": "t5c",
+     "t": "o `HybridSearchAsync`: el conector arma las dos listas y su fusión, sólo si el conector la trae"
+    }
+   ]
+  },
+  {
+   "id": "n35",
+   "zona": "C3",
+   "forma": "op-fino",
+   "x": 6456,
+   "y": "n32.y",
+   "w": 480,
+   "c": [
+    {
+     "e": "t4b",
+     "t": "contexto"
+    },
+    {
+     "e": "t5",
+     "t": "`[Fuente: <id>]`"
+    },
+    {
+     "e": "t5c",
+     "t": "el ejemplo sólo recupera"
+    }
+   ]
+  },
+  {
+   "id": "n26",
+   "zona": "C2",
+   "forma": "tabla",
+   "x": 1960,
+   "w": 2220,
+   "columnas": [
+    500,
+    370,
+    260,
+    1090
+   ],
+   "alinear": [
+    "g-azul",
+    "g-ocre"
+   ],
+   "c": [
+    {
+     "k": "fila",
+     "e": "t5",
+     "fondo": "tabla",
+     "celdas": [
+      {
+       "t": "`[VectorStoreKey]`",
+       "al": "middle"
+      },
+      {
+       "span": 2,
+       "t": "`[VectorStoreData]`",
+       "al": "middle"
+      },
+      {
+       "t": "`[VectorStoreVector(Dimensiones, …)]` recorte · `Dimensiones = 1024`",
+       "al": "middle"
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t4b",
+     "fondo": "blanco",
+     "celdas": [
+      {
+       "t": "clave"
+      },
+      {
+       "t": "texto"
+      },
+      {
+       "t": "nivel"
+      },
+      {
+       "t": [
+        "vector ",
+        {
+         "escudo": "R2"
+        },
+        " ",
+        {
+         "escudo": "R3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5",
+     "fondo": "blanco",
+     "h": 80,
+     "celdas": [
+      {},
+      {},
+      {},
+      {
+       "t": [
+        {
+         "glifo": "indexar",
+         "id": "g-azul"
+        },
+        " ",
+        {
+         "e": "t5c",
+         "t": "aquí se encuentran"
+        },
+        {
+         "hueco": 20,
+         "id": "k4-ini"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5",
+     "fondo": "blanco",
+     "h": 80,
+     "celdas": [
+      {},
+      {},
+      {},
+      {
+       "t": [
+        {
+         "glifo": "indexar"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5",
+     "fondo": "blanco",
+     "h": 80,
+     "celdas": [
+      {},
+      {},
+      {},
+      {
+       "t": [
+        {
+         "glifo": "indexar"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5",
+     "fondo": "tabla",
+     "celdas": [
+      {
+       "span": 4,
+       "t": "Cada fragmento es una fila con su clave, su texto, su nivel y su vector"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n26p",
+   "zona": "C2",
+   "forma": "pestana",
+   "x": 1960,
+   "y": "n26.y-96",
+   "w": 1700,
+   "h": 96,
+   "c": [
+    {
+     "e": "t5",
+     "t": "`VectorStoreCollection<TKey, TRecord>` · si es un almacén"
+    }
+   ]
+  },
+  {
+   "id": "n19",
+   "zona": "C2",
+   "forma": "fila",
+   "x": 1960,
+   "y": "n26.b+40",
+   "w": 1340,
+   "c": [
+    {
+     "e": "t4b",
+     "t": "memoria, a mano ✓"
+    },
+    {
+     "e": "t5",
+     "t": "`BuscadorEnMemoria` · la respuesta del caso"
+    }
+   ]
+  },
+  {
+   "id": "n20",
+   "zona": "C2",
+   "forma": "libre",
+   "x": 1990,
+   "y": "n19.b+20",
+   "w": 1300,
+   "c": [
+    {
+     "e": "t5",
+     "t": "en un almacén: `Microsoft.Extensions.VectorData` · `VectorStore`"
+    }
+   ]
+  },
+  {
+   "id": "n21",
+   "zona": "C2",
+   "forma": "fila",
+   "x": 1960,
+   "y": "n20.b+14",
+   "w": 1340,
+   "c": [
+    {
+     "e": "t5",
+     "t": [
+      "`CommunityToolkit.VectorData.InMemory` · sólo para prototipos ",
+      {
+       "e": "noes5",
+       "t": "✕ No es «memoria, a mano»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n22",
+   "zona": "C2",
+   "forma": "fila",
+   "x": 1960,
+   "y": "n21.b",
+   "w": 1340,
+   "c": [
+    {
+     "e": "t4",
+     "t": "la base que la aplicación ya tiene, con su conector"
+    },
+    {
+     "e": "t5",
+     "t": "`CommunityToolkit.VectorData.PgVector`"
+    }
+   ]
+  },
+  {
+   "id": "n23",
+   "zona": "C2",
+   "forma": "fila",
+   "x": 1960,
+   "y": "n22.b",
+   "w": 1340,
+   "c": [
+    {
+     "e": "t4",
+     "t": "un motor dedicado"
+    }
+   ]
+  },
+  {
+   "id": "n24",
+   "zona": "C2",
+   "forma": "ficha",
+   "x": 3360,
+   "y": "n26.b+40",
+   "w": 820,
+   "pad": [
+    28,
+    20
+   ],
+   "c": [
+    {
+     "k": "preg",
+     "t": "¿Con qué criterios elegís entre guardar los vectores en la memoria del proceso y guardarlos en una base?"
+    },
+    {
+     "k": "casilla",
+     "on": true,
+     "e": "paso",
+     "t": " Origen",
+     "antes": 20
+    },
+    {
+     "e": "t5c",
+     "t": "Sale de la aplicación y cambia con el despliegue: memoria",
+     "sangria": 76
+    },
+    {
+     "k": "casilla",
+     "e": "paso",
+     "t": " Tamaño"
+    },
+    {
+     "k": "casilla",
+     "e": "paso",
+     "t": " Instancias"
+    },
+    {
+     "k": "casilla",
+     "e": "paso",
+     "t": " Híbrida"
+    },
+    {
+     "k": "casilla",
+     "e": "paso",
+     "t": " Permisos"
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "zona": "C1",
+   "forma": "libre",
+   "x": 120,
+   "y": 1170,
+   "w": 1600,
+   "c": [
+    {
+     "e": "t4",
+     "t": [
+      {
+       "e": "zona-ind",
+       "t": "Indexar"
+      },
+      " · al arrancar o por lote"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nP334",
+   "zona": "C1",
+   "forma": "libre",
+   "x": 120,
+   "y": "n12.b+30",
+   "w": 1460,
+   "c": [
+    {
+     "k": "preg",
+     "t": "¿En qué se convierte un texto para que un programa pueda compararlo por su significado con la pregunta, aunque use otras palabras?"
+    }
+   ]
+  },
+  {
+   "id": "n15c",
+   "zona": "C1",
+   "forma": "op",
+   "clase": "indexar",
+   "x": 700,
+   "y": "g-azul.cy-70",
+   "h": 140,
+   "w": 1060,
+   "al": "middle",
+   "valign": "middle",
+   "c": [
+    {
+     "e": "paso",
+     "t": "vector de cada fragmento"
+    }
+   ]
+  },
+  {
+   "id": "n15b",
+   "zona": "C1",
+   "forma": "op",
+   "clase": "indexar",
+   "x": 320,
+   "y": "n15c.y-320",
+   "h": 236,
+   "w": 1000,
+   "al": "middle",
+   "valign": "middle",
+   "c": [
+    {
+     "e": "paso",
+     "t": "fragmentos con id, por título con tope"
+    }
+   ]
+  },
+  {
+   "id": "n15a",
+   "zona": "C1",
+   "forma": "op",
+   "clase": "indexar",
+   "x": 120,
+   "y": "n15b.y-210",
+   "h": 140,
+   "w": 640,
+   "al": "middle",
+   "valign": "middle",
+   "c": [
+    {
+     "e": "paso",
+     "t": "fuente"
+    }
+   ]
+  },
+  {
+   "id": "nINSERT",
+   "zona": "P2",
+   "forma": "libre",
+   "x": 1774,
+   "y": "g-azul.cy+22",
+   "w": 180,
+   "c": [
+    {
+     "e": "eco",
+     "t": "INSERT"
+    }
+   ]
+  },
+  {
+   "id": "n37",
+   "zona": "D1",
+   "forma": "ficha",
+   "x": 80,
+   "y": 3800,
+   "w": 2400,
+   "c": [
+    {
+     "e": "t2b",
+     "t": "Lo que fija el código"
+    },
+    {
+     "e": "t5",
+     "t": "se prueban sin modelo"
+    },
+    {
+     "k": "regla",
+     "n": "R1",
+     "e": "t4",
+     "t": " el mismo modelo indexa y consulta",
+     "antes": 18
+    },
+    {
+     "k": "regla",
+     "n": "R2",
+     "e": "t4",
+     "t": " cambiar de modelo obliga a reindexar"
+    },
+    {
+     "k": "regla",
+     "n": "R3",
+     "e": "t4",
+     "t": " la dimensión se comprueba al arrancar"
+    },
+    {
+     "k": "regla",
+     "n": "R4",
+     "e": "t4",
+     "t": " el permiso va antes de puntuar"
+    },
+    {
+     "k": "regla",
+     "n": "R5",
+     "e": "t4",
+     "t": " sin evidencia, vacío"
+    },
+    {
+     "k": "regla",
+     "n": "R6",
+     "e": "t4",
+     "t": " sin modelo de embeddings, sólo términos"
+    },
+    {
+     "k": "regla",
+     "n": "R7",
+     "e": "t4",
+     "t": " la cita se valida en código, y «No sé» es un camino previsto"
+    }
+   ]
+  },
+  {
+   "id": "n39",
+   "zona": "D2",
+   "forma": "ficha-punteada",
+   "x": 2540,
+   "y": 3800,
+   "w": 1400,
+   "c": [
+    {
+     "e": "t2b",
+     "t": "Lo que se mide"
+    },
+    {
+     "k": "preg",
+     "t": "¿Cómo sabés si la búsqueda trae el fragmento correcto, antes de culpar al modelo?"
+    },
+    {
+     "e": "t4",
+     "t": "tasa de acierto en k",
+     "antes": 18
+    },
+    {
+     "e": "t4",
+     "t": "rango recíproco medio (MRR)"
+    },
+    {
+     "e": "t4",
+     "t": "contra líneas base: el azar y la búsqueda por palabras compartidas"
+    }
+   ]
+  },
+  {
+   "id": "n40",
+   "zona": "D3",
+   "forma": "ficha",
+   "x": 4000,
+   "y": 3800,
+   "w": 1280,
+   "c": [
+    {
+     "e": "t4",
+     "t": [
+      {
+       "sello": "corre"
+      },
+      " las pruebas sin modelo · el servidor Ollama local"
+     ]
+    },
+    {
+     "e": "t5",
+     "t": [
+      {
+       "rayado": "SIN VERIFICAR"
+      }
+     ],
+     "antes": 22
+    },
+    {
+     "e": "t5",
+     "t": "los proveedores con clave (Voyage AI)"
+    },
+    {
+     "e": "t5",
+     "t": "los vectores del modelo en el almacén"
+    },
+    {
+     "e": "t5",
+     "t": "la fusión del conector con el modelo"
+    },
+    {
+     "e": "t5",
+     "t": "los tiempos"
+    },
+    {
+     "e": "t5",
+     "t": "el umbral de coseno (sin calibrar)"
+    },
+    {
+     "e": "t5",
+     "t": "dónde deja de alcanzar la memoria"
+    }
+   ]
+  },
+  {
+   "id": "n41",
+   "zona": "D4",
+   "forma": "ficha",
+   "x": 5340,
+   "y": 3800,
+   "w": 1596,
+   "pad": [
+    24,
+    20
+   ],
+   "columnas": [
+    774,
+    774
+   ],
+   "c": [
+    {
+     "e": "t4b",
+     "t": "Leyenda"
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "muestra": "indexar"
+        },
+        " azul continuo = indexar"
+       ]
+      },
+      {
+       "t": [
+        {
+         "muestra": "preguntar"
+        },
+        " ocre a rayas = preguntar"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "muestra": "op"
+        },
+        " caja redondeada = un paso"
+       ]
+      },
+      {
+       "t": [
+        {
+         "muestra": "placa"
+        },
+        " placa gris = nombre de .NET"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "escudo": "R"
+        },
+        " escudo = lo fija el código"
+       ]
+      },
+      {
+       "t": [
+        {
+         "muestra": "ficha-punteada"
+        },
+        " borde punteado = se mide"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "sello": "corre"
+        },
+        " sello lleno = corre"
+       ]
+      },
+      {
+       "t": [
+        {
+         "muestra": "rayado"
+        },
+        " sello rayado = SIN VERIFICAR"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "e": "preg",
+         "t": "-- ¿…?"
+        },
+        " verde = pregunta de la guía"
+       ]
+      },
+      {
+       "t": [
+        {
+         "muestra": "ilu"
+        },
+        " amarillo = ILUSTRATIVO"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fila",
+     "e": "t5c",
+     "borde": false,
+     "pad": [
+      0,
+      4
+     ],
+     "celdas": [
+      {
+       "t": [
+        {
+         "e": "noes5",
+         "t": "✕"
+        },
+        " = no es ",
+        {
+         "muestra": "barra"
+        },
+        " = el permiso, un paso"
+       ]
+      },
+      {
+       "t": [
+        {
+         "e": "eco",
+         "t": "SQL"
+        },
+        " gris Mono = eco de SQL"
+       ]
+      }
+     ]
+    },
+    {
+     "e": "t5c",
+     "t": "RAG = recuperar fragmentos y responder con ellos (de la LG-06)",
+     "antes": 18
+    },
+    {
+     "e": "t5c",
+     "t": "RRF = Reciprocal Rank Fusion, fusión por rango recíproco"
+    },
+    {
+     "e": "t5c",
+     "t": "MRR = rango recíproco medio · k = los k primeros"
+    }
+   ]
+  },
+  {
+   "id": "nE",
+   "zona": "E",
+   "forma": "libre",
+   "x": 80,
+   "y": 4800,
+   "w": 6856,
+   "al": "end",
+   "c": [
+    {
+     "e": "t5",
+     "t": "LG-06E 1.1 · póster · A2 apaisado · 2026-12-15 · datos ILUSTRATIVOS, sin cifras de calidad"
+    }
+   ]
+  }
+ ],
+ "reservas": [
+  {
+   "id": "R-PLAN",
+   "rect": [
+    "n28.x",
+    "n28.b+30",
+    "n28.r",
+    "3740"
+   ]
+  },
+  {
+   "id": "R-LUGAR",
+   "rect": [
+    "n23.x",
+    "n23.b",
+    "n23.r",
+    "n23.b+170"
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "K1a",
+   "grupo": "K1",
+   "clase": "indexar",
+   "desde": "n15a",
+   "hasta": "n15b",
+   "p": [
+    [
+     "n15a.cx",
+     "n15a.b"
+    ],
+    [
+     "n15a.cx",
+     "n15b.y"
+    ]
+   ]
+  },
+  {
+   "id": "K1b",
+   "grupo": "K1",
+   "clase": "indexar",
+   "desde": "n15b",
+   "hasta": "n15c",
+   "p": [
+    [
+     "n15b.cx",
+     "n15b.b"
+    ],
+    [
+     "n15b.cx",
+     "n15c.y"
+    ]
+   ]
+  },
+  {
+   "id": "K1c",
+   "grupo": "K1",
+   "clase": "indexar",
+   "desde": "n15c",
+   "hasta": "n26",
+   "p": [
+    [
+     "n15c.r",
+     "g-azul.cy"
+    ],
+    [
+     "n26.x",
+     "g-azul.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K2a",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "n29",
+   "hasta": "n28",
+   "p": [
+    [
+     "n29.x",
+     "n29.cy"
+    ],
+    [
+     "4307",
+     "n29.cy"
+    ],
+    [
+     "4307",
+     "n28.y+56"
+    ],
+    [
+     "n28.x",
+     "n28.y+56"
+    ]
+   ]
+  },
+  {
+   "id": "K2b",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "nbarra",
+   "hasta": "n27",
+   "p": [
+    [
+     "4307",
+     "n27.y+56"
+    ],
+    [
+     "n27.x",
+     "n27.y+56"
+    ]
+   ]
+  },
+  {
+   "id": "K2c",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "n27",
+   "hasta": "n30",
+   "p": [
+    [
+     "n27.r",
+     "n27.cy"
+    ],
+    [
+     "n30.x",
+     "n27.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K2d",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "n28",
+   "hasta": "n30",
+   "p": [
+    [
+     "n28.r",
+     "n28.cy"
+    ],
+    [
+     "n30.x",
+     "n28.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K2e",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "n30",
+   "hasta": "n31",
+   "p": [
+    [
+     "n30.r",
+     "n31.cy"
+    ],
+    [
+     "n31.x",
+     "n31.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K2f",
+   "grupo": "K2",
+   "clase": "preguntar",
+   "desde": "n31",
+   "hasta": "n34",
+   "p": [
+    [
+     "n31.r",
+     "n34.cy"
+    ],
+    [
+     "n34.x",
+     "n34.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K3a",
+   "grupo": "K3",
+   "clase": "brazo",
+   "desde": "n6",
+   "hasta": "n15c",
+   "p": [
+    [
+     "n6.cx",
+     "n6.b"
+    ],
+    [
+     "n6.cx",
+     "1112"
+    ],
+    [
+     "1650",
+     "1112"
+    ],
+    [
+     "1650",
+     "n15c.y"
+    ]
+   ]
+  },
+  {
+   "id": "K3b",
+   "grupo": "K3",
+   "clase": "brazo",
+   "desde": "n6",
+   "hasta": "n27",
+   "p": [
+    [
+     "n6.cx",
+     "1112"
+    ],
+    [
+     "5100",
+     "1112"
+    ],
+    [
+     "5100",
+     "n27.y"
+    ]
+   ]
+  },
+  {
+   "id": "K5a",
+   "grupo": "K5",
+   "clase": "despues",
+   "desde": "n34",
+   "hasta": "n35",
+   "p": [
+    [
+     "n34.cx",
+     "n34.y"
+    ],
+    [
+     "n34.cx",
+     "n35.b"
+    ]
+   ]
+  },
+  {
+   "id": "K5b",
+   "grupo": "K5",
+   "clase": "despues",
+   "desde": "n35",
+   "hasta": "n11",
+   "p": [
+    [
+     "n35.cx",
+     "n35.y"
+    ],
+    [
+     "n35.cx",
+     "n11.b"
+    ]
+   ]
+  },
+  {
+   "id": "K6",
+   "grupo": "K6",
+   "clase": "hilo",
+   "desde": "n4",
+   "hasta": "n6",
+   "punta": false,
+   "p": [
+    [
+     "n4.r",
+     "n6.y+70"
+    ],
+    [
+     "n6.x",
+     "n6.y+70"
+    ]
+   ]
+  },
+  {
+   "id": "K7",
+   "grupo": "K7",
+   "clase": "carril",
+   "desde": "n29",
+   "hasta": "n36",
+   "p": [
+    [
+     "n29.cx",
+     "n29.y"
+    ],
+    [
+     "n29.cx",
+     "n36.b"
+    ]
+   ]
+  },
+  {
+   "id": "K8",
+   "grupo": "K8",
+   "clase": "hilo",
+   "desde": "n32",
+   "hasta": "n31",
+   "punta": false,
+   "p": [
+    [
+     "n31.cx",
+     "n32.b"
+    ],
+    [
+     "n31.cx",
+     "n31.y"
+    ]
+   ]
+  },
+  {
+   "id": "K4",
+   "grupo": "K2",
+   "clase": "encuentro",
+   "desde": "n26",
+   "hasta": "n27",
+   "ancla_desde": "k4-ini",
+   "ancla_hasta": "g-ocre",
+   "encima": true,
+   "p": [
+    [
+     "k4-ini.r",
+     "g-azul.cy"
+    ],
+    [
+     "g-ocre.x",
+     "g-ocre.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K9",
+   "grupo": "K9",
+   "clase": "hilo",
+   "desde": "n31",
+   "hasta": "n43",
+   "punta": false,
+   "p": [
+    [
+     "n31.cx",
+     "n31.b"
+    ],
+    [
+     "n31.cx",
+     "n43.y"
+    ]
+   ]
+  }
+ ]
+}

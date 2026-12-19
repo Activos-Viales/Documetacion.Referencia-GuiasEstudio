@@ -11,6 +11,8 @@
 7. Un clon con base `main`: el rojo de la instantánea del contrato y la compilación sin `CI` (2026-12-10)
 8. Desde la máquina: `ci-local.sh` con `scripts/contenedor.sh` (2026-12-10)
 9. Con la 0.1.5: la compuerta en verde sin `NuGetAudit=false`, el rojo del contrato y `ci-local.sh` desde la máquina (2026-12-11)
+10. Con la 0.2.0: la compuerta en verde y el rojo del contrato, los dos desde la máquina (2026-12-18)
+11. Con la base fija: `FC_BASE_REF=v0.2.0`, la compuerta en verde y el rojo del contrato (2026-12-18)
 
 ## 1. Qué se corrió
 
@@ -1499,4 +1501,388 @@ user	0m0,159s
 sys	0m0,119s
 rc=0
 2026-12-11T02:08:10Z
+```
+
+## 10. Con la 0.2.0: la compuerta en verde y el rojo del contrato, los dos desde la máquina
+
+### 10.1 Qué se corrió
+
+Las órdenes de §9.3 con la versión 0.2.0 de UICascaron, tal cual, en un clon del repositorio: el caso 1 (verde, `--hasta 4`) y el caso 2 (el parámetro `id` de `documents.get` pasa de `string` a `int` en `src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs`, sin subir el puente), los dos con `scripts/ci-local.sh` desde la máquina, sin `dotnet`: el paso 0 con el `git` de la máquina y los demás en la imagen, por `scripts/contenedor.sh`. Después, `git checkout -- .` y `git status --short`, vacío.
+
+- **UICascaron:** clon en la etiqueta `v0.2.0` (`252f9ca3261a46ad3fcbc454b73d428010c777c5`). `git rev-parse origin/main` da el mismo commit: la base del paso 0 es la demo de `v0.2.0` («base: origin/main:Demo»).
+- **Imagen:** `fc-demo-build:f327f6144f9b` (id `sha256:46289915b34c…`); la receta de `v0.2.0` da la misma huella. Dentro, SDK 10.0.400.
+- **La caché NuGet:** un volumen de `contenedor.sh` que ya tenía los paquetes de EJ-N13.1, §11: no es una máquina limpia.
+- **Recursos:** 2 CPU y 4 GB. **Fecha:** 2026-12-18, de 16:05:01 a 16:05:37 UTC.
+
+### 10.2 Resultado
+
+| Caso | Orden | Paso que falla | Qué pasa | Salida |
+| --- | --- | --- | --- | --- |
+| 1. Verde | `scripts/ci-local.sh --hasta 4` | ninguno | «tokens: las 3 salidas al día y 26 pares de contraste en su piso»; build 0 avisos, 0 errores; `Core.Tests` 267 de 267; `Update.Tests` 112 de 112; `Gate.Tests` 100 de 100. 25 s | 0 |
+| 2. Código frente a `contrato.json` | el cambio en `TablaDeMetodos.cs` y `scripts/ci-local.sh --hasta 4` | 4, `Gate.Tests` | Falla `ElCodigoCoincideConContratoJson`: «el contrato cambió y la versión del puente sigue en 2.0.0; corresponde subir el MAYOR (P3)», con «[Mayor] «documents.get», parámetros: «id» cambió de tipo string → int». 99 de 100. 11 s | **1** |
+
+Lo que muestra la corrida:
+
+1. **La compuerta sigue cortando** con el mismo mensaje de §9.2; la versión del puente que nombra es ahora la 2.0.0.
+2. **Los recuentos crecen** frente a §9.2 (226, 102 y 71 pruebas; 24 pares de contraste): la 0.2.0 suma pruebas (no se miró cuáles).
+3. **Dos líneas nuevas antes del paso 1:** «0. Receta y comando del devcontainer» comprueba que `contenedor/Dockerfile` abre `.devcontainer/Dockerfile` y que el comando de la compuerta es el mismo en `dev.sh prueba` y en `compuerta.yml`.
+
+### 10.3 Las órdenes, como las corre el lector
+
+Las de §9.3, con la etiqueta `v0.2.0`:
+
+```bash
+git clone https://github.com/UICascaron-Framework/UICascaron.git
+cd UICascaron && git checkout v0.2.0 && cd Demo
+scripts/ci-local.sh --hasta 4
+# en src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs, en documents.get, C("id", "string") pasa a C("id", "int")
+scripts/ci-local.sh --hasta 4
+git checkout -- .
+```
+
+### 10.4 Los rodeos
+
+Las órdenes del lector de §9.3 no tenían rodeos de la versión: el clon trae los guiones con su permiso. El rodeo de la corrida de §9 (los casos 1 y 2 dentro de la imagen, con el clon montado en `/w`, §9.4) ya no se usa: los dos casos corrieron desde la máquina, con salida 0 y 1 (§10.5).
+
+### 10.5 Diferencias entre la corrida y las órdenes del lector
+
+- **El clon** se hizo desde una copia local del repositorio, en la etiqueta `v0.2.0`, con `origin/main` en el mismo commit.
+- **El cambio de la tabla** se hizo con el `sed` de §9.4; el `git diff` está en la salida.
+- **El volumen, el contenedor y los recursos** fueron por `FC_NUGET`, `FC_HOME`, `FC_NOMBRE` y `FC_DOCKER`.
+
+### 10.6 Salida completa
+
+```text
+##### git rev-parse HEAD origin/main · 2026-12-18T16:05:01Z
+252f9ca3261a46ad3fcbc454b73d428010c777c5
+252f9ca3261a46ad3fcbc454b73d428010c777c5
+##### caso 1 (verde): scripts/ci-local.sh --hasta 4 · 2026-12-18T16:05:01Z
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== Tokens de estilo al día y contraste en su piso (estilo/tokens.json, T1-12) ===
+tokens: las 3 salidas al día y 26 pares de contraste en su piso
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/tools/UICascaron.Receptor/UICascaron.Receptor.csproj (en 144 ms).
+  Se ha restaurado /work/tests/UICascaron.Update.Tests/UICascaron.Update.Tests.csproj (en 5,39 s).
+  Se ha restaurado /work/tools/UICascaron.Shell.Diseno/UICascaron.Shell.Diseno.csproj (en 6,94 s).
+  Se ha restaurado /work/tools/UICascaron.Tools/UICascaron.Tools.csproj (en 1 ms).
+  Se ha restaurado /work/tests/UICascaron.Core.Tests/UICascaron.Core.Tests.csproj (en 1 ms).
+  Se ha restaurado /work/tests/UICascaron.Gate.Tests/UICascaron.Gate.Tests.csproj (en 578 ms).
+  Se ha restaurado /work/src/UICascaron.Core/UICascaron.Core.csproj (en 0,6 ms).
+  Se ha restaurado /work/src/UICascaron.Content.Kit/UICascaron.Content.Kit.csproj (en 5 ms).
+  Se ha restaurado /work/src/UICascaron.Content/UICascaron.Content.csproj (en 11 ms).
+  UICascaron.Core -> /work/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /work/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Content.Kit -> /work/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Update.Tests -> /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /work/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /work/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Gate.Tests -> /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+  UICascaron.Content -> /work/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /work/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:14.91
+
+=== 2. Core.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   267, Omitido:     0, Total:   267, Duración: 171 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   112, Omitido:     0, Total:   112, Duración: 323 ms - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Serie de pruebas para /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   100, Omitido:     0, Total:   100, Duración: 3 s - UICascaron.Gate.Tests.dll (net10.0)
+##### caso 1 rc=0 (25 s)
+##### git diff · 2026-12-18T16:05:26Z
+diff --git a/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs b/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
+index dda78a9..2a5433e 100644
+--- a/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
++++ b/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
+@@ -32,7 +32,7 @@ public static class TablaDeMetodos
+         // --- Documentos del contenido (P5: el contenido no hace DDL; guarda documentos JSON) ---
+         new("documents.get",
+             "Lee un documento por colección e id.",
+-            [C("coleccion", "string"), C("id", "string")],
++            [C("coleccion", "string"), C("id", "int")],
+             [C("documento", "Documento", opcional: true)]),
+ 
+         new("documents.list",
+##### caso 2 (contrato): scripts/ci-local.sh --hasta 4 · 2026-12-18T16:05:26Z
+
+=== 0. Base del PR ===
+base: origin/main:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== Tokens de estilo al día y contraste en su piso (estilo/tokens.json, T1-12) ===
+tokens: las 3 salidas al día y 26 pares de contraste en su piso
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  UICascaron.Core -> /work/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /work/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Content.Kit -> /work/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Update.Tests -> /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /work/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /work/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Gate.Tests -> /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+  UICascaron.Content -> /work/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /work/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:03.53
+
+=== 2. Core.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   267, Omitido:     0, Total:   267, Duración: 132 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   112, Omitido:     0, Total:   112, Duración: 272 ms - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Serie de pruebas para /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error ElCodigoCoincideConContratoJson [35 ms]
+  Mensaje de error:
+   Código frente a src/UICascaron.Core/Contracts/contrato.json: el contrato cambió y la versión del puente sigue en 2.0.0; corresponde subir el MAYOR (P3). Diferencias:
+  - [Mayor] «documents.get», parámetros: «id» cambió de tipo string → int
+Después de subir ContratoDelPuente.Version, regenerá la instantánea con: dotnet run --project tools/UICascaron.Tools -- contrato
+  Seguimiento de la pila:
+     at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /work/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+1)    at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /work/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+
+
+Con error! - Con error:     1, Superado:    99, Omitido:     0, Total:   100, Duración: 3 s - UICascaron.Gate.Tests.dll (net10.0)
+##### caso 2 rc=1 (11 s)
+##### git status --short (vacío si no quedó nada) · 2026-12-18T16:05:37Z
+##### fin · 2026-12-18T16:05:37Z
+```
+
+## 11. Con la base fija: `FC_BASE_REF=v0.2.0`, la compuerta en verde y el rojo del contrato (2026-12-18)
+
+### 11.1 Qué se corrió
+
+Las órdenes de §10.3 cambian de resultado sin que cambie el código: el paso 0 de `ci-local.sh` toma por defecto como base la demo de `origin/main`, y `origin/main` pasó a ser la `v0.3.0` (`ec645ce6e5cd…`), con el puente 2.1.0. Contra esa base, el código de la `v0.2.0` (puente 2.0.0) da rojo, porque la versión del puente baja. Ese rojo no se corrió: se comprobó con `git rev-parse` (las primeras líneas de §11.5). La corrida repite los casos 1 y 2 de §10 con `FC_BASE_REF=v0.2.0`, que `ci-local.sh` ya acepta en la `v0.2.0` (línea 17, en el uso; línea 99, `REF="${FC_BASE_REF:-origin/main}"`).
+
+- **UICascaron:** clon en la etiqueta `v0.2.0` (`252f9ca3261a46ad3fcbc454b73d428010c777c5`); `origin/main` y `v0.3.0` dan `ec645ce6e5cd162c7b09c1b028646e1e18c3f2d6`.
+- **Imagen:** `fc-demo-build:f327f6144f9b`, la de §10 (la receta de `v0.2.0` da esa huella).
+- **La caché NuGet:** un volumen nuevo y vacío, sólo para esta corrida; los paquetes los bajó el primer intento (§11.4).
+- **Recursos:** 2 CPU y 4 GB. **Fecha:** 2026-12-18, de 18:37:51 a 18:38:11 UTC.
+
+### 11.2 Resultado
+
+| Caso | Orden | Paso que falla | Qué pasa | Salida |
+| --- | --- | --- | --- | --- |
+| 1. Verde | `FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4` | ninguno | «base: v0.2.0:Demo → salida/compuerta/base»; «tokens: las 3 salidas al día y 26 pares de contraste en su piso»; build 0 avisos, 0 errores; `Core.Tests` 267 de 267; `Update.Tests` 112 de 112; `Gate.Tests` 100 de 100. 10 s | 0 |
+| 2. Código frente a `contrato.json` | el cambio en `TablaDeMetodos.cs` y `FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4` | 4, `Gate.Tests` | Falla `ElCodigoCoincideConContratoJson`: «el contrato cambió y la versión del puente sigue en 2.0.0; corresponde subir el MAYOR (P3)», con «[Mayor] «documents.get», parámetros: «id» cambió de tipo string → int». 99 de 100. 10 s | **1** |
+
+Lo que muestra la corrida:
+
+1. **Con la base fija, el resultado es el de §10.2:** el mismo mensaje y los mismos recuentos (267, 112 y 100 pruebas; 26 pares de contraste).
+2. **La línea del paso 0 nombra la base:** «base: v0.2.0:Demo», donde §10.6 decía «base: origin/main:Demo».
+
+### 11.3 Las órdenes, como las corre el lector
+
+Las de §10.3, con `FC_BASE_REF=v0.2.0`. `origin/main` avanza con cada versión que se publica; para probar una etiqueta, la base tiene que ser esa misma etiqueta, o la compuerta compara su código con el contrato de otra versión.
+
+```bash
+git clone https://github.com/UICascaron-Framework/UICascaron.git
+cd UICascaron && git checkout v0.2.0 && cd Demo
+FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4
+# en src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs, en documents.get, C("id", "string") pasa a C("id", "int")
+FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4
+git checkout -- .
+```
+
+### 11.4 Diferencias entre la corrida y las órdenes del lector
+
+En esta sección, `<corrida>` reemplaza el nombre de la corrida en los volúmenes, el contenedor y sus etiquetas.
+
+- **El clon** se hizo desde una copia local del repositorio, en la etiqueta `v0.2.0`; en esa copia, `main` es la `v0.3.0`.
+- **El guion** se llamó con `bash scripts/ci-local.sh`.
+- **El cambio de la tabla** se hizo con un `sed` limitado a `documents.get` (`sed -i '/new("documents.get"/,+3 s/C("coleccion", "string"), C("id", "string")/C("coleccion", "string"), C("id", "int")/'`); el `git diff` está en la salida. Un primer intento, a las 18:36:58, usó el `sed` sin ese límite: cambió `id` en los cuatro métodos que lo tienen y la compuerta listó cuatro diferencias «[Mayor]». Se repitieron los dos casos con el `sed` limitado. Ese intento también llenó el volumen NuGet vacío (8 proyectos restaurados; caso 1 en 33 s, salida 0); la corrida de §11.5 lo encontró lleno.
+- **El volumen, el contenedor y los recursos** fueron por `FC_NUGET=<corrida>-nuget`, `FC_HOME=<corrida>-home`, `FC_NOMBRE=<corrida>` y `FC_DOCKER="--cpus 2 --memory 4g"` con las etiquetas de `<corrida>`. Al terminar se borraron los dos volúmenes y el clon.
+
+### 11.5 Salida completa
+
+```text
+##### git rev-parse HEAD v0.2.0 origin/main v0.3.0 · 2026-12-18T18:37:51Z
+252f9ca3261a46ad3fcbc454b73d428010c777c5
+252f9ca3261a46ad3fcbc454b73d428010c777c5
+ec645ce6e5cd162c7b09c1b028646e1e18c3f2d6
+ec645ce6e5cd162c7b09c1b028646e1e18c3f2d6
+##### caso 1 (verde): FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4 · 2026-12-18T18:37:51Z
+
+=== 0. Base del PR ===
+base: v0.2.0:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== Tokens de estilo al día y contraste en su piso (estilo/tokens.json, T1-12) ===
+tokens: las 3 salidas al día y 26 pares de contraste en su piso
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  UICascaron.Core -> /work/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /work/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Content.Kit -> /work/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Update.Tests -> /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /work/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /work/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Gate.Tests -> /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+  UICascaron.Content -> /work/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /work/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:03.20
+
+=== 2. Core.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   267, Omitido:     0, Total:   267, Duración: 129 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   112, Omitido:     0, Total:   112, Duración: 261 ms - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Serie de pruebas para /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   100, Omitido:     0, Total:   100, Duración: 2 s - UICascaron.Gate.Tests.dll (net10.0)
+##### caso 1 rc=0 (10 s)
+##### git diff · 2026-12-18T18:38:01Z
+diff --git a/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs b/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
+index dda78a9..2a5433e 100644
+--- a/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
++++ b/Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs
+@@ -32,7 +32,7 @@ public static class TablaDeMetodos
+         // --- Documentos del contenido (P5: el contenido no hace DDL; guarda documentos JSON) ---
+         new("documents.get",
+             "Lee un documento por colección e id.",
+-            [C("coleccion", "string"), C("id", "string")],
++            [C("coleccion", "string"), C("id", "int")],
+             [C("documento", "Documento", opcional: true)]),
+ 
+         new("documents.list",
+##### caso 2 (contrato): FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4 · 2026-12-18T18:38:01Z
+
+=== 0. Base del PR ===
+base: v0.2.0:Demo → salida/compuerta/base
+
+=== 0. Receta y comando del devcontainer ===
+receta: las 34 líneas de instrucciones de contenedor/Dockerfile abren .devcontainer/Dockerfile
+comando: «bash Demo/scripts/ci-local.sh --hasta 4» es el de dev.sh prueba y el de compuerta.yml
+
+=== Cadena de herramientas (global.json fija el SDK con rollForward latestPatch) ===
+10.0.400
+
+=== Tokens de estilo al día y contraste en su piso (estilo/tokens.json, T1-12) ===
+tokens: las 3 salidas al día y 26 pares de contraste en su piso
+
+=== 1. Build sin el cascarón MAUI, avisos como error ===
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  UICascaron.Core -> /work/src/UICascaron.Core/bin/Release/net10.0/UICascaron.Core.dll
+  UICascaron.Shell.Diseno -> /work/tools/UICascaron.Shell.Diseno/bin/Release/net10.0/UICascaron.Shell.Diseno.dll
+  UICascaron.Content.Kit -> /work/src/UICascaron.Content.Kit/bin/Release/net10.0/UICascaron.Content.Kit.dll
+  UICascaron.Update.Tests -> /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll
+  UICascaron.Core.Tests -> /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll
+  UICascaron.Tools -> /work/tools/UICascaron.Tools/bin/Release/net10.0/UICascaron.Tools.dll
+  UICascaron.Receptor -> /work/tools/UICascaron.Receptor/bin/Release/net10.0/UICascaron.Receptor.dll
+  UICascaron.Gate.Tests -> /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll
+  UICascaron.Content -> /work/src/UICascaron.Content/bin/Release/net10.0/UICascaron.Content.dll
+  UICascaron.Content (Blazor output) -> /work/src/UICascaron.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:03.31
+
+=== 2. Core.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Core.Tests/bin/Release/net10.0/UICascaron.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   267, Omitido:     0, Total:   267, Duración: 144 ms - UICascaron.Core.Tests.dll (net10.0)
+
+=== 3. Update.Tests ===
+Serie de pruebas para /work/tests/UICascaron.Update.Tests/bin/Release/net10.0/UICascaron.Update.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:   112, Omitido:     0, Total:   112, Duración: 251 ms - UICascaron.Update.Tests.dll (net10.0)
+
+=== 4. Gate.Tests (FC_GATE_BASE=salida/compuerta/base) ===
+Serie de pruebas para /work/tests/UICascaron.Gate.Tests/bin/Release/net10.0/UICascaron.Gate.Tests.dll (.NETCoreApp,Version=v10.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+  Con error ElCodigoCoincideConContratoJson [33 ms]
+  Mensaje de error:
+   Código frente a src/UICascaron.Core/Contracts/contrato.json: el contrato cambió y la versión del puente sigue en 2.0.0; corresponde subir el MAYOR (P3). Diferencias:
+  - [Mayor] «documents.get», parámetros: «id» cambió de tipo string → int
+Después de subir ContratoDelPuente.Version, regenerá la instantánea con: dotnet run --project tools/UICascaron.Tools -- contrato
+  Seguimiento de la pila:
+     at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /work/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+1)    at UICascaron.Gate.Tests.Contrato.InstantaneaDelContratoTests.ElCodigoCoincideConContratoJson() in /work/tests/UICascaron.Gate.Tests/Contrato/InstantaneaDelContratoTests.cs:line 40
+
+
+
+Con error! - Con error:     1, Superado:    99, Omitido:     0, Total:   100, Duración: 2 s - UICascaron.Gate.Tests.dll (net10.0)
+##### caso 2 rc=1 (10 s)
+##### git status --short (vacío si no quedó nada) · 2026-12-18T18:38:11Z
+##### fin · 2026-12-18T18:38:11Z
 ```

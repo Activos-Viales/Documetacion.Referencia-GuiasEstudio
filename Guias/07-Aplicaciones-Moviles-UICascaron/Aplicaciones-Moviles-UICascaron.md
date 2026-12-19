@@ -2,12 +2,12 @@
 doc_id: guia-07-aplicaciones-moviles-uicascaron
 doc_type: study-guide
 title: Aplicaciones móviles con UICascaron
-version: 0.1.0
+version: 0.2.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo leído en UICascaron e63fe48 y en lo capturado; media en lo rotulado PROPUESTA o criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-19
 audience: [quien sabe C#, .NET básico y git, y no conoce MAUI, Blazor WebAssembly, firma digital ni integración continua]
 prerequisites: ["Guía 1, con U-N1.10 y N3", "Guía 2", "Complemento de Entorno, U-N6.1 a U-N6.6", "Complemento de Mapas, U-N9.5"]
 sdk_validado: "SDK 10.0.400; Python 3.12.3; Android 13, 35; WebView 109"
@@ -92,13 +92,13 @@ Marca PPS: opcional
 
 **Siglas de las fuentes.** Las fuentes que se citan muchas veces van con sigla en toda la guía. De Microsoft Learn: `MS-HOST`, *ASP.NET Core Blazor hosting models*; `MS-HWV`, *HybridWebView - .NET MAUI*; `MS-BDI`, *ASP.NET Core Blazor dependency injection*; `MS-CRIPTO`, *Overview of encryption, signatures, and hash algorithms in .NET*. De UICascaron, en `e63fe48`: `DG`, la guía del desarrollador (`Developer-Guide.md`); `MFG`, el libro del framework (`MAUI-Framework-Developer-Guide.md`); `KUIC`, su base de conocimiento (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md`); `T01`, `T02` y `T04`, los documentos `01-Actualizacion-Sin-Tienda.md`, `02-Cascaron-Puente-Y-Capacidades.md` y `04-Estrategia-De-Pruebas.md`.
 
-**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La app de plantilla que se compila en EJ-N13.1 es la de la etiqueta `v0.1.5` (commit `492255b`), la versión que instala el lector. Los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. Las dos se abren así:
+**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La app de plantilla que se compila en EJ-N13.1 es la de la etiqueta `v0.2.0` (commit `252f9ca`), la versión que instala el lector. Con la 0.2.0 corrieron EJ-N13.1, EJ-N13.3, EJ-N13.6 y EJ-N13.10, y el ingreso con cuenta de EJ-N13.9, por `curl`; EJ-N13.14 volvió a correr, sin cambio de versiones. Los ejemplos y las partes que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2, entre ellas todo lo del emulador y el teléfono (EJ-N13.7 y las capturas de EJ-N13.9), quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0. La [lámina de la guía](#lamina) muestra la declaración del contenido de `e63fe48`, con `auth.session` en `optional`, y una sesión que se desbloquea con la seguridad del teléfono; con la 0.2.0, `auth.session` pasa a `requires` ([T-N13.4.2](#t-n13-4-2)) y, con el ingreso `Api`, el desbloqueo todavía no se ofrece ([T-N13.6.5](#t-n13-6-5)): vuelve con la 0.3.0. La 0.3.0 (`ec645ce`), posterior, cambia el desbloqueo con la seguridad del teléfono, que pasa a elegirse al compilar con `-p:FcDesbloqueo=Ninguno` o `Sistema`, y lleva el puente a 2.1.0, una versión menor del 2.0.0; esta guía todavía no la corrió. El commit y la etiqueta se abren así:
 
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
 cd UICascaron
 git show e63fe48:MAUI-Framework-Developer-Guide.md | sed -n 135,151p   # un archivo, tal como estaba en e63fe48
-git checkout v0.1.5                                                      # el árbol de la plantilla
+git checkout v0.2.0                                                      # el árbol de la plantilla
 ```
 
 <a id="t-n13-1-1"></a>
@@ -259,7 +259,7 @@ El artefacto de esta sección es la lista de la actividad (parte 4). Sus columna
 <a id="t-n13-1-2"></a>
 ### T-N13.1.2 Contenedor nativo y contenido
 
-Marca PPS: opcional · Escenarios: E5 · C2 · Ejemplos: EJ-N13.1 (E\*: la app de la plantilla `v0.1.3`, compilada en el contenedor Docker con los paquetes de un feed local, 2026-12-09, y la de `v0.1.5`, desde la máquina con `contenedor.sh`, 2026-12-11; los pasos con token de GitHub, SIN VERIFICAR); EJ-N4.16 (E\*, guía 1: ver [T-N4.8.2](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-8-2))
+Marca PPS: opcional · Escenarios: E5 · C2 · Ejemplos: EJ-N13.1 (E\*: la app de la plantilla `v0.1.3`, compilada en el contenedor Docker con los paquetes de un feed local, 2026-12-09, y las de `v0.1.5` y `v0.2.0`, desde la máquina con `contenedor.sh`, 2026-12-11 y 2026-12-18; los pasos con token de GitHub, SIN VERIFICAR); EJ-N4.16 (E\*, guía 1: ver [T-N4.8.2](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-8-2))
 
 #### 1. Resumen ejecutivo
 
@@ -330,46 +330,51 @@ En C1, la frontera es la misma con los dos métodos. Con B, el criterio de la hi
 
 #### 4. Ejemplos concretos
 
-**EJ-N13.1 (E\*).** Demuestra que una app nueva hecha con la plantilla de UICascaron tiene las dos piezas como dos proyectos que se compilan por separado: el contenido (`net10.0`, Blazor WebAssembly) y el contenedor nativo (`net10.0-android`, .NET MAUI), y que los dos compilan dentro del contenedor Docker de compilación del framework, sin instalar en tu máquina el workload de Android ni el JDK. Es el ejercicio 1 de `DG`, «Compilar sin instalar nada» (L275-L284), adaptado: en lugar de la demo del repositorio, se compila una app propia, y además del contenido se compila el contenedor nativo. Precondiciones: Docker, `git`, el clon del framework en la etiqueta `v0.1.5` y un token de GitHub con permiso `read:packages`; .NET no hace falta en tu máquina, porque también `dotnet new` corre en el contenedor. Resultado esperado: «Compilación correcta», 0 advertencias y 0 errores en cada pieza. Dónde: `Ejemplos/07-Movil/EJ-N13.1-Compilar/` (`README.md` y `SALIDA.md`); la plantilla, en la etiqueta `v0.1.5` (`492255b`); la corrida con la 0.1.3 (`c7b7ff4`) está en §1 a §9 de esa `SALIDA.md`.
+**EJ-N13.1 (E\*).** Demuestra que una app nueva hecha con la plantilla de UICascaron tiene las dos piezas como dos proyectos que se compilan por separado: el contenido (`net10.0`, Blazor WebAssembly) y el contenedor nativo (`net10.0-android`, .NET MAUI), y que los dos compilan dentro del contenedor Docker de compilación del framework, sin instalar en tu máquina el workload de Android ni el JDK. Es el ejercicio 1 de `DG`, «Compilar sin instalar nada» (L275-L284), adaptado: en lugar de la demo del repositorio, se compila una app propia, y además del contenido se compila el contenedor nativo. Precondiciones: Docker, `git`, el clon del framework en la etiqueta `v0.2.0` y un token de GitHub con permiso `read:packages`; .NET no hace falta en tu máquina, porque también `dotnet new` corre en el contenedor. Resultado esperado: «Compilación correcta», 0 advertencias y 0 errores en cada pieza. Dónde: `Ejemplos/07-Movil/EJ-N13.1-Compilar/` (`README.md` y `SALIDA.md`); la plantilla, en la etiqueta `v0.2.0` (`252f9ca`), corrida en §11 de esa `SALIDA.md`; la de la 0.1.5 (`492255b`) está en §10, y la de la 0.1.3 (`c7b7ff4`), en §1 a §9.
 
 El **workload** de Android es el agregado del SDK de .NET que sabe compilar para Android, y el **JDK** es el kit de Java que esa compilación necesita; los dos vienen dentro de la imagen de compilación. La primera vez, `scripts/contenedor.sh` construye esa imagen desde `contenedor/Dockerfile` y la etiqueta `fc-demo-build:<huella>`, donde la huella sale del contenido del Dockerfile: si la receta cambia, se construye otra.
 
-Las órdenes, como las corre el lector con la 0.1.5 (`SALIDA.md` §10.3):
+Las órdenes, como las corre el lector con la 0.2.0 (`SALIDA.md` §11.3):
 
 ```bash
-# En la carpeta donde está el clon UICascaron (con la etiqueta v0.1.5), sin dotnet en la máquina
+# En la carpeta donde está el clon UICascaron (con la etiqueta v0.2.0), sin dotnet en la máquina
 mkdir -p lector && cd lector
 
 # 1. La plantilla y la app, en dos llamadas (la instalación queda en el volumen fc-home)
-FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates::0.1.5
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates::0.2.0
 FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
 cd GuiaMovil
+ls -l scripts/                     # los tres con x: dotnet new ya dio el permiso
 
-# 2. La primera llamada a guion.sh, con bash: da el permiso a scripts/contenedor.sh y scripts/imagen.sh
-bash scripts/guion.sh claves
-
-# 3. Las herramientas locales y los tokens de estilo
+# 2. Las claves, las herramientas locales y los tokens de estilo
+scripts/guion.sh claves
 scripts/contenedor.sh dotnet tool restore
 grep -n 'tokens.css\|app.css' src/GuiaMovil.Content/wwwroot/index.html
 
-# 4. El canal
-bash scripts/guion.sh publicar v1
-bash scripts/guion.sh firmar
-bash scripts/guion.sh verificar
+# 3. El canal (carpeta dev/puente-2)
+scripts/guion.sh publicar v1
+scripts/guion.sh firmar
+scripts/guion.sh verificar
 
-# 5. Las dos piezas
+# 4. Las dos piezas
 scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
 scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+
+# 5. Si venís de la 0.1.5 con el ingreso de ensayo: las dos formas viejas cortan
+FC_OIDC_EMISOR=https://receptor.example.net/realms/demo scripts/guion.sh verificar     # sale con 2
+scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64 -p:FcModoDeIngreso=Oidc   # sale con 1
 ```
 
-Con el token de GitHub Packages, `dotnet new install` necesita las dos variables del paso 1 de `SALIDA.md` §3, las de la página de instalación del framework (`wiki/Instalar-los-paquetes.md` en `v0.1.3`, §1 a §3); ese camino queda SIN VERIFICAR: las corridas armaron los paquetes en un feed local, sin token (`SALIDA.md` §4 y §10.4). La app que crea la plantilla ya trae su `nuget.config` con esa fuente, que lee las dos variables de entorno (§2 de la misma página): en el repositorio el token no se escribe nunca. Si falta el token, la misma página anota que la restauración da `401 Unauthorized` (tabla «Si algo falla»).
+El paso 5 es sólo para quien viene de la 0.1.5 con el ingreso de ensayo: las dos formas viejas cortan, y el mensaje dice qué usar (§11.2, pasos 8 y 9). El ingreso con la 0.2.0 está en [T-N13.6.5](#t-n13-6-5). En el paso 1, `dotnet new install` avisa que `::` está en desuso y propone `UICascaron.Templates@0.2.0`; la orden con `::` anda igual (§11.6).
 
-Tres rodeos de la 0.1.3 que la 0.1.5 quita (`SALIDA.md` §9 y §10.2):
+Con el token de GitHub Packages, `dotnet new install` necesita las dos variables del paso 1 de `SALIDA.md` §3, las de la página de instalación del framework (`wiki/Instalar-los-paquetes.md` en `v0.1.3`, §1 a §3); ese camino queda SIN VERIFICAR: las corridas armaron los paquetes en un feed local, sin token (`SALIDA.md` §4, §10.4 y §11.5). La app que crea la plantilla ya trae su `nuget.config` con esa fuente, que lee las dos variables de entorno (§2 de la misma página): en el repositorio el token no se escribe nunca. Si falta el token, la misma página anota que la restauración da `401 Unauthorized` (tabla «Si algo falla»).
+
+Los rodeos que quitan la 0.1.5 y la 0.2.0 (`SALIDA.md` §9, §10.2 y §11.4):
 - con la 0.1.3, el volumen `fc-nuget` que crea `contenedor.sh` nacía de `root`, y la primera restauración fallaba con «Access to the path '/nuget/packages' is denied.» hasta cambiarle el dueño; con la 0.1.5, `contenedor.sh` crea sus volúmenes (`fc-nuget` y `fc-home`, el `HOME` del contenedor) con tu usuario y la etiqueta `uicascaron.dueno`;
 - con la 0.1.3, la plantilla que instalaba `dotnet new install` se perdía con su contenedor, y la instalación y la app iban en una sola llamada; con la 0.1.5 queda en `fc-home`, y van en dos;
-- con la 0.1.3, `dotnet new` dejaba los guiones de la app sin permiso de ejecución, y hacía falta `chmod +x`. Con la 0.1.5 también (`ls -l`: `-rw-r--r--`): antes de `guion.sh`, `scripts/contenedor.sh` da «Permiso denegado» (código 126), también con `bash`. La primera llamada a `bash scripts/guion.sh` les da el permiso a `contenedor.sh` y a `imagen.sh`, no a `guion.sh`: por eso las órdenes empiezan por `bash scripts/guion.sh claves`, y para llamar antes a `contenedor.sh` el `chmod +x` sigue haciendo falta (SIN VERIFICAR: con la 0.1.5 no se corrió `chmod +x` antes de `contenedor.sh`).
+- con la 0.1.3 y con la 0.1.5, `dotnet new` dejaba los guiones de la app sin permiso de ejecución (`ls -l`: `-rw-r--r--`), `scripts/contenedor.sh` daba «Permiso denegado» (código 126) y la primera llamada tenía que ser `bash scripts/guion.sh claves`, que les daba el permiso a `contenedor.sh` y a `imagen.sh`; con la 0.2.0, la plantilla da el permiso al crear la app (una acción posterior de su `template.json`, que no corre en Windows): `ls -l scripts/` da `-rwxr-xr-x` en los tres y `scripts/guion.sh claves` corre directo (§11.2, pasos 3 y 4).
 
-Con la 0.1.3, el contenido daba dos avisos `NU1903` (§9.5, paso 7); con la 0.1.5, las dos piezas compilan con 0 advertencias y 0 errores (§10.2, pasos 10 y 11). Las salidas que siguen son de la corrida con la 0.1.3 (app `guia-movil`, 2026-12-09): quedan como corrieron, y lo demás que muestran queda SIN VERIFICAR con la 0.1.5.
+Con la 0.1.3, el contenido daba dos avisos `NU1903` (§9.5, paso 7); con la 0.1.5 y con la 0.2.0, las dos piezas compilan con 0 advertencias y 0 errores (§10.2, pasos 10 y 11; §11.2, paso 7). Las salidas que siguen son de la corrida con la 0.1.3 (app `guia-movil`, 2026-12-09): quedan como corrieron, y lo demás que muestran queda SIN VERIFICAR con la 0.2.0.
 
 Lo que crea la plantilla (`SALIDA.md` §6, recortado a las dos piezas):
 
@@ -721,7 +726,7 @@ En esta guía «contenedor» tiene tres sentidos, y se dicen siempre completos: 
 
 **Temas.** [T-N13.2.1 `MauiProgram`](#t-n13-2-1) · [T-N13.2.2 Permisos por tienda](#t-n13-2-2) · [T-N13.2.3 Pantallas propias](#t-n13-2-3) · [T-N13.2.4 Ciclo de vida](#t-n13-2-4)
 
-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; los números de línea de la app que genera la plantilla son de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09 con la 0.1.3 y el 2026-12-11 con la 0.1.5. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 y con la 0.1.5 (su `SALIDA.md` §7 y §8).
+**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; los números de línea de la app que genera la plantilla son de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El lector instala la 0.2.0 (etiqueta `v0.2.0`, commit `252f9ca`), con la que corrió EJ-N13.1 (su `SALIDA.md` §11); los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09 con la 0.1.3, el 2026-12-11 con la 0.1.5 y el 2026-12-18 con la 0.2.0. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 y con la 0.1.5 (su `SALIDA.md` §7 y §8).
 
 <a id="t-n13-2-1"></a>
 ### T-N13.2.1 `MauiProgram`
@@ -782,7 +787,7 @@ git show v0.1.3:Demo/src/UICascaron.Shell/MauiProgram.cs | cat -n
 git diff e63fe48 v0.1.3 -- Demo/src/UICascaron.Shell/MauiProgram.cs
 ```
 
-**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app con la 0.1.5 y compilar los dos proyectos, las órdenes están en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §10.3; las dos que compilan son:
+**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app con la 0.2.0 y compilar los dos proyectos, las órdenes están en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §11.3; las dos que compilan son:
 
 ```bash
 scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
@@ -1432,7 +1437,7 @@ En esta unidad, «Blazor Hybrid» aparece sólo como contraste ([T-N13.3.1](#t-n
 
 **Temas.** [T-N13.3.1 Tres modelos de hospedaje](#t-n13-3-1) · [T-N13.3.2 `HybridWebView`](#t-n13-3-2) · [T-N13.3.3 Servir sin servidor](#t-n13-3-3) · [T-N13.3.4 Componentes y publicación](#t-n13-3-4) · [T-N13.3.5 El arranque del contenido: `Program.cs`, rutas e inyección](#t-n13-3-5)
 
-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura del código es del commit `e63fe48`; los números de línea de la app que genera la plantilla son de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. El contenido usa `Microsoft.AspNetCore.Components.WebAssembly` 10.0.11 y el contenedor nativo, `Microsoft.Maui.Controls` 10.0.20 (`Demo/Directory.Build.props` en `e63fe48`, L26 y L32); con la 0.1.5, el contenido usa 10.0.16 (`Demo/Directory.Build.props` en `v0.1.5`, L34), como `Ejemplos/07-Movil/Directory.Packages.props`. El ejercicio 8 corrió el 2026-12-09 en dos contenedores Docker: la compilación, con el SDK de .NET 10.0.400 en la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`; el navegador, Chromium sin ventana manejado por Playwright (una biblioteca que abre un navegador desde un programa, recorre las pantallas y saca capturas), con `playwright-core` 1.62.1 y Node 24.18.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 y con la 0.1.5 (su `SALIDA.md` §7 y §8).
+**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura del código es del commit `e63fe48`; los números de línea de la app que genera la plantilla son de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El lector instala la 0.2.0 (etiqueta `v0.2.0`, commit `252f9ca`), con la que corrió EJ-N13.3 (su `SALIDA.md` §10); los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0. El contenido usa `Microsoft.AspNetCore.Components.WebAssembly` 10.0.11 y el contenedor nativo, `Microsoft.Maui.Controls` 10.0.20 (`Demo/Directory.Build.props` en `e63fe48`, L26 y L32); con la 0.1.5, el contenido usa 10.0.16 (`Demo/Directory.Build.props` en `v0.1.5`, L34), como `Ejemplos/07-Movil/Directory.Packages.props`. El ejercicio 8 corrió el 2026-12-09 en dos contenedores Docker: la compilación, con el SDK de .NET 10.0.400 en la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`; el navegador, Chromium sin ventana manejado por Playwright (una biblioteca que abre un navegador desde un programa, recorre las pantallas y saca capturas), con `playwright-core` 1.62.1 y Node 24.18.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 y con la 0.1.5 (su `SALIDA.md` §7 y §8).
 
 <a id="t-n13-3-1"></a>
 ### T-N13.3.1 Tres modelos de hospedaje
@@ -1987,14 +1992,14 @@ Resuelve qué se puede reusar de la guía 1. Lo que se escribe es lo mismo: «Re
 
 #### 4. Ejemplos concretos
 
-**EJ-N13.3 (E\*).** Demuestra que el contenido es una página web que corre en un navegador sin teléfono, publicada en dos versiones, y que se puede comprobar pantalla por pantalla con un puente simulado. Es el ejercicio 8 de la guía del framework, «El contenido en un navegador» (`DG` L401-L408). Precondiciones: Docker y el repositorio del framework clonado; nada más, porque el SDK de .NET corre en la imagen de compilación del framework y el navegador en la imagen oficial de Playwright. Resultado esperado: «97 comprobaciones OK, 0 fallas» en `v0.1.3`. Dónde: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/` (`README.md`, `SALIDA.md` y `capturas/`), corrido el 2026-12-09 en `v0.1.3` (`c7b7ff4`) y en `e63fe48`; las capturas de `capturas/` son de `v0.1.3`, la versión con que corrió, y cómo se ven con la 0.1.5, que suma los tokens de estilo, queda SIN VERIFICAR.
+**EJ-N13.3 (E\*).** Demuestra que el contenido es una página web que corre en un navegador sin teléfono, publicada en dos versiones, y que se puede comprobar pantalla por pantalla con un puente simulado. Es el ejercicio 8 de la guía del framework, «El contenido en un navegador» (`DG` L401-L408). Precondiciones: Docker y el repositorio del framework clonado; nada más, porque el SDK de .NET corre en la imagen de compilación del framework y el navegador en la imagen oficial de Playwright. Resultado esperado: «108 comprobaciones OK, 0 fallas» en `v0.2.0` (97 en `v0.1.3`). Dónde: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/` (`README.md`, `SALIDA.md` y `capturas/`), corrido el 2026-12-09 en `v0.1.3` (`c7b7ff4`) y en `e63fe48`, y el 2026-12-18 en `v0.2.0` (`252f9ca`, `SALIDA.md` §10); las capturas de `capturas/` son de `v0.1.3`, y cómo se ven con la 0.2.0, que suma los tokens de estilo de la 0.1.5, queda SIN VERIFICAR.
 
-**1. Las órdenes del lector** (`README.md` y `SALIDA.md`, §3). EJ-N13.3 corrió con la 0.1.3 y queda como corrió: lo que muestra queda SIN VERIFICAR con la 0.1.5. En `v0.1.5`, `recorrido.mjs` suma un bloque, el de la variante que no avisa «Listo», y el recuento con la 0.1.5 queda SIN VERIFICAR.
+**1. Las órdenes del lector** (`README.md` y `SALIDA.md`, §3 y §10). Con la 0.2.0 el recorrido hace 108 comprobaciones, todas OK: suma la variante `sl` (1.2.0, que no avisa «Listo»), el puente que activa el contenido es el 2.0.0 y el incompatible pasa a ser el 3.0.0 (§10). Las salidas de la parte 3 son de la 0.1.3 y quedan como corrieron.
 
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
 cd UICascaron
-git checkout -q v0.1.3
+git checkout -q v0.2.0
 Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
 ```
 
@@ -2016,6 +2021,7 @@ Después corre el recorrido en el contenedor de Playwright, con la carpeta publi
 
 | Revisión | Compilación | Recorrido |
 | --- | --- | --- |
+| `v0.2.0` | 0 advertencias, 0 errores (v1, v2 y `sl`) | 108 comprobaciones OK, 0 fallas |
 | `v0.1.3` | 0 advertencias, 0 errores (v1 y v2) | 97 comprobaciones OK, 0 fallas |
 | `e63fe48` | 0 advertencias, 0 errores (v1 y v2) | 84 OK, 3 fallas |
 
@@ -2094,7 +2100,7 @@ La primera fila sale del proyecto y de `ServidorDeContenido.cs` L12 («los archi
 - Publicar el contenido deja una carpeta de archivos estáticos; es lo único que viaja por el canal.
 - Se publica sin AOT a propósito: el código queda como IL interpretado.
 - Los componentes Razor se escriben igual que en el panel, pero no tocan el servidor: piden al puente.
-- El ejercicio 8 prueba el contenido en un navegador, con un puente simulado: 97 de 97 en `v0.1.3`, el 2026-12-09.
+- El ejercicio 8 prueba el contenido en un navegador, con un puente simulado: 97 de 97 en `v0.1.3`, el 2026-12-09, y 108 de 108 en `v0.2.0`, el 2026-12-18.
 
 #### 7. Anexo
 
@@ -2340,7 +2346,7 @@ Marca PPS: opcional
 
 **Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · T-N13.4.4 Cámara, audio y GPS (A CONSTRUIR)
 
-La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app, en la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar, y los números de línea citados «en `v0.1.3`» son de esa versión. El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5.
+La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app, en la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar, y los números de línea citados «en `v0.1.3`» son de esa versión. El lector instala la 0.2.0 (etiqueta `v0.2.0`, commit `252f9ca`): la declaración de [T-N13.4.2](#t-n13-4-2) es la de esa etiqueta, y su `publicar v1` corrió en EJ-N13.1 (`SALIDA.md` §11). EJ-N13.7 no corrió con la 0.2.0, y las órdenes que se dan de él siguen con la 0.1.5. Los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0.
 
 <a id="t-n13-4-1"></a>
 ### T-N13.4.1 Un solo método
@@ -2587,24 +2593,25 @@ new("auth.session", VersionSemantica.Parse("1.1.0"), ["android.permission.USE_BI
 
 Cada entrada es: id, versión propia, permisos de Android, claves de iOS y, en la tercera, las aplicaciones que Android le deja ver (`<queries>`). No hay cámara, ni micrófono, ni ubicación.
 
-**2. La declaración.** Es el archivo que el lector escribe a mano en su app, así que va entero. Así está en la etiqueta `v0.1.3` (`c7b7ff4`), igual en `v0.1.5`, la versión que instala el lector:
+**2. La declaración.** Es el archivo que el lector escribe a mano en su app, así que va entero. Así está en la etiqueta `v0.2.0` (`252f9ca`), la versión que instala el lector, y así la lee `publicar v1` (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §11.2):
 
 ```json
 {
-  "compatibleConPuente": ">=1.4.0 <2.0.0",
+  "compatibleConPuente": ">=2.0.0 <3.0.0",
   "capabilities": {
-    "requires": [],
+    "requires": [
+      { "id": "auth.session", "rango": ">=2.0.0 <3.0.0" }
+    ],
     "optional": [
       { "id": "device.info", "rango": ">=1.0.0 <2.0.0" },
       { "id": "network.status", "rango": ">=1.1.0 <2.0.0" },
-      { "id": "auth.session", "rango": ">=1.0.0 <2.0.0" },
       { "id": "camera.capture", "rango": ">=1.0.0 <2.0.0" }
     ]
   }
 }
 ```
 
-`requires` está vacío: esta versión del contenido se activa en cualquier contenedor con el puente correcto. Las cuatro capacidades son opcionales, y `camera.capture` está «a propósito: el catálogo no la tiene, y la demo muestra cómo degradar sin fallar» (`MAUI-Framework-Developer-Guide.md` en `e63fe48`, L993). En `e63fe48` la primera línea decía `">=1.1.0 <2.0.0"`; el cambio a `>=1.4.0` llegó con una versión nueva del puente y es el ejemplo de [T-N13.4.3](#t-n13-4-3). Las listas `requires` y `optional` son iguales en las dos revisiones.
+`requires` trae sólo `auth.session`: esta versión del contenido se activa en un contenedor con el puente 2 y la sesión 2. Las otras tres capacidades son opcionales, y `camera.capture` está «a propósito: el catálogo no la tiene, y la demo muestra cómo degradar sin fallar» (`MAUI-Framework-Developer-Guide.md` en `e63fe48`, L993). En `v0.1.3` y en `v0.1.5` la declaración decía `">=1.4.0 <2.0.0"`, con `requires` vacío y `auth.session` (`>=1.0.0 <2.0.0`) entre las opcionales; en `e63fe48`, `">=1.1.0 <2.0.0"`, con las mismas listas. El cambio a `>=1.4.0` llegó con una versión nueva del puente y es el ejemplo de [T-N13.4.3](#t-n13-4-3).
 
 **3. La pantalla que esconde la foto** (`Demo/src/UICascaron.Content/Pages/Formulario.razor` en `e63fe48`, L87-L100):
 
@@ -2644,7 +2651,7 @@ empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-1/paquetes/conteni
   requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
 ```
 
-Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §6.1, «NUEVA» y «CANAL». Para verlo vos con la 0.1.5, son las órdenes 1 a 3 de esa misma `SALIDA.md` (§8.3), hasta `publicar v1`, sin .NET en tu máquina: `dotnet new` corre en el contenedor de compilación. Con la 0.1.3, en dos llamadas a `contenedor.sh` no andaba: la plantilla que instalaba la primera se perdía con su contenedor, la segunda decía «No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".», y las dos iban en un solo contenedor (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`, §9). Con la 0.1.5, la instalación queda en el volumen `fc-home`, y van en dos (§10 de esa misma salida):
+Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §6.1, «NUEVA» y «CANAL». Con la 0.2.0, el `publicar v1` de una app recién creada da el mismo aviso P12 (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §11.2). Para verlo vos con la 0.1.5, son las órdenes 1 a 3 de esa misma `SALIDA.md` (§8.3), hasta `publicar v1`, sin .NET en tu máquina: `dotnet new` corre en el contenedor de compilación. Con la 0.1.3, en dos llamadas a `contenedor.sh` no andaba: la plantilla que instalaba la primera se perdía con su contenedor, la segunda decía «No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".», y las dos iban en un solo contenedor (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`, §9). Con la 0.1.5, la instalación queda en el volumen `fc-home`, y van en dos (§10 de esa misma salida):
 
 ```bash
 # 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
@@ -2747,7 +2754,7 @@ Resuelve que un error de compatibilidad se vea antes de llegar a un teléfono: �
 
 **Respuesta: un cambio menor suma sin quitar (método nuevo, entrada nueva del catálogo, campo opcional nuevo) y el contenido viejo sigue andando; un cambio mayor quita o cambia algo (método quitado, parámetro obligatorio nuevo, cambio de tipo o del transporte) y abre un mayor nuevo del puente.**
 
-Resuelve qué hacer con cada cambio: el menor sube el segundo número de `versionado/puente.json` y regenera `contrato.json`; el mayor pide un «nuevo mayor del puente, índice nuevo `/canal/puente-N+1/` con su semilla, cascarón por tienda» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L165-L168). El índice es la lista firmada de versiones del contenido que publica el canal, y la semilla, la versión completa del contenido que trae la app instalada; los dos se ven en [U-N13.5](#u-n13-5). Es la misma regla del versionado semántico de [T-N13.4.2](#t-n13-4-2). Los dos cambian el contenedor, así que los dos viajan por la tienda: «toda capacidad nueva es un cambio de tienda» (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, L59). La diferencia está en el contenido que ya circula: con un menor sigue andando; con un mayor, «cada contenedor nativo lee sólo el índice de su mayor del puente» y un contenido escrito para otro mayor nunca le llega (`MAUI-Framework-Developer-Guide.md` en `e63fe48`, L1041). **Qué no es:** el tamaño del cambio en líneas. Agregar un parámetro obligatorio es una línea y es mayor; agregar tres métodos son decenas de líneas y es menor.
+Resuelve qué hacer con cada cambio: el menor sube el segundo número de `versionado/puente.json` y regenera `contrato.json`; el mayor pide un «nuevo mayor del puente, índice nuevo `/canal/puente-N+1/` con su semilla, cascarón por tienda» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L165-L168). El índice es la lista firmada de versiones del contenido que publica el canal, y la semilla, la versión completa del contenido que trae la app instalada; los dos se ven en [U-N13.5](#u-n13-5). Es la misma regla del versionado semántico de [T-N13.4.2](#t-n13-4-2). Los dos cambian el contenedor, así que los dos viajan por la tienda: «toda capacidad nueva es un cambio de tienda» (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, L59). La diferencia está en el contenido que ya circula: con un menor sigue andando; con un mayor, «cada contenedor nativo lee sólo el índice de su mayor del puente» y un contenido escrito para otro mayor nunca le llega (`MAUI-Framework-Developer-Guide.md` en `e63fe48`, L1041). **Qué no es:** el tamaño del cambio en líneas. Agregar un parámetro obligatorio es una línea y es mayor; agregar tres métodos son decenas de líneas y es menor. La 0.2.0 de UICascaron es un caso: sube el puente a 2.0.0, y el canal pasa a la carpeta `puente-2` («verificar: OK — dev/puente-2», `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §11.2).
 
 **¿Qué decide, antes de activar una versión nueva del contenido que bajó, si puede correr en el contenedor de este teléfono?**
 
@@ -2916,7 +2923,7 @@ Marca PPS: opcional
 
 T-N13.5.4 va antes de T-N13.5.2 a propósito: para entender por qué el teléfono no acepta nada sin firma hay que saber antes qué es una firma.
 
-**Versiones y fuentes de este capítulo.** Los conceptos se leen en UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48`: la guía del desarrollador (`DG`), el libro del framework (`MFG`) y el capítulo de la actualización sin tienda (`T01`). El framework está en borrador: cada nombre y cada fragmento de código vale «en `e63fe48`» y se lee por su concepto. Las corridas usan la app que genera la plantilla de UICascaron, etiqueta `v0.1.3` (commit `c7b7ff4`), salvo el recorrido v1 → v2 de [T-N13.5.1](#t-n13-5-1), que se corrió con la `v0.1.2` (commit `fc9615f`). EJ-N13.7 se corrió de nuevo, de v1 a v2 y la vuelta atrás, con la `v0.1.5` (commit `492255b`), el 2026-12-11. El lector instala la `v0.1.5`; los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. Todo se compiló dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, con el SDK de .NET 10.0.400 (la receta de la imagen es la misma en la `v0.1.5`); el teléfono es un emulador Android 13 (API 33, x86_64) con el WebView 109.0.5414.123. Más adelante se dicen en forma corta: «la `v0.1.3`, en la imagen del framework».
+**Versiones y fuentes de este capítulo.** Los conceptos se leen en UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48`: la guía del desarrollador (`DG`), el libro del framework (`MFG`) y el capítulo de la actualización sin tienda (`T01`). El framework está en borrador: cada nombre y cada fragmento de código vale «en `e63fe48`» y se lee por su concepto. Las corridas usan la app que genera la plantilla de UICascaron, etiqueta `v0.1.3` (commit `c7b7ff4`), salvo el recorrido v1 → v2 de [T-N13.5.1](#t-n13-5-1), que se corrió con la `v0.1.2` (commit `fc9615f`). EJ-N13.7 se corrió de nuevo, de v1 a v2 y la vuelta atrás, con la `v0.1.5` (commit `492255b`), el 2026-12-11. El lector instala la `v0.2.0` (commit `252f9ca`), con la que corrió de nuevo EJ-N13.6, el 2026-12-18. EJ-N13.7 no corrió con la 0.2.0: sus órdenes siguen con la `v0.1.5`. Los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0. Todo se compiló dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, con el SDK de .NET 10.0.400 (la receta de la imagen es la misma en la `v0.1.5`); el teléfono es un emulador Android 13 (API 33, x86_64) con el WebView 109.0.5414.123. Más adelante se dicen en forma corta: «la `v0.1.3`, en la imagen del framework».
 
 <a id="t-n13-5-1"></a>
 ### T-N13.5.1 Bajar no es aplicar
@@ -3036,7 +3043,7 @@ En staging: nada (se activa en el próximo arranque en frío)
 Fallidas en este teléfono: ninguna
 ```
 
-La 1.0.0 no se borró: quedó como `previous`, el lugar al que el teléfono puede volver. Con la `v0.1.3`, la app recién creada traía sus guiones sin permiso de ejecución, y antes de la primera orden iba `chmod +x scripts/guion.sh scripts/contenedor.sh scripts/imagen.sh` (`EJ-N13.6-Firmar-Y-Romper/SALIDA.md` §5, H1). Con la `v0.1.5` siguen naciendo así (`ls -l scripts/`: `-rw-r--r--`), y `scripts/contenedor.sh`, llamado antes que `guion.sh`, falla con «Permiso denegado», también con `bash`, porque sin `FC_IMAGEN` llama a `imagen.sh`. Por eso las órdenes empiezan con `bash scripts/guion.sh`, que les da el permiso a `contenedor.sh` y a `imagen.sh`; para llamar un guion sin `bash` antes de eso, el `chmod` sigue haciendo falta (`EJ-N13.1-Compilar/SALIDA.md` §10; SIN VERIFICAR: con la 0.1.5 no se corrió `chmod` antes de `contenedor.sh`).
+La 1.0.0 no se borró: quedó como `previous`, el lugar al que el teléfono puede volver. Con la `v0.1.3`, la app recién creada traía sus guiones sin permiso de ejecución, y antes de la primera orden iba `chmod +x scripts/guion.sh scripts/contenedor.sh scripts/imagen.sh` (`EJ-N13.6-Firmar-Y-Romper/SALIDA.md` §5, H1). Con la `v0.1.5` siguen naciendo así (`ls -l scripts/`: `-rw-r--r--`), y `scripts/contenedor.sh`, llamado antes que `guion.sh`, falla con «Permiso denegado», también con `bash`, porque sin `FC_IMAGEN` llama a `imagen.sh`. Por eso las órdenes empiezan con `bash scripts/guion.sh`, que les da el permiso a `contenedor.sh` y a `imagen.sh`; para llamar un guion sin `bash` antes de eso, el `chmod` sigue haciendo falta (`EJ-N13.1-Compilar/SALIDA.md` §10; SIN VERIFICAR: con la 0.1.5 no se corrió `chmod` antes de `contenedor.sh`). Con la 0.2.0, la plantilla da el permiso al crear la app, y `scripts/guion.sh` corre sin `bash` (`EJ-N13.1-Compilar/SALIDA.md` §11.2, pasos 3 y 4); el recorrido de EJ-N13.7 con la 0.2.0 queda SIN VERIFICAR.
 
 ⚠ **Trampa:** si después de `am start` capturás enseguida, la pantalla puede no haber terminado de cargar, y la captura parece decir que no pasó nada. Las órdenes de `SALIDA.md` esperan 45 segundos; el registro dice cuándo el contenido avisó «Listo». El tercer arranque es el caso delicado: si cerrás antes de ese aviso, la carga cuenta en contra de la 1.1.0 recién activada ([T-N13.5.3](#t-n13-5-3), trampa 1).
 
@@ -3162,7 +3169,7 @@ En C1, con SDD (C), «nada que el canal ofrezca se activa sin firma válida» pu
 
 **EJ-N13.6 (E\*).** Demuestra que la verificación da OK con el índice firmado, que lo rechaza si el índice cambia después de firmarlo, aunque sea una fecha, y que lo rechaza si cambia un byte de un paquete aunque el índice esté intacto. Es el ejercicio 6 de `DG` («Publicar, firmar y romper la firma», L350-L385), adaptado a una app hecha con la plantilla, con un segundo rojo que el ejercicio del framework no trae: el del paquete. Precondiciones: .NET 10 en tu máquina para `dotnet new`, Docker para compilar y para la herramienta que firma, Python 3 para el paso 5 y un token de GitHub con `read:packages` (los paquetes de UICascaron son públicos, pero GitHub Packages pide token igual). Resultado esperado: `verificar` da OK, después «RECHAZADO — FirmaInvalida» con código de salida 1, OK otra vez al volver a firmar, «RECHAZADO — HashDistinto» con código 1 y OK al reponer el paquete. Dónde: `Ejemplos/07-Movil/EJ-N13.6-Firmar-Y-Romper/SALIDA.md` (la `v0.1.3`, en la imagen del framework, 2026-12-09).
 
-Las órdenes, como las corre el lector (`SALIDA.md` §3). Las claves que genera son de demostración y no sirven para publicar nada real. El lector instala la `v0.1.5`; este ejemplo corrió con la 0.1.3 y sus órdenes quedan como corrieron, y lo que muestra queda SIN VERIFICAR con la 0.1.5:
+Las órdenes, como las corre el lector (`SALIDA.md` §3). Las claves que genera son de demostración y no sirven para publicar nada real. Corrió con la 0.1.3, y sus órdenes van como corrieron; con la `v0.2.0`, la que instala el lector, corrió otra vez con el mismo resultado, OK y los dos rechazos (`SALIDA.md` §7), y cambian tres líneas, que van después del bloque:
 
 ```bash
 # 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
@@ -3201,6 +3208,20 @@ scripts/guion.sh verificar            # RECHAZADO — HashDistinto (sale con 1)
 cp contenido-original.zip "$Z"
 scripts/guion.sh verificar            # OK
 ```
+
+Con la 0.2.0 (`SALIDA.md` §7.3):
+
+```bash
+dotnet new install UICascaron.Templates::0.2.0
+dotnet new uicascaron-app -n guia-movil
+cd guia-movil
+ls -l scripts/                        # los tres con x: dotnet new ya dio el permiso
+# pasos 3 y 4 de §3, sin cambios
+Z=salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+# paso 5 de §3, sin cambios
+```
+
+Con la 0.1.3, la plantilla dejaba los guiones sin permiso de ejecución y hacía falta el `chmod +x`; con la 0.2.0, `dotnet new` ya da el permiso (`ls -l scripts/`: `-rwxr-xr-x`, §7.4). La carpeta del canal sigue al mayor del puente: `puente-2` con el puente 2.0.0. `dotnet new install` avisa que `::` está en desuso y propone `@0.2.0`; la orden con `::` anda igual (EJ-N13.1, `SALIDA.md` §11.6).
 
 El paso 1 es el de la receta del framework: dos variables de tu sesión, y el token no se escribe en ningún archivo. `scripts/contenedor.sh` las pasa al contenedor de compilación por nombre, sin el valor en la línea de comandos (`Demo/scripts/contenedor.sh` en `v0.1.3`, L18-L19 y L44), y el `nuget.config` de la app las lee de ahí (`%GITHUB_PACKAGES_USUARIO%` y `%GITHUB_PACKAGES_TOKEN%`, L21-L22 del de la plantilla). En un capítulo sobre custodiar secretos, eso cuenta: usá un token sólo con `read:packages`.
 
@@ -3392,7 +3413,7 @@ En C1, con el método tradicional (B), el criterio de aceptación «una versión
 
 #### 4. Ejemplos concretos
 
-**EJ-N13.6 (E\*, ver [T-N13.5.4](#t-n13-5-4)).** De este ejemplo, esta sección usa el orden de los rechazos. Para verlo, se repiten los pasos 4 y 5 de las órdenes de [T-N13.5.4](#t-n13-5-4), que corrieron con la 0.1.3 y quedan como corrieron (con la 0.1.5, lo que muestran queda SIN VERIFICAR):
+**EJ-N13.6 (E\*, ver [T-N13.5.4](#t-n13-5-4)).** De este ejemplo, esta sección usa el orden de los rechazos. Para verlo, se repiten los pasos 4 y 5 de las órdenes de [T-N13.5.4](#t-n13-5-4), que corrieron con la 0.1.3 y quedan como corrieron (con la 0.2.0 dan los mismos dos rechazos, en el mismo orden: `SALIDA.md` §7.2):
 
 ```bash
 scripts/guion.sh firma-invalida
@@ -3672,7 +3693,7 @@ Marca PPS: opcional
 
 **Temas.** [T-N13.6.1 Base local](#t-n13-6-1) · [T-N13.6.2 Outbox](#t-n13-6-2) · [T-N13.6.3 Idempotencia y carta muerta](#t-n13-6-3) · [T-N13.6.4 Clases de acción y red](#t-n13-6-4) · [T-N13.6.5 Sesión](#t-n13-6-5)
 
-**Las versiones y las fuentes de este capítulo.** UICascaron, el repositorio público `UICascaron-Framework/UICascaron`, se lee en el commit `e63fe48`: el framework está en borrador, así que cada fragmento va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Las rutas del receptor y la política de acciones de cada app son posteriores y se leen en el commit `b5a215a`; el cliente que envía, en la etiqueta `v0.1.3` (`c7b7ff4`), con la que se leyó. Cuatro documentos del framework se nombran corto: **el libro** es `MAUI-Framework-Developer-Guide.md`; **la guía del framework**, `Developer-Guide.md`; **el capítulo de red**, `07-Red-Y-Autenticacion.md`; y **el diseño de red**, `Demo/DISENO-RED-Y-AUTENTICACION.md`. Las cifras de tiempo que dan (30 s, 5 s, 10 min, 5 min) son parámetros de la demo, no una norma: el libro lo dice así (L371-L372). Los dos ejemplos que corrieron son EJ-N13.14, con el SDK de .NET 10.0.403 en la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Microsoft.EntityFrameworkCore.Sqlite` 10.0.11 (y, desde su corrida del 2026-12-11, `Microsoft.Bcl.Cryptography` 10.0.16); y EJ-N13.9, con la app de la plantilla `v0.1.2` en un emulador de Android 13 (API 33) con WebView 109. Las dos corridas son del 2026-12-09. El lector instala la `v0.1.5` de UICascaron (`492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5.
+**Las versiones y las fuentes de este capítulo.** UICascaron, el repositorio público `UICascaron-Framework/UICascaron`, se lee en el commit `e63fe48`: el framework está en borrador, así que cada fragmento va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Las rutas del receptor y la política de acciones de cada app son posteriores y se leen en el commit `b5a215a`; el cliente que envía, en la etiqueta `v0.1.3` (`c7b7ff4`), con la que se leyó. Cuatro documentos del framework se nombran corto: **el libro** es `MAUI-Framework-Developer-Guide.md`; **la guía del framework**, `Developer-Guide.md`; **el capítulo de red**, `07-Red-Y-Autenticacion.md`; y **el diseño de red**, `Demo/DISENO-RED-Y-AUTENTICACION.md`. Las cifras de tiempo que dan (30 s, 5 s, 10 min, 5 min) son parámetros de la demo, no una norma: el libro lo dice así (L371-L372). Los dos ejemplos que corrieron son EJ-N13.14, con el SDK de .NET 10.0.403 en la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Microsoft.EntityFrameworkCore.Sqlite` 10.0.11 (y, desde su corrida del 2026-12-11, `Microsoft.Bcl.Cryptography` 10.0.16); y EJ-N13.9, con la app de la plantilla `v0.1.2` en un emulador de Android 13 (API 33) con WebView 109. Las dos corridas son del 2026-12-09. El lector instala la `v0.2.0` de UICascaron (`252f9ca`), que cambia el ingreso con cuenta: el 2026-12-18, EJ-N13.14 volvió a correr, sin cambio de versiones, otra vez 10 de 10 (su `SALIDA.md`, «Cuarta corrida»), y con ella corrió el ingreso con cuenta de EJ-N13.9, por `curl` (su `SALIDA.md` §8). La parte de EJ-N13.9 en el teléfono no corrió con la 0.2.0: sus órdenes quedan con la 0.1.2. Lo que muestran los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 queda SIN VERIFICAR con la 0.2.0.
 
 <a id="t-n13-6-1"></a>
 ### T-N13.6.1 Base local
@@ -4008,7 +4029,7 @@ La fila del outbox, comentada con la pregunta que completa cada campo (`Tablas.c
 <a id="t-n13-6-3"></a>
 ### T-N13.6.3 Idempotencia y carta muerta
 
-Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.8 (E, ver [T-N13.6.2](#t-n13-6-2)), EJ-N13.14 (AC: construido y corrido con el SDK 10.0.403, 2026-12-09; otra vez el 2026-12-11, con las versiones de la `v0.1.5`)
+Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.8 (E, ver [T-N13.6.2](#t-n13-6-2)), EJ-N13.14 (AC: construido y corrido con el SDK 10.0.403, 2026-12-09; otra vez el 2026-12-11, con las versiones de la `v0.1.5`, y el 2026-12-18, sin cambio de versiones con la `v0.2.0`)
 
 #### 1. Resumen ejecutivo
 
@@ -4535,7 +4556,7 @@ Con la clase y el estado, el evaluador decide (diseño de red en `b5a215a`, L432
 
 **EJ-N13.9 (E\*).** Demuestra que la app pasa sola por sin red, red sin servidor y en línea, que una acción `SoloLocal` se hace igual sin red y que el contenedor nativo dice, acción por acción, qué se permite en cada estado. Es la parte de red del ejercicio 10 de la guía del framework (`e63fe48`, L431-L474), adaptada a la app de la plantilla, que guarda notas en el teléfono. Precondiciones: la app de EJ-N13.7 instalada en el emulador y en línea (los pasos 1 a 6 de `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §3, que son de [T-N13.5.1](#t-n13-5-1)); UICascaron en la etiqueta `v0.1.2` (`fc9615f`), con sus paquetes armados en un feed local; la imagen de compilación del framework `fc-demo-build:f327f6144f9b`; el emulador y el WebView de la apertura (x86_64; WebView 109.0.5414.123, y la app pide 94 o más); el receptor didáctico del repositorio del framework en un contenedor Docker, como se corrió con la `v0.1.2`. Con la `v0.1.5`, el receptor es la herramienta local `uicascaron-receptor` de la app: lo levanta `bash scripts/guion.sh servir`, como en EJ-N13.7 (`SALIDA.md` §8), y lo que recibió se ve con `bash scripts/guion.sh respuestas` (SIN VERIFICAR: no se corrió). Resultado esperado: las cinco capturas y el registro de abajo. Dónde: `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/` (`README.md`, `SALIDA.md`, `capturas/1-sin-red.png` a `capturas/5-cuenta.png`).
 
-Las órdenes (`SALIDA.md`, §3). El lector instala la `v0.1.5`; este ejemplo corrió con la 0.1.2 y sus órdenes quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5:
+Las órdenes (`SALIDA.md`, §3). Esta parte corrió con la 0.1.2 y sus órdenes quedan como corrieron; con la `v0.2.0`, la que instala el lector, no corrió en un teléfono, y lo que muestra queda SIN VERIFICAR con ella:
 
 ```bash
 adb shell cmd connectivity airplane-mode enable      # paso 1: sin red
@@ -4648,7 +4669,7 @@ La guía trae la plantilla `Plantilla-Capacidad-Del-Puente.md`, que se presentó
 <a id="t-n13-6-5"></a>
 ### T-N13.6.5 Sesión
 
-Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.9 (E\*, ver [T-N13.6.4](#t-n13-6-4): sólo la captura 5; el ingreso con cuenta, SIN CAPTURA), EJ-N13.14 (AC, ver [T-N13.6.3](#t-n13-6-3): el autor tomado del token)
+Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.9 (E\*, ver [T-N13.6.4](#t-n13-6-4): la captura 5, con la 0.1.2, y el ingreso con cuenta por `curl`, con la `v0.2.0`, 2026-12-18; en el teléfono, SIN VERIFICAR), EJ-N13.14 (AC, ver [T-N13.6.3](#t-n13-6-3): el autor tomado del token)
 
 #### 1. Resumen ejecutivo
 
@@ -4656,7 +4677,7 @@ Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.9 (E\*, ver [T-N13
 
 **Qué se necesita.** [T-N13.6.2](#t-n13-6-2): cada fila del outbox tiene dueño. [T-N3.3.2](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-3-2) (guía 1): cookie y token Bearer. [T-N3.6.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-6-1) (guía 1): el autor sale de `ClaimsPrincipal`.
 
-En el panel de la guía 1, la persona ingresa, el navegador guarda una cookie y cada pedido dice quién es en el momento. En el teléfono, un hallazgo se toma el lunes sin señal y sale el miércoles, cuando vuelve el servidor; en el medio la app se cerró, el teléfono se bloqueó y, en un equipo compartido, puede haberlo usado otra persona. Esta sección muestra cómo UICascaron ata cada fila a la cuenta que la tomó, quién guarda los tokens y por qué el contenido nunca los ve, y cómo ingresa la app en producción. Del lado del servidor, completa el receptor de [T-N13.6.3](#t-n13-6-3) con el autor tomado del token. El artefacto que deja, un envío con un autor que nadie puede escribir a mano, es el que pide el punto 5 de la definición de terminado: «fecha y autor en toda escritura».
+En el panel de la guía 1, la persona ingresa, el navegador guarda una cookie y cada pedido dice quién es en el momento. En el teléfono, un hallazgo se toma el lunes sin señal y sale el miércoles, cuando vuelve el servidor; en el medio la app se cerró, el teléfono se bloqueó y, en un equipo compartido, puede haberlo usado otra persona. Esta sección muestra cómo UICascaron ata cada fila a la cuenta que la tomó, quién guarda los tokens y por qué el contenido nunca los ve, y cómo ingresa la persona: con la API del producto, que esta guía corre, o con un emisor OIDC, que queda como teoría. Del lado del servidor, completa el receptor de [T-N13.6.3](#t-n13-6-3) con el autor tomado del token. El artefacto que deja, un envío con un autor que nadie puede escribir a mano, es el que pide el punto 5 de la definición de terminado: «fecha y autor en toda escritura».
 
 #### 2. Definición
 
@@ -4664,23 +4685,25 @@ En el panel de la guía 1, la persona ingresa, el navegador guarda una cookie y 
 
 **Respuesta: en nombre del dueño de la fila, la cuenta que lo tomó: la fila guarda su identificador, y el sincronizador sólo la envía con una sesión válida de esa misma cuenta y con su token; si la sesión no es válida, la fila espera.**
 
-Resuelve que un hallazgo no salga con el nombre de otro, aunque el teléfono cambie de manos. El libro: «Cada fila tiene un `Dueno` […]. El sincronizador sólo mira las filas cuyo dueño es la identidad presente con sesión válida, y las filtra **antes** de aplicar el orden por entidad, para que una fila ajena no trabe a nadie […]. Justo antes de enviar, vuelve a validar al dueño y toma *su* token, porque la sesión pudo cambiar durante la pasada» (libro en `e63fe48`, L1219). Con cuenta, el dueño es el `sub` de la cuenta (el identificador del usuario que pone en el token el emisor, el servidor de identidad que se presenta en el bloque siguiente); sin cuenta, el id de instalación de la app (L1221). Si la persona cerró la sesión, lo pendiente se conserva: «Con red y sin sesión, el outbox no envió. Al reingresar con la misma cuenta, la fila salió […]. El criterio es "retener es reversible, borrar no"» (L1482). **Qué no es:** un período de gracia en el que el teléfono sigue enviando con una sesión vencida. «No existe: sin red se opera sin límite; al vencer la sesión se reingresa con red antes de sincronizar» (capítulo de red en `e63fe48`, L97). Tampoco es el ingreso del panel ([U-N3.3](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-3), guía 1), donde la cookie vive en el navegador y cada pedido sale en el momento.
+Resuelve que un hallazgo no salga con el nombre de otro, aunque el teléfono cambie de manos. El libro: «Cada fila tiene un `Dueno` […]. El sincronizador sólo mira las filas cuyo dueño es la identidad presente con sesión válida, y las filtra **antes** de aplicar el orden por entidad, para que una fila ajena no trabe a nadie […]. Justo antes de enviar, vuelve a validar al dueño y toma *su* token, porque la sesión pudo cambiar durante la pasada» (libro en `e63fe48`, L1219). Con cuenta, el dueño es el identificador de la cuenta: con un emisor OIDC, el `sub` (el identificador del usuario que pone en el token el emisor, el servidor de identidad que se presenta en el bloque siguiente); con el ingreso de la API del producto, `api:` y el id de la cuenta (`Demo/src/UICascaron.Core/Auth/IngresoApi.cs` en `252f9ca`, L77); sin cuenta, el id de instalación de la app (L1221). Si la persona cerró la sesión, lo pendiente se conserva: «Con red y sin sesión, el outbox no envió. Al reingresar con la misma cuenta, la fila salió […]. El criterio es "retener es reversible, borrar no"» (L1482). **Qué no es:** un período de gracia en el que el teléfono sigue enviando con una sesión vencida. «No existe: sin red se opera sin límite; al vencer la sesión se reingresa con red antes de sincronizar» (capítulo de red en `e63fe48`, L97). Tampoco es el ingreso del panel ([U-N3.3](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-3), guía 1), donde la cookie vive en el navegador y cada pedido sale en el momento.
 
 **¿Quién guarda la prueba de que la persona ingresó, si las pantallas que la usan se bajan por la red?**
 
 **Respuesta: el contenedor nativo: guarda los tokens, sella el que sirve para renovar la sesión con una clave del hardware del teléfono, y al contenido sólo le da el estado de la sesión, nunca un token.**
 
-Resuelve que un contenido bajado por la red, aunque venga firmado, no tenga en la mano nada que alguien pueda robar. Un **token de acceso** es lo que viaja en cada pedido al servidor (`Authorization: Bearer …`) y vence pronto; el **token de renovación** (*refresh token*) sirve para pedir uno nuevo sin volver a ingresar. La guía del framework lo resume: «El contenido nunca ve tokens: el cascarón los guarda, el refresh queda sellado en el Keystore […] y el contenido sólo recibe `auth.session`» (guía del framework en `e63fe48`, L241-L243). El **Keystore** de Android guarda claves que no salen del hardware; la de UICascaron exige la huella, el rostro, el PIN o el patrón en cada uso (libro, L1413). La regla la vigila una prueba de la compuerta que recorre todo el contrato del puente y falla si algún campo nombra un token (L1447). **Qué no es:** la biometría como forma de ingresar. «La seguridad del teléfono (huella, rostro, PIN o patrón) **no es identidad**. Sólo abre un secreto» (L1413): la identidad la da el **emisor**, el servidor de identidad que emite los tokens con el protocolo OIDC (*OpenID Connect*, OAuth 2.0 con identidad).
+Resuelve que un contenido bajado por la red, aunque venga firmado, no tenga en la mano nada que alguien pueda robar. Un **token de acceso** es lo que viaja en cada pedido al servidor (`Authorization: Bearer …`) y vence pronto; el **token de renovación** (*refresh token*) sirve para pedir uno nuevo sin volver a ingresar. La guía del framework lo resume: «El contenido nunca ve tokens: el cascarón los guarda, el refresh queda sellado en el Keystore […] y el contenido sólo recibe `auth.session`» (guía del framework en `e63fe48`, L241-L243). El **Keystore** de Android guarda claves que no salen del hardware; la de UICascaron exige la huella, el rostro, el PIN o el patrón en cada uso (libro, L1413). La regla la vigila una prueba de la compuerta que recorre todo el contrato del puente y falla si algún campo nombra un token (L1447). **Qué no es:** la biometría como forma de ingresar. «La seguridad del teléfono (huella, rostro, PIN o patrón) **no es identidad**. Sólo abre un secreto» (L1413): la identidad la da quien emite los tokens: la API del producto o un **emisor**, el servidor de identidad que los emite con el protocolo OIDC (*OpenID Connect*, OAuth 2.0 con identidad).
 
-**¿Por dónde ingresa la persona a su cuenta la primera vez, en producción?**
+**¿Por dónde ingresa la persona a su cuenta la primera vez?**
 
-**Respuesta: por el navegador del sistema, con el flujo de código de autorización y PKCE; el formulario propio que manda la clave al emisor (ROPC) sólo vale con el emisor de ensayo.**
+**Respuesta: en la práctica de esta guía, por un formulario propio contra la API del producto (`-p:FcIngreso=Api`): la clave viaja una sola vez, del contenido al contenedor nativo, que la canjea con la API por un token de sesión. Con un emisor OIDC (`Oidc`), por el navegador del sistema, con el flujo de código de autorización y PKCE; en la 0.2.0 ese camino compila y queda sin verificar, y esta guía lo trata como teoría.**
 
-Resuelve que la app nunca vea la clave de la persona. La norma para apps nativas es RFC 8252: «OAuth 2.0 authorization requests from native apps should only be made through external user-agents, primarily the user's browser» (IETF, RFC 8252, *OAuth 2.0 for Native Apps*). **PKCE** se usa porque «la app es un cliente público sin secreto» (libro, L1386): la app genera un verificador para cada ingreso, y el código que devuelve el emisor sólo se canjea junto con ese verificador (figura 6.2 del libro, L1395-L1400). **ROPC** (*Resource Owner Password Credentials*) es mandarle usuario y clave directo al emisor; la guía del framework lo usa en su formulario de ensayo y avisa que «sólo habilita el emisor de ensayo; en producción corresponde OAuth 2.0 for First-Party Applications o el modo Navegador (RFC 8252)» (guía del framework, L240-L241). **Qué no es:** ROPC como solución de producto. La práctica actual de seguridad de OAuth es terminante: «The resource owner password credentials grant [RFC6749] MUST NOT be used» (IETF, RFC 9700, §2.4).
+Resuelve que la persona ingrese sin que el contenido se quede con nada que robar. Desde la 0.2.0, la autenticación de UICascaron se arma con piezas que se eligen al compilar, y por defecto no hay cuenta (ADR-0002, `Decisiones/ADR-0002-Autenticacion-Por-Piezas.md`, en `482d621`, PR #25; el código llegó con el PR #28, `252f9ca`). Con `Api`, «el contenido manda usuario y clave con `auth.signInWithPassword`, el cascarón habla con la API del producto y el contenido nunca ve tokens» (capítulo de red en `252f9ca`, L39-L40). El framework no lo esconde: es «un apartamiento declarado de RFC 8252 §5» (L95), la norma para apps nativas, que dice «OAuth 2.0 authorization requests from native apps should only be made through external user-agents, primarily the user's browser» (IETF, RFC 8252, *OAuth 2.0 for Native Apps*). La clave se escribe en el contenido, que llega por OTA firmado, viaja una sola vez por el puente, se borra del componente y no se registra (L95). La ADR anota el precio: la API tiene que emitir, vencer y revocar su token y limitar los intentos, y la clave «pasa por el cliente y no admite doble factor» (ADR-0002 en `482d621`, L114-L116).
+
+**OIDC, en teoría.** Un emisor OIDC resuelve que la identidad viva fuera del producto: un servidor de identidad guarda las cuentas y emite los tokens, y la app confía en él. `Oidc` es «code + PKCE en el navegador del sistema contra cualquier emisor que cumpla OpenID Connect» (ADR-0002 en `482d621`, L59). Conviene cuando el ingreso necesita lo que el formulario no da: para producción, la ADR anota que el capítulo de red recomienda el borrador *OAuth 2.0 for First-Party Applications* «o el modo `Oidc` con doble factor» (L116-L117). **PKCE** se usa porque «la app es un cliente público sin secreto» (libro en `e63fe48`, L1386): la app genera un verificador para cada ingreso, y el código que devuelve el emisor sólo se canjea junto con ese verificador (figura 6.2 del libro, L1395-L1400). En la 0.2.0, `Oidc` «queda como teoría: compila, pero la demo no trae emisor» (capítulo de red en `252f9ca`, L41): esta guía no lo corrió, y queda SIN VERIFICAR. Hasta la 0.1.5, la demo traía un emisor de ensayo, Keycloak en un contenedor, con el que la guía del framework describía el ingreso en su ejercicio 10 (`e63fe48`, L431-L447); la 0.2.0 lo sacó (ADR-0002, L92). **Qué no es:** mandarle usuario y clave directo al emisor, **ROPC** (*Resource Owner Password Credentials*). Hasta la 0.1.5 la demo lo usaba con ese emisor de ensayo, y la guía del framework avisaba que «sólo habilita el emisor de ensayo; en producción corresponde OAuth 2.0 for First-Party Applications o el modo Navegador (RFC 8252)» (guía del framework en `e63fe48`, L240-L241); en la 0.2.0, «No hay canje de clave contra un emisor OIDC (RFC 9700 §2.4)» (capítulo de red en `252f9ca`, L41-L42). La práctica actual de seguridad de OAuth es terminante: «The resource owner password credentials grant [RFC6749] MUST NOT be used» (IETF, RFC 9700, §2.4).
 
 ```mermaid
 flowchart LR
-    E["Emisor OIDC"] -- "token de acceso y de renovación" --> K["Contenedor nativo"]
+    E["API del producto o emisor OIDC"] -- "token de acceso y de renovación" --> K["Contenedor nativo"]
     K -- "acceso, en memoria" --> M["Memoria del proceso"]
     K -- "renovación, sellada" --> B[("Base del teléfono")]
     H[("Keystore: clave que pide huella o PIN")] -- "sella y abre" --> K
@@ -4688,9 +4711,9 @@ flowchart LR
     K -- "fila del dueño + su token de acceso" --> R["Receptor"]
 ```
 
-El diagrama sigue la figura 6.3 del libro (L1429-L1437), con la flecha del envío agregada.
+El diagrama sigue la figura 6.3 del libro (L1429-L1437), con la flecha del envío agregada y la API del producto junto al emisor.
 
-**Del lado del servidor, el autor sale del token.** El receptor no le cree al cuerpo: el autor es el `sub` del token que validó la autenticación, como en la guía 1 el autor salía de la sesión ([T-N3.6.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-6-1)). **Si venís de Spring.** Spring Security hace lo mismo por defecto: «`Authentication#getName` maps to the JWT’s `sub` property, if one is present» (Spring Security 7.2.0, *OAuth 2.0 Resource Server JWT*). Lo que deja esta sección es un envío con su autor y su hora, que nadie puede escribir a mano.
+**Del lado del servidor, el autor sale del token.** El receptor no le cree al cuerpo: el autor es el `sub` del token que validó la autenticación, como en la guía 1 el autor salía de la sesión ([T-N3.6.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-6-1)). **Si venís de Spring.** Spring Security hace lo mismo por defecto: «`Authentication#getName` maps to the JWT’s `sub` property, if one is present» (Spring Security 7.2.0, *OAuth 2.0 Resource Server JWT*). EJ-N13.14 valida un JWT con `sub`, el caso de un emisor OIDC; el ingreso `Api` emite un token opaco con dueño `api:{id}`, y que un receptor propio lo acepte queda SIN VERIFICAR (`SALIDA.md` de EJ-N13.14, «Cuarta corrida»). Lo que deja esta sección es un envío con su autor y su hora, que nadie puede escribir a mano.
 
 #### 3. Aplicación por escenario
 
@@ -4704,9 +4727,25 @@ El diagrama sigue la figura 6.3 del libro (L1429-L1437), con la flecha del enví
 
 #### 4. Ejemplos concretos
 
-**EJ-N13.9 (E\*, ver [T-N13.6.4](#t-n13-6-4)).** De esa corrida, esta sección usa sólo la captura 5 (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/capturas/5-cuenta.png`). En «Diagnóstico», la app de la plantilla dice: «Acción sesion.ingresar: SoloEnLinea: bloqueada — Esta app no usa cuenta». La app se compiló sin emisor, así que trabaja en modo sin cuenta: el diseño de red lo dice con esas palabras, «En modo Dispositivo: no permitida, "Esta app no usa cuenta"» (`b5a215a`, L449-L451). En ese modo, el dueño de cada fila es el id de instalación (libro, L1221).
+**EJ-N13.9 (E\*, ver [T-N13.6.4](#t-n13-6-4)).** De esa corrida, esta sección usa dos partes. La primera es la captura 5, con la 0.1.2 (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/capturas/5-cuenta.png`). En «Diagnóstico», la app de la plantilla dice: «Acción sesion.ingresar: SoloEnLinea: bloqueada — Esta app no usa cuenta». La app se compiló sin emisor, así que trabaja en modo sin cuenta: el diseño de red lo dice con esas palabras, «En modo Dispositivo: no permitida, "Esta app no usa cuenta"» (`b5a215a`, L449-L451). En ese modo, el dueño de cada fila es el id de instalación (libro, L1221).
 
-**El ingreso con cuenta queda SIN CAPTURA.** La guía del framework lo describe en su ejercicio 10 (`e63fe48`, L431-L447): un emisor de ensayo (Keycloak, en un contenedor), una cuenta de prueba, la pregunta «¿Usar la seguridad del teléfono?», y «Bloquear» y «Desbloquear» con el diálogo del sistema. Esta guía no levantó ese emisor, que es software de terceros. Lo que el framework registró de esas corridas, con su demo, está en su capítulo de red (L245-L257). Las corridas no son de esta guía, y aquí no se dan como resultado.
+**El ingreso con cuenta, con la 0.2.0 y sin Keycloak.** La segunda parte de EJ-N13.9 es el ingreso con la API del producto, corrido fuera del teléfono con `curl` el 2026-12-18 (`SALIDA.md` §8). El receptor didáctico de la app hace también de API: guarda las cuentas en `salida/cuentas.json`, sólo con sus hashes, y emite su propio token, opaco. Las órdenes, desde la raíz de una app recién creada con la plantilla 0.2.0 (§8.1):
+
+```bash
+bash scripts/guion.sh cuenta-nueva encuestador "Encuestador"   # anotá la clave: se muestra una sola vez
+FC_INGRESO=Api bash scripts/guion.sh servir                     # receptor con --ingreso-api salida/cuentas.json
+U=http://localhost:8099                                         # con «guion.sh tls»: https://… y --cacert claves/tls/ca_demo_tls.crt
+curl -i -X POST -H 'Content-Type: application/json' \
+     -d '{"usuario":"encuestador","clave":"<clave>"}' $U/sesion/ingreso             # 200 y el token
+curl -i -X POST -H 'Content-Type: application/json' \
+     -d '{"usuario":"encuestador","clave":"no-es-la-clave"}' $U/sesion/ingreso      # 401: corta
+curl -i $U/respuestas                                                               # 401: sin sesión
+curl -i -H "Authorization: Bearer <accessToken>" $U/respuestas                      # 200
+```
+
+Lo que funciona: `cuenta-nueva` guarda la cuenta y muestra la clave una sola vez; el ingreso con la clave da `HTTP/1.1 200 OK`, con `Cache-Control: no-store`, un `accessToken` de 300 s, una `renovacion` de 8 h y el usuario; con ese token, `GET /respuestas` da 200 (§8.3, pasos 1 y 4). Lo que corta: con la clave equivocada, `401 Unauthorized` y `{"error":"credenciales"}`, y el mismo 401 si lo que está mal es el usuario, según el código del receptor, que la corrida no probó con un usuario (`Demo/tools/UICascaron.Receptor/IngresoApi/IngresoApiDelReceptor.cs` en `v0.2.0`, L61: «El mismo 401 para usuario o clave mal»); sin sesión, `GET /respuestas` da 401; con `curl -f`, los dos salen con 22 (§8.1 y §8.3, pasos 2, 3 y 5). El token no aparece en el registro del receptor, que dice «ingreso api: entró u-…» y «ingreso api: credenciales rechazadas» (§8.3). La corrida no llamó a `guion.sh servir`, que borra y vuelve a crear un contenedor de nombre fijo, sino a lo mismo que arma, con otro nombre, y fue por HTTP en loopback; el teléfono pide HTTPS (§8.2).
+
+**En el teléfono, SIN VERIFICAR.** El formulario, la sesión iniciada y «Diagnóstico» con la 0.2.0 no se capturaron. En la 0.2.0, después del primer ingreso la app pregunta «¿Usar la seguridad del teléfono para entrar?» (capítulo de red en `252f9ca`, L70), pero con `Api` el desbloqueo «todavía no se ofrece»: la sesión informa `DesbloqueoLocal.NoDisponible` con el motivo, porque el cofre sella la renovación y la API la rota (L194-L198). La 0.3.0 (`ec645ce`) lo cambia: el desbloqueo se elige al compilar con `-p:FcDesbloqueo=Ninguno` o `Sistema`, la pregunta desaparece y, con `Api` y `Sistema`, el desbloqueo vuelve a andar (capítulo de red en `ec645ce`, L67-L68, L73 y L210; `Demo/README.md` en `ec645ce`, «Cómo se prueba el desbloqueo», L505). Esta guía todavía no corrió la 0.3.0.
 
 **EJ-N13.14 (AC, ver [T-N13.6.3](#t-n13-6-3)).** De este ejemplo, esta sección usa el autor. `Program.cs`, que está entero en [T-N13.6.3](#t-n13-6-3), parte 4, configura la autenticación con token Bearer y `MapInboundClaims = false`, para que el `sub` llegue como `sub`, y exige un token válido en todas las rutas salvo `/salud`. El autor sale de este archivo (`src/EJ-N13.14.Hallazgos.Receptor/Identidad/AutorDelToken.cs`):
 
@@ -4771,13 +4810,15 @@ Tres cosas para leer juntas. Sin token, 401 y nada escrito; qué hace el teléfo
   - *Pista:* el primer bloque de la parte 2, las dos citas del libro (L1219 y L1482).
 - ¿Por qué el contenido no puede leer el token, ni siquiera para mostrar el nombre de la persona? ¿De dónde saca ese nombre?
   - *Pista:* el segundo bloque de la parte 2 y el diagrama.
-- Un compañero propone que la pantalla de ingreso sea un formulario que manda usuario y clave al emisor, «como en la guía del framework». ¿En qué caso vale y en cuál no?
-  - *Pista:* el tercer bloque de la parte 2, con las dos RFC.
+- Un compañero propone que la pantalla de ingreso sea un formulario con usuario y clave. ¿Qué cambia entre mandarlos a la API del producto (`Api`) y mandarlos a un emisor OIDC (ROPC)? ¿Cuándo conviene pasar a `Oidc`?
+  - *Pista:* el tercer bloque de la parte 2, con las dos RFC y la ADR-0002.
+- Con `curl`, una clave equivocada da 401, y un usuario que no existe, según el código del receptor, el mismo 401. ¿Qué ganaría quien prueba nombres si las dos respuestas fueran distintas?
+  - *Pista:* el ingreso con la 0.2.0, en la parte 4.
 - El receptor responde 401 a una fila de una app con cuenta. ¿Qué hace el teléfono con esa fila, y por qué no la manda a carta muerta?
   - *Pista:* el último párrafo de la parte 4.
 - ¿Por qué el contrato del envío no tiene un campo «autor»?
   - *Pista:* el archivo `AutorDelToken.cs` de la parte 4 y [T-N3.6.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-6-1).
-- ¿Cuándo no aplica? En una app compilada sin emisor, que trabaja sin cuenta: el dueño es la instalación, y el ingreso no se ofrece (la captura 5 de EJ-N13.9).
+- ¿Cuándo no aplica? En una app compilada sin ingreso con cuenta (`FcIngreso=Ninguno`, el valor por defecto), que trabaja sin cuenta: el dueño es la instalación, y el ingreso no se ofrece (la captura 5 de EJ-N13.9).
   - *Pista:* el primer párrafo de la parte 4.
 
 #### 6. Criterios de calidad
@@ -4787,18 +4828,18 @@ Tres cosas para leer juntas. Sin token, 401 y nada escrito; qué hace el teléfo
 | El cuerpo del envío trae «autor» y el servidor lo guarda | El servidor toma el autor del token validado; el contrato no tiene ese campo |
 | El contenido guarda el token para mandar pedidos | Sólo el contenedor nativo tiene los tokens; el contenido recibe el estado |
 | La huella «es el login» | La huella abre el token de renovación; la identidad la da el emisor |
-| Formulario propio con ROPC en producción | Navegador del sistema con código de autorización y PKCE |
+| Formulario que manda la clave a un emisor OIDC (ROPC) | Con emisor, el navegador del sistema con PKCE; sin emisor, la clave va una vez a la API del producto por el contenedor nativo (`Api`), con el apartamiento declarado |
 | Al cerrar sesión se borran las filas pendientes | Se conservan y salen cuando su dueño vuelve a ingresar |
 
 Las filas salen de EJ-N13.14 y de [T-N3.6.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-6-1) (la primera), de la guía del framework (L241-L243) y del libro (L1413, L1447, L1482), y de RFC 8252 y RFC 9700 (la cuarta).
 
-**Antipatrones.** Mandar las filas pendientes con la sesión de quien esté ingresado ahora; renovar el token desde el contenido; pedir la clave en una WebView propia; responder 403 o 409 cuando la sesión venció (el teléfono la mandaría a carta muerta).
+**Antipatrones.** Mandar las filas pendientes con la sesión de quien esté ingresado ahora; renovar el token desde el contenido; pedir la clave en una WebView propia y guardarla o registrarla; responder 403 o 409 cuando la sesión venció (el teléfono la mandaría a carta muerta).
 
 **Puntos clave.**
 - Cada fila tiene dueño y sale sólo con la sesión válida de ese dueño, con su token.
 - Lo pendiente no se borra al cerrar sesión: espera a su dueño.
 - El contenido nunca ve un token; la seguridad del teléfono abre un secreto, no es identidad.
-- En producción se ingresa por el navegador del sistema; ROPC, nunca.
+- Con un emisor OIDC se ingresa por el navegador del sistema; ROPC, nunca. Sin emisor, la clave va una sola vez a la API del producto.
 - El servidor toma el autor del token, nunca del cuerpo.
 
 #### 7. Anexo
@@ -4808,7 +4849,7 @@ Quién guarda qué en la sesión del teléfono, comentado con la pregunta que lo
 | Pieza | Dónde vive | Pregunta |
 | --- | --- | --- |
 | Token de acceso | En la memoria del proceso del contenedor | ¿Se suelta al bloquear la app? Sí, el de acceso; el de renovación, no |
-| Token de renovación | En la base del teléfono, cifrado con una clave del Keystore | ¿Qué hace falta para abrirlo? La persona frente al teléfono: huella, rostro, PIN o patrón |
+| Token de renovación | En la base del teléfono, cifrado con una clave del Keystore | ¿Qué hace falta para abrirlo? La persona frente al teléfono: huella, rostro, PIN o patrón (con `Api` en la 0.2.0, sin desbloqueo: parte 4) |
 | Estado de la sesión | Lo recibe el contenido por `auth.session` | ¿Qué necesita la pantalla? Quién es y si la sesión está activa o bloqueada; nunca el token |
 | Dueño de cada fila | En la fila del outbox | ¿Con qué cuenta se tomó? El `sub`, o el id de instalación sin cuenta |
 | Autor en el servidor | En el registro que guarda el receptor | ¿De dónde sale? Del `sub` del token validado |
@@ -4818,16 +4859,16 @@ Quién guarda qué en la sesión del teléfono, comentado con la pregunta que lo
 - [ ] El receptor exige token en todas las rutas que escriben, y sin token responde 401.
 - [ ] Una clave de otra cuenta se rechaza con un 4xx que no es 401.
 - [ ] Ningún parámetro, respuesta ni evento del puente nombra un token.
-- [ ] En producción, el ingreso usa el navegador del sistema con PKCE.
+- [ ] Con emisor OIDC, el ingreso usa el navegador del sistema con PKCE; con `Api`, la clave no queda en el contenido ni en un registro.
 - [ ] Cerrar sesión no borra filas pendientes.
 
 **Fuentes.**
-- UICascaron, commit `e63fe48`: el libro (L1219, L1221, L1386, L1395-L1400, L1413, L1429-L1439, L1447, L1482), la guía del framework (L240-L243, L431-L447), el capítulo de red (L66-L80, L97, L245-L257); commit `b5a215a`: el diseño de red (L449-L451); etiqueta `v0.1.3` (`c7b7ff4`): `Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` (L73-L75).
+- UICascaron, commit `e63fe48`: el libro (L1219, L1221, L1386, L1395-L1400, L1413, L1429-L1439, L1447, L1482), la guía del framework (L240-L243, L431-L447), el capítulo de red (L66-L80, L97); etiqueta `v0.2.0` (`252f9ca`, PR #28): el capítulo de red (L39-L42, L70, L95, L194-L198) y `Demo/src/UICascaron.Core/Auth/IngresoApi.cs` (L77); commit `482d621` (PR #25): `Decisiones/ADR-0002-Autenticacion-Por-Piezas.md` (L59, L92, L114-L117); etiqueta `v0.3.0` (`ec645ce`): el capítulo de red (L67-L68, L73, L210) y `Demo/README.md` (L505); commit `b5a215a`: el diseño de red (L449-L451); etiqueta `v0.1.3` (`c7b7ff4`): `Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` (L73-L75).
 - IETF, RFC 8252, *OAuth 2.0 for Native Apps* (octubre de 2017), https://www.rfc-editor.org/rfc/rfc8252, «Abstract».
 - IETF, RFC 9700, *Best Current Practice for OAuth 2.0 Security* (enero de 2025), https://www.rfc-editor.org/rfc/rfc9700, §2.4.
 - Microsoft Learn, *Generate tokens with dotnet user-jwts*, https://learn.microsoft.com/en-us/aspnet/core/security/authentication/jwt-authn?view=aspnetcore-10.0 (actualizada el 2026-12-04).
 - Spring Security 7.2.0, *OAuth 2.0 Resource Server JWT*, https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html.
-- `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/` (`capturas/5-cuenta.png`, `SALIDA.md`); `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`SALIDA.md`); `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/`.
+- `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/` (`capturas/5-cuenta.png`, `SALIDA.md`, §8 con la 0.2.0); `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`SALIDA.md`); `Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/`.
 
 <a id="u-n13-7"></a>
 ## U-N13.7 Probar la app y proteger lo que funciona
@@ -4851,7 +4892,7 @@ Marca PPS: opcional
 
 **Temas.** [T-N13.7.1 La compuerta](#t-n13-7-1) · [T-N13.7.2 Rojo provocado](#t-n13-7-2) · [T-N13.7.3 Contenido sin teléfono](#t-n13-7-3)
 
-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`, en borrador: cada fragmento va con su revisión y se lee por su concepto, no como una interfaz estable. La compuerta se corrió sobre la demo del commit `e63fe48`; en la etiqueta `v0.1.3` (commit `c7b7ff4`), el guion de la compuerta y los tres parches son iguales, pero cambian cinco archivos de pruebas, así que con la 0.1.3 los totales pueden ser otros: valen los de tu corrida. La compuerta corrió el 2026-12-09 en un contenedor Docker de 2 CPU y 4 GB, con la imagen de compilación del framework, `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400, el que fija `Demo/global.json`), y GNU `patch` fuera del contenedor. `ci-local.sh` corrió dentro de esa imagen, y no desde la máquina con `scripts/contenedor.sh`, como lo corre el lector (`SALIDA.md` de EJ-N13.10, §4). Ese camino se corrió el 2026-12-10 sobre `e63fe48`, con la imagen construida desde la receta (`SALIDA.md`, §8): con el volumen `fc-nuget` recién creado, la restauración no podía escribir («Access to the path '/nuget/packages' is denied.»), y con el volumen pasado a tu usuario, el paso 1 quedó en rojo con NU1903, un aviso de seguridad de dos paquetes que la demo recibe como dependencias; en un clon de `main`, lo mismo (`SALIDA.md`, §7). El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`): con ella, el 2026-12-11, la compuerta quedó en verde, el rojo provocado del contrato cortó en el paso 4 y `ci-local.sh` corrió desde la máquina (`SALIDA.md`, §9). Los ejemplos que corrieron con `e63fe48`, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. El contenido en el navegador es el de [T-N13.3.4](#t-n13-3-4): Chromium sin ventana manejado por Playwright 1.62.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`, sobre `v0.1.3`. Las fuentes del framework que se citan son dos documentos de su repositorio: la guía del desarrollador (`DG`) y la estrategia de pruebas (`T04`), los dos en `e63fe48`.
+**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`, en borrador: cada fragmento va con su revisión y se lee por su concepto, no como una interfaz estable. La compuerta se corrió sobre la demo del commit `e63fe48`; en la etiqueta `v0.1.3` (commit `c7b7ff4`), el guion de la compuerta y los tres parches son iguales, pero cambian cinco archivos de pruebas, así que con la 0.1.3 los totales pueden ser otros: valen los de tu corrida. La compuerta corrió el 2026-12-09 en un contenedor Docker de 2 CPU y 4 GB, con la imagen de compilación del framework, `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400, el que fija `Demo/global.json`), y GNU `patch` fuera del contenedor. `ci-local.sh` corrió dentro de esa imagen, y no desde la máquina con `scripts/contenedor.sh`, como lo corre el lector (`SALIDA.md` de EJ-N13.10, §4). Ese camino se corrió el 2026-12-10 sobre `e63fe48`, con la imagen construida desde la receta (`SALIDA.md`, §8): con el volumen `fc-nuget` recién creado, la restauración no podía escribir («Access to the path '/nuget/packages' is denied.»), y con el volumen pasado a tu usuario, el paso 1 quedó en rojo con NU1903, un aviso de seguridad de dos paquetes que la demo recibe como dependencias; en un clon de `main`, lo mismo (`SALIDA.md`, §7). El lector instala la 0.2.0 (etiqueta `v0.2.0`, commit `252f9ca`): con ella, el 2026-12-18, la compuerta quedó en verde y el rojo provocado del contrato cortó en el paso 4, los dos con `ci-local.sh` desde la máquina (`SALIDA.md`, §10); con la 0.1.5, el 2026-12-11, igual (§9). Los ejemplos que corrieron con `e63fe48`, la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0. El contenido en el navegador es el de [T-N13.3.4](#t-n13-3-4): Chromium sin ventana manejado por Playwright 1.62.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`, sobre `v0.1.3`. Las fuentes del framework que se citan son dos documentos de su repositorio: la guía del desarrollador (`DG`) y la estrategia de pruebas (`T04`), los dos en `e63fe48`.
 
 <a id="t-n13-7-1"></a>
 ### T-N13.7.1 La compuerta
@@ -4912,22 +4953,20 @@ En C1 hay diferencia. Con B, lo que la compuerta cubre se escribe en el plan de 
 
 **EJ-N13.10 (E\*).** Demuestra la compuerta de la demo de UICascaron en verde, primero con los pasos 0 a 4, como la corre el workflow, y después completa, con el contenido publicado y el APK. Es el ejercicio 2 de `DG` («La compuerta en verde», L286-L305), más la compuerta completa. Precondiciones: Docker, `git` y GNU `patch`; .NET no hace falta, porque cada paso corre dentro de la imagen de compilación del framework. Resultado esperado, en la corrida del 2026-12-09: pasos 0 a 4 en verde con `Core.Tests` 194 de 194, `Update.Tests` 102 de 102 y `Gate.Tests` 71 de 71, y la compuerta completa en verde con el APK firmado. Con `e63fe48`, desde el 2026-12-10 el paso 1 quedaba en rojo por una dependencia; con la 0.1.5, los pasos 0 a 4 quedan en verde («La compuerta en rojo por una dependencia, y el arreglo», después de las órdenes). Dónde: `Ejemplos/07-Movil/EJ-N13.10-Compuerta/` (`README.md` y `SALIDA.md`), corrido el 2026-12-09 sobre la demo de `e63fe48` exportada fuera de git, y el 2026-12-11 con la 0.1.5 (`SALIDA.md`, §9). La misma carpeta tiene los tres rojos de [T-N13.7.2](#t-n13-7-2).
 
-**1. Las órdenes del lector**, con la 0.1.5 (`SALIDA.md`, §9.3):
+**1. Las órdenes del lector**, con la 0.2.0 (`SALIDA.md`, §11.3). Llevan `FC_BASE_REF=v0.2.0` porque el paso 0 toma como base, si no se le dice otra cosa, la demo de `origin/main`, y `origin/main` avanza con cada versión que se publica: hoy es la 0.3.0, con el puente 2.1.0, y contra esa base el código de la 0.2.0 daría rojo. Para probar una etiqueta, la base es esa misma etiqueta (`ci-local.sh` en `v0.2.0`, L17 y L99; `SALIDA.md`, §11.1):
 
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
-cd UICascaron && git checkout v0.1.5 && cd Demo
-
-# 1. La compuerta en verde, desde la máquina: sin dotnet, cada paso va en el contenedor de compilación
-scripts/ci-local.sh --hasta 4
-
-# 2. Cambiar la forma de un método sin subir el puente: en src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs,
-#    en documents.get, C("id", "string") pasa a C("id", "int")
-scripts/ci-local.sh --hasta 4
+cd UICascaron && git checkout v0.2.0 && cd Demo
+FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4
+# en src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs, en documents.get, C("id", "string") pasa a C("id", "int")
+FC_BASE_REF=v0.2.0 scripts/ci-local.sh --hasta 4
 git checkout -- .
 ```
 
-La compuerta completa (el paso 6, con el APK) y los parches de [T-N13.7.2](#t-n13-7-2) no se corrieron con la 0.1.5. Las órdenes de la corrida del 2026-12-09, sobre la demo de `e63fe48` (`SALIDA.md`, §3, pasos 1, 2 y 6), quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5; con esa demo, desde el 2026-12-10 el paso 1 da el rojo de NU1903 (abajo):
+Con la 0.2.0 y la base fija, el verde da `Core.Tests` 267 de 267, `Update.Tests` 112 de 112 y `Gate.Tests` 100 de 100, y el paso 0 dice «base: v0.2.0:Demo»; el rojo corta en el paso 4 con «el contrato cambió y la versión del puente sigue en 2.0.0; corresponde subir el MAYOR (P3)», 99 de 100 (§11.2; la misma corrida sin `FC_BASE_REF`, cuando `origin/main` todavía era la 0.2.0, en §10.2). La corrida con la 0.1.5 está en §9.
+
+La compuerta completa (el paso 6, con el APK) y los parches de [T-N13.7.2](#t-n13-7-2) no se corrieron con la 0.1.5 ni con la 0.2.0. Las órdenes de la corrida del 2026-12-09, sobre la demo de `e63fe48` (`SALIDA.md`, §3, pasos 1, 2 y 6), quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.2.0; con esa demo, desde el 2026-12-10 el paso 1 da el rojo de NU1903 (abajo):
 
 ```bash
 # 1. La demo de e63fe48, fuera de git (así el paso 0 arma una base vacía, como en la guía del framework)
@@ -4953,6 +4992,8 @@ Para subir a la 0.1.5 una app hecha con una plantilla anterior, la lista de UICa
 - copiar `versionado/puente.json` de esa versión del framework: el guion lo usa para la carpeta del canal (`README.md` de la app de la plantilla, en `v0.1.5`);
 - si la app copió `app.css` o `index.html` de una plantilla anterior, sumar en `index.html` el enlace a `_content/UICascaron.Content.Kit/css/tokens.css` antes del de `css/app.css`, o tomar los dos archivos de la plantilla nueva;
 - en una app de la 0.1.4, para los guiones sin permiso de ejecución alcanza con `chmod +x scripts/*.sh`.
+
+Para la 0.2.0, quien usaba el ingreso de ensayo de la 0.1.5 encuentra dos cortes, `FC_OIDC_EMISOR` y `-p:FcModoDeIngreso`, que dicen qué usar (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §11.2, pasos 8 y 9); el resto de la subida de una app anterior a la 0.2.0 queda SIN VERIFICAR.
 
 La app de la plantilla 0.1.5 trae además `VersionAspNetCore` 10.0.16 en su `Directory.Build.props` (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`, §10.1), la versión que quita el `NU1903` de `Microsoft.Extensions.Validation`. Esa subida no se corrió sobre una app existente: queda SIN VERIFICAR como subida. Lo verificado es una app nueva de la 0.1.5 que compila con 0 advertencias (EJ-N13.1, §10) y la compuerta de la demo de `v0.1.5` en verde (§9).
 
@@ -5313,7 +5354,7 @@ Una falla útil se escribe con la misma disciplina que un rojo provocado: la ord
 <a id="t-n13-7-3"></a>
 ### T-N13.7.3 Contenido sin teléfono
 
-Marca PPS: opcional · Escenarios: E5, E4 · Ejemplos: EJ-N13.3 (ver [T-N13.3.4](#t-n13-3-4); E\*: 97 comprobaciones OK con `v0.1.3`; 3 fallas del recorrido con `e63fe48`, 2026-12-09)
+Marca PPS: opcional · Escenarios: E5, E4 · Ejemplos: EJ-N13.3 (ver [T-N13.3.4](#t-n13-3-4); E\*: 97 comprobaciones OK con `v0.1.3` y 108 con `v0.2.0`, 2026-12-18; 3 fallas del recorrido con `e63fe48`, 2026-12-09)
 
 #### 1. Resumen ejecutivo
 
@@ -5367,12 +5408,12 @@ El diagrama está basado en el de `T04` §2.4 (L90-L96), con tres cambios: la ca
 
 **EJ-N13.3 (ver [T-N13.3.4](#t-n13-3-4)).** Allí está entero: qué demuestra, sus órdenes, sus dos pasos y su resultado. Aquí se usa lo que importa para probar: qué casos arma el puente simulado, qué no prueba y por qué en `e63fe48` sale en rojo. Dónde: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/` (`README.md`, `SALIDA.md` y `capturas/`), corrido el 2026-12-09.
 
-**1. La orden** (`README.md`). EJ-N13.3 corrió con la 0.1.3 y queda como corrió: lo que muestra queda SIN VERIFICAR con la 0.1.5.
+**1. La orden** (`README.md`). Con la 0.2.0, el recorrido da 108 comprobaciones OK y 0 fallas (`SALIDA.md` de EJ-N13.3, §10); las salidas de la parte 2 son de la 0.1.3 y quedan como corrieron.
 
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
 cd UICascaron
-git checkout -q v0.1.3
+git checkout -q v0.2.0
 Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
 ```
 

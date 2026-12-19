@@ -8,6 +8,7 @@
 - `Demo/src/UICascaron.Content/Testing/recorrido.mjs`: las comprobaciones y las capturas.
 
 Revisiones corridas:
+- etiqueta `v0.2.0` (`252f9ca3261a46ad3fcbc454b73d428010c777c5`), la versión que instala el lector: **108 comprobaciones, 0 fallas** (`SALIDA.md` §10). El puente que activa el contenido es el 2.0.0 y el incompatible, el 3.0.0, y el guion publica una tercera variante, `sl` (1.2.0, que no avisa «Listo»). Sus capturas no reemplazaron las de `capturas/`, y cómo se ven las pantallas con la 0.2.0 queda SIN VERIFICAR;
 - etiqueta `v0.1.3` (`c7b7ff4414637c0647894aaa90eb65ac5c35d3d0`): **97 comprobaciones, 0 fallas**. Las capturas de `capturas/` son de esta corrida;
 - `e63fe48b4c1180ab682072d0063acd50c38a1a72`: 84 comprobaciones OK y 3 fallas (ver `SALIDA.md` §4). Su captura de Inicio está en `capturas/e63fe48/`.
 
@@ -18,7 +19,7 @@ Revisiones corridas:
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
 cd UICascaron
-git checkout -q v0.1.3
+git checkout -q v0.2.0
 Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
 ```
 

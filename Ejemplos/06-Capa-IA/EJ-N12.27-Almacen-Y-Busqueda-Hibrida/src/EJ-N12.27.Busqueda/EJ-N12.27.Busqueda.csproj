@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    La búsqueda sobre el manual de inspección, en dos carpetas:
+    - Application: el núcleo. El puerto (IBuscadorDeFragmentos), la lista por términos, la evidencia, la fusión por
+      puesto y la medición. No conoce ni Microsoft.Extensions.AI ni Microsoft.Extensions.VectorData (una prueba de
+      arquitectura lo fija).
+    - Infrastructure: el registro con sus atributos, los generadores de vectores, los buscadores y la raíz que los arma.
+    Las versiones salen del Directory.Packages.props de la raíz del repo.
+  -->
+  <ItemGroup>
+    <!-- IEmbeddingGenerator. -->
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <!-- El servidor Ollama local, para la corrida opcional con un modelo de embeddings. -->
+    <PackageReference Include="OllamaSharp" />
+    <!-- Los atributos del registro y las clases VectorStore y VectorStoreCollection. -->
+    <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" />
+    <!-- El conector de PostgreSQL con pgvector, para BuscadorEnAlmacen con IA__Busqueda__Almacen=pgvector. -->
+    <PackageReference Include="CommunityToolkit.VectorData.PgVector" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La configuración por variables de entorno (IA__Embeddings__*, IA__Busqueda__*). -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Inspeccion.Busqueda</RootNamespace>
+    <AssemblyName>Inspeccion.Busqueda</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

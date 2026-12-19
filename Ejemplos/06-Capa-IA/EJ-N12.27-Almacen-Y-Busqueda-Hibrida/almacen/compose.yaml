@@ -1,0 +1,32 @@
+# El almacén de EJ-N12.27: PostgreSQL 18 con la extensión pgvector, con etiqueta fija (nunca latest).
+# ILUSTRATIVO: es para ver el cambio de adaptador (IA__Busqueda__Almacen=pgvector); el caso va en memoria.
+#
+#   export ALMACEN_CLAVE=...            # la clave la elige quien lo levanta; nunca va en el repo
+#   docker compose -f almacen/compose.yaml up -d --wait
+#   docker compose -f almacen/compose.yaml port almacen 5432     # el puerto que tocó, si no se fijó ALMACEN_PUERTO
+#   export IA__Busqueda__Cadena="Host=localhost;Port=<puerto>;Username=inspeccion;Password=$ALMACEN_CLAVE;Database=inspeccion"
+#   docker compose -f almacen/compose.yaml down -v                # al terminar: borra también el volumen
+#
+# El puerto se publica sólo en 127.0.0.1. Sin ALMACEN_PUERTO, Docker elige uno libre: no choca con otro PostgreSQL.
+name: ej-n12-27-almacen
+
+services:
+  almacen:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm
+    environment:
+      POSTGRES_USER: inspeccion
+      POSTGRES_DB: inspeccion
+      POSTGRES_PASSWORD: ${ALMACEN_CLAVE:?Definí ALMACEN_CLAVE antes de levantar el almacén}
+    ports:
+      - "127.0.0.1:${ALMACEN_PUERTO:-}:5432"
+    volumes:
+      # Lo caro (los vectores) persiste entre corridas; en PostgreSQL 18 los datos van debajo de /var/lib/postgresql.
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inspeccion -d inspeccion"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  datos:

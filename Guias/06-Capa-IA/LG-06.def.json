@@ -1,7 +1,7 @@
 {
  "meta": {
   "id": "LG-06",
-  "version": "2.2",
+  "version": "2.3",
   "forma": "pizarra",
   "fecha": "2026-12-08"
  },
@@ -895,6 +895,31 @@
      "id": "T-N12.4.3",
      "titulo": "RAG con citas",
      "linea": "Embedding: el texto hecho vector para buscar por parecido. RAG: recuperar fragmentos y validar en el código cada cita · no es buscar cifras."
+    },
+    {
+     "tipo": "tema",
+     "id": "T-N12.4.4",
+     "titulo": "Dos modelos y un almacén",
+     "linea": [
+      [
+       "n",
+       "Un modelo por función: el de chat redacta y el de embeddings da los vectores, a veces de otro proveedor; los vectores viven en memoria, a mano, o en un almacén detrás de "
+      ],
+      [
+       "mono",
+       "Microsoft.Extensions.VectorData"
+      ],
+      [
+       "n",
+       " y su conector · no es pedirle los vectores al modelo de chat."
+      ]
+     ]
+    },
+    {
+     "tipo": "tema",
+     "id": "T-N12.4.5",
+     "titulo": "Búsqueda híbrida con RRF",
+     "linea": "Dos listas, una por términos y otra por coseno, fusionadas por puesto: cada fragmento suma 1/(60 + puesto) en cada lista, con el puesto contado desde 1; sin modelo de embeddings queda la de términos · no es promediar puntajes."
     }
    ],
    "centro": [
@@ -954,6 +979,65 @@
        ]
       ]
      ]
+    },
+    {
+     "tipo": "fila",
+     "id": "R-5-vectores",
+     "hijos": [
+      {
+       "tipo": "texto",
+       "id": "R-5-quien",
+       "caja": "rama",
+       "p": [
+        [
+         [
+          "b",
+          "¿quién da los vectores?"
+         ]
+        ],
+        "el modelo de embeddings, no el de chat"
+       ]
+      },
+      {
+       "tipo": "texto",
+       "id": "R-5-donde",
+       "caja": "rama",
+       "p": [
+        [
+         [
+          "b",
+          "¿dónde quedan?"
+         ]
+        ],
+        "memoria, a mano | almacén con conector"
+       ]
+      },
+      {
+       "tipo": "texto",
+       "id": "R-5-como",
+       "caja": "rama",
+       "p": [
+        [
+         [
+          "b",
+          "¿cómo se busca?"
+         ]
+        ],
+        "términos + coseno → fusión por puesto"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "artefacto",
+     "id": "A-5-recuperacion",
+     "titulo": "Ficha de la recuperación",
+     "lista": [
+      "- Modelo de embeddings: ¿cuál, y de qué proveedor? ¿adónde viajan fragmentos y preguntas?",
+      "- Almacén: ¿memoria a mano o almacén con conector? ¿por cuál de los cinco criterios?",
+      "- Consulta: ¿qué listas se fusionan, con qué constante y desde qué puesto? ¿qué cuenta como evidencia? ¿y sin modelo de embeddings?",
+      "- y sus otras ocho filas (T-N12.4.3)"
+     ]
     }
    ],
    "der": [
@@ -997,6 +1081,54 @@
      "tema": "T-N12.4.1",
      "malo": "buscar por parecido cuántos defectos hay.",
      "bueno": "la cifra sale de un caso de uso; el modelo sólo la redacta."
+    },
+    {
+     "tipo": "ejemplo",
+     "id": "E-5-hibrida",
+     "p": [
+      [
+       [
+        "ej",
+        "«¿Qué dice el manual sobre la fisura FL-3?» "
+       ],
+       [
+        "b",
+        "→ términos:"
+       ],
+       [
+        "ej",
+        " el código FL-3 coincide palabra por palabra."
+       ]
+      ],
+      [
+       [
+        "ej",
+        "«grietas a lo largo de la calzada» "
+       ],
+       [
+        "b",
+        "→ coseno:"
+       ],
+       [
+        "ej",
+        " llega a la fisura longitudinal con otras palabras."
+       ]
+      ],
+      [
+       [
+        "ej",
+        "La fusión por puesto trae las dos."
+       ]
+      ]
+     ],
+     "marca": "ILUSTRATIVO · el manual de inspección hipotético de T-N12.4.5"
+    },
+    {
+     "tipo": "malobueno",
+     "id": "MB-5-fusion",
+     "tema": "T-N12.4.5",
+     "malo": "normalizar el coseno y la cuenta de términos y promediar los puntajes: mezcla escalas distintas.",
+     "bueno": "fusionar por puesto: cada fragmento suma 1/(60 + puesto) en cada lista, con el puesto desde 1."
     },
     {
      "tipo": "etiquetas",
@@ -1579,9 +1711,9 @@
    {
     "tipo": "nota",
     "id": "N-rotulo-lamina",
-    "titulo": "LG-06 2.2 · pizarra · 2026-12-10",
+    "titulo": "LG-06 2.3 · pizarra · 2026-12-15",
     "p": [
-     "9 capítulos · 33 temas · 27 ejemplos. Contenido: los capítulos y temas de la guía 6, el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3). Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
+     "9 capítulos · 35 temas · 28 ejemplos. Contenido: los capítulos y temas de la guía 6 y el temario 2.2 (§5.6.1); para T-N12.3.5, T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3), y para T-N12.4.4 y T-N12.4.5, el capítulo U-N12.4. Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
     ]
    }
   ]

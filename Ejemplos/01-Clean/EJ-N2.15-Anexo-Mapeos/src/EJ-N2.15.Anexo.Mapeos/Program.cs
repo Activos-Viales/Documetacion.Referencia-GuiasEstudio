@@ -80,6 +80,8 @@ FilaContext[] filas =
     new Anexo.Mapeos.Fila11.Fila11Context(),
     new Anexo.Mapeos.Fila12.Fila12Context(),
     new Anexo.Mapeos.Fila13.Fila13Context(),
+    new Anexo.Mapeos.Fila14.Fila14Context(),
+    new Anexo.Mapeos.Fila15.Fila15Context(),
 ];
 var elegidas = args.Skip(1).Select(int.Parse).ToHashSet();
 

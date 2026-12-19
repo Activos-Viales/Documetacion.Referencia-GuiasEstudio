@@ -1,0 +1,40 @@
+{
+  "rotulo": "ILUSTRATIVO: escrito para el ejemplo, sobre el manual inventado de corpus/manual-de-inspeccion.md",
+  "version": "v1",
+  "corpus": "corpus/manual-de-inspeccion.md",
+  "nota": "Fijado antes de correr la búsqueda y no se cambia después: una pregunta que sale mal se queda. Estímulo del mismo autor que el corpus: toda cifra que salga de este conjunto se declara así. «termino»: la pregunta trae el código o la palabra exacta del manual. «significado»: la dice con otras palabras. «no-respondible»: el manual no la contesta para el nivel de quien pregunta; lo correcto es una búsqueda vacía. «nivel» es el de quien pregunta (1, inspector; 2, supervisor).",
+  "preguntas": [
+    { "id": "t01", "tipo": "termino", "nivel": 1, "texto": "¿Qué dice el manual sobre la fisura FL-3?", "relevantes": ["FL-3"] },
+    { "id": "t02", "tipo": "termino", "nivel": 1, "texto": "¿Cómo se registra una falla FL-1?", "relevantes": ["FL-1"] },
+    { "id": "t03", "tipo": "termino", "nivel": 1, "texto": "¿Qué es la falla DF-1?", "relevantes": ["DF-1"] },
+    { "id": "t04", "tipo": "termino", "nivel": 1, "texto": "¿Desde qué abertura se anota una FL-5?", "relevantes": ["FL-5"] },
+    { "id": "t05", "tipo": "termino", "nivel": 1, "texto": "¿Qué se mide en un DS-1?", "relevantes": ["DS-1"] },
+    { "id": "t06", "tipo": "termino", "nivel": 1, "texto": "¿Qué indica el código EX-1?", "relevantes": ["EX-1"] },
+    { "id": "t07", "tipo": "termino", "nivel": 1, "texto": "¿Cuándo se anota DR-1?", "relevantes": ["DR-1"] },
+    { "id": "t08", "tipo": "termino", "nivel": 1, "texto": "¿Qué desnivel corresponde a BQ-1?", "relevantes": ["BQ-1"] },
+    { "id": "t09", "tipo": "termino", "nivel": 1, "texto": "¿Qué largo tiene la unidad de muestreo de PR-1?", "relevantes": ["PR-1"] },
+    { "id": "t10", "tipo": "termino", "nivel": 1, "texto": "¿Qué fotos pide PR-3?", "relevantes": ["PR-3"] },
+    { "id": "t11", "tipo": "termino", "nivel": 1, "texto": "¿Qué diferencia hay entre FL-2 y FL-4?", "relevantes": ["FL-2", "FL-4"] },
+    { "id": "t12", "tipo": "termino", "nivel": 2, "texto": "¿Qué orden de criterios fija SV-1?", "relevantes": ["SV-1"] },
+
+    { "id": "s01", "tipo": "significado", "nivel": 1, "texto": "Grietas a lo largo de la calzada", "relevantes": ["FL-3"] },
+    { "id": "s02", "tipo": "significado", "nivel": 1, "texto": "Rajaduras que atraviesan el carril de lado a lado", "relevantes": ["FL-1"] },
+    { "id": "s03", "tipo": "significado", "nivel": 1, "texto": "Surcos que dejan las ruedas de los camiones", "relevantes": ["DF-1"] },
+    { "id": "s04", "tipo": "significado", "nivel": 1, "texto": "Un pozo en el pavimento con el fondo de piedra a la vista", "relevantes": ["DS-1"] },
+    { "id": "s05", "tipo": "significado", "nivel": 1, "texto": "En verano el camino queda lustroso y se engancha en las gomas", "relevantes": ["EX-1"] },
+    { "id": "s06", "tipo": "significado", "nivel": 1, "texto": "El agua no corre por la zanja al costado del camino", "relevantes": ["DR-1"] },
+    { "id": "s07", "tipo": "significado", "nivel": 1, "texto": "Grietas cruzadas en pedacitos, como el cuero de un reptil", "relevantes": ["FL-4"] },
+    { "id": "s08", "tipo": "significado", "nivel": 1, "texto": "El pavimento sube y baja seguido, como un serrucho", "relevantes": ["DF-3"] },
+    { "id": "s09", "tipo": "significado", "nivel": 1, "texto": "¿Qué hay que ponerse y qué hay que colocar antes de pararse sobre el asfalto?", "relevantes": ["PR-4"] },
+    { "id": "s10", "tipo": "significado", "nivel": 1, "texto": "¿Cómo se decide si un daño es leve, moderado o grave?", "relevantes": ["PR-2"] },
+    { "id": "s11", "tipo": "significado", "nivel": 1, "texto": "Las piedritas se desprenden y quedan rodando sobre la ruta", "relevantes": ["DS-3"] },
+    { "id": "s12", "tipo": "significado", "nivel": 2, "texto": "¿Quién controla lo que anotó el inspector antes de dar por terminado un tramo?", "relevantes": ["SV-3"] },
+
+    { "id": "n01", "tipo": "no-respondible", "nivel": 1, "texto": "¿Cuántos bacheos tiene el tramo RN99990020?", "relevantes": [] },
+    { "id": "n02", "tipo": "no-respondible", "nivel": 1, "texto": "¿Cuánto cuesta un metro cúbico de mezcla asfáltica?", "relevantes": [] },
+    { "id": "n03", "tipo": "no-respondible", "nivel": 1, "texto": "¿Qué velocidad máxima rige en una ruta nacional?", "relevantes": [] },
+    { "id": "n04", "tipo": "no-respondible", "nivel": 1, "texto": "¿Qué daño obliga a pedir una intervención urgente?", "relevantes": [] },
+    { "id": "n05", "tipo": "no-respondible", "nivel": 2, "texto": "¿Cada cuántos años se repavimenta una autopista?", "relevantes": [] },
+    { "id": "n06", "tipo": "no-respondible", "nivel": 1, "texto": "¿Qué marca de cámara usa el equipo de inspección?", "relevantes": [] }
+  ]
+}

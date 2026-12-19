@@ -601,3 +601,33 @@ Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration:
 [rc 0]
 FIN 2026-12-11T02:09:57Z
 ```
+
+## Cuarta corrida: contra UICascaron 0.2.0
+
+- **Qué se comparó.** Las versiones que este ejemplo toma de UICascaron no cambian de la 0.1.5 a la 0.2.0: `git diff --stat v0.1.5 v0.2.0 -- Demo/Directory.Build.props Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj Demo/global.json` no lista ningún archivo. `Microsoft.AspNetCore.Components.WebAssembly` 10.0.16, Sqlite 10.0.11 y `Microsoft.Bcl.Cryptography` 10.0.16 siguen siendo las de la versión que instala el lector. Lo único que queda viejo en `Ejemplos/07-Movil/Directory.Packages.props` (L5, L17, L24 y L26) y en `src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj` (L20) es el texto «UICascaron v0.1.5» de los comentarios y las etiquetas: esta corrida no los cambió.
+- **El contrato.** `POST /respuestas` no cambia de forma en la 0.2.0. El ingreso `Api` de la 0.2.0 emite tokens opacos con dueño `api:{id}`; este ejemplo valida un JWT con `sub`, que corresponde al ingreso `Oidc`. Que un receptor propio acepte los tokens del ingreso `Api` queda SIN VERIFICAR.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, id `212fe4cb7462`, la de las corridas anteriores. Recursos: 2 CPU y 4 GB. Caché NuGet vacía.
+- **Dónde:** una copia del repositorio con su misma estructura (`global.json`, los dos `Directory.Packages.props` y esta carpeta, sin `bin/` ni `obj/`), montada en `/repo`, con `--user` y `HOME=/tmp`, sin `-it`.
+- **Fecha:** 2026-12-18, de 16:06:43 a 16:07:02 UTC.
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| Restaurar | `dotnet restore EJ-N13.14-Envio-A-La-API.slnx` | Los dos proyectos, sin `NU1605` ni `NU1903` | 0 |
+| Probar | `dotnet test EJ-N13.14-Envio-A-La-API.slnx --no-restore` | 10 de 10; ninguna línea con `warn` ni `error` | 0 |
+
+Las órdenes del lector son las de la tercera corrida, sin cambios. **Diferencias:** las órdenes corrieron con un guion que filtra la salida de `dotnet test` con `grep -E 'Advertencia|Errores|Correctas|Con error|Total|warn|error'`. «An issue was encountered verifying workloads» es un aviso de la imagen del SDK, como en EJ-N13.1, §5.
+
+```text
+##### 2026-12-18T16:06:43Z dotnet --version
+10.0.403
+##### dotnet restore
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 6.93 sec).
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 6.93 sec).
+rc=0
+##### dotnet test
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - Hallazgos.Receptor.Tests.dll (net10.0)
+rc=0
+##### fin 2026-12-18T16:07:02Z
+```

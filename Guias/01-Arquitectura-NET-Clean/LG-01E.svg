@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="7016" height="4961" viewBox="0 0 7016 4961">
+<title>LG-01E · Guía 1 · Mapeos de EF Core · versión 1.3</title>
+<defs>
+<pattern id="rayado" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="36" height="36" fill="#FFFFFF"/><rect width="14" height="36" fill="#5A6170"/></pattern>
+<pattern id="obra" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="60" height="60" fill="#FFFFFF"/><rect width="30" height="60" fill="#E3A33B"/></pattern>
+</defs>
+<rect id="fondo" x="0" y="0" width="7016" height="4961" rx="0" fill="#FBFAF6"/>
+<rect id="celda01" x="2624" y="130" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda01-esc" d="M2636 148 L2706 148 L2706 199.7 Q2706 230.7 2671 242 Q2636 230.7 2636 199.7 Z" fill="#1F2328"/>
+<rect id="celda01-l" x="3166.3" y="198.8" width="302.7" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda02" x="3491" y="130" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda02-esc" d="M3503 148 L3573 148 L3573 199.7 Q3573 230.7 3538 242 Q3503 230.7 3503 199.7 Z" fill="#1F2328"/>
+<rect id="celda02-l" x="4282" y="198.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda03" x="4358" y="130" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda03-esc" d="M4370 148 L4440 148 L4440 199.7 Q4440 230.7 4405 242 Q4370 230.7 4370 199.7 Z" fill="#1F2328"/>
+<rect id="celda03-l" x="4900.3" y="198.8" width="302.7" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda04" x="5225" y="130" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda04-esc" d="M5237 148 L5307 148 L5307 199.7 Q5307 230.7 5272 242 Q5237 230.7 5237 199.7 Z" fill="#1F2328"/>
+<rect id="celda04-l" x="6016" y="198.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda05" x="6092" y="130" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda05-esc" d="M6104 148 L6174 148 L6174 199.7 Q6174 230.7 6139 242 Q6104 230.7 6104 199.7 Z" fill="#1F2328"/>
+<rect id="celda05-l" x="6883" y="198.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda06" x="2624" y="266" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda06-esc" d="M2636 284 L2706 284 L2706 335.7 Q2706 366.7 2671 378 Q2636 366.7 2636 335.7 Z" fill="#1F2328"/>
+<rect id="celda06-l" x="3415" y="334.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda07" x="3491" y="266" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda07-esc" d="M3503 284 L3573 284 L3573 335.7 Q3573 366.7 3538 378 Q3503 366.7 3503 335.7 Z" fill="#1F2328"/>
+<rect id="celda07-l" x="4282" y="334.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda08" x="4358" y="266" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda08-esc" d="M4370 284 L4440 284 L4440 335.7 Q4440 366.7 4405 378 Q4370 366.7 4370 335.7 Z" fill="#1F2328"/>
+<rect id="celda08-l" x="5149" y="334.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda09" x="5225" y="266" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda09-esc" d="M5237 284 L5307 284 L5307 335.7 Q5307 366.7 5272 378 Q5237 366.7 5237 335.7 Z" fill="#1F2328"/>
+<rect id="celda09-l" x="6016" y="334.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda10" x="6092" y="266" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda10-esc" d="M6104 284 L6174 284 L6174 335.7 Q6174 366.7 6139 378 Q6104 366.7 6104 335.7 Z" fill="#1F2328"/>
+<rect id="celda10-l" x="6883" y="334.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda11" x="2624" y="402" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda11-esc" d="M2636 420 L2706 420 L2706 471.7 Q2706 502.7 2671 514 Q2636 502.7 2636 471.7 Z" fill="#1F2328"/>
+<rect id="celda11-l" x="3415" y="470.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda12" x="3491" y="402" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda12-esc" d="M3503 420 L3573 420 L3573 471.7 Q3573 502.7 3538 514 Q3503 502.7 3503 471.7 Z" fill="#1F2328"/>
+<rect id="celda12-l" x="4282" y="470.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda13" x="4358" y="402" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda13-esc" d="M4370 420 L4440 420 L4440 471.7 Q4440 502.7 4405 514 Q4370 502.7 4370 471.7 Z" fill="#1F2328"/>
+<rect id="celda13-l" x="5093" y="470.8" width="110" height="54" rx="0" fill="url(#rayado)"/>
+<rect id="celda14" x="5225" y="402" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda14-esc" d="M5237 420 L5307 420 L5307 471.7 Q5307 502.7 5272 514 Q5237 502.7 5237 471.7 Z" fill="#1F2328"/>
+<rect id="celda14-l" x="6016" y="470.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="celda15" x="6092" y="402" width="859" height="130" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="celda15-esc" d="M6104 420 L6174 420 L6174 471.7 Q6174 502.7 6139 514 Q6104 502.7 6104 471.7 Z" fill="#1F2328"/>
+<rect id="celda15-l" x="6883" y="470.8" width="54" height="54" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="viga" x="60" y="575" width="6896" height="60" rx="0" fill="#5A6170"/>
+<rect id="panelA" x="60" y="635" width="1852" height="276.4" rx="0" fill="#00704A"/>
+<rect id="panelA-l" x="84" y="659" width="110" height="110" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelA-v" d="M941 911.4 L1031 911.4 L986 941.4 Z" fill="#00704A"/>
+<rect id="panelB" x="1952" y="635" width="1656" height="276.4" rx="0" fill="#00704A"/>
+<rect id="panelB-l" x="1976" y="659" width="110" height="110" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelB-v" d="M2735 911.4 L2825 911.4 L2780 941.4 Z" fill="#00704A"/>
+<rect id="panelC" x="3648" y="635" width="1812" height="276.4" rx="0" fill="#00704A"/>
+<rect id="panelC-l" x="3672" y="659" width="110" height="110" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelC-v" d="M4509 911.4 L4599 911.4 L4554 941.4 Z" fill="#00704A"/>
+<rect id="panelD" x="5500" y="635" width="1456" height="276.4" rx="0" fill="#00704A"/>
+<rect id="panelD-l" x="5524" y="659" width="110" height="110" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelD-v" d="M6183 911.4 L6273 911.4 L6228 941.4 Z" fill="#00704A"/>
+<rect id="carrilA-941" x="60" y="941.4" width="1852" height="2142" rx="0" fill="#E3E1DC"/>
+<rect id="p02" x="76" y="957.4" width="1820" height="876.8" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p02-placa" x="94" y="1106.8" width="1784" height="269.8" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p02-esc" d="M96 970.4 L226 970.4 L226 1036.4 Q226 1076 161 1090.4 Q96 1076 96 1036.4 Z" fill="#1F2328"/>
+<rect id="p02-due" x="1580.9" y="975.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p02-calz" x="79" y="1390.6" width="1814" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p02-corte" x="79" y="1426.6" width="1814" height="238" rx="0" fill="#E6DFCF"/>
+<circle id="p02-sello" cx="1773" cy="1545.6" r="94" fill="#FFFFFF" stroke="#C8102E" stroke-width="22"/>
+<rect id="p02-nota0" x="94" y="1678.6" width="1784" height="139.6" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p02-nota0-b" x="94" y="1678.6" width="18" height="139.6" rx="0" fill="#5A6170"/>
+<rect id="p08" x="76" y="1874.2" width="1820" height="568.6" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p08-placa" x="94" y="2023.6" width="1784" height="111.2" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p08-esc" d="M96 1887.2 L226 1887.2 L226 1953.2 Q226 1992.8 161 2007.2 Q96 1992.8 96 1953.2 Z" fill="#1F2328"/>
+<rect id="p08-due" x="1580.9" y="1892.2" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p08-calz" x="79" y="2148.8" width="1814" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p08-corte" x="79" y="2184.8" width="1814" height="238" rx="0" fill="#E6DFCF"/>
+<circle id="p08-sello" cx="1773" cy="2303.8" r="94" fill="#FFFFFF" stroke="#C8102E" stroke-width="22"/>
+<rect id="p09" x="76" y="2482.8" width="1820" height="568.6" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p09-placa" x="94" y="2632.2" width="1784" height="111.2" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p09-esc" d="M96 2495.8 L226 2495.8 L226 2561.8 Q226 2601.4 161 2615.8 Q96 2601.4 96 2561.8 Z" fill="#1F2328"/>
+<rect id="p09-due" x="1580.9" y="2500.8" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p09-calz" x="79" y="2757.4" width="1814" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p09-corte" x="79" y="2793.4" width="1814" height="238" rx="0" fill="#E6DFCF"/>
+<circle id="p09-sello" cx="1773" cy="2912.4" r="94" fill="#FFFFFF" stroke="#C8102E" stroke-width="22"/>
+<rect id="bordeA-941-i" x="60" y="941.4" width="8" height="2126" rx="0" fill="#4A4A4A"/>
+<rect id="bordeA-941-d" x="1904" y="941.4" width="8" height="2126" rx="0" fill="#4A4A4A"/>
+<rect id="finA-941" x="60" y="3067.4" width="1852" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="carrilB-941" x="1952" y="941.4" width="1656" height="2930.2" rx="0" fill="#E3E1DC"/>
+<rect id="p05" x="1968" y="957.4" width="1624" height="751.4" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p05-placa" x="1986" y="1106.8" width="1588" height="246.4" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p05-esc" d="M1988 970.4 L2118 970.4 L2118 1036.4 Q2118 1076 2053 1090.4 Q1988 1076 1988 1036.4 Z" fill="#1F2328"/>
+<rect id="p05-due" x="3276.9" y="975.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p05-calz" x="1971" y="1367.2" width="1618" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p05-corte" x="1971" y="1403.2" width="1618" height="285.6" rx="0" fill="#E6DFCF"/>
+<circle id="p05-sello" cx="3469" cy="1546" r="94" fill="#FFFFFF" stroke="#C8102E" stroke-width="22"/>
+<rect id="p06" x="1968" y="1748.8" width="1624" height="973" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p06-placa" x="1986" y="1898.2" width="1588" height="246.4" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p06-esc" d="M1988 1761.8 L2118 1761.8 L2118 1827.8 Q2118 1867.4 2053 1881.8 Q1988 1867.4 1988 1827.8 Z" fill="#1F2328"/>
+<rect id="p06-due" x="3276.9" y="1766.8" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p06-calz" x="1971" y="2158.6" width="1618" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p06-corte" x="1971" y="2194.6" width="1618" height="238" rx="0" fill="#E6DFCF"/>
+<circle id="p06-sello" cx="3469" cy="2313.6" r="94" fill="#FFFFFF" stroke="#C8102E" stroke-width="22"/>
+<rect id="p06-nota0" x="1986" y="2446.6" width="1588" height="259.2" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p06-nota0-b" x="1986" y="2446.6" width="18" height="259.2" rx="0" fill="#5A6170"/>
+<rect id="p07" x="1968" y="2761.8" width="1624" height="1077.8" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p07-placa" x="1986" y="2911.2" width="1588" height="178.8" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p07-esc" d="M1988 2774.8 L2118 2774.8 L2118 2840.8 Q2118 2880.4 2053 2894.8 Q1988 2880.4 1988 2840.8 Z" fill="#1F2328"/>
+<rect id="p07-due" x="3276.9" y="2779.8" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p07-calz" x="1971" y="3104" width="1618" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p07-corte" x="1971" y="3140" width="1618" height="410.4" rx="0" fill="#E6DFCF"/>
+<path id="p07-sello" d="M3409 3180.2 L3574 3345.2 L3409 3510.2 L3244 3345.2 Z" fill="#F2C200" stroke="#1F2328" stroke-width="8"/>
+<rect id="p07-nota0" x="1986" y="3564.4" width="1588" height="259.2" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p07-nota0-b" x="1986" y="3564.4" width="18" height="259.2" rx="0" fill="#5A6170"/>
+<rect id="bordeB-941-i" x="1952" y="941.4" width="8" height="2914.2" rx="0" fill="#4A4A4A"/>
+<rect id="bordeB-941-d" x="3600" y="941.4" width="8" height="2914.2" rx="0" fill="#4A4A4A"/>
+<rect id="finB-941" x="1952" y="3855.6" width="1656" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="carrilC-941" x="3648" y="941.4" width="1812" height="2893.2" rx="0" fill="#E3E1DC"/>
+<rect id="p04" x="3664" y="957.4" width="1780" height="715.2" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p04-placa" x="3682" y="1121.2" width="1744" height="111.2" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p04-esc" d="M3684 970.4 L3814 970.4 L3814 1036.4 Q3814 1076 3749 1090.4 Q3684 1076 3684 1036.4 Z" fill="#1F2328"/>
+<rect id="p04-due" x="5128.9" y="975.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p04-calz" x="3667" y="1246.4" width="1774" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p04-corte" x="3667" y="1282.4" width="1774" height="160.8" rx="0" fill="#E6DFCF"/>
+<rect id="p04-nota0" x="3682" y="1457.2" width="1744" height="199.4" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p04-nota0-b" x="3682" y="1457.2" width="18" height="199.4" rx="0" fill="#5A6170"/>
+<rect id="p10" x="3664" y="1712.6" width="1780" height="751.6" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p10-placa" x="3682" y="1862" width="1744" height="277.6" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p10-esc" d="M3684 1725.6 L3814 1725.6 L3814 1791.6 Q3814 1831.2 3749 1845.6 Q3684 1831.2 3684 1791.6 Z" fill="#1F2328"/>
+<rect id="p10-due" x="5128.9" y="1730.6" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p10-calz" x="3667" y="2153.6" width="1774" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p10-corte" x="3667" y="2189.6" width="1774" height="160.8" rx="0" fill="#E6DFCF"/>
+<rect id="p10-altp" x="3682" y="2364.4" width="1744" height="79.8" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p10-altp-b" x="3682" y="2364.4" width="18" height="79.8" rx="0" fill="#5A6170"/>
+<rect id="p11" x="3664" y="2504.2" width="1780" height="1298.4" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p11-placa" x="3682" y="2653.6" width="1744" height="451.8" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p11-esc" d="M3684 2517.2 L3814 2517.2 L3814 2583.2 Q3814 2622.8 3749 2637.2 Q3684 2622.8 3684 2583.2 Z" fill="#1F2328"/>
+<rect id="p11-due" x="5128.9" y="2522.2" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p11-calz" x="3667" y="3119.4" width="1774" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p11-corte" x="3667" y="3155.4" width="1774" height="358" rx="0" fill="#E6DFCF"/>
+<path id="p11-sello" d="M5261 3169.4 L5426 3334.4 L5261 3499.4 L5096 3334.4 Z" fill="#F2C200" stroke="#1F2328" stroke-width="8"/>
+<rect id="p11-nota0" x="3682" y="3527.4" width="1744" height="259.2" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p11-nota0-b" x="3682" y="3527.4" width="18" height="259.2" rx="0" fill="#5A6170"/>
+<rect id="bordeC-941-i" x="3648" y="941.4" width="8" height="2877.2" rx="0" fill="#4A4A4A"/>
+<rect id="bordeC-941-d" x="5452" y="941.4" width="8" height="2877.2" rx="0" fill="#4A4A4A"/>
+<rect id="finC-941" x="3648" y="3818.6" width="1812" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="carrilD-941" x="5500" y="941.4" width="1456" height="883.6" rx="0" fill="#E3E1DC"/>
+<rect id="p12" x="5516" y="957.4" width="1424" height="835.6" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p12-placa" x="5534" y="1106.8" width="1388" height="108.6" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p12-esc" d="M5536 970.4 L5666 970.4 L5666 1036.4 Q5666 1076 5601 1090.4 Q5536 1076 5536 1036.4 Z" fill="#1F2328"/>
+<rect id="p12-due" x="6624.9" y="975.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p12-calz" x="5519" y="1229.4" width="1418" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p12-corte" x="5519" y="1265.4" width="1418" height="358" rx="0" fill="#E6DFCF"/>
+<path id="p12-sello" d="M6757 1279.4 L6922 1444.4 L6757 1609.4 L6592 1444.4 Z" fill="#F2C200" stroke="#1F2328" stroke-width="8"/>
+<rect id="p12-nota0" x="5534" y="1637.4" width="1388" height="139.6" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p12-nota0-b" x="5534" y="1637.4" width="18" height="139.6" rx="0" fill="url(#rayado)"/>
+<rect id="bordeD-941-i" x="5500" y="941.4" width="8" height="867.6" rx="0" fill="#4A4A4A"/>
+<rect id="bordeD-941-d" x="6948" y="941.4" width="8" height="867.6" rx="0" fill="#4A4A4A"/>
+<rect id="finD-941" x="5500" y="1809" width="1456" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="panelD2" x="5500" y="1865" width="1456" height="174.8" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="5"/>
+<rect id="panelD2-m" x="5516" y="1873" width="434.3" height="87.2" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelD2-v" d="M6183 2039.8 L6273 2039.8 L6228 2069.8 Z" fill="#1F2328"/>
+<rect id="carrilD-2069" x="5500" y="2069.8" width="1456" height="1741.8" rx="0" fill="#E3E1DC"/>
+<rect id="p01" x="5516" y="2085.8" width="1424" height="1016.8" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p01-placa" x="5534" y="2235.2" width="1388" height="277.6" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p01-esc" d="M5536 2098.8 L5666 2098.8 L5666 2164.8 Q5666 2204.4 5601 2218.8 Q5536 2204.4 5536 2164.8 Z" fill="#1F2328"/>
+<rect id="p01-due" x="6624.9" y="2103.8" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p01-calz" x="5519" y="2526.8" width="1418" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p01-corte" x="5519" y="2562.8" width="1418" height="220.6" rx="0" fill="#E6DFCF"/>
+<rect id="p01-nota0" x="5534" y="2797.4" width="1388" height="139.6" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p01-nota0-b" x="5534" y="2797.4" width="18" height="139.6" rx="0" fill="#5A6170"/>
+<rect id="p01-nota1" x="5534" y="2947" width="1388" height="139.6" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p01-nota1-b" x="5534" y="2947" width="18" height="139.6" rx="0" fill="#5A6170"/>
+<rect id="p03" x="5516" y="3142.6" width="1424" height="637" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p03-placa" x="5534" y="3292" width="1388" height="194.4" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p03-esc" d="M5536 3155.6 L5666 3155.6 L5666 3221.6 Q5666 3261.2 5601 3275.6 Q5536 3261.2 5536 3221.6 Z" fill="#1F2328"/>
+<rect id="p03-due" x="6624.9" y="3160.6" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p03-calz" x="5519" y="3500.4" width="1418" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p03-corte" x="5519" y="3536.4" width="1418" height="223.2" rx="0" fill="#E6DFCF"/>
+<rect id="bordeD-2069-i" x="5500" y="2069.8" width="8" height="1725.8" rx="0" fill="#4A4A4A"/>
+<rect id="bordeD-2069-d" x="6948" y="2069.8" width="8" height="1725.8" rx="0" fill="#4A4A4A"/>
+<rect id="finD-2069" x="5500" y="3795.6" width="1456" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="banquina" x="60" y="3163.4" width="1852" height="910.4" rx="0" fill="url(#rayado)"/>
+<rect id="banquina-in" x="94" y="3197.4" width="1784" height="842.4" rx="0" fill="#FBFAF6"/>
+<rect id="banquina-rot" x="120" y="3143.4" width="823.9" height="58" rx="4" fill="#FBFAF6" stroke="#5A6170" stroke-width="3"/>
+<rect id="p13" x="100" y="3203.4" width="1772" height="830.4" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p13-placa" x="118" y="3367.2" width="1736" height="111.2" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p13-esc" d="M120 3216.4 L250 3216.4 L250 3282.4 Q250 3322 185 3336.4 Q120 3322 120 3282.4 Z" fill="#1F2328"/>
+<rect id="p13-due" x="1556.9" y="3221.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p13-nota0" x="118" y="3818.4" width="1736" height="199.4" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p13-nota0-b" x="118" y="3818.4" width="18" height="199.4" rx="0" fill="url(#rayado)"/>
+<rect id="R1" x="60" y="4113.8" width="1852" height="657.2" rx="0" fill="none" stroke="#E3A33B" stroke-width="6" stroke-dasharray="30 20"/>
+<rect id="R1-franja" x="63" y="4116.8" width="1846" height="40" rx="0" fill="url(#obra)"/>
+<rect id="panelE" x="72" y="4164.8" width="1828" height="111.2" rx="0" fill="#00704A"/>
+<rect id="panelE-l" x="92" y="4178.8" width="83.2" height="83.2" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelE-v" d="M941 4276 L1031 4276 L986 4306 Z" fill="#00704A"/>
+<rect id="carrilE-4305" x="72" y="4306" width="1828" height="422.6" rx="0" fill="#E3E1DC"/>
+<rect id="p14" x="88" y="4322" width="1796" height="209.2" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<path id="p14-esc" d="M108 4335 L238 4335 L238 4401 Q238 4440.6 173 4455 Q108 4440.6 108 4401 Z" fill="#1F2328"/>
+<rect id="p14-due" x="1568.9" y="4340" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p15" x="88" y="4547.2" width="1796" height="149.4" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<path id="p15-esc" d="M108 4560.2 L238 4560.2 L238 4626.2 Q238 4665.8 173 4680.2 Q108 4665.8 108 4626.2 Z" fill="#1F2328"/>
+<rect id="p15-due" x="1568.9" y="4565.2" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="bordeE-4305-i" x="72" y="4306" width="8" height="406.6" rx="0" fill="#4A4A4A"/>
+<rect id="bordeE-4305-d" x="1892" y="4306" width="8" height="406.6" rx="0" fill="#4A4A4A"/>
+<rect id="finE-4305" x="72" y="4712.6" width="1828" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="ficha-m2" x="1952" y="3939" width="1656" height="271.2" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="ficha-m7" x="1952" y="4234.2" width="1656" height="151.6" rx="8" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<path id="mojon" d="M2052 4739.2 L2052 4519.8 C2052 4419.8 2343.2 4409.8 2780 4409.8 C3216.8 4409.8 3508 4419.8 3508 4519.8 L3508 4739.2 Z" fill="#FFFFFF" stroke="#1F2328" stroke-width="5"/>
+<rect id="mojon-banda" x="2054.5" y="4449.8" width="1451" height="44" rx="0" fill="#C8102E"/>
+<rect id="m-panel-3952" x="3648" y="3952.2" width="110" height="56" rx="0" fill="#00704A"/>
+<rect id="m-panel_blanco-4077" x="3648" y="4077.8" width="110" height="40" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="5"/>
+<path id="m-panel_blanco-4077v" d="M3681 4117.8 L3725 4117.8 L3703 4133.8 Z" fill="#1F2328"/>
+<path id="m-escudo-4143" d="M3678 4143.6 L3728 4143.6 L3728 4174.4 Q3728 4192.9 3703 4199.6 Q3678 4192.9 3678 4174.4 Z" fill="#1F2328"/>
+<rect id="m-placa-4209" x="3648" y="4209.4" width="110" height="56" rx="6" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="m-corte-4454" x="3648" y="4454.6" width="110" height="14" rx="0" fill="#4A4A4A"/>
+<rect id="m-corte-4454b" x="3648" y="4468.6" width="110" height="42" rx="0" fill="#E6DFCF"/>
+<rect id="m-duenio-3952" x="4767.3" y="3956.2" width="110" height="48" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="m-duenio-3952f" d="M4785.3 3976.2 L4841.3 3976.2 L4841.3 3968.2 L4859.3 3980.2 L4841.3 3992.2 L4841.3 3984.2 L4785.3 3984.2 Z" fill="#1F2328"/>
+<circle id="m-disco-4018" cx="4822.3" cy="4046" r="23" fill="#FFFFFF" stroke="#C8102E" stroke-width="10"/>
+<path id="m-rombo-4382" d="M4822.3 4382.8 L4850.3 4410.8 L4822.3 4438.8 L4794.3 4410.8 Z" fill="#F2C200" stroke="#1F2328" stroke-width="4"/>
+<rect id="m-nota-4448" x="4767.3" y="4448.6" width="110" height="56" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="m-nota-4448b" x="4767.3" y="4448.6" width="14" height="56" rx="0" fill="#5A6170"/>
+<rect id="m-rayado-4514" x="4767.3" y="4514.4" width="110" height="56" rx="0" fill="url(#rayado)"/>
+<path id="m-mojon-4580" d="M4792.3 4636.2 L4792.3 4596.2 C4792.3 4580.2 4812.3 4580.2 4822.3 4580.2 C4832.3 4580.2 4852.3 4580.2 4852.3 4596.2 L4852.3 4636.2 Z" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect id="m-mojon-4580r" x="4794.3" y="4592.2" width="56" height="12" rx="0" fill="#C8102E"/>
+<rect id="m-obra-3952" x="5886.7" y="3952.2" width="110" height="56" rx="0" fill="url(#obra)" stroke="#E3A33B" stroke-width="4" stroke-dasharray="14 8"/>
+<rect id="pie-l" x="60" y="4801" width="6896" height="3" rx="0" fill="#6B6B6B"/>
+<text id="supra-0" x="60" y="106" fill="#5A6170" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Guías de estudio · Activos viales</tspan></text>
+<text id="titulo-0" x="60" y="251.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="140" font-weight="bold">Guía 1 · Mapeos de EF Core</tspan></text>
+<text id="m1-0" x="60" y="327.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Una tabla para buscar, cuando ya se aprendió, cómo se escribe en EF Core un caso de mapeo y qué</tspan></text>
+<text id="m1-1" x="60" y="395.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">deja en PostgreSQL. No enseña: cada fila enlaza el tema que la explica, su dueño […]</tspan></text>
+<text id="m3-0" x="60" y="459" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Qué hay que saber antes.</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> Los temas dueños de la parte 2: U-N2.1, U-N2.7, U-N2.2, U-N2.4 y U-N2.5. La fila 13</tspan></text>
+<text id="m3-1" x="60" y="518.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">remite a T-N3.1.5, de la parte 3; se consulta cuando se llega ahí.</tspan></text>
+<text id="tab-tit-0" x="2620" y="116" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Se busca la fila por el caso, o por el ejemplo del caso vial que se parece al propio.</tspan></text>
+<text id="celda01-esc-n-0" x="2656.2" y="205" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">1</tspan></text>
+<text id="celda01-v-0" x="2716" y="182" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Tramo y sus bacheos</tspan></text>
+<text id="celda01-c-0" x="2716" y="241.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Uno a muchos</tspan></text>
+<text id="celda01-lt-0" x="3186.3" y="238.7" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">por el caso</tspan></text>
+<text id="celda02-esc-n-0" x="3523.2" y="205" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">2</tspan></text>
+<text id="celda02-v-0" x="3583" y="182" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Tramo y su ficha de superficie</tspan></text>
+<text id="celda02-c-0" x="3583" y="241.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Uno a uno</tspan></text>
+<text id="celda02-l-t-0" x="4292.5" y="241.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">A</tspan></text>
+<text id="celda03-esc-n-0" x="4390.2" y="205" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">3</tspan></text>
+<text id="celda03-v-0" x="4450" y="182" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Tramos y campañas</tspan></text>
+<text id="celda03-c-0" x="4450" y="241.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Muchos a muchos</tspan></text>
+<text id="celda03-lt-0" x="4920.3" y="238.7" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">por el caso</tspan></text>
+<text id="celda04-esc-n-0" x="5257.2" y="205" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">4</tspan></text>
+<text id="celda04-v-0" x="5317" y="182" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Progresiva de inicio y fin</tspan></text>
+<text id="celda04-c-0" x="5317" y="241.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Objeto de valor</tspan></text>
+<text id="celda04-l-t-0" x="6027.4" y="241.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">C</tspan></text>
+<text id="celda05-esc-n-0" x="6124.2" y="205" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">5</tspan></text>
+<text id="celda05-v-0" x="6184" y="182" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Elementos en una tabla</tspan></text>
+<text id="celda05-c-0" x="6184" y="241.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Herencia TPH</tspan></text>
+<text id="celda05-l-t-0" x="6893.8" y="241.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">B</tspan></text>
+<text id="celda06-esc-n-0" x="2656.2" y="341" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">6</tspan></text>
+<text id="celda06-v-0" x="2716" y="318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Una tabla por tipo</tspan></text>
+<text id="celda06-c-0" x="2716" y="377.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Herencia TPT</tspan></text>
+<text id="celda06-l-t-0" x="3425.8" y="377.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">B</tspan></text>
+<text id="celda07-esc-n-0" x="3523.2" y="341" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">7</tspan></text>
+<text id="celda07-v-0" x="3583" y="318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Una tabla por tipo concreto</tspan></text>
+<text id="celda07-c-0" x="3583" y="377.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Herencia TPC</tspan></text>
+<text id="celda07-l-t-0" x="4292.8" y="377.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">B</tspan></text>
+<text id="celda08-esc-n-0" x="4390.2" y="341" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">8</tspan></text>
+<text id="celda08-v-0" x="4450" y="318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Valor de catálogo por catálogo</tspan></text>
+<text id="celda08-c-0" x="4450" y="377.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">y código</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · Clave compuesta</tspan></text>
+<text id="celda08-l-t-0" x="5159.5" y="377.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">A</tspan></text>
+<text id="celda09-esc-n-0" x="5257.2" y="341" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">9</tspan></text>
+<text id="celda09-v-0" x="5317" y="318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Código del tramo</tspan></text>
+<text id="celda09-c-0" x="5317" y="377.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Índice único</tspan></text>
+<text id="celda09-l-t-0" x="6026.5" y="377.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">A</tspan></text>
+<text id="celda10-esc-n-0" x="6109.3" y="341" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">10</tspan></text>
+<text id="celda10-v-0" x="6184" y="318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Estado del bacheo como texto</tspan></text>
+<text id="celda10-c-0" x="6184" y="377.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Conversión</tspan></text>
+<text id="celda10-l-t-0" x="6894.4" y="377.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">C</tspan></text>
+<text id="celda11-esc-n-0" x="2641.3" y="477" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">11</tspan></text>
+<text id="celda11-v-0" x="2716" y="454" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Línea del tramo</tspan></text>
+<text id="celda11-c-0" x="2716" y="513.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Geometría</tspan></text>
+<text id="celda11-l-t-0" x="3426.4" y="513.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">C</tspan></text>
+<text id="celda12-esc-n-0" x="3508.3" y="477" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">12</tspan></text>
+<text id="celda12-v-0" x="3583" y="454" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Baja lógica</tspan></text>
+<text id="celda12-c-0" x="3583" y="513.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Filtro global</tspan></text>
+<text id="celda12-l-t-0" x="4291.3" y="513.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">D</tspan></text>
+<text id="celda13-esc-n-0" x="4375.3" y="477" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">13</tspan></text>
+<text id="celda13-v-0" x="4450" y="454" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Tramo que devuelve la API</tspan></text>
+<text id="celda13-c-0" x="4450" y="513.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Proyección a DTO</tspan></text>
+<text id="celda14-esc-n-0" x="5242.3" y="477" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">14</tspan></text>
+<text id="celda14-v-0" x="5317" y="454" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Bacheos de un tramo que […]</tspan></text>
+<text id="celda14-c-0" x="5317" y="513.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Entidad sin clave</tspan></text>
+<text id="celda14-l-t-0" x="6028.4" y="513.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">E</tspan></text>
+<text id="celda15-esc-n-0" x="6109.3" y="477" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">15</tspan></text>
+<text id="celda15-v-0" x="6184" y="454" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Área bacheada de un […]</tspan></text>
+<text id="celda15-c-0" x="6184" y="513.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Función mapeada</tspan></text>
+<text id="celda15-l-t-0" x="6895.4" y="513.9" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">E</tspan></text>
+<text id="viga-t-0" x="90" y="619.6" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Si se busca por lo que se necesita:</tspan></text>
+<text id="panelA-l-t-0" x="111.7" y="740.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">A</tspan></text>
+<text id="panelA-n-0" x="220" y="727" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">que la base rechace un repetido</tspan></text>
+<text id="panelA-f-0" x="220" y="794.4" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">filas 2, 8 y 9</tspan></text>
+<text id="panelB-l-t-0" x="2004.2" y="740.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">B</tspan></text>
+<text id="panelB-n-0" x="2112" y="727" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">que rechace una referencia a algo</tspan></text>
+<text id="panelB-n-1" x="2112" y="814.4" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">que no existe</tspan></text>
+<text id="panelB-f-0" x="2112" y="881.8" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">filas 5 y 6 (y la 7, donde no puede)</tspan></text>
+<text id="panelC-l-t-0" x="3701.2" y="740.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">C</tspan></text>
+<text id="panelC-n-0" x="3808" y="727" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">guardar un tipo de C# con otra forma en</tspan></text>
+<text id="panelC-n-1" x="3808" y="814.4" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">la base</tspan></text>
+<text id="panelC-f-0" x="3808" y="881.8" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">filas 4, 10 y 11</tspan></text>
+<text id="panelD-l-t-0" x="5549.8" y="740.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">D</tspan></text>
+<text id="panelD-n-0" x="5660" y="727" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">ocultar filas sin borrarlas</tspan></text>
+<text id="panelD-f-0" x="5660" y="794.4" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">fila 12</tspan></text>
+<text id="p02-esc-n-0" x="136.5" y="1049.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">2</tspan></text>
+<text id="p02-caso-0" x="252" y="1031.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Uno a uno</tspan></text>
+<text id="p02-vial-0" x="252" y="1093" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Tramo y su ficha de superficie</tspan></text>
+<text id="p02-due-t-0" x="1598.9" y="1031.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.3</tspan></text>
+<text id="p02-cfg0-0" x="114" y="1182.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">HasOne(t =&gt; t.Ficha)</tspan></text>
+<text id="p02-cfg1-0" x="114" y="1263.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">.WithOne(f =&gt; f.Tramo)</tspan></text>
+<text id="p02-cfg2-0" x="114" y="1344" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">.HasForeignKey&lt;FichaDeTramo&gt;(f =&gt; f.TramoId)</tspan></text>
+<text id="p02-base-0" x="94" y="1492.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Clave foránea en </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Fichas</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48" font-weight="bold"> índice único </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">IX_Fichas_TramoId</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">: una</tspan></text>
+<text id="p02-base-1" x="94" y="1555" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">segunda ficha para el mismo tramo la rechaza la base, 23505</tspan></text>
+<text id="p02-base-2" x="94" y="1617.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L297-L320)</tspan></text>
+<text id="p02-sello-t-0" x="1698.9" y="1562.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23505</tspan></text>
+<text id="p02-nota0-t-0" x="134" y="1734.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 1</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «Con esta configuración, EF crea el índice único </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">IX_Fichas_TramoId</tspan></text>
+<text id="p02-nota0-t-1" x="134" y="1794.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">y la base rechaza la segunda ficha (fila 2).»</tspan></text>
+<text id="p08-esc-n-0" x="136.5" y="1966.5" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">8</tspan></text>
+<text id="p08-caso-0" x="252" y="1948.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Clave compuesta</tspan></text>
+<text id="p08-vial-0" x="252" y="2009.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Valor de catálogo por catálogo y código</tspan></text>
+<text id="p08-due-t-0" x="1598.9" y="1948.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.1.4</tspan></text>
+<text id="p08-cfg0-0" x="114" y="2101.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasKey(v =&gt; new { v.Catalogo, v.Codigo })</tspan></text>
+<text id="p08-base-0" x="94" y="2250.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Clave primaria </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">PK_Valores</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> de dos columnas (L780): el mismo</tspan></text>
+<text id="p08-base-1" x="94" y="2313.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">código en dos catálogos se guarda; repetido en el mismo, 23505</tspan></text>
+<text id="p08-base-2" x="94" y="2375.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L783-L785)</tspan></text>
+<text id="p08-sello-t-0" x="1698.9" y="2320.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23505</tspan></text>
+<text id="p09-esc-n-0" x="136.5" y="2575.1" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">9</tspan></text>
+<text id="p09-caso-0" x="252" y="2556.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Índice único</tspan></text>
+<text id="p09-vial-0" x="252" y="2618.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Código del tramo</tspan></text>
+<text id="p09-due-t-0" x="1598.9" y="2557" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.1.4</tspan></text>
+<text id="p09-cfg0-0" x="114" y="2710.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasIndex(t =&gt; t.Codigo).IsUnique()</tspan></text>
+<text id="p09-base-0" x="94" y="2859.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Índice único </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">IX_Tramos_Codigo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L818): el código repetido, 23505</tspan></text>
+<text id="p09-base-1" x="94" y="2921.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L822)</tspan></text>
+<text id="p09-sello-t-0" x="1698.9" y="2929" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23505</tspan></text>
+<text id="p05-esc-n-0" x="2028.5" y="1049.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">5</tspan></text>
+<text id="p05-caso-0" x="2144" y="1031.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Herencia TPH</tspan></text>
+<text id="p05-vial-0" x="2144" y="1093" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Elementos en una tabla</tspan></text>
+<text id="p05-due-t-0" x="3294.9" y="1031.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.4</tspan></text>
+<text id="p05-cfg0-0" x="2006" y="1172.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Por omisión;</tspan></text>
+<text id="p05-cfg1-0" x="2006" y="1252.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasDiscriminator&lt;string&gt;("Tipo")</tspan></text>
+<text id="p05-cfg2-0" x="2006" y="1323.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">con un valor por tipo</tspan></text>
+<text id="p05-base-0" x="1986" y="1469.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Una sola tabla, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Elementos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, con el discriminador </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Tipo</tspan></text>
+<text id="p05-base-1" x="1986" y="1531.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L471). La progresiva puede ir como objeto de valor (L473).</tspan></text>
+<text id="p05-base-2" x="1986" y="1594" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">La inspección de un elemento que no existe la rechaza la</tspan></text>
+<text id="p05-base-3" x="1986" y="1656.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">base: 23503 (L505)</tspan></text>
+<text id="p05-sello-t-0" x="3394.9" y="1562.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23503</tspan></text>
+<text id="p06-esc-n-0" x="2028.5" y="1841.1" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">6</tspan></text>
+<text id="p06-caso-0" x="2144" y="1822.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Herencia TPT</tspan></text>
+<text id="p06-vial-0" x="2144" y="1884.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Una tabla por tipo</tspan></text>
+<text id="p06-due-t-0" x="3294.9" y="1823" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.4</tspan></text>
+<text id="p06-cfg0-0" x="2006" y="1976.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">UseTptMappingStrategy()</tspan></text>
+<text id="p06-cfg1-0" x="2006" y="2047.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Con EF Core 10, la progresiva va en columnas propias, no con</tspan></text>
+<text id="p06-cfg1-1" x="2006" y="2115" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="52">ComplexProperty</tspan><tspan font-family="DejaVu Sans Condensed" font-size="52"> (nota 2)</tspan></text>
+<text id="p06-base-0" x="1986" y="2260.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">Elementos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y una tabla por tipo; cada una con clave</tspan></text>
+<text id="p06-base-1" x="1986" y="2323" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">foránea de su </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Id</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> a </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Elementos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L566, L574). La inspección</tspan></text>
+<text id="p06-base-2" x="1986" y="2385.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">de un elemento que no existe: 23503 (L629)</tspan></text>
+<text id="p06-sello-t-0" x="3394.9" y="2330.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23503</tspan></text>
+<text id="p06-nota0-t-0" x="2026" y="2502.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 2 · con </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">ComplexProperty</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> (ad.)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">TPT:</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> las columnas de la</tspan></text>
+<text id="p06-nota0-t-1" x="2026" y="2562.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">progresiva quedan en </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Elementos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> y el alta guarda las 6 filas (L1099),</tspan></text>
+<text id="p06-nota0-t-2" x="2026" y="2622.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">pero la consulta no se traduce: </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">InvalidOperationException:</tspan></text>
+<text id="p06-nota0-t-3" x="2026" y="2682" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">Sequence contains more than one element</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> (L1102).»</tspan></text>
+<text id="p07-esc-n-0" x="2028.5" y="2854.1" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">7</tspan></text>
+<text id="p07-caso-0" x="2144" y="2835.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Herencia TPC</tspan></text>
+<text id="p07-vial-0" x="2144" y="2897.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Una tabla por tipo concreto</tspan></text>
+<text id="p07-due-t-0" x="3294.9" y="2836" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.4</tspan></text>
+<text id="p07-cfg0-0" x="2006" y="2989.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">UseTpcMappingStrategy()</tspan></text>
+<text id="p07-cfg1-0" x="2006" y="3060.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Con EF Core 10, ídem fila 6 (nota 2)</tspan></text>
+<text id="p07-base-0" x="1986" y="3206" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48" font-weight="bold">No hay tabla </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Elementos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">: cada tipo tiene todas sus</tspan></text>
+<text id="p07-base-1" x="1986" y="3268.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">columnas, y leer la jerarquía es un </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">UNION ALL</tspan></text>
+<text id="p07-base-2" x="1986" y="3330.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L734-L742). No hay clave foránea posible hacia la</tspan></text>
+<text id="p07-base-3" x="1986" y="3393.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">jerarquía: la inspección de un elemento que no existe,</tspan></text>
+<text id="p07-base-4" x="1986" y="3455.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">que en las filas 5 y 6 la base rechaza, en cambio</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48" font-weight="bold"> se</tspan></text>
+<text id="p07-base-5" x="1986" y="3518" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48" font-weight="bold">guarda</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L747-L748)</tspan></text>
+<text id="p07-sello-t-0" x="3302.6" y="3361.3" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">se guarda</tspan></text>
+<text id="p07-nota0-t-0" x="2026" y="3620.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 2 · con </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">ComplexProperty</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> (ad.)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">TPC:</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> ninguna tabla tiene</tspan></text>
+<text id="p07-nota0-t-1" x="2026" y="3680.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">las columnas de la progresiva. El alta guarda 3 filas y</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> pierde la</tspan></text>
+<text id="p07-nota0-t-2" x="2026" y="3740" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">progresiva sin avisar</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> (L1180); la consulta falla con</tspan></text>
+<text id="p07-nota0-t-3" x="2026" y="3799.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">NullReferenceException</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> (L1183).»</tspan></text>
+<text id="p04-esc-n-0" x="3724.5" y="1049.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">4</tspan></text>
+<text id="p04-caso-0" x="3840" y="1031.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Objeto de valor</tspan></text>
+<text id="p04-vial-0" x="3840" y="1093" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Progresiva de inicio y fin</tspan></text>
+<text id="p04-due-t-0" x="5146.9" y="1031.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.1.1</tspan></text>
+<text id="p04-ver-0" x="4856.2" y="1103.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">ver también T-N2.7.4 (ad.)</tspan></text>
+<text id="p04-cfg0-0" x="3702" y="1199.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">ComplexProperty(t =&gt; t.Progresiva)</tspan></text>
+<text id="p04-base-0" x="3682" y="1348.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Columnas </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Progresiva_InicioKm</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Progresiva_FinKm</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">numeric(9,3)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, en</tspan></text>
+<text id="p04-base-1" x="3682" y="1410.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">la tabla del dueño, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Tramos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L415-L416)</tspan></text>
+<text id="p04-nota0-t-0" x="3722" y="1513.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 1</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «Las columnas de la progresiva se llamaron</tspan></text>
+<text id="p04-nota0-t-1" x="3722" y="1573" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">Progresiva_InicioKm</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> y </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Progresiva_FinKm</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> (fila 4). Es lo que salió en</tspan></text>
+<text id="p04-nota0-t-2" x="3722" y="1632.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">esta fila, no una regla general de nombres.»</tspan></text>
+<text id="p10-esc-n-0" x="3700" y="1804.9" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">10</tspan></text>
+<text id="p10-caso-0" x="3840" y="1786.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Conversión</tspan></text>
+<text id="p10-vial-0" x="3840" y="1848.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Estado del bacheo como texto</tspan></text>
+<text id="p10-due-t-0" x="5146.9" y="1786.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.4.2</tspan></text>
+<text id="p10-cfg0-0" x="3702" y="1940" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">Property(b =&gt; b.Estado)</tspan></text>
+<text id="p10-cfg1-0" x="3702" y="2023.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.HasConversion&lt;string&gt;()</tspan></text>
+<text id="p10-cfg2-0" x="3702" y="2106.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.HasMaxLength(20)</tspan></text>
+<text id="p10-base-0" x="3682" y="2255.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Columna </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Estado</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> de texto, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">character varying(20)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L851); la base guarda</tspan></text>
+<text id="p10-base-1" x="3682" y="2318" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">Reparado</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, y la consulta filtra por ese texto (L858-L862).</tspan></text>
+<text id="p10-alt-0" x="3722" y="2420.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Alternativa:</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> el caso guarda el código del catálogo, no el texto (ver el dueño)</tspan></text>
+<text id="p11-esc-n-0" x="3700" y="2596.5" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">11</tspan></text>
+<text id="p11-caso-0" x="3840" y="2578.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Geometría</tspan></text>
+<text id="p11-vial-0" x="3840" y="2639.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Línea del tramo</tspan></text>
+<text id="p11-due-t-0" x="5146.9" y="2578.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.2.3</tspan></text>
+<text id="p11-cfg0-0" x="3702" y="2729.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">UseNpgsql(…, o =&gt; o.UseNetTopologySuite())</tspan></text>
+<text id="p11-cfg1-0" x="3702" y="2800.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">al configurar el proveedor (pide el paquete</tspan></text>
+<text id="p11-cfg1-1" x="3702" y="2861.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite</tspan></text>
+<text id="p11-cfg1-2" x="3702" y="2927.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">10.0.3, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Directory.Packages.props:L22</tspan><tspan font-family="DejaVu Sans Condensed" font-size="52">), y</tspan></text>
+<text id="p11-cfg2-0" x="3702" y="3005.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">HasColumnType("geometry(LineString, 4326)")</tspan></text>
+<text id="p11-cfg3-0" x="3702" y="3075.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">SRID ILUSTRATIVO (nota 4)</tspan></text>
+<text id="p11-base-0" x="3682" y="3221.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">La migración crea la extensión </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">postgis</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L890). </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Linea</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> es</tspan></text>
+<text id="p11-base-1" x="3682" y="3283.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">geometry(LineString,4326)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">; una propiedad sin tipo</tspan></text>
+<text id="p11-base-2" x="3682" y="3346.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">declarado queda </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">geometry</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y acepta otro tipo, un polígono</tspan></text>
+<text id="p11-base-3" x="3682" y="3408.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L894-L906)</tspan></text>
+<text id="p11-sello-t-0" x="5188.2" y="3320.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">acepta</tspan></text>
+<text id="p11-sello-t-1" x="5170.2" y="3380.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">otro tipo</tspan></text>
+<text id="p11-nota0-t-0" x="3722" y="3583.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 4</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «La fila 11 guarda una línea sin SRID (0) en la columna declarada con</tspan></text>
+<text id="p11-nota0-t-1" x="3722" y="3643.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">4326 (L903-L904), y en la base queda con 4326 […]. Así, quien se olvida del</tspan></text>
+<text id="p11-nota0-t-2" x="3722" y="3703" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">SRID no ve ningún error. La fila no prueba otro tipo de geometría en la</tspan></text>
+<text id="p11-nota0-t-3" x="3722" y="3762.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">columna tipada.»</tspan></text>
+<text id="p12-esc-n-0" x="5552" y="1049.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">12</tspan></text>
+<text id="p12-caso-0" x="5692" y="1031.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Filtro global</tspan></text>
+<text id="p12-vial-0" x="5692" y="1093" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Baja lógica</tspan></text>
+<text id="p12-due-t-0" x="6642.9" y="1031.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.5.2</tspan></text>
+<text id="p12-cfg0-0" x="5554" y="1182.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="62">HasQueryFilter(b =&gt; !b.DadoDeBaja)</tspan></text>
+<text id="p12-base-0" x="5534" y="1331.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Sólo la columna </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">DadoDeBaja</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">: el filtro no está</tspan></text>
+<text id="p12-base-1" x="5534" y="1393.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">en la base, sino en el SQL de cada consulta</tspan></text>
+<text id="p12-base-2" x="5534" y="1456.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">de EF (L944). Con el filtro, 1 bacheo; sin él, 2;</tspan></text>
+<text id="p12-base-3" x="5534" y="1518.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">quien lee la tabla directo, como QGIS, ve 2</tspan></text>
+<text id="p12-base-4" x="5534" y="1581" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L948-L949)</tspan></text>
+<text id="p12-sello-t-0" x="6644.3" y="1460.5" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">QGIS, ve 2</tspan></text>
+<text id="p12-nota0-t-0" x="5574" y="1693.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 5</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «[…] no dejan nada propio en la base: cambian el</tspan></text>
+<text id="p12-nota0-t-1" x="5574" y="1753.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">SQL que EF arma.»</tspan></text>
+<text id="panelD2-1-0" x="5530" y="1939" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64">por el caso</tspan></text>
+<text id="panelD2-2-0" x="5530" y="2010.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">filas 1 y 3 (ad.)</tspan></text>
+<text id="p01-esc-n-0" x="5576.5" y="2178.1" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">1</tspan></text>
+<text id="p01-caso-0" x="5692" y="2159.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Uno a muchos</tspan></text>
+<text id="p01-vial-0" x="5692" y="2221.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Tramo y sus bacheos</tspan></text>
+<text id="p01-due-t-0" x="6642.9" y="2160" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.3</tspan></text>
+<text id="p01-cfg0-0" x="5554" y="2313.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasMany(t =&gt; t.Bacheos)</tspan></text>
+<text id="p01-cfg1-0" x="5554" y="2396.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.WithOne(b =&gt; b.Tramo)</tspan></text>
+<text id="p01-cfg2-0" x="5554" y="2479.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.HasForeignKey(b =&gt; b.TramoId)</tspan></text>
+<text id="p01-base-0" x="5534" y="2628.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Columna </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">TramoId</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> en </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Bacheos</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, con la clave foránea</tspan></text>
+<text id="p01-base-1" x="5534" y="2689.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">FK_Bacheos_Tramos_TramoId … ON DELETE CASCADE</tspan></text>
+<text id="p01-base-2" x="5534" y="2751" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">(L242) y el índice </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">IX_Bacheos_TramoId</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L247)</tspan></text>
+<text id="p01-nota0-t-0" x="5574" y="2853.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 4</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «La fila 1 muestra que la clave foránea declara el</tspan></text>
+<text id="p01-nota0-t-1" x="5574" y="2913.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">borrado en cascada, pero no borra un tramo para verlo.»</tspan></text>
+<text id="p01-nota1-t-0" x="5574" y="3003" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">ON DELETE CASCADE</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> quedó por convención: no es la regla</tspan></text>
+<text id="p01-nota1-t-1" x="5574" y="3062.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">del caso (→ T-N2.7.3) (ad.)</tspan></text>
+<text id="p03-esc-n-0" x="5576.5" y="3234.9" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">3</tspan></text>
+<text id="p03-caso-0" x="5692" y="3216.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Muchos a muchos</tspan></text>
+<text id="p03-vial-0" x="5692" y="3278.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Tramos y campañas</tspan></text>
+<text id="p03-due-t-0" x="6642.9" y="3216.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.3</tspan></text>
+<text id="p03-cfg0-0" x="5554" y="3370" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasMany(t =&gt; t.Campanias)</tspan></text>
+<text id="p03-cfg1-0" x="5554" y="3453.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.WithMany(c =&gt; c.Tramos)</tspan></text>
+<text id="p03-base-0" x="5534" y="3602.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Tabla de unión </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">CampaniaTramo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, con </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">CampaniasId</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y</tspan></text>
+<text id="p03-base-1" x="5534" y="3664.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">TramosId</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y la clave primaria de las dos (L360-L367). En el</tspan></text>
+<text id="p03-base-2" x="5534" y="3727.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">código no hay clase para ella: EF la arma sola (L385)</tspan></text>
+<text id="banquina-rot-t-0" x="140" y="3185.3" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Filas que no son un mapeo (L55)</tspan></text>
+<text id="p13-esc-n-0" x="136" y="3295.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">13</tspan></text>
+<text id="p13-caso-0" x="276" y="3277.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Proyección a DTO</tspan></text>
+<text id="p13-vial-0" x="276" y="3339" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Tramo que devuelve la API</tspan></text>
+<text id="p13-due-t-0" x="1574.9" y="3277.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N3.1.5</tspan></text>
+<text id="p13-ver-0" x="1284.2" y="3349.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">ver también T-N2.7.5 (ad.)</tspan></text>
+<text id="p13-cfg0-0" x="138" y="3445.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">Select(t =&gt; new TramoResponse(…))</tspan></text>
+<text id="p13-base-0" x="118" y="3540.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Nada: no es un mapeo de EF. Leer la entidad entera trae también</tspan></text>
+<text id="p13-base-1" x="118" y="3602.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">CostoInternoPorKm</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L991); la proyección pide sólo </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Codigo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> y calcula la</tspan></text>
+<text id="p13-base-2" x="118" y="3665.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">longitud en la base, como resta de las dos progresivas (L994), y no queda</tspan></text>
+<text id="p13-base-3" x="118" y="3727.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">ninguna entidad seguida (L997). Lo que el DTO evita publicar es ese costo</tspan></text>
+<text id="p13-base-4" x="118" y="3790" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">interno</tspan></text>
+<text id="p13-nota0-t-0" x="158" y="3874.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">nota 5</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> · «El filtro global (fila 12) y la proyección (fila 13) no dejan nada propio</tspan></text>
+<text id="p13-nota0-t-1" x="158" y="3934.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">en la base: cambian el SQL que EF arma. Están aquí porque se escriben junto</tspan></text>
+<text id="p13-nota0-t-2" x="158" y="3994" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">al mapeo y se confunden con él.»</tspan></text>
+<text id="panelE-l-t-0" x="115.9" y="4240" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="56" font-weight="bold">E</tspan></text>
+<text id="panelE-n-0" x="199.2" y="4242.8" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64">leer lo que calcula la base, con una función</tspan></text>
+<text id="p14-esc-n-0" x="124" y="4414.3" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">14</tspan></text>
+<text id="p14-caso-0" x="264" y="4396" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Entidad sin clave</tspan></text>
+<text id="p14-vial-0" x="264" y="4457.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Bacheos de un tramo que devuelve una función de</tspan></text>
+<text id="p14-vial-1" x="264" y="4517.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">la base</tspan></text>
+<text id="p14-due-t-0" x="1586.9" y="4396.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.6</tspan></text>
+<text id="p15-esc-n-0" x="124" y="4639.5" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">15</tspan></text>
+<text id="p15-caso-0" x="264" y="4621.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Función mapeada</tspan></text>
+<text id="p15-vial-0" x="264" y="4682.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Área bacheada de un tramo, calculada en la base</tspan></text>
+<text id="p15-due-t-0" x="1586.9" y="4621.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.6</tspan></text>
+<text id="ficha-m2-t-0" x="1980" y="4001" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Para quién.</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> Para quien ya leyó los temas de la parte 2 y, al configurar</tspan></text>
+<text id="ficha-m2-t-1" x="1980" y="4060.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">una entidad del caso (un tramo, un bacheo, un valor de catálogo), quiere</tspan></text>
+<text id="ficha-m2-t-2" x="1980" y="4120.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">la forma corta sin volver a leer el tema. También para quien revisa la</tspan></text>
+<text id="ficha-m2-t-3" x="1980" y="4180.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">configuración de otro y quiere saber qué tiene que aparecer en la base.</tspan></text>
+<text id="ficha-m7-t-0" x="1980" y="4296.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Las palabras técnicas (clave foránea, índice único, discriminador,</tspan></text>
+<text id="ficha-m7-t-1" x="1980" y="4356" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">migración, SRID) las define el tema dueño, y aquí no se repiten.</tspan></text>
+<text id="mojon-0-0" x="2179.8" y="4565.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">EJ-N2.15 (AC: construido y corrido el 2026-12-09).</tspan></text>
+<text id="mojon-1-0" x="2269.8" y="4625.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Demuestra que cada fila compila, migra y corre</tspan></text>
+<text id="mojon-2-0" x="2246.1" y="4685.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">17 pruebas en verde, las 15 filas y 2 de la función</tspan></text>
+<text id="ley-tit-0" x="3648" y="3926.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52" font-weight="bold">Cómo leer este póster</tspan></text>
+<text id="ley-panel-0-0" x="3778" y="3996.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Lo que se necesita (L10); el carril lleva a</tspan></text>
+<text id="ley-panel-0-1" x="3778" y="4056" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">sus filas (ad.)</tspan></text>
+<text id="ley-panel_blanco-1-0" x="3778" y="4121.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Filas que se buscan por el caso (ad.)</tspan></text>
+<text id="ley-escudo-2-0" x="3778" y="4187.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Número de fila del anexo (ad.)</tspan></text>
+<text id="ley-placa-3-0" x="3778" y="4253.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">«Configuración» muestra la configuración</tspan></text>
+<text id="ley-placa-3-1" x="3778" y="4313.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">esencial de cada fila […] El código</tspan></text>
+<text id="ley-placa-3-2" x="3778" y="4373" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">completo, que compila y migra, está en</tspan></text>
+<text id="ley-placa-3-3" x="3778" y="4432.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">EJ-N2.15.</tspan></text>
+<text id="ley-corte-4-0" x="3778" y="4498.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">«Qué queda en la base» es lo que se leyó</tspan></text>
+<text id="ley-corte-4-1" x="3778" y="4558.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">en el catálogo de PostgreSQL después de</tspan></text>
+<text id="ley-corte-4-2" x="3778" y="4618.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">aplicar la migración de esa fila. Entre</tspan></text>
+<text id="ley-corte-4-3" x="3778" y="4678" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">paréntesis va la línea de </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> de</tspan></text>
+<text id="ley-corte-4-4" x="3778" y="4737.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">EJ-N2.15 que lo muestra.</tspan></text>
+<text id="ley-duenio-5-0" x="4897.3" y="3996.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">El tema que la explica, su dueño (L6)</tspan></text>
+<text id="ley-disco-6-0" x="4897.3" y="4062" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">23505</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">, un valor repetido donde una</tspan></text>
+<text id="ley-disco-6-1" x="4897.3" y="4121.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">restricción pide uno solo (la base lo dice</tspan></text>
+<text id="ley-disco-6-2" x="4897.3" y="4181.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">así: «duplicate key value violates unique</tspan></text>
+<text id="ley-disco-6-3" x="4897.3" y="4241.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">constraint», </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md:L320</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">); y</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> 23503</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">,</tspan></text>
+<text id="ley-disco-6-4" x="4897.3" y="4301.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">una fila que apunta, por su clave foránea, a</tspan></text>
+<text id="ley-disco-6-5" x="4897.3" y="4361" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">otra que no existe (</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md:L505</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">)</tspan></text>
+<text id="ley-rombo-7-0" x="4897.3" y="4426.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Lo que la base no impide (ad.)</tspan></text>
+<text id="ley-nota-8-0" x="4897.3" y="4492.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Nota del anexo que cambia esa fila (ad.)</tspan></text>
+<text id="ley-rayado-9-0" x="4897.3" y="4558.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Filas que no son un mapeo (L55)</tspan></text>
+<text id="ley-mojon-10-0" x="4897.3" y="4624.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">El ejemplo que la respalda (L57)</tspan></text>
+<text id="ley-obra-11-0" x="6016.7" y="3996.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Para sumar una fila. Una fila sin compilar</tspan></text>
+<text id="ley-obra-11-1" x="6016.7" y="4056" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">no se publica. (L88)</tspan></text>
+<text id="ley-texto-12-0" x="5886.7" y="4121.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">ad. = adaptado; lo demás es literal del anexo</tspan></text>
+<text id="ley-texto-13-0" x="5886.7" y="4187.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Los carriles agrupan por necesidad; no son un</tspan></text>
+<text id="ley-texto-13-1" x="5886.7" y="4247.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">orden. (ad.)</tspan></text>
+<text id="m5-0" x="5886.7" y="4313.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Algunas filas se apartan del caso de estudio a</tspan></text>
+<text id="m5-1" x="5886.7" y="4373" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">propósito, para mostrar el mapeo: la fila 4 llama</tspan></text>
+<text id="m5-2" x="5886.7" y="4432.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">«inicio» y «fin» a las progresivas que el</tspan></text>
+<text id="m5-3" x="5886.7" y="4492.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">diccionario llama de origen y de destino, y la fila</tspan></text>
+<text id="m5-4" x="5886.7" y="4552.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">10 guarda el estado como texto, mientras que el</tspan></text>
+<text id="m5-5" x="5886.7" y="4612.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">caso guarda su código. Lo que vale para el caso</tspan></text>
+<text id="m5-6" x="5886.7" y="4672" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">es lo del caso.</tspan></text>
+<text id="rotulo-0" x="60" y="4867" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">LG-01E · Guía 1 · Mapeos de EF Core · versión 1.3 · 2026-12-18 · La guía fija EF Core 10.0.12 con Npgsql 10.0.3 · Los nombres de clases, tablas y datos son ILUSTRATIVOS: cada fila es un modelo mínimo que muestra un solo mapeo.</tspan></text>
+</svg>
