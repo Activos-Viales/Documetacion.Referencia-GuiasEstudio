@@ -1615,7 +1615,8 @@ Se compararon por hash, píxel a píxel y a la vista con las de `capturas/`. Tod
   - `41-menu-abierto` muestra ahora el menú abierto, con «Diagnóstico» y «Versiones» debajo de la cabecera.
   - En `42-estado-rechazadas`, «Rechazadas» ya no se corta: queda la cifra 2.
   - `14-formulario-camara-no-disponible` sale de `camara-no-disponible.mjs`, con el mismo texto que en §13.
-- **Sin reemplazar (10):** `21`, `23`, `25`, `26`, `26a` a `26d`, `29` y `30`, las pantallas de ingreso sin la cabecera. Cambian el pie corrido y el tono del botón, como en §13; a la vista son iguales.
+- **Sin reemplazar (10):** `21`, `23`, `25`, `26`, `26a` a `26d`, `29` y `30`, las pantallas de ingreso sin la cabecera, que quedan de la 0.5.0. Cambian el pie corrido y el tono del botón, como en §13; a la vista son iguales.
+- **Quitadas:** `22-sesion-activa-ofrece-desbloqueo` y `28-login-tradicional-bloqueada`, las dos de `v0.1.3` que nombra §11: el recorrido ya no las hace desde la 0.5.0, que no ofrece el desbloqueo.
 - **No se copiaron:** `43` (412 × 520), `44`, `45` y la nueva `46-telefono-menu-letra-200` (360 × 800).
 
 ### Diferencias con la corrida de la 0.5.2

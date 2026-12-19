@@ -206,7 +206,10 @@
      "AndroidManifest.xml:",
      "  ACCESS_NETWORK_STATE",
      "  INTERNET",
-     "  USE_BIOMETRIC"
+     "  USE_BIOMETRIC",
+     "  CAMERA",
+     "  WRITE_EXTERNAL_STORAGE",
+     "  (las dos, desde la 0.4.0)"
     ]
    },
    "ejemplo": {

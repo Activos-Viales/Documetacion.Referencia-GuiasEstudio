@@ -1405,7 +1405,7 @@ La app de la plantilla `v0.5.3` repite en un teléfono real lo de §8: la app re
 | 9. Arranques 3 y 4 | «sigue pendiente de Listo (1 de 2)»; después «rollback… queda como fallida», «vuelve a previous 1.1.0+local», «Rechazado FallidaLocal» | `capturas/0.5.3-telefono-9-vuelve-a-1.1.0.png` |
 | 10. Diagnóstico | «current / previous: 1.1.0+local / —», «Fallidas en este teléfono: 1.2.0+local» | `capturas/0.5.3-telefono-10-fallida-current-previous.png` |
 
-La barra de estado de las capturas está en el modo demo del sistema (reloj fijo en 12:00, sin notificaciones).
+La barra de estado de las capturas está en el modo demo del sistema (reloj fijo en 12:00, sin notificaciones). Las capturas 5 y 9 son el mismo archivo byte a byte (igual SHA-256): las dos muestran el contenido 1.1.0+local, la pantalla no cambió entre esos dos pasos y el reloj está fijo.
 
 ### 9.3 Las órdenes, como las corre el lector
 
@@ -1413,7 +1413,7 @@ Con el teléfono por USB en la misma máquina que el receptor: `adb reverse` hac
 
 ```bash
 # 1 a 3. La app con la plantilla 0.5.3, claves, contenido v1, semilla y verificación (como en §8.3, con 0.5.3)
-bash scripts/contenedor.sh dotnet new install UICascaron.Templates::0.5.3
+bash scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.3
 bash scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
 cd GuiaMovil
 for p in claves "publicar v1" firmar semilla verificar tls; do bash scripts/guion.sh $p; done   # tls: SAN localhost y 127.0.0.1

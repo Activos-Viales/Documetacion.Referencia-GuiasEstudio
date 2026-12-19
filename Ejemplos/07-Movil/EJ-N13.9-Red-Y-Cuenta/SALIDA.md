@@ -198,7 +198,7 @@ ingreso api: credenciales rechazadas
 
 ## 9. Corrida en un teléfono con UICascaron 0.5.3
 
-La app de EJ-N13.7 §9 (plantilla `v0.5.3`, mismo teléfono y mismo receptor, ya en el contenido 1.1.0) sin servidor y de vuelta en línea; el ingreso con cuenta (`FC_INGRESO=Api`); la cámara con el contenido v1 de EJ-N13.3, y el desbloqueo del sistema sin PIN. Marcadores: `<pid>` es el proceso de la app.
+La app de EJ-N13.7 §9 (plantilla `v0.5.3`, mismo teléfono y mismo receptor, ya en el contenido 1.1.0) sin servidor y de vuelta en línea; el ingreso con cuenta (`FC_INGRESO=Api`); la cámara con el contenido v1 de EJ-N13.3, y el desbloqueo del sistema sin PIN (con el PIN se verificó después, en §9.7). Marcadores: `<pid>` es el proceso de la app.
 
 ### 9.1 Qué se corrió
 
@@ -247,9 +247,9 @@ adb logcat -d -v time | grep 'I/FC'
 - **El adb y el receptor en máquinas distintas,** unidas por un túnel ssh, como en EJ-N13.7 §9.4. Instalar fue con `adb install -r`: `guion.sh instalar` queda **SIN VERIFICAR**.
 - **El receptor** corrió con `FC_INGRESO=Api` desde el principio, y la cuenta se creó antes. Al terminar se borraron la cuenta (`salida/cuentas.json`) y la clave.
 - **Sin red (modo avión) no se corrió:** el teléfono no era de pruebas y no se tocó su red. Sólo «sin servidor».
-- **El contenido de EJ-N13.3** se copió en la app como un segundo proyecto de contenido (`FC_CONTENIDO=src/Poc.Content`), con los `ProjectReference` cambiados por el paquete `UICascaron.Content.Kit`, y se publicó como 1.3.0 (`versionado/contenido.json` en 1.3.0 durante `publicar v1`) con `FC_DEFINICION=poc-formulario guion.sh definicion v1`. El lector no tiene este paso: la plantilla no trae el Formulario.
+- **El contenido de EJ-N13.3** se copió en la app como un segundo proyecto de contenido (`FC_CONTENIDO=src/Poc.Content`), con los `ProjectReference` cambiados por el paquete `UICascaron.Content.Kit`, y se publicó como 1.3.0 (`versionado/contenido.json` en 1.3.0 durante `publicar v1`) con `FC_DEFINICION=poc-formulario guion.sh definicion v1`. El lector no tiene este paso: la plantilla no trae el Formulario. Por eso las capturas 6 a 10 muestran la cabecera oscura y la tarjeta «Novedades»: el `.csproj` de ese contenido enciende la variante con novedades desde la versión 1.1.0 (`UICascaron.Content.csproj` en `v0.5.3`, L44-L45; `VarianteDeLaPoc.cs`, L4).
 - **La foto no se sacó:** no hubo autorización. El envío con foto y el `PUT` de fotos quedan **SIN VERIFICAR** en el teléfono.
-- **El desbloqueo correcto** queda **SIN VERIFICAR:** no se ingresó ninguna credencial del teléfono. Las capturas de la app con `Sistema` salen vacías por FLAG_SECURE; el paso 11 se documenta con el registro.
+- **El desbloqueo correcto** queda **SIN VERIFICAR** en esta corrida: no se ingresó ninguna credencial del teléfono (se verificó después, en §9.7). Las capturas de la app con `Sistema` salen vacías por FLAG_SECURE; el paso 11 se documenta con el registro.
 
 ### 9.5 Hallazgos
 

@@ -150,7 +150,7 @@
 <text x="68" y="1904.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Ciclo de vida</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.2.4</tspan></text>
 <text x="68" y="1934.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">La app se bloquea en frío y al volver de segundo plano después de 5</tspan></text>
 <text x="68" y="1963" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">min. No es el ciclo de un componente Razor.</tspan></text>
-<rect x="925" y="1347.9" width="540" height="345.8" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect x="925" y="1347.9" width="540" height="430.2" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
 <text x="941" y="1384.4" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">MauiProgram.cs, leído y comentado</tspan></text>
 <text x="941" y="1416.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">builder.UseMauiApp&lt;App&gt;();</tspan></text>
 <text x="941" y="1444.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">var s = builder.Services;</tspan></text>
@@ -161,6 +161,9 @@
 <text x="941" y="1613.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  ACCESS_NETWORK_STATE</tspan></text>
 <text x="941" y="1641.8" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  INTERNET</tspan></text>
 <text x="941" y="1670" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  USE_BIOMETRIC</tspan></text>
+<text x="941" y="1698.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  CAMERA</tspan></text>
+<text x="941" y="1726.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  WRITE_EXTERNAL_STORAGE</tspan></text>
+<text x="941" y="1754.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  (las dos, desde la 0.4.0)</tspan></text>
 <text x="1525" y="1368.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">En el caso:</tspan></text>
 <text x="1547" y="1403.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Para sacarle una foto al bache hace falta el permiso de cámara: se</tspan></text>
 <text x="1547" y="1432.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">suma al contenedor y sale por tienda, no por el canal.”</tspan></text>
@@ -618,7 +621,7 @@
 <rect x="1866.2" y="6059.8" width="331.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
 <text x="1875.2" y="6080.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 5, U-N8.2 a U-N8.4 (con C)</tspan></text>
 <path d="M1195 1289.9 L1195 1345.9" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M1195 1699.7 L1195 2032.7" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<path d="M1195 1784.2 L1195 2032.7" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
 <path d="M1195 2330.2 L1195 2814.2" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
 <path d="M1195 3393.2 L1195 3501" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
 <path d="M1195 4156.6 L1195 4253.5" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
