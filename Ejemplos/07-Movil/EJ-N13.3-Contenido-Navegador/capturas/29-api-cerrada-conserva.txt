@@ -1,0 +1,3 @@
+Ingreso Api cerrado: vuelve el formulario de ingreso y avisa que el pendiente quedó guardado para esa cuenta.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:30.793Z; NO es el cascarón ni el teléfono.
+Comprobado: auth.signOut simulado en modo api → sinCuenta, puerta-formulario, sesion-pendientes-conservados «Quedó 1…», outbox con 1 fila.

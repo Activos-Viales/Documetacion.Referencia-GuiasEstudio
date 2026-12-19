@@ -1,3 +1,3 @@
-Login tradicional: credenciales rechazadas, banda de error y la clave vacía con foco.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:07.844Z; NO es el cascarón ni el teléfono.
+Ingreso Api: credenciales rechazadas, banda de error y la clave vacía con foco.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:29.375Z; NO es el cascarón ni el teléfono.
 Comprobado: sesion-error role=alert, usuario conservado, foco en puerta-clave.

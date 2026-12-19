@@ -13,6 +13,9 @@
 9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app (2026-12-10)
 10. Con la 0.1.5: el camino del lector sin los rodeos de §9 (2026-12-11)
 11. Con la 0.2.0: el camino del lector sin `bash` en la primera llamada, y los dos cortes de la migración (2026-12-18)
+12. Corrida con UICascaron 0.5.0: el camino del lector con `@0.5.0` (2026-12-19)
+13. Corrida con UICascaron 0.5.1: el camino del lector con `@0.5.1` (2026-12-19)
+14. Corrida con UICascaron 0.5.2: el camino del lector con `@0.5.2` (2026-12-19)
 
 ## 1. Qué se corrió
 
@@ -1104,4 +1107,540 @@ ERROR al compilar.
     0 Advertencia(s)
     1 Errores
 rc=1
+```
+
+## 12. Corrida con UICascaron 0.5.0: el camino del lector con `@0.5.0` (2026-12-19)
+
+### 12.1 Qué se corrió
+
+Las órdenes de §11.3 con la etiqueta `v0.5.0` (`e91bd96`), en una máquina sin `dotnet`, con la plantilla instalada como `UICascaron.Templates@0.5.0`.
+
+- **Imagen:** `fc-demo-build:f327f6144f9b` (id `sha256:46289915b34c…`): la receta `Demo/contenedor/Dockerfile` de `v0.5.0` da la misma huella. Dentro, SDK 10.0.400.
+- **Paquetes:** sin token, `UICascaron.Core`, `.Content.Kit`, `.Tools`, `.Receptor` y `.Templates` 0.5.0 en un feed local armado con `scripts/paquetes.sh salida/feed` desde la máquina (rc 0, 22 s). GitHub Packages: SIN VERIFICAR.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`. **Recursos de cada contenedor:** 2 CPU y 4 GB. **Fecha:** 2026-12-19, de 12:18 a 12:21 UTC.
+
+### 12.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa con la 0.5.0 | Salida |
+| --- | --- | --- | --- |
+| 1. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates@0.5.0` | «UICascaron.Templates@0.5.0 instaló correctamente…», sin el aviso del separador `::` | 0 |
+| 2. La app | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «…se creó correctamente.» | 0 |
+| 3. Los guiones | `ls -l scripts/` | Los tres con `-rwxr-xr-x`; `guion.sh` pasa de 45.120 B a 51.037 B | 0 |
+| 4 y 5. Claves y herramientas | `guion.sh claves`; `dotnet tool restore` | `uicascaron.tools` y `uicascaron.receptor` 0.5.0 | 0 |
+| Los tokens | `grep` en `index.html` | `tokens.css` en L21 y `app.css` en L22 (con la 0.2.0, L17 y L18) | 0 |
+| 6. El canal | `publicar v1`, `firmar`, `verificar` | 54 archivos (53 con la 0.2.0), zip de 3.891.517 B; **sin el aviso P12 de `camera.capture`**; «verificar: OK — dev/puente-2…» | 0 |
+| 7. Las dos piezas | `dotnet build` del contenido y del contenedor nativo | 0 advertencias y 0 errores; `com.ejemplo.guiamovil-Signed.apk` (49.410.638 B) en 86 s | 0 |
+| 8. Corte 1 | `FC_OIDC_EMISOR=… scripts/guion.sh verificar` | El mismo mensaje que con la 0.2.0 | **2** |
+| 9. Corte 2 | `-p:FcModoDeIngreso=Oidc` | El mismo error, ahora en `IngresoDelCascaron.targets(42,5)` (antes `(26,5)`) | **1** |
+| El desbloqueo | `grep FcDesbloqueo` en `IngresoDelCascaron.targets` | L29: `Ninguno` por defecto («no se ofrece y auth.enableUnlock contesta -32002») | 0 |
+
+Lo que cambia frente a §11:
+
+1. **El aviso P12 ya no sale.** Con la 0.2.0, `publicar v1` imprimía «aviso P12: optional «camera.capture» no está en el catálogo de este cascarón»; con la 0.5.0 el catálogo del cascarón trae `camera.capture` y `publicar` sólo lista la capacidad entre las `optional`.
+2. **La plantilla se instala con `@`.** `UICascaron.Templates@0.5.0` evita el aviso de desuso de `::`.
+3. **El desbloqueo no se ofrece por defecto** (`FcDesbloqueo=Ninguno`); `-p:FcDesbloqueo=Sistema` lo hace obligatorio.
+
+### 12.3 Las órdenes, como las corre el lector
+
+Las de §11.3 con dos cambios: el clon en la etiqueta `v0.5.0` y la versión de la plantilla con `@`:
+
+```bash
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.0
+```
+
+El resto, sin cambios.
+
+### 12.4 Diferencias entre la corrida y las órdenes del lector
+
+Las de §11.5: la plantilla desde el feed local (`--add-source /work/salida/feed`), el `nuget.config` de la app con el feed `local` y sin la fuente `uicascaron` ni sus credenciales, y volúmenes, contenedores y recursos con otros nombres por `FC_NUGET`, `FC_HOME`, `FC_NOMBRE` y `FC_DOCKER`. De `publicar v1` se quitaron las líneas de `dotnet publish` sobre el recorte y `wasm-tools`, iguales a §11.6. Del corte 2 van las líneas de error y el cierre.
+
+### 12.5 Salida completa
+
+`<usuario>` es el dueño de los archivos y del grupo.
+
+```text
+##### 1. dotnet new install · 2026-12-19T12:18:44Z
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.5.0
+
+UICascaron.Templates@0.5.0 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+rc=0
+##### 2. dotnet new uicascaron-app · 2026-12-19T12:18:45Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### 3. ls -l scripts/ · 2026-12-19T12:18:47Z
+total 64
+-rwxr-xr-x 1 <usuario> <usuario>  4880 dic 19 09:18 contenedor.sh
+-rwxr-xr-x 1 <usuario> <usuario> 51037 dic 19 09:18 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 19 09:18 imagen.sh
+rc=0
+##### feed: nuget.config y feed-local · 2026-12-19T12:19:02Z
+rc=0
+##### 4. scripts/guion.sh claves · 2026-12-19T12:19:02Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQm53TamN53HnkdF57R5SK5aQOPXOiqbOKVKqyJmqkpjpWoNB1fRwNO6HF/+MF7gs0RkrZ+eLo51qUtT3CqXa0g==
+  huella sha256 del SPKI:   6177d800527cb8219695b73c54bda11605e2531c765ccff997f57316b5f422eb
+rc=0
+##### 5. scripts/contenedor.sh dotnet tool restore · 2026-12-19T12:19:03Z
+Se restauró la herramienta "uicascaron.tools" (versión "0.5.0"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.5.0"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+##### grep tokens · 2026-12-19T12:19:04Z
+6:    <!-- viewport-fit=cover: la vista llena la pantalla del teléfono; los rellenos con env(safe-area-inset-*) de app.css
+21:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+22:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+##### 6. publicar v1 · 2026-12-19T12:19:04Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 3,25 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 54 (10053887 B sin comprimir), zip: 3891517 B
+  sha256: 9b3b3991c76c4853548dd865dad48fa5248bc4116fadf458f8c7fd1146f47522
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 7. firmar · 2026-12-19T12:19:17Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-19 12:19Z · expires 2027-01-18 12:19Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 8. verificar · 2026-12-19T12:19:18Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 9. build Content · 2026-12-19T12:19:19Z
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.67
+rc=0
+##### 10. build Shell · 2026-12-19T12:19:23Z
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 14,67 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:25.11
+rc=0 (86 s)
+##### apk · 2026-12-19T12:20:49Z
+com.ejemplo.guiamovil-Signed.apk 49410638
+##### fin · 2026-12-19T12:20:49Z
+##### FC_OIDC_EMISOR · 2026-12-19T12:21:00Z
+guion: FC_OIDC_EMISOR ya no existe (ADR-0002): usá FC_INGRESO=Api (receptor con cuentas) o FC_INGRESO=Oidc con FC_OIDC_AUTORIDAD
+rc=2
+##### -p:FcModoDeIngreso · 2026-12-19T12:21:00Z
+    0 Advertencia(s)
+    1 Errores
+ERROR al compilar.
+/work/src/GuiaMovil.Shell/IngresoDelCascaron.targets(42,5): error : FcModoDeIngreso ya no existe (ADR-0002). El modo sale de FcIngreso: Formulario → -p:FcIngreso=Api (con -p:FcApiUrl, por defecto FcReceptorUrl); Navegador → -p:FcIngreso=Oidc con -p:FcOidcAutoridad. [/work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj::TargetFramework=net10.0-android]
+rc=1
+##### grep FcDesbloqueo · 2026-12-19T12:21:02Z
+14:    -p:FcDesbloqueo=Ninguno  sin desbloqueo (por defecto): no se ofrece y auth.enableUnlock contesta -32002
+15:    -p:FcDesbloqueo=Sistema  desbloqueo obligatorio con la seguridad del teléfono, con cuenta o sin ella. Si el
+29:    <FcDesbloqueo Condition="'$(FcDesbloqueo)' == ''">Ninguno</FcDesbloqueo>
+36:    <_FcPermiteCopia Condition="'$(FcDesbloqueo)' == 'Sistema'">false</_FcPermiteCopia>
+```
+
+## 13. Corrida con UICascaron 0.5.1: el camino del lector con `@0.5.1` (2026-12-19)
+
+### 13.1 Qué se corrió
+
+Las órdenes de §11.3 con la etiqueta `v0.5.1` (`60bacf4`), en una máquina sin `dotnet`, con la plantilla instalada como `UICascaron.Templates@0.5.1`.
+
+- **Imagen:** `fc-demo-build:f327f6144f9b`, la misma de §12: `Demo/contenedor/Dockerfile` no cambia entre `v0.5.0` y `v0.5.1`. Dentro, SDK 10.0.400.
+- **Paquetes:** sin token, `UICascaron.Core`, `.Content.Kit`, `.Tools`, `.Receptor` y `.Templates` 0.5.1 en un feed local armado con `scripts/paquetes.sh salida/feed` (rc 0, 19 s). GitHub Packages: SIN VERIFICAR.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`, generada de cero. **Recursos de cada contenedor:** 2 CPU y 4 GB. **Fecha:** 2026-12-19, de 12:41 a 12:43 UTC.
+
+### 13.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa con la 0.5.1 | Salida |
+| --- | --- | --- | --- |
+| 1. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates@0.5.1` | «UICascaron.Templates@0.5.1 instaló correctamente…» | 0 |
+| 2. La app | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «…se creó correctamente.» | 0 |
+| 3. Los guiones | `ls -l scripts/` | Los tres de §12 con `-rwxr-xr-x` y, nuevo, `tokens.py` (14.063 B, `-rw-r--r--`) | 0 |
+| 4 y 5. Claves y herramientas | `guion.sh claves`; `dotnet tool restore` | `uicascaron.tools` y `uicascaron.receptor` 0.5.1 | 0 |
+| Los tokens | `grep` en `index.html` | `tokens.css` en L21 y `app.css` en L22, como en §12 | 0 |
+| 6. El canal | `publicar v1`, `firmar`, `verificar` | 54 archivos, zip de 3.892.458 B; «verificar: OK — dev/puente-2…» | 0 |
+| 7. Las dos piezas | `dotnet build` del contenido y del contenedor nativo | 0 advertencias y 0 errores; `com.ejemplo.guiamovil-Signed.apk` (49.410.638 B) en 74 s | 0 |
+| La barra nativa | `grep HasNavigationBar\|ToolbarItem` en `ContenidoPage.xaml` | L10: `NavigationPage.HasNavigationBar="False"`; ningún `ToolbarItem` | 0 |
+| Las versiones | `versionado/version-cascaron.props` y `versionado/puente.json` | `ApplicationDisplayVersion` 2.3.0, `ApplicationVersion` 5; puente `"version": "2.3.0"` | 0 |
+
+Los dos cortes de la migración (pasos 8 y 9 de §12) no se repitieron: entre `v0.5.0` y `v0.5.1` no cambian `guion.sh` ni `IngresoDelCascaron.targets`.
+
+### 13.3 Las órdenes, como las corre el lector
+
+Las de §12.3, con el clon en la etiqueta `v0.5.1` y la plantilla en la misma versión:
+
+```bash
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.1
+```
+
+El resto, sin cambios. Para ver lo nuevo:
+
+```bash
+grep -n 'HasNavigationBar\|ToolbarItem' src/GuiaMovil.Shell/Pages/ContenidoPage.xaml
+grep -n 'ApplicationVersion' versionado/version-cascaron.props
+grep '"version"' versionado/puente.json
+```
+
+### 13.4 Diferencias con la corrida de la 0.5.0
+
+1. **La página del contenido no tiene barra nativa:** `ContenidoPage.xaml` declara `NavigationPage.HasNavigationBar="False"` y ya no tiene el `ToolbarItem` «Diagnóstico». Diagnóstico se abre desde la primera opción del menú ⋮ del contenido (`data-testid="menu-diagnostico"` en `Layout/MainLayout.razor`), que llama a `diagnostics.open`.
+2. **El cascarón pasa a 2.3.0** (`ApplicationVersion` 5, antes 4) y **el puente a 2.3.0** (antes 2.2.0).
+3. **La plantilla copia `scripts/tokens.py`**, que usa `<UICascaronEstilo>`.
+4. **Sin cambio:** el APK pesa lo mismo que en §12 (49.410.638 B), y el canal publica 54 archivos (el zip pasa de 3.891.517 B a 3.892.458 B).
+
+Una app generada con la 0.5.0 no toma esto sola: lo cambia a mano según la sección «0.5.1» de `wiki/Instalar-los-paquetes.md`. Este ejemplo genera la app de cero, así que lo toma solo.
+
+### 13.5 Diferencias entre la corrida y las órdenes del lector
+
+Las de §12.4. Al final se agregaron los tres `grep` de §13.3 y `ls -l scripts/tokens.py`.
+
+### 13.6 Salida completa
+
+`<usuario>` es el dueño de los archivos y del grupo.
+
+```text
+##### 1. dotnet new install · 2026-12-19T12:41:31Z
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.5.1
+
+UICascaron.Templates@0.5.1 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+rc=0
+##### 2. dotnet new uicascaron-app · 2026-12-19T12:41:33Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### 3. ls -l scripts/ · 2026-12-19T12:41:34Z
+total 80
+-rwxr-xr-x 1 <usuario> <usuario>  4880 dic 19 09:41 contenedor.sh
+-rwxr-xr-x 1 <usuario> <usuario> 51037 dic 19 09:41 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 19 09:41 imagen.sh
+-rw-r--r-- 1 <usuario> <usuario> 14063 dic 19 09:41 tokens.py
+rc=0
+##### feed: nuget.config y feed-local · 2026-12-19T12:41:34Z
+rc=0
+##### 4. scripts/guion.sh claves · 2026-12-19T12:41:34Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEF8w4lydGeRp2i7vRHNjpESYWmUK31AW2sozP/8edcyONKBXSPNJuYzENaK4uzGGYW/bK1sfI6hnKOGBwqnZwoQ==
+  huella sha256 del SPKI:   7195683622b126d5aedbe540c55ce42f7addf772f5c709cf7e86fb1b15a9d06f
+rc=0
+##### 5. scripts/contenedor.sh dotnet tool restore · 2026-12-19T12:41:35Z
+Se restauró la herramienta "uicascaron.tools" (versión "0.5.1"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.5.1"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+##### grep tokens · 2026-12-19T12:41:36Z
+6:    <!-- viewport-fit=cover: la vista llena la pantalla del teléfono; los rellenos con env(safe-area-inset-*) de app.css
+21:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+22:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+##### 6. publicar v1 · 2026-12-19T12:41:36Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 2,64 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 54 (10055935 B sin comprimir), zip: 3892458 B
+  sha256: f3baf006cc16d190b70f50b672a1f2358a53409040a556979538a7a783504830
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 7. firmar · 2026-12-19T12:41:49Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-19 12:41Z · expires 2027-01-18 12:41Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 8. verificar · 2026-12-19T12:41:50Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 9. build Content · 2026-12-19T12:41:51Z
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.63
+rc=0
+##### 10. build Shell · 2026-12-19T12:41:54Z
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 12,44 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:12.90
+rc=0 (74 s)
+##### apk · 2026-12-19T12:43:08Z
+com.ejemplo.guiamovil-Signed.apk 49410638
+##### comprobaciones 0.5.1 · 2026-12-19T12:43:08Z
+10:             NavigationPage.HasNavigationBar="False">
+rc grep barra=0
+0
+./versionado/version-cascaron.props:2:     ApplicationDisplayVersion: MAYOR.MENOR.PARCHE sin sufijo. ApplicationVersion: entero monótono
+./versionado/version-cascaron.props:6:    <ApplicationDisplayVersion>2.3.0</ApplicationDisplayVersion>
+./versionado/version-cascaron.props:7:    <ApplicationVersion>5</ApplicationVersion>
+./versionado/puente.json:  "version": "2.3.0",
+-rw-r--r-- 1 <usuario> <usuario> 14063 dic 19 09:41 scripts/tokens.py
+##### fin · 2026-12-19T12:43:08Z
+```
+
+## 14. Corrida con UICascaron 0.5.2: el camino del lector con `@0.5.2` (2026-12-19)
+
+### 14.1 Qué se corrió
+
+Las órdenes de §11.3 con la etiqueta `v0.5.2` (`0d3c710`; la etiqueta es anotada, `d81a017…`), en una máquina sin `dotnet`, con la plantilla instalada como `UICascaron.Templates@0.5.2`.
+
+- **Imagen:** `fc-demo-build:f327f6144f9b`, la misma de §12 y §13: `Demo/contenedor/Dockerfile` no cambia entre `v0.5.1` y `v0.5.2`. Dentro, SDK 10.0.400.
+- **Paquetes:** sin token, `UICascaron.Core`, `.Content.Kit`, `.Tools`, `.Receptor` y `.Templates` 0.5.2 en un feed local armado con `scripts/paquetes.sh salida/feed` (rc 0, 27 s). GitHub Packages: SIN VERIFICAR.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`, generada de cero. **Recursos de cada contenedor:** 2 CPU y 4 GB. **Fecha:** 2026-12-19, de 13:14 a 13:17 UTC.
+
+### 14.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa con la 0.5.2 | Salida |
+| --- | --- | --- | --- |
+| 1. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates@0.5.2` | «UICascaron.Templates@0.5.2 instaló correctamente…» | 0 |
+| 2. La app | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «…se creó correctamente.» | 0 |
+| 3. Los guiones | `ls -l scripts/` | Los cuatro de §13, con los mismos tamaños | 0 |
+| 4 y 5. Claves y herramientas | `guion.sh claves`; `dotnet tool restore` | `uicascaron.tools` y `uicascaron.receptor` 0.5.2 | 0 |
+| 6. El canal | `publicar v1`, `firmar`, `verificar` | 54 archivos, zip de 3.893.759 B; «verificar: OK — dev/puente-2…» | 0 |
+| 7. Las dos piezas | `dotnet build` del contenido y del contenedor nativo | 0 advertencias y 0 errores; `com.ejemplo.guiamovil-Signed.apk` (49.490.746 B) en 96 s | 0 |
+| Las versiones | `version-cascaron.props` y `puente.json` | `ApplicationDisplayVersion` 2.4.0, `ApplicationVersion` 6; puente `"version": "2.3.0"` | 0 |
+| Las pantallas propias | `grep StaticResource Cascaron` | Estado terminal 8 usos, WebView viejo 12, Desbloqueo 8, Diagnóstico 1; `HasNavigationBar="False"` en Arranque, Estado terminal, WebView viejo y Desbloqueo | 0 |
+| Splash e ícono | csproj, `MainActivity.cs`, `AndroidManifest.xml` | `MauiSplashScreen` y `MauiImage` con `emblema.svg`, `MauiIcon` con `icono.svg`; tema `Maui.SplashTheme`; `icon` y `roundIcon` `@mipmap/icono` | 0 |
+| La navegación | `grep` en `MainLayout.razor` y `app.css` | `app.css` L234: `#app .fc-nav:not(:has(> :nth-child(2))) { display: none; }`; comentario en `MainLayout.razor` L124 | 0 |
+
+Las pantallas, `Estilo/Componentes.xaml` y `app.css` de la app son las de `Demo/` de la etiqueta, cambiando `GuiaMovil` por `UICascaron` (`diff` sin diferencias).
+
+### 14.3 Las órdenes, como las corre el lector
+
+Las de §12.3, con el clon en la etiqueta `v0.5.2` y la plantilla en la misma versión:
+
+```bash
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.2
+```
+
+El resto, sin cambios. Para ver lo nuevo:
+
+```bash
+grep -n 'ApplicationVersion' versionado/version-cascaron.props
+grep '"version"' versionado/puente.json
+grep -c 'StaticResource Cascaron' src/GuiaMovil.Shell/Pages/*.xaml src/GuiaMovil.Shell/Auth/DesbloqueoPage.xaml
+grep -n 'MauiSplashScreen\|MauiIcon\|MauiImage' src/GuiaMovil.Shell/GuiaMovil.Shell.csproj
+grep -n 'nth-child(2)' src/GuiaMovil.Content/wwwroot/css/app.css
+```
+
+### 14.4 Diferencias con la corrida de la 0.5.1
+
+1. **El cascarón pasa a 2.4.0** (`ApplicationVersion` 6, antes 5). **El puente sigue en 2.3.0.**
+2. **Pantallas propias con los estilos `Cascaron*`** de `Estilo/Componentes.xaml`, nuevo, que `App.cs` suma después de los tokens. Estado terminal, WebView viejo y Desbloqueo no tienen barra nativa.
+3. **Splash e ícono:** `Resources/Splash/emblema.svg` y `Resources/AppIcon/icono.svg`; `EstiloDelCascaron.targets` les pone el `Primario` de los tokens (target `UICascaronColorDeMarca`).
+4. **La navegación con menos de dos destinos no se dibuja:** la app recién generada trae sólo Inicio, así que no hay barra inferior.
+5. **El APK pesa 80.108 B más** (49.490.746 B, antes 49.410.638 B) y la compilación del contenedor nativo tarda 96 s (antes 74 s). El canal sigue en 54 archivos (zip de 3.892.458 B a 3.893.759 B).
+
+Una app generada con la 0.5.1 no toma esto sola: lo copia según la sección «0.5.2» de `wiki/Instalar-los-paquetes.md`. Este ejemplo genera la app de cero, así que lo toma solo.
+
+### 14.5 Diferencias entre la corrida y las órdenes del lector
+
+Las de §12.4. Las comprobaciones de §14.3 se corrieron como un bucle que imprime, por pantalla, cuántos estilos `Cascaron*` distintos nombra, cuántas veces usa `StaticResource Cascaron` y su `HasNavigationBar`, y se sumaron `ls` de `Estilo/` y `Resources/` y los `grep` de `App.cs`, `MainActivity.cs`, `AndroidManifest.xml` y `EstiloDelCascaron.targets`.
+
+### 14.6 Salida completa
+
+`<usuario>` es el dueño de los archivos y del grupo.
+
+```text
+##### 1. dotnet new install · 2026-12-19T13:14:30Z
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.5.2
+
+UICascaron.Templates@0.5.2 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+rc=0
+##### 2. dotnet new uicascaron-app · 2026-12-19T13:14:40Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### 3. ls -l scripts/ · 2026-12-19T13:14:42Z
+total 80
+-rwxr-xr-x 1 <usuario> <usuario>  4880 dic 19 10:14 contenedor.sh
+-rwxr-xr-x 1 <usuario> <usuario> 51037 dic 19 10:14 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 19 10:14 imagen.sh
+-rw-r--r-- 1 <usuario> <usuario> 14063 dic 19 10:14 tokens.py
+rc=0
+##### feed: nuget.config y feed-local · 2026-12-19T13:14:53Z
+rc=0
+##### 4. scripts/guion.sh claves · 2026-12-19T13:14:53Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0y4C3QccGpyUX03pSWrDkOcYzoUH+b7owMl/yd3Xo33cqNWkwlnL2kJ01VPnky87/5aA7lBq3+E71k6K/ZbrMg==
+  huella sha256 del SPKI:   6b64fab31727c7b1c82ce3a49c0293fc5b8cef7bc360903cddd198aabc849c6f
+rc=0
+##### 5. scripts/contenedor.sh dotnet tool restore · 2026-12-19T13:14:57Z
+Se restauró la herramienta "uicascaron.tools" (versión "0.5.2"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.5.2"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+##### grep tokens · 2026-12-19T13:14:58Z
+6:    <!-- viewport-fit=cover: la vista llena la pantalla del teléfono; los rellenos con env(safe-area-inset-*) de app.css
+21:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+22:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+##### 6. publicar v1 · 2026-12-19T13:14:58Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 5 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 54 (10061076 B sin comprimir), zip: 3893759 B
+  sha256: f1191e5638b0b1c40234751f6b6d9982ec50192b642315dcf0b27bc61f7698a6
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 7. firmar · 2026-12-19T13:15:25Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-19 13:15Z · expires 2027-01-18 13:15Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 8. verificar · 2026-12-19T13:15:28Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 9. build Content · 2026-12-19T13:15:31Z
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.82
+rc=0
+##### 10. build Shell · 2026-12-19T13:15:35Z
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 17,32 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:32.58
+rc=0 (96 s)
+##### apk · 2026-12-19T13:17:11Z
+com.ejemplo.guiamovil-Signed.apk 49490746
+##### comprobaciones 0.5.2 · 2026-12-19T13:17:22Z
+6:    <ApplicationDisplayVersion>2.4.0</ApplicationDisplayVersion>
+7:    <ApplicationVersion>6</ApplicationVersion>
+  "version": "2.3.0",
+src/GuiaMovil.Shell/Estilo/:
+Componentes.xaml
+Componentes.xaml.cs
+EstiloDelCascaron.targets
+Tokens.xaml
+Tokens.xaml.cs
+
+src/GuiaMovil.Shell/Resources/AppIcon:
+icono.svg
+
+src/GuiaMovil.Shell/Resources/Splash:
+emblema.svg
+25:        if (!Resources.MergedDictionaries.OfType<Estilo.Componentes>().Any()) Resources.MergedDictionaries.Add(new Estilo.Componentes());
+ArranquePage.xaml: Cascaron* 1 estilos, 0 usos, barra=HasNavigationBar="False"
+EstadoTerminalPage.xaml: Cascaron* 8 estilos, 8 usos, barra=HasNavigationBar="False"
+WebViewViejoPage.xaml: Cascaron* 7 estilos, 12 usos, barra=HasNavigationBar="False"
+DiagnosticoPage.xaml: Cascaron* 4 estilos, 1 usos, barra=
+DesbloqueoPage.xaml: Cascaron* 9 estilos, 8 usos, barra=HasNavigationBar="False"
+182:       tokens y se lo pone a los dos). El arranque (splash) lo arma MAUI desde MauiSplashScreen; en Android 12 o posterior
+186:    <MauiSplashScreen Include="Resources/Splash/emblema.svg" BaseSize="128,128" />
+187:    <MauiIcon Include="Resources/AppIcon/icono.svg" ForegroundFile="Resources/Splash/emblema.svg" ForegroundScale="0.65" />
+188:    <MauiImage Include="Resources/Splash/emblema.svg" BaseSize="128,128" />
+8:// Maui.SplashTheme muestra el arranque de MauiSplashScreen (en Android 12 o posterior, la SplashScreen del sistema) y
+10:[Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTop,
+android:icon="@mipmap/icono"
+android:roundIcon="@mipmap/icono_round"
+32:  <Target Name="UICascaronColorDeMarca" BeforeTargets="ResizetizeCollectItems" DependsOnTargets="UICascaronEstiloDelCascaron">
+36:      <_UICascaronColorDeMarca>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(_UICascaronTokensVigentes)')), 'x:Key="Primario"&gt;(#[0-9A-Fa-f]{6})&lt;').Groups[1].Value)</_UICascaronColorDeMarca>
+124:@* Con menos de dos NavLink la barra no se dibuja ni reserva lugar (app.css): una app recién generada trae sólo Inicio. *@
+161:/* Navegación inferior: de tres a cinco destinos con ícono y texto (con menos de dos no se dibuja: ver más abajo). La
+189:#app:has(.fc-puerta__tarjeta) {
+194:#app:has(.fc-puerta__tarjeta) .fc-nav,
+195:#app:has(.fc-puerta__tarjeta) .fc-menu,
+196:#app:has(.fc-puerta__tarjeta) .fc-cabecera__emblema,
 ```

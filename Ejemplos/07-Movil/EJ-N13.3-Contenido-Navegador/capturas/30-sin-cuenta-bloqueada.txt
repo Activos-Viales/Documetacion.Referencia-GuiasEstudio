@@ -1,0 +1,3 @@
+App sin cuenta con el desbloqueo del sistema, bloqueada: puerta «Desbloqueá la app» sin usuario (en el teléfono la tapa el cascarón y el diálogo es del sistema).
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:31.788Z; NO es el cascarón ni el teléfono.
+Comprobado: sesion=dispositivo-bloqueada&desbloqueo=sistema, puerta data-estado=bloqueada, puerta-desbloqueo-sin-cuenta, sin sesion-usuario, documents.list directo -32005, device.info pasa.

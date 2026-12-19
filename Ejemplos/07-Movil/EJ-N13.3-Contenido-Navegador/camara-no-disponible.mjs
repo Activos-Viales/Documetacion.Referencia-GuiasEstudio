@@ -58,10 +58,16 @@ try {
     fs.writeFileSync(archivo.replace(/\.png$/, '.txt'), [
         'Formulario, paso 2 (el último): la foto, capacidad opcional camera.capture, no está en el catálogo y se explica por qué.',
         `Chromium headless (playwright-core ${require(process.env.PLAYWRIGHT_CORE + '/package.json').version}), puente SIMULADO (Testing/puente-simulado.js), ${new Date().toISOString()}; NO es el cascarón ni el teléfono.`,
-        'Comprobado: el bloque capacidad-camara dice «No disponible:» seguido del motivo de BridgeSession.'
+        'Comprobado: el bloque capacidad-camara dice «La foto llega en una versión próxima de la app.» y «Detalle técnico» trae el motivo de BridgeSession.'
     ].join('\n') + '\n');
     console.log('captura ' + archivo);
-    if (!(await bloque.innerText()).includes('No disponible')) { console.log('FALLA: el bloque no dice «No disponible»'); codigo = 1; }
+    // Desde la 0.5.0 el bloque dice «La foto llega en una versión próxima de la app.» y el motivo de BridgeSession
+    // queda plegado en «Detalle técnico»: se comprueba el texto visible y, abierto el detalle, el motivo.
+    const visible = await bloque.innerText();
+    await bloque.locator('summary', { hasText: 'Detalle técnico' }).click();
+    const motivo = (await bloque.locator('details').innerText()).replace('Detalle técnico', '').trim();
+    console.log('«Detalle técnico», abierto: ' + motivo);
+    if (!visible.includes('La foto llega en una versión próxima de la app.') || !motivo.includes('«camera.capture»')) { console.log('FALLA: el bloque no trae el texto nuevo o «Detalle técnico» no dice el motivo'); codigo = 1; }
     await contexto.close();
 } catch (e) {
     console.log('FALLA: ' + e.message);

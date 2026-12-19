@@ -1,3 +1,3 @@
-Actas sin red y sin el plan: cartel «Sin conexión: sólo consulta» y los tres botones con su motivo.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:53:48.900Z; NO es el cascarón ni el teléfono.
+Actas sin red y sin el plan: cartel «Sólo consulta» (el estado lo dice el aviso) y los tres botones con su motivo.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T20:09:03.584Z; NO es el cascarón ni el teléfono.
 Comprobado: cartel con motivos, botones deshabilitados, AccionBloqueada al llamar directo.

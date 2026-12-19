@@ -9,6 +9,7 @@
 5. Hallazgos (para UICascaron)
 6. Salida completa
 7. Con la 0.2.0: sin `chmod` y con el canal del puente 2 (2026-12-18)
+8. Corrida con UICascaron 0.5.0: los mismos rojos (2026-12-19)
 
 ## 1. Qué se corrió
 
@@ -500,4 +501,106 @@ rc=1
 verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-17, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
 rc=0
 ##### fin · 2026-12-18T16:04:45Z
+```
+
+## 8. Corrida con UICascaron 0.5.0: los mismos rojos (2026-12-19)
+
+### 8.1 Qué se corrió
+
+Las órdenes de §7.3 en una app nueva, `guia-movil`, hecha con la plantilla 0.5.0 (etiqueta `v0.5.0`, `e91bd96`), con `scripts/guion.sh` desde la máquina.
+
+- **Paquetes:** los cinco 0.5.0 en un feed local armado con `Demo/scripts/paquetes.sh`, sin token. Firma y verifica `UICascaron.Tools` 0.5.0.
+- **Imagen:** `fc-demo-build:f327f6144f9b`: la receta de `v0.5.0` da la misma huella. Dentro, SDK 10.0.400.
+- **App:** contenido 1.0.0, puente 2.2.0: el canal sigue en `dev/puente-2`. **Recursos:** 2 CPU y 4 GB. **Fecha:** 2026-12-19, de 12:21:15 a 12:22:41 UTC. Las claves se generaron para esta corrida.
+
+### 8.2 Resultado, paso por paso
+
+| Paso | Qué pasa | Salida |
+| --- | --- | --- |
+| La app y `ls -l scripts/` | Los tres guiones con `-rwxr-xr-x` | 0 |
+| 1 a 4. Claves, publicar, firmar y verificar | 54 archivos (53 con la 0.2.0), zip de 3.891.516 B, `sha256: 3aeaa7e4…03cf`; sin el aviso P12; «OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18…» | 0 |
+| 5 y 6. Romper la firma | «RECHAZADO — FirmaInvalida: la firma no corresponde a los bytes de indice.json» | **1** |
+| 7. Volver a firmar | «OK» | 0 |
+| 8. Romper el paquete | `3aeaa7e4…` → `54306aef…`: «RECHAZADO — HashDistinto: paquetes/contenido-1.0.0.zip» | **1** |
+| 9. Reponer el paquete | «OK» | 0 |
+
+Los dos rojos dan el mismo texto que en §7. Cambian el tamaño del paquete y el número de archivos (uno más), y ya no sale el aviso P12 de `camera.capture`. Casi todas las llamadas a `guion.sh` tardaron de 4 a 8 s (con la 0.2.0, de 1 a 2 s); la causa no se midió.
+
+### 8.3 Las órdenes, como las corre el lector
+
+Las de §7.3, con `UICascaron.Templates@0.5.0` en la primera línea. La carpeta del canal sigue siendo `dev/puente-2`.
+
+### 8.4 Diferencias entre la corrida y las órdenes del lector
+
+Las de §7.5, sin cambios. De `claves --forzar` no se copia la línea del SPKI; de `publicar v1`, sólo las líneas del guion y las rutas de salida.
+
+### 8.5 Salida completa
+
+```text
+##### nueva: dotnet new uicascaron-app -n guia-movil · 2026-12-19T12:21:15Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### ls -l scripts/ · 2026-12-19T12:21:32Z
+total 64
+-rwxr-xr-x contenedor.sh
+-rwxr-xr-x guion.sh
+-rwxr-xr-x imagen.sh
+##### 3. limpiar · 2026-12-19T12:21:32Z
+rc=0
+##### 3. claves --forzar · 2026-12-19T12:21:32Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  huella sha256 del SPKI:   d6736a657f151203462447582cbc55ac9fe97b8b9c823366f13987c63c7d5055
+rc=0
+##### 3. publicar v1 · 2026-12-19T12:21:40Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 54 (10053890 B sin comprimir), zip: 3891516 B
+  sha256: 3aeaa7e492ec5cd8379ecf481e29d626cca2f50ec5d84e075d7423040ce203cf
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 3. firmar · 2026-12-19T12:21:57Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-19 12:22Z · expires 2027-01-18 12:22Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 3. verificar · 2026-12-19T12:22:02Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 4. firma-invalida · 2026-12-19T12:22:10Z
+firma-invalida: salida/canal/dev/puente-2/indice.json alterado (expires + 1 año) y la firma de al lado quedó como estaba.
+  El teléfono tiene que rechazarlo (FirmaInvalida) y seguir con lo instalado. Para volver: «firmar».
+rc=0
+##### 4. verificar (rojo esperado) · 2026-12-19T12:22:17Z
+verificar: RECHAZADO — FirmaInvalida: la firma no corresponde a los bytes de indice.json
+rc=1
+##### 4. firmar · 2026-12-19T12:22:22Z
+rc=0
+##### 4. verificar · 2026-12-19T12:22:27Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 5. romper el paquete · 2026-12-19T12:22:32Z
+3aeaa7e492ec5cd8
+byte 1945758 de 3891516 invertido
+54306aefbabfa325
+##### 5. verificar (rojo esperado) · 2026-12-19T12:22:32Z
+verificar: RECHAZADO — HashDistinto: paquetes/contenido-1.0.0.zip
+rc=1
+##### 5. verificar · 2026-12-19T12:22:36Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### fin · 2026-12-19T12:22:41Z
 ```

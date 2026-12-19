@@ -30,7 +30,7 @@ Alrededor de las guías:
 - el [mapa conceptual](02-Mapa-Conceptual/README.md#mc-que-es) ubica: la lámina del conjunto (LC-00), [qué aplicar desde cada situación](02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md), las [preguntas de consulta](02-Mapa-Conceptual/Preguntas-De-Consulta.md) y las [rutas de lectura](02-Mapa-Conceptual/Rutas-De-Lectura.md);
 - [métodos y marcos](03-Metodos-Y-Marcos/README.md) compara la línea tradicional con la de SDD sobre la misma arquitectura;
 - los [anexos](Anexos/Glosario.md): el glosario común y las [listas de verificación](Anexos/Listas-De-Verificacion/README.md) de las guías 2 y 5;
-- el [temario](00-Temario/README.md), versión 2.1.3: cada unidad y cada tema, con su objetivo, su marca PPS y la pregunta que lo identifica; cada id lleva a su sección.
+- el [temario](00-Temario/README.md), versión 2.2: cada unidad y cada tema, con su objetivo, su marca PPS y la pregunta que lo identifica; cada id lleva a su sección.
 
 <a id="rg-para-quien"></a>
 ## 2. Para quién
@@ -75,7 +75,7 @@ El orden de las guías es por tema: 1 → 2 → 3 → 4 → 5 → 6 → 7, y la 
 
 **Spec Kit,** la herramienta que sigue la guía 5 (versión 1.4.9), es abierta (licencia MIT): la creó y la mantiene GitHub. No es una norma. La guía 8 lleva ese ciclo a varias personas sobre el mismo repositorio: separa lo que pone Spec Kit, lo que pone GitHub (issues, pull requests y reglas de la rama) y lo que decide el equipo.
 
-Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.2.0 ([cambios](CHANGELOG.md#cl-0-2-0)): la llevan los documentos que cambió, de las guías 1, 6 y 7; los demás siguen en la 0.1.0. Todos están en estado «borrador».
+Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.3.0 ([cambios](CHANGELOG.md#cl-0-3-0)): la lleva la guía 7, que es lo que cambió; los documentos de las guías 1 y 6 que cambió la 0.2.0 siguen en la 0.2.0, y los demás, en la 0.1.0. Todos están en estado «borrador».
 
 <a id="rg-arbol"></a>
 ## 5. El árbol del repositorio
@@ -86,7 +86,7 @@ Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisi
 ├── CHANGELOG.md                  lo que entra en cada versión
 ├── global.json                   el SDK de .NET fijado
 ├── Directory.Packages.props      las versiones de los paquetes NuGet, en un solo lugar
-├── 00-Temario/                   el temario 2.1.3: unidades y temas, con enlace a su sección
+├── 00-Temario/                   el temario 2.2: unidades y temas, con enlace a su sección
 ├── 01-Marco-De-Referencia/       el marco (escenarios, contextos, incrementos, líneas) y el caso de estudio
 ├── 02-Mapa-Conceptual/           la lámina del conjunto (LC-00), «estoy acá → qué aplico»,
 │                                 preguntas de consulta, rutas de lectura, mapa simple
@@ -147,7 +147,7 @@ Cada lámina lleva, en la carpeta de su guía, el PNG (también en versión para
 ## 8. Lo que todavía no está
 
 - **La parte 2 de la guía 7:** U-N13.8, la integración de la app de captura con la API de la guía 1. Las remisiones a ella van sin enlace, con «A CONSTRUIR».
-- **Un tema sin escribir** que el temario 2.1.3 ya nombra: T-N13.4.4 (cámara, audio y GPS en el puente), de la parte 2 de la guía 7.
+- **Un tema sin escribir** que el temario ya nombra: T-N13.4.4 (cámara, audio y GPS en el puente), de la parte 2 de la guía 7.
 - **Plantillas:** la de ADR de la guía 1 y las de `CLAUDE.md`, agente y skill de la guía 4.
 - **La integración:** la aceptación de I5 en verde, I6 e I7 de ID-1, las specs pendientes de la línea C de ID-2 y la etapa I7 de ID-3.
 - **Los ejemplos marcados A CONSTRUIR** en el catálogo de [`Ejemplos/`](Ejemplos/README.md) y en el [temario](00-Temario/README.md).
