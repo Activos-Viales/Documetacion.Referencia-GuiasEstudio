@@ -1,3 +1,0 @@
-Login tradicional bloqueado: tarjeta con candado, leyenda de la seguridad del teléfono y «Desbloquear».
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:08.828Z; NO es el cascarón ni el teléfono.
-Comprobado: puerta data-estado=bloqueada, puerta-desbloquear.

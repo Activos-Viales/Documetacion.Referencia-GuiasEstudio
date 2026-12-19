@@ -1,8 +1,8 @@
 {
  "lamina": "LG-07",
- "version": "2.1",
- "fecha": "2026-12-12",
- "rotulo": "LG-07 2.1 · pizarra · 2026-12-12",
+ "version": "2.2",
+ "fecha": "2026-12-19",
+ "rotulo": "LG-07 2.2 · pizarra · 2026-12-19",
  "lienzo": {
   "ancho": 2400,
   "margen": 40,
@@ -181,7 +181,7 @@
     {
      "id": "T-N13.2.2",
      "titulo": "Permisos por tienda",
-     "linea": "La PoC declara ACCESS_NETWORK_STATE, INTERNET y USE_BIOMETRIC; cámara, micrófono y ubicación no. No los pide el contenido: «Permisos, código nativo y SDK sólo cambian por tienda»."
+     "linea": "La app declara cinco permisos, entre ellos la cámara, que se pide en el uso. El estilo por defecto (azul #1D5E84) se reemplaza al compilar. No los pide el contenido: «Permisos, código nativo y SDK sólo cambian por tienda»."
     },
     {
      "id": "T-N13.2.3",
@@ -321,7 +321,7 @@
     {
      "id": "T-N13.4.2",
      "titulo": "Catálogo, requires, optional",
-     "linea": "Una entrada por capacidad, con versión: la PoC tiene device.info, network.status y auth.session, y declara camera.capture como opcional sin tenerla: la pantalla esconde la función. No es un permiso de Android."
+     "linea": "Una entrada por capacidad, con versión: UICascaron trae device.info, network.status, auth.session y camera.capture; el contenido declara la cámara opcional: si falta, la pantalla oculta o explica la función. No es un permiso de Android."
     },
     {
      "id": "T-N13.4.3",
@@ -498,7 +498,7 @@
     {
      "id": "T-N13.6.5",
      "titulo": "Sesión",
-     "linea": "El contenido nunca ve tokens: sólo recibe auth.session; se desbloquea con la seguridad del teléfono. No es el ingreso del panel (U-N3.3)."
+     "linea": "El contenido nunca ve tokens: sólo recibe auth.session. El desbloqueo con la seguridad del teléfono va sólo si se activa (FcDesbloqueo=Sistema); por defecto, no se ofrece. No es el ingreso del panel (U-N3.3)."
     }
    ],
    "artefacto": {

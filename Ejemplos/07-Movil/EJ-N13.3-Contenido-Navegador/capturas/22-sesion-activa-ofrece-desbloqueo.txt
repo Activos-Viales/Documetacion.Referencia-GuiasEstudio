@@ -1,3 +1,0 @@
-Sesión oidc activa recién ingresada: usuario arriba y la oferta «¿Usar la seguridad del teléfono para entrar?».
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:02.255Z; NO es el cascarón ni el teléfono.
-Comprobado: auth.signIn simulado, sesion-usuario «encuestador», sesion-ofrecer-desbloqueo visible.
