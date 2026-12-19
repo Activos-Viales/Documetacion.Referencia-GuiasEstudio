@@ -10,6 +10,7 @@
 6. Hallazgos (para UICascaron)
 7. Salida completa
 8. El ingreso con cuenta, sin Keycloak (UICascaron 0.2.0)
+9. Corrida en un teléfono con UICascaron 0.5.3
 
 ## 1. Qué se corrió
 
@@ -193,4 +194,125 @@ Now listening on: http://0.0.0.0:8099
 ingreso api: entró u-bf6e7157e2c7c43c
 ingreso api: credenciales rechazadas
 ingreso api: credenciales rechazadas
+```
+
+## 9. Corrida en un teléfono con UICascaron 0.5.3
+
+La app de EJ-N13.7 §9 (plantilla `v0.5.3`, mismo teléfono y mismo receptor, ya en el contenido 1.1.0) sin servidor y de vuelta en línea; el ingreso con cuenta (`FC_INGRESO=Api`); la cámara con el contenido v1 de EJ-N13.3, y el desbloqueo del sistema sin PIN. Marcadores: `<pid>` es el proceso de la app.
+
+### 9.1 Qué se corrió
+
+- **UICascaron, teléfono y receptor:** los de EJ-N13.7 §9.1 (`v0.5.3`, `48fd43b`; moto g42, Android 13, arm64-v8a, WebView 159.0.8154.107). El receptor, con `FC_INGRESO=Api` y una cuenta descartable de `guion.sh cuenta-nueva`.
+- **Tres APK con la misma llave:** `FC_INGRESO=Ninguno FC_DESBLOQUEO=Ninguno` (53.285.280 B), `FC_INGRESO=Api` (52.950.534 B) y `FC_DESBLOQUEO=Sistema` (53.285.357 B), instalados uno encima del otro.
+- **El contenido de la cámara:** el contenido v1 de EJ-N13.3 (`Demo/src/UICascaron.Content` de `v0.5.3`, con Formulario y Actas) publicado por el canal de la app como 1.3.0, con su definición `poc-formulario` v1.
+- **Fecha:** 2026-12-19, de 17:30 a 17:49 (hora del teléfono).
+
+### 9.2 Resultado, paso por paso
+
+| Paso | Qué pasa | Captura |
+| --- | --- | --- |
+| 1. Sin servidor | `guion.sh parar`: «salud falla», «red: RedSinServidor». Banda «Sin acceso al servidor. Hay red pero el servidor no responde. Reintentando…»; la nota se guarda igual («Notas guardadas: 1») | `capturas/0.5.3-telefono-1-sin-servidor-nota-guardada.png` |
+| 2. Vuelve el receptor | `guion.sh servir`: a los 14 s, «salud ok (HTTP 200)», «red: EnLinea», sin tocar la app | `capturas/0.5.3-telefono-2-vuelve-en-linea.png` |
+| 3. Ingreso (APK `Api`) | «Ingresá con tu cuenta», usuario y clave | `capturas/0.5.3-telefono-3-ingreso.png` |
+| 4. Sesión | `POST /sesion/ingreso` → 200; «sesión: Encuestador» y «Cerrar sesión» en Inicio | `capturas/0.5.3-telefono-4-sesion.png` |
+| 5. Diagnóstico, «Red» | «Acción sesion.ingresar: SoloEnLinea: bloqueada — Ya ingresaste» y las llamadas a la API | `capturas/0.5.3-telefono-5-diagnostico-red.png` |
+| 6. Contenido de EJ-N13.3 | Dos arranques: «activada 1.3.0+local», «definición poc-formulario v1: al día». Navegación abajo con Inicio, Formulario y Actas | `capturas/0.5.3-telefono-6-contenido-ej-n13.3.png` |
+| 7. «Agregar foto», primera vez | El diálogo del sistema para la cámara | `capturas/0.5.3-telefono-7-camara-permiso-del-sistema.png` |
+| 8. «No permitir» | «cámara: permiso Camera → Negado»; banda «Sin permiso para la cámara» | `capturas/0.5.3-telefono-8-camara-negada.png` |
+| 9. Segunda vez | El cascarón explica antes («Permiso para la cámara», «Ahora no» y «Continuar»). «Ahora no» deja la misma banda del paso 8 | `capturas/0.5.3-telefono-9-camara-ahora-no-o-continuar.png` |
+| 10. Permitir y cancelar | «Continuar», «Solo esta vez»: «Concedido»; se abre la cámara y se vuelve sin sacar foto: «cámara: la persona canceló», sin foto ni banda | `capturas/0.5.3-telefono-10-camara-cancelada.png` |
+| 11. Desbloqueo `Sistema`, sin PIN | Abre el pedido del sistema «Usar la seguridad del teléfono». Las capturas de la app salen vacías (0 bytes, FLAG_SECURE) | — |
+
+### 9.3 Las órdenes, como las corre el lector
+
+Las de EJ-N13.7 §9.3 dejan la app instalada y en línea, con el teléfono por USB en la máquina del receptor (`adb reverse tcp:18750 tcp:18750`, `FC_URL_CANAL=https://localhost:18750`). Después:
+
+```bash
+bash scripts/guion.sh parar                       # paso 1: sin servidor; tocar «Guardar una nota»
+FC_PUERTO=18750 bash scripts/guion.sh servir      # paso 2: vuelve solo a «En línea»
+# pasos 3 a 5: la cuenta
+bash scripts/guion.sh cuenta-nueva encuestador "Encuestador"   # anotá la clave: se muestra una sola vez
+bash scripts/guion.sh parar
+FC_INGRESO=Api FC_PUERTO=18750 bash scripts/guion.sh servir
+FC_INGRESO=Api FC_RID=android-arm64 FC_URL_CANAL=https://localhost:18750 bash scripts/guion.sh apk
+bash scripts/guion.sh instalar
+# paso 11: el desbloqueo del sistema (el teléfono necesita bloqueo de pantalla)
+FC_DESBLOQUEO=Sistema FC_RID=android-arm64 FC_URL_CANAL=https://localhost:18750 bash scripts/guion.sh apk
+bash scripts/guion.sh instalar
+adb logcat -d -v time | grep 'I/FC'
+```
+
+### 9.4 Diferencias entre la corrida y las órdenes del lector
+
+- **El adb y el receptor en máquinas distintas,** unidas por un túnel ssh, como en EJ-N13.7 §9.4. Instalar fue con `adb install -r`: `guion.sh instalar` queda **SIN VERIFICAR**.
+- **El receptor** corrió con `FC_INGRESO=Api` desde el principio, y la cuenta se creó antes. Al terminar se borraron la cuenta (`salida/cuentas.json`) y la clave.
+- **Sin red (modo avión) no se corrió:** el teléfono no era de pruebas y no se tocó su red. Sólo «sin servidor».
+- **El contenido de EJ-N13.3** se copió en la app como un segundo proyecto de contenido (`FC_CONTENIDO=src/Poc.Content`), con los `ProjectReference` cambiados por el paquete `UICascaron.Content.Kit`, y se publicó como 1.3.0 (`versionado/contenido.json` en 1.3.0 durante `publicar v1`) con `FC_DEFINICION=poc-formulario guion.sh definicion v1`. El lector no tiene este paso: la plantilla no trae el Formulario.
+- **La foto no se sacó:** no hubo autorización. El envío con foto y el `PUT` de fotos quedan **SIN VERIFICAR** en el teléfono.
+- **El desbloqueo correcto** queda **SIN VERIFICAR:** no se ingresó ninguna credencial del teléfono. Las capturas de la app con `Sistema` salen vacías por FLAG_SECURE; el paso 11 se documenta con el registro.
+
+### 9.5 Hallazgos
+
+- **adb reverse anda en el teléfono** también con la cuenta: el ingreso, la salud y el canal pasaron por `localhost:18750`.
+- **C-16 cumple:** con el teclado abierto, el campo con foco quedó entero sobre el teclado (Edad, Nombre y Medida del Formulario; la clave del ingreso): el campo baja a 1.446 px como máximo y el teclado empieza en 1.522 px (1.409 px en el ingreso).
+- **El botón «Ingresar» queda debajo del pie fijo** («En línea», «Por enviar», versión) en la pantalla del teléfono: hay que desplazar para tocarlo.
+- **La sesión no sobrevive a un arranque en frío:** después de reiniciar la app, vuelve «Ingresá con tu cuenta».
+- **«-32003» no se ve:** la banda dice el motivo a la persona; el código (`PermisoDenegado`) queda en el puente y no sale en el registro `FC`.
+- **Con la cámara abierta, el sistema mató la app** la primera vez (`lowmemorykiller`, `oom_score_adj` 700, 283.720 kB). Al volver arrancó en frío; el formulario siguió en el paso 2. El reintento llegó a «la persona canceló».
+- **El autocompletado del teclado del teléfono** ofreció un usuario guardado en el campo «Usuario». Hubo un ingreso con 401 antes del correcto (paso 5, «401 … 31 B»). En un teléfono de campo compartido, conviene `autocomplete="off"` o la marca de Android para no autocompletar.
+
+### 9.6 Salida
+
+```text
+I/FC (<pid>): red: salud falla (WebException: connection closed)
+I/FC (<pid>): red: RedSinServidor (señal SaludFalla; sistema con internet)
+I/FC (<pid>): red: salud ok (HTTP 200)
+I/FC (<pid>): red: EnLinea (señal SaludOk; sistema con internet)
+receptor: ingreso api: entró u-…; POST /sesion/ingreso - 200
+I/FC (<pid>): actualizador: activada 1.3.0+local (desde staging)
+I/FC (<pid>): consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.3.0+local); definición poc-formulario v1: al día
+I/FC (<pid>): cámara: permiso Camera → Negado
+I/FC (<pid>): cámara: permiso Camera → Concedido
+I/FC (<pid>): cámara: la persona canceló
+# FC_DESBLOQUEO=Sistema, sin PIN
+I/FC (<pid>): sesión: al arrancar Bloqueada
+I/FC (<pid>): sesión: pantalla propia DesbloqueoPage
+I/FC (<pid>): contenido: carga iniciada con la app bloqueada (1.3.0+local); cuenta al desbloquear si no llegó Listo
+```
+
+### 9.7 El desbloqueo con Sistema
+
+La misma app, ahora con el teléfono protegido por un PIN (bloqueo de pantalla), sin receptor. El APK de `Sistema` se instaló encima del de `Ninguno`, con la misma llave, sin desinstalar; al final se volvió a instalar encima el de `Ninguno`.
+
+```bash
+# el teléfono tiene bloqueo de pantalla (PIN)
+FC_DESBLOQUEO=Sistema FC_RID=android-arm64 FC_URL_CANAL=https://localhost:18750 bash scripts/guion.sh apk
+bash scripts/guion.sh instalar                    # encima de la app ya instalada
+adb logcat -c; adb shell am start -n com.ejemplo.guiamovil/crc6482ae131911b528f2.MainActivity
+# en el diálogo del sistema, el PIN del teléfono y Enter
+adb logcat -d -v time | grep 'I/FC' | grep 'sesión'
+adb shell am force-stop com.ejemplo.guiamovil     # y abrir de nuevo
+FC_DESBLOQUEO=Ninguno FC_RID=android-arm64 FC_URL_CANAL=https://localhost:18750 bash scripts/guion.sh apk
+bash scripts/guion.sh instalar
+```
+
+| Paso | Qué pasa |
+| --- | --- |
+| 1. Abrir | Al frente, la ventana `BiometricPrompt` del sistema: «Usar la seguridad del teléfono», «Confirmá para proteger la app con la seguridad de este teléfono.» y el campo del PIN, con el foco. La app queda detrás («al arrancar Bloqueada», `DesbloqueoPage`) |
+| 2. Cancelar | En Android 13, con PIN, el diálogo ocupa la pantalla entera y no tiene botón «Cancelar» ni zona libre fuera del panel; tocar fuera del campo no lo cierra. Cancelar con Atrás no se probó: **SIN VERIFICAR** |
+| 3. El PIN del teléfono | «cofre configurado», «puerta abierta con la seguridad del teléfono», `Bloqueada --DesbloqueoExitoso--> Activa`. Inicio se lee entero (`uiautomator dump`): «Inicio», «Novedades de esta versión», contenido 1.3.0+local y la banda «Sin acceso al servidor», porque no hay receptor. Inicio no necesita el receptor. La captura de pantalla sale vacía (0 bytes): FLAG_SECURE |
+| 4. Cerrar y abrir | `am force-stop` y abrir: «al arrancar Bloqueada» y otra vez el diálogo, ahora «Desbloquear» y «Usá la seguridad del teléfono para entrar.». Sin el PIN, `am force-stop` cierra la app y el diálogo se va con ella |
+| 5. `Ninguno` encima | Se instala sin desinstalar y queda cerrada |
+
+```text
+# 1. primer arranque
+I/FC (<pid>): sesión: al arrancar Bloqueada
+I/FC (<pid>): sesión: pantalla propia DesbloqueoPage
+# 3. el PIN del teléfono
+I/FC (<pid>): sesión: cofre configurado (clave de datos nueva, sellada por la clave del sistema)
+I/FC (<pid>): sesión: puerta abierta con la seguridad del teléfono
+I/FC (<pid>): sesión: Bloqueada --DesbloqueoExitoso--> Activa
+# 4. después de am force-stop
+I/FC (<pid>): sesión: al arrancar Bloqueada
+I/FC (<pid>): sesión: pantalla propia DesbloqueoPage
 ```

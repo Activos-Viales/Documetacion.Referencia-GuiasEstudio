@@ -10,6 +10,7 @@
 6. Salida (con extractos en 6.1 y 6.3)
 7. Corrida con la plantilla 0.1.3: de v1 a v2 y la vuelta atrás
 8. Corrida con la plantilla 0.1.5: sin el rodeo
+9. Corrida en un teléfono con UICascaron 0.5.3
 
 ## 1. Qué se corrió
 
@@ -1376,4 +1377,97 @@ En staging: nada (se activa en el próximo arranque en frío)
 Fallidas en este teléfono: 1.2.0+local
 Última consulta exitosa: 2026-12-11 02:18:23
 Última consulta: 02:18:23 Rechazado FallidaLocal — contenido: 1.2.0+local ya falló en este teléfono; no se reinstala
+```
+
+## 9. Corrida en un teléfono con UICascaron 0.5.3
+
+La app de la plantilla `v0.5.3` repite en un teléfono real lo de §8: la app recién generada, de v1 a v2 por el canal y la vuelta atrás con `publicar sin-listo`. Las capturas anteriores son del emulador; éstas, del teléfono. Marcadores: `<pid>` es el proceso de la app en el registro.
+
+### 9.1 Qué se corrió
+
+- **UICascaron:** etiqueta `v0.5.3` (commit `48fd43b`). Paquetes y plantilla 0.5.3 armados con `Demo/scripts/paquetes.sh` en un feed local, sin token. Cascarón 2.4.0 (build 6), puente 2.3.0, pantallas propias, splash e ícono del estilo. La 0.5.3 corrige un defecto de la 0.5.2: por debajo de 600 px, `.fc-cabecera{overflow:hidden}` recortaba el menú ⋮ y «Diagnóstico» no se podía tocar (`git diff v0.5.2 v0.5.3`: `app.css`, la barra con `overflow` visible, y `MainLayout.razor`, la cifra del estado).
+- **Teléfono:** Motorola moto g42, Android 13, arm64-v8a, WebView 159.0.8154.107, pantalla 1080×2400. Por USB.
+- **App:** `GuiaMovil`, `com.ejemplo.guiamovil`, APK de Debug `android-arm64` con `FC_DESBLOQUEO=Ninguno`, 53.285.280 bytes. Receptor didáctico de la app (`guion.sh servir`) con el certificado de demostración (SAN `localhost` y `127.0.0.1`).
+- **Fecha:** 2026-12-19, de 17:18 a 17:30 (hora del teléfono).
+
+### 9.2 Resultado, paso por paso
+
+| Paso | Qué pasa | Captura |
+| --- | --- | --- |
+| 1. Primer arranque | Splash con el emblema del estilo sobre el color de marca | `capturas/0.5.3-telefono-1-splash.png` |
+| 2. Inicio | «red: salud ok (HTTP 200)», «activada la semilla 1.0.0+local», «puente Listo(1.0.0+local)». Una sola barra arriba, la del contenido: sin barra nativa | `capturas/0.5.3-telefono-2-inicio.png` |
+| 3. Menú ⋮ | Se abre entero por debajo de la barra: «Diagnóstico» primero, después «Versiones». Se toca | `capturas/0.5.3-telefono-3-menu-diagnostico.png` |
+| 4. Diagnóstico | Pantalla nativa con su barra: cascarón 2.4.0 (build 6), puente 2.3.0, canal `https://localhost:18750/` | `capturas/0.5.3-telefono-4-diagnostico.png` |
+| 5. `publicar v2` y dos arranques | En el primero, «1.1.0+local preparada»; en el segundo, «activada 1.1.0+local (desde staging)» y la línea de la versión 2 | `capturas/0.5.3-telefono-5-v2.png` |
+| 6. Diagnóstico | «current / previous: 1.1.0+local / 1.0.0+local» | `capturas/0.5.3-telefono-6-v2-current-previous.png` |
+| 7. `publicar sin-listo`, arranques 1 y 2 | «1.2.0+local preparada»; después «activada 1.2.0+local», «sin Listo a los 10 s»: se dibuja | `capturas/0.5.3-telefono-7-sin-listo-activa.png` |
+| 8. Diagnóstico sin Listo | El menú ⋮ sigue llevando a «Diagnóstico»: «Marca «pendiente»: 1.2.0+local» | `capturas/0.5.3-telefono-8-sin-listo-diagnostico.png` |
+| 9. Arranques 3 y 4 | «sigue pendiente de Listo (1 de 2)»; después «rollback… queda como fallida», «vuelve a previous 1.1.0+local», «Rechazado FallidaLocal» | `capturas/0.5.3-telefono-9-vuelve-a-1.1.0.png` |
+| 10. Diagnóstico | «current / previous: 1.1.0+local / —», «Fallidas en este teléfono: 1.2.0+local» | `capturas/0.5.3-telefono-10-fallida-current-previous.png` |
+
+La barra de estado de las capturas está en el modo demo del sistema (reloj fijo en 12:00, sin notificaciones).
+
+### 9.3 Las órdenes, como las corre el lector
+
+Con el teléfono por USB en la misma máquina que el receptor: `adb reverse` hace que `localhost:18750` del teléfono sea el puerto 18750 de esa máquina, sin DNS ni túnel.
+
+```bash
+# 1 a 3. La app con la plantilla 0.5.3, claves, contenido v1, semilla y verificación (como en §8.3, con 0.5.3)
+bash scripts/contenedor.sh dotnet new install UICascaron.Templates::0.5.3
+bash scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+cd GuiaMovil
+for p in claves "publicar v1" firmar semilla verificar tls; do bash scripts/guion.sh $p; done   # tls: SAN localhost y 127.0.0.1
+
+# 4. Receptor, reenvío del teléfono y APK
+FC_PUERTO=18750 bash scripts/guion.sh servir
+adb reverse tcp:18750 tcp:18750
+FC_DESBLOQUEO=Ninguno FC_RID=android-arm64 FC_URL_CANAL=https://localhost:18750 bash scripts/guion.sh apk
+bash scripts/guion.sh instalar
+
+# 5 a 8. v2 y sin-listo como en §8.3; cada arranque en frío y «Diagnóstico» (menú ⋮) como en §3
+# 9. Al terminar
+adb reverse --remove tcp:18750
+bash scripts/guion.sh parar
+```
+
+### 9.4 Diferencias entre la corrida y las órdenes del lector
+
+- **El adb y el receptor estaban en máquinas distintas.** El teléfono estaba por USB en una máquina y el receptor en otra. `adb reverse` lleva el puerto a la máquina del servidor adb, así que un túnel ssh (`ssh -R 127.0.0.1:18750:127.0.0.1:18750`) unió el 18750 de esa máquina con el del receptor. Para la app da lo mismo: ve `https://localhost:18750`.
+- **Instalar:** con `adb install -r` y `am start`, no con `guion.sh instalar` (que llama a `adb` directo). Esa orden queda **SIN VERIFICAR**.
+- **Paquetes:** feed local y `nuget.config` con la fuente `local`, como en §8.4; `dotnet new install` con la ruta del `.nupkg`. Con token: **SIN VERIFICAR**.
+- **El receptor** corrió con `FC_INGRESO=Api`, para EJ-N13.9 §9; el canal no pide cuenta y esta app es la de `FC_INGRESO=Ninguno`. Los nombres de Docker llevaron un prefijo propio (`FC_PREFIJO`).
+- **La espera** de cada arranque fue de 40 s. «Diagnóstico» se abrió con dos toques (⋮ y la opción) y se leyó también con `uiautomator dump`.
+
+### 9.5 Hallazgos
+
+- **El menú ⋮ de la 0.5.3 se toca en el teléfono** (1080 px de ancho con la densidad del teléfono, por debajo de 600 px CSS): el panel sale entero y «Diagnóstico» abre la pantalla. El defecto de la 0.5.2 no aparece.
+- **C-1 cumple:** cada pantalla muestra una sola barra arriba (Inicio, la del contenido; Diagnóstico, la nativa).
+- **C-31, en parte:** sin barra nativa en ninguna fase, y con el contenido sin Listo el menú del contenido sigue llevando a «Diagnóstico» (paso 8). Un contenido que no se dibuja no tiene ese camino: no se probó.
+- **El título de Diagnóstico se corta** («Diagnóst…») con «Actualizar» a la derecha.
+- **adb reverse anda en el teléfono:** la primera consulta ya fue «salud ok (HTTP 200)».
+
+### 9.6 Salida
+
+> **Extracto.** Líneas `I/FC` de `actualizador`, `consulta (`, `Listo(` y `sin Listo` de los arranques 2 a 7 (pasos 5, 7 y 9).
+
+```text
+I/FC      (<pid>): t=7891ms puente Listo(1.0.0+local)
+I/FC      (<pid>): t=11671ms consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.1.0+local preparada; se activa en el próximo arranque en frío
+I/FC      (<pid>): t=3628ms actualizador: activada 1.1.0+local (desde staging)
+I/FC      (<pid>): t=7619ms puente Listo(1.1.0+local)
+I/FC      (<pid>): t=8076ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.1.0+local)
+I/FC      (<pid>): t=7945ms puente Listo(1.1.0+local)
+I/FC      (<pid>): t=11986ms consulta (ArranqueEnFrio): Preparado Ninguno — contenido: 1.2.0+local preparada; se activa en el próximo arranque en frío
+I/FC      (<pid>): t=3660ms actualizador: activada 1.2.0+local (desde staging)
+I/FC      (<pid>): t=3660ms actualizador: retención: borrada 1.0.0+local
+I/FC      (<pid>): t=14009ms contenido: consulta del arranque en frío (sin Listo a los 10 s)
+I/FC      (<pid>): t=14494ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)
+I/FC      (<pid>): t=3465ms actualizador: 1.2.0+local sigue pendiente de Listo (1 de 2 cargas sin Listo); se reintenta
+I/FC      (<pid>): t=13816ms contenido: consulta del arranque en frío (sin Listo a los 10 s)
+I/FC      (<pid>): t=14298ms consulta (ArranqueEnFrio): AlDia Ninguno — contenido: al día (1.2.0+local)
+I/FC      (<pid>): t=3693ms actualizador: rollback: 1.2.0+local empezó a cargar 2 veces sin confirmar Listo; queda como fallida
+I/FC      (<pid>): t=3693ms actualizador: vuelve a previous 1.1.0+local
+I/FC      (<pid>): t=3693ms actualizador: retención: borrada 1.2.0+local
+I/FC      (<pid>): t=7842ms puente Listo(1.1.0+local)
+I/FC      (<pid>): t=8378ms consulta (ArranqueEnFrio): Rechazado FallidaLocal — contenido: 1.2.0+local ya falló en este teléfono; no se reinstala
 ```

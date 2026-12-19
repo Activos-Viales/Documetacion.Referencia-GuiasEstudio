@@ -15,6 +15,7 @@
 11. Corrida con UICascaron 0.5.0
 12. Corrida con UICascaron 0.5.1
 13. Corrida con UICascaron 0.5.2
+14. Corrida con UICascaron 0.5.3
 
 ## 1. Qué se corrió
 
@@ -1587,4 +1588,99 @@ OK    Cámara sincamara: la banda del campo dice el mensaje del cascarón («Est
 OK    Cámara sincamara: sin errores de consola ()
 
 179 comprobaciones OK, 0 fallas
+```
+
+## 14. Corrida con UICascaron 0.5.3
+
+La etiqueta `v0.5.3` (commit `48fd43ba26c1d4ef404ef5002dc58fe6cb629b07`), en un clon aparte con `git checkout -q v0.5.3`; 2026-12-19. Arregla el menú ⋮ de §13, que la cabecera recortaba por debajo de 600 px. Por debajo de 600 px, además, la versión sale de la cabecera, el chip de red muestra sólo el punto, «Por enviar» y «Rechazadas» muestran sólo la cifra (el texto queda en `title`) y los chips de Inicio pasan a otro renglón si no entran. Lo demás de §13 no se repitió: sólo el recorrido, las capturas con la cabecera o el menú y `camara-no-disponible.mjs`. La compilación (`fc-demo-build:f327f6144f9b`), la imagen de Playwright y el puente (2.3.0) son los de §13.
+
+**Resultado: 219 comprobaciones OK, 0 fallas** (179 en `v0.5.2`). Código de salida 0.
+
+### Las órdenes
+
+Las de §13 con la etiqueta nueva, y la orden de §8 con `camara-no-disponible.mjs`:
+
+```bash
+git checkout -q v0.5.3
+Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh
+```
+
+Se corrieron con contenedores sueltos, como en §11 a §13: `<volumen>-nuget` y `<volumen>-home` reemplazan `fc-nuget` y `fc-home`, `<tmp>/npm` reemplaza `fc-npm` y `<contenedor>` reemplaza `fc-content-navegador-$$`.
+
+### Las capturas de `capturas/`
+
+Se compararon por hash, píxel a píxel y a la vista con las de `capturas/`. Todas tienen otro hash y todas siguen siendo de 412 × 915.
+
+- **Reemplazadas, con el mismo nombre y su `.txt` (25):** las 25 de §13 que muestran la cabecera. En todas cambia la cabecera (y = 12 a 50): sin la versión, el punto de la red y la cifra de «Por enviar».
+  - `41-menu-abierto` muestra ahora el menú abierto, con «Diagnóstico» y «Versiones» debajo de la cabecera.
+  - En `42-estado-rechazadas`, «Rechazadas» ya no se corta: queda la cifra 2.
+  - `14-formulario-camara-no-disponible` sale de `camara-no-disponible.mjs`, con el mismo texto que en §13.
+- **Sin reemplazar (10):** `21`, `23`, `25`, `26`, `26a` a `26d`, `29` y `30`, las pantallas de ingreso sin la cabecera. Cambian el pie corrido y el tono del botón, como en §13; a la vista son iguales.
+- **No se copiaron:** `43` (412 × 520), `44`, `45` y la nueva `46-telefono-menu-letra-200` (360 × 800).
+
+### Diferencias con la corrida de la 0.5.2
+
+Las 179 comprobaciones de §13 dan lo mismo, salvo las claves de idempotencia, que son aleatorias. Se suman 40, todas de «Teléfono», a 360 × 800 y a 412 × 915, con la letra al 100 % y al 200 %. Miden la cabecera (60 px de alto, el título y el estado sin recortes, la versión oculta), los chips de Inicio, que no se enciman, y el menú ⋮: las dos opciones quedan dentro de la pantalla y se pueden tocar.
+
+### Salida completa
+
+Paso 1 (código de salida 0):
+
+```text
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v1/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/v2/
+    0 Advertencia(s)
+    0 Errores
+  UICascaron.Content -> /trabajo/sl/
+```
+
+Paso 2 (código de salida 0). Sólo las líneas nuevas; las otras 179 son las de §13:
+
+```text
+OK    Teléfono 360×800 100 %: la cabecera sigue midiendo 60 px de alto (60 px)
+OK    Teléfono 360×800 100 %: el título de la cabecera entra sin recortarse ni «…» (scrollWidth 163, clientWidth 163)
+OK    Teléfono 360×800 100 %: la versión de la cabecera, si se muestra, no se recorta (no se muestra)
+OK    Teléfono 360×800 100 %: el estado de la cabecera no se recorta (línea: scrollWidth 73, clientWidth 73; botón: scrollWidth 73, clientWidth 73)
+OK    Teléfono 360×800 100 %: los 3 chips de Inicio no se enciman entre sí
+OK    Teléfono 360×800 100 %: el menú ⋮ abierto muestra «Diagnóstico» (puente simulado 2.3.0) y «Versiones» (opciones: menu-diagnostico, menu-versiones)
+OK    Teléfono 360×800 100 %: la opción menu-diagnostico del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 360×800 100 %: la opción menu-diagnostico del menú ⋮ queda dentro de la pantalla (caja 132,62 223×48 en 360×800)
+OK    Teléfono 360×800 100 %: la opción menu-versiones del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 360×800 100 %: la opción menu-versiones del menú ⋮ queda dentro de la pantalla (caja 132,110 223×48 en 360×800)
+OK    Teléfono 360×800 200 %: la cabecera sigue midiendo 60 px de alto (60 px)
+OK    Teléfono 360×800 200 %: el título de la cabecera entra sin recortarse ni «…» (scrollWidth 162, clientWidth 162)
+OK    Teléfono 360×800 200 %: la versión de la cabecera, si se muestra, no se recorta (no se muestra)
+OK    Teléfono 360×800 200 %: el estado de la cabecera no se recorta (línea: scrollWidth 74, clientWidth 74; botón: scrollWidth 74, clientWidth 74)
+OK    Teléfono 360×800 200 %: los 3 chips de Inicio no se enciman entre sí
+OK    Teléfono 360×800 200 %: el menú ⋮ abierto muestra «Diagnóstico» (puente simulado 2.3.0) y «Versiones» (opciones: menu-diagnostico, menu-versiones)
+OK    Teléfono 360×800 200 %: la opción menu-diagnostico del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 360×800 200 %: la opción menu-diagnostico del menú ⋮ queda dentro de la pantalla (caja 45,71 310×76 en 360×800)
+OK    Teléfono 360×800 200 %: la opción menu-versiones del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 360×800 200 %: la opción menu-versiones del menú ⋮ queda dentro de la pantalla (caja 45,146 310×76 en 360×800)
+OK    Teléfono 412×915 100 %: la cabecera sigue midiendo 60 px de alto (60 px)
+OK    Teléfono 412×915 100 %: el título de la cabecera entra sin recortarse ni «…» (scrollWidth 215, clientWidth 215)
+OK    Teléfono 412×915 100 %: la versión de la cabecera, si se muestra, no se recorta (no se muestra)
+OK    Teléfono 412×915 100 %: el estado de la cabecera no se recorta (línea: scrollWidth 73, clientWidth 73; botón: scrollWidth 73, clientWidth 73)
+OK    Teléfono 412×915 100 %: los 3 chips de Inicio no se enciman entre sí
+OK    Teléfono 412×915 100 %: el menú ⋮ abierto muestra «Diagnóstico» (puente simulado 2.3.0) y «Versiones» (opciones: menu-diagnostico, menu-versiones)
+OK    Teléfono 412×915 100 %: la opción menu-diagnostico del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 412×915 100 %: la opción menu-diagnostico del menú ⋮ queda dentro de la pantalla (caja 184,62 223×48 en 412×915)
+OK    Teléfono 412×915 100 %: la opción menu-versiones del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 412×915 100 %: la opción menu-versiones del menú ⋮ queda dentro de la pantalla (caja 184,110 223×48 en 412×915)
+OK    Teléfono 412×915 200 %: la cabecera sigue midiendo 60 px de alto (60 px)
+OK    Teléfono 412×915 200 %: el título de la cabecera entra sin recortarse ni «…» (scrollWidth 214, clientWidth 214)
+OK    Teléfono 412×915 200 %: la versión de la cabecera, si se muestra, no se recorta (no se muestra)
+OK    Teléfono 412×915 200 %: el estado de la cabecera no se recorta (línea: scrollWidth 74, clientWidth 74; botón: scrollWidth 74, clientWidth 74)
+OK    Teléfono 412×915 200 %: los 3 chips de Inicio no se enciman entre sí
+OK    Teléfono 412×915 200 %: el menú ⋮ abierto muestra «Diagnóstico» (puente simulado 2.3.0) y «Versiones» (opciones: menu-diagnostico, menu-versiones)
+OK    Teléfono 412×915 200 %: la opción menu-diagnostico del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 412×915 200 %: la opción menu-diagnostico del menú ⋮ queda dentro de la pantalla (caja 45,71 362×76 en 412×915)
+OK    Teléfono 412×915 200 %: la opción menu-versiones del menú ⋮ se puede tocar (en el centro de su caja está la opción)
+OK    Teléfono 412×915 200 %: la opción menu-versiones del menú ⋮ queda dentro de la pantalla (caja 45,146 362×76 en 412×915)
+
+219 comprobaciones OK, 0 fallas
 ```
