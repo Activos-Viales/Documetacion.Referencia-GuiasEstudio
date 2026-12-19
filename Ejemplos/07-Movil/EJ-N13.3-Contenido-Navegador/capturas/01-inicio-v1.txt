@@ -1,3 +1,3 @@
 Inicio del contenido v1 (1.0.0) con la definición v1: versiones de contenido, definición, puente y capacidades.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:20:44.477Z; NO es el cascarón ni el teléfono.
-Comprobado: versiones 1.0.0 / v1 / 2.2.0, Listo(1.0.0) recibido por el puente, sobre JSON-RPC 2.0 con v, CSP sin violaciones.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:41:26.161Z; NO es el cascarón ni el teléfono.
+Comprobado: versiones 1.0.0 / v1 / 2.3.0, Listo(1.0.0) recibido por el puente, sobre JSON-RPC 2.0 con v, CSP sin violaciones.

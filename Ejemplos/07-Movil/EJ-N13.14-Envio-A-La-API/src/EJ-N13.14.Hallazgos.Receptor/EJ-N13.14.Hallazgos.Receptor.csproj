@@ -17,7 +17,7 @@
     <!-- Dónde queda cada envío: una base SQLite, con un índice único sobre la clave. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
     <!-- No se usa directo: llega con JwtBearer en 10.0.2, que tiene un aviso de seguridad (NU1903). Referenciarlo
-         acá lo sube a la versión de ../../../Directory.Packages.props (10.0.16), como el receptor de UICascaron v0.5.0. -->
+         acá lo sube a la versión de ../../../Directory.Packages.props (10.0.16), como el receptor de UICascaron v0.5.1. -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
   </ItemGroup>
 
