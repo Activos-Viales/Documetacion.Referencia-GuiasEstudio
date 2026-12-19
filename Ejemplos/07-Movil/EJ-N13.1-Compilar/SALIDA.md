@@ -13,6 +13,7 @@
 9. Desde la máquina: la imagen, `dotnet new` con `contenedor.sh` y los guiones de la app (2026-12-10)
 10. Con la 0.1.5: el camino del lector sin los rodeos de §9 (2026-12-11)
 11. Con la 0.2.0: el camino del lector sin `bash` en la primera llamada, y los dos cortes de la migración (2026-12-18)
+12. Corrida con UICascaron 0.5.0: el camino del lector con `@0.5.0` (2026-12-19)
 
 ## 1. Qué se corrió
 
@@ -1104,4 +1105,168 @@ ERROR al compilar.
     0 Advertencia(s)
     1 Errores
 rc=1
+```
+
+## 12. Corrida con UICascaron 0.5.0: el camino del lector con `@0.5.0` (2026-12-19)
+
+### 12.1 Qué se corrió
+
+Las órdenes de §11.3 con la etiqueta `v0.5.0` (`e91bd96`), en una máquina sin `dotnet`, con la plantilla instalada como `UICascaron.Templates@0.5.0`.
+
+- **Imagen:** `fc-demo-build:f327f6144f9b` (id `sha256:46289915b34c…`): la receta `Demo/contenedor/Dockerfile` de `v0.5.0` da la misma huella. Dentro, SDK 10.0.400.
+- **Paquetes:** sin token, `UICascaron.Core`, `.Content.Kit`, `.Tools`, `.Receptor` y `.Templates` 0.5.0 en un feed local armado con `scripts/paquetes.sh salida/feed` desde la máquina (rc 0, 22 s). GitHub Packages: SIN VERIFICAR.
+- **App:** `GuiaMovil`, `--prefijo com.ejemplo`. **Recursos de cada contenedor:** 2 CPU y 4 GB. **Fecha:** 2026-12-19, de 12:18 a 12:21 UTC.
+
+### 12.2 Resultado, paso por paso
+
+| Paso | Orden | Qué pasa con la 0.5.0 | Salida |
+| --- | --- | --- | --- |
+| 1. `dotnet new install` | `contenedor.sh dotnet new install UICascaron.Templates@0.5.0` | «UICascaron.Templates@0.5.0 instaló correctamente…», sin el aviso del separador `::` | 0 |
+| 2. La app | `contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo` | «…se creó correctamente.» | 0 |
+| 3. Los guiones | `ls -l scripts/` | Los tres con `-rwxr-xr-x`; `guion.sh` pasa de 45.120 B a 51.037 B | 0 |
+| 4 y 5. Claves y herramientas | `guion.sh claves`; `dotnet tool restore` | `uicascaron.tools` y `uicascaron.receptor` 0.5.0 | 0 |
+| Los tokens | `grep` en `index.html` | `tokens.css` en L21 y `app.css` en L22 (con la 0.2.0, L17 y L18) | 0 |
+| 6. El canal | `publicar v1`, `firmar`, `verificar` | 54 archivos (53 con la 0.2.0), zip de 3.891.517 B; **sin el aviso P12 de `camera.capture`**; «verificar: OK — dev/puente-2…» | 0 |
+| 7. Las dos piezas | `dotnet build` del contenido y del contenedor nativo | 0 advertencias y 0 errores; `com.ejemplo.guiamovil-Signed.apk` (49.410.638 B) en 86 s | 0 |
+| 8. Corte 1 | `FC_OIDC_EMISOR=… scripts/guion.sh verificar` | El mismo mensaje que con la 0.2.0 | **2** |
+| 9. Corte 2 | `-p:FcModoDeIngreso=Oidc` | El mismo error, ahora en `IngresoDelCascaron.targets(42,5)` (antes `(26,5)`) | **1** |
+| El desbloqueo | `grep FcDesbloqueo` en `IngresoDelCascaron.targets` | L29: `Ninguno` por defecto («no se ofrece y auth.enableUnlock contesta -32002») | 0 |
+
+Lo que cambia frente a §11:
+
+1. **El aviso P12 ya no sale.** Con la 0.2.0, `publicar v1` imprimía «aviso P12: optional «camera.capture» no está en el catálogo de este cascarón»; con la 0.5.0 el catálogo del cascarón trae `camera.capture` y `publicar` sólo lista la capacidad entre las `optional`.
+2. **La plantilla se instala con `@`.** `UICascaron.Templates@0.5.0` evita el aviso de desuso de `::`.
+3. **El desbloqueo no se ofrece por defecto** (`FcDesbloqueo=Ninguno`); `-p:FcDesbloqueo=Sistema` lo hace obligatorio.
+
+### 12.3 Las órdenes, como las corre el lector
+
+Las de §11.3 con dos cambios: el clon en la etiqueta `v0.5.0` y la versión de la plantilla con `@`:
+
+```bash
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.0
+```
+
+El resto, sin cambios.
+
+### 12.4 Diferencias entre la corrida y las órdenes del lector
+
+Las de §11.5: la plantilla desde el feed local (`--add-source /work/salida/feed`), el `nuget.config` de la app con el feed `local` y sin la fuente `uicascaron` ni sus credenciales, y volúmenes, contenedores y recursos con otros nombres por `FC_NUGET`, `FC_HOME`, `FC_NOMBRE` y `FC_DOCKER`. De `publicar v1` se quitaron las líneas de `dotnet publish` sobre el recorte y `wasm-tools`, iguales a §11.6. Del corte 2 van las líneas de error y el cierre.
+
+### 12.5 Salida completa
+
+`<usuario>` es el dueño de los archivos y del grupo.
+
+```text
+##### 1. dotnet new install · 2026-12-19T12:18:44Z
+Se instalarán los siguientes paquetes de plantillas:
+   UICascaron.Templates@0.5.0
+
+UICascaron.Templates@0.5.0 instaló correctamente las siguientes plantillas:
+Nombre de la plantilla                                                      Nombre corto    Idioma  Etiquetas                             
+--------------------------------------------------------------------------  --------------  ------  --------------------------------------
+App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)  uicascaron-app  [C#]    Mobile/MAUI/Blazor/WebAssembly/Offline
+
+rc=0
+##### 2. dotnet new uicascaron-app · 2026-12-19T12:18:45Z
+La plantilla "App de UICascaron (contenedor MAUI + contenido Blazor WebAssembly por OTA)" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+
+
+rc=0
+##### 3. ls -l scripts/ · 2026-12-19T12:18:47Z
+total 64
+-rwxr-xr-x 1 <usuario> <usuario>  4880 dic 19 09:18 contenedor.sh
+-rwxr-xr-x 1 <usuario> <usuario> 51037 dic 19 09:18 guion.sh
+-rwxr-xr-x 1 <usuario> <usuario>   853 dic 19 09:18 imagen.sh
+rc=0
+##### feed: nuget.config y feed-local · 2026-12-19T12:19:02Z
+rc=0
+##### 4. scripts/guion.sh claves · 2026-12-19T12:19:02Z
+claves: par ECDSA P-256 de demostración generado.
+  privada (NO se versiona): claves/privada-demo.pem
+  pública (se versiona):    claves/publica-demo.pem
+  keyId:                    demo-2026
+  SPKI en base64:           MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQm53TamN53HnkdF57R5SK5aQOPXOiqbOKVKqyJmqkpjpWoNB1fRwNO6HF/+MF7gs0RkrZ+eLo51qUtT3CqXa0g==
+  huella sha256 del SPKI:   6177d800527cb8219695b73c54bda11605e2531c765ccff997f57316b5f422eb
+rc=0
+##### 5. scripts/contenedor.sh dotnet tool restore · 2026-12-19T12:19:03Z
+Se restauró la herramienta "uicascaron.tools" (versión "0.5.0"). Comandos disponibles: uicascaron
+Se restauró la herramienta "uicascaron.receptor" (versión "0.5.0"). Comandos disponibles: uicascaron-receptor
+
+Restauración realizada correctamente.
+rc=0
+##### grep tokens · 2026-12-19T12:19:04Z
+6:    <!-- viewport-fit=cover: la vista llena la pantalla del teléfono; los rellenos con env(safe-area-inset-*) de app.css
+21:    <link rel="stylesheet" href="_content/UICascaron.Content.Kit/css/tokens.css" />
+22:    <link rel="stylesheet" href="css/app.css" />
+rc=0
+##### 6. publicar v1 · 2026-12-19T12:19:04Z
+
+== publicar v1: contenido 1.0.0+local, sin AOT (P1), archivos planos (C-4)
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Content/GuiaMovil.Content.csproj (en 3,25 s).
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+  GuiaMovil.Content -> /work/salida/publicacion/contenido-1.0.0/
+empaquetar: contenido 1.0.0+local → salida/canal/dev/puente-2/paquetes/contenido-1.0.0.zip
+  archivos: 54 (10053887 B sin comprimir), zip: 3891517 B
+  sha256: 9b3b3991c76c4853548dd865dad48fa5248bc4116fadf458f8c7fd1146f47522
+  compatibleConPuente: >=2.0.0 <3.0.0 (compatible en teoría con: ningún ensayo lo revalidó, P3)
+  requires: [auth.session >=2.0.0 <3.0.0]  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+  Sigue: «firmar» para que el índice del canal lo ofrezca.
+rc=0
+##### 7. firmar · 2026-12-19T12:19:17Z
+
+== firmar: índice de dev/puente-2 (expires = ahora + 30 días)
+firmar: salida/canal/dev/puente-2/indice.json (521 B) firmado con demo-2026
+  emitido 2026-12-19 12:19Z · expires 2027-01-18 12:19Z
+  contenido: [1.0.0+local]
+  definiciones: []
+  retiradas: [] · definiciones retiradas: []
+rc=0
+##### 8. verificar · 2026-12-19T12:19:18Z
+verificar: OK — dev/puente-2, firmado por demo-2026, vence el 2027-01-18, 1 contenido(s) y 0 definición(es) con size y sha256 correctos.
+rc=0
+##### 9. build Content · 2026-12-19T12:19:19Z
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos están actualizados para la restauración.
+  GuiaMovil.Content -> /work/src/GuiaMovil.Content/bin/Release/net10.0/GuiaMovil.Content.dll
+  GuiaMovil.Content (Blazor output) -> /work/src/GuiaMovil.Content/bin/Release/net10.0/wwwroot
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:02.67
+rc=0
+##### 10. build Shell · 2026-12-19T12:19:23Z
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado /work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj (en 14,67 s).
+  XAML source generation is enabled (MauiXamlInflator=SourceGen). This generates C# code from XAML at compile time for better performance. To disable, remove the MauiXamlInflator line from your .csproj file (reverts to configuration-based defaults: Runtime in Debug, XamlC in Release).
+  GuiaMovil.Shell -> /work/src/GuiaMovil.Shell/bin/Debug/net10.0-android/android-x64/GuiaMovil.Shell.dll
+
+Compilación correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:01:25.11
+rc=0 (86 s)
+##### apk · 2026-12-19T12:20:49Z
+com.ejemplo.guiamovil-Signed.apk 49410638
+##### fin · 2026-12-19T12:20:49Z
+##### FC_OIDC_EMISOR · 2026-12-19T12:21:00Z
+guion: FC_OIDC_EMISOR ya no existe (ADR-0002): usá FC_INGRESO=Api (receptor con cuentas) o FC_INGRESO=Oidc con FC_OIDC_AUTORIDAD
+rc=2
+##### -p:FcModoDeIngreso · 2026-12-19T12:21:00Z
+    0 Advertencia(s)
+    1 Errores
+ERROR al compilar.
+/work/src/GuiaMovil.Shell/IngresoDelCascaron.targets(42,5): error : FcModoDeIngreso ya no existe (ADR-0002). El modo sale de FcIngreso: Formulario → -p:FcIngreso=Api (con -p:FcApiUrl, por defecto FcReceptorUrl); Navegador → -p:FcIngreso=Oidc con -p:FcOidcAutoridad. [/work/src/GuiaMovil.Shell/GuiaMovil.Shell.csproj::TargetFramework=net10.0-android]
+rc=1
+##### grep FcDesbloqueo · 2026-12-19T12:21:02Z
+14:    -p:FcDesbloqueo=Ninguno  sin desbloqueo (por defecto): no se ofrece y auth.enableUnlock contesta -32002
+15:    -p:FcDesbloqueo=Sistema  desbloqueo obligatorio con la seguridad del teléfono, con cuenta o sin ella. Si el
+29:    <FcDesbloqueo Condition="'$(FcDesbloqueo)' == ''">Ninguno</FcDesbloqueo>
+36:    <_FcPermiteCopia Condition="'$(FcDesbloqueo)' == 'Sistema'">false</_FcPermiteCopia>
 ```

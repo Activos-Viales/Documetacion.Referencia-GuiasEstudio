@@ -1,3 +1,3 @@
-Sesión oidc bloqueada: puerta «Desbloqueá la app» (en el teléfono el diálogo es del sistema).
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:02.744Z; NO es el cascarón ni el teléfono.
-Comprobado: puerta data-estado=bloqueada y la página oculta.
+Sesión oidc bloqueada con «Bloquear»: puerta «Desbloqueá la app» con el usuario (en el teléfono el diálogo es del sistema).
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:25.655Z; NO es el cascarón ni el teléfono.
+Comprobado: auth.lock simulado, puerta data-estado=bloqueada, la página oculta, documents.list directo -32005.

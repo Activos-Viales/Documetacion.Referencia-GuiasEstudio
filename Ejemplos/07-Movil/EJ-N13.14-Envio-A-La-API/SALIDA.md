@@ -631,3 +631,33 @@ Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration:
 rc=0
 ##### fin 2026-12-18T16:07:02Z
 ```
+
+## Corrida con UICascaron 0.5.0
+
+- **Qué se comparó.** Las versiones que este ejemplo toma de UICascaron no cambian de la 0.2.0 a la 0.5.0: `git diff --stat v0.2.0 v0.5.0 -- Demo/Directory.Build.props Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj Demo/global.json` no lista ningún archivo (rc 0). En `Ejemplos/07-Movil/Directory.Packages.props` y en el comentario del `.csproj` del receptor (L20) cambia sólo el texto «v0.2.0» por «v0.5.0».
+- **El contrato.** La 0.4.0 suma las fotos: el envío trae `Fotos` opcional y las fotos van aparte, por `PUT /respuestas/{clave}/fotos/{id}` (`RecepcionDeFotos.cs`). En `RecepcionDeRespuestas.cs`, el `POST /respuestas` del receptor de UICascaron cambia dos líneas, para conservar las fotos ya recibidas al repetir un envío. Este ejemplo no recibe fotos: un envío sin `Fotos` es el de antes. Que un receptor propio reciba fotos queda SIN VERIFICAR.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, id `212fe4cb7462`, la de las corridas anteriores. Recursos: 2 CPU y 4 GB. Caché NuGet vacía.
+- **Dónde:** una copia del repositorio con su misma estructura (`global.json`, los dos `Directory.Packages.props`, ya con «v0.5.0», y esta carpeta, sin `bin/` ni `obj/`), montada en `/repo`, con `--user` y `HOME=/tmp`, sin `-it`.
+- **Fecha:** 2026-12-19, de 12:24:13 a 12:24:29 UTC.
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| Restaurar | `dotnet restore EJ-N13.14-Envio-A-La-API.slnx` | Los dos proyectos, sin `NU1605` ni `NU1903` | 0 |
+| Probar | `dotnet test EJ-N13.14-Envio-A-La-API.slnx --no-restore` | 10 de 10; ninguna línea con `warn` ni `error` | 0 |
+
+El resultado es el de la cuarta corrida. Las órdenes del lector son las de la tercera corrida, sin cambios. **Diferencias entre la corrida y las órdenes del lector:** las de la cuarta corrida (el guion filtra la salida de `dotnet test` con `grep -E`), y el contenedor corrió con un nombre propio de la corrida.
+
+```text
+##### 2026-12-19T12:24:13Z dotnet --version
+10.0.403
+##### dotnet restore
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+  Determining projects to restore...
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj (in 8.02 sec).
+  Restored /repo/Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/tests/EJ-N13.14.Hallazgos.Receptor.Tests/EJ-N13.14.Hallazgos.Receptor.Tests.csproj (in 8.02 sec).
+rc=0
+##### dotnet test
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - Hallazgos.Receptor.Tests.dll (net10.0)
+rc=0
+##### fin 2026-12-19T12:24:29Z
+```

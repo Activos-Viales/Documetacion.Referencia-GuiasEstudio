@@ -1,3 +1,3 @@
 Sesión oidc sin cuenta y sin conexión: puerta «Ingresá con tu cuenta» con el botón deshabilitado y su motivo.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:01.398Z; NO es el cascarón ni el teléfono.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:24.953Z; NO es el cascarón ni el teléfono.
 Comprobado: puerta data-estado=sinCuenta, puerta-ingresar disabled, motivo-sesion.ingresar «Sin conexión».

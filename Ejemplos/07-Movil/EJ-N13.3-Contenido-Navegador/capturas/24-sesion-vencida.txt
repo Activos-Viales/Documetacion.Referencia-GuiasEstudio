@@ -1,3 +1,3 @@
 Sesión oidc vencida: banda «Tu sesión venció» con reingreso; la encuesta se registró igual y quedó pendiente.
-Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-09T17:54:04.215Z; NO es el cascarón ni el teléfono.
+Chromium headless (playwright-core 1.62.1), puente SIMULADO (Testing/puente-simulado.js), 2026-12-19T12:21:26.359Z; NO es el cascarón ni el teléfono.
 Comprobado: sesion-reingreso data-estado=vencida, encuesta-pendiente «…vuelvas a ingresar», puerta-reingresar visible.
