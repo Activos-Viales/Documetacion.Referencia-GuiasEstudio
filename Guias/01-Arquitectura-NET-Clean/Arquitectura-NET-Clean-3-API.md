@@ -135,7 +135,7 @@ Términos de apoyo: protocolo, URI, cuerpo, encabezado, serialización, método 
 | E2 | El bacheo es otro recurso, con sus propios verbos; el vocabulario no cambia | Ninguno |
 | E3, E6 | No aplica: el técnico corrige la geometría desde QGIS contra la base (E3), y la revisión en oficina (E6) no tiene API propia en esta guía | — |
 | E4 | En otra computadora, la API se llama igual: cambia la dirección del servidor, no los verbos ni los códigos | La dirección sale de la configuración |
-| E5 | La app de la cuadrilla habla el mismo idioma con la misma API (U-N13.8, A CONSTRUIR, guía 7) | C2: cliente MAUI sin conexión, que manda cuando vuelve la red |
+| E5 | La app de la cuadrilla habla el mismo idioma con la misma API ([U-N13.8](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8), guía 7) | C2: cliente MAUI sin conexión, que manda cuando vuelve la red |
 | E7 | Al partir una historia en tareas, «exponer el alta» ya se puede escribir con verbo, recurso y códigos | C1: ver abajo |
 
 En C1 el vocabulario es el mismo. Con B, el verbo y la dirección salen de la tarea que nace de la historia HC-2; con C, la especificación los fija antes de escribir el código, y el contrato OpenAPI los publica ([U-N3.2](#u-n3-2)).
@@ -260,7 +260,7 @@ Términos de apoyo: endpoint, controlador, acción, adaptador de entrada.
 | E2 | El bacheo lleva su propio controlador con la misma forma; en los ejemplos de este capítulo todavía no tiene endpoint | Ninguno |
 | E3, E6 | No aplica: QGIS escribe contra la base sin pasar por la API (E3), y E6 no tiene API en esta guía | — |
 | E4 | `Program.cs` no nombra el motor ni la cadena de conexión: en otra computadora sólo cambia la variable `ConnectionStrings__Tramos` | Se trata en [U-N3.5](#u-n3-5) |
-| E5 | La app de la cuadrilla manda el hallazgo a un endpoint de esta API (U-N13.8, A CONSTRUIR, guía 7) | C2: cliente MAUI |
+| E5 | La app de la cuadrilla manda el hallazgo a un endpoint de esta API ([U-N13.8](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8), guía 7) | C2: cliente MAUI |
 | E7 | La tarea «exponer el alta» de la historia HC-2 es exactamente una acción y su prueba | C1: ver abajo |
 
 En C1: con B, el practicante parte de la historia HC-2, escribe la tarea «exponer el alta» y lee primero un controlador existente (EJ-N3.2) antes de escribir el del tramo; con C, el endpoint se genera desde la especificación y su contrato ([U-N8.3](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-3), guía 5) y se verifica contra ella. El controlador que resulta es el mismo.
@@ -1468,7 +1468,7 @@ Términos de apoyo: documento OpenAPI, especificación OpenAPI, generador, trans
 | E2 | El bacheo entra al documento cuando tenga controlador; mientras tanto, sólo está en el contrato escrito ([T-N3.2.3](#t-n3-2-3)) | Ninguno |
 | E3, E6 · No aplica | El técnico corrige la geometría desde QGIS contra la base (E3), y la revisión en oficina (E6) no tiene API propia en esta guía | — |
 | E4 | En otra computadora el documento sale igual: es parte del código. Sólo se publica en desarrollo (parte 4) | La dirección del servidor que el documento anuncia depende de dónde corre |
-| E5 | La app de la cuadrilla puede leer el mismo documento para conocer la API (U-N13.8, A CONSTRUIR, guía 7) | C2: cliente MAUI |
+| E5 | La app de la cuadrilla puede leer el mismo documento para conocer la API ([U-N13.8](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8), guía 7) | C2: cliente MAUI |
 | E7 | Al partir una historia en tareas, «publicar la operación en el documento» es parte de terminar el endpoint | C1: ver abajo |
 
 En C1, con B el documento se genera del código y se lee después; con C, el contrato se escribe antes en la spec y el generado se compara con él ([T-N3.2.3](#t-n3-2-3)).
@@ -8117,7 +8117,7 @@ El artefacto que deja esta sección, el alta con el autor de la sesión y su pru
 | E1 | El alta del tramo guarda como autor a la persona de la sesión (HC-8, criterios 1 y 2), medido en EJ-N3.15 | C3: es la parte esencial, la del compromiso del perfil C |
 | E2 | El bacheo usa el mismo puerto y el mismo adaptador; el interceptor tiene que anotar también la entidad del bacheo (HC-8, criterio 4) | El alta del bacheo existe sin identidad (EJ-N4.11, [U-N4.3](Arquitectura-NET-Clean-4-Panel.md#u-n4-3)); la subcadena de identidad (EJ-N3.9 → EJ-N3.15) no la tiene: ningún ejemplo mide su autor |
 | E3 | El autor no lo pone la aplicación: el técnico edita desde QGIS con su cuenta y la base firma con ella ([T-N2.5.1](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-5-1), medido en EJ-N2.11) | C3: es de los Bloques, en ampliación; QGIS se conecta en [U-N9.3](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-3) |
-| E4 a E6 · No aplica | E4 levanta lo mismo en otra computadora sin cambiar de dónde sale el autor; E5 es de la guía 7 (su receptor en la API, T-N13.8.3, A CONSTRUIR, tomaría el autor de esta unidad, como propuesta de la guía 7); E6 no escribe tramos en la guía 1 | — |
+| E4 a E6 · No aplica | E4 levanta lo mismo en otra computadora sin cambiar de dónde sale el autor; E5 es de la guía 7 ([T-N13.8.3](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-3): su receptor de prueba, EJ-N13.14, aparte de esta API, toma el autor del token, como en esta unidad; el receptor dentro de la API queda A CONSTRUIR); E6 no escribe tramos en la guía 1 | — |
 | E7 | El segundo criterio de HC-8 («un pedido de alta que trae en el cuerpo otro autor») es, escrito como prueba, la prueba de este tema | — |
 
 En C1: con el desarrollo tradicional (B), «el autor es el de la identidad» es un criterio de aceptación de la historia del alta, y su prueba es la de la evaluación; con SDD (C), la regla del Plan entra a la especificación como requisito, y la verificación corre la misma prueba con el autor falso.

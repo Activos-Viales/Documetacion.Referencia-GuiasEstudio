@@ -2,6 +2,18 @@
 
 El receptor de la app en ASP.NET Core: las tres rutas que llama la app de UICascaron, con una clave de idempotencia por envío y el autor tomado del token.
 
+## Índice
+
+1. [Qué se corrió](#qué-se-corrió)
+2. [Resultado, paso por paso](#resultado-paso-por-paso)
+3. [La salida completa](#la-salida-completa)
+4. [Segunda corrida: el docker run del README, un token vencido y un token sin sub](#segunda-corrida)
+5. [Tercera corrida: las versiones de la guía 7 alineadas con UICascaron 0.1.5](#tercera-corrida-las-versiones-de-la-guía-7-alineadas-con-uicascaron-015)
+6. [Cuarta corrida: contra UICascaron 0.2.0](#cuarta-corrida-contra-uicascaron-020)
+7. [Corrida con UICascaron 0.5.0](#corrida-con-uicascaron-050)
+8. [Corrida con UICascaron 0.5.3](#corrida-con-uicascaron-053)
+9. [La ruta de fotos](#la-ruta-de-fotos)
+
 ## Qué se corrió
 
 - **Fecha:** 2026-12-09, de 18:06:54 a 18:07:43 UTC (15:06 a 15:07, hora de Argentina). Es la segunda corrida completa del mismo día. La primera, de 18:04:28 a 18:05:45 UTC, dio los mismos resultados, y su restauración bajó los paquetes de nuget.org en 9,85 s. Esta usó la caché que había dejado aquella.
@@ -354,6 +366,7 @@ Wed Dec  9 18:07:43 UTC 2026
 FIN
 ```
 
+<a id="segunda-corrida"></a>
 ## Segunda corrida: el `docker run` del README, un token vencido y un token sin `sub`
 
 - **Fecha:** 2026-12-09, de 23:40:13 a 23:41:19 UTC (el README, el token sin `sub` y el primer intento del vencido) y de 23:50:59 a 23:51:39 UTC (el vencido).
@@ -660,4 +673,109 @@ rc=0
 Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - Hallazgos.Receptor.Tests.dll (net10.0)
 rc=0
 ##### fin 2026-12-19T12:24:29Z
+```
+
+## Corrida con UICascaron 0.5.3
+
+- **Qué se comparó.** `git diff --stat v0.5.0 v0.5.3 -- Demo/Directory.Build.props Demo/tools/UICascaron.Receptor/UICascaron.Receptor.csproj Demo/global.json` no lista ningún archivo (rc 0), y tampoco `Demo/tools/UICascaron.Receptor/` ni `Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs`: las versiones y el contrato del envío son los de la 0.5.0.
+- **Qué se sumó.** El cuerpo que no se escribió a mano: el que armó el contenido de EJ-N13.12 (`../EJ-N13.12-Un-Toque/`) al tocar «Bache» sin señal, tomado del puente simulado de la `v0.5.3` (`cuerpo.json`, en la salida de EJ-N13.12). Se mandó dos veces con su clave de idempotencia y el token de `agente.norte`.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, id `212fe4cb7462`. Recursos: 2 CPU y 4 GB. Caché NuGet vacía.
+- **Dónde:** una copia del repositorio con su misma estructura (`global.json`, los dos `Directory.Packages.props` y esta carpeta, sin `bin/` ni `obj/`), montada en `/repo`, con `--user` y `HOME=/tmp`, sin `-it`.
+- **Fecha:** 2026-12-20, de 13:10:56 a 13:11:13 UTC.
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| Probar | `dotnet test EJ-N13.14-Envio-A-La-API.slnx` | 10 de 10 | 0 |
+| El cuerpo de EJ-N13.12 | `POST /acciones/hallazgos.alta`, `Idempotency-Key` = la clave del outbox | `201 Created`, «nuevo», autor `agente.norte` | 0 |
+| Otra vez | la misma orden | `200 OK`, «repetido», con la misma `recibidoEl` | 0 |
+| Lo que quedó | `GET /envios` | un solo registro, «guardado» | 0 |
+
+Los `datos` del cuerpo no traen `ubicacion`: el contrato del puente omite las propiedades nulas (ver EJ-N13.12, §5). El receptor guarda `datos` como llegan.
+
+**Diferencias entre la corrida y las órdenes del lector.** Las órdenes son las del README (`dotnet test`, `dotnet user-jwts create`, `dotnet run --launch-profile http` y `curl`), en un solo contenedor y sin `-it`. El guion: filtra la salida de `dotnet test` con `grep -E`; espera `GET /salud` antes del primer `curl`; manda `-d @/salida/cuerpo.json` en lugar de `pedidos/hallazgo.json`, con la clave de ese cuerpo; e imprime de cada respuesta la línea de estado y el cuerpo (`sed -n '1p;$p'`). El contenedor corrió con un nombre propio de la corrida.
+
+```text
+##### 2026-12-20T13:10:56Z dotnet --version
+10.0.403
+##### dotnet test
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 2 s - Hallazgos.Receptor.Tests.dll (net10.0)
+rc=0
+##### POST /acciones/hallazgos.alta (primera), cuerpo de EJ-N13.12
+HTTP/1.1 201 Created
+{"clave":"555aed3f-477c-484b-be57-ba006dc5299d","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-20T13:11:13.3429982+00:00","estado":"nuevo"}
+##### POST /acciones/hallazgos.alta (segunda), cuerpo de EJ-N13.12
+HTTP/1.1 200 OK
+{"clave":"555aed3f-477c-484b-be57-ba006dc5299d","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-20T13:11:13.3429982+00:00","estado":"repetido"}
+##### GET /envios
+[{"clave":"555aed3f-477c-484b-be57-ba006dc5299d","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-20T13:11:13.3429982+00:00","estado":"guardado"}]
+##### fin 2026-12-20T13:11:13Z
+```
+
+## La ruta de fotos
+
+- **Qué se sumó.** La ruta `PUT /respuestas/{clave}/fotos/{id}` (`src/EJ-N13.14.Hallazgos.Receptor/Fotos/RecepcionDeFotos.cs`), con el contrato del receptor de UICascaron `v0.5.3` (`Demo/tools/UICascaron.Receptor/RecepcionDeFotos.cs` y `FotosRecibidas.cs`, L24 a L37), en su mismo orden: 413 si la foto pasa de 10 MB (`10 * 1024 * 1024` bytes, por `Content-Length` y también leyendo), 415 si no va como `image/jpeg` y 422 si el cuerpo no es un JPEG entero; 201 «recibida», 200 «repetida» (los mismos bytes) y 409 (otra foto con la misma clave e id). Pide token, como las otras rutas, y guarda la huella por autor, clave e id, en memoria. Cuatro pruebas nuevas (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/RutaDeFotosTests.cs`): la foto una vez y repetida, y los tres rechazos.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`, id `212fe4cb7462`. Recursos: 2 CPU y 4 GB. **Fecha:** 2026-12-20, de 13:35:29 a 13:37:33 UTC.
+
+| Paso | Orden | Qué pasa | Salida |
+| --- | --- | --- | --- |
+| Probar | `dotnet test EJ-N13.14-Envio-A-La-API.slnx` | 14 de 14: las 10 del envío y las 4 de la ruta de fotos | 0 |
+| Una foto | `PUT …/fotos/f-1`, `image/jpeg`, un JPEG mínimo | `201 Created`, «recibida» | 0 |
+| Otra vez | la misma orden | `200 OK`, «repetida» | 0 |
+| Otro tipo | `Content-Type: image/png` | `415 Unsupported Media Type` | 0 |
+| Grande | 11 MB como `image/jpeg` | `413 Payload Too Large`, «la foto pasa de 10 MB» | 0 |
+| No es un JPEG | un texto como `image/jpeg` | `422 Unprocessable Entity`, «el cuerpo no es un JPEG entero» | 0 |
+
+### Las órdenes, como las corre el lector
+
+Las del README, «Cómo se corre»: `dotnet test`, `dotnet user-jwts create`, `dotnet run --launch-profile http` y el `curl -X PUT` de la foto, con la clave del cuerpo de EJ-N13.12.
+
+### Diferencias entre la corrida y las órdenes del lector
+
+- Dos contenedores, uno para `dotnet test` y otro para el receptor y los `curl`, sin `-it`, sobre una copia del repositorio con su misma estructura, y con un nombre propio de la corrida.
+- La salida de `dotnet test` va filtrada a las líneas de cada prueba y al total (`grep -E`). De cada `curl`, la línea de estado y el cuerpo (`sed -n '1p;$p'`); la URL se abrevia como `…/fotos/f-1`.
+- Los cuerpos los arma el guion: el JPEG mínimo con `printf` (FF D8 FF E0 … FF D9, 13 bytes), el grande con `head -c 11534336 /dev/zero` y el texto con `printf`. El JPEG mínimo no es una foto: alcanza para el contrato.
+- Lo que este receptor no revisa, y el de UICascaron sí: que la respuesta haya llegado antes y nombre la foto (404 y 422) y que la foto venga sin ubicación en sus metadatos (422). El envío de la foto desde la app sigue SIN VERIFICAR.
+
+### Salida completa
+
+```text
+##### 2026-12-20T13:35:29Z dotnet --version
+10.0.403
+##### dotnet test
+Passed Dos_claves_distintas_son_dos_registros [1 s]
+Passed Dos_envios_a_la_vez_con_la_misma_clave_dejan_un_registro [60 ms]
+Passed El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro [43 ms]
+Passed El_encabezado_y_el_cuerpo_tienen_que_decir_la_misma_clave [28 ms]
+Passed El_mismo_envio_dos_veces_deja_un_registro [26 ms]
+Passed La_clave_de_otra_identidad_es_403 [25 ms]
+Passed La_misma_clave_con_otro_cuerpo_es_409 [24 ms]
+Passed Las_referencias_vienen_con_su_version [21 ms]
+Passed Sin_token_es_401_y_no_escribe [21 ms]
+Passed Una_respuesta_enviada_dos_veces_deja_un_registro [32 ms]
+Passed La_foto_se_recibe_una_vez_y_la_repetida_da_200 [35 ms]
+Passed Un_cuerpo_que_no_es_un_JPEG_da_422 [21 ms]
+Passed Una_foto_de_mas_de_10_MB_da_413 [33 ms]
+Passed Una_foto_que_no_va_como_image_jpeg_da_415 [276 ms]
+Total tests: 14
+Total time: 2.3963 Seconds
+rc=0
+##### fin 2026-12-20T13:35:44Z
+##### 2026-12-20T13:37:25Z dotnet --version
+10.0.403
+$ curl -i -X PUT …/fotos/f-1 -H "Content-Type: image/jpeg" --data-binary @/tmp/foto.jpg   (primera vez)
+HTTP/1.1 201 Created
+{"status":201,"detalle":"recibida","clave":"b1887bc6-48b4-4d8c-9b91-41b334b579b5","id":"f-1"}
+$ curl -i -X PUT …/fotos/f-1 -H "Content-Type: image/jpeg" --data-binary @/tmp/foto.jpg   (otra vez)
+HTTP/1.1 200 OK
+{"status":200,"detalle":"repetida","clave":"b1887bc6-48b4-4d8c-9b91-41b334b579b5","id":"f-1"}
+$ curl -i -X PUT …/fotos/f-1 -H "Content-Type: image/png" --data-binary @/tmp/foto.jpg   (otro tipo)
+HTTP/1.1 415 Unsupported Media Type
+{"status":415,"detalle":"la foto va como image/jpeg","clave":"b1887bc6-48b4-4d8c-9b91-41b334b579b5","id":"f-1"}
+$ curl -i -X PUT …/fotos/f-1 -H "Content-Type: image/jpeg" --data-binary @/tmp/grande.jpg   (11 MB)
+HTTP/1.1 413 Payload Too Large
+{"status":413,"detalle":"la foto pasa de 10 MB","clave":"b1887bc6-48b4-4d8c-9b91-41b334b579b5","id":"f-1"}
+$ curl -i -X PUT …/fotos/f-1 -H "Content-Type: image/jpeg" --data-binary @/tmp/texto.jpg   (no es un JPEG)
+HTTP/1.1 422 Unprocessable Entity
+{"status":422,"detalle":"el cuerpo no es un JPEG entero","clave":"b1887bc6-48b4-4d8c-9b91-41b334b579b5","id":"f-1"}
+##### fin 2026-12-20T13:37:33Z
 ```

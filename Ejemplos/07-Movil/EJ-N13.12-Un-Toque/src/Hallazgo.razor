@@ -1,0 +1,120 @@
+@page "/hallazgo"
+@using System.Text.Json
+@using UICascaron.Core.Red
+@inject BridgeClient Puente
+@inject BridgeSession Sesion
+@implements IDisposable
+@*
+    EJ-N13.12 · Un toque crea el hallazgo. Una sola pantalla, sin mapa ni formulario: cada botón crea un hallazgo
+    ya clasificado, con su fecha y hora. La acción «hallazgos.alta» es encolable: sin señal queda en el outbox del
+    teléfono y el cascarón la manda sola cuando vuelve. Antes de encolar hay unos segundos para deshacer.
+    La ubicación no va: la 0.5.3 no tiene esa capacidad (A CONSTRUIR). Datos ILUSTRATIVOS.
+*@
+
+<PageTitle>Un toque</PageTitle>
+
+<h1>Un toque</h1>
+<p>Cada botón crea un hallazgo ya clasificado, con su fecha y hora. Sin señal queda en el teléfono y sale solo cuando vuelve.</p>
+
+<section class="fc-tarjeta">
+    <label><input type="checkbox" @bind="_avisar" data-testid="avisar" /> Avisar a planeamiento en cuanto se suba</label>
+    @foreach (var (id, texto) in Clases)
+    {
+        <button class="fc-boton" data-testid="toque-@id" @onclick="() => Tocar(id, texto)">@texto</button>
+    }
+</section>
+
+@if (_enEspera is not null)
+{
+    <p data-testid="deshacer-aviso">@_enEspera.Texto: se guarda en unos segundos.
+        <button class="fc-boton" data-testid="deshacer" @onclick="Deshacer">Deshacer</button></p>
+}
+
+<section class="fc-tarjeta">
+    <h2>Hoy</h2>
+    <p data-testid="pendientes">Sin subir: @_pendientes</p>
+    <ul data-testid="lista-del-dia">
+        @foreach (var h in _delDia)
+        {
+            <li data-testid="hallazgo">@h.Hora · @h.Texto@(h.Alerta ? " · avisa a planeamiento" : "") · @h.Estado</li>
+        }
+    </ul>
+    @if (_error is not null) { <p data-testid="error" role="alert">@_error</p> }
+</section>
+
+@code {
+    /// <summary>Lo que dura la ventana de «Deshacer»: hasta que vence, no hay nada en el outbox.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "ventana")] public int VentanaMs { get; set; } = 4000;
+
+    private static readonly (string Id, string Texto)[] Clases =
+        [("bache", "Bache"), ("senal-caida", "Señal caída"), ("banquina", "Banquina descalzada")];
+
+    private sealed class Fila
+    {
+        public required string Clase { get; init; }
+        public required string Texto { get; init; }
+        public required bool Alerta { get; init; }
+        public required DateTimeOffset CreadoEl { get; init; }
+        public string Hora => CreadoEl.ToLocalTime().ToString("HH:mm:ss");
+        public string Estado { get; set; } = "en espera";
+        public CancellationTokenSource Corte { get; } = new();
+    }
+
+    private readonly List<Fila> _delDia = [];
+    private Fila? _enEspera;
+    private bool _avisar;
+    private int _pendientes;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Sesion.EventoRecibido += AlRecibir;
+        await ContarAsync();
+    }
+
+    private void AlRecibir(string evento, JsonElement datos)
+    {
+        if (evento == "outbox.changed") _ = InvokeAsync(async () => { await ContarAsync(); StateHasChanged(); });
+    }
+
+    private async Task ContarAsync()
+    {
+        try { _pendientes = (await Puente.OutboxStatusAsync()).Pendientes; }
+        catch (BridgeException) { }
+    }
+
+    private async Task Tocar(string clase, string texto)
+    {
+        var fila = new Fila { Clase = clase, Texto = texto, Alerta = _avisar, CreadoEl = DateTimeOffset.UtcNow };
+        _delDia.Insert(0, fila);
+        _enEspera = fila;
+        try { await Task.Delay(VentanaMs, fila.Corte.Token); }
+        catch (TaskCanceledException) { return; }
+        if (_enEspera == fila) _enEspera = null;
+        await GuardarAsync(fila);
+    }
+
+    private void Deshacer()
+    {
+        if (_enEspera is null) return;
+        _enEspera.Corte.Cancel();
+        _delDia.Remove(_enEspera);
+        _enEspera = null;
+    }
+
+    private async Task GuardarAsync(Fila fila)
+    {
+        var datos = new { clasificacion = fila.Clase, creadoEl = fila.CreadoEl, alertaPlaneamiento = fila.Alerta, ubicacion = (object?)null };
+        try
+        {
+            var r = await Puente.EjecutarAccionAsync("hallazgos.alta", "hallazgos", "h-" + Guid.NewGuid().ToString("N")[..12], datos);
+            fila.Estado = r.Encolada ? "guardado en el teléfono" : (r.Motivo ?? "no se guardó");
+            _error = null;
+        }
+        catch (BridgeException e) { fila.Estado = "no se guardó"; _error = e.Message; }
+        await ContarAsync();
+        StateHasChanged();
+    }
+
+    public void Dispose() => Sesion.EventoRecibido -= AlRecibir;
+}

@@ -178,7 +178,7 @@ Los ejemplos son de tres clases: los puntuales, uno por concepto; las integracio
 
 **ID-3, el tramo en el mapa** (`Integracion/ID-3-Tramo-En-El-Mapa/`). Parte de ID-1 y recorre E1 → E3: el tramo que se dio de alta aparece en el mapa y su geometría se corrige desde QGIS.
 
-**Las pruebas de concepto** (`Integracion/Pruebas-De-Concepto/`). Son ocho: PdC-1, desde cero; PdC-2, el panel pasa por la API; PdC-3, autor sin suplantación; PdC-4, dirección de dependencias; PdC-5, tramo en el mapa; PdC-6, dos métodos; PdC-7, CI condicionada; PdC-8, captura sin conexión. Cada una compone ejemplos ya listados y declara qué versión falsa la pasaría sin validar nada: PdC-1 no se cumple con una imagen o un volumen ya cargados, sino desde un clon limpio. Su condición es la compuerta G2: salida capturada y versionada, con el SDK fijo en un contenedor. PdC-7 y PdC-8 son de `X`. La unidad dueña de PdC-8 es U-N13.8, en la guía 7, con EJ-N13.12 a EJ-N13.14.
+**Las pruebas de concepto** (`Integracion/Pruebas-De-Concepto/`). Son ocho: PdC-1, desde cero; PdC-2, el panel pasa por la API; PdC-3, autor sin suplantación; PdC-4, dirección de dependencias; PdC-5, tramo en el mapa; PdC-6, dos métodos; PdC-7, CI condicionada; [PdC-8, captura sin conexión](../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md). Cada una compone ejemplos ya listados y declara qué versión falsa la pasaría sin validar nada: PdC-1 no se cumple con una imagen o un volumen ya cargados, sino desde un clon limpio. Su condición es la compuerta G2: salida capturada y versionada, con el SDK fijo en un contenedor. PdC-7 y PdC-8 son de `X`. La unidad dueña de PdC-8 es U-N13.8, en la guía 7, con EJ-N13.12 a EJ-N13.14.
 
 <a id="mr-lineas"></a>
 ## 7. Las tres líneas: A, B y C

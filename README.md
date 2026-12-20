@@ -68,7 +68,7 @@ El orden de las guías es por tema: 1 → 2 → 3 → 4 → 5 → 6 → 7, y la 
 | 4 · Agentes, orquestación, skills y memoria | [`Agentes.md`](Guias/04-Agentes/Agentes.md#u-n11-1) | U-N11.1 a U-N11.6 (6) | LG-04 | — |
 | 5 · SDD (Spec Kit) | [`Desarrollo-Con-SDD.md`](Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0) | U-N8.0 a U-N8.4 (5) | LG-05E; la LG-05, «Variante: SDD continuo», es complementaria | Spec, plan y tareas, con el texto de Spec Kit y su aviso MIT |
 | 6 · Capa de IA y aplicaciones conversacionales | [`Capa-IA.md`](Guias/06-Capa-IA/Capa-IA.md#u-n12-1) | U-N12.1 a U-N12.9 (9) | LG-06 | — |
-| 7 · Aplicaciones móviles con UICascaron | [`Aplicaciones-Moviles-UICascaron.md`](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-1) | U-N13.1 a U-N13.7 (7, la parte 1) | LG-07 | Capacidad del puente y publicación de contenido |
+| 7 · Aplicaciones móviles con UICascaron | [`Aplicaciones-Moviles-UICascaron.md`](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-1) | U-N13.1 a U-N13.8 (8) | LG-07 | Capacidad del puente y publicación de contenido |
 | 8 · SDD en equipo | [`SDD-En-Equipo.md`](Guias/08-SDD-En-Equipo/SDD-En-Equipo.md#u-n14-1) | U-N14.1 a U-N14.7 (7) | LG-08 | En [`Plantillas/`](Guias/08-SDD-En-Equipo/Plantillas/): el formulario de requerimiento, la plantilla del pull request, `CODEOWNERS` y el conjunto de reglas de la rama principal |
 | Complemento · Entorno, contenedores, Git y CI | [`Complemento-Entorno-Contenedores-Git-CI.md`](Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-1) | U-N6.1 a U-N6.6 (6) | LG-ENT | — |
 | Complemento · Mapas y GIS | [`Complemento-Mapas-Y-GIS.md`](Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-1) | U-N9.1 a U-N9.5 (5) | LG-MAP | — |
@@ -146,8 +146,7 @@ Cada lámina lleva, en la carpeta de su guía, el PNG (también en versión para
 <a id="rg-falta"></a>
 ## 8. Lo que todavía no está
 
-- **La parte 2 de la guía 7:** U-N13.8, la integración de la app de captura con la API de la guía 1. Las remisiones a ella van sin enlace, con «A CONSTRUIR».
-- **Un tema sin escribir** que el temario ya nombra: T-N13.4.4 (cámara, audio y GPS en el puente), de la parte 2 de la guía 7.
+- **Lo que UICascaron todavía no ofrece, en la guía 7:** el audio, el video, la ubicación y el GPS, la vibración y las teselas sin señal ([T-N13.4.4](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-4-4)); la cola reanudable de evidencias en la app ([T-N13.8.4](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-4)), y EJ-N13.15, el ejemplo integrador de UICascaron. Van con «A CONSTRUIR».
 - **Plantillas:** la de ADR de la guía 1 y las de `CLAUDE.md`, agente y skill de la guía 4.
 - **La integración:** la aceptación de I5 en verde, I6 e I7 de ID-1, las specs pendientes de la línea C de ID-2 y la etapa I7 de ID-3.
 - **Los ejemplos marcados A CONSTRUIR** en el catálogo de [`Ejemplos/`](Ejemplos/README.md) y en el [temario](00-Temario/README.md).
