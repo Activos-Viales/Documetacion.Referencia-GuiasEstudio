@@ -1,7 +1,7 @@
 {
  "meta": {
   "id": "LG-05",
-  "version": "2.1",
+  "version": "2.2",
   "fecha": "2026-12-08",
   "pieza": "Guía 5 · Desarrollo con SDD"
  },
@@ -196,7 +196,7 @@
    "t": "texto",
    "id": "TITULO",
    "estilo": "titulo",
-   "texto": "Guía 5 · Variante: SDD continuo · el mapa en dos niveles"
+   "texto": "Guía 5 · Variante: SDD ágil · el mapa en dos niveles"
   },
   {
    "t": "texto",
@@ -1325,7 +1325,7 @@
  ],
  "pie": {
   "texto": "Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
-  "rotulo": "LG-05 2.1 · pizarra · 2026-12-10",
+  "rotulo": "LG-05 2.2 · pizarra · 2026-12-20",
   "rotulo_ancho": 760
  }
 }

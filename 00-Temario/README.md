@@ -1,6 +1,6 @@
 # Temario de las guías de estudio
 
-Versión 2.2 del temario, 2026-12-16. Por guía, cada unidad con su objetivo, su marca PPS y su evaluación, y cada tema con lo que es y lo que no es y la pregunta que lo identifica. Cada id lleva a su sección en la guía.
+Versión 2.3 del temario, 2026-12-20. Por guía, cada unidad con su objetivo, su marca PPS y su evaluación, y cada tema con lo que es y lo que no es y la pregunta que lo identifica. Cada id lleva a su sección en la guía.
 
 ## Índice
 
@@ -566,6 +566,26 @@ Versión 2.2 del temario, 2026-12-16. Por guía, cada unidad con su objetivo, su
 | [T-N9.5.1](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-1) Teselas sin conexión | Política de OSM citada por la idea; la página no la abrió la comisión | ¿Por qué el mapa de la oficina no anda en el camino sin señal? |
 | [T-N9.5.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-2) Leaflet en el contenido y el descarte de ArcGIS | **Por qué:** el mapa va en el contenido, con Leaflet en JavaScript dentro del Blazor WebAssembly, por bundle JS, como en el panel (U-N9.4, costura de U-N4.10). **Licencia:** BSD 2-Clause, sin atarse a un proveedor. **Versión:** 1.9.4. **Sin conexión:** el fondo sale de teselas propias, porque «Offline use is not permitted on tile.openstreetmap.org» (2026-12-09); si viajan por el canal OTA o por el servidor del producto, abierto. **ArcGIS:** plataforma comercial que ata a un proveedor; se descarta · no es una capacidad nativa del contenedor | ¿Por qué el mapa del teléfono va con Leaflet en el contenido, y de dónde saca el fondo cuando no hay señal? |
 | [T-N9.5.3](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-3) Proximidad | 300 m y 50 m: supuestos a calibrar, no normas | ¿Qué dos observaciones son el mismo bache? |
+
+### N15 — CDD: desarrollar con un corpus de requisitos (consulta opcional)
+
+| Unidad | Foco · esc. | Objetivo | Prerreq. | Marca PPS | Evaluación | Ejemplos |
+| --- | --- | --- | --- | --- | --- | --- |
+| [U-N15.1](../Guias/Complemento-CDD/Complemento-CDD.md#u-n15-1) Qué es CDD y qué problema ataca | C · — | Distinguir SDD (Spec Kit), SDD ágil y CDD, y explicar qué problema de la especificación por funcionalidad ataca CDD | T-N8.2.2, T-N8.3.1 y T-N8.3.2 | opcional (consulta, fuera de la ruta) | explicar con sus palabras las tres decisiones de CDD | — |
+| [U-N15.2](../Guias/Complemento-CDD/Complemento-CDD.md#u-n15-2) Cómo trabaja CDD | C · — | Definir las palabras de CDD (corpus, requisito, parcela, ola, compuerta, K0 a K3, lazo) y recorrer su ciclo, de la fase previa a la realimentación | U-N15.1 | opcional (consulta, fuera de la ruta) | clasificar decisiones del caso de K0 a K3 | — |
+| [U-N15.3](../Guias/Complemento-CDD/Complemento-CDD.md#u-n15-3) Un mismo pedido, cuatro maneras | C · — | Comparar cómo especifican un mismo pedido el tradicional, SDD (Spec Kit), SDD ágil y CDD, y qué decide cada uno | U-N15.2; U-N14.1 para la parte de equipo | opcional (consulta, fuera de la ruta) | conversar en grupo las preguntas de T-N15.3.3 | — |
+
+| Tema | Contenido: qué es · qué no es | Pregunta identificadora |
+| --- | --- | --- |
+| [T-N15.1.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-1-1) Para qué sirve este complemento | El contraste con la guía 5 · no es parte de la ruta obligatoria | ¿Hay otra manera de especificar con agentes que no sea una carpeta por funcionalidad? |
+| [T-N15.1.2](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-1-2) Tres nombres que conviene no mezclar | SDD (Spec Kit), SDD ágil y CDD · ninguno es una norma: son métodos | ¿Qué diferencia hay entre SDD (Spec Kit), SDD ágil y CDD? |
+| [T-N15.1.3](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-1-3) El problema que ataca CDD | Una sola fuente de lo que rige, el cambio por un recorte y quién decide, escrito · no es la suma de carpetas por funcionalidad | ¿Cómo sé qué rige hoy sobre un tema si cada funcionalidad dejó su propia carpeta? |
+| [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1) Las palabras de CDD | Corpus, requisito, fuente citada, visión, parcela, ola, compuerta, decisión K0 a K3, mesa, lazo y maqueta · no reemplazan las de Scrum | ¿Qué es un corpus de requisitos y qué es una parcela? |
+| [T-N15.2.2](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-2) El ciclo, paso a paso | Fase previa con el planteo, sembrar el corpus, planificar, ejecutar y cerrar la parcela, realimentar · no se escribe código antes de especificar en el corpus | ¿Qué pasa en CDD desde que se releva el problema hasta que entra un cambio? |
+| [T-N15.3.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-1) Un mismo pedido, cuatro maneras | El pedido de los baches cargados dos veces, especificado de cuatro maneras · ejemplo ilustrativo, no es del sistema del caso | ¿Cómo se especifica «no registrar dos veces el mismo bache» en cada método? |
+| [T-N15.3.2](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-2) La tabla comparativa | Unidad de especificación, dónde vive la regla, ambigüedad, trazabilidad, código, cambio, trabajo y decisión · no dice cuál es mejor | ¿En qué se diferencian el tradicional, SDD (Spec Kit), SDD ágil y CDD? |
+| [T-N15.3.3](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-3) Preguntas para conversar | Cuatro preguntas para el grupo · no son una evaluación | ¿Qué decisiones del caso sólo puede tomar una persona? |
+| [T-N15.3.4](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-4) Lo que este complemento no cubre | Ni la instalación de CDD ni la práctica ni un veredicto · las guías 5 y 8 son las que se practican | ¿Este complemento me enseña a correr CDD? |
 
 <a id="tm-guia-8"></a>
 ## Guía 8 · SDD en equipo

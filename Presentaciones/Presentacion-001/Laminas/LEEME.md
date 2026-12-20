@@ -39,7 +39,7 @@ El orden sigue la agenda del guion. Cada pieza tiene dos láminas: su ciudad en 
 | 26 | `26-LC-00-mapa-simple-1-a-4.png` | El mapa-simple, pasos 1 a 4 | Las dos líneas de desarrollo |
 | 27 | `27-LC-00-mapa-simple-5-a-8.png` | El mapa-simple, pasos 5 a 8 | Las dos líneas de desarrollo |
 | 28 | `28-LG-05E-arbol-del-proyecto.png` | SDD (Spec Kit): lo que queda en el repo por funcionalidad | Las dos líneas de desarrollo |
-| 29 | `29-LG-05-mapa-en-dos-niveles.png` | Variante: SDD continuo, el mapa en dos niveles · apoyo | Las dos líneas de desarrollo |
+| 29 | `29-LG-05-mapa-en-dos-niveles.png` | Variante: SDD ágil, el mapa en dos niveles · apoyo | Las dos líneas de desarrollo |
 | 30 | `30-LC-00-stack-en-corte.png` | El stack en capas, con la IA local o en la nube | El entorno y la IA local |
 | 31 | `31-El-proyecto.png` | El proyecto: lo que tiene que andar a las 60 h, las porciones, los encuentros y cuándo está terminada una historia | El proyecto |
 | 32 | `32-Dos-planes.png` | La comparación de los dos planes de ejecución | Cómo siguen |

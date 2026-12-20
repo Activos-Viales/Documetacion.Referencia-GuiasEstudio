@@ -181,7 +181,7 @@
 <polyline points="1402,8446.2 1428,8446.2 1428,5132.8 1402,5132.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
 <polyline points="1402,8549 1462,8549 1462,4482 1402,4482" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="10 7" marker-end="url(#flecha)"/>
 <polyline points="40,8845.5 2360,8845.5" fill="none" stroke="#111111" stroke-width="1.5"/>
-<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 5 · Variante: SDD continuo · el mapa en dos niveles</text>
+<text x="40" y="86" font-family="DejaVu Sans" font-size="46" fill="#111111" font-weight="bold">Guía 5 · Variante: SDD ágil · el mapa en dos niveles</text>
 <text x="40" y="145.8" font-family="DejaVu Sans" font-size="30" fill="#111111">Cómo una historia elegida para el período baja a una spec, y de la spec al código verificado contra ella, sin que cambie el descenso del producto.</text>
 <text x="40" y="196.8" font-family="DejaVu Sans" font-size="26" fill="#111111" font-weight="bold">Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?</text>
 <text x="40" y="242.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.</text>
@@ -718,5 +718,5 @@
 <text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas:</text>
 <text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas</text>
 <text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
-<text x="1618" y="8907.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05 2.1 · pizarra · 2026-12-10</text>
+<text x="1618" y="8907.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05 2.2 · pizarra · 2026-12-20</text>
 </svg>

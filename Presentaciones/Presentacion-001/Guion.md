@@ -179,7 +179,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 **Qué mostrar:**
 1. `Laminas/26-LC-00-mapa-simple-1-a-4.png` y `Laminas/27-LC-00-mapa-simple-5-a-8.png`, el camino tradicional: el mapa-simple de la guía 3, en dos mitades.
 2. `Laminas/28-LG-05E-arbol-del-proyecto.png`, SDD (Spec Kit): lo que queda en el repositorio por cada funcionalidad. Spec Kit es una herramienta abierta: la creó GitHub y la mantiene con su comunidad. No es una norma.
-3. `Laminas/29-LG-05-mapa-en-dos-niveles.png`, la variante, SDD continuo: el mapa en dos niveles. Va con la frase de la variante.
+3. `Laminas/29-LG-05-mapa-en-dos-niveles.png`, la variante, SDD ágil: el mapa en dos niveles. Va con la frase de la variante.
 4. La lámina del CDD, la tercera de la serie. No está en esta carpeta: la abre quien expone desde su repositorio del CDD. Cada paso trae una nota «Frente a SDD» que sirve para comparar.
 
 **Qué decir:**
@@ -190,7 +190,8 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - En SDD, cada persona trabaja con su agente, una funcionalidad por vez. La especificación sirve para diseñar y también para probar.
 - Lo que no cambia entre los dos: el esqueleto, el entorno, el contrato de la API, la definición de terminado y los datos de prueba.
 - Lo que cambia es el camino: en uno, la historia se parte en tareas; en el otro, la historia se vuelve una especificación.
-- Del lado de SDD hay una serie, para comparar. La primera es SDD (Spec Kit), la que acaban de ver. Spec Kit es una herramienta abierta: la creó GitHub y la mantiene con su comunidad. No es una norma. La segunda es una variante, SDD continuo: el mismo descenso del producto, pero cada porción se ejecuta con SDD. La tercera es la evolución, el CDD: está armada con el mismo molde, y en cada paso dice qué cambia frente a la anterior. Pónganlas lado a lado: lo que se repite en las tres es el corazón de SDD.
+- Del lado de SDD hay una serie, para comparar. La primera es SDD (Spec Kit), la que acaban de ver. Spec Kit es una herramienta abierta: la creó GitHub y la mantiene con su comunidad. No es una norma. La segunda es una variante, SDD ágil: el mismo descenso del producto, pero cada porción se ejecuta con SDD. Se llama ágil porque los agentes que intervienen trabajan con métodos ágiles, con Scrum, backlog y sprints, aunque el flujo arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil. La tercera es la evolución, el CDD: está armada con el mismo molde, y en cada paso dice qué cambia frente a la anterior. Pónganlas lado a lado: lo que se repite en las tres es el corazón de SDD.
+- Para quien quiera comparar otra manera de especificar con agentes, el material trae un complemento de consulta, CDD: el mismo pedido especificado de cuatro maneras, con una tabla que las compara. Es opcional: no está en la ruta de la práctica.
 - Cómo se reparte el SDD entre varias personas lo trae la guía 8, SDD en equipo, la que vimos junto con la 5.
 
 ---
@@ -283,3 +284,4 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 
 - Una costumbre que pide el plan: al abrir y al cerrar cada sesión de trabajo, dejan anotado en la tarea qué hicieron y qué falta. Les lleva menos de diez minutos.
 - Con esto, la próxima vez nos sentamos con el plan que elijan cargado en Jira y el primer sprint armado.
+- Lo que construyan lo puede continuar otro grupo. Por eso importa el traspaso de la tarea 9 del Plan: que quien siga encuentre qué está hecho, qué falta y cómo retomarlo.
