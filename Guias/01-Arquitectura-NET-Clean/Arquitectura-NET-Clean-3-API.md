@@ -2,12 +2,12 @@
 doc_id: guia-01-arquitectura-net-clean-parte-3
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 3 · La API"
-version: 0.1.0
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-20
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"

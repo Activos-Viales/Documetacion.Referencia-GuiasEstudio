@@ -2,10 +2,10 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
-<a id="cl-sin-publicar-2-4"></a>
-## Sin publicar · temario 2.2
+<a id="cl-0-4-0"></a>
+## 0.4.0 · 2026-12-20 · temario 2.2
 
-Lo que ya está escrito sobre la versión 2.2 del temario y todavía no tiene número: lo fija la publicación.
+Lo que se escribió sobre la versión 2.2 del temario después de la 0.3.0.
 
 - **Guía 7, la parte 2:** [U-N13.8](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8), la integración: un toque crea el hallazgo y la API de la guía 1 lo recibe, con [T-N13.8.1](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-1) a [T-N13.8.4](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-4), y [T-N13.4.4](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-4-4), cámara, audio y GPS. Sigue en UICascaron 0.5.3 (etiqueta `v0.5.3`, commit `48fd43b`); lo que la 0.6.0 suma a la cámara (vista previa, varias fotos y la recuperación de una captura) no se corrió con esta guía. Ejemplos: [EJ-N13.12](Ejemplos/07-Movil/EJ-N13.12-Un-Toque/), nuevo, en el navegador con el puente simulado (10 comprobaciones, 1 falla, explicada en su `SALIDA.md` §5); [EJ-N13.13](Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/), nuevo y parcial: la foto con sus cinco fallas (13 comprobaciones, 0 fallas) y la ubicación A CONSTRUIR; [EJ-N13.14](Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/), con una corrida nueva con la 0.5.3 (10 de 10); EJ-N13.11 es la app de la plantilla `UICascaron.Templates@0.5.3`. Quedan A CONSTRUIR el audio, el video, la ubicación y el GPS, la vibración, las teselas sin señal, la cola reanudable de evidencias en la app y EJ-N13.15, el ejemplo integrador de UICascaron; quedan SIN VERIFICAR el paso del outbox a la API desde el teléfono y la foto enviada desde el teléfono. La guía cita los conocimientos de .NET MAUI y de Blazor WebAssembly de UICascaron (`KMAUI` y `KBWA`) en las unidades 1 a 4 y 7.
 - **Las remisiones a la parte 2,** que iban sin enlace y con «A CONSTRUIR», pasan a enlace: en la guía 1, el complemento de mapas, el mapa conceptual y la lámina LG-07 (2.3).

@@ -2,7 +2,7 @@
 doc_id: guia-07-aplicaciones-moviles-uicascaron
 doc_type: study-guide
 title: Aplicaciones móviles con UICascaron
-version: 0.3.0
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo leído en UICascaron e63fe48 y en lo capturado; media en lo rotulado PROPUESTA o criterio de esta guía

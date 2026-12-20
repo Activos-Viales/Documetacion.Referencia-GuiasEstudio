@@ -75,7 +75,7 @@ El orden de las guías es por tema: 1 → 2 → 3 → 4 → 5 → 6 → 7, y la 
 
 **Spec Kit,** la herramienta que sigue la guía 5 (versión 1.4.9), es abierta (licencia MIT): la creó y la mantiene GitHub. No es una norma. La guía 8 lleva ese ciclo a varias personas sobre el mismo repositorio: separa lo que pone Spec Kit, lo que pone GitHub (issues, pull requests y reglas de la rama) y lo que decide el equipo.
 
-Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.3.0 ([cambios](CHANGELOG.md#cl-0-3-0)): la lleva la guía 7, que es lo que cambió; los documentos de las guías 1 y 6 que cambió la 0.2.0 siguen en la 0.2.0, y los demás, en la 0.1.0. Todos están en estado «borrador».
+Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.4.0 ([cambios](CHANGELOG.md#cl-0-4-0)): la llevan los documentos que cambió, que son la guía 7, las partes 3 y 4 de la guía 1, el complemento de mapas y el marco de referencia; los que cambió la 0.2.0 y no esta siguen en la 0.2.0, y los demás, en la 0.1.0. Todos están en estado «borrador».
 
 <a id="rg-arbol"></a>
 ## 5. El árbol del repositorio

@@ -2,12 +2,12 @@
 doc_id: marco-de-referencia
 doc_type: reference-frame
 title: Marco de referencia de las guías de estudio del proyecto de activos viales
-version: 0.3.2
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo citado de ART; media en lo rotulado PROPUESTA DEL REDACTOR
 owner: <responsable del repo de guías>
-last_review: 2026-12-12
+last_review: 2026-12-20
 audience: [desarrollador que recién empieza]
 prerequisites: []
 sdk_validado: "no aplica: el marco no tiene ejemplos con código"
@@ -289,3 +289,4 @@ IRI, PCI y TMDA, índices del estado de un camino que aparecen en el dominio, no
 | 0.3 | 2026-12-09 | Aplicador de los trazados | `doc_id`; los datos del caso remiten a `Caso-De-Estudio.md` (§1); la IA por configuración (§1); el sistema de referencia sin nombre propio (§1, §9); la guía 4 en E1, E2 y E7, y la 6 en E4 (§2); CTX-EXISTENTE en las nueve unidades (§3); roles de Scrum (§4); PdC-8 en U-N13.8 (§5, §6); nombres del curso en la línea C (§7); tabla de guías, orden 1 a 7 y RL-6 fijada (§8); erratas E1 y E2 redactadas en el cuerpo, que reemplazan la nota fechada, y la contradicción de L224 corregida: el diccionario y la matriz los enseña la guía 1 (§8); glosario del caso completo y remisión al glosario común (§9); `ART` 2.1.2, N13, `TR-…` y la cita del Plan de Trabajo (§10) |
 | 0.3.1 | 2026-12-10 | Aplicador del marco | La línea C, como en el temario 2.1.3: Spec Kit desde una funcionalidad, y B y C como contraste (§7); la porción vertical, de la guía 3 (§9); el cliente guionado, salvo EJ-N11.10 a 12 (§1); las anclas, como notas que el repo no muestra; el historial dice versión y rol |
 | 0.3.2 | 2026-12-12 | Revisión antes de publicar | La guía 8, SDD en equipo, como especialización de la 5: en la tabla de las guías, en las rutas de lectura (va después de la 5 y del complemento de entorno; RL-1 y RL-2) y en la marca PPS (§8). Los tres tipos de pieza: guía, complemento y especialización (§8). La guía 6 entre las que usan el complemento de entorno, como en las insignias del mapa (§8). Las guías 4, 5, 6 y 8, «sin fuente en el Plan», salvo cinco temas de la 8, «complementario» (§8). `ART` es el temario 2.1.3 (§10) |
+| 0.4.0 | 2026-12-20 | Parte 2 de la guía 7 | PdC-8 enlaza a su carpeta en `Integracion/Pruebas-De-Concepto/` (§6) |

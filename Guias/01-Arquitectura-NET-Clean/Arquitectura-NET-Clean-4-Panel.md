@@ -2,12 +2,12 @@
 doc_id: guia-01-arquitectura-net-clean-parte-4
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 4 · El panel"
-version: 0.1.0
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-20
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
@@ -9541,7 +9541,7 @@ En C1 no hay diferencia de contenido: con B o con C la página es la misma. Con 
 - **Qué demuestra.** Una página Interactive Server que importa un módulo propio en el primer render, lo usa para leer, guardar y borrar un dato en `localStorage` y lo libera en `DisposeAsync`, aun con el circuito cerrado. Y la falla provocada: el import en `OnInitializedAsync` rompe el prerenderizado.
 - **Precondiciones.** El SDK 10.0.403 (o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`), con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; red para el primer restore. Ni base ni navegador. Se construye sobre el esqueleto del panel de la cadena de código (EJ-N1.11, [U-N1.2](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-2)): `Tramos.Panel`, que referencia sólo `Tramos.Contracts`.
 - **Resultado esperado.** El de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 4 pruebas en verde; la página `/ultimo-tramo` responde 200 con «Cargando…»; el módulo se sirve con sus tres `export`; con la falla provocada, 500.
-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `f7d8c0c`.
 - **De dónde sale la forma.** De una página existente del repositorio público Lab-Documentos, revisión `19fa5b9`: `Guides/Media-File/Tus-Service/Demos/src/TusDemo.Web/Components/Pages/Home.razor`, la demo de subida reanudable de archivos. Tiene `@rendermode InteractiveServer` (L2), el campo `IJSObjectReference? modulo` (L59), el import de `./js/tus-cliente.js` en el primer render (L76) y la liberación en `DisposeAsync`, que atrapa `JSDisconnectedException` (L199-L208). No se volvió a correr: se cita por su revisión, y EJ-N4.18 la traslada al panel del caso.
 - **Datos.** Los códigos `RN99990040` (el tramo de la historia HC-2 de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md)) y `RN99990020` (sólo en las pruebas; el tramo de ejemplo del bacheo, §4.4) son ILUSTRATIVOS.
 
