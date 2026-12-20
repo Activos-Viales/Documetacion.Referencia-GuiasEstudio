@@ -48,7 +48,7 @@ En el bloque del entorno y la IA local se vuelve a la 30 y a la 19. La pausa no 
 
 ## Lo que falta
 
-- **La lámina del ecosistema de IA local.** Todavía no está en la pizarra de la guía 6. Cuando esté, se suma su recorte después de la 30; mientras tanto, el bloque se cuenta con la 30 y la 19.
+- **El recorte del ecosistema de IA local.** La pizarra de la guía 6 ya trae el bloque «Tu ecosistema de IA local»; su recorte, que iría después de la 30, queda A CONSTRUIR. Mientras tanto, el bloque se cuenta con la 30 y la 19.
 - **La comparación de los dos planes (32)** está completa: las filas «En Jira» y «Sprints» salen de la tabla «Qué cambia y qué no» del final de los dos planes. Si los planes cambian, se corrige el texto en `fuentes/LP-dos-planes.def.json` y se vuelve a correr el generador. Hay lugar para una fila más; el verificador avisa si la tabla no entra.
 
 ## Legibilidad

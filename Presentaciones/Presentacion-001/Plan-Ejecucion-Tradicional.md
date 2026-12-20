@@ -190,6 +190,6 @@ Los dos planes salen del mismo plan de la práctica y del mismo caso de estudio.
 | El horizonte (no se evalúa) | Bloques 1, 2 y 3: tres épicas sin desglosar (E8, E9 y E10). | Bloques 1, 2 y 3: trece épicas «Spec futura», una por funcionalidad; la del Bloque 3 agrupa las suyas. |
 | Los puntos propuestos | 101 en total: 19, 20, 50 y 12 por sprint. | 97 en total: 10, 28, 47 y 12 por sprint. |
 | El archivo para Jira | 89 filas: 10 épicas, 9 historias, 22 tareas y 48 subtareas. Dos columnas `Labels`. | 99 filas: 20 épicas, 9 historias, 19 tareas y 51 subtareas. Cinco columnas `Labels`: suma `sdd`, el bloque y la spec. |
-| El riesgo propio | Partir mal una historia a mano; en el sprint 3, la porción A carga más. | Que la revisión de las specs frene el trabajo. Cómo se integran dos specs que tocan el mismo código está A CONSTRUIR. |
+| El riesgo propio | Partir mal una historia a mano; en el sprint 3, la porción A carga más. | Que la revisión de las specs frene el trabajo. Cómo se integran dos specs que tocan el mismo código lo trae la guía 8 ([T-N14.5.1](../../Guias/08-SDD-En-Equipo/SDD-En-Equipo.md#t-n14-5-1)); Spec Kit no. |
 
 **Sobre los puntos.** Son una propuesta de cada plan y sólo comparan tareas dentro del mismo plan: no dicen cuál de los dos lleva menos trabajo. Lo que manda son las horas. La misma historia puede venir estimada distinto: HC-3 vale 3 puntos en el tradicional y 2 en el SDD. El equipo los ajusta en la primera planificación.

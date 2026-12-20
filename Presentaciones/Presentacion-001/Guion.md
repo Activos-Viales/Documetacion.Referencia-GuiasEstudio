@@ -80,6 +80,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Es la arquitectura del sistema: capas, y reglas sobre qué capa conoce a cuál.
 - Es la base de las dos formas de desarrollar que vamos a ver después. Las dos construyen esta misma arquitectura.
 - Hoy está escrita y armada, con sus ejemplos: treinta y siete capítulos.
+- La parte de la base de datos, con EF Core, trae también cómo escribir SQL propio, tres estrategias para el esquema y cómo pasar una base que ya existe a migraciones.
 - Antes de entrar a una guía por dentro, cómo se lee su pizarra: cada paso es un capítulo, de arriba abajo. A la izquierda, la pregunta del paso y sus temas; en el centro, la caja gris con lo que deja el paso; a la derecha, un ejemplo del caso. Lo que está a trazos es opcional para la práctica.
 - Este es el primer paso de la guía 1: el C# que hace falta para seguirla.
 
@@ -134,6 +135,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta es honesta: ¿hace falta un modelo de IA?
 - Muchas veces la respuesta es que no. La guía enseña a decidirlo, y si hace falta, cómo meterlo sin atar la aplicación a un proveedor.
 - Hoy está escrita y armada, con sus ejemplos. Uno de sus capítulos es el del entorno de IA local, que vemos en el bloque 5.
+- También enseña a buscar en los documentos propios: un modelo que redacta, otro que da los vectores y un almacén para guardarlos, y una búsqueda que combina palabras y significado.
 - No es parte del compromiso de la práctica. Queda para quien quiera ir más lejos.
 
 ### 3.7 Guía 7: aplicaciones móviles (3 min)
@@ -144,7 +146,8 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - La pregunta: ¿cómo anota la cuadrilla un problema del camino sin señal, y cómo llega a la oficina sin perderse ni repetirse?
 - Es una aplicación de celular que trabaja sin conexión y sincroniza cuando vuelve la señal.
 - El plan deja la captura móvil para una etapa posterior. Es opcional, pero la guía está, por si la práctica se extiende.
-- Hoy tiene la parte 1 escrita y armada, con sus ejemplos; la parte 2, la integración con la API de la guía 1, todavía no está.
+- Hoy tiene sus dos partes escritas, con sus ejemplos. La parte 2 es la integración: un toque en el celular crea el hallazgo, y la API de la guía 1 lo recibe. Eso está probado en el navegador; desde el teléfono, todavía sin verificar.
+- Lo que UICascaron, la base de la app, todavía no ofrece, como el audio, el video y el GPS, va marcado «A CONSTRUIR».
 
 ### 3.8 Complemento: Entorno (4 min)
 
@@ -167,7 +170,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Hoy está escrito y armado, con sus ejemplos.
 
 **Cierre del bloque.** De apoyo, si alguien pregunta cómo se ve el sistema terminado: `Laminas/25-LC-00-panel-v2.png`, el panel y su asistente.
-- Resumiendo: las ocho guías y los dos complementos están escritos y armados, con sus ejemplos; de la guía 7 todavía no está la parte 2, la integración de la app de captura con la API de la guía 1. Todo está en borrador: se mejora con lo que ustedes digan.
+- Resumiendo: las ocho guías y los dos complementos están escritos y armados, con sus ejemplos; la guía 7, con sus dos partes, marca «A CONSTRUIR» lo que UICascaron todavía no ofrece. Todo está en borrador: se mejora con lo que ustedes digan.
 
 ---
 
@@ -188,7 +191,7 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 - Lo que no cambia entre los dos: el esqueleto, el entorno, el contrato de la API, la definición de terminado y los datos de prueba.
 - Lo que cambia es el camino: en uno, la historia se parte en tareas; en el otro, la historia se vuelve una especificación.
 - Del lado de SDD hay una serie, para comparar. La primera es SDD (Spec Kit), la que acaban de ver. Spec Kit es una herramienta abierta: la creó GitHub y la mantiene con su comunidad. No es una norma. La segunda es una variante, SDD continuo: el mismo descenso del producto, pero cada porción se ejecuta con SDD. La tercera es la evolución, el CDD: está armada con el mismo molde, y en cada paso dice qué cambia frente a la anterior. Pónganlas lado a lado: lo que se repite en las tres es el corazón de SDD.
-- Cómo se reparte el SDD entre varias personas todavía no lo tenemos escrito: va a ser una guía aparte.
+- Cómo se reparte el SDD entre varias personas lo trae la guía 8, SDD en equipo, la que vimos junto con la 5.
 
 ---
 

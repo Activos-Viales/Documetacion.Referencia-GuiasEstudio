@@ -2,6 +2,13 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
+<a id="cl-0-4-1"></a>
+## 0.4.1 · 2026-12-20 · temario 2.2
+
+Lo que cambió después de la 0.4.0: sólo la Presentación 001; las guías no cambian.
+
+- **Presentación 001:** el [guion](Presentaciones/Presentacion-001/Guion.md) sigue con la misma agenda, los mismos bloques y los mismos minutos, y dice lo que hoy trae el material. La guía 7 tiene sus dos partes escritas: la parte 2, [U-N13.8](Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8), es la integración con la API de la guía 1, y lo que UICascaron todavía no ofrece va con «A CONSTRUIR». El guion nombra lo que la [0.2.0](#cl-0-2-0) sumó a la guía 1, en su parte de persistencia (el SQL propio desde EF Core, las tres estrategias para el esquema y la línea base), y a la guía 6 (dos modelos y un almacén, y la búsqueda híbrida). El reparto del SDD entre varias personas remite a la guía 8. Los dos planes remiten a la guía 8 para las specs que tocan el mismo código, en lugar de darlo por «A CONSTRUIR». La portada ya no nombra una versión del temario, y el LEEME de las láminas dice que la pizarra de la guía 6 trae el ecosistema de IA local y que su recorte queda «A CONSTRUIR». Los recortes de las pizarras que cambiaron (LG-01, LG-06 y LG-07) se volvieron a generar y no cambian.
+
 <a id="cl-0-4-0"></a>
 ## 0.4.0 · 2026-12-20 · temario 2.2
 
