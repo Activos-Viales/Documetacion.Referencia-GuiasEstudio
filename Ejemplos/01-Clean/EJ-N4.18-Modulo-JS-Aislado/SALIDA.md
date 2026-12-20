@@ -334,3 +334,101 @@ Pedidos de la recarga, en orden:
 ```
 
 El módulo se pide último, después de abrirse el circuito (`WebSocket /_blazor`), con la huella del mapa de importación del paso 3. «Recordar» deja la clave `tramos.ultimo` en `localStorage`, y el código sigue ahí al recargar: la página lo lee del navegador en el primer render.
+
+## 6. La demo tus: corte a mitad de un trozo
+
+Lo que T-N13.8.4 cita de la demo de tus del mismo repositorio que `Home.razor`: `Guides/Media-File/Tus-Service/Demos/` de `hdcm-dev/Lab-Documentos`, en el commit `19fa5b9`, con su `scripts/probar.sh`. El caso que importa es «corte a mitad de un trozo»: un `PATCH` de 6.000.000 bytes, a 300 kB/s, cortado a los 4 s (`curl` sale con 28), deja `Upload-Offset` en 1245184, que no es múltiplo de 1 MiB. El `PATCH` con el resto da 204, y la descarga tiene la misma huella sha256. El cliente .NET corta después de 2 trozos, retoma con `HEAD` y termina con la misma huella. Es el protocolo tus del lado del servidor y de un cliente de consola: **no es la app**.
+
+- **Fecha:** 2026-12-20, 10:08 (hora de Argentina; 13:08 UTC, como la muestra la fila registrada). **rc 0**, «== FALLAS: 0», 36 OK. tusdotnet 2.12.0.
+- **Imagen:** `mcr.microsoft.com/dotnet/sdk:10.0.403`. 2 CPU y 4 GB.
+
+**Las órdenes del lector** (las del README de la demo: `scripts/probar.sh`, desde la carpeta de la demo, dentro de `mcr.microsoft.com/dotnet/sdk:10.0.404`):
+
+```bash
+git clone https://github.com/hdcm-dev/Lab-Documentos.git && git -C Lab-Documentos checkout -q 19fa5b9
+cd Lab-Documentos/Guides/Media-File/Tus-Service/Demos
+docker run --rm -v "$PWD":/demo -w /demo --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  mcr.microsoft.com/dotnet/sdk:10.0.404 bash scripts/probar.sh
+```
+
+**Diferencias entre la corrida y las órdenes del lector.**
+
+- **El SDK:** la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y no la 10.0.404 que piden el README de la demo (L25 y L26) y su `Dockerfile` (L2). Compiló sin advertencias ni errores; el aviso «verifying workloads» es del SDK.
+- **La carpeta:** la demo se extrajo del commit `19fa5b9` con `git archive` a una carpeta de trabajo, en lugar de un clon.
+- **El contenedor** corrió con un nombre propio de la corrida, con 2 CPU y 4 GB, sin publicar puertos: el servicio escucha dentro del contenedor, en el puerto 5080, y `probar.sh` le habla desde ahí.
+
+**Salida completa.**
+
+```text
+== compilar
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.02
+== levantar
+== criterios
+OK    OPTIONS sin credenciales anuncia Tus-Version (1.0.0)
+OK    OPTIONS sin credenciales responde (204)
+OK    POST sin credenciales (401)
+OK    POST sin metadatos (400)
+OK    POST con filename pero sin filetype (400)
+OK    POST con extensión no permitida (400)
+OK    POST más grande que el tope (413)
+OK    POST válido devuelve Location (/archivos/b8e5d3f6d0ec49a4a3d0ed3eb162c872)
+OK    PATCH con offset equivocado (409)
+OK    PATCH del primer trozo (204)
+OK    HEAD informa lo recibido (5)
+OK    GET de una suba incompleta (409)
+OK    registrar una suba incompleta (409)
+OK    GET de descarga sin credenciales (401)
+OK    GET devuelve el contenido completo (abcdefghij)
+OK    registrar la suba completa (201)
+OK    registrar otra vez no duplica (200)
+OK    Documento es la ruta relativa (descargas/b8e5d3f6d0ec49a4a3d0ed3eb162c872)
+OK    GET con ..%2F en el id (ASP.NET Core no decodifica %2F dentro del tramo) (404)
+OK    registrar una suba que no existe (404)
+OK    documento OpenAPI (200)
+OK    interfaz de Scalar (siguiendo la redirección) (200)
+OK    página Blazor
+== corte a mitad de un trozo
+OK    POST de 6000000 bytes (/archivos/50845eb234e249cbad92f56c45a59461)
+      curl cortó el PATCH con código de salida 28 (28 = tiempo agotado)
+      offset después del corte: 1245184
+OK    el corte deja un offset intermedio que no es múltiplo de 1048576 (1245184)
+OK    PATCH con el resto desde el offset 1245184 (204)
+OK    la descarga tras el corte tiene la misma huella sha256 (9b3cead0f1673c8d819f17d202f58967e4b740a0c76d272ec0f61c2ede35610e)
+== borrado por tus deshabilitado
+OK    DELETE de una suba completa y registrada no la borra (vino 404)
+OK    la suba sigue descargable después del DELETE (200)
+== filetype y traversal
+OK    POST con filetype inválido (400)
+OK    existe en disco una suba con id x-b8e5d3f6d0ec49a4a3d0ed3eb162c872
+OK    GET con un id con caracteres no permitidos y archivo existente (404)
+OK    GET con un id alfanumérico que no es un GUID (404)
+OK    GET con un GUID válido que no existe (404)
+== doble registro concurrente
+      códigos de los dos registros: 200 y 201
+OK    dos registros simultáneos del mismo idSuba dejan una sola fila (1)
+== cliente .NET con corte y retoma
+creada: http://127.0.0.1:5080/archivos/838d7bedbbb748bbbe2f45111c148413 (6754388 bytes)
+corte simulado después de 2 trozos
+HEAD después del corte: Upload-Offset=2097152 de 6754388
+HEAD al terminar: Upload-Offset=6754388
+registro: 201 y repetido: 200
+fila: {"id":3,"documento":"descargas/838d7bedbbb748bbbe2f45111c148413","nombre":"prueba.txt","tipo":"text/plain","bytes":6754388,"descripcion":"desde la consola","fechaAlta":"2026-12-20T13:08:23.0408567+00:00","usuarioAlta":"demo"}
+sha256 original=D1E1BAB6972EC8B6054734A06F4C01479E985302E2CCBED811BD7534D92C5E7F
+sha256 bajado  =D1E1BAB6972EC8B6054734A06F4C01479E985302E2CCBED811BD7534D92C5E7F
+RESULTADO: OK, mismo contenido
+OK    cliente .NET: corte, retoma y misma huella
+== registro del servidor (últimas líneas)
+      AuthenticationScheme: ClaveDemo was challenged.
+info: Tus[0]
+      Suba completa 50845eb234e249cbad92f56c45a59461
+info: Tus[0]
+      Suba completa 838d7bedbbb748bbbe2f45111c148413
+== tusdotnet: 2.12.0
+== FALLAS: 0
+```

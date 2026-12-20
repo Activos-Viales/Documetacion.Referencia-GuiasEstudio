@@ -1,12 +1,13 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Hallazgos.Receptor.Envios;
+using Hallazgos.Receptor.Fotos;
 using Hallazgos.Receptor.Identidad;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 
-// El receptor de la app: las tres rutas que la app de UICascaron llama cuando tiene red
-// (POST acciones/{accion}, POST respuestas y GET referencias/{conjunto}), con el autor tomado del token
+// El receptor de la app: las rutas que la app de UICascaron llama cuando tiene red
+// (POST acciones/{accion}, POST respuestas, PUT respuestas/{clave}/fotos/{id} y GET referencias/{conjunto}), con el autor tomado del token
 // y la clave de idempotencia de cada envío.
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,7 @@ builder.Services.AddDbContext<EnviosDbContext>((servicios, opciones) =>
     opciones.UseSqlite(servicios.GetRequiredService<IConfiguration>().GetConnectionString("Envios")));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<RegistroDeEnvios>();
+builder.Services.AddSingleton<FotosRecibidas>();
 
 var app = builder.Build();
 
@@ -49,6 +51,9 @@ receptor.MapPost("/acciones/{accion}", async (string accion, EnvioDeAccion envio
 receptor.MapPost("/respuestas", (EnvioDeRespuesta envio, HttpContext http, RegistroDeEnvios registro,
         CancellationToken ct) =>
     Registrar(http, registro, "respuestas", envio.ClaveIdempotencia, envio, ct));
+
+// La foto de una respuesta, aparte del cuerpo y después de él (Fotos/RecepcionDeFotos.cs): 415, 413 y 422.
+RecepcionDeFotos.Mapear(receptor);
 
 // Un conjunto de datos de referencia: { version, datos }, desde referencias/{conjunto}.json.
 receptor.MapGet("/referencias/{conjunto}", (string conjunto, IWebHostEnvironment entorno) =>

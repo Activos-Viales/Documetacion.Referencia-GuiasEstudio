@@ -2,16 +2,16 @@
 doc_id: guia-07-aplicaciones-moviles-uicascaron
 doc_type: study-guide
 title: Aplicaciones móviles con UICascaron
-version: 0.3.0
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo leído en UICascaron e63fe48 y en lo capturado; media en lo rotulado PROPUESTA o criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-19
+last_review: 2026-12-20
 audience: [quien sabe C#, .NET básico y git, y no conoce MAUI, Blazor WebAssembly, firma digital ni integración continua]
 prerequisites: ["Guía 1, con U-N1.10 y N3", "Guía 2", "Complemento de Entorno, U-N6.1 a U-N6.6", "Complemento de Mapas, U-N9.5"]
 sdk_validado: "SDK 10.0.400; Python 3.12.3; Android 13, 35, 12; WebView 159, 109"
-traces: [U-N13.1, U-N13.2, U-N13.3, U-N13.4, U-N13.5, U-N13.6, U-N13.7, T-N13.1.1, T-N13.1.2, T-N13.1.3, T-N13.2.1, T-N13.2.2, T-N13.2.3, T-N13.2.4, T-N13.3.1, T-N13.3.2, T-N13.3.3, T-N13.3.4, T-N13.3.5, T-N13.4.1, T-N13.4.2, T-N13.4.3, T-N13.5.1, T-N13.5.4, T-N13.5.2, T-N13.5.3, T-N13.6.1, T-N13.6.2, T-N13.6.3, T-N13.6.4, T-N13.6.5, T-N13.7.1, T-N13.7.2, T-N13.7.3, EJ-N4.4, EJ-N13.1, EJ-N4.16, EJ-N13.2, EJ-N4.15, EJ-N13.7, EJ-N13.4, EJ-N13.3, EJ-N13.5, EJ-N13.6, EJ-N13.8, EJ-N13.14, EJ-N13.9, EJ-N13.10]
+traces: [U-N13.1, U-N13.2, U-N13.3, U-N13.4, U-N13.5, U-N13.6, U-N13.7, U-N13.8, T-N13.1.1, T-N13.1.2, T-N13.1.3, T-N13.2.1, T-N13.2.2, T-N13.2.3, T-N13.2.4, T-N13.3.1, T-N13.3.2, T-N13.3.3, T-N13.3.4, T-N13.3.5, T-N13.4.1, T-N13.4.2, T-N13.4.3, T-N13.4.4, T-N13.5.1, T-N13.5.4, T-N13.5.2, T-N13.5.3, T-N13.6.1, T-N13.6.2, T-N13.6.3, T-N13.6.4, T-N13.6.5, T-N13.7.1, T-N13.7.2, T-N13.7.3, T-N13.8.1, T-N13.8.2, T-N13.8.3, T-N13.8.4, EJ-N4.4, EJ-N13.1, EJ-N4.16, EJ-N13.2, EJ-N4.15, EJ-N13.7, EJ-N13.4, EJ-N13.3, EJ-N13.5, EJ-N13.13, EJ-N13.6, EJ-N13.8, EJ-N13.14, EJ-N13.9, EJ-N13.10, EJ-N13.12, EJ-N13.11, EJ-N4.18]
 related: [Guias/01-Arquitectura-NET-Clean/, Guias/02-Pruebas/, Complemento-Entorno, Complemento-Mapas-Y-GIS, Ejemplos/07-Movil/, "UICascaron en e63fe48"]
 guia: 7
 nucleos: [N13]
@@ -42,6 +42,7 @@ escenarios: [E1, E2, E4, E5]
   - [T-N13.4.1 Un solo método](#t-n13-4-1)
   - [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2)
   - [T-N13.4.3 El contrato](#t-n13-4-3)
+  - [T-N13.4.4 Cámara, audio y GPS](#t-n13-4-4)
 - [U-N13.5 Actualizar sin tienda: OTA firmada con vuelta atrás](#u-n13-5)
   - [T-N13.5.1 Bajar no es aplicar](#t-n13-5-1)
   - [T-N13.5.4 Firmar y verificar: clave privada, clave pública y hash](#t-n13-5-4)
@@ -57,6 +58,11 @@ escenarios: [E1, E2, E4, E5]
   - [T-N13.7.1 La compuerta](#t-n13-7-1)
   - [T-N13.7.2 Rojo provocado](#t-n13-7-2)
   - [T-N13.7.3 Contenido sin teléfono](#t-n13-7-3)
+- [U-N13.8 Integración: un toque crea el hallazgo y la API de la guía 1 lo recibe](#u-n13-8)
+  - [T-N13.8.1 Un toque](#t-n13-8-1)
+  - [T-N13.8.2 La alerta](#t-n13-8-2)
+  - [T-N13.8.3 La API como servidor](#t-n13-8-3)
+  - [T-N13.8.4 Evidencias pesadas](#t-n13-8-4)
 
 <a id="lamina"></a>
 ## La lámina de la guía
@@ -90,9 +96,9 @@ Marca PPS: opcional
 
 **Marcas de los ejemplos.** E: existe en un repositorio público, citado con ruta y revisión. E\*: existía sin salida; esta guía la capturó en su `SALIDA.md`. Er: sólo en el repositorio remoto, en el commit indicado. AC: construido para esta guía, con carpeta en `Ejemplos/` y `SALIDA.md`. Ext: externo, con su URL. **Marca PPS:** cuánto usa la práctica el tema: esencial, complementario, opcional o sin fuente en el Plan.
 
-**Siglas de las fuentes.** Las fuentes que se citan muchas veces van con sigla en toda la guía. De Microsoft Learn: `MS-HOST`, *ASP.NET Core Blazor hosting models*; `MS-HWV`, *HybridWebView - .NET MAUI*; `MS-BDI`, *ASP.NET Core Blazor dependency injection*; `MS-CRIPTO`, *Overview of encryption, signatures, and hash algorithms in .NET*. De UICascaron, en `e63fe48`: `DG`, la guía del desarrollador (`Developer-Guide.md`); `MFG`, el libro del framework (`MAUI-Framework-Developer-Guide.md`); `KUIC`, su base de conocimiento (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md`); `T01`, `T02` y `T04`, los documentos `01-Actualizacion-Sin-Tienda.md`, `02-Cascaron-Puente-Y-Capacidades.md` y `04-Estrategia-De-Pruebas.md`.
+**Siglas de las fuentes.** Las fuentes que se citan muchas veces van con sigla en toda la guía. De Microsoft Learn: `MS-HOST`, *ASP.NET Core Blazor hosting models*; `MS-HWV`, *HybridWebView - .NET MAUI*; `MS-BDI`, *ASP.NET Core Blazor dependency injection*; `MS-CRIPTO`, *Overview of encryption, signatures, and hash algorithms in .NET*. De UICascaron, en `e63fe48`: `DG`, la guía del desarrollador (`Developer-Guide.md`); `MFG`, el libro del framework (`MAUI-Framework-Developer-Guide.md`); `KUIC`, su base de conocimiento (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md`); `T01`, `T02` y `T04`, los documentos `01-Actualizacion-Sin-Tienda.md`, `02-Cascaron-Puente-Y-Capacidades.md` y `04-Estrategia-De-Pruebas.md`. De UICascaron, en la etiqueta `v0.5.3`: `KMAUI` y `KBWA`, sus conocimientos de .NET MAUI y de Blazor WebAssembly (`Conocimientos/Knowledge-MAUI.md` y `Conocimientos/Knowledge-Blazor-WebAssembly.md`). Su encabezado dice «demo y plantilla 0.1.6»; se citan con los números de línea de la `v0.5.3`.
 
-**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La versión que instala el lector es la etiqueta `v0.5.3` (commit `48fd43b`): la plantilla `UICascaron.Templates@0.5.3`, con el contenedor nativo 2.4.0 y el puente 2.3.0. Hasta la edición anterior de esta guía era la `v0.2.0` (`252f9ca`). Entre las dos: la 0.3.0 hace opcional el desbloqueo con la seguridad del teléfono (se elige al compilar con `-p:FcDesbloqueo`; por defecto, `Ninguno`, no se ofrece); la 0.3.1 suma `FC_PREFIJO` y `FC_SESION` a `guion.sh`; la 0.4.0 trae la cámara (`camera.capture`); la 0.5.0, un estilo por defecto que se puede reemplazar; la 0.5.1 saca la barra nativa y pasa «Diagnóstico» al menú ⋮ del contenido; la 0.5.2 da estilo a las pantallas propias del contenedor nativo, con splash e ícono, y la 0.5.3 deja el menú ⋮ por encima del contenido y saca la versión de la cabecera en pantallas angostas. Qué corrió con cada una: EJ-N13.3 (219 comprobaciones), y EJ-N13.7 y EJ-N13.9 en un teléfono Android 13, con la 0.5.3; EJ-N13.1, en el contenedor de compilación con la 0.5.0, la 0.5.1 y la 0.5.2 (la salida que se cita es la de la 0.5.2), y con la 0.5.3 armó las apps del teléfono; la compuerta de EJ-N13.10, con la 0.5.2, y sus órdenes siguen en `v0.5.2`, porque con la 0.5.3 no se corrió (la 0.5.3 no toca el contrato, el contenedor nativo ni las herramientas); EJ-N13.6 y EJ-N13.14, con la 0.5.0, y siguen valiendo, porque hasta la 0.5.3 no cambian sus herramientas, el receptor ni los paquetes. Quedan SIN VERIFICAR: la foto, el envío con foto y su subida al receptor; cancelar el diálogo del desbloqueo (en Android 13 con PIN no trae «Cancelar», y cerrarlo con Atrás no se probó); el ícono en el lanzador; `guion.sh instalar` (la app se instaló con `adb`); el error -32003, visto sólo en el código; «sin red» en el teléfono (queda la corrida del emulador); GitHub Packages (las corridas usaron un feed local); el ingreso `Oidc`, y la compuerta con la 0.5.3. La [lámina de la guía](#lamina) muestra la declaración del contenido de `e63fe48`, con `auth.session` en `optional`, y el desbloqueo con la seguridad del teléfono como lo deja la 0.3.0: «va sólo si se activa (FcDesbloqueo=Sistema)» y, por defecto, no se ofrece ([T-N13.6.5](#t-n13-6-5)); desde la 0.2.0, `auth.session` va en `requires` ([T-N13.4.2](#t-n13-4-2)). El commit y las etiquetas se abren así:
+**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La versión que instala el lector es la etiqueta `v0.5.3` (commit `48fd43b`): la plantilla `UICascaron.Templates@0.5.3`, con el contenedor nativo 2.4.0 y el puente 2.3.0. Hasta la edición anterior de esta guía era la `v0.2.0` (`252f9ca`). Entre las dos: la 0.3.0 hace opcional el desbloqueo con la seguridad del teléfono (se elige al compilar con `-p:FcDesbloqueo`; por defecto, `Ninguno`, no se ofrece); la 0.3.1 suma `FC_PREFIJO` y `FC_SESION` a `guion.sh`; la 0.4.0 trae la cámara (`camera.capture`); la 0.5.0, un estilo por defecto que se puede reemplazar; la 0.5.1 saca la barra nativa y pasa «Diagnóstico» al menú ⋮ del contenido; la 0.5.2 da estilo a las pantallas propias del contenedor nativo, con splash e ícono, y la 0.5.3 deja el menú ⋮ por encima del contenido y saca la versión de la cabecera en pantallas angostas. Qué corrió con cada una: EJ-N13.3 (219 comprobaciones), y EJ-N13.7 y EJ-N13.9 en un teléfono Android 13, con la 0.5.3; EJ-N13.1, en el contenedor de compilación con la 0.5.0, la 0.5.1 y la 0.5.2 (la salida que se cita es la de la 0.5.2), y con la 0.5.3 armó las apps del teléfono; la compuerta de EJ-N13.10, con la 0.5.2, y sus órdenes siguen en `v0.5.2`, porque con la 0.5.3 no se corrió (la 0.5.3 no toca el contrato, el contenedor nativo ni las herramientas); EJ-N13.6, con la 0.5.0, y sigue valiendo, porque hasta la 0.5.3 no cambian sus herramientas, el receptor ni los paquetes; EJ-N13.14, con la 0.5.3, con el cuerpo que armó EJ-N13.12 y con la ruta de fotos ([U-N13.8](#u-n13-8)); EJ-N13.12, EJ-N13.13 y la prueba de concepto PdC-8, con la 0.5.3, en el navegador con el puente simulado: un toque, la foto y sus fallas, entre ellas el -32003 ([T-N13.4.4](#t-n13-4-4)). Quedan SIN VERIFICAR: la foto en el teléfono, y su envío desde la app al receptor; cancelar el diálogo del desbloqueo (en Android 13 con PIN no trae «Cancelar», y cerrarlo con Atrás no se probó); el ícono en el lanzador; `guion.sh instalar` (la app se instaló con `adb`); «sin red» en el teléfono (queda la corrida del emulador); GitHub Packages (las corridas usaron un feed local); el ingreso `Oidc`, y la compuerta con la 0.5.3. La [lámina de la guía](#lamina) muestra la declaración del contenido de `e63fe48`, con `auth.session` en `optional`, y el desbloqueo con la seguridad del teléfono como lo deja la 0.3.0: «va sólo si se activa (FcDesbloqueo=Sistema)» y, por defecto, no se ofrece ([T-N13.6.5](#t-n13-6-5)); desde la 0.2.0, `auth.session` va en `requires` ([T-N13.4.2](#t-n13-4-2)). El commit y las etiquetas se abren así:
 
 ```bash
 git clone https://github.com/UICascaron-Framework/UICascaron.git
@@ -316,6 +322,8 @@ La figura adapta la 4.1 del libro (`MFG` L858-L875): a la izquierda, lo que lleg
 
 El artefacto que deja esta sección es la tabla «por tienda / por el canal» de una app (parte 7). La pregunta siguiente es por qué las tiendas dejan que el contenido cambie sin su revisión, y bajo qué condiciones ([T-N13.1.3](#t-n13-1-3)).
 
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework parte de la misma regla: «El contenedor nativo se actualiza sólo por tienda; el contenido, por el canal», y con ella reparte cada pieza en dos columnas. En la del contenedor van la base, el outbox, la red, la sesión, la cámara y el GPS «cuando exista» (`KMAUI` en `v0.5.3`, §1, L42-L47).
+
 #### 3. Aplicación por escenario
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
@@ -528,6 +536,7 @@ Cada columna, con la pregunta que la completa:
 - `MS-HOST` (ver «Fuentes» de [T-N13.1.1](#t-n13-1-1)), «Blazor WebAssembly».
 - Lab-Documentos (repositorio público `hdcm-dev/Lab-Documentos`), https://github.com/hdcm-dev/Lab-Documentos, revisión `19fa5b9`, carpeta `Concepts/Framework-Concept/Demo/`.
 - Repositorio de guías: `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`; `Ejemplos/01-Clean/EJ-N4.16-Razor-En-Contenedor-MAUI/SALIDA.md`.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§1, L42-L47).
 
 <a id="t-n13-1-3"></a>
 ### T-N13.1.3 Lo que permiten las tiendas
@@ -765,6 +774,8 @@ Pedirle un objeto al contenedor de servicios es **resolver**. En UICascaron, la 
 
 La pregunta siguiente es qué parte de todo esto no puede cambiar sin pasar por la tienda: los permisos ([T-N13.2.2](#t-n13-2-2)).
 
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework lo resume así: «Hay una sola instancia de cada pieza por proceso: una base, un actualizador, un puente y un `HybridWebView`. Las pantallas son transitorias y se crean cada vez» (`KMAUI` en `v0.5.3`, §2, L59-L61).
+
 #### 3. Aplicación por escenario
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
@@ -915,6 +926,7 @@ La última columna se completa en [T-N13.2.2](#t-n13-2-2), parte 7.
 - Microsoft Learn, *Dependency injection in .NET MAUI*, https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/dependency-injection?view=net-maui-10.0 (actualizada el 2026-03-25): «Registration», «Dependency lifetime» y «Resolution».
 - Android Developers, *Application*, https://developer.android.com/reference/android/app/Application: la descripción de la clase.
 - Spring Framework 7.1.0, *Bean Scopes*, https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§2, L59-L61).
 
 <a id="t-n13-2-2"></a>
 ### T-N13.2.2 Permisos por tienda
@@ -944,6 +956,8 @@ Resuelve saber, antes de empezar un cambio, si va a tardar lo que tarda el canal
 Resuelve qué tiene que programar el contenedor nativo además de la línea del manifiesto. Android lo explica así: los permisos de instalación «give your app limited access to restricted data or let your app perform restricted actions that minimally affect the system or other apps», y «The system automatically grants your app the permissions when the user installs your app»; los de tiempo de ejecución, «also known as dangerous permissions», requieren que la app los pida: «you need to request runtime permissions in your app before you can access the restricted data» (Android Developers, *Permissions on Android*). Los tres de UICascaron son de nivel `normal`: `ACCESS_NETWORK_STATE`, «Allows applications to access information about networks»; `INTERNET`, «Allows applications to open network sockets»; y `USE_BIOMETRIC`, «Allows an app to use device supported biometric modalities» (Android Developers, *Manifest.permission*). Los que la captura va a necesitar, según el diseño del framework, son de nivel `dangerous`: `CAMERA`, `RECORD_AUDIO` y `ACCESS_FINE_LOCATION` (misma referencia). Para la foto, ese diseño prevé `MediaPicker.CapturePhotoAsync`, que «Abre la cámara del sistema», y como permisos «`Permissions.Camera` en MAUI + `AndroidManifest.xml` (`CAMERA`)» (`Framework-APP.md` en `e63fe48`, L200 y L205). **Qué no es:** una regla de Android que diga que toda foto pide permiso. Android aclara: «You can fulfill many use cases in your app, such as taking photos […] without needing to declare any permissions» (*Permissions on Android*); declarar `CAMERA` es una decisión del diseño del framework. **Qué no es, tampoco:** el elemento `<queries>` del mismo manifiesto. No es un permiso: declara con qué otras apps necesita hablar la tuya, porque desde Android 11 «the system makes some apps visible to your app automatically, but it filters out other apps by default» (Android Developers, *Declaring package visibility needs*). UICascaron lo usa para ver el navegador con el que se ingresa a la cuenta.
 
 La pregunta siguiente es qué muestra el contenedor nativo cuando algo de esto falla y el contenido no puede arrancar ([T-N13.2.3](#t-n13-2-3)).
+
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework lo pone como regla, «Una capacidad nueva del teléfono es un cambio de tienda», y como punto de su lista de control: «Si es una capacidad nueva: entra al catálogo del puente, y el contenido la declara (`requires` u `optional`)» (`KMAUI` en `v0.5.3`, L51 y L240). Qué capacidades hay hoy, y cuáles faltan, está en [T-N13.4.4](#t-n13-4-4).
 
 #### 3. Aplicación por escenario
 
@@ -1008,7 +1022,7 @@ El nivel de cada permiso sale de *Manifest.permission*; ninguno de los tres pide
 <uses-permission android:name="android.permission.CAMERA" />
 ```
 
-Cómo pide UICascaron el permiso en el momento, y qué hace la pantalla mientras tanto, se trata en T-N13.4.4 (A CONSTRUIR). En un teléfono Android 13 con la 0.5.3, el pedido se vio: el diálogo del sistema, negar, «Ahora no» y cancelar (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md` §9 y `capturas/0.5.3-telefono-7-camara-permiso-del-sistema.png` a `0.5.3-telefono-10-camara-cancelada.png`); la foto y su envío quedan SIN VERIFICAR. Lo que sí se puede decir desde ahora: los teléfonos que no actualicen la app siguen con el contenedor nativo viejo, sin la capacidad en su catálogo. Una pantalla del contenido que declare la cámara como `optional` esconde el botón; si la declara como `requires`, esa versión del contenido no se activa en esos teléfonos ([T-N13.4.2](#t-n13-4-2)).
+Cómo pide UICascaron el permiso en el momento, y qué hace la pantalla mientras tanto, se trata en [T-N13.4.4](#t-n13-4-4). En un teléfono Android 13 con la 0.5.3, el pedido se vio: el diálogo del sistema, negar, «Ahora no» y cancelar (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md` §9 y `capturas/0.5.3-telefono-7-camara-permiso-del-sistema.png` a `0.5.3-telefono-10-camara-cancelada.png`); la foto y su envío desde el teléfono quedan SIN VERIFICAR (en el navegador, con el puente simulado, corrieron en EJ-N13.13). Lo que sí se puede decir desde ahora: los teléfonos que no actualicen la app siguen con el contenedor nativo viejo, sin la capacidad en su catálogo. Una pantalla del contenido que declare la cámara como `optional` esconde el botón; si la declara como `requires`, esa versión del contenido no se activa en esos teléfonos ([T-N13.4.2](#t-n13-4-2)).
 
 #### 5. Preguntas guía
 
@@ -1068,6 +1082,7 @@ El campo «permiso que declara el contenedor y si viaja por tienda» de la plant
 - Android Developers, *Permissions on Android*, https://developer.android.com/guide/topics/permissions/overview: «Workflow for using permissions», «Install-time permissions» y «Runtime permissions».
 - Android Developers, *Manifest.permission*, https://developer.android.com/reference/android/Manifest.permission: `ACCESS_NETWORK_STATE`, `INTERNET`, `USE_BIOMETRIC`, `CAMERA`, `RECORD_AUDIO`, `ACCESS_FINE_LOCATION`.
 - Android Developers, *Declaring package visibility needs*, https://developer.android.com/training/package-visibility/declaring.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (L51, L240).
 
 <a id="t-n13-2-3"></a>
 ### T-N13.2.3 Pantallas propias
@@ -1097,6 +1112,8 @@ Resuelve que la app nunca quede en blanco: siempre hay algo que explica qué pas
 Resuelve el caso que el contenido no puede resolver por sí mismo. Si el WebView del teléfono es más viejo que el que necesita Blazor WebAssembly, el contenido no arranca y no puede mostrar ni su propio error; si las versiones del contenido fallaron, no hay contenido que mostrar. El comentario de la pantalla del WebView viejo lo dice: el contenido de .NET 10 necesita Android System WebView 94 o mayor, «con uno más viejo […] el runtime no arranca» (`Demo/src/UICascaron.Shell/Pages/WebViewViejoPage.xaml` en `e63fe48`, L2-L4); el mínimo está fijo en el código, `WebViewMinimo = 94` (`Demo/src/UICascaron.Core/Contracts/ParametrosDeProducto.cs`, L10). **Android System WebView** es el componente del sistema que dibuja páginas web dentro de las apps; se actualiza desde la tienda, aparte de la app. **Qué no es:** una página de error del contenido, como la que muestra Blazor cuando una pantalla Razor falla. Esa existe sólo si el contenido ya arrancó; las pantallas propias cubren lo que pasa antes.
 
 La pregunta siguiente es cuándo decide el contenedor nativo cuál de estas pantallas mostrar, y qué cambia si la app se abre desde cero o vuelve de segundo plano ([T-N13.2.4](#t-n13-2-4)).
+
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework trae una tabla de las pantallas propias con, para cada una, cuándo se ve y qué estados hay que recorrer; la de arranque se ve «Mientras se abre la base y el actualizador decide la versión; no usa la red» (`KMAUI` en `v0.5.3`, §4, L113-L117).
 
 #### 3. Aplicación por escenario
 
@@ -1217,6 +1234,7 @@ La tabla de pantallas propias de tu app, con la pregunta que completa cada colum
 - UICascaron, commit `e63fe48`, `Developer-Guide.md` (L143-L145), `MAUI-Framework-Developer-Guide.md` (L143-L145), `Demo/src/UICascaron.Shell/Pages/ArranquePage.xaml.cs` (L57-L66, L100-L124), `ArranquePage.xaml` (L2-L3, L10, L12), `WebViewViejoPage.xaml` (L2-L4, L11, L22-L23), `EstadoTerminalPage.xaml` (L15-L16), `EstadoTerminalPage.xaml.cs` (L36-L53), `DiagnosticoPage.xaml` (L8, L10), `Demo/src/UICascaron.Core/Contracts/ParametrosDeProducto.cs` (L10), `01-Actualizacion-Sin-Tienda.md` (L112, L135-L137).
 - EJ-N13.7, `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §6.2 y `capturas/3-v2-en-staging.png` (2026-12-09).
 - EJ-N4.15, Lab-E2E.WebBlazor (repositorio público `hdcm-dev/Lab-E2E.WebBlazor`), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`, `src/MovilidadUrbana.MAUI/MauiProgram.cs` (L49-L55) y `src/MovilidadUrbana.MAUI/Platforms/Android/AndroidManifest.xml` (L1-L6); salida en `Ejemplos/01-Clean/EJ-N4.15-MVVM-En-MAUI/SALIDA.md` (2026-12-09).
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§4, L113-L117).
 
 <a id="t-n13-2-4"></a>
 ### T-N13.2.4 Ciclo de vida
@@ -1476,6 +1494,8 @@ El Plan de Trabajo de la PPS deja abiertas dos vías para el móvil, «Blazor We
 
 La pregunta siguiente es qué control de la app muestra ese navegador y cómo le habla el contenido al contenedor nativo ([T-N13.3.2](#t-n13-3-2)).
 
+**En los conocimientos de UICascaron.** El conocimiento de Blazor WebAssembly del framework da la misma razón: «Lo que se actualiza sin tienda tiene que correr dentro de un WebView y tocar el teléfono indirectamente», y por eso las pantallas son Blazor WebAssembly sin AOT y todo acceso al teléfono pasa por el puente (`KBWA` en `v0.5.3`, §1, L42-L44).
+
 #### 3. Aplicación por escenario
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
@@ -1581,6 +1601,7 @@ La ficha de decisión del modelo de hospedaje, que es el artefacto de esta secci
 - Microsoft Learn, *ASP.NET Core Blazor hosting models* (`MS-HOST`), https://learn.microsoft.com/en-us/aspnet/core/blazor/hosting-models?view=aspnetcore-10.0 (actualizada el 2026-12-02): apertura, «Blazor Server», «Blazor WebAssembly», «Blazor Hybrid», «Which Blazor hosting model should I choose?» y «Near native execution speed».
 - UICascaron (repositorio público `UICascaron-Framework/UICascaron`), https://github.com/UICascaron-Framework/UICascaron, commit `e63fe48`: `MAUI-Framework-Developer-Guide.md` (`MFG`, L207-L210), `Developer-Guide.md` (`DG`, L130-L131, L134-L136), `Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` (`KUIC`, L61-L62), `Demo/src/UICascaron.Content/UICascaron.Content.csproj` (L1-L5).
 - EJ-N4.16: `Ejemplos/01-Clean/EJ-N4.16-Razor-En-Contenedor-MAUI/SALIDA.md`; Lab-Documentos (repositorio público `hdcm-dev/Lab-Documentos`), revisión `19fa5b9`.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KBWA` (§1, L42-L45).
 
 <a id="t-n13-3-2"></a>
 ### T-N13.3.2 `HybridWebView`
@@ -1624,6 +1645,8 @@ flowchart LR
   H -->|"SetInvokeJavaScriptTarget"| C["PuenteDelCascaron.Call<br/>(contenedor nativo)"]
   C -->|"sobre de respuesta"| J
 ```
+
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework lo fija igual: un solo `HybridWebView`, «creado en código con la versión que decidió el arranque» (`KMAUI` en `v0.5.3`, §3, L80).
 
 #### 3. Aplicación por escenario
 
@@ -1743,6 +1766,7 @@ La lectura de la pantalla del contenido, que es el artefacto de esta sección. S
 - Microsoft Learn, *HybridWebView - .NET MAUI* (`MS-HWV`), https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/hybridwebview?view=net-maui-10.0 (actualizada el 2026-07-16): apertura, propiedades, «Browser engines», «Create a .NET MAUI HybridWebView app» e «Invoke C# from JavaScript».
 - UICascaron, commit `e63fe48`: `Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` (L37-L46), `Demo/src/UICascaron.Shell/Bridge/PuenteDelCascaron.cs` (L4-L10), `Demo/src/UICascaron.Content/wwwroot/index.html` (L11-L18), `Demo/src/UICascaron.Content/wwwroot/js/puente.js` (L3-L6, L21-L22), `Demo/src/UICascaron.Content/Bridge/BridgeClient.cs` (L21, L38), `02-Cascaron-Puente-Y-Capacidades.md` (`T02`, L108-L109); etiqueta `v0.1.3`, `index.html`.
 - EJ-N13.3: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/SALIDA.md` y `capturas/09-sin-puente.png`.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§3, L80).
 
 <a id="t-n13-3-3"></a>
 ### T-N13.3.3 Servir sin servidor
@@ -1776,6 +1800,8 @@ Resuelve tres riesgos distintos. Primero, el transporte: `_framework/hybridwebvi
 **Respuesta: porque cada sistema deja atrapar pedidos de esquemas distintos: Android atrapa `https` pero no esquemas propios, e iOS atrapa esquemas propios pero no `https`.**
 
 Resuelve que el mismo paquete de contenido ande en las dos plataformas. La tabla de Microsoft lo dice por plataforma: Android, «Intercept HTTPS ✅», «Intercept Custom Schemes ❌»; iOS, al revés (`MS-HWV`, «Implementation Restrictions»), y en texto: «Android does not support custom schemes» e «iOS and Mac Catalyst do not allow interception of `http` and `https` requests». El framework fija un servidor que no existe en la red: «El host fijo del origen local: https://0.0.0.1/ en Android […]; app://0.0.0.1/ en iOS» (`ServidorDeContenido.cs` L16-L17), y explica que en iOS el chequeo de origen no cambia porque el servidor es el mismo, aunque allí sólo la CSP corta los pedidos a otro origen (L71-L78). **Qué no es:** una dirección a la que el teléfono se conecta. El código dice que en Android «MAUI atrapa los pedidos a https://0.0.0.1/ con shouldInterceptRequest» (L71); que ningún paquete salga a la red con esa dirección no lo midió ninguna corrida de esta guía: SIN VERIFICAR.
+
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework dice quién sirve cada cosa: «El contenido descargado lo sirve `WebResourceRequested` desde la carpeta de la versión», y `HybridRoot` apunta a una página de reserva del APK, «porque sólo ve archivos del paquete» (`KMAUI` en `v0.5.3`, §3, L81-L82).
 
 #### 3. Aplicación por escenario
 
@@ -1949,6 +1975,7 @@ La tabla de pedidos del servidor de contenido, que es el artefacto de esta secci
 - `MS-HWV`: «Intercept web requests» e «Implementation Restrictions».
 - UICascaron, commit `e63fe48`: `Demo/src/UICascaron.Shell/Hosting/ServidorDeContenido.cs` (L6-L20, L34-L69, L71-L95, L97-L110), `Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` (L37-L43), `Demo/src/UICascaron.Content/wwwroot/index.html` (L11-L12), `T02` (L107).
 - EJ-N13.7: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §3, §6.2 y §6.5. EJ-N13.3: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/SALIDA.md`, §3.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§3, L81-L82).
 
 <a id="t-n13-3-4"></a>
 ### T-N13.3.4 Componentes y publicación
@@ -1982,6 +2009,8 @@ Resuelve que lo que viaja por el canal sea un conjunto de archivos que cualquier
 **Respuesta: usa los componentes Razor, el ruteo, la inyección de servicios y la publicación de WebAssembly; no puede llevar nada que necesite el servidor, como el `DbContext` o un servicio que lea la base.**
 
 Resuelve qué se puede reusar de la guía 1. Lo que se escribe es lo mismo: «Regardless of the hosting model, the way you build Razor components *is the same*» (`MS-HOST`, apertura). Lo que cambia es lo que el componente puede tocar: «Razor components are restricted to the capabilities of the browser», y los componentes que corren en el cliente «don't have direct access to server and network resources» (`MS-HOST`, «Blazor WebAssembly» y «Direct access to server and network resources»). En UICascaron, además, la red del contenido «pasa por el puente, no por fetch» (`index.html` L8). **Qué no es:** el panel con otro nombre. El contenido no usa las directivas de modo de render del panel; `git grep -n 'rendermode' e63fe48 -- Demo/src/UICascaron.Content` no devuelve ninguna línea y sale con código 1, también con `-i` y en `v0.1.3`: ninguna pantalla de la demo declara un modo de render (`Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/SALIDA.md`, §9). Un componente del panel que inyecta un servicio del servidor no se puede llevar tal cual: ese servicio vive en el servidor, y el contenido no tiene acceso directo a él. Criterio de esta guía: se reusa el marcado y la validación, y se cambia el servicio por un pedido al puente ([U-N13.4](#u-n13-4)).
+
+**En los conocimientos de UICascaron.** El conocimiento de Blazor WebAssembly del framework trae los ajustes del proyecto con su motivo; el primero es `Sdk="Microsoft.NET.Sdk.BlazorWebAssembly"` con `net10.0`, «Contenido descargable» (`KBWA` en `v0.5.3`, §2, L56-L60), y su §6 junta el estilo, las piezas del Kit y las reglas que cumple el contenido (L134-L138).
 
 #### 3. Aplicación por escenario
 
@@ -2069,7 +2098,7 @@ FALLA Login tradicional: sin desbloqueo activado no hay «Bloquear»
 
 Las dos primeras son del recorrido y no del contenido: `Testing/recorrido.mjs` espera 1.2.0 (L115 y L123), y `Demo/src/UICascaron.Core/Contracts/Puente/ContratoDelPuente.cs` declara 1.3.0 (L18), los dos en `e63fe48`. En `v0.1.3` el recorrido espera 1.4.0 y las tres pasan. Por eso la corrida verde de esta parte es la de `v0.1.3`; las órdenes de arriba hacen `git checkout -q v0.5.3`, donde el recorrido y el contrato coinciden en el puente 2.3.0 (`SALIDA.md`, §14). Si comparás con la guía del framework: dice «76 de 76 comprobaciones» (`DG` L407) en las dos revisiones; el recorrido hace 87 en `e63fe48` y 97 en `v0.1.3` (las diez de más son de la pantalla «Actas»), y la de `v0.1.3` es la cuenta de esta parte; con `v0.5.3`, tu corrida hace 219 (§14).
 
-**5. Qué no prueba.** El guion lo dice: no prueba el contenedor nativo real, el WebView de Android ni el transporte de `HybridWebView` (`README.md`, «Qué NO prueba»). El servidor estático del recorrido reemplaza al servidor de contenido del teléfono ([T-N13.3.3](#t-n13-3-3), parte 4, punto 4). Eso queda para la integración en el teléfono (U-N13.8, A CONSTRUIR), y el uso del ejercicio 8 dentro de la compuerta del framework, para [T-N13.7.3](#t-n13-7-3).
+**5. Qué no prueba.** El guion lo dice: no prueba el contenedor nativo real, el WebView de Android ni el transporte de `HybridWebView` (`README.md`, «Qué NO prueba»). El servidor estático del recorrido reemplaza al servidor de contenido del teléfono ([T-N13.3.3](#t-n13-3-3), parte 4, punto 4). Eso queda para la integración, [U-N13.8](#u-n13-8); en el teléfono, SIN VERIFICAR, y el uso del ejercicio 8 dentro de la compuerta del framework, para [T-N13.7.3](#t-n13-7-3).
 
 #### 5. Preguntas guía
 
@@ -2127,6 +2156,7 @@ La lista de publicación del contenido que se comenta en esta unidad son tres ca
 - `MS-HOST`: apertura, «Blazor Server», «Blazor WebAssembly» y «Direct access to server and network resources».
 - UICascaron, commit `e63fe48`: `Demo/src/UICascaron.Content/UICascaron.Content.csproj` (L1, L7-L9, L15-L22, L53-L54), `Demo/src/UICascaron.Content/wwwroot/index.html` (L8), `DG` (L135-L136, L401-L408), `Demo/src/UICascaron.Content/Testing/recorrido.mjs` (L115, L123), `Demo/src/UICascaron.Core/Contracts/Puente/ContratoDelPuente.cs` (L18); etiqueta `v0.1.3` (`c7b7ff4`), `Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh`.
 - EJ-N13.3: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/README.md`, `SALIDA.md` (§2 a §4 y §7) y `capturas/`. Imagen `mcr.microsoft.com/playwright:v1.62.1-noble`, con el digest que registra `SALIDA.md`, §1.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KBWA` (§2, L56-L60; §6, L134-L138).
 
 <a id="t-n13-3-5"></a>
 ### T-N13.3.5 El arranque del contenido: `Program.cs`, rutas e inyección
@@ -2166,6 +2196,8 @@ Resuelve la navegación entre pantallas sin pedir nada afuera. `App.razor` es el
 **Respuesta: los pide con la directiva `@inject`, que nombra el tipo y la propiedad donde llega la instancia.**
 
 Resuelve que la pantalla no cree con `new` el cliente del puente. Microsoft define la directiva con dos parámetros: «Type: The type of the service to inject» y «Property: The name of the property receiving the injected app service. The property doesn't require manual creation. The compiler creates the property» (`MS-BDI`, «Property injection»). `Inicio.razor` pide la sesión y el cliente del puente: `@inject BridgeSession Sesion` y `@inject BridgeClient Puente` (L2-L3); `Formulario.razor` pide además el estado de red (L2-L4). **Qué no es:** un parámetro del componente (`[Parameter]`), que lo pasa el componente padre al dibujarlo. Lo que llega con `@inject` lo da el contenedor de servicios del contenido.
+
+**En los conocimientos de UICascaron.** El conocimiento de Blazor WebAssembly del framework lo dice para este contenido: «`Scoped` equivale a una instancia por arranque del contenido», porque en WebAssembly hay un solo usuario por página (`KBWA` en `v0.5.3`, §4, L96-L98); y del enrutado, que `FocusOnNavigate` lleva el foco al `h1` de cada página, así que toda página tiene uno (§5, L116-L117).
 
 #### 3. Aplicación por escenario
 
@@ -2329,6 +2361,7 @@ Y debajo, la tabla de rutas:
 - Microsoft Learn, *ASP.NET Core Blazor dependency injection* (`MS-BDI`), https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/dependency-injection?view=aspnetcore-10.0 (actualizada el 2026-12-02): «Add client-side services», «Service lifetime» y «Property injection».
 - `MS-HOST`: «Blazor WebAssembly».
 - UICascaron, commit `e63fe48`: `Demo/src/UICascaron.Content/Program.cs` (entero), `Demo/src/UICascaron.Content/App.razor` (entero), `Demo/src/UICascaron.Content/Pages/Inicio.razor` (L1-L3), `Demo/src/UICascaron.Content/Pages/Formulario.razor` (L1-L4), `Demo/src/UICascaron.Content/wwwroot/index.html` (L23-L25, L31); etiqueta `v0.1.3`: `Program.cs` (L16-L17) y `Pages/Actas.razor` (L1).
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KBWA` (§4, L96-L98; §5, L116-L118).
 
 <a id="u-n13-4"></a>
 ## U-N13.4 El puente de capacidades
@@ -2347,9 +2380,9 @@ Marca PPS: opcional
 - Leer un JSON (objetos, listas, textos): [T-N3.1.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-1) (guía 1, «HTTP y REST»).
 - Con el método B, la historia con criterios: [U-N7.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3) (guía 3). Con el método C, la especificación: [U-N8.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2) (guía 5). Quien no leyó esas guías tiene el resumen en una línea en [T-N13.4.2](#t-n13-4-2), parte 3.
 
-**Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · T-N13.4.4 Cámara, audio y GPS (A CONSTRUIR)
+**Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · [T-N13.4.4 Cámara, audio y GPS](#t-n13-4-4)
 
-La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app, en la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar, y los números de línea citados «en `v0.1.3`» son de esa versión. El lector instala la 0.5.3 (etiqueta `v0.5.3`, commit `48fd43b`; hasta la edición anterior, la 0.2.0, `252f9ca`): la declaración de [T-N13.4.2](#t-n13-4-2) es la de esa etiqueta, igual a la de la 0.2.0, y su `publicar v1` corrió en EJ-N13.1 (`SALIDA.md` §11 a §14). EJ-N13.7 corrió con la 0.5.3 en un teléfono Android 13 (su `SALIDA.md` §9); las órdenes que se dan de él en este capítulo siguen con la 0.1.5. Qué corrió con cada versión está en «Versiones», al comienzo de la guía. Los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.5.3.
+La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. [T-N13.4.4](#t-n13-4-4), que trata la cámara, se lee entero en la etiqueta `v0.5.3`. Donde la plantilla de la app, en la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar, y los números de línea citados «en `v0.1.3`» son de esa versión. El lector instala la 0.5.3 (etiqueta `v0.5.3`, commit `48fd43b`; hasta la edición anterior, la 0.2.0, `252f9ca`): la declaración de [T-N13.4.2](#t-n13-4-2) es la de esa etiqueta, igual a la de la 0.2.0, y su `publicar v1` corrió en EJ-N13.1 (`SALIDA.md` §11 a §14). EJ-N13.7 corrió con la 0.5.3 en un teléfono Android 13 (su `SALIDA.md` §9); las órdenes que se dan de él en este capítulo siguen con la 0.1.5. Qué corrió con cada versión está en «Versiones», al comienzo de la guía. Los ejemplos que corrieron con la 0.1.5, la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.5.3.
 
 <a id="t-n13-4-1"></a>
 ### T-N13.4.1 Un solo método
@@ -2397,6 +2430,8 @@ sequenceDiagram
 ```
 
 Lo que deja esta sección es un pedido escrito como sobre. La pregunta siguiente es qué pasa si lo que se pide no está en ese teléfono: ahí entra el catálogo ([T-N13.4.2](#t-n13-4-2)).
+
+**En los conocimientos de UICascaron.** El conocimiento de Blazor WebAssembly del framework lo cuenta desde el contenido: «El puente es un solo método». `BridgeClient` arma los parámetros, y `puente.js` los mete en un sobre JSON-RPC 2.0 que entrega a `window.HybridWebView.InvokeDotNet('Call', …)` (`KBWA` en `v0.5.3`, L99-L100).
 
 #### 3. Aplicación por escenario
 
@@ -2472,7 +2507,7 @@ Los números de -32700 a -32600 son los de JSON-RPC, que define -32601 como «Me
 | Malo | Bueno |
 | --- | --- |
 | Un método del puente por función, sin versión | Un solo método `Call(sobre)` y una tabla de métodos versionada |
-| La pantalla usa `navigator.geolocation` «porque anda en el navegador» | La pantalla pide la ubicación por el puente cuando el contenedor la ofrezca (T-N13.4.4, A CONSTRUIR), y la compuerta lo vigila |
+| La pantalla usa `navigator.geolocation` «porque anda en el navegador» | La pantalla pide la ubicación por el puente cuando el contenedor la ofrezca ([T-N13.4.4](#t-n13-4-4): hoy no la ofrece, A CONSTRUIR), y la compuerta lo vigila |
 | La pantalla trata cualquier error del puente como «falló» | Lee el código: -32002 (falta la capacidad) no se arregla reintentando; -32005 (acción bloqueada) puede cambiar cuando vuelva la señal |
 
 La primera fila es del framework (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L252); la segunda se apoya en la L94 del mismo archivo, y ella y la tercera son criterio de esta guía.
@@ -2513,6 +2548,7 @@ Todas las fuentes web de este capítulo se consultaron el 2026-12-09.
 - Microsoft Learn, *HybridWebView - .NET MAUI* (`MS-HWV`), https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/hybridwebview?view=net-maui-10.0 (actualizada el 2026-07-16), sección «Invoke C# from JavaScript».
 - JSON-RPC 2.0 Specification, https://www.jsonrpc.org/specification: «Overview» y «Error object».
 - Spring Framework 7.1.0, *DispatcherServlet*, https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KBWA` (L99-L100).
 
 <a id="t-n13-4-2"></a>
 ### T-N13.4.2 Catálogo, `requires`, `optional`
@@ -2567,7 +2603,7 @@ El artefacto que deja esta sección es la declaración revisada. La pregunta sig
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
 | --- | --- | --- |
-| E5 | La pantalla de captura declara lo que usa del teléfono y sabe qué hacer si falta. Qué capacidades nuevas pide la captura (cámara, audio, GPS) es de T-N13.4.4 (A CONSTRUIR) | C2: sin señal la declaración no cambia; las capacidades son del teléfono, no de la red |
+| E5 | La pantalla de captura declara lo que usa del teléfono y sabe qué hacer si falta. Qué capacidades nuevas pide la captura (cámara, audio, GPS) es de [T-N13.4.4](#t-n13-4-4) | C2: sin señal la declaración no cambia; las capacidades son del teléfono, no de la red |
 | E2 | El alta de un activo con valores de catálogo usa sólo servicios del contenedor (documentos y outbox): no declara capacidades del dispositivo | C5: el «pendiente de subir» se lee con `outbox.status`, un servicio; si la pantalla además muestra si hay señal, usa `network.status`, que sí es una capacidad y va en `optional` |
 | E1 | Los tramos bajados se leen con servicios del contenedor, sin capacidades | — |
 | E4 | La compuerta compara el catálogo con el manifiesto de Android ([T-N13.7.1](#t-n13-7-1)) | — |
@@ -2906,6 +2942,150 @@ La plantilla del framework de la que sale este anexo pregunta lo mismo en sus co
 **Fuentes.**
 - UICascaron, `e63fe48`: `02-Cascaron-Puente-Y-Capacidades.md` (L37-L38, L85-L86, L93, L95, L159-L161, L165-L168, L263-L269), `MAUI-Framework-Developer-Guide.md` (L1001-L1026, L1041, L1074, L1084), `Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` (L59), `ContratoDelPuente.cs` (L9-L12), `Demo/src/UICascaron.Core/Update/PredicadoDeCompatibilidad.cs` (L22-L40); commits `1657bc1` y `ac1a8ca`; etiqueta `v0.1.3` (`c7b7ff4`): `TablaDeMetodos.cs` (L9, L97-L111), `ContratoDelPuente.cs` (L18), `versionado/puente.json`, `declaracion-del-contenido.json` (L2), `Demo/src/UICascaron.Content.Kit/Red/BridgeClient.Acciones.cs` (L9-L21).
 - `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, plantilla 0.1.2): §1 y §6.1.
+
+<a id="t-n13-4-4"></a>
+### T-N13.4.4 Cámara, audio y GPS
+
+Marca PPS: opcional · Escenarios: E5 · Ejemplos: EJ-N13.13 (AC, parcial)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** Qué funciones del teléfono pide la captura de un hallazgo, cuáles ofrece hoy el contenedor nativo de UICascaron y cuáles no, y cómo se escribe una pantalla que usa la cámara sin depender de ella.
+
+**Qué se necesita.** [T-N13.4.1](#t-n13-4-1) a [T-N13.4.3](#t-n13-4-3): el puente, el catálogo, la declaración y el contrato; y [T-N13.2.2](#t-n13-2-2), los permisos que se declaran por tienda.
+
+El caso pide más que una foto: una observación de campo con varias fotos, un video panorámico, notas de voz que se agregan después y el lugar donde se registró. En la versión que instala el lector, la `v0.5.3`, el catálogo del contenedor nativo trae cuatro capacidades, y de ellas sólo la cámara produce evidencia. Esta sección enseña la cámara con lo que corrió y nombra lo demás como A CONSTRUIR, con la fuente que muestra que falta.
+
+#### 2. Definición
+
+**¿Qué capacidad nueva pide la captura?** Las cuatro preguntas de esta parte la responden por pasos: qué hay hoy, cómo se usa la cámara, qué pasa si falla y qué falta.
+
+**¿Qué funciones del teléfono le ofrece hoy el contenedor nativo a una pantalla del contenido?**
+
+**Respuesta: las cuatro entradas del catálogo: `device.info` 1.0.0, `network.status` 1.1.0, `auth.session` 2.1.0 y `camera.capture` 1.0.0.**
+
+Están en `Demo/src/UICascaron.Core/Contracts/Puente/CatalogoDeCapacidades.cs` en `v0.5.3` (L38, L42, L58 y L68-L70). Resuelve qué puede pedir la pantalla sin esperar una versión nueva de la app. **Qué no es:** una lista que el contenido pueda ampliar. «Una capacidad nueva del teléfono es un cambio de tienda»: va en el contenedor nativo y en el catálogo (`KMAUI` en `v0.5.3`, L51), como se vio en [T-N13.2.2](#t-n13-2-2).
+
+**¿Cómo saca una foto una pantalla del contenido?**
+
+**Respuesta: con `camera.capture {maxLado, calidad}`, y la foto completa nunca cruza el puente: queda en el contenedor nativo, y la pantalla la nombra por su `id`.**
+
+`maxLado` va de 256 a 4096 (1600 por defecto) y `calidad`, de 30 a 95 (80). La respuesta trae el `id`, el tipo, el tamaño y una miniatura de 32 KB como mucho, y `camera.discard {id}` borra una foto que no se adjuntó (`02-Cascaron-Puente-Y-Capacidades.md` en `v0.5.3`, §2.9, L255-L258). El permiso `CAMERA` «se pide en el uso con su motivo y nunca al instalar» (`CatalogoDeCapacidades.cs`, L61), y el manifiesto lo declara junto con `WRITE_EXTERNAL_STORAGE`, que sólo existe hasta Android 12 (`Demo/src/UICascaron.Shell/Platforms/Android/AndroidManifest.xml` en `v0.5.3`, L19-L20). La foto va en `envio.fotos`, dentro del envío del formulario, y la fila queda `Enviada` sólo cuando llegaron todas (§2.9, L275-L279). **Qué no es:** una foto con ubicación. El contenedor nativo le quita los metadatos que pueden llevarla (L268-L270).
+
+| Lo que pasa | Lo que responde `camera.capture` |
+| --- | --- |
+| La persona cancela | `{foto: null}`, sin error |
+| Permiso negado, esta vez o para siempre | -32003, con «Podés volver a intentarlo» o con el camino a Ajustes |
+| Teléfono sin cámara | -32002 |
+| `maxLado` o `calidad` fuera de rango | -32602 |
+| App bloqueada | -32005 |
+
+La tabla es la del mismo archivo (L260-L266).
+
+**¿Qué hace la pantalla si la cámara no está o falla?**
+
+**Respuesta: la declara en `optional`, y sin ella o con cualquier falla el hallazgo se registra igual, sin foto.**
+
+Resuelve que un teléfono con un contenedor viejo, o sin cámara, no deje a la cuadrilla sin registrar: es la regla de `optional` de [T-N13.4.2](#t-n13-4-2) aplicada a la evidencia.
+
+**¿Qué de lo que pide el caso no está todavía?**
+
+**Respuesta: todo lo que no es la foto.** No hay entrada del catálogo ni permiso en el manifiesto para eso; el manifiesto declara cinco permisos, y ninguno es del micrófono, de la ubicación ni de la vibración (`AndroidManifest.xml`, L16-L20).
+
+| Lo que pide el caso | En la `v0.5.3` | Estado en esta guía |
+| --- | --- | --- |
+| Una foto por observación | `camera.capture` 1.0.0 y `camera.discard` | Corrida en el navegador con el puente simulado (EJ-N13.13); el permiso, en un teléfono |
+| Varias fotos, vista previa, recuperar la captura si Android cierra la app | Anunciadas para la 0.6.0, que no tiene etiqueta publicada | No corrido con esta guía |
+| Video de hasta 20 s y notas de voz | Sin capacidad ni permiso de micrófono | A CONSTRUIR |
+| Ubicación del hallazgo y GPS continuo | Sin capacidad; `navigator.geolocation` prohibido para el contenido | A CONSTRUIR |
+| Vibración y sonido de aviso | Sin capacidad | A CONSTRUIR |
+| Geocercas y teselas sin señal | El canal lleva el contenido y las definiciones; `documents.put` guarda sólo JSON | A CONSTRUIR |
+
+La prohibición está en el documento del puente: «Prohibidas para el contenido: toda capacidad pasa por el puente, y la compuerta lo prueba» (`02-Cascaron-Puente-Y-Capacidades.md` en `v0.5.3`, L104). El conocimiento de MAUI lo dice del mismo modo: «Audio, GPS y subida de archivos grandes. No están en el catálogo del puente de la demo» (`KMAUI` en `v0.5.3`, L251). `documents.put` tiene un solo campo de datos, `json` (`TablaDeMetodos.cs` en `v0.5.3`, L45-L48). La subida de archivos grandes es de [T-N13.8.4](#t-n13-8-4), y el hallazgo que sale sin ubicación, de [T-N13.8.1](#t-n13-8-1).
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E5 | La foto del hallazgo, opcional, y la lista de lo que la captura todavía no puede pedir | C2: sin señal la foto queda en el teléfono, con su fila; sale cuando vuelve la red ([U-N13.6](#u-n13-6)) |
+| E1, E2, E3, E4, E6, E7 | No aplica: no capturan evidencia en el teléfono | — |
+
+**En C1.** Con B, el criterio de la historia dice qué ve la persona sin cámara, por ejemplo «sin cámara, el botón no aparece» (ILUSTRATIVO). Con C, la spec pone `camera.capture` como capacidad opcional y lo que falta como fuera de alcance, como en [U-N8.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2) (guía 5).
+
+#### 4. Ejemplos concretos
+
+**EJ-N13.13 · Ubicación y foto** (AC, parcial; `Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/`). Corre en el navegador, con el puente simulado de la demo y su parámetro `?camara=1`, que suma la cámara al catálogo; `?camaraFalla=` imita cinco casos de la tabla de la parte 2 (`cancelar`, `negar`, `negarSiempre`, `sincamara` y `bloqueada`); el de parámetros fuera de rango, -32602, no lo imita. No es el teléfono. Desde la carpeta `Demo` de un clon de UICascaron, con `EJ` apuntando a la carpeta del ejemplo:
+
+```bash
+git checkout -q v0.5.3
+scripts/contenedor.sh bash -c 'dotnet publish src/UICascaron.Content -c Release -o salida/ej-n13-13/v1'
+docker run --rm --ipc=host -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright -e PLAYWRIGHT_CORE=/tmp/npm/node_modules/playwright-core \
+  -e V1=/demo/salida/ej-n13-13/v1/wwwroot -e SIM=/demo/src/UICascaron.Content/Testing/puente-simulado.js \
+  -e DEFINICIONES=/demo/definiciones -e DECLARACION=/demo/src/UICascaron.Content/declaracion-del-contenido.json \
+  -e SALIDA=/salida -v "$PWD":/demo:ro -v "$EJ":/ejemplo:ro -v "$PWD/salida/ej-n13-13":/salida \
+  mcr.microsoft.com/playwright:v1.62.1-noble \
+  bash -c 'npm install --silent --ignore-scripts --prefix /tmp/npm playwright-core@1.62.1 && node /ejemplo/ubicacion-y-foto.mjs'
+```
+
+Las líneas de resultado, el 2026-12-20 (`SALIDA.md`, §1, «Salida completa»):
+
+```text
+OK    Declaración: camera.capture está en «optional», no en «requires»
+OK    Sin camera.capture en el catálogo: no hay «Agregar foto» y el formulario sigue
+OK    camera.capture con {"maxLado":1600,"calidad":80}
+OK    Registrado con envio.fotos = ["foto-sim-1"]
+OK    Ubicación: el contenido no llamó a navigator.geolocation (0 llamadas); el registro sale sin ella
+OK    camaraFalla=negar: campo «Sin permiso para usar la cámara, no se puede sacar la foto. Podés volver a intentarlo.»; registrado sí, envio.fotos null
+13 comprobaciones OK, 0 fallas
+```
+
+Cancelar no es un error: el campo queda «(sin aviso)» y el registro sale sin foto. Las otras tres (negada para siempre, sin cámara y app bloqueada) dan lo mismo que la negada: el texto del contenedor en el campo y el registro sin foto. Las capturas `capturas/01-foto-agregada.png` y `02-camara-bloqueada.png` muestran la miniatura y el aviso. La ubicación queda A CONSTRUIR: el ejemplo comprueba que no se pide y no la simula.
+
+**En un teléfono.** Con la 0.5.3, en un Android 13, se vio el pedido del permiso: el diálogo del sistema, «No permitir», la explicación del contenedor antes del segundo pedido («Ahora no» y «Continuar») y la cámara abierta y cancelada (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md`, §9.2, pasos 7 a 10). La primera vez, con la cámara abierta, el sistema cerró la app por falta de memoria, y al volver arrancó en frío (§9.5): es lo que la recuperación anunciada para la 0.6.0 viene a resolver. Una foto sacada y enviada desde el teléfono queda SIN VERIFICAR.
+
+**Para practicar.** Sobre la declaración de [T-N13.4.2](#t-n13-4-2), decidí dónde va cada pedido de esta pantalla ILUSTRATIVA: «foto del bache», «ubicación del bache», «nota de voz». Para cada uno, la respuesta es `requires`, `optional` o «no existe todavía: la pantalla no lo ofrece».
+
+#### 5. Preguntas guía
+
+- ¿Por qué la foto va en `optional` y no en `requires`?
+  - *Pista:* el tercer bloque de la parte 2 y la línea «Sin camera.capture en el catálogo» de la parte 4.
+- ¿Por qué la ubicación no puede salir de la foto?
+  - *Pista:* el «qué no es» del segundo bloque de la parte 2.
+- Un compañero propone usar `navigator.geolocation` «hasta que el contenedor traiga el GPS». ¿Qué le contestás, y qué prueba lo frena?
+  - *Pista:* la cita de la L104 en la parte 2.
+- ¿Qué hace falta para que la app grabe notas de voz: una versión nueva del contenido o una de la app?
+  - *Pista:* el primer bloque de la parte 2.
+- ¿Cuándo no aplica? Cuando la pantalla no produce evidencia del teléfono: un listado, una consulta o el panel de la guía 1.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| La foto en `requires`: en un contenedor sin cámara, esa versión del contenido no se activa | La foto en `optional`, y sin ella el hallazgo se registra igual |
+| La pantalla pide la ubicación al navegador | La pantalla registra sin ubicación y lo dice; la ubicación espera su capacidad (A CONSTRUIR) |
+| Decir «la app graba video» porque el caso lo pide | Separar lo corrido (la foto), lo anunciado (0.6.0, no corrido) y lo que falta (A CONSTRUIR) |
+
+**Antipatrones.** Tratar `{foto: null}` como un error; mostrar la miniatura como si fuera la foto enviada; pedir el permiso de la cámara al abrir la app.
+
+**Puntos clave.**
+- En la `v0.5.3`, de lo que pide el caso, sólo la cámara es una capacidad del puente.
+- La foto se queda en el contenedor nativo y viaja en el envío; la pantalla maneja su `id` y su miniatura.
+- Cada falla de la cámara deja el registro sin foto; los errores, con el texto del contenedor, y cancelar, sin aviso.
+- Audio, video, ubicación, vibración y teselas sin señal están A CONSTRUIR: cada uno es una capacidad nueva y, por eso, una versión nueva de la app.
+
+#### 7. Anexo
+
+**Lista de verificación de una pantalla con cámara.**
+- [ ] `camera.capture` está en `optional`, y sin ella la pantalla esconde «Agregar foto».
+- [ ] Cada una de las cinco respuestas de la parte 2 deja el registro sin foto; los errores muestran el texto del contenedor, y cancelar, ningún aviso.
+- [ ] Una foto que no se adjuntó se borra con `camera.discard`.
+- [ ] La pantalla no llama a `navigator.geolocation` ni a `getUserMedia`.
+- [ ] Lo que la pantalla no puede pedir está escrito como fuera de alcance, no simulado.
+
+**Fuentes.**
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`), https://github.com/UICascaron-Framework/UICascaron: `02-Cascaron-Puente-Y-Capacidades.md` (L104, §2.9 L253-L281), `Demo/src/UICascaron.Core/Contracts/Puente/CatalogoDeCapacidades.cs` (L38, L42, L58, L61-L70), `Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs` (L45-L48, L85, L91), `Demo/src/UICascaron.Shell/Platforms/Android/AndroidManifest.xml` (L16-L20), `KMAUI` (L51, L251).
+- `Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/` (`README.md` y `SALIDA.md` §1, corrida del 2026-12-20) y `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md` (§9.2 y §9.5) del repositorio de guías.
 
 <a id="u-n13-5"></a>
 ## U-N13.5 Actualizar sin tienda: OTA firmada con vuelta atrás
@@ -3685,7 +3865,7 @@ El apartado 6 repite como casillas lo que piden los cinco anteriores: quien revi
 
 Marca PPS: opcional
 
-**Qué es.** En el camino no hay señal, y un hallazgo que la cuadrilla registra no puede esperar a que la haya, ni perderse si el teléfono se apaga, ni llegar dos veces al servidor porque el envío se repitió. Esta unidad enseña dónde queda guardado el hallazgo en el teléfono, dónde espera hasta que vuelve el servidor, por qué llega una sola vez, qué se puede hacer sin señal y en nombre de quién se envía. Son los capítulos 5, «Trabajo sin red: base local y outbox», y 6, «Red y sesión del dispositivo», del libro de UICascaron (L1099 y L1295). Del lado del servidor, el capítulo construye un receptor que no duplica; meterlo en la API de la guía 1, con su base y su identidad, es la integración de U-N13.8 (A CONSTRUIR).
+**Qué es.** En el camino no hay señal, y un hallazgo que la cuadrilla registra no puede esperar a que la haya, ni perderse si el teléfono se apaga, ni llegar dos veces al servidor porque el envío se repitió. Esta unidad enseña dónde queda guardado el hallazgo en el teléfono, dónde espera hasta que vuelve el servidor, por qué llega una sola vez, qué se puede hacer sin señal y en nombre de quién se envía. Son los capítulos 5, «Trabajo sin red: base local y outbox», y 6, «Red y sesión del dispositivo», del libro de UICascaron (L1099 y L1295). Del lado del servidor, el capítulo construye un receptor que no duplica; meterlo en la API de la guía 1, con su base y su identidad, es la integración de [U-N13.8](#u-n13-8).
 
 **Para quién.** El practicante que escribe la captura del caso: el escenario E5, «Relevamiento sin señal: un toque crea el hallazgo», y el E2, el alta de un activo con valores de catálogo, cuando se hace desde el teléfono. Los contextos que cambian algo son C2, en su rama «captura MAUI sin conexión», y C5, el estado de carga del dato, que aquí suma «pendiente de subir». Los escenarios E1 a E7 y los contextos C1 a C5 están en el marco de referencia: [§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios) y [§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos); C1 es el método, tradicional (B) o con SDD (C). También le sirve a quien escribe la API que recibe lo que manda el teléfono.
 
@@ -3968,7 +4148,7 @@ switch (resultado)
 
 `<<` corre los bits a la izquierda: cada lugar duplica el número. Con un intento fallido la espera es 5 s; con dos, 10 s; con tres, 20 s; y desde el octavo, 5 s × 2⁷ = 640 s pasa el tope y queda en 10 minutos. Es la cuenta del código, no una medición. Las filas aceptadas no se borran: quedan como `Enviada`, con la hora. Las rechazadas tampoco: son la carta muerta de [T-N13.6.3](#t-n13-6-3).
 
-**Lo que corrió el framework.** El «Por enviar: 1» del diagrama es la captura que registró UICascaron en su recorrido de la demo anterior: con el receptor parado, una encuesta quedó «Por enviar: 1» y `Pendiente (Connection failure)`, y al levantarlo salió `Enviada (HTTP 201)` (guía del framework en `e63fe48`, L220-L221). El capítulo de red registra otra corrida: con el receptor de nuevo en marcha, «la app pasó sola a `EnLinea` en 6,4 s y la fila se envió a +0,57 s, con dueño `encuestador`» (`07-Red-Y-Autenticacion.md` en `e63fe48`, L249-L250). Son corridas del framework sobre su demo anterior, que esta guía cita como historia. En la corrida de esta guía con la app de la plantilla, «Por enviar» quedó en 0 en todos los pasos (con la 0.5.3, por debajo de 600 px de ancho, el chip de la cabecera muestra sólo la cifra, «0», y el rótulo «Por enviar: 0» queda en el detalle del estado, a un toque, y para el lector de pantalla: `app.css` en `v0.5.3`, L557-L583; la pantalla de ingreso, sin cabecera, lo escribe entero en el pie: `capturas/0.5.3-telefono-3-ingreso.png`), porque la plantilla no trae un formulario que encole envíos (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md`, §4): ver una fila propia pendiente y salir queda para la integración, U-N13.8 (A CONSTRUIR).
+**Lo que corrió el framework.** El «Por enviar: 1» del diagrama es la captura que registró UICascaron en su recorrido de la demo anterior: con el receptor parado, una encuesta quedó «Por enviar: 1» y `Pendiente (Connection failure)`, y al levantarlo salió `Enviada (HTTP 201)` (guía del framework en `e63fe48`, L220-L221). El capítulo de red registra otra corrida: con el receptor de nuevo en marcha, «la app pasó sola a `EnLinea` en 6,4 s y la fila se envió a +0,57 s, con dueño `encuestador`» (`07-Red-Y-Autenticacion.md` en `e63fe48`, L249-L250). Son corridas del framework sobre su demo anterior, que esta guía cita como historia. En la corrida de esta guía con la app de la plantilla, «Por enviar» quedó en 0 en todos los pasos (con la 0.5.3, por debajo de 600 px de ancho, el chip de la cabecera muestra sólo la cifra, «0», y el rótulo «Por enviar: 0» queda en el detalle del estado, a un toque, y para el lector de pantalla: `app.css` en `v0.5.3`, L557-L583; la pantalla de ingreso, sin cabecera, lo escribe entero en el pie: `capturas/0.5.3-telefono-3-ingreso.png`), porque la plantilla no trae un formulario que encole envíos (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md`, §4): ver una fila propia pendiente y salir queda para la integración, [U-N13.8](#u-n13-8).
 
 #### 5. Preguntas guía
 
@@ -4044,7 +4224,7 @@ Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.8 (E, ver [T-N13.6
 
 **Qué se necesita.** [T-N13.6.2](#t-n13-6-2): cada fila del outbox lleva una clave. [T-N3.1.3](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-3) (guía 1): los códigos de respuesta HTTP y `ProblemDetails`. Leer C# básico y un endpoint de ASP.NET Core ([U-N3.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-1), guía 1).
 
-El sincronizador reintenta hasta que el servidor acepta. Eso tiene un costo: si el servidor guardó el hallazgo y la respuesta se perdió en el camino, el teléfono no se entera y lo vuelve a mandar. Sin una defensa, el servidor termina con dos baches donde hubo uno. Esta sección muestra la defensa, una clave por envío, y la construye en un receptor de ASP.NET Core: el mismo envío dos veces deja un solo registro. Muestra también qué hace el teléfono con lo que el servidor rechaza: no lo reintenta ni lo borra, lo deja a la vista. El artefacto que deja, el receptor que no duplica, es el que la sección [T-N13.6.5](#t-n13-6-5) completa con el autor y la integración de U-N13.8 (A CONSTRUIR) mete en la API de la guía 1.
+El sincronizador reintenta hasta que el servidor acepta. Eso tiene un costo: si el servidor guardó el hallazgo y la respuesta se perdió en el camino, el teléfono no se entera y lo vuelve a mandar. Sin una defensa, el servidor termina con dos baches donde hubo uno. Esta sección muestra la defensa, una clave por envío, y la construye en un receptor de ASP.NET Core: el mismo envío dos veces deja un solo registro. Muestra también qué hace el teléfono con lo que el servidor rechaza: no lo reintenta ni lo borra, lo deja a la vista. El artefacto que deja, el receptor que no duplica, es el que la sección [T-N13.6.5](#t-n13-6-5) completa con el autor y la integración de [U-N13.8](#u-n13-8) mete en la API de la guía 1.
 
 #### 2. Definición
 
@@ -4102,7 +4282,7 @@ if (respuesta.StatusCode is HttpStatusCode.RequestTimeout or HttpStatusCode.TooM
 return (ResultadoDeEnvio.Rechazada, detalle);
 ```
 
-**EJ-N13.14 (AC: construido y corrido).** Demuestra que el mismo envío dos veces deja un solo registro en el servidor, y que lo garantiza el índice único, no la búsqueda. Es un receptor de ASP.NET Core con las tres rutas que llama la app de UICascaron, `POST /acciones/{accion}`, `POST /respuestas` y `GET /referencias/{conjunto}` (diseño de red en `b5a215a`, L408-L418; el cliente, en `v0.1.3`), más dos rutas para mirar: `GET /salud` y `GET /envios`, que lista lo que llegó de quien pregunta. Precondiciones: .NET 10 o Docker, con el SDK, la imagen y los paquetes de la apertura; las versiones de los paquetes salen de `Ejemplos/07-Movil/Directory.Packages.props`, que importa el de la raíz. La app que manda con este receptor tiene que tener cuenta: ver el límite del punto 5. Los datos (un bache en el tramo `RN99990020`, las cuentas `agente.norte` y `agente.sur`) son ILUSTRATIVOS. Resultado esperado: 10 pruebas en verde; el primer `curl` responde 201 «nuevo» y el segundo, igual, 200 «repetido», con la misma hora de recepción; `GET /envios` lista un registro. Dónde: `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`README.md`, `SALIDA.md`, `src/`, `tests/`, `pedidos/`).
+**EJ-N13.14 (AC: construido y corrido).** Demuestra que el mismo envío dos veces deja un solo registro en el servidor, y que lo garantiza el índice único, no la búsqueda. Es un receptor de ASP.NET Core con las tres rutas que llama la app de UICascaron (más la de fotos, que se suma en [T-N13.8.4](#t-n13-8-4); el `Program.cs` y las 10 pruebas de esta sección son de antes de esa ruta, y hoy el ejemplo tiene 14), `POST /acciones/{accion}`, `POST /respuestas` y `GET /referencias/{conjunto}` (diseño de red en `b5a215a`, L408-L418; el cliente, en `v0.1.3`), más dos rutas para mirar: `GET /salud` y `GET /envios`, que lista lo que llegó de quien pregunta. Precondiciones: .NET 10 o Docker, con el SDK, la imagen y los paquetes de la apertura; las versiones de los paquetes salen de `Ejemplos/07-Movil/Directory.Packages.props`, que importa el de la raíz. La app que manda con este receptor tiene que tener cuenta: ver el límite del punto 5. Los datos (un bache en el tramo `RN99990020`, las cuentas `agente.norte` y `agente.sur`) son ILUSTRATIVOS. Resultado esperado: 10 pruebas en verde; el primer `curl` responde 201 «nuevo» y el segundo, igual, 200 «repetido», con la misma hora de recepción; `GET /envios` lista un registro. Dónde: `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`README.md`, `SALIDA.md`, `src/`, `tests/`, `pedidos/`).
 
 **1. El proyecto** (`src/EJ-N13.14.Hallazgos.Receptor/EJ-N13.14.Hallazgos.Receptor.csproj`) es una API web de .NET 10 (`Microsoft.NET.Sdk.Web`) con sus paquetes sin versión: los dos que usa y `Microsoft.Bcl.Cryptography`, que no usa directo. Ese llega con JwtBearer en 10.0.2, con un aviso de seguridad (`NU1903`), y la referencia directa lo sube a 10.0.16, como hace el receptor de UICascaron `v0.1.5`. Las versiones las fija `Ejemplos/07-Movil/Directory.Packages.props`, alineado con la `v0.1.5`; el `Microsoft.AspNetCore.Components.WebAssembly` 10.0.16 que declara no lo usa ninguno de los dos proyectos (`SALIDA.md`, «Tercera corrida»). Lleva además un `UserSecretsId`, para que la clave que firma los tokens de prueba quede fuera del repositorio.
 
@@ -4322,7 +4502,7 @@ Las 10 pruebas (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/EnvioIdempotenteTests.
 | ya guardada, con otro cuerpo | 409 | carta muerta |
 | sin token, o con uno vencido (los dos, corridos) | 401 | con cuenta, se reintenta: la sesión dejó de valer, la fila no tiene la culpa |
 
-**Un límite: este receptor pide cuenta.** Exige token en todas las rutas salvo `/salud` (`Program.cs`, el grupo `RequireAuthorization()`). Una app sin cuenta, como la de la plantilla de esta guía (captura 5 de EJ-N13.9, en [T-N13.6.4](#t-n13-6-4)), manda sin token: el cliente sólo pone el encabezado `Authorization` si hay un token del dueño, y en modo sin cuenta no lo hay (`ClienteDelReceptor.cs` en `v0.1.3`, L49 y L60-L61). Según el código, contra este receptor cada fila recibiría 401, que el cliente reintenta (L75): quedaría pendiente sin fin, sin llegar nunca a carta muerta (SIN VERIFICAR: ninguna corrida de la guía juntó la app con este receptor). El receptor de prueba de UICascaron, en cambio, exige token sólo cuando se configura con un emisor (`RecepcionDeAcciones.cs` en `v0.1.3`, L72-L77). Cómo se junta la app sin cuenta con un receptor que toma el autor del token se decide en la integración de U-N13.8 (A CONSTRUIR).
+**Un límite: este receptor pide cuenta.** Exige token en todas las rutas salvo `/salud` (`Program.cs`, el grupo `RequireAuthorization()`). Una app sin cuenta, como la de la plantilla de esta guía (captura 5 de EJ-N13.9, en [T-N13.6.4](#t-n13-6-4)), manda sin token: el cliente sólo pone el encabezado `Authorization` si hay un token del dueño, y en modo sin cuenta no lo hay (`ClienteDelReceptor.cs` en `v0.1.3`, L49 y L60-L61). Según el código, contra este receptor cada fila recibiría 401, que el cliente reintenta (L75): quedaría pendiente sin fin, sin llegar nunca a carta muerta (SIN VERIFICAR: ninguna corrida de la guía juntó la app con este receptor). El receptor de prueba de UICascaron, en cambio, exige token sólo cuando se configura con un emisor (`RecepcionDeAcciones.cs` en `v0.1.3`, L72-L77). Cómo se junta la app sin cuenta con un receptor que toma el autor del token se decide en la integración, [T-N13.8.3](#t-n13-8-3).
 
 Una diferencia que conviene conocer. Para «misma clave, otro cuerpo», el borrador del IETF dice: «If there is an attempt to reuse an idempotency key with a different request payload, the resource SHOULD reply with an HTTP 422 status code»; y para un reintento que llega mientras el primero se procesa, 409. El receptor de prueba de UICascaron responde 428 (`Demo/tools/UICascaron.Receptor/RecepcionDeAcciones.cs` en `v0.1.3`, L52-L57), y este ejemplo, 409. Para el teléfono los tres son «otro 4xx» y van a carta muerta. Elegir 409 es criterio de este ejemplo; un receptor nuevo puede seguir el borrador. El caso simultáneo, este ejemplo lo resuelve sin 409: espera al índice y responde como a un reenvío.
 
@@ -4338,7 +4518,7 @@ La primera corrida montó el repositorio en sólo lectura y trabajó en una copi
 ```bash
 dotnet restore EJ-N13.14-Envio-A-La-API.slnx
 dotnet build EJ-N13.14-Envio-A-La-API.slnx -c Release --no-restore
-dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build      # 10 de 10
+dotnet test EJ-N13.14-Envio-A-La-API.slnx -c Release --no-build      # 10 de 10 (hoy, 14: 4 de fotos)
 
 cd src/EJ-N13.14.Hallazgos.Receptor
 TOKEN=$(dotnet user-jwts create --name agente.norte --output token)
@@ -4459,7 +4639,7 @@ La primera fila es del diseño de red (`b5a215a`, L414); la segunda, de las fall
 
 #### 7. Anexo
 
-El contrato de un receptor que no duplica, comentado con la pregunta que completa cada punto. Sirve para revisar el de la guía 1 en U-N13.8 (A CONSTRUIR):
+El contrato de un receptor que no duplica, comentado con la pregunta que completa cada punto. Sirve para revisar el de la guía 1 en [U-N13.8](#u-n13-8):
 
 | Punto | Pregunta |
 | --- | --- |
@@ -4947,6 +5127,8 @@ Los pasos 2 a 4 corren cada uno una **suite**, el conjunto de pruebas de un proy
 
 Resuelve que un cambio que rompe lo ya publicado (cambiar un método del puente sin subir su versión, editar una pregunta sin subir la versión de la definición) se detecte comparando con lo que ya está en `main`, y no sólo mirando el código nuevo. El guion la arma con `git archive` desde `origin/main`, o desde la rama que diga `FC_BASE_REF`, en `salida/compuerta/base` (`ci-local.sh` L85-L111). Si la carpeta no está en un repositorio git, no hay con qué comparar y el guion lo dice: «base: la demo no está en un repositorio git → base vacía» (L107). **Qué no es:** la rama de tu cambio, ni una prueba más. Es el dato contra el que comparan las pruebas de `Gate.Tests`. Con una copia fuera de git, como en el ejercicio, la base queda vacía y esas comparaciones no tienen nada que comparar; con un clon del repositorio, la base es la demo de `main`. Ese segundo caso se corrió el 2026-12-10 en un clon de `main` (`d4df442`): el paso 0 imprime «base: origin/main:Demo → salida/compuerta/base» y la compuerta quedó en verde, con 226, 102 y 71 pruebas, con la auditoría de paquetes apagada (`NuGetAudit=false`) para ver el resto de la compuerta: sin eso, el paso 1 quedaba en rojo con NU1903, un aviso de seguridad de dos paquetes que la demo recibe como dependencias, que `CI=true` vuelve error (`SALIDA.md` de EJ-N13.10, §7.2). Con la 0.1.5, en un clon en `v0.1.5`, el paso 0 imprime lo mismo y la compuerta queda en verde sin ese desvío (§9.2). El de un clon sin la demo en `main` queda SIN VERIFICAR, como en la guía del framework (`DG` L310-L314).
 
+**En los conocimientos de UICascaron.** El conocimiento de .NET MAUI del framework marca el límite de lo que la compuerta y el navegador ven: «El navegador no ve lo nativo», y en una vista nativa sin emulador ni teléfono el juicio es «Sin observar», que «nunca da “validado”» (`KMAUI` en `v0.5.3`, §6, L194-L196).
+
 #### 3. Aplicación por escenario
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
@@ -5117,6 +5299,7 @@ La fila del puente es la cuarta: según `T04`, la instantánea del contrato est�
 - GitHub Docs, *About protected branches*, https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches. API de GitHub, https://api.github.com/repos/UICascaron-Framework/UICascaron/branches/main (campo `protected`).
 - EJ-N13.10: `Ejemplos/07-Movil/EJ-N13.10-Compuerta/README.md` y `SALIDA.md` (§2 a §4 y §6, corridas 1 y 5; §7.2 y §8.2, el rojo por NU1903; §9, la compuerta con la 0.1.5). Imagen `fc-demo-build:f327f6144f9b`, con el id que registra `SALIDA.md`, §1.
 - Consultado el 2026-12-09.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KMAUI` (§6, L194-L196).
 
 <a id="t-n13-7-2"></a>
 ### T-N13.7.2 Rojo provocado
@@ -5406,6 +5589,8 @@ flowchart TB
 
 El diagrama está basado en el de `T04` §2.4 (L90-L96), con tres cambios: la caja de arriba suma lo que queda para el emulador (este bloque); la del navegador no lleva la cuenta de comprobaciones, que en `e63fe48` está vieja (parte 4, punto 3); y las de `Gate.Tests` y `Core.Tests` llevan los rótulos de la tabla de [T-N13.7.1](#t-n13-7-1), parte 2, en lugar de los de `T04` («contrato, definiciones, catálogo, contenido, semilla» y «dominio, reglas, red, sesión»).
 
+**En los conocimientos de UICascaron.** El conocimiento de Blazor WebAssembly del framework describe el mismo medio: un servidor estático que responde `Testing/puente-simulado.js` en la ruta `_framework/hybridwebview.js`, las definiciones en `/sim/definiciones/` e `index.html` para las rutas que no son archivos (`KBWA` en `v0.5.3`, §8, L312-L317); las pruebas de componentes aisladas quedan fuera, NO VERIFICADO si conviene sumarlas (§11, L416-L417).
+
 #### 3. Aplicación por escenario
 
 | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
@@ -5460,7 +5645,7 @@ FALLA Login tradicional: sin desbloqueo activado no hay «Bloquear»
 
 Las dos primeras son del recorrido: en esa revisión espera el puente 1.2.0, y el contrato ya está en 1.3.0. La tercera es una comprobación del ingreso con usuario y clave. En `v0.1.3` las tres pasan. Es el caso que nombra el apartado de fallas de [T-N13.7.2](#t-n13-7-2): un rojo que no provocaste y que no es de tu código. Y la guía del framework dice «76 de 76 comprobaciones» (`DG` L407), cuando el recorrido hace 87 en `e63fe48` y 97 en `v0.1.3`: vale la cuenta de tu corrida.
 
-**4. Lo que queda para el emulador.** En esta guía, la actualización con vuelta atrás en un emulador Android 13 (API 33) con WebView 109 es EJ-N13.7: se presenta y se lee en [T-N13.5.3](#t-n13-5-3). La captura en el teléfono del caso, de punta a punta, con la API de la guía 1, es de U-N13.8 (A CONSTRUIR).
+**4. Lo que queda para el emulador.** En esta guía, la actualización con vuelta atrás en un emulador Android 13 (API 33) con WebView 109 es EJ-N13.7: se presenta y se lee en [T-N13.5.3](#t-n13-5-3). La captura en el teléfono del caso, de punta a punta, con la API de la guía 1, es de [U-N13.8](#u-n13-8); en el teléfono, SIN VERIFICAR.
 
 #### 5. Preguntas guía
 
@@ -5525,3 +5710,473 @@ El campo «Lo esperado» va antes de correr: escrito después, se acomoda a lo q
 - `DG`: L401-L408. `T04`: L78, L87-L96, L148-L149 y §5.
 - UICascaron, etiqueta `v0.1.3` (`c7b7ff4`): `.github/workflows/` (`navegador.yml`, L1 y L35-L36, y los demás, sin el aviso de `T04` L149) y `Demo/src/UICascaron.Content/Testing/probar-en-navegador.sh`; commit `e63fe48`: `.github/workflows/` (sólo `compuerta.yml`) y `99-Anexos.md` (L51).
 - EJ-N13.3: `Ejemplos/07-Movil/EJ-N13.3-Contenido-Navegador/README.md` («Qué NO prueba»), `SALIDA.md` (§2 a §4 y §7) y `capturas/` (`07-capacidades-faltantes`, `08-puente-incompatible`, `11-red-sin-conexion`, con sus `.txt`).
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `KBWA` (§8, L312-L317; §11, L416-L417).
+
+<a id="u-n13-8"></a>
+## U-N13.8 Integración: un toque crea el hallazgo y la API de la guía 1 lo recibe
+
+Marca PPS: opcional
+
+**Qué es.** Las siete unidades anteriores armaron la app de captura por partes: el contenedor nativo, el contenido, el puente, la actualización firmada, la cola sin red y la compuerta. Esta unidad las junta en el caso: una persona de la cuadrilla, en el camino y sin señal, toca un botón y queda registrado un hallazgo ya clasificado; cuando vuelve la señal, el hallazgo llega una sola vez, con su autor, al servidor. Responde cuatro preguntas: cómo es la pantalla de un toque, cómo viaja un aviso a planeamiento, qué endpoint lo recibe y en nombre de quién, y qué pasa con una evidencia grande, como un video, cuando la señal se corta a mitad de camino. Lo que se corrió con la `v0.5.3` de UICascaron está dicho como corrido; lo que el framework todavía no ofrece queda A CONSTRUIR, con lo que hoy existe y su fuente.
+
+**Para quién.** El practicante que construye la captura del escenario E5, «Relevamiento sin señal: un toque crea el hallazgo», y quien escribe la API que la recibe (E2, el alta desde la app). Los contextos que cambian algo son C2, en su rama «captura MAUI sin conexión», y C5, el estado de carga del dato, que suma «pendiente de subir». Los escenarios y los contextos están en el marco de referencia: [§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios) y [§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos). C1 es el método, tradicional (B) o con SDD (C): ver «La integración por método», más abajo.
+
+**Qué deja.** Una pantalla de un toque que guarda el hallazgo sin señal, con deshacer, y el mismo hallazgo recibido una sola vez por un endpoint que toma el autor del token. Se comprueba con la prueba de concepto [PdC-8, captura sin conexión](../../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md), que esta unidad tiene como dueña (más abajo), y con dos puntos de la definición de terminado del Plan de Trabajo de la PPS: el 1, criterios demostrados ante un compañero (los de la historia o la spec, corridos con EJ-N13.12), y el 5, fecha y autor en toda escritura (EJ-N13.14: el registro lleva la hora de recepción y el autor del token).
+
+**Qué hay que saber antes.**
+- [U-N13.1](#u-n13-1) a [U-N13.7](#u-n13-7) (esta guía). Sobre todo [T-N13.6.2](#t-n13-6-2) (el outbox), [T-N13.6.3](#t-n13-6-3) (la clave de idempotencia), [T-N13.6.5](#t-n13-6-5) (el ingreso con cuenta) y [T-N13.3.4](#t-n13-3-4) (el contenido en el navegador).
+- [U-N3.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-1) (guía 1, «La API como adaptador de entrada»), [U-N3.4](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-4) («Autorización por niveles») y [U-N3.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-6) («Identidad en la trazabilidad»): el endpoint, quién puede escribir y el autor tomado de la identidad.
+- [U-N9.5](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5) (complemento de Mapas, «Mapa en el campo y proximidad»): el mapa del teléfono va en el contenido. La pantalla de un toque no usa mapa; las teselas sin señal están A CONSTRUIR ([T-N13.4.4](#t-n13-4-4)).
+- Con el método B, la guía 3; con el método C, la guía 5 (ver «La integración por método»).
+- Para correr los ejemplos en un contenedor Docker: [U-N6.2](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) y [U-N6.3](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-3) (complemento de Entorno).
+
+**Temas.** [T-N13.8.1 Un toque](#t-n13-8-1) · [T-N13.8.2 La alerta](#t-n13-8-2) · [T-N13.8.3 La API como servidor](#t-n13-8-3) · [T-N13.8.4 Evidencias pesadas](#t-n13-8-4)
+
+**Las versiones y las fuentes de este capítulo.** UICascaron se lee en la etiqueta `v0.5.3` (commit `48fd43b`) del repositorio público `UICascaron-Framework/UICascaron`, con el puente 2.3.0: el catálogo de capacidades trae cuatro, `device.info` 1.0.0, `network.status` 1.1.0, `auth.session` 2.1.0 y `camera.capture` 1.0.0 (`Demo/src/UICascaron.Core/Contracts/Puente/CatalogoDeCapacidades.cs`, L38, L42, L58 y L68-L70). La `0.6.0`, anunciada y sin etiqueta publicada, sumaría a la cámara la vista previa y varias fotos ([T-N13.4.4](#t-n13-4-4)): no se corrió con esta guía. Dos conocimientos del framework se citan en `v0.5.3`: `Conocimientos/Knowledge-MAUI.md` (el contenedor nativo) y `Conocimientos/Knowledge-Blazor-WebAssembly.md` (el contenido); su encabezado dice «demo y plantilla 0.1.6» (L10 de cada uno), así que se leen por su concepto. Los ejemplos corrieron el 2026-12-20 en contenedores Docker de 2 CPU y 4 GB: la plantilla y el contenido con la imagen de compilación del framework, `fc-demo-build:f327f6144f9b` (SDK 10.0.400); el recorrido en Chromium sin ventana con `mcr.microsoft.com/playwright:v1.62.1-noble` y `playwright-core` 1.62.1; el receptor con `mcr.microsoft.com/dotnet/sdk:10.0.403`. Los paquetes de la plantilla salieron de un feed local armado con `Demo/scripts/paquetes.sh`, sin token; desde GitHub Packages, SIN VERIFICAR. Ninguna corrida usó un teléfono: el salto del outbox del teléfono a la API queda SIN VERIFICAR.
+
+**La integración por método (C1).** El código no cambia con el método; cambia de dónde salen los criterios y cómo se cierra el incremento.
+- **Con B (guía 3).** La porción E5 es un incremento con sus historias: «como agente quiero registrar un bache sin señal», «sin señal queda pendiente», «al volver se envía una vez» (ILUSTRATIVOS). Cada historia lleva sus criterios ([T-N7.3.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-3) y [T-N7.3.4](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-4)); el backlog y el incremento terminado, en [U-N7.5](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-5) ([T-N7.5.1](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-5-1) y [T-N7.5.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-5-3)). El plan de pruebas es la plantilla de la guía 2, `Plantilla-Plan-De-Pruebas.md`, con las filas de la app de [T-N13.7.1](#t-n13-7-1), parte 7, más una: «PdC-8».
+- **Con C (guía 5).** Los mismos criterios van en la spec como restricciones: la acción del toque es encolable, el autor sale del token, la misma clave deja un registro ([U-N8.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2), [T-N8.2.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-2-2)). El plan y las tareas, con `Plantilla-Plan.md` y `Plantilla-Tasks.md`, en [U-N8.3](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-3) ([T-N8.3.1](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-3-1) y [T-N8.3.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-3-2)); la verificación de la spec contra la compuerta y contra PdC-8, en [U-N8.4](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4), con converge ([T-N8.4.4](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-4-4)).
+
+<a id="pdc-8"></a>
+**[PdC-8, captura sin conexión](../../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md).** Es la prueba de concepto que tiene como dueña esta unidad (marco de referencia, [§6](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-integraciones): «La unidad dueña de PdC-8 es U-N13.8, en la guía 7, con EJ-N13.12 a EJ-N13.14»).
+- **Qué valida.** Que un hallazgo tomado sin señal queda en el teléfono, sale cuando vuelve la señal y llega una sola vez al servidor, con el autor de la cuenta y no el que diga el cuerpo.
+- **Qué la pasaría sin validar.** Una prueba que manda un hallazgo con red y mira que el servidor tenga un registro. Una app que envía directo, sin outbox, y una API que guarda dos veces el mismo envío la pasan igual. Por eso PdC-8 mira cuatro cosas: con la red cortada, «Sin subir: 1»; con la red de vuelta, «Sin subir: 0»; el mismo cuerpo, con la misma clave, dos veces, deja un registro (201 y después 200 «repetido»); el autor es el `sub` del token.
+- **De qué se compone.** De EJ-N13.12 (las dos primeras, en el navegador con el puente simulado) y de EJ-N13.14 (las dos últimas, con el cuerpo que armó EJ-N13.12). Los dos corrieron el 2026-12-20 ([T-N13.8.1](#t-n13-8-1) y [T-N13.8.3](#t-n13-8-3), parte 4).
+- **Dónde corre.** En su carpeta, [`Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/`](../../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md), con el `correr.sh` de EJ-N13.12, que hace las cuatro de una vez. Corrida del 2026-12-20: las cuatro pasan; 201 «nuevo» y 200 «repetido» con la misma `recibidoEl`, y `GET /envios` con un registro de `agente.norte` (su `SALIDA.md`, §2).
+- **Lo que falta.** El tramo real, del outbox de un teléfono a la API: SIN VERIFICAR, porque el simulador vacía el outbox sin mandar nada y el cuerpo se mandó con `curl`.
+
+**El ejemplo del capítulo, EJ-N13.15 (Ext, A CONSTRUIR).** El ejemplo integrador de UICascaron, una app completa de relevamiento construida con el framework, todavía no tiene código público. Cuando lo tenga, este capítulo lo cita con su revisión; hasta entonces, la integración se enseña con EJ-N13.11 a EJ-N13.14.
+
+<a id="t-n13-8-1"></a>
+### T-N13.8.1 Un toque
+
+Marca PPS: opcional · Escenarios: E5 · Ejemplos: EJ-N13.12 (AC: corrido con `v0.5.3` en el navegador, 2026-12-20); EJ-N13.11 (Ext: la app de la plantilla `v0.5.3`); EJ-N13.13 (lo usa, de [T-N13.4.4](#t-n13-4-4))
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A armar la pantalla con la que la cuadrilla registra un hallazgo sin detenerse: un botón por clase, sin mapa ni formulario, con unos segundos para deshacer y la lista de lo hecho en el día.
+
+**Qué se necesita.** El outbox ([T-N13.6.2](#t-n13-6-2)), el puente ([U-N13.4](#u-n13-4)) y el contenido en el navegador ([T-N13.3.4](#t-n13-3-4)). Para correr el ejemplo, Docker.
+
+El temario lo pide así: «una sola pantalla, sin mapa ni formulario» y «Un toque crea el hallazgo ya clasificado, con su fecha, hora y ubicación». Esta sección construye esa pantalla sobre la app de la plantilla de UICascaron y dice qué parte de la frase se cumple con la `v0.5.3`: la clase, la fecha y la hora sí; la ubicación no, porque el framework todavía no la ofrece. Este tema es también el que remite la guía 1 desde [T-N4.8.3](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-8-3).
+
+#### 2. Definición
+
+**¿Cómo se registra un hallazgo sin señal y sin detenerse?**
+
+**Respuesta: con un toque que entrega al contenedor nativo una acción de la app declarada como encolable; el contenedor guarda el dato y su fila del outbox juntos, y la manda sola cuando vuelve la señal.**
+
+Resuelve que la cuadrilla no tenga que esperar la red ni llenar un formulario. La pantalla no guarda nada por su cuenta: llama al puente con `acciones.ejecutar`, que «Ejecuta una acción que declaró la app» y, si es encolable ([T-N13.6.4](#t-n13-6-4)), «guarda el documento y su fila del outbox en la misma transacción» (`Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs` en `v0.5.3`, L120-L123). La acción se declara del lado del contenedor nativo, con su clase: es «Las acciones del negocio que declara la app, con su clase y sus requisitos» (`Demo/src/UICascaron.Shell/Hosting/AccionesDeLaApp.cs` en `v0.5.3`, L6). El conocimiento del contenido fija qué le dice la pantalla a la persona en cada estado de red; para una acción encolable sin red: «Se guarda en el teléfono y se envía cuando vuelva la conexión» (`Knowledge-Blazor-WebAssembly.md` en `v0.5.3`, L199). **Qué no es:** el alta del panel de la guía 1 ([U-N4.3](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-3)), con sus campos y su validación en el servidor. Aquí no hay campos: la clase es el botón, y la fecha y la hora las pone la pantalla al tocar.
+
+**¿Por qué el «deshacer» va antes de guardar, y no después?**
+
+**Respuesta: porque una vez en el outbox no hay forma de sacarla desde el contenido; la ventana de deshacer vive en la pantalla, antes de llamar al puente.**
+
+Resuelve el toque equivocado sin mandar al servidor un alta y después una baja. El puente de la `v0.5.3` tiene `outbox.status` y `outbox.sendNow`, pero ningún método para retirar una fila (`TablaDeMetodos.cs`, la lista de métodos, L66 y L114). En EJ-N13.12 la pantalla espera unos segundos con el aviso «se guarda en unos segundos» y el botón «Deshacer»; si nadie lo toca, recién entonces llama a `acciones.ejecutar`. **Qué no es:** una baja lógica ([T-N2.5.2](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-5-2)): lo deshecho no existió nunca para el servidor.
+
+**¿Y la ubicación, el tramo y el GPS que falla?**
+
+**Respuesta: con la `v0.5.3` el hallazgo sale sin ubicación, y la pantalla lo dice; el tramo con un botón que se prende y se apaga, y el GPS que falla, quedan A CONSTRUIR.**
+
+La ubicación no está en el catálogo de la `v0.5.3`, y el contenido no puede pedírsela al navegador: `navigator.geolocation` está «Prohibidas para el contenido: toda capacidad pasa por el puente, y la compuerta lo prueba» (`T02` en `v0.5.3`, L104). El conocimiento del contenedor nativo lo dice igual: «Audio, GPS y subida de archivos grandes. No están en el catálogo del puente de la demo» (`Knowledge-MAUI.md` en `v0.5.3`, L251). Qué pide la captura y qué capacidad haría falta está en [T-N13.4.4](#t-n13-4-4). Un problema que ocupa un tramo («un botón que se prende al empezar y se apaga al terminar») necesita la ubicación al empezar y al terminar: A CONSTRUIR. Del «GPS que falla» hoy queda sólo el caso «la capacidad no está»: cuando exista, irá en `optional` y la pantalla registrará sin ubicación, como hace la foto sin cámara en EJ-N13.13.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E5 | La pantalla de captura del caso: un toque, deshacer, la lista del día | C2: sin señal, la acción encolable queda en el outbox; C5: la fila dice «guardado en el teléfono» hasta que sube |
+| E2 | Un alta desde la app, con la clase como valor de catálogo | — |
+| E1, E3, E4, E6, E7 | No aplica: no registran desde el teléfono | — |
+
+**En C1.** Con B, el criterio de la historia es «un toque guarda el hallazgo sin señal, y se puede deshacer durante unos segundos» (ILUSTRATIVO; [T-N7.3.4](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-4), guía 3). Con C, la spec lo pone como restricción: la acción es `Encolable` y no hay método para retirarla ([U-N8.2](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-2), guía 5).
+
+#### 4. Ejemplos concretos
+
+**EJ-N13.11 (Ext).** La app de la plantilla de UICascaron `v0.5.3`, generada de cero: `dotnet new install UICascaron.Templates@0.5.3` y `dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo`. No tiene carpeta propia: su corrida está en la `SALIDA.md` de EJ-N13.12, §2 («Resultado, paso por paso»): la plantilla «instaló correctamente», la app «se creó correctamente», y el contenedor nativo, con la acción del toque declarada, compiló para `android-x64` con 0 advertencias y 0 errores (APK de 49.490.670 B). La plantilla no trae el puente simulado: se toma del clon del framework.
+
+**EJ-N13.12 (AC).** Demuestra la pantalla de un toque sobre EJ-N13.11. Precondiciones: Docker, el clon de UICascaron en `v0.5.3` y la app de EJ-N13.11, una al lado de la otra. Datos (tres clases, una cuenta) ILUSTRATIVOS. Dónde: `Ejemplos/07-Movil/EJ-N13.12-Un-Toque/` (`README.md`, `src/`, `tests/`, `capturas/`, `SALIDA.md`).
+
+**1. Lo que se suma a la app.** Dos archivos. `src/AccionesDeLaApp.cs` declara la acción en el contenedor nativo:
+
+```csharp
+new(AltaDeHallazgo, ClaseDeAccion.Encolable, [],
+    "Un toque crea el hallazgo: sin red queda en el outbox y sale solo cuando vuelve.")
+```
+
+`src/Hallazgo.razor` es la pantalla (`@page "/hallazgo"`). Al tocar, espera la ventana de deshacer y después manda el dato (L91-L94 y L107-L110):
+
+```csharp
+try { await Task.Delay(VentanaMs, fila.Corte.Token); }
+catch (TaskCanceledException) { return; }
+...
+var datos = new { clasificacion = fila.Clase, creadoEl = fila.CreadoEl, alertaPlaneamiento = fila.Alerta, ubicacion = (object?)null };
+var r = await Puente.EjecutarAccionAsync("hallazgos.alta", "hallazgos", "h-" + Guid.NewGuid().ToString("N")[..12], datos);
+```
+
+La lista del día vive en la memoria de la pantalla: se pierde si el contenido se recarga. Leerla de los documentos que guarda el contenedor (`documents.list`) es una idea que esta guía no corrió: SIN VERIFICAR. La lista y los botones usan las clases del estilo por defecto de la plantilla (`fc-tarjeta` y `fc-boton`, en `src/Hallazgo.razor`), no el sistema de diseño V2 del panel de la guía 1 ([U-N4.9](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-9)): llevarlo al contenido del teléfono es una decisión que esta guía no tomó.
+
+**2. Las órdenes del lector** (`README.md`), desde la raíz de este repositorio:
+
+```bash
+git clone https://github.com/UICascaron-Framework/UICascaron.git ../UICascaron && git -C ../UICascaron checkout -q v0.5.3
+mkdir -p ../lector && cd ../lector
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates@0.5.3
+FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+cd -
+Ejemplos/07-Movil/EJ-N13.12-Un-Toque/tests/correr.sh ../UICascaron ../lector/GuiaMovil
+```
+
+`dotnet new install` baja la plantilla de GitHub Packages, que pide un token también para paquetes públicos (`wiki/Instalar-los-paquetes.md` de UICascaron en `v0.5.3`, §1; la guía, [T-N13.1.2](#t-n13-1-2), parte 4). Ese camino queda SIN VERIFICAR: la corrida usó un feed local, armado con `Demo/scripts/paquetes.sh salida/feed` y pasado con `--add-source` (`SALIDA.md` de EJ-N13.12, §3 y §4).
+
+`correr.sh` publica el contenido, recorre la pantalla en Chromium con el puente simulado, como enseña el conocimiento del contenido (`Knowledge-Blazor-WebAssembly.md` en `v0.5.3`, §8, L312-L317), y manda el cuerpo al receptor de EJ-N13.14. El simulador de la etiqueta trae sólo las acciones de su demo: `tests/recorrido.mjs` le suma `hallazgos.alta` como encolable, igual que la declara la app.
+
+**3. Resultado** (`SALIDA.md`, §2 y §5). 10 comprobaciones, 0 fallas. Sin señal, la fila espera la ventana de deshacer y queda en el outbox («Sin subir: 1», captura `01-sin-senal-guardado.png`); el segundo toque, deshecho, no llega (`02-deshecho.png`); con señal, «Sin subir: 0» (`03-con-senal-subido.png`). El sobre llega sin `ubicacion`, y la comprobación lo pide así: «el sobre: hallazgos.alta, alertaPlaneamiento true, sin ubicacion». El contrato del puente omite las nulas (`Demo/src/UICascaron.Core/Contracts/JsonDelContrato.cs` en `v0.5.3`, L20, `JsonIgnoreCondition.WhenWritingNull`). Para el servidor, una ubicación que falta y una nula se leen igual: «sin dato». Una corrida anterior esperaba `ubicacion: null` y dio 1 falla, la del sobre: era de la comprobación, no de la app (§5).
+
+**4. Qué no prueba.** El contenedor nativo real, el WebView de Android ni el salto del outbox del teléfono al servidor: el simulador vacía el outbox sin mandar nada (`README.md`, «Qué no prueba»).
+
+#### 5. Preguntas guía
+
+- ¿Por qué la pantalla no guarda el hallazgo en el `localStorage` del navegador si no hay red?
+  - *Pista:* la primera pregunta de la parte 2 (`TablaDeMetodos.cs`, L120-L123).
+- La persona tocó «Bache» por error hace diez segundos. ¿Se puede deshacer? ¿Y si pasaron dos?
+  - *Pista:* la segunda pregunta de la parte 2 y la ventana `VentanaMs` de `Hallazgo.razor`.
+- ¿Qué cambia en el código de la pantalla cuando el framework ofrezca la ubicación?
+  - *Pista:* la tercera pregunta de la parte 2 y [T-N13.4.4](#t-n13-4-4).
+- ¿Cuándo no aplica? Cuando la carga necesita varios campos, una validación del servidor o un mapa: eso es un formulario, no un toque.
+  - *Pista:* «Qué no es», en la primera pregunta.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| Un formulario con la clase en una lista desplegable | Un botón por clase; la fecha y la hora las pone la pantalla |
+| «Deshacer» que manda una baja al servidor | La ventana de deshacer antes de encolar |
+| La ubicación inventada o tomada de `navigator.geolocation` | El hallazgo sin ubicación, dicho en la pantalla, hasta que exista la capacidad |
+| «Probado» por haberlo visto en el navegador | El recorrido con sus comprobaciones y lo que no prueba, dicho |
+
+La tercera fila sale de `T02` en `v0.5.3`, L104; las demás son criterio de esta guía, con la corrida de EJ-N13.12.
+
+**Antipatrones.** Llamar al servidor desde la pantalla «cuando hay red»; guardar en el contenido una copia propia de la cola; esconder la falla de la ubicación.
+
+**Puntos clave.**
+- Un toque es una acción de la app declarada `Encolable` y ejecutada con `acciones.ejecutar`.
+- Deshacer va antes de encolar: después no hay cómo.
+- Con la `v0.5.3` el hallazgo sale sin ubicación; el tramo y el GPS que falla, A CONSTRUIR.
+
+#### 7. Anexo
+
+**Lista de verificación.**
+- [ ] La acción está declarada `Encolable` en el contenedor nativo.
+- [ ] La pantalla no tiene campos: la clase es el botón.
+- [ ] Deshacer cancela antes de llamar al puente.
+- [ ] Sin red, «Sin subir» cuenta la fila; con red, vuelve a 0.
+- [ ] La falta de ubicación está dicha.
+
+**Fuentes.**
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`), https://github.com/UICascaron-Framework/UICascaron: `Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs` (L66, L114, L120-L123), `Demo/src/UICascaron.Shell/Hosting/AccionesDeLaApp.cs` (L6), `Demo/src/UICascaron.Core/Contracts/JsonDelContrato.cs` (L20), `02-Cascaron-Puente-Y-Capacidades.md` (`T02`, L104), `Conocimientos/Knowledge-MAUI.md` (L251), `Conocimientos/Knowledge-Blazor-WebAssembly.md` (L199, L312-L317).
+- EJ-N13.12: `Ejemplos/07-Movil/EJ-N13.12-Un-Toque/` (`README.md`; `SALIDA.md`, §2 y §5).
+- Consultado el 2026-12-20.
+
+<a id="t-n13-8-2"></a>
+### T-N13.8.2 La alerta
+
+Marca PPS: opcional · Escenarios: E5 · Ejemplos: EJ-N13.12 (AC, ver [T-N13.8.1](#t-n13-8-1))
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A distinguir el hallazgo que no puede esperar al cierre del día, y a decir qué parte del aviso hace el teléfono y qué parte hace el servidor.
+
+**Qué se necesita.** [T-N13.8.1](#t-n13-8-1) y el outbox ([T-N13.6.2](#t-n13-6-2)).
+
+El temario lo pide así: el toque crea el hallazgo «y avisa a planeamiento en cuanto se sube». La frase tiene dos mitades. La primera, «avisa», es una marca que viaja con el dato. La segunda, «en cuanto se sube», dice cuándo: no antes. Sin señal nadie se entera, y la sección no lo promete.
+
+#### 2. Definición
+
+**¿Qué hallazgo no espera al cierre?**
+
+**Respuesta: el que la persona marca al tocar; la marca es un campo del dato, y el aviso lo da el servidor al recibirlo.**
+
+Resuelve que un problema grave, una señal caída en una curva, llegue a planeamiento con el primer envío y no en un informe del día. En EJ-N13.12 la marca es la casilla «Avisar a planeamiento en cuanto se suba»: el dato lleva `alertaPlaneamiento: true` y la fila de la lista dice «avisa a planeamiento · guardado en el teléfono» (`SALIDA.md`, §2, captura `01-sin-senal-guardado.png`). El cuerpo que llega al receptor la trae (`SALIDA.md`, §5: `datos` con `clasificacion`, `creadoEl` y `alertaPlaneamiento`). **Qué no es:** un aviso en tiempo real sin red. La fila con la marca viaja por el mismo outbox que las demás y sale cuando vuelve la señal.
+
+**¿Por qué el teléfono no avisa por su cuenta, con un sonido o una vibración?**
+
+**Respuesta: porque el aviso es para planeamiento, que no está en el camino, y porque la `v0.5.3` no tiene esas capacidades.**
+
+El sonido y la vibración no están en el catálogo de la `v0.5.3` (ver [T-N13.4.4](#t-n13-4-4)): A CONSTRUIR. Y aunque estuvieran, avisarían a la cuadrilla, no a planeamiento. Quién se entera, y por qué medio (una lista en el panel, un correo), es del servidor. **Qué no es:** una notificación *push* al teléfono de otra persona; eso pide un servicio que esta guía no trata.
+
+**¿Qué hace el servidor con la marca?**
+
+**Respuesta: hoy, la guarda con el resto del dato; el aviso a planeamiento queda A CONSTRUIR en la API.**
+
+El receptor de EJ-N13.14 guarda `datos` como llegan (su `SALIDA.md`, «Corrida con UICascaron 0.5.3»): no mira la marca ni avisa a nadie. En la API de la guía 1, el aviso es una regla de la capa de aplicación al recibir el alta (por ejemplo, listar en el panel los hallazgos con alerta sin atender): A CONSTRUIR, porque la API de la guía 1 no envía avisos; esta guía muestra el lado de la app y el contrato, y el aviso iría en la capa de aplicación de la guía 1, en el caso de uso del alta ([T-N1.5.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-5-1)). Si una fila con alerta tiene que salir antes que las demás del outbox es una decisión que esta guía no corrió.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E5 | La marca de alerta en el hallazgo, y quién la atiende | C2: sin señal la marca espera en el outbox; C5: «pendiente de subir» vale también para la alerta |
+| E1, E2, E3, E4, E6, E7 | No aplica | — |
+
+**En C1.** Con B, el criterio es «un hallazgo marcado aparece para planeamiento en cuanto llega al servidor» (ILUSTRATIVO), y su prueba es del lado de la API. Con C, la spec separa las dos mitades: la marca como restricción del dato y el aviso como requisito del servidor.
+
+#### 4. Ejemplos concretos
+
+**EJ-N13.12 (AC, ver [T-N13.8.1](#t-n13-8-1)).** De este ejemplo, esta sección usa la casilla «Avisar a planeamiento» y el cuerpo que arma: la comprobación «el sobre: hallazgos.alta, alertaPlaneamiento true» y la captura `01-sin-senal-guardado.png` (`SALIDA.md`, §2 y §5). El aviso del lado del servidor no tiene ejemplo: A CONSTRUIR.
+
+#### 5. Preguntas guía
+
+- La cuadrilla marca una alerta a las 9:00, sin señal, y la señal vuelve a las 13:00. ¿A qué hora se entera planeamiento?
+  - *Pista:* «Qué no es», en la primera pregunta de la parte 2.
+- ¿Por qué la marca va en el dato y no en una acción aparte?
+  - *Pista:* la primera pregunta: viaja con la misma clave y llega una sola vez.
+- ¿Cuándo no aplica? Cuando el hallazgo puede esperar al cierre: sin marca, la fila es una más.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «Avisa a planeamiento» prometido aunque no haya señal | «Avisa en cuanto se sube», dicho en la pantalla |
+| La alerta como una segunda acción que puede llegar sin el hallazgo | La marca como campo del mismo dato |
+| El teléfono «notifica» con un sonido que no existe en el catálogo | El aviso, del servidor; el sonido, A CONSTRUIR |
+
+Criterio de esta guía, con la corrida de EJ-N13.12.
+
+**Antipatrones.** Mandar la alerta como una acción aparte del hallazgo; prometer en la pantalla un aviso que, sin señal, todavía no salió; hacer sonar en el teléfono algo que el catálogo no ofrece.
+
+**Puntos clave.**
+- La alerta es una marca del dato; el aviso lo da el servidor al recibir.
+- Sin señal, la alerta espera como cualquier fila.
+- El aviso en la API, A CONSTRUIR.
+
+#### 7. Anexo
+
+**Lista de verificación.**
+- [ ] La marca viaja en el cuerpo (mirado en el cuerpo, no en la pantalla).
+- [ ] La pantalla dice «en cuanto se suba».
+- [ ] La API tiene dicho quién atiende la marca, o está A CONSTRUIR.
+
+**Fuentes.** EJ-N13.12 (`SALIDA.md`, §2 y §5); EJ-N13.14 (`SALIDA.md`, «Corrida con UICascaron 0.5.3»). Consultado el 2026-12-20.
+
+<a id="t-n13-8-3"></a>
+### T-N13.8.3 La API como servidor
+
+Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.14 (AC: corrido con el cuerpo de EJ-N13.12, 2026-12-20)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** Qué endpoint recibe la fila del outbox, cómo no la guarda dos veces y de dónde sale el autor.
+
+**Qué se necesita.** [T-N13.6.3](#t-n13-6-3) (la clave), [T-N13.6.5](#t-n13-6-5) (el ingreso con cuenta), y de la guía 1, [U-N3.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-1), [U-N3.4](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-4) y [U-N3.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-6).
+
+El contenedor nativo no conoce la API de la guía 1: manda cada fila a un receptor cuya dirección toma al compilar. Esta sección muestra las rutas que llama, el endpoint de EJ-N13.14 que las atiende, y la decisión que [T-N13.6.3](#t-n13-6-3) dejó para esta unidad: la app que manda a esta API ingresa con cuenta, porque sin cuenta no hay autor. Es PROPUESTA de esta guía: UICascaron no compromete qué servidor usa cada app.
+
+#### 2. Definición
+
+**¿Qué endpoint recibe el hallazgo?**
+
+**Respuesta: `POST {receptor}/acciones/{accion}`, con la clave de idempotencia de la fila; para el toque, `POST /acciones/hallazgos.alta`.**
+
+El cliente del contenedor nativo arma la ruta desde la fila: «Prefijo de las filas que son acciones de la app: «accion:actas.alta» va a POST acciones/actas.alta» (`Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` en `v0.5.3`, L30). EJ-N13.14 atiende esa ruta (`src/EJ-N13.14.Hallazgos.Receptor/Program.cs`, L44-L49) y rechaza con 400 un cuerpo cuya acción no coincide con la ruta. La misma clave dos veces deja un registro: lo garantiza el índice único sobre la clave, no una búsqueda previa ([T-N13.6.3](#t-n13-6-3)). **Qué no es:** el endpoint del alta del panel de la guía 1. Recibe un sobre del outbox, con su clave, y responde 201 la primera vez y 200 «repetido» las siguientes.
+
+**¿Quién es el autor?**
+
+**Respuesta: el `sub` del token que validó la autenticación; nunca un campo del cuerpo.**
+
+Es la regla de [U-N3.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-6) con el token del teléfono en lugar de la cookie del panel: «El autor de un envío: el «sub» del token que validó la autenticación. Quien llama no lo puede escribir» (`Identidad/AutorDelToken.cs`, L6). El contenedor nativo pone el token si hay cuenta: «Con sesión OIDC, el pedido lleva «Authorization: Bearer»», y «Un 401 NO es un rechazo de la fila» sino un «reintentar» (`ClienteDelReceptor.cs` en `v0.5.3`, L18-L19). Por eso una app sin cuenta, contra un receptor que exige token, deja la fila pendiente sin fin ([T-N13.6.3](#t-n13-6-3), parte 4, «Un límite: este receptor pide cuenta»). **La decisión de esta unidad:** la app que manda a la API de la guía 1 ingresa con cuenta ([T-N13.6.5](#t-n13-6-5)); sin cuenta no hay autor, y sin autor no se escribe. Quién puede dar de alta un hallazgo es un nivel de la cuenta ([U-N3.4](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-4)): en la API de la guía 1, una cuenta de consulta no escribe. EJ-N13.14 no tiene niveles: pide sólo un token válido.
+
+**¿Dónde va en la API de la guía 1, y qué pasa con las fotos?**
+
+**Respuesta: como un adaptador de entrada más, con su tabla y su índice único; las fotos van por una ruta aparte, que EJ-N13.14 tiene con el contrato de UICascaron.**
+
+EJ-N13.14 es un receptor aparte, con su base SQLite. Llevarlo a la API Clean de la guía 1 es poner las rutas en su proyecto web ([U-N3.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-1)), el alta en la capa de aplicación, con la fecha y el autor ([T-N2.5.1](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-5-1)), y el índice único en su base. Queda A CONSTRUIR porque EJ-N13.14 prueba el contrato con un receptor aparte, sin tocar la API; dentro de la guía 1 iría en esos tres lugares. Las fotos no viajan con la acción del toque: van en `envio.fotos` de un formulario (`encuestas.enqueueRespuesta`, `TablaDeMetodos.cs` en `v0.5.3`, L61-L62) y salen después de la respuesta, una por una, con `PUT {receptor}/respuestas/{clave}/fotos/{id}` (`ClienteDelReceptor.cs`, L21-L23). El receptor de prueba de UICascaron tiene esa ruta, con un tope de 10 MB por foto (`Demo/tools/UICascaron.Receptor/RecepcionDeFotos.cs`, L15-L21; `FotosRecibidas.cs`, L24). EJ-N13.14 la suma con ese contrato (`src/EJ-N13.14.Hallazgos.Receptor/Fotos/RecepcionDeFotos.cs`), y corrió el 2026-12-20: 14 pruebas de 14; la foto, 201 «recibida» y otra vez 200 «repetida»; 415 con `image/png`; 413 «la foto pasa de 10 MB»; 422 «el cuerpo no es un JPEG entero» ([su `SALIDA.md`, «La ruta de fotos»](../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#la-ruta-de-fotos)). No revisa lo que sí el de UICascaron: que la respuesta haya llegado antes (404 y 422) y que la foto venga sin ubicación (422). El envío de la foto desde la app, contra este receptor, sigue SIN VERIFICAR.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E5 | El servidor que recibe la captura, sin duplicar y con autor | C5: «pendiente de subir» termina con el 201 o el 200 |
+| E2 | El alta desde la app entra por la API, con los niveles de la guía 1 | — |
+| E4 | El receptor y sus pruebas corren en un contenedor Docker, sin teléfono | — |
+| E1, E3, E6, E7 | No aplica | — |
+
+**En C1.** Con B, «al volver se envía una vez» (ILUSTRATIVO) se prueba en la API con dos envíos iguales. Con C, la spec declara las tres restricciones (ruta, clave, autor del token) y la verificación las contrasta con las pruebas del receptor ([U-N8.4](../05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-4)).
+
+#### 4. Ejemplos concretos
+
+**EJ-N13.14 (AC, ver [T-N13.6.3](#t-n13-6-3)).** De este ejemplo, esta sección usa la corrida con el cuerpo que armó EJ-N13.12 al tocar «Bache» sin señal. Precondiciones: Docker; el SDK, la imagen y los paquetes de su `README.md`. Resultado esperado: 14 pruebas en verde (la salida de abajo es de la corrida de las 13:10, anterior a la ruta de fotos de [T-N13.8.4](#t-n13-8-4), y por eso dice 10); el cuerpo, mandado dos veces con su clave y el token de `agente.norte` (cuenta ILUSTRATIVA, emitida con `dotnet user-jwts`), da 201 y 200 «repetido» con la misma hora de recepción, y `GET /envios` lista un registro. Dónde: `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`SALIDA.md`, «Corrida con UICascaron 0.5.3»).
+
+Las órdenes son las de su `README.md` (`dotnet test`, `dotnet user-jwts create`, `dotnet run --launch-profile http` y `curl`), con `-d @cuerpo.json` en lugar del pedido de ejemplo. La salida:
+
+```text
+Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 2 s - Hallazgos.Receptor.Tests.dll (net10.0)
+##### POST /acciones/hallazgos.alta (primera), cuerpo de EJ-N13.12
+HTTP/1.1 201 Created
+{"clave":"555aed3f-477c-484b-be57-ba006dc5299d","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-20T13:11:13.3429982+00:00","estado":"nuevo"}
+##### POST /acciones/hallazgos.alta (segunda), cuerpo de EJ-N13.12
+HTTP/1.1 200 OK
+{"clave":"555aed3f-477c-484b-be57-ba006dc5299d","ruta":"acciones/hallazgos.alta","autor":"agente.norte","recibidoEl":"2026-12-20T13:11:13.3429982+00:00","estado":"repetido"}
+```
+
+Entre la `v0.5.0` y la `v0.5.3` no cambian ni el receptor del framework ni el cliente que envía (`SALIDA.md`, «Corrida con UICascaron 0.5.3», «Qué se comparó»). **Qué no prueba:** que el contenedor nativo de un teléfono mande esa fila a este receptor. SIN VERIFICAR.
+
+#### 5. Preguntas guía
+
+- El cuerpo trae `"autor": "otra.persona"`. ¿Quién queda como autor?
+  - *Pista:* la segunda pregunta de la parte 2 (`AutorDelToken.cs`, L6).
+- La app de la plantilla manda sin cuenta. ¿Qué ve la cuadrilla, y qué ve el servidor?
+  - *Pista:* `ClienteDelReceptor.cs`, L18-L19, y [T-N13.6.3](#t-n13-6-3), parte 4.
+- ¿Por qué el segundo envío responde 200 y no 409?
+  - *Pista:* [T-N13.6.3](#t-n13-6-3): para el cliente, «ya lo tengo» es éxito.
+- ¿Cuándo no aplica? Cuando lo que manda el teléfono es una consulta, no una escritura: no pasa por el outbox.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| El autor tomado del cuerpo «porque la app es nuestra» | El `sub` del token; sin token, 401 |
+| Buscar la clave antes de insertar | El índice único sobre la clave, y 200 «repetido» |
+| La app sin cuenta contra una API que exige token | Ingreso con cuenta, decidido y dicho |
+| «Integrado» sin haber mandado un cuerpo real de la app | El cuerpo que armó el contenido, con su clave |
+
+La primera fila sale de [U-N3.6](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-6); las demás son criterio de esta guía, con la corrida de EJ-N13.14.
+
+**Antipatrones.** Tomar el autor del cuerpo; buscar la clave antes de insertar en lugar del índice único; dar por integrada la app sin haber mandado un cuerpo real.
+
+**Puntos clave.**
+- La ruta es `POST /acciones/{accion}`, con la clave de la fila.
+- El autor es el `sub` del token; la app ingresa con cuenta.
+- Con la API de la guía 1, A CONSTRUIR; las fotos van por `PUT /respuestas/{clave}/fotos/{id}`, hasta 10 MB.
+
+#### 7. Anexo
+
+**El contrato del receptor, para revisar el de la API.** Cada punto, con la pregunta que lo completa y lo que respondió EJ-N13.14 en su corrida del 2026-12-20:
+
+| Punto | Pregunta | En EJ-N13.14 |
+| --- | --- | --- |
+| Ruta | ¿Atiende `POST /acciones/{accion}` y rechaza una acción que no coincide con la ruta? | Sí: 400 «la acción del cuerpo no coincide con la ruta» (`Program.cs`, L44-L49) |
+| Clave | ¿Qué índice único impide el segundo registro, y qué devuelve el segundo envío? | El de `Clave` (`Envios/EnviosDbContext.cs`, L29); el segundo da 200 «repetido» con la misma `recibidoEl` ([«Corrida con UICascaron 0.5.3»](../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#corrida-con-uicascaron-053)) |
+| Autor | ¿De qué claim sale, y qué pasa sin token? | Del `sub` (`Identidad/AutorDelToken.cs`, L6-L14); sin token, 401 y no escribe; sin `sub`, 500 y no escribe ([su `SALIDA.md`](../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md), «Segunda corrida») |
+| Nivel | ¿Qué nivel de cuenta puede dar de alta un hallazgo? ([U-N3.4](../01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-4)) | No lo mira: alcanza un token válido (`RequireAuthorization()`, `Program.cs`, L41). En la API, lo fija U-N3.4 |
+| Fotos | ¿Tiene `PUT /respuestas/{clave}/fotos/{id}`, con qué tope? | Sí, hasta 10 MB: 201, 200 «repetida», 415, 413 y 422 ([«La ruta de fotos»](../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#la-ruta-de-fotos)) |
+| Alerta | ¿Quién atiende `alertaPlaneamiento`? ([T-N13.8.2](#t-n13-8-2)) | Nadie: la guarda con `datos`. El aviso va en la API de la guía 1 (A CONSTRUIR, T-N13.8.2) |
+
+**Fuentes.**
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` (L18-L19, L21-L23, L30), `Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs` (L61-L62), `Demo/tools/UICascaron.Receptor/RecepcionDeFotos.cs` (L15-L21), `Demo/tools/UICascaron.Receptor/FotosRecibidas.cs` (L24).
+- EJ-N13.14: `Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/` (`src/EJ-N13.14.Hallazgos.Receptor/Program.cs`, L41-L49; `Fotos/RecepcionDeFotos.cs`; `SALIDA.md`, «La ruta de fotos»; `Identidad/AutorDelToken.cs`, L6-L14; `SALIDA.md`, «Corrida con UICascaron 0.5.3»).
+- Consultado el 2026-12-20.
+
+<a id="t-n13-8-4"></a>
+### T-N13.8.4 Evidencias pesadas
+
+Marca PPS: opcional · Escenarios: E5 · Ejemplos: EJ-N4.18 (lo usa: la demo tus que cita, corrida el 2026-12-20)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** Por qué una evidencia grande, como un video, no puede subirse entera de un solo envío cuando la señal se corta, y qué hace una subida reanudable.
+
+**Qué se necesita.** El outbox ([T-N13.6.2](#t-n13-6-2)) y la cámara ([T-N13.4.4](#t-n13-4-4)).
+
+El caso pide una observación con varias fotos, un video panorámico y notas de voz. Con la `v0.5.3` sólo existe la foto, y viaja entera. Esta sección muestra qué hace hoy el outbox con una foto, qué haría falta para un video y cómo se ve una subida reanudable funcionando, con la demo tus que la guía 1 ya cita para EJ-N4.18.
+
+#### 2. Definición
+
+**¿Cómo sube un video con señal intermitente?**
+
+**Respuesta: por partes, con un servidor que recuerda cuántos bytes recibió; el cliente le pregunta y sigue desde ahí, en lugar de empezar de nuevo.**
+
+Es lo que define el protocolo tus: «The core protocol describes how to resume an interrupted upload»; el encabezado `Upload-Offset` «indicates a byte offset within a resource», y «A HEAD request is used to determine the offset at which the upload should be continued» (tus, *Resumable upload protocol* 1.0.0). Resuelve que un corte a los 4 MB de un video de 60 MB no obligue a mandar otra vez los 4 MB. **Qué no es:** un reintento. Reintentar es volver a mandar todo; reanudar es seguir desde el último byte que el servidor confirma.
+
+**¿Qué hace hoy el outbox de UICascaron con una foto?**
+
+**Respuesta: la manda entera, en un solo `PUT`, después de la respuesta; si se corta, la vuelve a mandar entera. Es parcial: hay reintento, no reanudación.**
+
+El cliente arma un solo `PUT` con la foto completa: `Content = new ByteArrayContent(jpeg)` (`Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` en `v0.5.3`, L65-L69). El receptor del framework acepta hasta 10 MB por foto (`Demo/tools/UICascaron.Receptor/FotosRecibidas.cs`, L24: `LimiteDeBytes = 10 * 1024 * 1024`). Desde el contenido se ve cuántas filas esperan (`outbox.status`) y se puede pedir una pasada ya (`outbox.sendNow`) (`TablaDeMetodos.cs` en `v0.5.3`, L66 y L114); no se ve cuánto de una foto llegó, porque no hay offset. Para una foto de 1600 px reescalada esto alcanza; para un video, no. El conocimiento del contenedor nativo lo deja dicho: «Audio, GPS y subida de archivos grandes. No están en el catálogo del puente de la demo» (`Knowledge-MAUI.md` en `v0.5.3`, L251). La cola reanudable dentro del contenedor nativo y la captura de video quedan A CONSTRUIR; según lo que UICascaron anunció, la `0.6.0` no suma ninguna de las dos (SIN VERIFICAR: no se corrió).
+
+**¿Qué muestra la demo tus, y qué no?**
+
+**Respuesta: el protocolo del lado del servidor y de un cliente de consola, con un corte a mitad de un trozo; no muestra la app.**
+
+La demo de subida reanudable del repositorio público `hdcm-dev/Lab-Documentos`, revisión `19fa5b9`, en `Guides/Media-File/Tus-Service/Demos/`, es la que usa la página de EJ-N4.18 de la guía 1. Su guion de prueba, `scripts/probar.sh`, corta un envío a mitad de un trozo y lo retoma (L65-L89), y después corta y retoma un cliente .NET (L116 en adelante). **Qué no es:** el cliente del teléfono. Llevar ese protocolo al outbox del contenedor nativo es trabajo del framework.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E5 | Qué evidencia puede viajar hoy (la foto) y qué no (video, audio) | C2: con señal intermitente, una foto cortada vuelve a salir entera; C5: «pendiente de subir» incluye las fotos |
+| E1, E2, E3, E4, E6, E7 | No aplica: no suben evidencia desde el teléfono | — |
+
+**En C1.** Con B, el criterio «un video cortado a mitad se retoma sin empezar de nuevo» (ILUSTRATIVO) queda fuera del incremento hasta que el framework lo ofrezca. Con C, la spec lo declara como restricción no cumplida, con su dueño, y la verificación lo marca pendiente.
+
+#### 4. Ejemplos concretos
+
+**EJ-N4.18 (lo usa).** Su ejemplo en la guía 1 es la página Blazor que usa un módulo JS (`Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/`); aquí se usa la demo tus de la que sale esa página. Precondiciones: Docker y `git`. Datos generados por el guion. Resultado esperado: `== FALLAS: 0`.
+
+**1. Las órdenes del lector** (las del `SALIDA.md` de EJ-N4.18, §6: el guion llama a `dotnet`, así que corre dentro de la imagen del SDK).
+
+```bash
+git clone https://github.com/hdcm-dev/Lab-Documentos.git && git -C Lab-Documentos checkout -q 19fa5b9
+cd Lab-Documentos/Guides/Media-File/Tus-Service/Demos
+docker run --rm -v "$PWD":/demo -w /demo --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  mcr.microsoft.com/dotnet/sdk:10.0.404 bash scripts/probar.sh
+```
+
+**2. Resultado**, corrida del 2026-12-20, con tusdotnet 2.12.0 ([`SALIDA.md` de EJ-N4.18, §6, «La demo tus: corte a mitad de un trozo»](../../Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/SALIDA.md#6-la-demo-tus-corte-a-mitad-de-un-trozo), con el SDK 10.0.403 en lugar del 10.0.404 que pide la demo, declarado ahí): 36 comprobaciones en verde, 0 fallas. Lo que sirve a este tema:
+
+```text
+== corte a mitad de un trozo
+OK    POST de 6000000 bytes (/archivos/50845eb234e249cbad92f56c45a59461)
+      curl cortó el PATCH con código de salida 28 (28 = tiempo agotado)
+      offset después del corte: 1245184
+OK    el corte deja un offset intermedio que no es múltiplo de 1048576 (1245184)
+OK    PATCH con el resto desde el offset 1245184 (204)
+OK    la descarga tras el corte tiene la misma huella sha256 (9b3cead0f1673c8d819f17d202f58967e4b740a0c76d272ec0f61c2ede35610e)
+== cliente .NET con corte y retoma
+corte simulado después de 2 trozos
+HEAD después del corte: Upload-Offset=2097152 de 6754388
+HEAD al terminar: Upload-Offset=6754388
+RESULTADO: OK, mismo contenido
+== FALLAS: 0
+```
+
+**3. Diferencias con la demo.** La demo pide la imagen `mcr.microsoft.com/dotnet/sdk:10.0.404`; la corrida usó la `10.0.403`, y compiló sin advertencias ni errores.
+
+**4. El contraste.** El corte dejó 1.245.184 bytes en el servidor y el segundo envío mandó sólo el resto. Con el outbox de la `v0.5.3`, la misma foto cortada vuelve a salir desde el byte 0. Con una foto de hasta 10 MB eso se tolera; con un video, no.
+
+#### 5. Preguntas guía
+
+- Un video de 60 MB se corta a los 40 MB. ¿Cuánto manda el segundo intento con tus, y cuánto con el outbox de la `v0.5.3`?
+  - *Pista:* la segunda pregunta de la parte 2 y el punto 4 de la parte 4.
+- ¿Por qué el offset del corte no es múltiplo de 1 MiB, y por qué importa?
+  - *Pista:* el guion lo comprueba: el servidor guarda lo que llegó, no trozos enteros.
+- ¿Cuándo no aplica? Con evidencias chicas, como la foto reescalada: el reintento entero alcanza.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «El outbox reintenta, así que el video llega» | Reintenta entero; reanudar pide offset |
+| La demo tus mostrada como «la app ya sube videos» | La demo muestra el protocolo; el teléfono, A CONSTRUIR |
+| Un tope de tamaño sin decir | 10 MB por foto en el receptor del framework, dicho |
+
+La primera fila sale de `ClienteDelReceptor.cs`, L65-L69, y del protocolo tus; las demás son criterio de esta guía.
+
+**Antipatrones.** Confiar en el reintento del outbox para un video; mostrar la demo tus como si fuera la app; aceptar archivos sin un tope de tamaño dicho.
+
+**Puntos clave.**
+- Reanudar es seguir desde el offset que confirma el servidor; reintentar es mandar todo.
+- La `v0.5.3` manda la foto entera: parcial.
+- La cola reanudable y el video, A CONSTRUIR.
+
+#### 7. Anexo
+
+**Lista de verificación.**
+- [ ] Sé el tamaño máximo de cada evidencia y quién lo pone.
+- [ ] Lo que no es reanudable está dicho.
+- [ ] Corrí `probar.sh` y vi el offset intermedio.
+
+**Fuentes.**
+- tus, *Resumable upload protocol* 1.0.0, https://tus.io/protocols/resumable-upload.
+- UICascaron, etiqueta `v0.5.3` (`48fd43b`): `Demo/src/UICascaron.Shell/Sync/ClienteDelReceptor.cs` (L65-L69), `Demo/tools/UICascaron.Receptor/FotosRecibidas.cs` (L24), `Demo/src/UICascaron.Core/Contracts/Puente/TablaDeMetodos.cs` (L66, L114), `Conocimientos/Knowledge-MAUI.md` (L251).
+- `hdcm-dev/Lab-Documentos`, revisión `19fa5b9`, https://github.com/hdcm-dev/Lab-Documentos: `Guides/Media-File/Tus-Service/Demos/scripts/probar.sh` (L65-L89, L116).
+- Consultado el 2026-12-20.

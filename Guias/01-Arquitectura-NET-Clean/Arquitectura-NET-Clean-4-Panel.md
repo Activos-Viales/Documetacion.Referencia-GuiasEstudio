@@ -2,12 +2,12 @@
 doc_id: guia-01-arquitectura-net-clean-parte-4
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 4 · El panel"
-version: 0.1.0
+version: 0.4.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-20
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
@@ -3747,7 +3747,7 @@ El artefacto que deja la sección, un formulario que manda y muestra el rechazo 
 | E2 | El alta del bacheo (HC-5) es el formulario de EJ-N4.11: tramo, progresiva y área; el estado no se carga, porque todo bacheo nace detectado | Fuera del diccionario: la progresiva fuera del tramo y el tramo que no existe vuelven como 422, cada uno a su campo |
 | E3 | No aplica: la geometría se corrige desde QGIS, sin formulario del panel | — |
 | E4 | Lo mismo que E1 y E2, en otra computadora: el formulario no cambia; cambia la dirección de la API, que sale de la configuración (`Api:BaseUrl`) | — |
-| E5 | Fuera del compromiso: la captura sin señal no usa un formulario sino un toque, de la guía 7 (T-N13.8.1, A CONSTRUIR; en esta guía, como contexto, [U-N4.8](#u-n4-8)) | C2: cliente MAUI |
+| E5 | Fuera del compromiso: la captura sin señal no usa un formulario sino un toque, de la guía 7 ([T-N13.8.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-1); en esta guía, como contexto, [U-N4.8](#u-n4-8)) | C2: cliente MAUI |
 | E6, E7 | No aplica: E6 es revisión en oficina, sin alta propia; E7 es anterior al código | — |
 
 En C1 no hay diferencia de contenido: con B o con C el formulario es el mismo. Con C, la frase «el formulario anticipa sólo lo que falta; la regla la decide el centro» entra a la especificación como restricción, y el agente no la da por cumplida sin la prueba del 422 en su campo (criterio de esta guía).
@@ -6201,7 +6201,7 @@ El artefacto que deja la sección, el ABM con acuses que dicen la verdad, cierra
 | E2 | «Bacheo guardado en el tramo RN99990020, progresiva 3,25 km.», que da la lista sólo si el bacheo está entre los que devolvió la API (HC-5) | Fuera del diccionario: igual que en E1 |
 | E3 | No aplica: QGIS confirma su propia edición | — |
 | E4 | En otra computadora, el acuse aparece sólo si la API de esa computadora respondió; con la API caída, el aviso de que no respondió | — |
-| E5 | Fuera del compromiso: sin señal no hay respuesta del servidor, y la captura de un toque necesita otra forma de acuse, de la guía 7 (T-N13.8.1, A CONSTRUIR; en esta guía, como contexto, [U-N4.8](#u-n4-8)) | C2: cliente MAUI |
+| E5 | Fuera del compromiso: sin señal no hay respuesta del servidor, y la captura de un toque necesita otra forma de acuse, de la guía 7 ([T-N13.8.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-1); en esta guía, como contexto, [U-N4.8](#u-n4-8)) | C2: cliente MAUI |
 | E6, E7 | No aplica: E6 es revisión en oficina; E7 es anterior al código | — |
 
 En C1 no hay diferencia de contenido. Con C, «el acuse sólo con el 2xx, y la lista vuelta a leer» entra a la especificación con la prueba que pone el acuse antes de tiempo y queda en rojo.
@@ -9530,7 +9530,7 @@ El artefacto que deja esta sección es una página que importa, usa y libera su 
 | E2 | La misma forma sirve a la página del bacheo; no se agrega nada propio | Ninguno |
 | E3 | Es el paso previo del mapa del Bloque 1: en I6 el orden es U-N9.3 → U-N4.6 → U-N9.4 (`MR` §5). El mapa del tramo llega por [U-N4.10](#u-n4-10) y [U-N9.4](../Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4) | C3: Bloques 1 y 2, fuera del compromiso |
 | E4 | El módulo es un archivo de `wwwroot` del proyecto: viaja con el repositorio y el panel lo sirve como archivo estático, sin un paso a mano ni Node.js (en EJ-N4.18, `/js/ultimo-tramo.js` responde 200) | Con el SDK de `global.json` |
-| E5 | Fuera del panel. La guía 7 toma la demo citada en la parte 4 como cliente de subida reanudable de evidencias (T-N13.8.4, A CONSTRUIR) | C2: captura MAUI sin conexión |
+| E5 | Fuera del panel. La guía 7 toma la demo citada en la parte 4 como cliente de subida reanudable de evidencias ([T-N13.8.4](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-4); la cola reanudable en la app sigue A CONSTRUIR) | C2: captura MAUI sin conexión |
 | E6, E7 | No aplica: la revisión en oficina y el paso del problema a la lista no deciden cómo llama una página a JavaScript | — |
 
 En C1 no hay diferencia de contenido: con B o con C la página es la misma. Con C, criterio de esta guía: la especificación nombra el módulo, sus funciones exportadas y los dos momentos (import tras el primer render, liberación al salir), y el agente no da la tarea por cumplida sin las pruebas de la parte 4.
@@ -9541,7 +9541,7 @@ En C1 no hay diferencia de contenido: con B o con C la página es la misma. Con 
 - **Qué demuestra.** Una página Interactive Server que importa un módulo propio en el primer render, lo usa para leer, guardar y borrar un dato en `localStorage` y lo libera en `DisposeAsync`, aun con el circuito cerrado. Y la falla provocada: el import en `OnInitializedAsync` rompe el prerenderizado.
 - **Precondiciones.** El SDK 10.0.403 (o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`), con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; red para el primer restore. Ni base ni navegador. Se construye sobre el esqueleto del panel de la cadena de código (EJ-N1.11, [U-N1.2](Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-2)): `Tramos.Panel`, que referencia sólo `Tramos.Contracts`.
 - **Resultado esperado.** El de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 4 pruebas en verde; la página `/ultimo-tramo` responde 200 con «Cargando…»; el módulo se sirve con sus tres `export`; con la falla provocada, 500.
-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `f7d8c0c`.
 - **De dónde sale la forma.** De una página existente del repositorio público Lab-Documentos, revisión `19fa5b9`: `Guides/Media-File/Tus-Service/Demos/src/TusDemo.Web/Components/Pages/Home.razor`, la demo de subida reanudable de archivos. Tiene `@rendermode InteractiveServer` (L2), el campo `IJSObjectReference? modulo` (L59), el import de `./js/tus-cliente.js` en el primer render (L76) y la liberación en `DisposeAsync`, que atrapa `JSDisconnectedException` (L199-L208). No se volvió a correr: se cita por su revisión, y EJ-N4.18 la traslada al panel del caso.
 - **Datos.** Los códigos `RN99990040` (el tramo de la historia HC-2 de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md)) y `RN99990020` (sólo en las pruebas; el tramo de ejemplo del bacheo, §4.4) son ILUSTRATIVOS.
 
@@ -12753,7 +12753,7 @@ Plantilla comentada de un requisito de accesibilidad (`ACCESIBILIDAD.md` de EJ-N
 
 Marca PPS: opcional (la carga desde el celular es la etapa 5 del Plan de Trabajo de la PPS, «última, por decisión del organismo») 
 
-**Qué es.** El panel del caso no sirve sin señal, y la razón está en cómo corre. Con Interactive Server, el modo de render del panel ([T-N4.1.1](#t-n4-1-1)), el C# de cada página corre en el servidor y el navegador sólo muestra lo que el servidor le manda por una conexión abierta, el circuito. Microsoft lo dice entre las limitaciones de ese modelo: «There's no offline support. If the client connection fails, interactivity fails» (Microsoft Learn, *ASP.NET Core Blazor hosting models*, `MS-HOST`). En la tabla de esa página que compara los tres modelos, la fila «Run apps offline once downloaded» marca *Not supported* para Blazor Server y *Supported* para Blazor WebAssembly y Blazor Hybrid, y la página concluye: «If an app must run offline, standalone Blazor WebAssembly and Blazor Hybrid are the best choices» (`MS-HOST`). El Plan de Trabajo de la PPS saca la misma consecuencia: el panel «no funciona sin conexión → la carga desde el celular (Etapa 5) necesitará otro cliente» . Ese otro cliente, la app que registra un hallazgo en el camino con un toque y sin señal, se enseña en la guía 7, [U-N13.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-1) a U-N13.8, A CONSTRUIR. Esta unidad deja dos de sus temas como remisiones a esa guía y enseña uno solo, como contraste con el panel: cómo organiza una pantalla una app nativa con .NET MAUI y el patrón MVVM ([T-N4.8.2](#t-n4-8-2)).
+**Qué es.** El panel del caso no sirve sin señal, y la razón está en cómo corre. Con Interactive Server, el modo de render del panel ([T-N4.1.1](#t-n4-1-1)), el C# de cada página corre en el servidor y el navegador sólo muestra lo que el servidor le manda por una conexión abierta, el circuito. Microsoft lo dice entre las limitaciones de ese modelo: «There's no offline support. If the client connection fails, interactivity fails» (Microsoft Learn, *ASP.NET Core Blazor hosting models*, `MS-HOST`). En la tabla de esa página que compara los tres modelos, la fila «Run apps offline once downloaded» marca *Not supported* para Blazor Server y *Supported* para Blazor WebAssembly y Blazor Hybrid, y la página concluye: «If an app must run offline, standalone Blazor WebAssembly and Blazor Hybrid are the best choices» (`MS-HOST`). El Plan de Trabajo de la PPS saca la misma consecuencia: el panel «no funciona sin conexión → la carga desde el celular (Etapa 5) necesitará otro cliente» . Ese otro cliente, la app que registra un hallazgo en el camino con un toque y sin señal, se enseña en la guía 7, [U-N13.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-1) a [U-N13.8](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#u-n13-8). Esta unidad deja dos de sus temas como remisiones a esa guía y enseña uno solo, como contraste con el panel: cómo organiza una pantalla una app nativa con .NET MAUI y el patrón MVVM ([T-N4.8.2](#t-n4-8-2)).
 
 E5 y C2 son ids del [marco de referencia](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios): E5 es el escenario «Relevamiento sin señal: un toque crea el hallazgo», fuera del compromiso de la PPS; C2 es el contexto del cliente, el panel web o la captura en el teléfono ([contextos](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)).
 
@@ -12961,9 +12961,9 @@ Ficha de lectura de una pantalla MVVM, para llenar al abrir una app MAUI ajena:
 <a id="t-n4-8-3"></a>
 ### T-N4.8.3 Captura de un toque
 
-Marca PPS: opcional (heredada) · Escenarios: E5 · C2 · Ejemplos: EJ-N13.12 (AC, guía 7: ver T-N13.8.1, A CONSTRUIR)
+Marca PPS: opcional (heredada) · Escenarios: E5 · C2 · Ejemplos: EJ-N13.12 (AC, guía 7: ver [T-N13.8.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-1))
 
-Este tema es de la guía 7: lo trata T-N13.8.1, A CONSTRUIR, «Un toque», que responde «¿cómo se registra un hallazgo sin señal y sin detenerse?» con una sola pantalla, sin mapa ni formulario, y con deshacer. No es un formulario de alta como el del panel ([U-N4.3](#u-n4-3)).
+Este tema es de la guía 7: lo trata [T-N13.8.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-8-1), «Un toque», que responde «¿cómo se registra un hallazgo sin señal y sin detenerse?» con una sola pantalla, sin mapa ni formulario, y con deshacer. No es un formulario de alta como el del panel ([U-N4.3](#u-n4-3)).
 
 <a id="h-1"></a>
 ### H-1 Guía de usuario por nivel (ficha de hueco)

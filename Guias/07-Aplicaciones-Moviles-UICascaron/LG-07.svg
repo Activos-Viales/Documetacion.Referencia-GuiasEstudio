@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="6530" viewBox="0 0 2400 6530">
-<title>LG-07 2.2 · pizarra · 2026-12-19</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="6586" viewBox="0 0 2400 6586">
+<title>LG-07 2.3 · pizarra · 2026-12-20</title>
 <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker></defs>
-<rect x="0" y="0" width="2400" height="6530" fill="#FFFFFF"/>
+<rect x="0" y="0" width="2400" height="6586" fill="#FFFFFF"/>
 <text x="40" y="79.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="42" fill="#111111">Guía 7 · Aplicaciones móviles con UICascaron</tspan></text>
 <text x="40" y="131.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="30" fill="#111111">cómo se desciende desde un panel que no anda sin red hasta un toque que deja el</tspan></text>
 <text x="40" y="170.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="30" fill="#111111">hallazgo en la API de la guía 1: el contenedor que se instala por tienda, el contenido que</tspan></text>
@@ -283,8 +283,9 @@
 <text x="68" y="3331.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">activa y sigue la anterior. No son interfaces C# compartidas.</tspan></text>
 <text x="46" y="3372.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
 <text x="68" y="3372.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Cámara, audio y GPS</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.4.4</tspan></text>
-<text x="68" y="3403.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Lo que pide el caso. En la versión citada no están en el catálogo. A</tspan></text>
-<text x="68" y="3431.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">CONSTRUIR: pregunta U-1 a UICascaron.</tspan></text>
+<text x="68" y="3403.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Lo que pide el caso. La foto existe: camera.capture, opcional, corrida</tspan></text>
+<text x="68" y="3431.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">con el puente simulado (EJ-N13.13). A CONSTRUIR: audio, video,</tspan></text>
+<text x="68" y="3459.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">ubicación y GPS, vibración y teselas sin señal.</tspan></text>
 <rect x="925" y="2816.2" width="540" height="571" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
 <text x="941" y="2852.6" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">la declaración del contenido</tspan></text>
 <text x="941" y="2880.8" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">(e63fe48)</tspan></text>
@@ -332,308 +333,309 @@
 <text x="1539" y="3361.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">puente, menor o mayor · prueba del contrato · clase de acción.</tspan></text>
 <rect x="1525" y="3396.9" width="244.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
 <text x="1534" y="3417.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 3, U-N7.3 (con B)</tspan></text>
-<path d="M40 3477 L2360 3477" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<text x="40" y="3531.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 5: Actualizar sin tienda</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.5</tspan></text>
-<text x="64" y="3571" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo llega una pantalla nueva por la red, cómo sabe el</tspan></text>
-<text x="64" y="3601.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">teléfono quién la publicó y qué hace si viene rota?</tspan></text>
-<rect x="44" y="3550.6" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="46" y="3647.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="3647.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Bajar no es aplicar</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.1</tspan></text>
-<text x="68" y="3678" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se baja en segundo plano y se activa en el próximo arranque en frío.</tspan></text>
-<text x="68" y="3706.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es actualizar mientras se captura.</tspan></text>
-<text x="46" y="3747.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="3747.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Firmar y verificar: clave privada, clave pública y hash</tspan></text>
-<text x="68" y="3772" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">T-N13.5.4</tspan></text>
-<text x="68" y="3800.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Quien publica firma con su clave privada, que «no sale de quien</tspan></text>
-<text x="68" y="3828.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">publica»; el teléfono verifica con la pública (ECDSA P-256 y SHA-256,</tspan></text>
-<text x="68" y="3857.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">ES256) los bytes del índice, que fija el sha256 de cada paquete. No es</tspan></text>
-<text x="68" y="3885.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">TLS.</tspan></text>
-<text x="46" y="3926.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="3926.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Nada sin firma</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.2</tspan></text>
-<text x="68" y="3956.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El índice se verifica antes de leerlo y vence a los 30 días; lo verificado</tspan></text>
-<text x="68" y="3985" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">espera en staging, un directorio aparte; la app trae una semilla, la</tspan></text>
-<text x="68" y="4013.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">primera versión firmada. No es HTTPS.</tspan></text>
-<text x="46" y="4054.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4054.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Hacia adelante y vuelta atrás</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.3</tspan></text>
-<text x="68" y="4084.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No hay «bajar de versión»; sin «Listo» en dos cargas, vuelve a la</tspan></text>
-<text x="68" y="4112.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">anterior. No es rollback remoto.</tspan></text>
-<rect x="925" y="3503" width="540" height="237.1" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="941" y="3539.4" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">la publicación firmada</tspan></text>
-<text x="941" y="3571.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Índice firmado · se verifica antes de</tspan></text>
-<text x="941" y="3599.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">leer</tspan></text>
-<text x="941" y="3631.9" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  versión y canal</tspan></text>
-<text x="941" y="3660.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  sha256 de cada paquete</tspan></text>
-<text x="941" y="3688.2" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  firma ES256</tspan></text>
-<text x="941" y="3716.4" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  vence a los 30 días</tspan></text>
-<text x="925" y="3772.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Al verificar el</tspan></text>
-<text x="925" y="3800.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">índice:</tspan></text>
-<path d="M1195 3740.1 L1195 3816.4" fill="none" stroke="#333333" stroke-width="1.6"/>
-<path d="M1055 3816.4 L1335 3816.4" fill="none" stroke="#333333" stroke-width="1.6"/>
-<path d="M1055 3816.4 L1055 3884.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<rect x="925" y="3886.4" width="260" height="167.7" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="937" y="3918.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Firma mal: ROJO</tspan></text>
-<text x="937" y="3951" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El índice no se lee:</tspan></text>
-<text x="937" y="3979.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">nada pasa a</tspan></text>
-<text x="937" y="4007.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">staging.</tspan></text>
-<text x="937" y="4035.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.5.2</tspan></text>
-<path d="M1335 3816.4 L1335 3884.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<rect x="1205" y="3886.4" width="260" height="224" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="1217" y="3918.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Firma bien:</tspan></text>
-<text x="1217" y="3947" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">VERDE</tspan></text>
-<text x="1217" y="3979.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Espera en staging.</tspan></text>
-<text x="1217" y="4007.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Bajar no es aplicar:</tspan></text>
-<text x="1217" y="4035.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">se activa al abrir la</tspan></text>
-<text x="1217" y="4063.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">app cerrada</tspan></text>
-<text x="1217" y="4092.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.5.1</tspan></text>
-<text x="925" y="4142.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↺ Sin “Listo”, vuelve a la anterior</tspan></text>
-<path d="M1361.3 4136.5 L1491 4136.5 L1491 3527 L1467 3527" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<text x="1525" y="3523.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">En el caso:</tspan></text>
-<text x="1547" y="3558.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“La versión nueva del formulario de baches no confirma «Listo» en</tspan></text>
-<text x="1547" y="3588" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">dos cargas: el teléfono vuelve solo a la anterior y la cuadrilla sigue</tspan></text>
-<text x="1547" y="3617.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">anotando.”</tspan></text>
-<rect x="1529" y="3539.1" width="5" height="84.3" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="1547" y="3644.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
-<text x="1525" y="3688.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
-<text x="1543" y="3719.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Confiar en que llegó por HTTPS.</tspan></text>
-<rect x="1527" y="3700.6" width="4" height="24.2" rx="1" fill="#7A1F1F" stroke="none"/>
-<text x="1957.5" y="3688.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
-<text x="1975.5" y="3719.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Verificar la firma del índice con la</tspan></text>
-<text x="1975.5" y="3747.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">clave pública antes de leerlo: la</tspan></text>
-<text x="1975.5" y="3775.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">confianza «no depende del</tspan></text>
-<text x="1975.5" y="3803.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">servidor ni de TLS».</tspan></text>
-<rect x="1959.5" y="3700.6" width="4" height="108.6" rx="1" fill="#1F5A2A" stroke="none"/>
-<path d="M1942.5 3672.5 L1942.5 3811.3" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<rect x="1525" y="3827.3" width="835" height="148.6" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
-<text x="1539" y="3861.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Semilla y staging</tspan></text>
-<text x="1539" y="3893.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Semilla: la primera versión firmada, que trae la app instalada.</tspan></text>
-<text x="1539" y="3926.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Staging: el directorio aparte donde espera lo bajado y verificado. No</tspan></text>
-<text x="1539" y="3954.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">es la versión activa: espera hasta activarse.</tspan></text>
-<rect x="1525" y="3987.9" width="835" height="172.8" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
-<text x="1539" y="4022.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Plantilla de la guía: Publicación de contenido</tspan></text>
-<text x="1539" y="4054.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Versión, mayor que la vigente · canal · commit de origen · puente</tspan></text>
-<text x="1539" y="4082.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">compatible, con techo · requires y optional contra el catálogo ·</tspan></text>
-<text x="1539" y="4110.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">compilado sin AOT · índice firmado y su vencimiento · «Listo» probado</tspan></text>
-<text x="1539" y="4139" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">en emulador · corrección hacia adelante o retirada.</tspan></text>
-<rect x="1525" y="4174.7" width="522.4" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="4195.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Entorno, U-N6.2 y U-N6.3 (ejercicios en contenedor)</tspan></text>
-<path d="M40 4229.5 L2360 4229.5" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<text x="40" y="4284.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 6: Sin red y con cuenta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.6</tspan></text>
-<text x="64" y="4323.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Dónde espera un hallazgo sin señal, cuándo se envía, en</tspan></text>
-<text x="64" y="4354.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">nombre de quién y por qué no llega dos veces?</tspan></text>
-<rect x="44" y="4303.2" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="46" y="4400" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4400" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Base local</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.1</tspan></text>
-<text x="68" y="4430.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se trabaja contra SQLite con EF Core; el contenido le pide al</tspan></text>
-<text x="68" y="4458.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">contenedor que guarde. No es una caché de la API.</tspan></text>
-<text x="46" y="4499.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4499.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Outbox</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.2</tspan></text>
-<text x="68" y="4530.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Fila pendiente en la misma transacción que el dato; una pasada cada</tspan></text>
-<text x="68" y="4558.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">30 s con espera exponencial. No es «sincronizar antes de actualizar».</tspan></text>
-<text x="46" y="4599.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4599.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Idempotencia y carta muerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.3</tspan></text>
-<text x="68" y="4630.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Mandar dos veces no crea dos hallazgos: una clave por fila, con su</tspan></text>
-<text x="68" y="4658.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">dueño. Carta muerta: lo que reintentar no arregla; «no se borra», se</tspan></text>
-<text x="68" y="4686.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">muestra. No es reintentar sin control.</tspan></text>
-<text x="46" y="4727.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4727.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Clases de acción y red</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.4</tspan></text>
-<text x="68" y="4758" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«SoloLocal», «Encolable», «SoloEnLinea»; cuatro estados de red con</tspan></text>
-<text x="68" y="4786.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">aviso, porque la conectividad «no garantiza que el servidor responda».</tspan></text>
-<text x="68" y="4814.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es Connectivity solo.</tspan></text>
-<text x="46" y="4855.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="4855.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Sesión</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.5</tspan></text>
-<text x="68" y="4885.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El contenido nunca ve tokens: sólo recibe auth.session. El desbloqueo</tspan></text>
-<text x="68" y="4914.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">con la seguridad del teléfono va sólo si se activa</tspan></text>
-<text x="68" y="4942.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">(FcDesbloqueo=Sistema); por defecto, no se ofrece. No es el ingreso</tspan></text>
-<text x="68" y="4970.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">del panel (U-N3.3).</tspan></text>
-<rect x="925" y="4255.5" width="540" height="265.3" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="941" y="4292" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">la fila en el outbox</tspan></text>
-<text x="941" y="4324.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">Base local (SQLite)</tspan></text>
-<text x="941" y="4352.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  hallazgo (el dato)</tspan></text>
-<text x="941" y="4380.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  + Outbox: espera la señal</tspan></text>
-<text x="941" y="4408.6" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    clave: una por fila</tspan></text>
-<text x="941" y="4436.8" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    dueño: quien anotó</tspan></text>
-<text x="941" y="4464.9" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    estado: pendiente</tspan></text>
-<text x="941" y="4497.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">→ Se envía una vez, con su autor</tspan></text>
-<text x="961" y="4553.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Cada acción tiene su clase:</tspan></text>
-<rect x="985" y="4573" width="480" height="84.3" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="997" y="4605.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">SoloLocal</tspan></text>
-<text x="997" y="4637.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se ejecuta siempre.</tspan></text>
-<path d="M943 4599 L983 4599" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<rect x="985" y="4669.3" width="480" height="112.5" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="997" y="4701.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Encolable</tspan></text>
-<text x="997" y="4733.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se guarda en el outbox y sale cuando</tspan></text>
-<text x="997" y="4762.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">haya red y sesión válida.</tspan></text>
-<path d="M943 4695.4 L983 4695.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<rect x="985" y="4793.8" width="480" height="139.5" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="997" y="4826.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">SoloEnLinea</tspan></text>
-<text x="997" y="4858.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Sin servidor se bloquea: el botón queda</tspan></text>
-<text x="997" y="4886.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">deshabilitado, con un motivo.</tspan></text>
-<text x="997" y="4915" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.6.4</tspan></text>
-<path d="M943 4819.8 L983 4819.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<path d="M943 4520.8 L943 4819.8" fill="none" stroke="#333333" stroke-width="1.6"/>
-<text x="925" y="4965.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↺ sin respuesta: otra pasada cada 30 s,</tspan></text>
-<text x="925" y="4993.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">con espera exponencial</tspan></text>
-<path d="M1434.9 4959.4 L1491 4959.4 L1491 4279.5 L1467 4279.5" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
-<text x="1525" y="4276" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">Criterios de la cuadrilla:</tspan></text>
-<text x="1547" y="4311.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Sin señal queda pendiente.” · “Al volver se envía una vez.”</tspan></text>
-<rect x="1529" y="4291.7" width="5" height="25.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="1547" y="4337.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
-<text x="1525" y="4382.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
-<text x="1543" y="4412.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Reintentar sin control: el bache</tspan></text>
-<text x="1543" y="4440.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">llega dos veces.</tspan></text>
-<rect x="1527" y="4394.3" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
-<text x="1957.5" y="4382.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
-<text x="1975.5" y="4412.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Una clave por fila: el servidor</tspan></text>
-<text x="1975.5" y="4440.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">reconoce el envío doble.</tspan></text>
-<rect x="1959.5" y="4394.3" width="4" height="52.3" rx="1" fill="#1F5A2A" stroke="none"/>
-<path d="M1942.5 4366.2 L1942.5 4448.6" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<rect x="1525" y="4464.6" width="835" height="88.3" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
-<text x="1539" y="4499.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Carta muerta</tspan></text>
-<text x="1539" y="4531.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es basura: «no se borra»; se muestra al usuario y en Diagnóstico.</tspan></text>
-<rect x="1525" y="4565" width="835" height="88.3" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
-<text x="1539" y="4599.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">¿En nombre de quién?</tspan></text>
-<text x="1539" y="4631.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Un hallazgo de hace tres días sale con la sesión de quien lo anotó.</tspan></text>
-<rect x="1525" y="4667.3" width="258.9" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="4688" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N2.1 y U-N2.7</tspan></text>
-<rect x="1793.9" y="4667.3" width="188" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1802.9" y="4688" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, T-N2.1.3</tspan></text>
-<rect x="1991.9" y="4667.3" width="172.5" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="2000.9" y="4688" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N3.3</tspan></text>
-<rect x="1525" y="4704.1" width="244.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="4724.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 3, U-N7.3 (con B)</tspan></text>
-<path d="M40 5035.6 L2360 5035.6" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<text x="40" y="5090.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 7: Probar la app y proteger lo que</tspan></text>
-<text x="40" y="5130.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">funciona</tspan></text>
-<text x="40" y="5157.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">U-N13.7</tspan></text>
-<text x="64" y="5192.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo sé que un cambio no rompió lo que andaba antes de que</tspan></text>
-<text x="64" y="5223" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">llegue a un teléfono?</tspan></text>
-<rect x="44" y="5172" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="46" y="5268.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="5268.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La compuerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.1</tspan></text>
-<text x="68" y="5299.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«El conjunto de pruebas que un PR tiene que pasar para poder</tspan></text>
-<text x="68" y="5327.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">fusionarse»; ci-local.sh corre lo mismo que el runner. No es la regla por</tspan></text>
-<text x="68" y="5355.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">capa (T-N5.1.4).</tspan></text>
-<text x="46" y="5396.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="5396.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Rojo provocado</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.2</tspan></text>
-<text x="68" y="5427.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Un cambio mínimo que debe hacer fallar una suite»: los parches de</tspan></text>
-<text x="68" y="5455.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">etapas/ de la PoC. No es una prueba que falla por azar. Acá va «Si</tspan></text>
-<text x="68" y="5483.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">encontrás una falla o tenés una duda»: issues, discusiones y wiki de</tspan></text>
-<text x="68" y="5511.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">UICascaron.</tspan></text>
-<text x="46" y="5552.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="5552.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Contenido sin teléfono</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.3</tspan></text>
-<text x="68" y="5583.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Chromium sin ventana, con el puente simulado. No prueba permisos ni</tspan></text>
-<text x="68" y="5611.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">red.</tspan></text>
-<rect x="925" y="5061.6" width="540" height="180.8" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="941" y="5098.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">el rojo provocado y su salida</tspan></text>
-<text x="941" y="5130.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Compuerta: rojo visto antes del verde</tspan></text>
-<text x="941" y="5162.4" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">$ ci-local.sh</tspan></text>
-<text x="941" y="5190.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  + parche de etapas/ → ROJO</tspan></text>
-<text x="941" y="5218.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  − parche            → VERDE</tspan></text>
-<text x="925" y="5274.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↑ se realimenta: lo que salió roto no se</tspan></text>
-<text x="925" y="5303" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">baja de versión; se corrige hacia</tspan></text>
-<text x="925" y="5331.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">adelante, pasa otra vez la compuerta y</tspan></text>
-<text x="925" y="5359.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">sale por el canal firmado del paso 5</tspan></text>
-<text x="925" y="5387.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">(T-N13.5.3)</tspan></text>
-<text x="1525" y="5082.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">En el caso:</tspan></text>
-<text x="1547" y="5117.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Un parche rompe el guardado del hallazgo: la compuerta da rojo;</tspan></text>
-<text x="1547" y="5146.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">se saca el parche y da verde.”</tspan></text>
-<rect x="1529" y="5097.8" width="5" height="54.9" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="1547" y="5173.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
-<text x="1525" y="5218.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
-<text x="1543" y="5248.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Una prueba que nunca se vio en</tspan></text>
-<text x="1543" y="5276.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">rojo.</tspan></text>
-<rect x="1527" y="5229.8" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
-<text x="1957.5" y="5218.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
-<text x="1975.5" y="5248.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El rojo visto antes del verde.</tspan></text>
-<rect x="1959.5" y="5229.8" width="4" height="24.2" rx="1" fill="#1F5A2A" stroke="none"/>
-<path d="M1942.5 5201.7 L1942.5 5284.2" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<rect x="1525" y="5302.2" width="172.5" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="5322.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, U-N5.2</tspan></text>
-<rect x="1707.5" y="5302.2" width="439.4" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1716.5" y="5322.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, T-N5.7.1 (fila del puente en el plan)</tspan></text>
-<rect x="2157" y="5302.2" width="188" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="2166" y="5322.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, T-N5.1.4</tspan></text>
-<rect x="1525" y="5339" width="312.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="5359.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Entorno, U-N6.1 y U-N6.6 (CI)</tspan></text>
-<path d="M40 5657.2 L2360 5657.2" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<text x="40" y="5712" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 8: Integración</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.8</tspan></text>
-<text x="64" y="5751.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo se arma la captura del caso de punta a punta, del toque a</tspan></text>
-<text x="64" y="5781.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">la base de la guía 1?</tspan></text>
-<rect x="44" y="5730.9" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="46" y="5827.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="5827.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Un toque</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.1</tspan></text>
-<text x="68" y="5858.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Un toque crea el hallazgo ya clasificado, con su fecha, hora y</tspan></text>
-<text x="68" y="5886.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">ubicación»; un problema que ocupa un tramo, con «un botón que se</tspan></text>
-<text x="68" y="5914.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">prende al empezar y se apaga al terminar»; deshacer; la lista del día;</tspan></text>
-<text x="68" y="5942.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">GPS que falla. No es el ABM del panel.</tspan></text>
-<text x="46" y="5983.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="5983.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La alerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.2</tspan></text>
-<text x="68" y="6014.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Crea el hallazgo «y avisa a planeamiento en cuanto se sube». No es</tspan></text>
-<text x="68" y="6042.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">aviso en tiempo real sin red.</tspan></text>
-<text x="46" y="6083.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="6083.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La API como servidor</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.3</tspan></text>
-<text x="68" y="6114.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El receptor del outbox es un endpoint de la guía 1, con el autor</tspan></text>
-<text x="68" y="6142.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">tomado de la identidad y la clave de T-N13.6.3. PROPUESTA:</tspan></text>
-<text x="68" y="6170.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">UICascaron no lo compromete.</tspan></text>
-<text x="46" y="6211.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
-<text x="68" y="6211.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Evidencias pesadas</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.4</tspan></text>
-<text x="68" y="6242" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Evidencia grande con subida reanudable», con tus y su página cliente</tspan></text>
-<text x="68" y="6270.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">en EJ-N4.18. A CONSTRUIR: pregunta U-2 a UICascaron.</tspan></text>
-<rect x="925" y="5683.2" width="540" height="209" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="941" y="5719.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">el hallazgo con su autor</tspan></text>
-<text x="941" y="5751.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Un toque crea el hallazgo (E5 · PdC-8)</tspan></text>
-<text x="941" y="5784" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  clase      (el toque)</tspan></text>
-<text x="941" y="5812.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  fecha, hora</tspan></text>
-<text x="941" y="5840.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  ubicación</tspan></text>
-<text x="941" y="5868.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  autor      (identidad)</tspan></text>
-<path d="M1195 5902.2 L1195 5944.2" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<rect x="965" y="5946.2" width="460" height="90.9" rx="4" fill="#D6D6D6" stroke="#333333" stroke-width="1.2"/>
-<text x="979" y="5982.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="24" fill="#111111">API de la guía 1</tspan></text>
-<text x="979" y="6015.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">WebAPI · Web API REST con OpenAPI</tspan></text>
-<path d="M1195 6037 L1195 6071" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<rect x="1045" y="6073" width="300" height="52.2" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
-<text x="1057" y="6105.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">base de la guía 1</tspan></text>
-<text x="1525" y="5703.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">La idea del caso dice:</tspan></text>
-<text x="1547" y="5738.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Un toque crea el hallazgo ya clasificado, con su fecha, hora y</tspan></text>
-<text x="1547" y="5768.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">ubicación.”</tspan></text>
-<rect x="1529" y="5719.4" width="5" height="54.9" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="1547" y="5795" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">de la fuente</tspan></text>
-<text x="1547" y="5830.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Bache en el tramo, 10:40, a nombre del agente que lo anotó.”</tspan></text>
-<rect x="1529" y="5811.3" width="5" height="25.4" rx="1" fill="#9A9A9A" stroke="none"/>
-<text x="1547" y="5857.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
-<text x="1525" y="5902.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
-<text x="1543" y="5932.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Un formulario con mapa para</tspan></text>
-<text x="1543" y="5960.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">cada bache.</tspan></text>
-<rect x="1527" y="5913.9" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
-<text x="1957.5" y="5902.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
-<text x="1975.5" y="5932.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Una sola pantalla, sin mapa ni</tspan></text>
-<text x="1975.5" y="5960.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">formulario»: un toque.</tspan></text>
-<rect x="1959.5" y="5913.9" width="4" height="52.3" rx="1" fill="#1F5A2A" stroke="none"/>
-<path d="M1942.5 5885.8 L1942.5 5968.2" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<rect x="1525" y="5986.2" width="334.3" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="6006.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N3.1, U-N3.4 y U-N3.6</tspan></text>
-<rect x="1525" y="6023" width="505.1" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="6043.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N4.10 (bundle JS) y U-N4.9 (lista del día)</tspan></text>
-<rect x="2040.1" y="6023" width="175" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="2049.1" y="6043.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Mapas, U-N9.5</tspan></text>
-<rect x="1525" y="6059.8" width="331.2" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1534" y="6080.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 3, U-N7.3 y U-N7.5 (con B)</tspan></text>
-<rect x="1866.2" y="6059.8" width="331.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<text x="1875.2" y="6080.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 5, U-N8.2 a U-N8.4 (con C)</tspan></text>
+<path d="M40 3505.1 L2360 3505.1" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<text x="40" y="3560" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 5: Actualizar sin tienda</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.5</tspan></text>
+<text x="64" y="3599.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo llega una pantalla nueva por la red, cómo sabe el</tspan></text>
+<text x="64" y="3629.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">teléfono quién la publicó y qué hace si viene rota?</tspan></text>
+<rect x="44" y="3578.8" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="46" y="3675.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="3675.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Bajar no es aplicar</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.1</tspan></text>
+<text x="68" y="3706.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se baja en segundo plano y se activa en el próximo arranque en frío.</tspan></text>
+<text x="68" y="3734.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es actualizar mientras se captura.</tspan></text>
+<text x="46" y="3775.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="3775.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Firmar y verificar: clave privada, clave pública y hash</tspan></text>
+<text x="68" y="3800.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">T-N13.5.4</tspan></text>
+<text x="68" y="3828.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Quien publica firma con su clave privada, que «no sale de quien</tspan></text>
+<text x="68" y="3857.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">publica»; el teléfono verifica con la pública (ECDSA P-256 y SHA-256,</tspan></text>
+<text x="68" y="3885.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">ES256) los bytes del índice, que fija el sha256 de cada paquete. No es</tspan></text>
+<text x="68" y="3913.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">TLS.</tspan></text>
+<text x="46" y="3954.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="3954.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Nada sin firma</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.2</tspan></text>
+<text x="68" y="3985" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El índice se verifica antes de leerlo y vence a los 30 días; lo verificado</tspan></text>
+<text x="68" y="4013.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">espera en staging, un directorio aparte; la app trae una semilla, la</tspan></text>
+<text x="68" y="4041.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">primera versión firmada. No es HTTPS.</tspan></text>
+<text x="46" y="4082.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4082.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Hacia adelante y vuelta atrás</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.5.3</tspan></text>
+<text x="68" y="4112.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No hay «bajar de versión»; sin «Listo» en dos cargas, vuelve a la</tspan></text>
+<text x="68" y="4141.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">anterior. No es rollback remoto.</tspan></text>
+<rect x="925" y="3531.1" width="540" height="237.1" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="941" y="3567.6" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">la publicación firmada</tspan></text>
+<text x="941" y="3599.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Índice firmado · se verifica antes de</tspan></text>
+<text x="941" y="3627.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">leer</tspan></text>
+<text x="941" y="3660.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  versión y canal</tspan></text>
+<text x="941" y="3688.2" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  sha256 de cada paquete</tspan></text>
+<text x="941" y="3716.4" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  firma ES256</tspan></text>
+<text x="941" y="3744.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  vence a los 30 días</tspan></text>
+<text x="925" y="3800.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Al verificar el</tspan></text>
+<text x="925" y="3828.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">índice:</tspan></text>
+<path d="M1195 3768.2 L1195 3844.6" fill="none" stroke="#333333" stroke-width="1.6"/>
+<path d="M1055 3844.6 L1335 3844.6" fill="none" stroke="#333333" stroke-width="1.6"/>
+<path d="M1055 3844.6 L1055 3912.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="925" y="3914.6" width="260" height="167.7" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="937" y="3947" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Firma mal: ROJO</tspan></text>
+<text x="937" y="3979.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El índice no se lee:</tspan></text>
+<text x="937" y="4007.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">nada pasa a</tspan></text>
+<text x="937" y="4035.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">staging.</tspan></text>
+<text x="937" y="4063.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.5.2</tspan></text>
+<path d="M1335 3844.6 L1335 3912.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="1205" y="3914.6" width="260" height="224" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="1217" y="3947" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Firma bien:</tspan></text>
+<text x="1217" y="3975.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">VERDE</tspan></text>
+<text x="1217" y="4007.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Espera en staging.</tspan></text>
+<text x="1217" y="4035.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Bajar no es aplicar:</tspan></text>
+<text x="1217" y="4063.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">se activa al abrir la</tspan></text>
+<text x="1217" y="4091.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">app cerrada</tspan></text>
+<text x="1217" y="4120.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.5.1</tspan></text>
+<text x="925" y="4171" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↺ Sin “Listo”, vuelve a la anterior</tspan></text>
+<path d="M1361.3 4164.6 L1491 4164.6 L1491 3555.1 L1467 3555.1" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<text x="1525" y="3551.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">En el caso:</tspan></text>
+<text x="1547" y="3586.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“La versión nueva del formulario de baches no confirma «Listo» en</tspan></text>
+<text x="1547" y="3616.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">dos cargas: el teléfono vuelve solo a la anterior y la cuadrilla sigue</tspan></text>
+<text x="1547" y="3645.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">anotando.”</tspan></text>
+<rect x="1529" y="3567.3" width="5" height="84.3" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="1547" y="3672.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
+<text x="1525" y="3717.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
+<text x="1543" y="3747.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Confiar en que llegó por HTTPS.</tspan></text>
+<rect x="1527" y="3728.8" width="4" height="24.2" rx="1" fill="#7A1F1F" stroke="none"/>
+<text x="1957.5" y="3717.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
+<text x="1975.5" y="3747.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Verificar la firma del índice con la</tspan></text>
+<text x="1975.5" y="3775.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">clave pública antes de leerlo: la</tspan></text>
+<text x="1975.5" y="3803.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">confianza «no depende del</tspan></text>
+<text x="1975.5" y="3831.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">servidor ni de TLS».</tspan></text>
+<rect x="1959.5" y="3728.8" width="4" height="108.6" rx="1" fill="#1F5A2A" stroke="none"/>
+<path d="M1942.5 3700.6 L1942.5 3839.4" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<rect x="1525" y="3855.4" width="835" height="148.6" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="1539" y="3889.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Semilla y staging</tspan></text>
+<text x="1539" y="3922.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Semilla: la primera versión firmada, que trae la app instalada.</tspan></text>
+<text x="1539" y="3954.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Staging: el directorio aparte donde espera lo bajado y verificado. No</tspan></text>
+<text x="1539" y="3982.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">es la versión activa: espera hasta activarse.</tspan></text>
+<rect x="1525" y="4016.1" width="835" height="172.8" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="1539" y="4050.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Plantilla de la guía: Publicación de contenido</tspan></text>
+<text x="1539" y="4082.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Versión, mayor que la vigente · canal · commit de origen · puente</tspan></text>
+<text x="1539" y="4110.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">compatible, con techo · requires y optional contra el catálogo ·</tspan></text>
+<text x="1539" y="4139" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">compilado sin AOT · índice firmado y su vencimiento · «Listo» probado</tspan></text>
+<text x="1539" y="4167.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">en emulador · corrección hacia adelante o retirada.</tspan></text>
+<rect x="1525" y="4202.9" width="522.4" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="4223.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Entorno, U-N6.2 y U-N6.3 (ejercicios en contenedor)</tspan></text>
+<path d="M40 4257.7 L2360 4257.7" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<text x="40" y="4312.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 6: Sin red y con cuenta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.6</tspan></text>
+<text x="64" y="4351.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Dónde espera un hallazgo sin señal, cuándo se envía, en</tspan></text>
+<text x="64" y="4382.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">nombre de quién y por qué no llega dos veces?</tspan></text>
+<rect x="44" y="4331.4" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="46" y="4428.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4428.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Base local</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.1</tspan></text>
+<text x="68" y="4458.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se trabaja contra SQLite con EF Core; el contenido le pide al</tspan></text>
+<text x="68" y="4486.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">contenedor que guarde. No es una caché de la API.</tspan></text>
+<text x="46" y="4528" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4528" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Outbox</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.2</tspan></text>
+<text x="68" y="4558.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Fila pendiente en la misma transacción que el dato; una pasada cada</tspan></text>
+<text x="68" y="4586.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">30 s con espera exponencial. No es «sincronizar antes de actualizar».</tspan></text>
+<text x="46" y="4627.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4627.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Idempotencia y carta muerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.3</tspan></text>
+<text x="68" y="4658.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Mandar dos veces no crea dos hallazgos: una clave por fila, con su</tspan></text>
+<text x="68" y="4686.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">dueño. Carta muerta: lo que reintentar no arregla; «no se borra», se</tspan></text>
+<text x="68" y="4714.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">muestra. No es reintentar sin control.</tspan></text>
+<text x="46" y="4755.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4755.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Clases de acción y red</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.4</tspan></text>
+<text x="68" y="4786.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«SoloLocal», «Encolable», «SoloEnLinea»; cuatro estados de red con</tspan></text>
+<text x="68" y="4814.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">aviso, porque la conectividad «no garantiza que el servidor responda».</tspan></text>
+<text x="68" y="4842.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es Connectivity solo.</tspan></text>
+<text x="46" y="4883.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="4883.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Sesión</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.6.5</tspan></text>
+<text x="68" y="4914.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El contenido nunca ve tokens: sólo recibe auth.session. El desbloqueo</tspan></text>
+<text x="68" y="4942.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">con la seguridad del teléfono va sólo si se activa</tspan></text>
+<text x="68" y="4970.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">(FcDesbloqueo=Sistema); por defecto, no se ofrece. No es el ingreso</tspan></text>
+<text x="68" y="4998.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">del panel (U-N3.3).</tspan></text>
+<rect x="925" y="4283.7" width="540" height="265.3" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="941" y="4320.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">la fila en el outbox</tspan></text>
+<text x="941" y="4352.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">Base local (SQLite)</tspan></text>
+<text x="941" y="4380.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  hallazgo (el dato)</tspan></text>
+<text x="941" y="4408.6" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  + Outbox: espera la señal</tspan></text>
+<text x="941" y="4436.8" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    clave: una por fila</tspan></text>
+<text x="941" y="4464.9" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    dueño: quien anotó</tspan></text>
+<text x="941" y="4493.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">    estado: pendiente</tspan></text>
+<text x="941" y="4525.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">→ Se envía una vez, con su autor</tspan></text>
+<text x="961" y="4581.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Cada acción tiene su clase:</tspan></text>
+<rect x="985" y="4601.1" width="480" height="84.3" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="997" y="4633.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">SoloLocal</tspan></text>
+<text x="997" y="4665.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se ejecuta siempre.</tspan></text>
+<path d="M943 4627.2 L983 4627.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="985" y="4697.4" width="480" height="112.5" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="997" y="4729.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Encolable</tspan></text>
+<text x="997" y="4762.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Se guarda en el outbox y sale cuando</tspan></text>
+<text x="997" y="4790.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">haya red y sesión válida.</tspan></text>
+<path d="M943 4723.5 L983 4723.5" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="985" y="4821.9" width="480" height="139.5" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="997" y="4854.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">SoloEnLinea</tspan></text>
+<text x="997" y="4886.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Sin servidor se bloquea: el botón queda</tspan></text>
+<text x="997" y="4914.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">deshabilitado, con un motivo.</tspan></text>
+<text x="997" y="4943.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ T-N13.6.4</tspan></text>
+<path d="M943 4848 L983 4848" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<path d="M943 4549 L943 4848" fill="none" stroke="#333333" stroke-width="1.6"/>
+<text x="925" y="4993.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↺ sin respuesta: otra pasada cada 30 s,</tspan></text>
+<text x="925" y="5022.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">con espera exponencial</tspan></text>
+<path d="M1434.9 4987.5 L1491 4987.5 L1491 4307.7 L1467 4307.7" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#fl)"/>
+<text x="1525" y="4304.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">Criterios de la cuadrilla:</tspan></text>
+<text x="1547" y="4339.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Sin señal queda pendiente.” · “Al volver se envía una vez.”</tspan></text>
+<rect x="1529" y="4319.8" width="5" height="25.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="1547" y="4366" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
+<text x="1525" y="4410.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
+<text x="1543" y="4440.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Reintentar sin control: el bache</tspan></text>
+<text x="1543" y="4469.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">llega dos veces.</tspan></text>
+<rect x="1527" y="4422.5" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
+<text x="1957.5" y="4410.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
+<text x="1975.5" y="4440.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Una clave por fila: el servidor</tspan></text>
+<text x="1975.5" y="4469.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">reconoce el envío doble.</tspan></text>
+<rect x="1959.5" y="4422.5" width="4" height="52.3" rx="1" fill="#1F5A2A" stroke="none"/>
+<path d="M1942.5 4394.3 L1942.5 4476.8" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<rect x="1525" y="4492.8" width="835" height="88.3" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="1539" y="4527.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Carta muerta</tspan></text>
+<text x="1539" y="4559.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">No es basura: «no se borra»; se muestra al usuario y en Diagnóstico.</tspan></text>
+<rect x="1525" y="4593.1" width="835" height="88.3" rx="4" fill="#F6F6F6" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="1539" y="4627.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">¿En nombre de quién?</tspan></text>
+<text x="1539" y="4659.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Un hallazgo de hace tres días sale con la sesión de quien lo anotó.</tspan></text>
+<rect x="1525" y="4695.4" width="258.9" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="4716.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N2.1 y U-N2.7</tspan></text>
+<rect x="1793.9" y="4695.4" width="188" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1802.9" y="4716.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, T-N2.1.3</tspan></text>
+<rect x="1991.9" y="4695.4" width="172.5" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="2000.9" y="4716.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N3.3</tspan></text>
+<rect x="1525" y="4732.2" width="244.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="4752.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 3, U-N7.3 (con B)</tspan></text>
+<path d="M40 5063.8 L2360 5063.8" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<text x="40" y="5118.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 7: Probar la app y proteger lo que</tspan></text>
+<text x="40" y="5158.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">funciona</tspan></text>
+<text x="40" y="5185.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">U-N13.7</tspan></text>
+<text x="64" y="5220.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo sé que un cambio no rompió lo que andaba antes de que</tspan></text>
+<text x="64" y="5251.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">llegue a un teléfono?</tspan></text>
+<rect x="44" y="5200.2" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="46" y="5297" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="5297" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La compuerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.1</tspan></text>
+<text x="68" y="5327.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«El conjunto de pruebas que un PR tiene que pasar para poder</tspan></text>
+<text x="68" y="5355.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">fusionarse»; ci-local.sh corre lo mismo que el runner. No es la regla por</tspan></text>
+<text x="68" y="5383.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">capa (T-N5.1.4).</tspan></text>
+<text x="46" y="5424.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="5424.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Rojo provocado</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.2</tspan></text>
+<text x="68" y="5455.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Un cambio mínimo que debe hacer fallar una suite»: los parches de</tspan></text>
+<text x="68" y="5483.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">etapas/ de la PoC. No es una prueba que falla por azar. Acá va «Si</tspan></text>
+<text x="68" y="5511.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">encontrás una falla o tenés una duda»: issues, discusiones y wiki de</tspan></text>
+<text x="68" y="5539.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">UICascaron.</tspan></text>
+<text x="46" y="5581" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="5581" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Contenido sin teléfono</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.7.3</tspan></text>
+<text x="68" y="5611.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Chromium sin ventana, con el puente simulado. No prueba permisos ni</tspan></text>
+<text x="68" y="5639.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">red.</tspan></text>
+<rect x="925" y="5089.8" width="540" height="180.8" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="941" y="5126.2" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">el rojo provocado y su salida</tspan></text>
+<text x="941" y="5158.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Compuerta: rojo visto antes del verde</tspan></text>
+<text x="941" y="5190.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">$ ci-local.sh</tspan></text>
+<text x="941" y="5218.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  + parche de etapas/ → ROJO</tspan></text>
+<text x="941" y="5246.9" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  − parche            → VERDE</tspan></text>
+<text x="925" y="5303" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">↑ se realimenta: lo que salió roto no se</tspan></text>
+<text x="925" y="5331.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">baja de versión; se corrige hacia</tspan></text>
+<text x="925" y="5359.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">adelante, pasa otra vez la compuerta y</tspan></text>
+<text x="925" y="5387.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">sale por el canal firmado del paso 5</tspan></text>
+<text x="925" y="5415.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">(T-N13.5.3)</tspan></text>
+<text x="1525" y="5110.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">En el caso:</tspan></text>
+<text x="1547" y="5145.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Un parche rompe el guardado del hallazgo: la compuerta da rojo;</tspan></text>
+<text x="1547" y="5174.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">se saca el parche y da verde.”</tspan></text>
+<rect x="1529" y="5125.9" width="5" height="54.9" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="1547" y="5201.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
+<text x="1525" y="5246.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
+<text x="1543" y="5276.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Una prueba que nunca se vio en</tspan></text>
+<text x="1543" y="5304.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">rojo.</tspan></text>
+<rect x="1527" y="5258" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
+<text x="1957.5" y="5246.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
+<text x="1975.5" y="5276.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El rojo visto antes del verde.</tspan></text>
+<rect x="1959.5" y="5258" width="4" height="24.2" rx="1" fill="#1F5A2A" stroke="none"/>
+<path d="M1942.5 5229.8 L1942.5 5312.3" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<rect x="1525" y="5330.3" width="172.5" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="5351" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, U-N5.2</tspan></text>
+<rect x="1707.5" y="5330.3" width="439.4" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1716.5" y="5351" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, T-N5.7.1 (fila del puente en el plan)</tspan></text>
+<rect x="2157" y="5330.3" width="188" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="2166" y="5351" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 2, T-N5.1.4</tspan></text>
+<rect x="1525" y="5367.1" width="312.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="5387.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Entorno, U-N6.1 y U-N6.6 (CI)</tspan></text>
+<path d="M40 5685.4 L2360 5685.4" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<text x="40" y="5740.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="31" fill="#111111">Paso 8: Integración</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  U-N13.8</tspan></text>
+<text x="64" y="5779.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">¿Cómo se arma la captura del caso de punta a punta, del toque a</tspan></text>
+<text x="64" y="5810.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="24" fill="#555555">la base de la guía 1?</tspan></text>
+<rect x="44" y="5759" width="5" height="57.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="46" y="5855.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="5855.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Un toque</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.1</tspan></text>
+<text x="68" y="5886.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Un toque crea el hallazgo ya clasificado, con su fecha, hora y</tspan></text>
+<text x="68" y="5914.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">ubicación»; un problema que ocupa un tramo, con «un botón que se</tspan></text>
+<text x="68" y="5942.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">prende al empezar y se apaga al terminar»; deshacer; la lista del día;</tspan></text>
+<text x="68" y="5970.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">GPS que falla. No es el ABM del panel.</tspan></text>
+<text x="46" y="6011.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="6011.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La alerta</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.2</tspan></text>
+<text x="68" y="6042.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Crea el hallazgo «y avisa a planeamiento en cuanto se sube». No es</tspan></text>
+<text x="68" y="6070.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">aviso en tiempo real sin red.</tspan></text>
+<text x="46" y="6111.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="6111.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">La API como servidor</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.3</tspan></text>
+<text x="68" y="6142.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">El receptor del outbox es un endpoint de la guía 1, con el autor</tspan></text>
+<text x="68" y="6170.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">tomado de la identidad y la clave de T-N13.6.3. PROPUESTA:</tspan></text>
+<text x="68" y="6198.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">UICascaron no lo compromete.</tspan></text>
+<text x="46" y="6239.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">•</tspan></text>
+<text x="68" y="6239.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="23" fill="#111111">Evidencias pesadas</tspan><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">  T-N13.8.4</tspan></text>
+<text x="68" y="6270.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Evidencia grande con subida reanudable»: el outbox reintenta fotos</tspan></text>
+<text x="68" y="6298.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">enteras, sin tus; el protocolo, en EJ-N4.18. A CONSTRUIR: la cola</tspan></text>
+<text x="68" y="6326.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">reanudable en la app.</tspan></text>
+<rect x="925" y="5711.4" width="540" height="209" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="941" y="5747.8" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="bold" font-size="22" fill="#111111">el hallazgo con su autor</tspan></text>
+<text x="941" y="5780" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">Un toque crea el hallazgo (E5 · PdC-8)</tspan></text>
+<text x="941" y="5812.1" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  clase      (el toque)</tspan></text>
+<text x="941" y="5840.3" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  fecha, hora</tspan></text>
+<text x="941" y="5868.5" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  ubicación</tspan></text>
+<text x="941" y="5896.6" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">  autor      (identidad)</tspan></text>
+<path d="M1195 5930.3 L1195 5972.3" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<rect x="965" y="5974.3" width="460" height="90.9" rx="4" fill="#D6D6D6" stroke="#333333" stroke-width="1.2"/>
+<text x="979" y="6010.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="24" fill="#111111">API de la guía 1</tspan></text>
+<text x="979" y="6043.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">WebAPI · Web API REST con OpenAPI</tspan></text>
+<path d="M1195 6065.2 L1195 6099.2" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<rect x="1045" y="6101.2" width="300" height="52.2" rx="4" fill="#EEEEEE" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="1057" y="6133.7" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-weight="normal" font-size="22" fill="#111111">base de la guía 1</tspan></text>
+<text x="1525" y="5731.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">La idea del caso dice:</tspan></text>
+<text x="1547" y="5766.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Un toque crea el hallazgo ya clasificado, con su fecha, hora y</tspan></text>
+<text x="1547" y="5796.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">ubicación.”</tspan></text>
+<rect x="1529" y="5747.5" width="5" height="54.9" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="1547" y="5823.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">de la fuente</tspan></text>
+<text x="1547" y="5858.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="23" fill="#111111">“Bache en el tramo, 10:40, a nombre del agente que lo anotó.”</tspan></text>
+<rect x="1529" y="5839.4" width="5" height="25.4" rx="1" fill="#9A9A9A" stroke="none"/>
+<text x="1547" y="5885.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#555555">ILUSTRATIVO</tspan></text>
+<text x="1525" y="5930.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#7A1F1F">Malo:</tspan></text>
+<text x="1543" y="5960.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Un formulario con mapa para</tspan></text>
+<text x="1543" y="5988.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">cada bache.</tspan></text>
+<rect x="1527" y="5942.1" width="4" height="52.3" rx="1" fill="#7A1F1F" stroke="none"/>
+<text x="1957.5" y="5930.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#1F5A2A">Bueno:</tspan></text>
+<text x="1975.5" y="5960.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">«Una sola pantalla, sin mapa ni</tspan></text>
+<text x="1975.5" y="5988.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">formulario»: un toque.</tspan></text>
+<rect x="1959.5" y="5942.1" width="4" height="52.3" rx="1" fill="#1F5A2A" stroke="none"/>
+<path d="M1942.5 5913.9 L1942.5 5996.4" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<rect x="1525" y="6014.4" width="334.3" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="6035.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N3.1, U-N3.4 y U-N3.6</tspan></text>
+<rect x="1525" y="6051.2" width="505.1" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="6071.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 1, U-N4.10 (bundle JS) y U-N4.9 (lista del día)</tspan></text>
+<rect x="2040.1" y="6051.2" width="175" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="2049.1" y="6071.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ Mapas, U-N9.5</tspan></text>
+<rect x="1525" y="6088" width="331.2" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1534" y="6108.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 3, U-N7.3 y U-N7.5 (con B)</tspan></text>
+<rect x="1866.2" y="6088" width="331.8" height="28.8" rx="14.4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<text x="1875.2" y="6108.7" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="18" fill="#555555">→ guía 5, U-N8.2 a U-N8.4 (con C)</tspan></text>
 <path d="M1195 1289.9 L1195 1345.9" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
 <path d="M1195 1784.2 L1195 2032.7" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
 <path d="M1195 2330.2 L1195 2814.2" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M1195 3393.2 L1195 3501" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M1195 4156.6 L1195 4253.5" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M1195 5007.6 L1195 5059.6" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M1195 5401.2 L1195 5681.2" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
-<path d="M925 5152 L901 5152 L901 3621.5 L923 3621.5" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)" stroke-dasharray="7 5"/>
-<path d="M40 6315.8 L2360 6315.8" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
-<text x="40" y="6360.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Según la metodología: con B, cada capítulo parte de una historia con criterios (→ guía 3, U-N7.3 y U-N7.5); con C, los mismos</tspan></text>
-<text x="40" y="6388.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">criterios van en la spec, el plan y las tareas (→ guía 5, U-N8.2 a U-N8.4). En los pasos 2 y 3, B y C son iguales: se lee el</tspan></text>
-<text x="40" y="6416.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">framework.</tspan></text>
-<text x="40" y="6454.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">Caja gris monoespaciada: lo que deja el paso · “…” ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, no se explica acá ·</tspan></text>
-<text x="40" y="6482.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">rama: donde el concepto se abre · flecha de vuelta: lo que se repite o se realimenta</tspan></text>
-<rect x="1525" y="6339.8" width="835" height="60.2" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
-<text x="1541" y="6376.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">LG-07 2.2 · pizarra · 2026-12-19</tspan></text>
+<path d="M1195 3393.2 L1195 3529.1" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<path d="M1195 4184.7 L1195 4281.7" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<path d="M1195 5035.8 L1195 5087.8" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<path d="M1195 5429.4 L1195 5709.4" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)"/>
+<path d="M925 5180.2 L901 5180.2 L901 3649.7 L923 3649.7" fill="none" stroke="#333333" stroke-width="1.8" marker-end="url(#fl)" stroke-dasharray="7 5"/>
+<path d="M40 6372.2 L2360 6372.2" fill="none" stroke="#BBBBBB" stroke-width="1.2"/>
+<text x="40" y="6416.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">Según la metodología: con B, cada capítulo parte de una historia con criterios (→ guía 3, U-N7.3 y U-N7.5); con C, los mismos</tspan></text>
+<text x="40" y="6444.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">criterios van en la spec, el plan y las tareas (→ guía 5, U-N8.2 a U-N8.4). En los pasos 2 y 3, B y C son iguales: se lee el</tspan></text>
+<text x="40" y="6472.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#111111">framework.</tspan></text>
+<text x="40" y="6511.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">Caja gris monoespaciada: lo que deja el paso · “…” ILUSTRATIVO: ejemplo sin fuente · → guía n: remisión, no se explica acá ·</tspan></text>
+<text x="40" y="6539.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="normal" font-size="22" fill="#555555">rama: donde el concepto se abre · flecha de vuelta: lo que se repite o se realimenta</tspan></text>
+<rect x="1525" y="6396.2" width="835" height="60.2" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+<text x="1541" y="6432.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-weight="bold" font-size="22" fill="#111111">LG-07 2.3 · pizarra · 2026-12-20</tspan></text>
 </svg>

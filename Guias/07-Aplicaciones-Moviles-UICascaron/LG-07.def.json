@@ -1,8 +1,8 @@
 {
  "lamina": "LG-07",
- "version": "2.2",
- "fecha": "2026-12-19",
- "rotulo": "LG-07 2.2 · pizarra · 2026-12-19",
+ "version": "2.3",
+ "fecha": "2026-12-20",
+ "rotulo": "LG-07 2.3 · pizarra · 2026-12-20",
  "lienzo": {
   "ancho": 2400,
   "margen": 40,
@@ -334,7 +334,7 @@
     {
      "id": "T-N13.4.4",
      "titulo": "Cámara, audio y GPS",
-     "linea": "Lo que pide el caso. En la versión citada no están en el catálogo. A CONSTRUIR: pregunta U-1 a UICascaron."
+     "linea": "Lo que pide el caso. La foto existe: camera.capture, opcional, corrida con el puente simulado (EJ-N13.13). A CONSTRUIR: audio, video, ubicación y GPS, vibración y teselas sin señal."
     }
    ],
    "artefacto": {
@@ -646,7 +646,7 @@
     {
      "id": "T-N13.8.4",
      "titulo": "Evidencias pesadas",
-     "linea": "«Evidencia grande con subida reanudable», con tus y su página cliente en EJ-N4.18. A CONSTRUIR: pregunta U-2 a UICascaron."
+     "linea": "«Evidencia grande con subida reanudable»: el outbox reintenta fotos enteras, sin tus; el protocolo, en EJ-N4.18. A CONSTRUIR: la cola reanudable en la app."
     }
    ],
    "artefacto": {
@@ -693,7 +693,14 @@
    "nombra": [
     "EJ-N4.18"
    ],
-   "motivo": "Lo que la marca deja a construir es la respuesta a la pregunta U-2 a UICascaron; EJ-N4.18, la página cliente que el tema nombra, ya está construido."
+   "motivo": "Lo que la marca deja a construir es la cola reanudable en la app; EJ-N4.18, la demo de tus que el tema nombra, ya está construido."
+  },
+  {
+   "elemento": "T-N13.4.4",
+   "nombra": [
+    "EJ-N13.13"
+   ],
+   "motivo": "Lo que la marca deja a construir es el audio, el video, la ubicación y el GPS, la vibración y las teselas sin señal, que no están en el catálogo de la 0.5.3; EJ-N13.13, la foto con el puente simulado, ya está construido."
   }
  ]
 }
