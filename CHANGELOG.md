@@ -2,6 +2,18 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
+<a id="cl-0-5-0"></a>
+## 0.5.0 · 2026-12-20 · temario 2.3
+
+Lo que se escribió sobre la versión 2.3 del temario después de la 0.4.1.
+
+- **La variante de la guía 5 se llama «SDD ágil»,** y ya no «SDD continuo»: en la [guía 5](Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0), en su lámina complementaria LG-05 («Variante: SDD ágil»), en este README y en la Presentación 001. Donde la variante se presenta, una línea dice por qué se llama así: los agentes que intervienen trabajan con métodos ágiles (Scrum, backlog y sprints), aunque el flujo arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil.
+- **Complemento · CDD:** [`Complemento-CDD.md`](Guias/Complemento-CDD/Complemento-CDD.md#u-n15-1), una consulta opcional, fuera de la ruta obligatoria, para comparar maneras de especificar con agentes: el núcleo sigue siendo SDD con Spec Kit (guías 5 y 8). Tres unidades y nueve temas: [U-N15.1](Guias/Complemento-CDD/Complemento-CDD.md#u-n15-1), qué es CDD y qué problema ataca; [U-N15.2](Guias/Complemento-CDD/Complemento-CDD.md#u-n15-2), cómo trabaja (el corpus, las parcelas, las decisiones K0 a K3 y su ciclo); y [U-N15.3](Guias/Complemento-CDD/Complemento-CDD.md#u-n15-3), un mismo pedido vial especificado de cuatro maneras (tradicional, SDD con Spec Kit, SDD ágil y CDD), con la [tabla comparativa](Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-2). Marca PPS: opcional en todo. Sin lámina propia: cita la LG-05E y la LG-05 de la guía 5. Sin ejemplos de código.
+- **Glosario:** CDD, corpus (en CDD; el del asistente pasa a llevar su ámbito), fuente citada, K0 a K3, lazo, ola, parcela, planteo y SDD ágil, cada uno con su sección.
+- **Preguntas de consulta:** [CON-13 y CON-14](02-Mapa-Conceptual/Preguntas-De-Consulta.md#5-las-candidatas-con-4-a-con-14), que llevan al complemento: otra manera de especificar con agentes, y qué rige hoy si cada funcionalidad dejó su carpeta.
+- **Rutas de lectura:** son siete. La nueva, [RL-7 · Entity Framework y Clean](02-Mapa-Conceptual/Rutas-De-Lectura.md#9-rl-7--entity-framework-y-clean), para quien viene a ver esos dos temas sin el recorrido entero: el problema del caso, Clean y EF Core de la guía 1 y el anexo de mapeos, con la pregunta que responde cada paso. RL-2 y la ruta de la PPS (hasta las 200 horas) nombran el complemento de CDD como consulta opcional; ninguna ruta lo pide.
+- **Temario 2.3:** 101 unidades y 356 temas (antes, 98 y 347): suma las tres unidades y los nueve temas del complemento.
+
 <a id="cl-0-4-1"></a>
 ## 0.4.1 · 2026-12-20 · temario 2.2
 

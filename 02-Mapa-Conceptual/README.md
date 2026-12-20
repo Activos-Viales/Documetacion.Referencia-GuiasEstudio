@@ -117,7 +117,7 @@ Una ciudad lleva la insignia de un complemento, N6 o N9, si alguna unidad de su 
 
 RL-1 y RL-2 llegan a la guía 8 por el camino corto de la 5.
 
-RL-4, la ruta de la PPS, no se dibuja: depende de su plan, y cada unidad lleva su marca PPS. RL-5 no es un recorrido sino una consulta. Las seis rutas, con sus pasos, están en [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md).
+RL-4, la ruta de la PPS, no se dibuja: depende de su plan, y cada unidad lleva su marca PPS. RL-5 no es un recorrido sino una consulta. RL-7, Entity Framework y Clean, toma capítulos sueltos de la guía 1 y tampoco se dibuja. Las siete rutas, con sus pasos, están en [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md).
 
 <a id="mc-tramo"></a>
 ### 2.4 El tramo: el caso de estudio

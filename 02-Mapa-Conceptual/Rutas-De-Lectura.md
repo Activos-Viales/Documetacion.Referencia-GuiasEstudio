@@ -1,6 +1,6 @@
 # Rutas de lectura
 
-Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 8, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay seis, de RL-1 a RL-6. Si no sabés cuál te toca, empezá por la §2.
+Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 8, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay siete, de RL-1 a RL-7. Si no sabés cuál te toca, empezá por la §2.
 
 ## Índice
 
@@ -12,11 +12,12 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 6. [RL-4 · La ruta de la PPS](#6-rl-4--la-ruta-de-la-pps)
 7. [RL-5 · Tengo una pregunta puntual](#7-rl-5--tengo-una-pregunta-puntual)
 8. [RL-6 · La aplicación de captura](#8-rl-6--la-aplicación-de-captura)
-9. [Fuentes](#9-fuentes)
+9. [RL-7 · Entity Framework y Clean](#9-rl-7--entity-framework-y-clean)
+10. [Fuentes](#10-fuentes)
 
 ## 1. Cómo se lee este documento
 
-**Las guías.** Son ocho, más dos complementos que varias guías usan:
+**Las guías.** Son ocho, más tres complementos: los de Entorno y de Mapas, que varias guías usan, y el de CDD, una consulta opcional para comparar maneras de especificar con agentes:
 
 | Guía | Título | De qué trata |
 | --- | --- | --- |
@@ -30,6 +31,7 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 | 8 | SDD en equipo | El ciclo de la guía 5 llevado a varias personas sobre el mismo repositorio |
 | Complemento | Entorno, contenedores, Git y CI | Git, contenedores, el entorno fijado, el sistema completo con Compose y la integración continua (CI) |
 | Complemento | Mapas y GIS | Mapas, geometría, PostGIS, QGIS y el mapa del panel |
+| Complemento | CDD | Consulta opcional: un mismo pedido especificado de cuatro maneras (tradicional, SDD con Spec Kit, SDD ágil y CDD), con su tabla comparativa |
 
 **Los ids.** Cada guía se parte en capítulos, y cada capítulo en secciones. «U-N1.2» es un capítulo; «T-N1.2.1», una sección de ese capítulo. Los enlaces de este documento llevan al capítulo o a la sección. El número que sigue a la N dice de qué guía es:
 
@@ -45,6 +47,7 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 | U-N14 | Guía 8 |
 | U-N6 | Complemento de Entorno |
 | U-N9 | Complemento de Mapas |
+| U-N15 | Complemento de CDD |
 
 No hay N10: es el método con que se escriben todas las guías, no una guía.
 
@@ -64,6 +67,7 @@ flowchart TD
   P --> D["Hago la PPS"] --> RL4["RL-4"]
   P --> E["Tengo una pregunta puntual"] --> RL5["RL-5"]
   P --> F["Voy a construir<br/>la app de captura"] --> RL6["RL-6"]
+  P --> G["Quiero ver<br/>Entity Framework y Clean"] --> RL7["RL-7"]
 ```
 
 | Ruta | Para quién | Recorrido, en orden |
@@ -74,6 +78,7 @@ flowchart TD
 | RL-4 | El practicante de la PPS | La que fija su Plan de Trabajo, por tramos de horas (§6) |
 | RL-5 | Quien consulta un tema suelto | Por pregunta, desde [`Preguntas-De-Consulta.md`](Preguntas-De-Consulta.md), hasta la sección dueña del tema |
 | RL-6 | Quien construye la app de captura | Guías 1 y 2, los complementos de Entorno y de Mapas, y la guía 7 |
+| RL-7 | Quien quiere ver Entity Framework y Clean, sin el recorrido entero | El problema del caso → Clean (partes de la guía 1, parte 1) → EF Core (partes de la guía 1, parte 2, y su anexo de mapeos) (§9) |
 
 ## 3. RL-1 · Empiezo de cero
 
@@ -96,6 +101,7 @@ flowchart TD
 1. **Complemento de Entorno y guías 1 y 2,** como en los pasos 2 a 5 de RL-1. La guía 5 vuelve a pedir [U-N6.1](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-1) en [U-N8.3](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-3).
 2. **Guía 4,** con la misma remisión a [T-N12.3.5](../Guias/06-Capa-IA/Capa-IA.md#t-n12-3-5) que en RL-1. La guía 5 pide [U-N11.2](../Guias/04-Agentes/Agentes.md#u-n11-2) y [U-N11.3](../Guias/04-Agentes/Agentes.md#u-n11-3) antes de su primer capítulo, [U-N8.0](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-0).
 3. **Guía 5, entera.**
+4. **Si querés comparar otra manera de especificar con agentes:** el [complemento de CDD](../Guias/Complemento-CDD/Complemento-CDD.md) es una consulta opcional, que contrasta SDD (Spec Kit) con el tradicional, con SDD ágil y con CDD sobre un mismo pedido. No es parte de esta ruta ni la reemplaza.
 
 **Lo que salta.** La guía 3: la guía 5 arranca de una funcionalidad escrita en una frase, no de una historia que baja de un Sprint. Para [U-N8.1](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#u-n8-1) se recomiendan [U-N7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-3), [U-N7.4](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-4) y [U-N7.5](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-5), pero no son requisito. Tampoco usa el complemento de Mapas: ningún capítulo de la guía 5 lo pide.
 
@@ -254,6 +260,7 @@ El caso crece por etapas, de I0 a I7, que el [marco de referencia](../01-Marco-D
 
 - **Complementario (hasta las 136 h):** [U-N2.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-6); [U-N2.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-5) desde QGIS; las cuentas de técnico y de consulta de [U-N3.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-4); [U-N4.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-4); [U-N4.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-6); [U-N4.10](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-10); la práctica de [U-N9.3](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-3) y [U-N9.4](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-4); [T-N9.2.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-2-5); la restauración de [U-N6.5](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-5).
 - **Opcional:** [U-N1.8](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-8); [U-N2.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-9); [T-N2.8.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-2) y [T-N2.8.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-3); TPT y TPC de [T-N2.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-4); [U-N3.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-7); [U-N4.8](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-8); [U-N5.5](../Guias/02-Pruebas/Pruebas.md#u-n5-5) (completa en la guía 2); [U-N6.6](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-6) (condicionado: la CI, si se provee); [U-N9.5](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#u-n9-5); Sprint Planning, Sprint Backlog y Retrospective de [U-N7.6](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-6); la guía 7 entera, que tiene su ruta propia (RL-6).
+- **Consulta opcional, fuera de la ruta:** el [complemento de CDD](../Guias/Complemento-CDD/Complemento-CDD.md), para comparar maneras de especificar con agentes; ninguna etapa lo pide.
 - **Sin fuente en el Plan:** las guías 4, 5 y 6 enteras, con [U-N12.9](../Guias/06-Capa-IA/Capa-IA.md#u-n12-9); [T-N4.3.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-3-4) y el tema oscuro de [T-N4.9.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-9-1).
 - **[U-N5.8](../Guias/02-Pruebas/Pruebas.md#u-n5-8) se parte:** su parte de CI lleva la marca de [U-N6.6](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-6), opcional condicionado; su parte de verificación de la spec, la de la guía 5, sin fuente en el Plan.
 
@@ -276,7 +283,25 @@ El caso crece por etapas, de I0 a I7, que el [marco de referencia](../01-Marco-D
 
 En la PPS, la guía 7 es opcional: la captura sin señal queda fuera del compromiso de 60 horas (§6.7).
 
-## 9. Fuentes
+## 9. RL-7 · Entity Framework y Clean
+
+**Para quién.** Quien viene a ver la arquitectura Clean en .NET y la persistencia con Entity Framework Core (EF Core), y no hace el recorrido entero. Cada paso dice qué pregunta responde.
+
+1. **El problema del caso, en una página:** [`Caso-De-Estudio.md`, §1](../01-Marco-De-Referencia/Caso-De-Estudio.md#cde-problema). ¿De qué tratan los tramos y los activos de los ejemplos? Sin esto, los ejemplos no se entienden.
+2. **Si te falta C#:** [U-N1.0](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-0). ¿Qué C# necesito para leer el código del caso?
+3. **Si venís del esquema vista, servicio y DAL:** la apertura de [U-N1.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-9). ¿Qué problemas trae ese esquema y cómo se pasa a Clean?
+4. **Clean, en el orden de la guía 1:** [U-N1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-1) (¿cómo se arma una solución con proyectos y referencias?), [U-N1.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-2) (¿qué capa puede depender de cuál?), [U-N1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-3) (¿cómo recibe una capa lo que necesita sin crearlo?), [U-N1.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-4) (¿qué es verdad del tramo, sin base ni API?), [U-N1.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-5) (¿dónde vive el caso de uso y cómo se prueba?) y [U-N1.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-6) (¿cómo quedan las carpetas y los proyectos?). [U-N1.10](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10), el arranque (¿dónde se registran los servicios?), va como consulta: la guía lo intercala entre [U-N1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-1) y [U-N1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-3).
+5. **Para correr los ejemplos:** [U-N6.2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) del complemento de Entorno (¿cómo levanto la base en un contenedor?).
+6. **EF Core, en el orden de la guía 1:** [U-N2.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-1) (¿cómo se mapea el modelo a tablas y se confirma un cambio?), [U-N2.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7) (¿qué hacen el `DbContext` y el seguimiento?), [U-N2.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-2) (¿cómo me conecto a PostgreSQL desde .NET?), el cierre de [U-N2.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7), [U-N2.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-3) (¿cómo evoluciona el esquema con migraciones?) y [U-N2.8](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-8) (¿qué herramientas trae EF Core?), con [T-N2.8.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-4) (¿qué estrategia elijo para el esquema?) y [T-N2.8.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-5) (¿cómo paso una base existente a migraciones?).
+7. **Si venís de procedimientos almacenados:** [T-N2.7.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6). ¿Cómo llamo mi SQL, mis funciones y mis procedimientos desde EF Core?
+8. **Como contraste, opcional:** [U-N2.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-9). ¿Qué cambia frente a un DAO tradicional que propaga la transacción?
+9. **El [anexo de mapeos](../Guias/01-Arquitectura-NET-Clean/Anexo-Mapeos-EF-Core.md),** con su póster LG-01E. ¿Cómo se ve cada mapeo en el código y en la base? No enseña: remite a la sección dueña de cada fila.
+
+**Lo que salta.** La API y el panel (partes 3 y 4 de la guía 1), las guías 2 a 8 y la PPS. Si un capítulo te manda a una de ellas, seguí el enlace como una consulta, como en RL-5 (§7).
+
+**El orden.** Donde esta ruta y la apertura de la guía 1 difieren, manda la apertura: [U-N2.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-2) va antes del cierre de [U-N2.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7), y [U-N1.10](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10) se intercala en Clean.
+
+## 10. Fuentes
 
 - **Plan de Trabajo de la PPS,** corte T-22: las tareas, sus horas y los encuentros (§6.1), y las horas de los Bloques 1 y 2 (§6.6). Es un documento de la práctica y no está publicado en este repositorio.
 - **Las guías de este repositorio:** cada ruta remite a sus capítulos y secciones por id.

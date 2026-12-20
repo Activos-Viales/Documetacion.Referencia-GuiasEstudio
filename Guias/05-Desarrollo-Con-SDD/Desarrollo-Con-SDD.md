@@ -2,12 +2,12 @@
 doc_id: guia-05-desarrollo-con-sdd
 doc_type: study-guide
 title: "SDD (Spec Kit)"
-version: 0.1.0
+version: 0.5.0
 status: borrador
 origin: ai-assisted
 confidence: "alta en lo citado de Spec Kit v1.4.9 (etiqueta y commit 37ab63b) y en lo capturado en SALIDA.md (EJ-N8.5 a EJ-N8.9 y EJ-N8.17, cada sesión con el agente copiada, no redactada); media en lo rotulado como criterio de esta guía y en las equivalencias entre B y C (EJ-N8.12), que son analogías; los datos del caso y las respuestas del practicante para clarify son ILUSTRATIVOS. Una corrida con un agente no es determinista: otra corrida con la misma consigna puede dar otro texto. SIN VERIFICAR: el ciclo con un modelo local (ningún ejemplo lo corre), la tabla de decisión de niveles de T-N8.1.2, el minuto del video del esquema SDLC ↔ SDD, si la constitución sola alcanza para que aparezcan tareas de prueba, si el gancho de una extensión puede correr pruebas, la versión de Python con que se armó la matriz de EJ-N8.9 y la causa de la corrida anómala anotada en U-N8.4. EJ-N8.10, la comparación de la integración ID-2, se escribió con lo registrado en sus piezas: es un contraste y no mide cuál línea conviene"
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-20
 audience: [practicante que ya construyó la arquitectura de la guía 1, leyó la guía 4 y va a construir una funcionalidad del caso con un agente de código]
 prerequisites: ["Guía 1: U-N1.2, U-N1.4 a U-N1.6, U-N3.2", "Guía 2: U-N5.2, U-N5.3; U-N5.5 para la prueba E2E (EJ-N8.17)", "Guía 4: U-N11.1 a U-N11.3", "Complemento de Entorno: U-N6.1", "Para instalar Spec Kit (T-N8.0.5): Python 3.11+, uv, git y la clave de integración del agente", "Recomendadas para U-N8.1, no requisito: guía 3, U-N7.3 a U-N7.5"]
 sdk_validado: "Spec Kit (specify-cli) 1.4.9, etiqueta v1.4.9, commit 37ab63b4bd3040d66dbdabfe212007500bf34b9d, instalado con uv 0.13.13 y git 2.47.3 sobre Python 3.13.18 (python:3.13.18-slim, sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7; EJ-N8.5); agente de código: Claude Code 2.1.310 con el modelo claude-opus-5-5, sin interfaz interactiva (claude -p), en todas las sesiones de EJ-N8.5 a EJ-N8.9 y en la parte b de EJ-N8.17; SDK 10.0.403 (global.json; mcr.microsoft.com/dotnet/sdk:10.0.403, sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e; EJ-N8.9, EJ-N8.17); runtime mcr.microsoft.com/dotnet/aspnet:10.0.14 (sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c; EJ-N8.17); base postgis/postgis:18-3.7 (sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269; EJ-N8.9, EJ-N8.17); navegador mcr.microsoft.com/playwright:v1.62.1-noble (sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e) con el servidor playwright@1.62.0 y el cliente Microsoft.Playwright.NUnit 1.62.0 (EJ-N8.17); Docker Engine 29.10.1 y Docker Compose v5.8.1 (EJ-N8.17); todo el 2026-12-09"
@@ -67,7 +67,7 @@ Archivos: [LG-05E-pantalla.png](LG-05E-pantalla.png) (pantalla), [LG-05E.png](LG
 
 **Lámina complementaria, LG-05.** ![LG-05](LG-05-pantalla.png)
 
-Variante: SDD continuo (origen público: Lab-Documentos). Es la segunda lámina de la serie de contraste: el mismo descenso del producto, pero cada porción se ejecuta con SDD.
+Variante: SDD ágil (origen público: Lab-Documentos). Se llama así porque los agentes que intervienen trabajan con métodos ágiles (Scrum, backlog y sprints), aunque el flujo arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil. Es la segunda lámina de la serie de contraste: el mismo descenso del producto, pero cada porción se ejecuta con SDD.
 
 Archivos: [LG-05-pantalla.png](LG-05-pantalla.png) (pantalla), [LG-05.png](LG-05.png) (impresión), [LG-05.svg](LG-05.svg) y su definición, [LG-05.def.json](LG-05.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
 
@@ -88,7 +88,7 @@ Sin marca PPS: este apartado no enseña un tema; dice cómo está armada la guí
 
 **Marcas de los ejemplos.** E: existe en un repositorio público, citado con ruta y revisión. E\*: existía sin salida; esta guía la capturó en su `SALIDA.md`. Er: sólo en el repositorio remoto, en el commit indicado. AC: construido para esta guía, con carpeta en `Ejemplos/` y `SALIDA.md`. Ext: externo, con su URL. **Marca PPS:** cuánto usa la práctica el tema: esencial, complementario, opcional o sin fuente en el Plan. Entre paréntesis, «ruta C» dice cuánto lo usa la ruta de la PPS (RL-4) cuando toma la línea C ([Marco de referencia, §8](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-lectura)).
 
-**La lámina y las plantillas.** La lámina de la guía, «C · SDD (Spec Kit)», dibuja el ciclo de SK-0 a SK-9 y corta las dos partes en el mismo lugar que la guía. La lámina complementaria, «Variante: SDD continuo», dibuja otra variante, que la guía no enseña. Las tres plantillas (spec, plan y tareas) son las de Spec Kit `v1.4.9`, comentadas en español, con el aviso de su licencia MIT al pie.
+**La lámina y las plantillas.** La lámina de la guía, «C · SDD (Spec Kit)», dibuja el ciclo de SK-0 a SK-9 y corta las dos partes en el mismo lugar que la guía. La lámina complementaria, «Variante: SDD ágil», dibuja otra variante, que la guía no enseña. Las tres plantillas (spec, plan y tareas) son las de Spec Kit `v1.4.9`, comentadas en español, con el aviso de su licencia MIT al pie.
 
 **Parte 1 · El diseño**
 
@@ -440,7 +440,7 @@ Las paradas del flujo automático son compuertas: en el archivo del flujo, la pr
 
 Kiro también tiene un modo sin paradas, «Quick Spec»: «Generate requirements, design, and tasks in one pass without approval gates» (genera requisitos, diseño y tareas de una vez, sin compuertas de aprobación). BMAD no ordena sus actividades en una fila: «The activities are not a sequence» (`docs/start/how-bmad-works.md`, línea 39); BMAD se enseña en la guía 4, [T-N11.5.1](../04-Agentes/Agentes.md#t-n11-5-1).
 
-Un SDD continuo, con su orquestador y sus reglas, es otra variante más: lo dibuja la lámina complementaria de esta guía, «Variante: SDD continuo», y la guía no lo enseña.
+Un SDD ágil, con su orquestador y sus reglas, es otra variante más: lo dibuja la lámina complementaria de esta guía, «Variante: SDD ágil», y la guía no lo enseña. Se llama así porque los agentes que intervienen trabajan con métodos ágiles (Scrum, backlog y sprints), aunque el flujo arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil.
 
 **Qué no es:** elegir herramienta. La tabla no dice cuál es mejor: dice quién decide en cada una. Tampoco es un equipo de agentes que decide solo: en los modos de la tabla hay un lugar donde la persona revisa, aunque no siempre aprueba (en Kiro puede revisar cada fase con el botón «Review»), y hay modos sin compuertas, como Quick Spec. Y no es la orquestación que construiste en la guía 4: allí la escribiste vos en código; acá la trae la herramienta, o la hacés vos a mano, paso a paso.
 
@@ -486,7 +486,7 @@ El flujo automático no se corre en esta guía: la cadena de E1 se orquesta a ma
 - La pregunta que separa las variantes es una: ¿quién decide el paso siguiente?
 - Con Spec Kit a mano, orquesta la persona; con su flujo automático, el programa, con dos compuertas que aprueba la persona.
 - Kiro orquesta como producto; BMAD aconseja con un agente guía.
-- Un SDD continuo, el de la lámina «Variante: SDD continuo», es otra variante; esta guía no lo enseña.
+- Un SDD ágil, el de la lámina «Variante: SDD ágil», es otra variante; esta guía no lo enseña.
 
 #### 7. Anexo
 

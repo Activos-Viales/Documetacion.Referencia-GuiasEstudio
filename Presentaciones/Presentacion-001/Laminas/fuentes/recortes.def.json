@@ -28,7 +28,7 @@
   {"id": "LC00-MS1", "archivo": "26-LC-00-mapa-simple-1-a-4.png", "pizarra": "LC-00-Conjunto/LC-00.svg", "zona": [4615, 1020, 1150, 965], "aislar": true, "rotulo": "El mapa-simple: pasos 1 a 4", "origen": "LC-00, recorte"},
   {"id": "LC00-MS2", "archivo": "27-LC-00-mapa-simple-5-a-8.png", "pizarra": "LC-00-Conjunto/LC-00.svg", "zona": [4615, 1995, 1150, 885], "aislar": true, "rotulo": "El mapa-simple: pasos 5 a 8", "origen": "LC-00, recorte"},
   {"id": "LG05E-arbol", "archivo": "28-LG-05E-arbol-del-proyecto.png", "pizarra": "LG-05E-SDD-Estandar/LG-05E.svg", "zona": [2440, 2838, 955, 462], "aislar": true, "rotulo": "SDD (Spec Kit): lo que queda en el repo", "origen": "LG-05E, recorte"},
-  {"id": "LG05-paso1", "archivo": "29-LG-05-mapa-en-dos-niveles.png", "pizarra": "LG-05-Desarrollo-Con-SDD/LG-05.svg", "zona": [30, 950, 870, 370], "aislar": true, "rotulo": "Variante: SDD continuo, el mapa en dos niveles", "origen": "LG-05, recorte"},
+  {"id": "LG05-paso1", "archivo": "29-LG-05-mapa-en-dos-niveles.png", "pizarra": "LG-05-Desarrollo-Con-SDD/LG-05.svg", "zona": [30, 950, 870, 370], "aislar": true, "rotulo": "Variante: SDD ágil, el mapa en dos niveles", "origen": "LG-05, recorte"},
   {"id": "LC00-stack", "archivo": "30-LC-00-stack-en-corte.png", "pizarra": "LC-00-Conjunto/LC-00.svg", "zona": [4620, 3027, 2235, 648], "margen": 4, "aislar": true, "rotulo": "El stack, en corte", "origen": "LC-00, recorte"}
  ]
 }

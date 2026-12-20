@@ -95,6 +95,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Catálogo cerrado**: una lista de valores fuera de la cual el dato se rechaza. → [T-N2.4.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-4-2)
 - **Categoría** (en el registro): el nombre jerárquico de un mensaje de registro, como `Microsoft.EntityFrameworkCore.Database.Command`. → [T-N2.8.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-3)
 - **Categoría** (en las pruebas): el rótulo de NUnit que agrupa pruebas para elegirlas o dejarlas afuera. → [T-N5.8.1](../Guias/02-Pruebas/Pruebas.md#t-n5-8-1)
+- **CDD** (*Corpus-Driven Development*, desarrollo guiado por corpus): una manera de especificar con agentes en la que todo lo especificado vive en un solo lugar, el corpus, y el cambio entra por parcelas; su lema, «el corpus gobierna, la parcela ejecuta». *No es:* SDD (Spec Kit) ni SDD ágil. → [T-N15.1.3](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-1-3)
 - **CDN**: un servidor de terceros que reparte archivos comunes a muchos sitios. → [T-N4.9.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-9-1)
 - **Certificado**: un archivo firmado que asocia una clave con un nombre. → [U-N3.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-7)
 - **`CHECK`**: la restricción que limita los valores de una columna. → [T-N1.4.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-4-3)
@@ -137,7 +138,8 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Contrato de salida**: el Response, con los campos que pide la historia y ninguno más. → [T-N3.1.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-5)
 - **Control de capas**: el recuadro del mapa con las casillas de las capas. → [T-N9.4.2](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-2)
 - **Conversor de valor** (EF Core): dos funciones que convierten un valor al escribirlo en la base y al leerlo; así se guarda un objeto de valor como texto. → [T-N2.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-1-1)
-- **Corpus**: el conjunto de textos que el asistente usa para contestar. → [T-N12.4.2](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-2)
+- **Corpus** (de un asistente): el conjunto de textos que el asistente usa para contestar. → [T-N12.4.2](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-2)
+- **Corpus** (en CDD): todo lo especificado del producto, una pieza por archivo, con versión: la visión, el objetivo del producto, las épicas, las historias, las reglas y las entidades. Es lo que rige. *No es:* el corpus de un asistente. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Costo de continuidad**: el tiempo que se va en abrir y cerrar sesiones y en el seguimiento, y no en construir. → [T-N7.6.4](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-6-4)
 - **Costo de salida**: lo que hay que reescribir si un paquete se saca. → [T-N1.7.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-3)
 - **CPM** (*Central Package Management*): la versión de cada paquete se escribe una sola vez, en un archivo `Directory.Packages.props` en la raíz del repositorio, y cada proyecto nombra el paquete sin versión. → [T-N1.7.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-3)
@@ -225,6 +227,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Fixture**: un archivo de datos que varias pruebas leen igual. → [T-N4.10.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-10-4)
 - **Foco**: el elemento de la página que recibe lo que se teclea; `Tab` lo mueve al siguiente. → [T-N4.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-7-4)
 - **Fragmento**: cada pedazo de texto que se indexa con su identificador. → [T-N12.4.3](../Guias/06-Capa-IA/Capa-IA.md#t-n12-4-3)
+- **Fuente citada** (en CDD): la frase del cliente de la que nace un requisito, citada tal cual, con su ubicación. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Fuente de verdad** (*source of truth*): el lado del esquema que no se corrige mirando al otro, la clase o la base. *No es:* el lado que se actualiza primero en una entrega. → [T-N2.8.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-4)
 - **Función de ventana**: una función de SQL que calcula sobre un grupo de filas sin juntarlas; `OVER (PARTITION BY …)` dice el grupo. → [T-N9.5.3](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-5-3)
 - **Función lambda**: una función sin nombre escrita en el lugar, `() => …`. → [T-N3.1.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-1-4)
@@ -287,11 +290,13 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 ## J–K
 
 - **JWT** (*JSON Web Token*): un token firmado que lleva datos: tres partes separadas por puntos, y la del medio trae los datos de la persona. → [T-N3.2.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-2-4)
+- **K0 a K3** (en CDD): la clase de una decisión según cuánto cuesta deshacerla, de K0, operativa, que toma el agente, a K3, de valor o sin retorno, que toma sólo una persona. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Kernel**: el núcleo del sistema operativo, la parte que reparte la memoria, los procesos y los archivos entre los programas. → [T-N6.2.1](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-2-1)
 
 ## L
 
 - **Layout**: el componente que envuelve a las páginas con lo que se repite en todas, como la barra y el menú. → [T-N4.1.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-2)
+- **Lazo** (en CDD): el registro de una duda o un pedido que surge mientras se ejecuta; no se escribe código para él hasta que quede especificado en el corpus. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Leaflet**: una biblioteca de JavaScript para dibujar mapas; la que elige el Plan, con fondo OpenStreetMap. → [T-N4.10.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-10-1)
 - **Lector de pantalla**: el programa que lee en voz alta, o en braille, lo que hay en la pantalla, para quien no la ve. → [T-N4.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-7-4)
 - **Lectura fantasma**: que una consulta con condición devuelva otro conjunto de filas porque otra transacción confirmó filas que la cumplen. → [T-N2.9.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-9-4)
@@ -361,6 +366,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 - **Objeto de valor** (*Value Object*): un tipo que no tiene identidad y se compara por su contenido; en el caso, `CodigoDeTramo`. *No es:* una entidad, porque no tiene `Id` ni vida propia; tampoco un `enum` como `Superficie`, que enumera un conjunto cerrado pero no lleva comportamiento. → [T-N1.4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-4-1)
 - **ODbL**: la licencia de los datos de OpenStreetMap, que pide compartir con la misma licencia lo que se construye con ellos. → [T-N9.4.6](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-6)
+- **Ola** (en CDD): un grupo de parcelas de un mismo sprint, independientes entre sí, que pueden avanzar a la vez. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Operación de datos**: la instrucción de una migración que inserta, cambia o borra filas. *No es:* las que cambian la estructura (`CreateTable`). → [T-N2.4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-4-1)
 - **Oráculo**: la comprobación fijada antes de correr que decide si la respuesta es la esperada. → [T-N11.2.1](../Guias/04-Agentes/Agentes.md#t-n11-2-1)
 - **Orquestar**: decidir qué paso va, en qué orden y cuándo se pasa al siguiente. La orquestación es el esquema que fija quién reparte el trabajo (el código, un modelo o una persona), si los pasos van en serie o en paralelo y quién da el resultado por bueno. → [T-N11.2.3](../Guias/04-Agentes/Agentes.md#t-n11-2-3)
@@ -372,6 +378,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 - **Paginar**: mostrar una colección por partes de tamaño fijo, las páginas, con un paginador para pasar de una a otra. → [T-N4.3.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-3-4)
 - **Parámetro de salida**: un parámetro por el que un procedimiento devuelve un valor a quien lo llama; en PostgreSQL, `INOUT` u `OUT`, y desde EF Core se lee como una fila con `SqlQuery<T>`. *No es:* lo que devuelve una función. → [T-N2.7.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6)
+- **Parcela** (en CDD): un recorte del corpus que cabe en un sprint; declara qué requisitos lee y cuáles modifica, y se ejecuta con pruebas primero. → [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1)
 - **Parche** (un archivo de `diff`): un archivo de texto con las diferencias entre dos versiones de uno o más archivos. *No es:* el número de parche de una versión del SDK. → [T-N13.7.2](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-7-2)
 - **Participante**: la persona que intenta la tarea en una prueba de usabilidad; no es quien la conduce ni quien la observa. **Pensar en voz alta** es pedirle que diga lo que va pensando. → [T-N4.7.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-7-2)
 - **Paso** (en el asistente del panel): cada parte de un acto divisible, en pantalla. → [T-N4.4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-4-1)
@@ -379,6 +386,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Perfil**: un tipo de usuario del sistema: quien carga datos, quien sólo consulta y el técnico que usa QGIS. → [T-N7.3.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-3-2)
 - **`PGDATA`**: la variable que le dice a PostgreSQL en qué carpeta están sus datos. → [T-N6.2.2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-2-2)
 - **Pipeline** (en una aplicación web): la cadena de piezas, los middleware, que recorre cada pedido; se arma después de `builder.Build()`. *No es:* el pipeline de integración continua ([U-N6.6](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-6)). → [T-N1.10.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-10-2)
+- **Planteo** (en CDD): la idea escrita con sus actores, su alcance y sus preguntas abiertas, en la fase previa, antes de sembrar el corpus. → [T-N15.2.2](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-2)
 - **Plugin**: un paquete que se instala en el agente de código y trae juntos skills, agentes definidos y un servidor MCP. → [T-N11.3.3](../Guias/04-Agentes/Agentes.md#t-n11-3-3)
 - **Política** (de autorización): un conjunto de requisitos con nombre que el framework evalúa antes de ejecutar la acción. La **por defecto** la usa `[Authorize]` sin nombre; la **de respaldo** (*fallback*) se aplica a todo endpoint sin metadatos de autorización ([T-N3.4.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-4-2)). → [T-N3.4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-4-1)
 - **Política de uso de teselas**: las reglas del servidor público de OpenStreetMap. → [T-N9.4.6](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-6)
@@ -437,6 +445,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 ## S
 
+- **SDD ágil**: una variante de SDD en la que un orquestador reparte el pedido entre especialistas y cada uno escribe en la carpeta de su disciplina. Se llama así porque sus agentes trabajan con métodos ágiles (Scrum, backlog y sprints), aunque arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil. *No es:* SDD (Spec Kit). → [T-N8.0.6](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-0-6)
 - **SDK** (*software development kit*): el conjunto de herramientas que crea, compila, prueba y ejecuta código .NET, con una sola orden, `dotnet`. → [T-N1.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-1-1)
 - **Secret Manager**: la herramienta `dotnet user-secrets`, que guarda los secretos de desarrollo en un archivo JSON de la carpeta del usuario, en una subcarpeta con el nombre del `UserSecretsId` del proyecto. → [T-N3.5.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-5-2)
 - **Secreto**: un valor que le da a quien lo conoce un acceso que el sistema reserva para otros. → [T-N3.5.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-5-1)
