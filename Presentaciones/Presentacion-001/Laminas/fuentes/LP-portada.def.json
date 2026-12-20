@@ -9,6 +9,6 @@
    {"tipo": "texto", "texto": "Segunda parte: el proyecto que tienen que construir y cómo se organiza el trabajo.", "cuerpo": 48}
   ]},
   {"nombre": "pie", "tipo": "texto", "x": 140, "y": 960, "w": 1640, "cuerpo": 40, "color": "gris-texto",
-   "texto": "Para el equipo de la práctica · temario 2.1"}
+   "texto": "Para el equipo de la práctica"}
  ]
 }
