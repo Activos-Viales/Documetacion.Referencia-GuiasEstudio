@@ -338,7 +338,9 @@ class Pizarra:
     # --- conexiones del eje ------------------------------------------------
     def conectar(self):
         C = self.C
-        cadena = [c for c in self.cadena if c['paso'] != 'P8']
+        # 2.3: el paso 9 (U-N7.8, el traspaso) cierra la guía fuera del eje, como el 8
+        fuera = {p['id'] for p in self.d['pasos'] if p['id'] == 'P8' or p.get('fuera_del_eje')}
+        cadena = [c for c in self.cadena if c['paso'] not in fuera]
         for a, b in zip(cadena, cadena[1:]):
             dash = b.get('placa', False) or b.get('opcional', False) or a.get('opcional', False)
             for ha in a['hijos']:
@@ -461,7 +463,7 @@ def main():
     pz = maquetar(ruta)
     with open(salida, 'w', encoding='utf-8') as fh:
         fh.write(svg(pz))
-    print('LG-03 2.1: %d textos, %d cajas, %d líneas, lienzo %d x %d -> %s' % (
+    print('LG-03 2.3: %d textos, %d cajas, %d líneas, lienzo %d x %d -> %s' % (
         len(pz.textos), len(pz.cajas), len(pz.lineas), pz.L['ancho'], pz.alto, os.path.basename(salida)))
 
 

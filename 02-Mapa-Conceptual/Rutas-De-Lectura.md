@@ -1,6 +1,6 @@
 # Rutas de lectura
 
-Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 8, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay siete, de RL-1 a RL-7. Si no sabés cuál te toca, empezá por la §2.
+Este documento **resume y remite**: no enseña ningún tema. Las guías se ordenan por tema, de la 1 a la 8, y cada una se apoya en las anteriores. Pero nadie tiene que leerlas todas, ni de corrido: una **ruta de lectura** dice qué leer y en qué orden, según para qué venís. Hay ocho, de RL-1 a RL-8. Si no sabés cuál te toca, empezá por la §2.
 
 ## Índice
 
@@ -13,7 +13,8 @@ Este documento **resume y remite**: no enseña ningún tema. Las guías se orden
 7. [RL-5 · Tengo una pregunta puntual](#7-rl-5--tengo-una-pregunta-puntual)
 8. [RL-6 · La aplicación de captura](#8-rl-6--la-aplicación-de-captura)
 9. [RL-7 · Entity Framework y Clean](#9-rl-7--entity-framework-y-clean)
-10. [Fuentes](#10-fuentes)
+10. [RL-8 · Recibo un sistema hecho](#10-rl-8--recibo-un-sistema-hecho)
+11. [Fuentes](#11-fuentes)
 
 ## 1. Cómo se lee este documento
 
@@ -68,6 +69,7 @@ flowchart TD
   P --> E["Tengo una pregunta puntual"] --> RL5["RL-5"]
   P --> F["Voy a construir<br/>la app de captura"] --> RL6["RL-6"]
   P --> G["Quiero ver<br/>Entity Framework y Clean"] --> RL7["RL-7"]
+  P --> H["Recibo un sistema<br/>que hizo otro grupo"] --> RL8["RL-8"]
 ```
 
 | Ruta | Para quién | Recorrido, en orden |
@@ -79,6 +81,7 @@ flowchart TD
 | RL-5 | Quien consulta un tema suelto | Por pregunta, desde [`Preguntas-De-Consulta.md`](Preguntas-De-Consulta.md), hasta la sección dueña del tema |
 | RL-6 | Quien construye la app de captura | Guías 1 y 2, los complementos de Entorno y de Mapas, y la guía 7 |
 | RL-7 | Quien quiere ver Entity Framework y Clean, sin el recorrido entero | El problema del caso → Clean (partes de la guía 1, parte 1) → EF Core (partes de la guía 1, parte 2, y su anexo de mapeos) (§9) |
+| RL-8 | Quien recibe un sistema que hizo otro grupo | El traspaso y lo pendiente → levantar desde la última etiqueta y leer sin tocar → los ADR heredados → una pieza del incremento siguiente → el traspaso propio (§10) |
 
 ## 3. RL-1 · Empiezo de cero
 
@@ -165,7 +168,7 @@ La flecha indica orden; el punto y coma separa líneas que avanzan en paralelo.
 | T5, primera integración a las 36 h | [U-N6.2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) → [U-N6.3](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-3); [U-N1.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-5) con [U-N5.2](../Guias/02-Pruebas/Pruebas.md#u-n5-2) → [T-N1.9.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-9-3) → [T-N1.9.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-9-4) (cierre del comparativo) → [U-N3.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-1) sobre la entidad de ejemplo (una entidad provisoria, antes del tramo) → [U-N3.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-3) (el ingreso al panel); [U-N4.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-1) → [U-N4.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-9) → [U-N3.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-3); [U-N1.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-6) con la prueba de arquitectura; [T-N1.7.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-3) (la ficha de paquete, con versiones fijadas); [U-N3.5](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#u-n3-5) en su parte esencial (la cadena de conexión) |
 | T6–T7, hasta las 51 h | Cinco líneas en paralelo: la lista T6–T7, debajo de la tabla |
 | T8, validada a las 51 h | [U-N4.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#u-n4-7) (usabilidad del alta) → [U-N5.7](../Guias/02-Pruebas/Pruebas.md#u-n5-7) |
-| T9–T10, horas 52 a 60 | [T-N6.5.4](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-4) (la guía de instalación); las fichas de hueco [H-1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#h-1) (guía de usuario por nivel) y [H-2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#h-2) (manual técnico): dos entregables del Plan que las guías plantean al final de su capítulo dueño, sin ser un capítulo |
+| T9–T10, horas 52 a 60 | [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1) (el informe de traspaso, esencial para la tarea 9; se copia de `Plantilla-Traspaso.md`, guía 3); [T-N6.5.4](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-4) (la guía de instalación); las fichas de hueco [H-1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#h-1) (guía de usuario por nivel) y [H-2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#h-2) (manual técnico): dos entregables del Plan que las guías plantean al final de su capítulo dueño, sin ser un capítulo |
 
 **La lista T3** (hasta las 32 h). Cada número es una línea, y las líneas avanzan en paralelo:
 
@@ -301,7 +304,29 @@ En la PPS, la guía 7 es opcional: la captura sin señal queda fuera del comprom
 
 **El orden.** Donde esta ruta y la apertura de la guía 1 difieren, manda la apertura: [U-N2.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-2) va antes del cierre de [U-N2.7](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#u-n2-7), y [U-N1.10](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-10) se intercala en Clean.
 
-## 10. Fuentes
+## 10. RL-8 · Recibo un sistema hecho
+
+**Para quién.** Quien continúa un sistema que construyó otro grupo: entra por un incremento ya avanzado (por ejemplo, I5) y recibe lo anterior hecho, con su traspaso. Tiene dos tareas que esta ruta ordena: leer el traspaso ajeno y llevarlo a la práctica (levantar el sistema, verificarlo y decidir qué tocar), y al final escribir el propio para el grupo que siga.
+
+1. **El traspaso, el caso y lo que quedó sin decidir.** El `TRASPASO.md` recibido, leído con [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1) (qué lleva cada una de sus siete partes); el problema del caso en [`Caso-De-Estudio.md`, §1](../01-Marco-De-Referencia/Caso-De-Estudio.md#cde-problema); y lo pendiente como lista de trabajo heredada, con [T-N7.8.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3). ¿Qué recibo y qué falta?
+2. **Levantar el sistema desde la última etiqueta, y leer código ajeno sin tocarlo.** [T-N7.8.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-2) (levantar desde la etiqueta y verificar antes de cambiar) y [U-N1.9](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#u-n1-9) (leer un sistema existente antes de cambiarlo). ¿Levanta como dice el traspaso, y pasan sus pruebas?
+3. **Los ADR heredados y la prioridad de lo pendiente.** [T-N1.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-4) (¿sigo cada decisión o la reemplazo?), con la plantilla de [T-N1.7.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-2); y la lista de [T-N7.8.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3), ordenada. ¿Qué se toca primero?
+4. **Una pieza del incremento siguiente, no el incremento entero.** Con la guía de la línea que siga el grupo, como en RL-4 (§6). ¿Qué pieza cabe y cómo se integra sin romper lo recibido?
+5. **El traspaso propio y la defensa.** [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1), con la plantilla `Plantilla-Traspaso.md` de la guía 3 y su ejemplo lleno, EJ-N7.11, sobre `id1-i5`. ¿Qué le dejo al grupo que sigue?
+
+**En la PPS.** Sobre los mismos tramos de horas que RL-4 (§6.3), como guía y no como horario fijo:
+
+| Horas | Qué se hace | Paso |
+| --- | --- | --- |
+| 1 a 16 | El traspaso, el caso y lo que quedó sin decidir | 1 |
+| 17 a 24 | Levantar el sistema desde la última etiqueta y leer código ajeno sin tocarlo | 2 |
+| 25 a 32 | Revisar los ADR heredados y priorizar lo pendiente | 3 |
+| 33 a 51 | Una pieza del incremento siguiente | 4 |
+| 52 a 60 | El traspaso propio y la defensa | 5 |
+
+**Lo que salta.** Las guías que enseñan a construir desde cero lo que ya está hecho: se consultan cuando el código recibido lo pide, como en RL-5 (§7).
+
+## 11. Fuentes
 
 - **Plan de Trabajo de la PPS,** corte T-22: las tareas, sus horas y los encuentros (§6.1), y las horas de los Bloques 1 y 2 (§6.6). Es un documento de la práctica y no está publicado en este repositorio.
 - **Las guías de este repositorio:** cada ruta remite a sus capítulos y secciones por id.

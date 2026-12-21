@@ -39,7 +39,7 @@ Esta carpeta **ubica**: no enseña ningún tema. Cada tema de las guías tiene u
 | `LC-00.png`, con su fuente `LC-00.def.json` al lado | La lámina del conjunto: todas las guías en una hoja | Para ver el conjunto de un vistazo, con la [sección 2](#mc-conjunto) al lado |
 | [`Estoy-Aca-Que-Aplico.md`](Estoy-Aca-Que-Aplico.md) | Las tablas de entrada: por escenario, por contexto y por artefacto | Cuando uno sabe qué está haciendo, pero no qué guía aplicar |
 | [`Preguntas-De-Consulta.md`](Preguntas-De-Consulta.md) | Las preguntas de consulta, cada una con su recorrido hasta las secciones que la responden | Cuando uno tiene una pregunta concreta (es la ruta de lectura RL-5) |
-| [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md) | Las rutas de lectura RL-1 a RL-6, y la de la práctica profesional supervisada (PPS) en detalle | Para saber en qué orden leer las guías |
+| [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md) | Las rutas de lectura RL-1 a RL-8, y la de la práctica profesional supervisada (PPS) en detalle | Para saber en qué orden leer las guías |
 | [`Mapa-Simple.md`](Mapa-Simple.md) y `mapa-simple.png` | El mapa del descenso del problema a las tareas: de dónde sale y cómo se lee | Antes de la guía 3, o para entender la forma de todas las láminas |
 | [`Mapa-De-La-Estructura-SDD.md`](Mapa-De-La-Estructura-SDD.md) | Las tablas del mapa de la guía 5: las capas entre una funcionalidad y el código, quién orquesta y qué paso aplicar (EJ-N8.18). Su comprobación está en `Mapa-De-La-Estructura-SDD.SALIDA.md` | Frente a una funcionalidad nueva, con SDD |
 

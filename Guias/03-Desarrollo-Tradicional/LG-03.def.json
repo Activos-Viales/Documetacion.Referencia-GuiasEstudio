@@ -1,6 +1,6 @@
 {
  "id": "LG-03",
- "version": "2.2",
+ "version": "2.3",
  "lienzo": {
   "ancho": 2400,
   "margen": 40,
@@ -54,6 +54,7 @@
     "Cada paso es un capítulo de la guía, de arriba abajo.",
     "Izquierda: el paso, su pregunta y todos sus temas, con «qué es · qué no es».",
     "Centro, caja gris: el artefacto que deja el paso; la flecha lleva al siguiente.",
+    "Los pasos 8 y 9 van fuera del eje: las pruebas y el traspaso.",
     "Derecha: un ejemplo del caso vial; ILUSTRATIVO si no sale de una fuente.",
     "A trazos: opcional para la PPS. «→ guía n»: se explica en esa guía.",
     "Período (Sprint): el Plan cuenta en horas; el período va hasta el próximo Encuentro.",
@@ -747,6 +748,97 @@
      ]
     }
    ]
+  },
+  {
+   "id": "P9",
+   "unidad": "U-N7.8",
+   "capitulo": 9,
+   "fuera_del_eje": true,
+   "nombre": "El traspaso: entregar y recibir un sistema",
+   "pregunta": "¿Qué le dejo al grupo que sigue, y cómo empiezo con un sistema que no hice?",
+   "glosa": "(fuera del eje: cierra el recorrido; lo escribe el grupo que se va y lo lleva a la práctica el que llega)",
+   "temas": [
+    {
+     "id": "T-N7.8.1",
+     "titulo": "Qué lleva el informe de traspaso y cómo se llena",
+     "linea": "Siete partes: estado de cada incremento con su etiqueta y sus pruebas, decisiones con su ADR, lo que queda por construir, cómo se levanta desde cero, issues con dueño saliente y entrante, perfiles y dueños del repositorio, y dónde están las claves, sin escribirlas; los defectos se declaran · no es el manual técnico ni la guía de instalación",
+     "remite": "→ guía 8, T-N14.6.4 (los dueños del repositorio)"
+    },
+    {
+     "id": "T-N7.8.2",
+     "titulo": "Recibir: levantar desde la etiqueta y verificar antes de cambiar",
+     "linea": "El sistema se levanta desde la etiqueta recibida y cada afirmación del traspaso se marca como verificada o no; las decisiones heredadas se siguen o se reemplazan con un ADR nuevo (T-N1.7.4) · no es empezar a cambiar el código",
+     "remite": "→ guía 1, T-N1.7.4 (el ADR heredado)"
+    },
+    {
+     "id": "T-N7.8.3",
+     "titulo": "Lo pendiente del caso como lista de trabajo heredada",
+     "linea": "Lo que dio distinto al verificar, lo abierto y lo que falta construir, ordenado por quien llega, con dueño · no es heredar el orden del grupo anterior sin pensarlo"
+    }
+   ],
+   "centro": [
+    {
+     "id": "A-TRAS",
+     "texto": "TRASPASO.md · en la etiqueta que se entrega",
+     "lista": [
+      "1. Incrementos: etiqueta, pruebas",
+      "2. Decisiones con su ADR",
+      "3. Lo que queda por construir",
+      "4. Cómo se levanta desde cero",
+      "5. Issues: saliente y entrante",
+      "6. Perfiles A, B, C y dueños",
+      "7. Dónde están las claves"
+     ],
+     "pregunta": "¿Qué le deja un grupo al que sigue para que continúe el sistema sin tener que preguntarle?"
+    },
+    {
+     "id": "A-RECIB",
+     "texto": "Recibido: levantado y verificado",
+     "lista": [
+      "levantar desde la etiqueta",
+      "afirmación → ¿verificada?",
+      "ADR: seguir o reemplazar",
+      "pendiente → lista con dueño",
+      "firma de recibido"
+     ],
+     "pregunta": "¿Qué hace primero quien recibe un sistema que no construyó, antes de cambiar una sola línea?"
+    }
+   ],
+   "derecha": [
+    {
+     "tipo": "ejemplo",
+     "id": "E-P9",
+     "rotulo": "El traspaso del caso en id1-i5 (EJ-N7.14), con sus defectos declarados:",
+     "texto": "«Estado de I5: la aceptación de HC-9 falló en la primera corrida; se declara y se arregla después. En id1-i3 e id1-i4, el README de la integración todavía describe I2; en id1-i5 quedan dos frases viejas.»"
+    },
+    {
+     "tipo": "malo_bueno",
+     "id": "MB-P9",
+     "titulo": "Lo que falló, en el traspaso",
+     "malo": "«Todo funciona y las pruebas pasan.» (esconde lo que falló)",
+     "bueno": "«HC-9 falló en I5: así se vio, así se arregló y esto queda abierto.»",
+     "ilustrativo": true
+    },
+    {
+     "tipo": "nota",
+     "id": "N-P9",
+     "titulo": "Las dos puntas",
+     "lineas": [
+      "Escribe el traspaso el grupo que se va; lo revisa el tutor del organismo. Las claves no se escriben: se dice dónde están.",
+      "El que llega levanta el sistema desde la etiqueta, marca cada afirmación como verificada o no y recién entonces firma de recibido.",
+      "Lee código ajeno sin tocarlo, sigue o reemplaza cada ADR y convierte lo pendiente en su propia lista, con dueño."
+     ]
+    },
+    {
+     "tipo": "remisiones",
+     "id": "RM-P9",
+     "lineas": [
+      "→ Plantilla-Traspaso.md (guía 3) y EJ-N7.14",
+      "→ ruta RL-8 «Recibo un sistema hecho»",
+      "→ guía 1, U-N1.9 (leer código ajeno)"
+     ]
+    }
+   ]
   }
  ],
  "lazo": {
@@ -756,5 +848,5 @@
   "a_trazos": true,
   "desplazar": -560
  },
- "rotulo": "LG-03 2.2 · pizarra · 2026-12-10"
+ "rotulo": "LG-03 2.3 · pizarra · 2026-12-21"
 }
