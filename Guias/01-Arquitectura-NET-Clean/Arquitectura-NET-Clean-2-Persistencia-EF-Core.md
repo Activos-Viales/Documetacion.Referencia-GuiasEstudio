@@ -2,15 +2,15 @@
 doc_id: guia-01-arquitectura-net-clean-parte-2
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 2 · Persistencia con EF Core"
-version: 0.2.0
+version: 0.6.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-19
+last_review: 2026-12-21
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
-sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
+sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
 traces: [U-N2.1, U-N2.7, U-N2.2, U-N2.3, U-N2.8, U-N2.4, U-N2.5, U-N2.6, U-N2.9, T-N2.1.4, T-N2.1.1, T-N2.1.2, T-N2.7.1, T-N2.7.2, T-N2.1.3, T-N2.1.5, T-N2.2.1, T-N2.2.2, T-N2.2.3, T-N2.7.3, T-N2.7.4, T-N2.7.5, T-N2.7.6, T-N2.3.1, T-N2.3.2, T-N2.3.3, T-N2.3.4, T-N2.8.1, T-N2.8.2, T-N2.8.3, T-N2.8.4, T-N2.8.5, T-N2.4.1, T-N2.4.2, T-N2.4.3, T-N2.5.1, T-N2.5.2, T-N2.6.1, T-N2.6.2, T-N2.9.1, T-N2.9.2, T-N2.9.3, T-N2.9.4, EJ-N2.7, EJ-N2.1, EJ-N2.14, EJ-N1.3, EJ-N2.2, EJ-N2.3, EJ-N2.6, EJ-N2.10, EJ-N2.15, EJ-N2.17, EJ-N2.19, EJ-N2.8, EJ-N2.5, EJ-N2.13, EJ-N2.4, EJ-N2.16, EJ-N2.9, EJ-N2.11, EJ-N3.15, EJ-N2.12, EJ-N2.I, EJ-N2.18]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1
@@ -3345,7 +3345,7 @@ El método `AreaBacheadaM2` lanza `NotSupportedException` si se llama fuera de u
 
 **Las comprobaciones fallan cuando deben.** En una copia, con D-EF sin transacción y D-EF-1 con ella, `FromSqlRaw` y `+` en INY y las tres funciones alteradas: «Comprobaciones en rojo: 8», código de salida 1 (`EJ-N2.17/SALIDA.md` L247). El programa emite nueve: la de D-EF con el código libre es de control, da bien con la transacción y sin ella, y no separa D-EF de D-EF-1; los separa el código repetido (misma línea). Lo de antes sigue andando: `-- A B C B-1 B-2 C-1 D` da la «Salida completa» publicada (L246).
 
-**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 14 y 15, con su migración.** Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, «Cuarta corrida» (L1838-L2242; 2026-12-16; EF Core 10.0.12 con Npgsql 10.0.3, y 10.0.16 con 10.0.4). Cada fila tiene su contexto en `src/EJ-N2.15.Anexo.Mapeos/Filas/` y una migración `Inicial` a la que se agregó a mano el `migrationBuilder.Sql` que crea la función en `Up` y la borra en `Down` (`Migraciones/Fila14/20261216163400_Inicial.cs` L52 y L65; `Fila15/20261216163402_Inicial.cs` L51 y L64).
+**EJ-N2.15 (ver [T-N2.7.3](#t-n2-7-3)), filas 14 y 15, con su migración.** Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md`, «Cuarta corrida» (L1838-L2242; 2026-12-16; EF Core 10.0.12 con Npgsql 10.0.3, y 10.0.16 con 10.0.4). Cada fila tiene su contexto en `src/EJ-N2.15.Anexo.Mapeos/Filas/` y una migración `Inicial` a la que se agregó a mano el `migrationBuilder.Sql` que crea la función en `Up` y la borra en `Down` (`Migraciones/Fila14/20261216163400_Inicial.cs` L52 y L65; `Fila15/20261216163402_Inicial.cs` L51 y L64). La hoja compañera HC-01E muestra las filas 14 y 15 completas: para cada una, la configuración, lo que queda en la base, la consulta que la usa y el SQL que sale ([HC-01E-pantalla.png](HC-01E-pantalla.png), en el [anexo de mapeos](Anexo-Mapeos-EF-Core.md#anexo-mapeos)).
 
 - **La falla provocada (paso 24, L2088-L2114):** con sólo `HasNoKey()`, `dotnet ef migrations add` genera `migrationBuilder.CreateTable(name: "BacheosDeTramo", …)` con sus tres columnas: la clase de lectura gana una tabla que nadie va a llenar. Con `.ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations())` la migración crea `Tramos`, `Bacheos` y la función, y en la base quedan «tablas "BacheosDeTramo" en la base: 0» (L2000).
 - **La fila 15:** `HasDbFunction(…).HasName("area_bacheada_m2")` traduce el `Select` a `SELECT t."Codigo", area_bacheada_m2(t."Id") AS "AreaM2" FROM "Tramos" AS t`; un tramo sin bacheos da 0, por el `coalesce` de la función (L1870).

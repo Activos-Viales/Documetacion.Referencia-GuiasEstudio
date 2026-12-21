@@ -1,0 +1,273 @@
+{
+ "id": "HC-01E",
+ "version": "1.1",
+ "fecha": "2026-12-21",
+ "estado": "en revisión",
+ "titulo": "Lo que se mapea fuera de las tablas",
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "margen": 60,
+  "fondo": "#FBFAF6",
+  "ppp": 300,
+  "png_pantalla": 2400,
+  "png_impresion": 4961
+ },
+ "niveles": {
+  "T0": [
+   140,
+   "sans",
+   true
+  ],
+  "T1": [
+   76,
+   "cond",
+   true
+  ],
+  "T2": [
+   64,
+   "sans",
+   true
+  ],
+  "T2c": [
+   64,
+   "mono",
+   false
+  ],
+  "T3": [
+   52,
+   "cond",
+   false
+  ],
+  "T5": [
+   46,
+   "cond",
+   false
+  ],
+  "Tb": [
+   48,
+   "cond",
+   false
+  ]
+ },
+ "minimo": 46,
+ "codigo_min": 60,
+ "paleta": {
+  "tinta": "#1F2328",
+  "panel": "#00704A",
+  "orla": "#C8102E",
+  "rombo": "#F2C200",
+  "asfalto": "#4A4A4A",
+  "carril": "#E3E1DC",
+  "corte": "#E6DFCF",
+  "codigo": "#EEEEEE",
+  "tarjeta": "#FFFFFF",
+  "borde": "#6B6B6B",
+  "rayado": "#5A6170",
+  "obra": "#E3A33B",
+  "blanco": "#FFFFFF"
+ },
+ "cabecera": {
+  "supra": "Guías de estudio · Activos viales · Guía 1 · Mapeos de EF Core",
+  "ata": "**Celdas 14 y 15 de la LG-01E.** Hoja compañera del póster: sus dos postes completos, con la configuración y lo que queda en la base (ad.)"
+ },
+ "portico": {
+  "viga": "Si se busca por lo que se necesita:",
+  "panel": {
+   "letra": "E",
+   "necesidad": "leer lo que calcula la base, con una función",
+   "filas_txt": "filas 14 y 15",
+   "filas": [
+    14,
+    15
+   ]
+  },
+  "alto_viga": 60
+ },
+ "pasillo": 40,
+ "casos": [
+  {
+   "n": 14,
+   "caso": "Entidad sin clave",
+   "vial": "Bacheos de un tramo que devuelve una función de la base",
+   "duenio": "T-N2.7.6",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasNoKey()",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".ToTable(\"BacheosDeTramo\", t => t",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".ExcludeFromMigrations())",
+     "union": ""
+    },
+    {
+     "modo": "texto",
+     "t": "y la lectura con",
+     "union": ", ",
+     "cola_tras_codigo": true
+    },
+    {
+     "modo": "codigo",
+     "t": "FromSql($\"SELECT * FROM bacheos_de_tramo({tramoId})\")",
+     "union": " "
+    }
+   ],
+   "base": "Ninguna tabla `BacheosDeTramo` (L2000); la función `bacheos_de_tramo`, que crea la migración con `migrationBuilder.Sql` (L2001). El `Where` de LINQ va alrededor de la función, con el `Guid` como parámetro (L2002-L2008), y no queda ninguna entidad seguida (L2011). Con sólo `HasNoKey()`, la migración crea la tabla `BacheosDeTramo` (paso 24, L2094-L2095)",
+   "notas": [],
+   "uso": {
+    "etiqueta": "La consulta que la usa (`Fila14EntidadSinClave.cs` L78-L80)",
+    "codigo": [
+     "BacheosDeTramo",
+     ".FromSql($\"SELECT * FROM bacheos_de_tramo({tramoId})\")",
+     ".Where(b => b.AreaM2 > 1m)"
+    ],
+    "sql_etiqueta": "El SQL que sale (L2004-L2008)",
+    "sql": [
+     "SELECT a.\"AreaM2\", a.\"BacheoId\", a.\"InicioKm\"",
+     "FROM (",
+     "    SELECT * FROM bacheos_de_tramo(@p0)",
+     ") AS a",
+     "WHERE a.\"AreaM2\" > 1.0"
+    ],
+    "sql_lineas": [
+     2004,
+     2005,
+     2006,
+     2007,
+     2008
+    ],
+    "archivo": "Fila14EntidadSinClave.cs",
+    "lineas": [
+     78,
+     80
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "caso": "Función mapeada",
+   "vial": "Área bacheada de un tramo, calculada en la base",
+   "duenio": "T-N2.7.6",
+   "config": [
+    {
+     "modo": "codigo",
+     "t": "HasDbFunction(…)",
+     "union": ""
+    },
+    {
+     "modo": "codigo",
+     "t": ".HasName(\"area_bacheada_m2\")",
+     "union": ""
+    },
+    {
+     "modo": "texto",
+     "t": "sobre un método estático, que fuera de una consulta lanza `NotSupportedException`",
+     "union": " "
+    }
+   ],
+   "base": "La función `area_bacheada_m2`, que crea la migración con `migrationBuilder.Sql` (L2071). El `Select` la llama dentro del SQL: `area_bacheada_m2(t.\"Id\")` (L2073); un tramo sin bacheos da 0 (L2077). Fuera de LINQ, `NotSupportedException` (L2078)",
+   "notas": [],
+   "uso": {
+    "etiqueta": "La consulta que la usa (`Fila15FuncionMapeada.cs` L63-L65)",
+    "codigo": [
+     "Tramos",
+     ".OrderBy(t => t.Codigo)",
+     ".Select(t => new { t.Codigo, AreaM2 = AreaBacheadaM2(t.Id) })"
+    ],
+    "sql_etiqueta": "El SQL que sale (L2073-L2075)",
+    "sql": [
+     "SELECT t.\"Codigo\", area_bacheada_m2(t.\"Id\") AS \"AreaM2\"",
+     "FROM \"Tramos\" AS t",
+     "ORDER BY t.\"Codigo\""
+    ],
+    "sql_lineas": [
+     2073,
+     2074,
+     2075
+    ],
+    "archivo": "Fila15FuncionMapeada.cs",
+    "lineas": [
+     63,
+     65
+    ],
+    "previos": [
+     {
+      "etiqueta": "El método que se mapea (`Fila15FuncionMapeada.cs` L30)",
+      "archivo": "Fila15FuncionMapeada.cs",
+      "lineas": [
+       30,
+       30
+      ],
+      "codigo": [
+       "public static decimal AreaBacheadaM2(Guid tramoId)",
+       "=> throw new NotSupportedException(",
+       "\"Sólo dentro de una consulta de LINQ.\");"
+      ]
+     },
+     {
+      "etiqueta": "Lo que va dentro de `HasDbFunction(…)` (`Fila15FuncionMapeada.cs` L39-L40)",
+      "archivo": "Fila15FuncionMapeada.cs",
+      "lineas": [
+       39,
+       40
+      ],
+      "codigo": [
+       "modelBuilder.HasDbFunction(typeof(Fila15Context)",
+       ".GetMethod(nameof(AreaBacheadaM2))!)",
+       ".HasName(\"area_bacheada_m2\");"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "leyenda": {
+  "titulo": "Cómo leer esta hoja",
+  "items": [
+   [
+    "panel",
+    "Lo que se necesita (L10); el carril lleva a sus filas (ad.)"
+   ],
+   [
+    "escudo",
+    "Número de fila del anexo (ad.)"
+   ],
+   [
+    "placa",
+    "«Configuración» muestra la configuración esencial de cada fila: la línea que se escribe al configurar el modelo. El código completo, que compila y migra, está en EJ-N2.15 (`Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`)."
+   ],
+   [
+    "corte",
+    "«Qué queda en la base» es lo que se leyó en el catálogo de PostgreSQL después de aplicar la migración de esa fila. Entre paréntesis va la línea de `SALIDA.md` de EJ-N2.15 que lo muestra."
+   ],
+   [
+    "duenio",
+    "El tema que la explica, su dueño (L6)"
+   ],
+   [
+    "texto",
+    "→ T-N2.7.6 es «SQL propio desde EF Core: consultas, funciones y procedimientos», en la parte 2 de la guía, «Persistencia con EF Core» (ad.)"
+   ],
+   [
+    "uso",
+    "El código de EJ-N2.15 que usa la fila, con su archivo y sus líneas, y el SQL que sale, con sus líneas de `SALIDA.md` (ad.)"
+   ],
+   [
+    "texto",
+    "ad. = adaptado; lo demás es literal del anexo. (L6) y (L10), sin `SALIDA.md`, son líneas del anexo"
+   ]
+  ]
+ },
+ "rotulo": [
+  "HC-01E · Guía 1 · Lo que se mapea fuera de las tablas · versión 1.1 · 2026-12-21",
+  "La guía fija EF Core 10.0.12 con Npgsql 10.0.3",
+  "Los nombres de clases, tablas y datos son ILUSTRATIVOS: cada fila es un modelo mínimo que muestra un solo mapeo."
+ ]
+}

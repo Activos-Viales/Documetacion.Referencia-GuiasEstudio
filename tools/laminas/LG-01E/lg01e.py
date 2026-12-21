@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LG-01E · generador del póster «Mapeos de EF Core» (guía 1).
+"""LG-01E 1.4 · generador del póster «Mapeos de EF Core» (guía 1).
 
 Lee ../LG-01E.def.json y escribe ../LG-01E.svg. Usa sólo la biblioteca estándar.
 El SVG nunca se edita a mano: toda corrección va en la definición.
@@ -123,7 +123,7 @@ def envolver(cs, w):
             partido = True
         est = p[0][1:]
         if cur and p[0][1] == 'mono' and cur[-1][1] != 'mono':
-            est = cur[-1][1:]  # v1.1: el espacio va con la prosa que lo precede
+            est = cur[-1][1:]  # v1.1 (H11): el espacio va con la prosa que lo precede
         sp = ancho(' ', est[0], est[1], est[2])
         if cur and cw + sp + pw > w:
             renglones.append((_unir(cur), cw, False))
@@ -306,7 +306,8 @@ class Lamina:
         hc = L.medir(c['caso'], tw, 'T2', inter=1.15)[0]
         hv = L.medir(c['vial'], tw, 'T3', inter=1.15)[0]
         hver = 46 * INTER if c.get('ver') else 0
-        cab = max(146, 10 + hc + hv + 6, 18 + dh + 6 + hver + 4)
+        hhoja = 46 * INTER if c.get('hoja') else 0  # v1.5: la remisión a la hoja compañera, bajo el dueño
+        cab = max(146, 10 + hc + hv + 6, 18 + dh + 6 + hver + hhoja + 4)
         tarjeta = L.rect(pre, x, y, w, 10, P['tarjeta'], P['borde'], 3, 14, rol='poste', fig='poste')
         L.escudo(pre + '-esc', x + 20, y + 13, 130, 120, c['n'], 76)
         yy = y + 10
@@ -319,8 +320,12 @@ class Lamina:
             vw = L.medir(c['ver'], 9999, 'T5')[1] + 2
             L.texto(pre + '-ver', c['ver'], x + w - pad - vw, y + 18 + dh + 6, vw, 'T5', P['tinta'], P['tarjeta'],
                     rol='ver')
+        if c.get('hoja'):
+            hw = L.medir('**%s**' % c['hoja'], 9999, 'T5', negrita=True)[1] + 2
+            L.texto(pre + '-hoja', '**%s**' % c['hoja'], x + w - pad - hw, y + 18 + dh + 6 + hver, hw, 'T5', P['tinta'],
+                    P['tarjeta'], rol='hoja', negrita=True)
         partes['cabeza'] = (y, y + cab)
-        if solo_cabeza:  # v1.3: la forma mínima, sólo la cabeza; el detalle, en el dueño
+        if solo_cabeza:  # v1.3 (H4): la forma mínima de §3.3.4, sólo la cabeza; el detalle, en el dueño
             tarjeta['h'] = cab
             if dibujar:
                 self.obra_postes[c['n']] = dict(caja=(x, y, x + w, y + cab), partes=partes)
@@ -334,7 +339,7 @@ class Lamina:
         for k, e in enumerate(c['config']):
             union = e['union'] if k else ''
             cola = union.strip()
-            if cola and anterior is not None and c['config'][k - 1]['modo'] != 'codigo':  # v1.1
+            if cola and anterior is not None and c['config'][k - 1]['modo'] != 'codigo':  # v1.1 (H5)
                 # la puntuación de la unión cierra el renglón anterior
                 L.textos[anterior]['md'] += cola
                 r = L.textos[anterior]['renglones'][-1]
@@ -383,10 +388,10 @@ class Lamina:
             partes['sin_base'] = (yb, yy)
             yy += 14
         if c.get('alternativa'):
-            # v1.1: en el anexo va en «Qué queda en la base»; placa propia bajo el corte
+            # v1.1 (H9): en el anexo va en «Qué queda en la base»; placa propia bajo el corte
             ya = yy
             amd = c['alternativa'].replace('Alternativa:', '**Alternativa:**', 1)
-            # con la forma y el cuerpo de la placa de `CASCADE` de la fila 1
+            # con la forma y el cuerpo de la placa de `CASCADE` de la fila 1 (apartamiento A17)
             ha = L.medir(amd, w - 2 * pad - 56, 'T5', px_mono=46)[0]
             L.rect(pre + '-altp', x + pad, ya, w - 2 * pad, ha + 20, P['tarjeta'], P['borde'], 2, 4, rol='nota',
                    fig='nota')
@@ -442,7 +447,7 @@ class Lamina:
         for le, ns in d['carriles'].items():
             for n in (sum(ns, []) if ns and isinstance(ns[0], list) else ns):
                 letra_de[n] = le
-        for n in enobra:  # v1.3: las filas en obra llevan la letra de su panel
+        for n in enobra:  # v1.3 (H1): las filas en obra llevan la letra de su panel
             letra_de[n] = obra['panel']['letra']
         for k in range(tb['columnas'] * tb['filas']):
             fila, col = divmod(k, tb['columnas'])
@@ -457,11 +462,15 @@ class Lamina:
             self.escudo('celda%02d-esc' % n, cx + 16, cy + 18, 70, 94, n, 46)
             le = letra_de.get(n, 'banquina')
             tx, tw = cx + 96, cw - 8 - 96 - 8
-            # v1.1: las filas del panel blanco llevan su marca, no la letra del carril donde cuelgan;
+            # v1.1 (H1, H3): las filas del panel blanco llevan su marca, no la letra del carril donde cuelgan;
             # la que no es un mapeo lleva sólo el rayado de su marco
             blanco = n in d['portico']['blanco']['filas']
             marca = 'rayado' if le == 'banquina' else (d['portico']['blanco']['t1'] if blanco else le)
-            mw = 110 if le == 'banquina' else (ancho(marca, 'cond', True, 46) + 40 if blanco else 64)
+            # v1.4: las filas en obra remiten a la hoja compañera que lleva sus postes completos
+            remite = obra.get('remite') if n in enobra else None
+            if remite:
+                marca = '%s %s' % (le, remite['t'])
+            mw = 110 if le == 'banquina' else (ancho(marca, 'cond', True, 46) + 40 if blanco or remite else 64)
             ty = cy + 6 + 46 * INTER + 3
             if self.medir('**%s**' % c['vial'], tw, 'T5')[0] <= 46 * INTER:
                 h1 = self.texto('celda%02d-v' % n, '**%s**' % c['vial'], tx, cy + 6, tw, 'T5', P['tinta'], P['tarjeta'],
@@ -477,7 +486,7 @@ class Lamina:
                     k -= 1
                 l2 = '**%s** · %s' % (' '.join(pal[k:]), c['caso'])
                 if self.medir(l2, 9999, 'T5')[1] > tw - mw - 10:
-                    # v1.3: si el resto no entra con el caso, el ejemplo se corta con «[…]» (entero en su
+                    # v1.3 (H1): si el resto no entra con el caso, el ejemplo se corta con «[…]» (entero en su
                     # cabeza) y el caso va solo en el segundo renglón
                     while k > 1 and ancho(' '.join(pal[:k]) + ' […]', 'cond', True, 46) > tw:
                         k -= 1
@@ -489,7 +498,7 @@ class Lamina:
                            caja=(cx + 4, cy, cx + cw - 4, cy + ch))
             if le == 'banquina':
                 self.rect('celda%02d-l' % n, cx + cw - 4 - 14 - mw, ty, mw, 54, 'url(#rayado)', rol='letra_banq', obst=True)
-            elif blanco:
+            elif blanco or remite:
                 self.rect('celda%02d-l' % n, cx + cw - 4 - 14 - mw, ty, mw, 54, P['blanco'], P['tinta'], 4, 6, rol='letra',
                           obst=True)
                 self.texto('celda%02d-lt' % n, '**%s**' % marca, cx + cw - 4 - 14 - mw, ty + 27 + 0.28 * 46 - 46, mw, 'T5',
@@ -497,7 +506,8 @@ class Lamina:
                            caja=(cx + cw - 18 - mw, ty, cx + cw - 18, ty + 54), propio='celda%02d-l' % n)
             else:
                 self.letra('celda%02d-l' % n, cx + cw - 4 - 14 - 54, ty, 54, le, 46)
-            self.celdas[n] = dict(caja=(cx + 4, cy, cx + cw - 4, cy + ch), letra=le, marca=marca)
+            self.celdas[n] = dict(caja=(cx + 4, cy, cx + cw - 4, cy + ch), letra=le, marca=marca,
+                                  remite=remite['id'] if remite else None)
         self.zonas_usadas['A2'] = (x0, y0, x1, gy + 3 * ch + 12)
         # P: pórtico
         x0, x1, y0, y1 = Z['P']
@@ -562,7 +572,7 @@ class Lamina:
         self.rect('panelD2', zx0, yb, zx1 - zx0, hb, P['tarjeta'], P['tinta'], 5, 6, rol='panel_blanco', fig='panel_blanco')
         npx2, nfam2, _ = d['niveles']['T2']
         self.rect('panelD2-m', zx0 + 16, yb + 8, ancho(pb['t1'], nfam2, True, npx2) + 28, npx2 * INTER + 4, P['blanco'],
-                  P['tinta'], 4, 6, rol='letra', obst=True)  # v1.1: la misma marca que en el tablero
+                  P['tinta'], 4, 6, rol='letra', obst=True)  # v1.1 (H1): la misma marca que en el tablero
         self.texto('panelD2-1', '**%s**' % pb['t1'], zx0 + 30, yb + 10, zx1 - zx0 - 60, 'T2', P['tinta'], P['tarjeta'],
                    rol='panel_blanco', caja=(zx0, yb, zx1, yb + hb), propio='panelD2-m')
         self.texto('panelD2-2', pb['t2'], zx0 + 30, yb + 10 + 64 * INTER, zx1 - zx0 - 60, 'T3', P['tinta'], P['tarjeta'],
@@ -576,7 +586,7 @@ class Lamina:
         hq = self.poste(casos[13], zx0 + 40, yq + 40, zx1 - zx0 - 80, dibujar=False)
         self.rayado('banquina', zx0, yq, zx1 - zx0, hq + 80, 'banquina')
         self.rect('banquina-in', zx0 + 34, yq + 34, zx1 - zx0 - 68, hq + 12, d['lienzo']['fondo'], rol='banquina')
-        rq = d['banquina']['rotulo']  # v1.1
+        rq = d['banquina']['rotulo']  # v1.1 (H3)
         wq = ancho(rq, 'cond', True, 46) + 40
         self.rect('banquina-rot', zx0 + 60, yq - 20, wq, 58, d['lienzo']['fondo'], P['rayado'], 3, 4, rol='rotulo_banq',
                   obst=True)
@@ -597,7 +607,7 @@ class Lamina:
             self.texto('R1-t', d['reserva']['nombre'], r1[0] + 30, r1[1] + 60, 1200, 'T5', P['tinta'], d['lienzo']['fondo'],
                        rol='reserva')
         else:
-            # v1.3: la necesidad nueva entra en la reserva como obra: su panel, su carril y las
+            # v1.3 (H1, H4): la necesidad nueva entra en la reserva como obra: su panel, su carril y las
             # cabezas de sus filas lado a lado (forma mínima); lo aprobado no se mueve
             pn, le = obra['panel'], obra['panel']['letra']
             zx0, zx1 = r1[0] + 12, r1[2] - 12
@@ -615,6 +625,9 @@ class Lamina:
             self.triangulo('panel%s-v' % le, (zx0 + zx1) / 2.0, py0 + hp, 90, 30, P['panel'], 'panel')
             ytop = py0 + hp + 30
             ns = sorted(enobra)
+            # v1.5 (P1 de la revisión de la HC-01E): cada cabeza remite a la hoja, no sólo el tablero
+            if obra.get('remite'):
+                enobra = {n: dict(c, hoja=obra['remite']['t']) for n, c in enobra.items()}
             wp, gap = zx1 - zx0 - 32, 16
             hs = [self.poste(enobra[n], 0, 0, wp, dibujar=False, solo_cabeza=True) for n in ns]
             yfin = ytop + 16 + sum(hs) + gap * (len(ns) - 1) + 16
@@ -732,7 +745,7 @@ class Lamina:
         elif tipo == 'panel_blanco':
             self.rect(i, x, y, w, h - 16, P['tarjeta'], P['tinta'], 5, 6, rol='muestra')
             self.path(i + 'v', 'M%s %s L%s %s L%s %s Z' % tuple(map(f1, (x + w / 2 - 22, y + h - 16, x + w / 2 + 22,
-                      y + h - 16, x + w / 2, y + h))), P['tinta'], rol='muestra')  # v1.1: con su punta
+                      y + h - 16, x + w / 2, y + h))), P['tinta'], rol='muestra')  # v1.1 (H6): con su punta
         elif tipo == 'escudo':
             self.path(i, 'M%s %s L%s %s L%s %s Q%s %s %s %s Q%s %s %s %s Z' % tuple(map(f1, (
                 x + w / 2 - 25, y, x + w / 2 + 25, y, x + w / 2 + 25, y + 0.55 * h, x + w / 2 + 25, y + 0.88 * h,
@@ -746,7 +759,7 @@ class Lamina:
             self.leyenda.add('calzada')
         elif tipo == 'duenio':
             self.rect(i, x, y + 4, w, h - 8, P['tarjeta'], P['tinta'], 4, 8, rol='muestra')
-            cy, x1, x2 = y + h / 2.0, x + 18, x + w - 18  # v1.1: la flecha «→» del dueño
+            cy, x1, x2 = y + h / 2.0, x + 18, x + w - 18  # v1.1 (H6): la flecha «→» del dueño
             self.path(i + 'f', 'M%s %s L%s %s L%s %s L%s %s L%s %s L%s %s L%s %s Z' % tuple(map(f1, (
                 x1, cy - 4, x2 - 18, cy - 4, x2 - 18, cy - 12, x2, cy, x2 - 18, cy + 12, x2 - 18, cy + 4, x1, cy + 4))),
                 P['tinta'], rol='muestra')
@@ -770,7 +783,7 @@ class Lamina:
                 x + w / 2 - 30, y + h, x + w / 2 - 30, y + 16, x + w / 2 - 30, y, x + w / 2 - 10, y, x + w / 2, y,
                 x + w / 2 + 10, y, x + w / 2 + 30, y, x + w / 2 + 30, y + 16, x + w / 2 + 30, y + h))),
                 P['tarjeta'], P['tinta'], 3, rol='muestra')
-            self.rect(i + 'r', x + w / 2 - 28, y + 12, 56, 12, P['orla'], rol='muestra')  # v1.1: la franja roja
+            self.rect(i + 'r', x + w / 2 - 28, y + 12, 56, 12, P['orla'], rol='muestra')  # v1.1 (H6): la franja roja
         elif tipo == 'obra':
             self.rect(i, x, y, w, h, 'url(#obra)', P['obra'], 4, 0, rol='muestra', dash='14 8')
             self.leyenda.add('celda_libre')

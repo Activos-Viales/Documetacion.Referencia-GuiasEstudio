@@ -10,7 +10,7 @@ owner: "<responsable del repo de guías>"
 last_review: 2026-12-10
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
-sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
+sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
 traces: [U-N1.0, U-N1.9, U-N1.1, U-N1.10, U-N1.2, U-N1.3, U-N1.4, U-N1.5, U-N1.6, U-N1.7, U-N1.8, T-N1.0.1, T-N1.0.2, T-N1.9.1, T-N1.9.2, T-N1.1.1, T-N1.1.2, T-N1.1.3, T-N1.10.1, T-N1.10.2, T-N1.10.3, T-N1.10.5, T-N1.10.6, T-N1.10.8, T-N1.2.1, T-N1.2.2, T-N1.2.3, T-N1.2.4, T-N1.3.1, T-N1.3.2, T-N1.3.3, T-N1.10.4, T-N1.10.7, T-N1.4.1, T-N1.4.2, T-N1.4.3, T-N1.4.4, T-N1.5.1, T-N1.5.2, T-N1.5.3, T-N1.5.4, T-N1.9.3, T-N1.9.4, T-N1.6.1, T-N1.6.2, T-N1.6.3, T-N1.7.1, T-N1.7.2, T-N1.7.3, EJ-N1.12, EJ-N1.13, EJ-N1.17, EJ-N1.19, EJ-N1.1, EJ-N1.21, EJ-N1.3, EJ-N1.22, EJ-N1.2, EJ-N1.7, EJ-N1.11, EJ-N1.10, EJ-N1.14, EJ-N1.4, EJ-N2.7, EJ-N3.3, EJ-N1.5, EJ-N1.16, EJ-N1.18, EJ-N1.6, EJ-N1.8, EJ-N1.15, EJ-N1.9]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1

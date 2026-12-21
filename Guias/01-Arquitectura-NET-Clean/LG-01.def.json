@@ -1,6 +1,6 @@
 {
  "id": "LG-01",
- "version": "2.2.2",
+ "version": "2.2.3",
  "forma": "pizarra",
  "lienzo": {
   "ancho": 2400,
@@ -202,7 +202,7 @@
   "titulo": "Guía 1 · Arquitectura .NET Clean",
   "arco": "cómo se pasa del alta de un tramo escrita en el esquema que ya conocés (pantalla, servicio y acceso a datos) a una aplicación .NET 10 en capas Clean, con su base, su API y su panel, sabiendo en qué capa va cada pieza y por qué.",
   "pregunta": "¿Dónde va cada pieza del alta de un tramo, y quién puede depender de quién?",
-  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 127 temas · 3 partes",
+  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 128 temas · 3 partes",
   "como_leer": [
    "De arriba abajo, un paso por capítulo, en el orden de lectura de la guía.",
    "A la izquierda, el paso, su pregunta y todos sus temas (id en chico).",
@@ -988,7 +988,7 @@
   {
    "id": "B2",
    "titulo": "Parte 2 · Persistencia con EF Core",
-   "sub": "N2 · 11 pasos · 9 unidades · 30 temas · tres secciones",
+   "sub": "N2 · 11 pasos · 9 unidades · 34 temas · tres secciones",
    "pasos": [
     {
      "n": 14,
@@ -1552,7 +1552,7 @@
   {
    "id": "B3",
    "titulo": "Parte 3 · Las dos puertas: la API y el panel",
-   "sub": "N3 y N4 · 17 pasos · 17 unidades · 55 temas",
+   "sub": "N3 y N4 · 17 pasos · 17 unidades · 56 temas",
    "pasos": [
     {
      "n": 25,
@@ -1731,6 +1731,11 @@
        "T-N4.1.2",
        "Componentes Razor",
        "Parámetros, eventos y binding · no es la página: sin @page no hay ruta."
+      ],
+      [
+       "T-N4.1.3",
+       "Interactive Server frente a WebAssembly",
+       "Complementario: dónde corre y cómo llega a los datos · no es EF Core en el navegador."
       ]
      ]
     },
@@ -2566,5 +2571,5 @@
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
- "rotulo": "LG-01 2.2.2 · pizarra · 2026-12-16"
+ "rotulo": "LG-01 2.2.3 · pizarra · 2026-12-21"
 }

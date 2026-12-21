@@ -99,6 +99,14 @@ Es el póster «Mapeos de EF Core», esta tabla dibujada para buscar: un pórtic
 
 Archivos: [LG-01E-pantalla.png](LG-01E-pantalla.png) (pantalla), [LG-01E.png](LG-01E.png) (impresión), [LG-01E.svg](LG-01E.svg) y su definición, [LG-01E.def.json](LG-01E.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
 
+**Hoja compañera, HC-01E.**
+
+![HC-01E](HC-01E-pantalla.png)
+
+Es la hoja «Lo que se mapea fuera de las tablas»: las filas 14 y 15, que el póster deja en el tramo en obra, con sus postes completos. Para cada una muestra la configuración, lo que queda en la base, la consulta que la usa y el SQL que sale, todo de EJ-N2.15; su tema dueño es [T-N2.7.6](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6). En la LG-01E, las celdas y las cabezas 14 y 15 remiten a ella con «→ HC-01E».
+
+Archivos: [HC-01E-pantalla.png](HC-01E-pantalla.png) (pantalla), [HC-01E.png](HC-01E.png) (impresión), [HC-01E.svg](HC-01E.svg) y su definición, [HC-01E.def.json](HC-01E.def.json). Toda corrección va en la definición; el generador está en [`tools/laminas/`](../../tools/laminas/).
+
 **Fuentes.**
 - EJ-N2.15: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, revisión `af1043c`, corrida el 2026-12-09.
 - Documentación de EF Core, consultada el 2026-12-08: relaciones, https://learn.microsoft.com/en-us/ef/core/modeling/relationships; tipos complejos, https://learn.microsoft.com/en-us/ef/core/modeling/complex-types; herencia, https://learn.microsoft.com/en-us/ef/core/modeling/inheritance; claves, https://learn.microsoft.com/en-us/ef/core/modeling/keys; índices, https://learn.microsoft.com/en-us/ef/core/modeling/indexes; conversiones, https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions; filtros globales, https://learn.microsoft.com/en-us/ef/core/querying/filters.

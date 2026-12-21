@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    La implementación del lado del navegador. En una Blazor Web App real vive en el proyecto .Client (el que se
+    descarga al navegador); aquí es una biblioteca común para probarla sin navegador. HttpClient y
+    System.Net.Http.Json vienen con .NET: no hace falta ningún paquete. No referencia EF Core: desde el
+    navegador no se llega a la base.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tramos.Cliente</RootNamespace>
+    <AssemblyName>Tramos.Cliente</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EJ-N4.22.Tramos.Contracts\EJ-N4.22.Tramos.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>
