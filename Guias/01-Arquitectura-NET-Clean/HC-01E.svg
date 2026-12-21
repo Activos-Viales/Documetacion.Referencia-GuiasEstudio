@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4961" height="3508" viewBox="0 0 4961 3508">
+<title>HC-01E · Lo que se mapea fuera de las tablas · versión 1.1</title>
+<defs>
+<pattern id="rayado" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="36" height="36" fill="#FFFFFF"/><rect width="14" height="36" fill="#5A6170"/></pattern>
+<pattern id="obra" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="60" height="60" fill="#FFFFFF"/><rect width="30" height="60" fill="#E3A33B"/></pattern>
+</defs>
+<rect id="fondo" x="0" y="0" width="4961" height="3508" rx="0" fill="#FBFAF6"/>
+<rect id="viga" x="60" y="393.4" width="4841" height="60" rx="0" fill="#5A6170"/>
+<rect id="panelE" x="60" y="453.4" width="4841" height="189" rx="0" fill="#00704A"/>
+<rect id="panelE-l" x="84" y="477.4" width="110" height="110" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="panelE-v0" d="M1223.2 642.4 L1313.2 642.4 L1268.2 672.4 Z" fill="#00704A"/>
+<path id="panelE-v1" d="M3647.8 642.4 L3737.8 642.4 L3692.8 672.4 Z" fill="#00704A"/>
+<rect id="carrilE" x="60" y="672.4" width="4841" height="2019.8" rx="0" fill="#E3E1DC"/>
+<rect id="p14" x="76" y="688.4" width="2384.5" height="1737" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p14-placa" x="94" y="837.8" width="2348.5" height="428.4" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p14-esc" d="M96 701.4 L226 701.4 L226 767.4 Q226 807 161 821.4 Q96 807 96 767.4 Z" fill="#1F2328"/>
+<rect id="p14-due" x="2145.4" y="706.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p14-calz" x="79" y="1280.2" width="2378.5" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p14-corte" x="79" y="1316.2" width="2378.5" height="285.6" rx="0" fill="#E6DFCF"/>
+<rect id="p14-uso" x="94" y="1615.8" width="2348.5" height="789.6" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p14-uso-b" x="94" y="1615.8" width="18" height="789.6" rx="0" fill="#00704A"/>
+<rect id="p15" x="2500.5" y="688.4" width="2384.5" height="1971.8" rx="14" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="3"/>
+<rect id="p15-placa" x="2518.5" y="837.8" width="2348.5" height="262" rx="8" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<path id="p15-esc" d="M2520.5 701.4 L2650.5 701.4 L2650.5 767.4 Q2650.5 807 2585.5 821.4 Q2520.5 807 2520.5 767.4 Z" fill="#1F2328"/>
+<rect id="p15-due" x="4569.9" y="706.4" width="297.1" height="76" rx="10" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect id="p15-calz" x="2503.5" y="1113.8" width="2378.5" height="36" rx="0" fill="#4A4A4A"/>
+<rect id="p15-corte" x="2503.5" y="1149.8" width="2378.5" height="223.2" rx="0" fill="#E6DFCF"/>
+<rect id="p15-uso" x="2518.5" y="1387" width="2348.5" height="1253.2" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="p15-uso-b" x="2518.5" y="1387" width="18" height="1253.2" rx="0" fill="#00704A"/>
+<rect id="bordeE-i" x="60" y="672.4" width="8" height="2003.8" rx="0" fill="#4A4A4A"/>
+<rect id="bordeE-d" x="4893" y="672.4" width="8" height="2003.8" rx="0" fill="#4A4A4A"/>
+<rect id="finE" x="60" y="2676.2" width="4841" height="16" rx="0" fill="#4A4A4A"/>
+<rect id="m-panel-2821" x="60" y="2821.8" width="140" height="56" rx="0" fill="#00704A"/>
+<path id="m-escudo-2891" d="M105 2891.6 L155 2891.6 L155 2922.4 Q155 2940.9 130 2947.6 Q105 2940.9 105 2922.4 Z" fill="#1F2328"/>
+<rect id="m-placa-2961" x="60" y="2961.4" width="140" height="56" rx="6" fill="#EEEEEE" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="m-corte-2821" x="1693.7" y="2821.8" width="140" height="14" rx="0" fill="#4A4A4A"/>
+<rect id="m-corte-2821b" x="1693.7" y="2835.8" width="140" height="42" rx="0" fill="#E6DFCF"/>
+<rect id="m-duenio-3011" x="1693.7" y="3015.2" width="140" height="48" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<path id="m-duenio-3011f" d="M1711.7 3035.2 L1797.7 3035.2 L1797.7 3027.2 L1815.7 3039.2 L1797.7 3051.2 L1797.7 3043.2 L1711.7 3043.2 Z" fill="#1F2328"/>
+<rect id="m-uso" x="3327.3" y="2821.8" width="140" height="56" rx="4" fill="#FFFFFF" stroke="#6B6B6B" stroke-width="2"/>
+<rect id="m-uso-b" x="3327.3" y="2821.8" width="14" height="56" rx="0" fill="#00704A"/>
+<rect id="rotulo-l" x="60" y="3298" width="4841" height="3" rx="0" fill="#6B6B6B"/>
+<text id="supra-0" x="60" y="106" fill="#5A6170" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Guías de estudio · Activos viales · Guía 1 · Mapeos de EF Core</tspan></text>
+<text id="titulo-0" x="60" y="251.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="140" font-weight="bold">Lo que se mapea fuera de las tablas</tspan></text>
+<text id="ata-0" x="60" y="347.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52" font-weight="bold">Celdas 14 y 15 de la LG-01E.</tspan><tspan font-family="DejaVu Sans Condensed" font-size="52"> Hoja compañera del póster: sus dos postes completos, con la configuración y lo que queda en la base (ad.)</tspan></text>
+<text id="viga-t-0" x="90" y="438" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Si se busca por lo que se necesita:</tspan></text>
+<text id="panelE-l-t-0" x="114.9" y="559" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">E</tspan></text>
+<text id="panelE-n-0" x="220" y="545.4" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">leer lo que calcula la base, con una función</tspan></text>
+<text id="panelE-f-0" x="220" y="612.8" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">filas 14 y 15</tspan></text>
+<text id="p14-esc-n-0" x="112" y="780.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">14</tspan></text>
+<text id="p14-caso-0" x="252" y="762.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Entidad sin clave</tspan></text>
+<text id="p14-vial-0" x="252" y="824" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Bacheos de un tramo que devuelve una función de la base</tspan></text>
+<text id="p14-due-t-0" x="2163.4" y="762.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.6</tspan></text>
+<text id="p14-cfg0-0" x="114" y="915.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasNoKey()</tspan></text>
+<text id="p14-cfg1-0" x="114" y="999" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.ToTable("BacheosDeTramo", t =&gt; t</tspan></text>
+<text id="p14-cfg2-0" x="114" y="1082.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.ExcludeFromMigrations())</tspan></text>
+<text id="p14-cfg3-0" x="114" y="1153.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">y la lectura con</tspan></text>
+<text id="p14-cfg4-0" x="114" y="1233" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">FromSql($"SELECT * FROM bacheos_de_tramo({tramoId})")</tspan></text>
+<text id="p14-base-0" x="94" y="1382.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Ninguna tabla </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">BacheosDeTramo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L2000); la función </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">bacheos_de_tramo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, que crea la migración con</tspan></text>
+<text id="p14-base-1" x="94" y="1444.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">migrationBuilder.Sql</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L2001). El </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Where</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> de LINQ va alrededor de la función, con el </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Guid</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> como</tspan></text>
+<text id="p14-base-2" x="94" y="1507" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">parámetro (L2002-L2008), y no queda ninguna entidad seguida (L2011). Con sólo </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">HasNoKey()</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, la</tspan></text>
+<text id="p14-base-3" x="94" y="1569.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">migración crea la tabla </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">BacheosDeTramo</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (paso 24, L2094-L2095)</tspan></text>
+<text id="p14-uso-t-0" x="134" y="1671.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">La consulta que la usa (</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Fila14EntidadSinClave.cs</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> L78-L80)</tspan></text>
+<text id="p14-uso-c0-0" x="134" y="1751.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">BacheosDeTramo</tspan></text>
+<text id="p14-uso-c1-0" x="134" y="1829.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.FromSql($"SELECT * FROM bacheos_de_tramo({tramoId})")</tspan></text>
+<text id="p14-uso-c2-0" x="134" y="1907.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.Where(b =&gt; b.AreaM2 &gt; 1m)</tspan></text>
+<text id="p14-uso-st-0" x="134" y="1981.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">El SQL que sale (L2004-L2008)</tspan></text>
+<text id="p14-uso-s0-0" x="134" y="2061.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">SELECT a."AreaM2", a."BacheoId", a."InicioKm"</tspan></text>
+<text id="p14-uso-s1-0" x="134" y="2139.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">FROM (</tspan></text>
+<text id="p14-uso-s2-0" x="134" y="2217.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">    SELECT * FROM bacheos_de_tramo(@p0)</tspan></text>
+<text id="p14-uso-s3-0" x="134" y="2295.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">) AS a</tspan></text>
+<text id="p14-uso-s4-0" x="134" y="2373.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">WHERE a."AreaM2" &gt; 1.0</tspan></text>
+<text id="p15-esc-n-0" x="2536.5" y="780.7" fill="#FFFFFF" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="76" font-weight="bold">15</tspan></text>
+<text id="p15-caso-0" x="2676.5" y="762.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="64" font-weight="bold">Función mapeada</tspan></text>
+<text id="p15-vial-0" x="2676.5" y="824" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">Área bacheada de un tramo, calculada en la base</tspan></text>
+<text id="p15-due-t-0" x="4587.9" y="762.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">→ T-N2.7.6</tspan></text>
+<text id="p15-cfg0-0" x="2538.5" y="915.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">HasDbFunction(…)</tspan></text>
+<text id="p15-cfg1-0" x="2538.5" y="999" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="64">.HasName("area_bacheada_m2")</tspan></text>
+<text id="p15-cfg2-0" x="2538.5" y="1070.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52">sobre un método estático, que fuera de una consulta lanza </tspan><tspan font-family="DejaVu Sans Mono" font-size="52">NotSupportedException</tspan></text>
+<text id="p15-base-0" x="2518.5" y="1215.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">La función </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">area_bacheada_m2</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48">, que crea la migración con </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">migrationBuilder.Sql</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L2071). El </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Select</tspan></text>
+<text id="p15-base-1" x="2518.5" y="1278.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">la llama dentro del SQL: </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">area_bacheada_m2(t."Id")</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L2073); un tramo sin bacheos da 0 (L2077).</tspan></text>
+<text id="p15-base-2" x="2518.5" y="1340.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="48">Fuera de LINQ, </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">NotSupportedException</tspan><tspan font-family="DejaVu Sans Condensed" font-size="48"> (L2078)</tspan></text>
+<text id="p15-uso-p0-t-0" x="2558.5" y="1443" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">El método que se mapea (</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Fila15FuncionMapeada.cs</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> L30)</tspan></text>
+<text id="p15-uso-p0-c0-0" x="2558.5" y="1522.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">public static decimal AreaBacheadaM2(Guid tramoId)</tspan></text>
+<text id="p15-uso-p0-c1-0" x="2558.5" y="1600.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">=&gt; throw new NotSupportedException(</tspan></text>
+<text id="p15-uso-p0-c2-0" x="2558.5" y="1678.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">"Sólo dentro de una consulta de LINQ.");</tspan></text>
+<text id="p15-uso-p1-t-0" x="2558.5" y="1752.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">Lo que va dentro de </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">HasDbFunction(…)</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> (</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Fila15FuncionMapeada.cs</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> L39-L40)</tspan></text>
+<text id="p15-uso-p1-c0-0" x="2558.5" y="1832.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">modelBuilder.HasDbFunction(typeof(Fila15Context)</tspan></text>
+<text id="p15-uso-p1-c1-0" x="2558.5" y="1910.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.GetMethod(nameof(AreaBacheadaM2))!)</tspan></text>
+<text id="p15-uso-p1-c2-0" x="2558.5" y="1988.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.HasName("area_bacheada_m2");</tspan></text>
+<text id="p15-uso-t-0" x="2558.5" y="2062.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">La consulta que la usa (</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Fila15FuncionMapeada.cs</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold"> L63-L65)</tspan></text>
+<text id="p15-uso-c0-0" x="2558.5" y="2142.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">Tramos</tspan></text>
+<text id="p15-uso-c1-0" x="2558.5" y="2220.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.OrderBy(t =&gt; t.Codigo)</tspan></text>
+<text id="p15-uso-c2-0" x="2558.5" y="2298.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">.Select(t =&gt; new { t.Codigo, AreaM2 = AreaBacheadaM2(t.Id) })</tspan></text>
+<text id="p15-uso-st-0" x="2558.5" y="2372.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">El SQL que sale (L2073-L2075)</tspan></text>
+<text id="p15-uso-s0-0" x="2558.5" y="2452.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">SELECT t."Codigo", area_bacheada_m2(t."Id") AS "AreaM2"</tspan></text>
+<text id="p15-uso-s1-0" x="2558.5" y="2530.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">FROM "Tramos" AS t</tspan></text>
+<text id="p15-uso-s2-0" x="2558.5" y="2608.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="60">ORDER BY t."Codigo"</tspan></text>
+<text id="ley-tit-0" x="60" y="2794.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="52" font-weight="bold">Cómo leer esta hoja</tspan></text>
+<text id="ley-panel-0-0" x="220" y="2865.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Lo que se necesita (L10); el carril lleva a sus filas (ad.)</tspan></text>
+<text id="ley-escudo-1-0" x="220" y="2935.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Número de fila del anexo (ad.)</tspan></text>
+<text id="ley-placa-2-0" x="220" y="3005.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">«Configuración» muestra la configuración esencial de cada fila: la</tspan></text>
+<text id="ley-placa-2-1" x="220" y="3065.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">línea que se escribe al configurar el modelo. El código completo,</tspan></text>
+<text id="ley-placa-2-2" x="220" y="3125" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">que compila y migra, está en EJ-N2.15</tspan></text>
+<text id="ley-placa-2-3" x="220" y="3184.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">(</tspan><tspan font-family="DejaVu Sans Mono" font-size="46">Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">).</tspan></text>
+<text id="ley-corte-3-0" x="1853.7" y="2865.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">«Qué queda en la base» es lo que se leyó en el catálogo de</tspan></text>
+<text id="ley-corte-3-1" x="1853.7" y="2925.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">PostgreSQL después de aplicar la migración de esa fila. Entre</tspan></text>
+<text id="ley-corte-3-2" x="1853.7" y="2985.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">paréntesis va la línea de </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> de EJ-N2.15 que lo muestra.</tspan></text>
+<text id="ley-duenio-4-0" x="1853.7" y="3055.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">El tema que la explica, su dueño (L6)</tspan></text>
+<text id="ley-texto-5-0" x="1693.7" y="3125" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">→ T-N2.7.6 es «SQL propio desde EF Core: consultas, funciones y</tspan></text>
+<text id="ley-texto-5-1" x="1693.7" y="3184.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">procedimientos», en la parte 2 de la guía, «Persistencia con EF Core»</tspan></text>
+<text id="ley-texto-5-2" x="1693.7" y="3244.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">(ad.)</tspan></text>
+<text id="ley-uso-6-0" x="3487.3" y="2865.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">El código de EJ-N2.15 que usa la fila, con su archivo y sus líneas,</tspan></text>
+<text id="ley-uso-6-1" x="3487.3" y="2925.6" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">y el SQL que sale, con sus líneas de </tspan><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46"> (ad.)</tspan></text>
+<text id="ley-texto-7-0" x="3327.3" y="2995.4" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">ad. = adaptado; lo demás es literal del anexo. (L6) y (L10), sin</tspan></text>
+<text id="ley-texto-7-1" x="3327.3" y="3055.2" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="46">SALIDA.md</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46">, son líneas del anexo</tspan></text>
+<text id="rotulo-0-0" x="60" y="3364" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" font-weight="bold">HC-01E · Guía 1 · Lo que se mapea fuera de las tablas · versión 1.1 · 2026-12-21</tspan></text>
+<text id="rotulo-1-0" x="3913.1" y="3364" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">La guía fija EF Core 10.0.12 con Npgsql 10.0.3</tspan></text>
+<text id="rotulo-2-0" x="2367.3" y="3423.8" fill="#1F2328" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46">Los nombres de clases, tablas y datos son ILUSTRATIVOS: cada fila es un modelo mínimo que muestra un solo mapeo.</tspan></text>
+</svg>

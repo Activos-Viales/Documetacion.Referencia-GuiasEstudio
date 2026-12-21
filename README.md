@@ -30,7 +30,7 @@ Alrededor de las guías:
 - el [mapa conceptual](02-Mapa-Conceptual/README.md#mc-que-es) ubica: la lámina del conjunto (LC-00), [qué aplicar desde cada situación](02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md), las [preguntas de consulta](02-Mapa-Conceptual/Preguntas-De-Consulta.md) y las [rutas de lectura](02-Mapa-Conceptual/Rutas-De-Lectura.md);
 - [métodos y marcos](03-Metodos-Y-Marcos/README.md) compara la línea tradicional con la de SDD sobre la misma arquitectura;
 - los [anexos](Anexos/Glosario.md): el glosario común y las [listas de verificación](Anexos/Listas-De-Verificacion/README.md) de las guías 2 y 5;
-- el [temario](00-Temario/README.md), versión 2.3: cada unidad y cada tema, con su objetivo, su marca PPS y la pregunta que lo identifica; cada id lleva a su sección.
+- el [temario](00-Temario/README.md), versión 2.4: cada unidad y cada tema, con su objetivo, su marca PPS y la pregunta que lo identifica; cada id lleva a su sección.
 
 <a id="rg-para-quien"></a>
 ## 2. Para quién
@@ -77,7 +77,7 @@ El orden de las guías es por tema: 1 → 2 → 3 → 4 → 5 → 6 → 7, y la 
 
 **Spec Kit,** la herramienta que sigue la guía 5 (versión 1.4.9), es abierta (licencia MIT): la creó y la mantiene GitHub. No es una norma. La guía 8 lleva ese ciclo a varias personas sobre el mismo repositorio: separa lo que pone Spec Kit, lo que pone GitHub (issues, pull requests y reglas de la rama) y lo que decide el equipo.
 
-Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.5.0 ([cambios](CHANGELOG.md#cl-0-5-0)), sobre el temario 2.3: suma el complemento de CDD, una consulta opcional para comparar maneras de especificar con agentes, y la variante de la guía 5 pasa a llamarse «SDD ágil»; la llevan el complemento y la guía 5. La 0.4.1 ([cambios](CHANGELOG.md#cl-0-4-1)) sólo cambió la Presentación 001. La 0.4.0 ([cambios](CHANGELOG.md#cl-0-4-0)) la llevan los documentos que cambió, que son la guía 7, las partes 3 y 4 de la guía 1, el complemento de mapas y el marco de referencia; los que cambió la 0.2.0 y no esta siguen en la 0.2.0, y los demás, en la 0.1.0. Todos están en estado «borrador».
+Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisitos y los ids que cubre). La versión vigente es la 0.6.0 ([cambios](CHANGELOG.md#cl-0-6-0)), sobre el temario 2.4: suma T-N4.1.3, un tema de consulta de la guía 1 sobre dónde corre el código de Blazor en cada modo y cómo llega a los datos, con su ejemplo EJ-N4.22; la llevan la parte 4 de la guía 1, el glosario y las preguntas de consulta. La 0.5.0 ([cambios](CHANGELOG.md#cl-0-5-0)), sobre el temario 2.3, sumó el complemento de CDD, una consulta opcional para comparar maneras de especificar con agentes, y la variante de la guía 5 pasó a llamarse «SDD ágil»; la llevan el complemento y la guía 5. La 0.4.1 ([cambios](CHANGELOG.md#cl-0-4-1)) sólo cambió la Presentación 001. La 0.4.0 ([cambios](CHANGELOG.md#cl-0-4-0)) la llevan los documentos que cambió, que son la guía 7, las partes 3 y 4 de la guía 1, el complemento de mapas y el marco de referencia; los que cambió la 0.2.0 y no esta siguen en la 0.2.0, y los demás, en la 0.1.0. Todos están en estado «borrador».
 
 <a id="rg-arbol"></a>
 ## 5. El árbol del repositorio
@@ -88,7 +88,7 @@ Cada documento abre con su frontmatter (versión, estado, audiencia, prerrequisi
 ├── CHANGELOG.md                  lo que entra en cada versión
 ├── global.json                   el SDK de .NET fijado
 ├── Directory.Packages.props      las versiones de los paquetes NuGet, en un solo lugar
-├── 00-Temario/                   el temario 2.3: unidades y temas, con enlace a su sección
+├── 00-Temario/                   el temario 2.4: unidades y temas, con enlace a su sección
 ├── 01-Marco-De-Referencia/       el marco (escenarios, contextos, incrementos, líneas) y el caso de estudio
 ├── 02-Mapa-Conceptual/           la lámina del conjunto (LC-00), «estoy acá → qué aplico»,
 │                                 preguntas de consulta, rutas de lectura, mapa simple

@@ -8,7 +8,7 @@ Este documento **resume y remite**: no enseña ningún tema. Es la entrada de la
 2. [El criterio: las preguntas que las guías tienen que responder](#2-el-criterio-las-preguntas-que-las-guías-tienen-que-responder)
 3. [CON-1 · ¿Cómo diseño la capa de aplicación?](#3-con-1--cómo-diseño-la-capa-de-aplicación)
 4. [CON-2 · ¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?](#4-con-2--cómo-traduzco-el-backlog-funcional-en-clases-c-en-qué-capa-van)
-5. [Las candidatas: CON-4 a CON-14](#5-las-candidatas-con-4-a-con-14)
+5. [Las candidatas: CON-4 a CON-15](#5-las-candidatas-con-4-a-con-15)
 6. [Si tu pregunta no está](#6-si-tu-pregunta-no-está)
 7. [Fuentes](#7-fuentes)
 
@@ -65,7 +65,7 @@ Cruza tres guías: de la historia a las tareas, en la 3; de las tareas a las cla
 
 **Para tener a mano:** [`Historia-Clase-Capa-Pregunta.md`](../03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md), la tabla historia → clase → capa → pregunta del alta de un tramo, en los dos esquemas.
 
-## 5. Las candidatas: CON-4 a CON-14
+## 5. Las candidatas: CON-4 a CON-15
 
 Se responden igual, con el mismo instrumento, pero no forman parte del criterio de aceptación. Las cuatro primeras llegan juntas, en una misma frase sobre el [mapa-simple](Mapa-Simple.md):
 
@@ -84,6 +84,7 @@ Se responden igual, con el mismo instrumento, pero no forman parte del criterio 
 | CON-12 | «como llamos [llamamos] los procedimientos almacenados desde EF» | [T-N2.7.6](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-7-6) (guía 1) |
 | CON-13 | «¿Hay otra manera de especificar con agentes, además de Spec Kit?» | [T-N15.3.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-1) (complemento de CDD, consulta opcional) |
 | CON-14 | «¿Qué es un corpus de requisitos y qué es una parcela?» | [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1) (complemento de CDD, consulta opcional) |
+| CON-15 | «¿Cómo llega a la base una página que corre en el navegador?» | [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3) (guía 1, consulta complementaria); para trabajar sin conexión, [T-N13.6.1](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1) (guía 7) |
 
 CON-9 y CON-10 no llegan con esa frase: las suma la guía 6, con sus temas de embeddings y búsqueda. CON-11 y CON-12 tampoco: llegan juntas, en un mismo pedido sobre EF Core, y las suma la guía 1. Van recortadas de ese pedido, con su ortografía; el corchete de CON-12 completa la palabra. CON-13 y CON-14 no son textuales: las suma el complemento de CDD, con las preguntas que identifican sus temas, para quien quiera comparar maneras de especificar.
 
@@ -152,6 +153,10 @@ Se recorre en dos pasos.
 
 [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1) **Las palabras de CDD,** la sección dueña: el corpus es todo lo especificado del producto, una pieza por archivo y con versión, y la parcela es el recorte que cabe en un sprint y declara qué lee y qué modifica. Ahí también están las decisiones K0 a K3.
 
+### CON-15 · «¿Cómo llega a la base una página que corre en el navegador?»
+
+[T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3) **Interactive Server frente a WebAssembly: dónde corre el código y cómo llega a los datos** (guía 1), la sección dueña. Una página en modo Interactive WebAssembly corre en el navegador, que no la deja conectarse directo a una base: le pide los datos a una API del servidor, y es la API la que usa EF Core. En Interactive Server el C# corre en el servidor y puede usar EF Core directo, con una fábrica de contextos; en Auto, una interfaz con dos implementaciones tapa la diferencia. El panel del caso pasa por la API en cualquier modo. Antes pide [T-N4.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-1): el modo y el circuito. Si la pregunta es trabajar sin señal, no es una página web: es la app de la guía 7, con base local ([T-N13.6.1](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1)).
+
 ## 6. Si tu pregunta no está
 
 - **Desde dónde estás:** [`Estoy-Aca-Que-Aplico.md`](Estoy-Aca-Que-Aplico.md) lleva de un escenario, un contexto o un artefacto a la guía que aplica.
@@ -160,5 +165,5 @@ Se recorre en dos pasos.
 
 ## 7. Fuentes
 
-- **Las preguntas:** textuales del encargo de estas guías, salvo CON-8, que lo dice, y CON-13 y CON-14, que salen del complemento de CDD. El encargo no está publicado.
+- **Las preguntas:** textuales del encargo de estas guías, salvo CON-8, que lo dice; CON-13 y CON-14, que salen del complemento de CDD, y CON-15, que sale de la pregunta de T-N4.1.3. El encargo no está publicado.
 - **Las guías de este repositorio:** cada recorrido remite a sus capítulos y secciones por id.

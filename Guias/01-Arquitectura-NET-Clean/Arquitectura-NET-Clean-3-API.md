@@ -10,7 +10,7 @@ owner: "<responsable del repo de guías>"
 last_review: 2026-12-20
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
-sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
+sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
 traces: [U-N3.1, U-N3.2, U-N3.3, U-N3.4, U-N3.5, U-N3.6, U-N3.7, T-N3.1.1, T-N3.1.2, T-N3.1.3, T-N3.1.4, T-N3.1.5, T-N3.2.1, T-N3.2.2, T-N3.2.3, T-N3.2.4, T-N3.3.1, T-N3.3.2, T-N3.3.3, T-N3.4.1, T-N3.4.2, T-N3.4.3, T-N3.4.4, T-N3.4.5, T-N3.5.1, T-N3.5.2, T-N3.5.3, T-N3.6.1, T-N3.6.2, EJ-N3.3, EJ-N3.2, EJ-N1.20, EJ-N3.16, EJ-N3.6, EJ-N3.5, EJ-N3.9, EJ-N3.8, EJ-N3.11, EJ-N1.22, EJ-N3.12, EJ-N4.12, EJ-N3.14, EJ-N3.15, EJ-N2.11]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1

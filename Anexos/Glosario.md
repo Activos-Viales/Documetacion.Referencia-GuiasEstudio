@@ -51,6 +51,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Atributo** (en C#): una marca entre corchetes, como `[Test]`, que una biblioteca usa para encontrar lo que marca. → [T-N1.0.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-0-2)
 - **Atribución**: el texto que dice de quién son los datos del mapa, en un recuadro de Leaflet. → [T-N9.4.6](../Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md#t-n9-4-6)
 - **Autenticación**: averiguar quién hace el pedido; pasa en cada pedido, con la credencial que dejó el ingreso. *No es:* la autorización, que decide después si esa persona puede hacer lo que pide, ni el ingreso, que pasa una vez. → [T-N3.3.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-3-1)
+- **Auto** (*Interactive Auto*, modo de render de Blazor): arranca como Interactive Server y, en las visitas siguientes, cuando el navegador ya bajó lo necesario, sigue como WebAssembly; para llegar a los datos, una interfaz con una implementación por lado. → [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3)
 - **Autocommit**: el modo en que cada orden se confirma sola. → [T-N2.9.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-9-1)
 - **Autorización**: decidir si quien llama puede hacer lo que pide; en ASP.NET Core, con políticas. *No es:* validación de negocio: una regla del caso rota da 422, no 403. → [T-N3.3.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-3-1)
 - **`AutomationId`**: la propiedad de un control MAUI que se traduce al identificador de accesibilidad de cada plataforma; cumple el papel del `data-testid` de la web. → [T-N5.5.3](../Guias/02-Pruebas/Pruebas.md#t-n5-5-3)
@@ -215,6 +216,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 ## F
 
+- **Fábrica de contextos** (`IDbContextFactory<T>`): el servicio de EF Core que crea un contexto nuevo por operación; en Interactive Server reemplaza al contexto inyectado, que quedaría compartido por todo el circuito. *No es:* el método de fábrica de una entidad. → [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3)
 - **Faja**: cada franja de longitud en que se parte Argentina para un sistema proyectado, con su propio plano y su meridiano central. → [T-N2.2.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-2-3)
 - **Fake**: un doble que funciona: guarda en una lista y busca en ella. → [T-N5.2.2](../Guias/02-Pruebas/Pruebas.md#t-n5-2-2)
 - **Falla provocada**: un cambio hecho a propósito en el código para ver la prueba en rojo una vez. La guía 2 la llama también **rojo provocado**. → [T-N5.3.1](../Guias/02-Pruebas/Pruebas.md#t-n5-3-1)
@@ -278,6 +280,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 - **Ingeniería inversa** (*reverse engineering*): generar, desde el esquema de una base, las clases de entidad y el contexto de EF Core; es lo que hace el *scaffold*. *No es:* una migración: lee la base y no la cambia. → [T-N2.8.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-8-2)
 - **Integración** (de Spec Kit): la adaptación de Spec Kit a un agente de código, que se elige con su clave. *No es:* integrar una rama, ni la integración continua. → [T-N8.0.5](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-0-5)
 - **Integrar** (*merge*, en git): juntar una rama con otra. → [T-N6.1.2](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-1-2)
+- **Interactive WebAssembly** (modo de render de Blazor): el C# de la página baja al navegador y corre allí; le pide los datos a una API del servidor. *No es:* Interactive Server, donde el C# corre en el servidor. → [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3)
 - **Interfaz** (en C#): declara los métodos sin escribirlos; una clase la implementa. → [T-N1.0.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-0-2)
 - **Interop**: la llamada entre los dos lenguajes, de C# a JavaScript o al revés. → [T-N4.6.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-6-1)
 - **Interpolación** (en Compose): escribir `${NOMBRE:?mensaje}` para que Compose ponga el valor del archivo de variables, o se detenga con el mensaje si falta. → [T-N6.5.1](../Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#t-n6-5-1)
@@ -445,6 +448,7 @@ Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuen
 
 ## S
 
+- **Sandbox** (*caja de arena*): el encierro en que el navegador corre el código de una página; no la deja abrir archivos del equipo ni conectarse directo a una base. → [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3)
 - **SDD ágil**: una variante de SDD en la que un orquestador reparte el pedido entre especialistas y cada uno escribe en la carpeta de su disciplina. Se llama así porque sus agentes trabajan con métodos ágiles (Scrum, backlog y sprints), aunque arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil. *No es:* SDD (Spec Kit). → [T-N8.0.6](../Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md#t-n8-0-6)
 - **SDK** (*software development kit*): el conjunto de herramientas que crea, compila, prueba y ejecuta código .NET, con una sola orden, `dotnet`. → [T-N1.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-1-1)
 - **Secret Manager**: la herramienta `dotnet user-secrets`, que guarda los secretos de desarrollo en un archivo JSON de la carpeta del usuario, en una subcarpeta con el nombre del `UserSecretsId` del proyecto. → [T-N3.5.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md#t-n3-5-2)

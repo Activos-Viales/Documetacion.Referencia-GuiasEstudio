@@ -2,16 +2,16 @@
 doc_id: guia-01-arquitectura-net-clean-parte-4
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 4 · El panel"
-version: 0.4.0
+version: 0.6.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-20
+last_review: 2026-12-21
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
-sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
-traces: [U-N4.1, U-N4.9, U-N4.2, U-N4.3, U-N4.4, U-N4.5, U-N4.6, U-N4.10, U-N4.7, U-N4.8, T-N4.1.1, T-N4.1.2, T-N4.9.1, T-N4.9.2, T-N4.9.3, T-N4.2.1, T-N4.2.2, T-N4.2.3, T-N4.3.1, T-N4.3.2, T-N4.3.3, T-N4.3.4, T-N4.3.5, T-N4.4.1, T-N4.4.2, T-N4.4.3, T-N4.4.4, T-N4.4.5, T-N4.4.6, T-N4.5.1, T-N4.5.2, T-N4.6.1, T-N4.10.1, T-N4.10.2, T-N4.10.3, T-N4.10.4, T-N4.7.1, T-N4.7.2, T-N4.7.3, T-N4.7.4, T-N4.8.1, T-N4.8.2, T-N4.8.3, H-1, EJ-N4.1, EJ-N4.2, EJ-N4.4, EJ-N4.19, EJ-N4.9, EJ-N4.10, EJ-N4.3, EJ-N4.5, EJ-N4.11, EJ-N4.20, EJ-N4.12, EJ-N4.6, EJ-N4.13, EJ-N4.7, EJ-N4.8, EJ-N4.18, EJ-N4.21, EJ-N4.14, EJ-N4.16, EJ-N4.15, EJ-N13.12]
+sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
+traces: [U-N4.1, U-N4.9, U-N4.2, U-N4.3, U-N4.4, U-N4.5, U-N4.6, U-N4.10, U-N4.7, U-N4.8, T-N4.1.1, T-N4.1.2, T-N4.1.3, T-N4.9.1, T-N4.9.2, T-N4.9.3, T-N4.2.1, T-N4.2.2, T-N4.2.3, T-N4.3.1, T-N4.3.2, T-N4.3.3, T-N4.3.4, T-N4.3.5, T-N4.4.1, T-N4.4.2, T-N4.4.3, T-N4.4.4, T-N4.4.5, T-N4.4.6, T-N4.5.1, T-N4.5.2, T-N4.6.1, T-N4.10.1, T-N4.10.2, T-N4.10.3, T-N4.10.4, T-N4.7.1, T-N4.7.2, T-N4.7.3, T-N4.7.4, T-N4.8.1, T-N4.8.2, T-N4.8.3, H-1, EJ-N4.1, EJ-N4.2, EJ-N4.4, EJ-N4.22, EJ-N4.19, EJ-N4.9, EJ-N4.10, EJ-N4.3, EJ-N4.5, EJ-N4.11, EJ-N4.20, EJ-N4.12, EJ-N4.6, EJ-N4.13, EJ-N4.7, EJ-N4.8, EJ-N4.18, EJ-N4.21, EJ-N4.14, EJ-N4.16, EJ-N4.15, EJ-N13.12]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Ejemplos/01-Clean/]
 guia: 1
 nucleos: [N4]
@@ -26,6 +26,7 @@ escenarios: [E1, E2, E3, E4, E5, E6, E7]
 - [U-N4.1 Página Interactive Server](#u-n4-1)
   - [T-N4.1.1 Modo de render y circuito](#t-n4-1-1)
   - [T-N4.1.2 Componentes Razor](#t-n4-1-2)
+  - [T-N4.1.3 Interactive Server frente a WebAssembly: dónde corre el código y cómo llega a los datos](#t-n4-1-3)
 - [U-N4.9 El cascarón del panel con el sistema de diseño V2: barra superior, menú lateral y patrón de página](#u-n4-9)
   - [T-N4.9.1 Barra superior, menú horizontal, menú de usuario y tema](#t-n4-9-1)
   - [T-N4.9.2 Menú lateral: niveles, ítem activo y cajón](#t-n4-9-2)
@@ -87,7 +88,7 @@ Marca PPS: esencial (Plan de Trabajo de la PPS, §2.4, «Panel web»)
 - Correr un contenedor con Docker: [U-N6.2](../Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md#u-n6-2) (complemento de Entorno). Los ejemplos se corren con la imagen del SDK; no hace falta instalar .NET.
 - HTML básico (una tabla, un botón, un enlace): se da por sabido; ninguna unidad del temario lo enseña.
 
-**Temas.** [T-N4.1.1 Modo de render y circuito](#t-n4-1-1) · [T-N4.1.2 Componentes Razor](#t-n4-1-2)
+**Temas.** [T-N4.1.1 Modo de render y circuito](#t-n4-1-1) · [T-N4.1.2 Componentes Razor](#t-n4-1-2) · [T-N4.1.3 Interactive Server frente a WebAssembly](#t-n4-1-3) (complementario)
 
 <a id="t-n4-1-1"></a>
 ### T-N4.1.1 Modo de render y circuito
@@ -830,6 +831,168 @@ Plantilla comentada de un componente sin ruta:
 - react.dev, *Responding to Events*, https://react.dev/learn/responding-to-events (consultada el 2026-12-09).
 - bUnit 2.15.2, https://www.nuget.org/packages/bunit (consultada el 2026-12-08); NUnit 4.3.2, https://www.nuget.org/packages/NUnit/4.3.2 (publicada el 2024-12-28; consultada el 2026-12-09), la versión que fija `Directory.Packages.props` del repositorio de guías.
 - `SALIDA.md` de EJ-N4.1 (ver [T-N4.1.1](#t-n4-1-1), «Fuentes»).
+
+<a id="t-n4-1-3"></a>
+### T-N4.1.3 Interactive Server frente a WebAssembly: dónde corre el código y cómo llega a los datos
+
+Marca PPS: complementario (los temas que exceden la pasantía quedan como consulta) · Escenarios: E1, E2, E5 · C2 · Ejemplos: EJ-N4.22 (`Ejemplos/01-Clean/EJ-N4.22-Server-Frente-A-WebAssembly/`)
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A decir, para cada modo interactivo de Blazor, dónde corre el C# de la página y cómo llega a la base: Interactive Server puede usar EF Core en su mismo proceso, con una fábrica de contextos; Interactive WebAssembly corre en el navegador y le pide los datos a una API; Auto pone la llamada detrás de una interfaz con dos implementaciones. Y por qué el panel del caso, que es Interactive Server, igual pasa por la API.
+
+**Qué se necesita.** [T-N4.1.1](#t-n4-1-1) (el modo y el circuito), [T-N2.1.3](Arquitectura-NET-Clean-2-Persistencia-EF-Core.md#t-n2-1-3) (el contexto de EF Core como unidad de trabajo) y [T-N3.1.1](Arquitectura-NET-Clean-3-API.md#t-n3-1-1) (un pedido HTTP y su respuesta).
+
+**La pregunta:** «Si el panel pasara a WebAssembly, ¿cómo llegaría a la base?». La respuesta corta: por la API, como hoy; cambia desde dónde sale la llamada. El panel del caso ya le pide todo a la API, así que el camino a los datos es el mismo; lo que cambia es que el pedido sale del navegador y no del servidor del panel (la parte 2 dice qué trae eso).
+
+#### 2. Definición
+
+Tres términos de apoyo. **Fábrica de contextos** es el servicio `IDbContextFactory<T>` de EF Core: en lugar de recibir un contexto armado, la página recibe la fábrica y crea un contexto nuevo para cada operación, que descarta al terminar. **Sandbox** (caja de arena) es el encierro en que el navegador corre el código de una página: no la deja abrir archivos del equipo ni conectarse a cualquier servidor. **Auto** (Interactive Auto) es el modo que arranca como Interactive Server y, cuando el navegador ya bajó lo necesario, sigue como WebAssembly en las visitas siguientes.
+
+**¿Dónde corre el C# de una página interactiva, y cómo llega a la base en cada modo?**
+
+**Respuesta: en Interactive Server corre en el servidor y puede usar EF Core ahí mismo, con una fábrica; en WebAssembly corre en el navegador y le pide los datos a una API del servidor, que es la que usa EF Core; en Auto, una interfaz tapa la diferencia.**
+
+Microsoft da la tabla de los modos: Interactive Server es «Interactive server-side rendering (interactive SSR) using Blazor Server», con lugar de render «Server»; Interactive WebAssembly, «Client-side rendering (CSR) using Blazor WebAssembly», en «Client»; Interactive Auto, «Interactive SSR using Blazor Server initially and then CSR on subsequent visits after the Blazor bundle is downloaded», en «Server, then client» (`MS-RM`, «Render modes»). Los tres empiezan con el **prerenderizado**: «Prerendering is enabled by default for interactive components» (`MS-RM`), así que, por defecto, la primera pasada la arma el servidor, también en WebAssembly: «When using the interactive WebAssembly and Auto render modes, components are prerendered by default» (`MS-API`, «Service abstractions for web API calls»). Se puede desactivar: «When using the WebAssembly render mode, you also have the option of disabling prerendering, so the components only render from the client» (`MS-API`, misma sección).
+
+| Modo | Dónde corre el C# | Qué lo mantiene vivo | Cómo llega a los datos | Si se corta la red |
+| --- | --- | --- | --- | --- |
+| Interactive Server | En el servidor; al navegador sólo llegan los cambios de la página | El circuito, una conexión abierta por persona ([T-N4.1.1](#t-n4-1-1)) | Puede usar EF Core en el mismo proceso, con una fábrica de contextos; o llamar a una API | La página deja de responder: el aviso de reconexión tapa la pantalla |
+| Interactive WebAssembly | En el navegador, en el runtime de .NET que bajó con la página | El propio navegador: después de la descarga no necesita conexión para reaccionar | Por HTTP, a una API del servidor; la API usa EF Core. Con el prerenderizado (activo por defecto) la página también corre una vez en el servidor: la interfaz de Auto, o el prerenderizado desactivado | La página sigue reaccionando, pero cada pedido de datos falla |
+| Interactive Auto | Primero en el servidor; en las visitas siguientes, en el navegador | El circuito al principio; después, el navegador | Detrás de una interfaz: en el servidor, acceso directo; en el navegador, `HttpClient` a la API | Depende de cuál de los dos esté corriendo esa página |
+
+**Por qué una fábrica en Interactive Server.** EF Core registra el contexto como servicio «scoped», y en Blazor del lado del servidor el «scope» dura lo que dura el circuito: «the instance is shared across components within the user's circuit», y el contexto «isn't thread safe and isn't designed for concurrent use» (`MS-EF`, «Database access»). Dos componentes de la misma pantalla que consultan a la vez comparten un contexto que no admite dos operaciones juntas. Por eso: «The recommended approach to create a new DbContext with dependencies is to use a factory» (`MS-EF`, «New DbContext instances»), con `AddDbContextFactory` en `Program.cs` y `@inject IDbContextFactory<…>` en la página.
+
+**Por qué una API en WebAssembly.** «Blazor WebAssembly apps run in a WebAssembly sandbox that prevents most direct database connections» (`MS-EF`, nota inicial). Además, todo lo que baja al navegador lo puede leer quien lo usa: una cadena de conexión ahí sería pública. La página le pide los datos a una API; la API, en el servidor, es la que tiene la cadena de conexión y usa EF Core.
+
+**Por qué una interfaz en Auto (y en WebAssembly con prerenderizado).** La misma página puede correr en los dos lados, así que no puede depender de uno; Microsoft lo dice de los dos modos: «components using these render modes should be designed so that they run successfully from both the client and the server» (`MS-API`, misma sección). Una página WebAssembly que sólo recibe el cliente tipado falla al prerenderizarse si el servidor no registra ese servicio. La salida: «the recommended approach is to abstract that API call behind a service interface and implement client and server versions of the service» (`MS-API`, «Service abstractions for web API calls»). La versión del cliente llama con `HttpClient`; la del servidor accede directo, y Microsoft desaconseja que el servidor se llame a sí mismo por HTTP: «Injecting an HttpClient on the server that makes calls back to the server isn't recommended, as the network request is typically unnecessary» (`MS-API`, misma sección). El ejemplo de Microsoft es `BlazorWebAppCallWebApi`.
+
+**Qué no es:** EF Core dentro del navegador. Microsoft lo deja afuera: «Running EF Core in Blazor WebAssembly is beyond the scope of this article» (`MS-EF`). Trabajar sin conexión, en este material, es la guía 7: la app móvil guarda en el equipo con EF Core y SQLite, pero dentro del contenedor nativo, no en el sandbox del navegador ([T-N13.6.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1)); los tres modelos de hospedaje (Server, WebAssembly, Hybrid) se comparan en [T-N13.3.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-3-1).
+
+**El panel del caso pasa por la API, aunque sea Interactive Server.** Podría usar EF Core directo, con fábrica; no lo hace a propósito. El panel no referencia Application, Infrastructure ni Domain: lee y escribe llamando a la API, con el cliente tipado `ClienteDeTramos` de EJ-N4.20, y el «sin permiso» que muestra es la respuesta de la API. Así hay **una sola puerta a las reglas**: la autorización y las reglas del caso se aplican en la API, para el panel y para cualquier otro cliente, y no hay un atajo que las saltee. La prueba de concepto PdC-2, «El panel pasa por la API» (`Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/`), lo comprueba: con la API detenida, el panel no lee ni escribe. La consecuencia es la respuesta a la pregunta del tema: **pasar el panel a WebAssembly o a Auto no cambia cómo llega a los datos**; cambia dónde corre la página. Esto no contradice la advertencia de Microsoft sobre llamarse a sí mismo: en el caso, el panel y la API son dos aplicaciones distintas, y la llamada cruza de una a otra.
+
+**Qué cambia si el panel pasa a WebAssembly.** El camino es el mismo, pero la llamada sale del navegador, y eso trae tres consecuencias. Primera: la API tiene que ser alcanzable desde el navegador de la persona, no sólo desde el servidor del panel. Segunda: si el panel se sirve desde otro origen, la API tiene que admitirlo: «Blazor WebAssembly apps are often prevented from making direct calls across origins to web APIs due to Cross-Origin Request Sharing (CORS) security» (`MS-API`, «Cross-Origin Resource Sharing (CORS)»). Tercera: la credencial con que se llama a la API pasa al navegador, donde todo lo que baja se puede leer; tiene que ser la de la persona que entró al panel, nunca una guardada en el proyecto. En archivos: cambian el modo de render del componente, el registro del `HttpClient` en `Program.cs` (que pasa al proyecto `.Client`, con la dirección de la API que ve el navegador) y, en la API, su política de CORS; el cliente tipado `ClienteDeTramos` y lo que la página hace con él no cambian.
+
+**Cómo se decide el modo leyendo un requisito.** Tres preguntas, en este orden:
+1. **¿Tiene que andar sin conexión?** Si la persona trabaja sin señal (E5, el campo), ningún modo del navegador alcanza: va la app de la guía 7. Si se tolera un corte breve sin perder lo que se está mirando, WebAssembly o Auto; si no, Interactive Server sirve (el Plan lo dice del panel: «apto para oficina, no funciona sin conexión»).
+2. **¿Cuántas personas a la vez?** Cada persona en Interactive Server ocupa un circuito, con su memoria, en el servidor; con muchas, WebAssembly descarga ese trabajo en cada navegador, a cambio de una primera descarga más pesada.
+3. **¿Dónde están los datos y quién guarda las reglas?** Si los datos y sus reglas viven detrás de una API (como en el caso), el modo no cambia el acceso: la página llama a la API. Si la página es una herramienta interna sin API, en el mismo servidor que la base, Interactive Server con una fábrica de contextos es lo más corto.
+
+El artefacto que deja la sección, la tabla de los modos con su acceso a datos, es el que usa quien diseña una pantalla nueva del panel: antes de elegir un modo, ubica dónde están los datos y quién decide sobre ellos.
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E1, E2 | El panel de carga y consulta es Interactive Server y le pide todo a la API (PdC-2); el tema explica por qué y qué pasaría con otro modo | C2: si el panel cambiara de modo, la parte que llama a la API no cambia |
+| E5 | Sin señal no sirve ningún modo del navegador: la captura es la app de la guía 7, con base local ([T-N13.6.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1)) | C2: captura MAUI |
+| E3, E4, E6, E7 | No aplica: no deciden dónde corre una pantalla | — |
+
+En C1 no hay diferencia de contenido. Con C, criterio de esta guía: la especificación de una pantalla dice su modo y por dónde llega a los datos, y el agente no agrega una referencia del panel a Application o Infrastructure.
+
+#### 4. Ejemplos concretos
+
+**EJ-N4.22** (`Ejemplos/01-Clean/EJ-N4.22-Server-Frente-A-WebAssembly/`) pone los dos caminos en proyectos que compilan. Aquí, el acceso a datos de cada modo, en su forma mínima (plantillas para adaptar; los nombres son los de EJ-N4.22, salvo `ClienteDeTramos`, que es el del panel de EJ-N4.20).
+
+Interactive Server con fábrica, en el mismo proceso que la base. En `Program.cs`:
+
+```csharp
+builder.Services.AddDbContextFactory<TramosContext>(o =>
+    o.UseNpgsql(builder.Configuration.GetConnectionString("Tramos")));
+```
+
+Y en la página, un contexto por operación:
+
+```razor
+@inject IDbContextFactory<TramosContext> Fabrica
+
+@code {
+    private List<Tramo> tramos = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var contexto = await Fabrica.CreateDbContextAsync();
+        tramos = await contexto.Tramos.AsNoTracking().ToListAsync();
+    }
+}
+```
+
+WebAssembly sin prerenderizado (y el panel del caso, en cualquier modo): la página recibe un cliente tipado y la API es la que usa EF Core. Con el prerenderizado activo, use la forma de Auto.
+
+```csharp
+public sealed class ClienteDeTramos(HttpClient http)
+{
+    public Task<List<TramoResponse>?> ListarAsync() =>
+        http.GetFromJsonAsync<List<TramoResponse>>("api/tramos");
+}
+```
+
+Auto (y WebAssembly con prerenderizado): una interfaz y dos implementaciones, registrada una en cada proyecto.
+
+```csharp
+public interface IConsultaDeTramos
+{
+    Task<IReadOnlyList<TramoResumen>> ListarPorRutaAsync(string ruta, CancellationToken ct = default);
+}
+
+// En el proyecto .Client: va por la API.
+public sealed class ConsultaDeTramosEnCliente(HttpClient http) : IConsultaDeTramos { /* GetFromJsonAsync */ }
+
+// En el proyecto del servidor: acceso directo, sin pedido HTTP a sí mismo.
+public sealed class ConsultaDeTramosEnServidor(IDbContextFactory<TramosContext> fabrica) : IConsultaDeTramos { /* fábrica */ }
+```
+
+En el caso, el servidor del panel no tiene la base: su «versión del servidor» también llama a la API, porque la API es otra aplicación.
+
+#### 5. Preguntas guía
+
+- Si el panel pasara a WebAssembly, ¿cómo llegaría a la base? ¿Qué archivo del panel cambiaría y cuál no?
+  *Pista:* [T-N4.1.3, parte 2](#t-n4-1-3), «El panel del caso pasa por la API».
+- Dos componentes de la misma página Interactive Server consultan la base a la vez con un contexto inyectado y uno falla. ¿Por qué, y qué cambiás?
+  *Pista:* [T-N4.1.3, parte 2](#t-n4-1-3), «Por qué una fábrica», y la primera plantilla de la parte 4.
+- Te piden una pantalla para cargar bacheos en la ruta, donde no hay señal. ¿Qué modo de Blazor elegís?
+  *Pista:* [T-N4.1.3, parte 2](#t-n4-1-3), la primera pregunta de «Cómo se decide el modo»; después, [T-N13.6.1](../07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1).
+- ¿Cuándo no aplica? Cuando la página es estática (sin modo interactivo): no hay circuito ni runtime en el navegador, y los datos se leen en el servidor al armar la respuesta.
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| Una página Interactive Server con `@inject TramosContext` compartido por todo el circuito | `IDbContextFactory<TramosContext>` y un contexto por operación |
+| Una cadena de conexión en el proyecto WebAssembly | La cadena de conexión sólo en la API; el navegador llama por HTTP |
+| En Auto, la versión del servidor llama por HTTP a su propio servidor | La versión del servidor accede directo; la del cliente, por `HttpClient` |
+| El panel del caso referencia Application «porque es Interactive Server y puede» | El panel llama a la API: una sola puerta a las reglas (PdC-2) |
+
+**Antipatrones.** Elegir el modo por moda y no por el requisito; buscar EF Core «dentro del navegador» para trabajar sin conexión; abrir un atajo del panel a las reglas porque el modo lo permite.
+
+**Puntos clave.**
+- Interactive Server corre en el servidor: puede usar EF Core directo, con fábrica.
+- WebAssembly corre en el sandbox del navegador: llega a los datos por una API; si se prerenderiza (por defecto), también necesita la interfaz de Auto.
+- Auto pone el acceso detrás de una interfaz con dos implementaciones.
+- En el caso, el panel pasa por la API en cualquier modo: cambiar el modo no cambia el acceso a datos.
+
+#### 7. Anexo
+
+Plantilla de decisión, para una pantalla nueva:
+
+| Pregunta | Si la respuesta es… | Entonces |
+| --- | --- | --- |
+| ¿Tiene que andar sin conexión? | Sí, sin señal durante horas | App de la guía 7, no una página web |
+| ¿Cuántas personas a la vez? | Muchas, con poco servidor | WebAssembly o Auto |
+| ¿Dónde están los datos y sus reglas? | Detrás de una API | La página llama a la API, en cualquier modo |
+| ¿Dónde están los datos y sus reglas? | En la misma aplicación, sin API | Interactive Server con fábrica de contextos |
+
+**Lista de verificación.**
+- [ ] El modo está elegido por las tres preguntas, y la elección queda escrita.
+- [ ] Si la página usa EF Core en Interactive Server, recibe la fábrica, no el contexto.
+- [ ] Ningún proyecto que baja al navegador tiene una cadena de conexión.
+- [ ] En Auto, cada proyecto registra su implementación de la interfaz.
+
+**Fuentes.**
+- Microsoft Learn, *ASP.NET Core Blazor render modes* (`MS-RM`), https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-10.0 (consultada el 2026-12-21; cita completa en [T-N4.1.1](#t-n4-1-1), «Fuentes»): «Render modes», «Automatic (Auto) rendering».
+- Microsoft Learn, *ASP.NET Core Blazor with Entity Framework Core (EF Core)* (`MS-EF`), https://learn.microsoft.com/en-us/aspnet/core/blazor/blazor-ef-core?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-21): nota inicial, «Database access», «New DbContext instances».
+- Microsoft Learn, *Call a web API from an ASP.NET Core Blazor app* (`MS-API`), https://learn.microsoft.com/en-us/aspnet/core/blazor/call-web-api?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-21): «Service abstractions for web API calls», «Cross-Origin Resource Sharing (CORS)».
+- PdC-2, «El panel pasa por la API» (`Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/README.md`), y EJ-N4.20 (`Program.cs` del panel, el cliente tipado).
 
 <a id="u-n4-9"></a>
 ## U-N4.9 El cascarón del panel con el sistema de diseño V2: barra superior, menú lateral y patrón de página

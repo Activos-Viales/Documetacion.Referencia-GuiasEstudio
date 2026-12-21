@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="24970" viewBox="0 0 2400 24970">
-<title>Guía 1 · Arquitectura .NET Clean · LG-01 2.2.2 · pizarra · 2026-12-16</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="25069" viewBox="0 0 2400 25069">
+<title>Guía 1 · Arquitectura .NET Clean · LG-01 2.2.3 · pizarra · 2026-12-21</title>
 <defs><marker id="punta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#333333"/></marker></defs>
-<rect x="0" y="0" width="2400" height="24970" fill="#FFFFFF"/>
+<rect x="0" y="0" width="2400" height="25069" fill="#FFFFFF"/>
 <rect id="cab.leer" x="1360" y="52" width="1000" height="283.3" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="E16" x="380" y="477.3" width="520" height="119" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="E15" x="940" y="477.3" width="520" height="119" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
@@ -96,45 +96,45 @@
 <rect id="P26.rem1" x="1833.8" y="16087.4" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
 <rect id="P27.art" x="920" y="16371.2" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
 <rect id="P27.nota0" x="1590" y="16480.8" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P28.art" x="920" y="16769.4" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P28.nota0" x="1590" y="16879" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P28.rem0" x="1590" y="17017.5" width="227.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P29.art" x="920" y="17402.4" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P29.rama0.0" x="1590" y="17574.2" width="378" height="100.5" fill="#EEEEEE"/>
-<rect id="P29.rama0.1" x="1982" y="17574.2" width="378" height="100.5" fill="#EEEEEE"/>
-<rect id="P29.nota0" x="1590" y="17698.6" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P30.art" x="920" y="17891.1" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P30.rem0" x="1590" y="18074.5" width="341.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P30.rem1" x="1943.3" y="18074.5" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P31.art" x="920" y="18560.9" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P32.art" x="920" y="19060.7" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P33.art" x="920" y="19577" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P33.nota0" x="1590" y="19686.6" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P33.rem0" x="1590" y="19825" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P34.hilo" x="40" y="20106.1" width="840" height="80.3" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
-<rect id="P34.art" x="920" y="19929.2" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P34.nota0" x="1590" y="20038.8" width="770" height="150.6" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P34.rem0" x="1590" y="20207.4" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P35.art" x="920" y="20497.2" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P36.art" x="920" y="21167" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P36.nota0" x="1590" y="21276.6" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P36.rem0" x="1590" y="21547.7" width="227.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P37.art" x="920" y="21935.8" width="560" height="217" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P37.nota0" x="1590" y="22045.4" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P38.art" x="920" y="22277.7" width="560" height="217" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P38.rem0" x="1590" y="22387.3" width="169.5" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P39.art" x="920" y="22576.9" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P39.rem0" x="1590" y="22791" width="215.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P40.art" x="920" y="23241" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P40.rama0.0" x="1590" y="23412.8" width="247.3" height="128.6" fill="#EEEEEE"/>
-<rect id="P40.rama0.1" x="1851.3" y="23412.8" width="247.3" height="128.6" fill="#EEEEEE"/>
-<rect id="P40.rama0.2" x="2112.7" y="23412.8" width="247.3" height="128.6" fill="#EEEEEE"/>
-<rect id="P41.art" x="920" y="23783.6" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P41.nota0" x="1590" y="23862.5" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="P41.rem0" x="1590" y="24001" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="P41.rem1" x="1848.2" y="24001" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
-<rect id="B3.cierre" x="40" y="24277.4" width="840" height="184.8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
-<rect id="rotulo" x="1889.8" y="24877" width="470.2" height="52.2" fill="#FFFFFF" stroke="#333333" stroke-width="2"/>
+<rect id="P28.art" x="920" y="16868.5" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P28.nota0" x="1590" y="16978.1" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P28.rem0" x="1590" y="17116.6" width="227.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P29.art" x="920" y="17501.4" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P29.rama0.0" x="1590" y="17673.2" width="378" height="100.5" fill="#EEEEEE"/>
+<rect id="P29.rama0.1" x="1982" y="17673.2" width="378" height="100.5" fill="#EEEEEE"/>
+<rect id="P29.nota0" x="1590" y="17797.7" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P30.art" x="920" y="17990.2" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P30.rem0" x="1590" y="18173.5" width="341.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P30.rem1" x="1943.3" y="18173.5" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P31.art" x="920" y="18659.9" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P32.art" x="920" y="19159.8" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P33.art" x="920" y="19676" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P33.nota0" x="1590" y="19785.6" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P33.rem0" x="1590" y="19924.1" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P34.hilo" x="40" y="20205.1" width="840" height="80.3" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"/>
+<rect id="P34.art" x="920" y="20028.2" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P34.nota0" x="1590" y="20137.8" width="770" height="150.6" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P34.rem0" x="1590" y="20306.5" width="212.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P35.art" x="920" y="20596.2" width="560" height="301.4" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P36.art" x="920" y="21266" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P36.nota0" x="1590" y="21375.6" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P36.rem0" x="1590" y="21646.7" width="227.3" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P37.art" x="920" y="22034.8" width="560" height="217" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P37.nota0" x="1590" y="22144.4" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P38.art" x="920" y="22376.7" width="560" height="217" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P38.rem0" x="1590" y="22486.3" width="169.5" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P39.art" x="920" y="22675.9" width="560" height="273.3" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P39.rem0" x="1590" y="22890" width="215.9" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P40.art" x="920" y="23340.1" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P40.rama0.0" x="1590" y="23511.8" width="247.3" height="128.6" fill="#EEEEEE"/>
+<rect id="P40.rama0.1" x="1851.3" y="23511.8" width="247.3" height="128.6" fill="#EEEEEE"/>
+<rect id="P40.rama0.2" x="2112.7" y="23511.8" width="247.3" height="128.6" fill="#EEEEEE"/>
+<rect id="P41.art" x="920" y="23882.6" width="560" height="245.1" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P41.nota0" x="1590" y="23961.5" width="770" height="120.5" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="P41.rem0" x="1590" y="24100" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="P41.rem1" x="1848.2" y="24100" width="246.2" height="40.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.2"/>
+<rect id="B3.cierre" x="40" y="24376.5" width="840" height="184.8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+<rect id="rotulo" x="1889.8" y="24976.1" width="470.2" height="52.2" fill="#FFFFFF" stroke="#333333" stroke-width="2"/>
 <polyline id="D-E16-E21" points="640,596.3 640,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
 <polyline id="D-E15-E13" points="1200,596.3 1200,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
 <polyline id="D-E15-E21" points="990,596.3 990,631.3 850,631.3 850,666.3" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#punta)"/>
@@ -271,70 +271,70 @@
 <polyline id="P26.regla" points="40,16343.2 2360,16343.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P27.art.sep" points="936,16477.7 1464,16477.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="P27.ej.barra" points="1593,16373.2 1593,16428.6" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P27.regla" points="40,16741.4 2360,16741.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P28.art.sep" points="936,16847.8 1464,16847.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P28.ej.barra" points="1593,16771.4 1593,16826.9" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P28.regla" points="40,17374.4 2360,17374.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P29.art.sep" points="936,17508.9 1464,17508.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P29.ej.barra" points="1593,17404.4 1593,17459.8" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P29.ramas.h0" points="1779,17556.2 2171,17556.2" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P29.ramas.b0.0" points="1779,17556.2 1779,17574.2" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P29.ramas.b0.1" points="2171,17556.2 2171,17574.2" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P29.regla" points="40,17863.1 2360,17863.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P30.art.sep" points="936,17969.4 1464,17969.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P30.ej.barra" points="1593,17893.1 1593,17917.8" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P30.malo.barra" points="1593,18002.2 1593,18052.5" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P30.bueno.barra" points="1993,18002.2 1993,18052.5" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P30.regla" points="40,18532.9 2360,18532.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P31.art.sep" points="936,18639.2 1464,18639.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P31.ej.barra" points="1593,18562.9 1593,18618.3" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P31.malo.barra" points="1593,18702.6 1593,18753" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P31.bueno.barra" points="1993,18702.6 1993,18753" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P31.regla" points="40,19032.7 2360,19032.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P32.art.sep" points="936,19139 1464,19139" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P32.ej.barra" points="1593,19062.7 1593,19118.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P32.malo.barra" points="1593,19202.5 1593,19252.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P32.bueno.barra" points="1993,19202.5 1993,19252.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P32.regla" points="40,19549 2360,19549" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P33.art.sep" points="936,19655.3 1464,19655.3" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P33.ej.barra" points="1593,19579 1593,19634.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P33.regla" points="40,19901.2 2360,19901.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P34.art.sep" points="936,20007.5 1464,20007.5" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P34.ej.barra" points="1593,19931.2 1593,19986.6" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P34.regla" points="40,20469.2 2360,20469.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P35.art.sep" points="936,20603.7 1464,20603.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P35.ej.barra" points="1593,20499.2 1593,20554.6" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P35.malo.barra" points="1593,20639 1593,20689.3" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P35.bueno.barra" points="1993,20639 1993,20689.3" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P35.regla" points="40,21139 2360,21139" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P36.art.sep" points="936,21245.3 1464,21245.3" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P36.ej.barra" points="1593,21169 1593,21224.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P36.malo.barra" points="1593,21447.2 1593,21469.4" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P36.bueno.barra" points="1993,21447.2 1993,21525.7" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P36.regla" points="40,21907.8 2360,21907.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P37.art.sep" points="936,22014.1 1464,22014.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P37.ej.barra" points="1593,21937.8 1593,21993.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P37.regla" points="40,22249.7 2360,22249.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P38.art.sep" points="936,22356 1464,22356" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P38.ej.barra" points="1593,22279.7 1593,22335.1" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P38.regla" points="40,22548.9 2360,22548.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P39.art.sep" points="936,22655.2 1464,22655.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P39.ej.barra" points="1593,22578.9 1593,22634.3" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P39.malo.barra" points="1593,22718.6 1593,22740.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P39.bueno.barra" points="1993,22718.6 1993,22769" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P39.regla" points="40,23213 2360,23213" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P40.art.sep" points="936,23319.4 1464,23319.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P40.ej.barra" points="1593,23243 1593,23298.5" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P40.ramas.h0" points="1713.7,23394.8 2236.3,23394.8" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P40.ramas.b0.0" points="1713.7,23394.8 1713.7,23412.8" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P40.ramas.b0.1" points="1975,23394.8 1975,23412.8" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P40.ramas.b0.2" points="2236.3,23394.8 2236.3,23412.8" fill="none" stroke="#333333" stroke-width="1.5"/>
-<polyline id="P40.malo.barra" points="1593,23597.6 1593,23676.1" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P40.bueno.barra" points="1993,23597.6 1993,23647.9" fill="none" stroke="#BDBDBD" stroke-width="4"/>
-<polyline id="P40.regla" points="40,23755.6 2360,23755.6" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P41.art.sep" points="936,23861.9 1464,23861.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
-<polyline id="P41.ej.barra" points="1593,23785.6 1593,23810.3" fill="none" stroke="#BDBDBD" stroke-width="5"/>
-<polyline id="P41.regla" points="40,24255.4 2360,24255.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P27.regla" points="40,16840.5 2360,16840.5" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P28.art.sep" points="936,16946.8 1464,16946.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P28.ej.barra" points="1593,16870.5 1593,16925.9" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P28.regla" points="40,17473.4 2360,17473.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P29.art.sep" points="936,17607.9 1464,17607.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P29.ej.barra" points="1593,17503.4 1593,17558.9" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P29.ramas.h0" points="1779,17655.2 2171,17655.2" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P29.ramas.b0.0" points="1779,17655.2 1779,17673.2" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P29.ramas.b0.1" points="2171,17655.2 2171,17673.2" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P29.regla" points="40,17962.2 2360,17962.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P30.art.sep" points="936,18068.5 1464,18068.5" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P30.ej.barra" points="1593,17992.2 1593,18016.9" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P30.malo.barra" points="1593,18101.2 1593,18151.5" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P30.bueno.barra" points="1993,18101.2 1993,18151.5" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P30.regla" points="40,18631.9 2360,18631.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P31.art.sep" points="936,18738.2 1464,18738.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P31.ej.barra" points="1593,18661.9 1593,18717.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P31.malo.barra" points="1593,18801.7 1593,18852" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P31.bueno.barra" points="1993,18801.7 1993,18852" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P31.regla" points="40,19131.8 2360,19131.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P32.art.sep" points="936,19238.1 1464,19238.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P32.ej.barra" points="1593,19161.8 1593,19217.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P32.malo.barra" points="1593,19301.5 1593,19351.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P32.bueno.barra" points="1993,19301.5 1993,19351.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P32.regla" points="40,19648 2360,19648" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P33.art.sep" points="936,19754.3 1464,19754.3" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P33.ej.barra" points="1593,19678 1593,19733.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P33.regla" points="40,20000.2 2360,20000.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P34.art.sep" points="936,20106.6 1464,20106.6" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P34.ej.barra" points="1593,20030.2 1593,20085.7" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P34.regla" points="40,20568.2 2360,20568.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P35.art.sep" points="936,20702.7 1464,20702.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P35.ej.barra" points="1593,20598.2 1593,20653.7" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P35.malo.barra" points="1593,20738 1593,20788.3" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P35.bueno.barra" points="1993,20738 1993,20788.3" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P35.regla" points="40,21238 2360,21238" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P36.art.sep" points="936,21344.3 1464,21344.3" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P36.ej.barra" points="1593,21268 1593,21323.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P36.malo.barra" points="1593,21546.2 1593,21568.4" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P36.bueno.barra" points="1993,21546.2 1993,21624.7" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P36.regla" points="40,22006.8 2360,22006.8" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P37.art.sep" points="936,22113.1 1464,22113.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P37.ej.barra" points="1593,22036.8 1593,22092.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P37.regla" points="40,22348.7 2360,22348.7" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P38.art.sep" points="936,22455 1464,22455" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P38.ej.barra" points="1593,22378.7 1593,22434.2" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P38.regla" points="40,22647.9 2360,22647.9" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P39.art.sep" points="936,22754.2 1464,22754.2" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P39.ej.barra" points="1593,22677.9 1593,22733.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P39.malo.barra" points="1593,22817.7 1593,22839.8" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P39.bueno.barra" points="1993,22817.7 1993,22868" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P39.regla" points="40,23312.1 2360,23312.1" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P40.art.sep" points="936,23418.4 1464,23418.4" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P40.ej.barra" points="1593,23342.1 1593,23397.5" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P40.ramas.h0" points="1713.7,23493.8 2236.3,23493.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P40.ramas.b0.0" points="1713.7,23493.8 1713.7,23511.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P40.ramas.b0.1" points="1975,23493.8 1975,23511.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P40.ramas.b0.2" points="2236.3,23493.8 2236.3,23511.8" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline id="P40.malo.barra" points="1593,23696.6 1593,23775.1" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P40.bueno.barra" points="1993,23696.6 1993,23747" fill="none" stroke="#BDBDBD" stroke-width="4"/>
+<polyline id="P40.regla" points="40,23854.6 2360,23854.6" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P41.art.sep" points="936,23961 1464,23961" fill="none" stroke="#9E9E9E" stroke-width="1"/>
+<polyline id="P41.ej.barra" points="1593,23884.6 1593,23909.4" fill="none" stroke="#BDBDBD" stroke-width="5"/>
+<polyline id="P41.regla" points="40,24354.5 2360,24354.5" fill="none" stroke="#9E9E9E" stroke-width="1"/>
 <polyline id="S1-2" points="1200,1400.3 1200,1581.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S2-3" points="1200,1911.2 1200,2176.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S3-4" points="1200,2393.8 1200,2648.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
@@ -361,24 +361,24 @@
 <polyline id="S24-25" points="1200,14319.8 1200,15062.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S25-26" points="1200,15335.8 1200,15791.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="S26-27" points="1200,16064.5 1200,16371.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S27-28" points="1200,16616.3 1200,16769.4" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S28-29" points="1200,17070.9 1200,17402.4" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S29-30" points="1200,17647.5 1200,17891.1" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S30-31" points="1200,18164.4 1200,18560.9" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S31-32" points="1200,18834.2 1200,19060.7" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S32-33" points="1200,19305.8 1200,19577" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S33-34" points="1200,19850.2 1200,19929.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S34-35" points="1200,20202.5 1200,20497.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S35-36" points="1200,20798.6 1200,21167" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S36-37" points="1200,21440.2 1200,21935.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S37-38" points="1200,22152.7 1200,22277.7" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S38-39" points="1200,22494.6 1200,22576.9" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S39-40" points="1200,22850.2 1200,23241" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="S40-41" points="1200,23486.2 1200,23783.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S27-28" points="1200,16616.3 1200,16868.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S28-29" points="1200,17169.9 1200,17501.4" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S29-30" points="1200,17746.6 1200,17990.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S30-31" points="1200,18263.4 1200,18659.9" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S31-32" points="1200,18933.2 1200,19159.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S32-33" points="1200,19404.9 1200,19676" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S33-34" points="1200,19949.3 1200,20028.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S34-35" points="1200,20301.5 1200,20596.2" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S35-36" points="1200,20897.7 1200,21266" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S36-37" points="1200,21539.3 1200,22034.8" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S37-38" points="1200,22251.8 1200,22376.7" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S38-39" points="1200,22593.7 1200,22675.9" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S39-40" points="1200,22949.2 1200,23340.1" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="S40-41" points="1200,23585.2 1200,23882.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="V1" points="1480,11544.4 1510,11544.4 1510,8851.9 1480,8851.9" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="V2" points="920,19183.3 900,19183.3 900,13378.5 920,13378.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
+<polyline id="V2" points="920,19282.3 900,19282.3 900,13378.5 920,13378.5" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
 <polyline id="V3" points="1480,15199.2 1540,15199.2 1540,4910.6 1480,4910.6" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#punta)"/>
-<polyline id="pie.regla" points="40,24502.2 2360,24502.2" fill="none" stroke="#333333" stroke-width="4"/>
+<polyline id="pie.regla" points="40,24601.3 2360,24601.3" fill="none" stroke="#333333" stroke-width="4"/>
 <text x="40" y="62.3" font-family="DejaVu Sans" font-size="24" fill="#555555" xml:space="preserve">Guías de estudio · Activos viales</text>
 <text x="40" y="123.1" font-family="DejaVu Sans" font-size="52" font-weight="bold" fill="#111111" xml:space="preserve">Guía 1 · Arquitectura .NET Clean</text>
 <text x="40" y="179.2" font-family="DejaVu Sans" font-size="30" fill="#111111" xml:space="preserve">cómo se pasa del alta de un tramo escrita en el esquema que ya conocés</text>
@@ -386,7 +386,7 @@
 <text x="40" y="256" font-family="DejaVu Sans" font-size="30" fill="#111111" xml:space="preserve">con su base, su API y su panel, sabiendo en qué capa va cada pieza y por qué.</text>
 <text x="40" y="308.4" font-family="DejaVu Sans" font-size="30" font-weight="bold" fill="#111111" xml:space="preserve">¿Dónde va cada pieza del alta de un tramo, y quién puede depender</text>
 <text x="40" y="346.8" font-family="DejaVu Sans" font-size="30" font-weight="bold" fill="#111111" xml:space="preserve">de quién?</text>
-<text x="40" y="387.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">41 pasos (un paso por capítulo) · 37 unidades · 127 temas · 3 partes</text>
+<text x="40" y="387.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">41 pasos (un paso por capítulo) · 37 unidades · 128 temas · 3 partes</text>
 <text x="1380" y="86.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Cómo leer esta pizarra</text>
 <text x="1380" y="120.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">De arriba abajo, un paso por capítulo, en el orden de lectura de la guía.</text>
 <text x="1380" y="152.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">A la izquierda, el paso, su pregunta y todos sus temas (id en chico).</text>
@@ -898,7 +898,7 @@
 <text x="1604" y="8461.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Unidad opcional: se sube la escalera del paso 12 cuando</text>
 <text x="1604" y="8489.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">aparece la señal</text>
 <text x="40" y="8632.8" font-family="DejaVu Sans" font-size="36" font-weight="bold" fill="#111111" xml:space="preserve">Parte 2 · Persistencia con EF Core</text>
-<text x="1590" y="8629.7" font-family="DejaVu Sans" font-size="24" fill="#555555" xml:space="preserve">N2 · 11 pasos · 9 unidades · 30 temas · tres secciones</text>
+<text x="1590" y="8629.7" font-family="DejaVu Sans" font-size="24" fill="#555555" xml:space="preserve">N2 · 11 pasos · 9 unidades · 34 temas · tres secciones</text>
 <text x="40" y="8687.5" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#333333" xml:space="preserve">Sección 1 · EF Core</text>
 <text x="40" y="8729.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N2.1 · capítulo 14</text>
 <text x="40" y="8766.4" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 14: Modelo relacional, mapeo, confirmación,</text>
@@ -1273,7 +1273,7 @@
 <text x="56" y="14872.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La nombran T-N2.7.3, T-N2.7.4 y T-N3.1.5</text>
 <text x="40" y="14981.9" font-family="DejaVu Sans" font-size="36" font-weight="bold" fill="#111111" xml:space="preserve">Parte 3 · Las dos puertas: la API y el</text>
 <text x="40" y="15028" font-family="DejaVu Sans" font-size="36" font-weight="bold" fill="#111111" xml:space="preserve">panel</text>
-<text x="1590" y="14978.7" font-family="DejaVu Sans" font-size="24" fill="#555555" xml:space="preserve">N3 y N4 · 17 pasos · 17 unidades · 55 temas</text>
+<text x="1590" y="14978.7" font-family="DejaVu Sans" font-size="24" fill="#555555" xml:space="preserve">N3 y N4 · 17 pasos · 17 unidades · 56 temas</text>
 <text x="40" y="15077" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.1 · capítulo 25</text>
 <text x="40" y="15113.7" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 25: La API como adaptador de entrada</text>
 <text x="40" y="15152.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo usa otro programa un caso de uso sin pasar por la pantalla,</text>
@@ -1374,6 +1374,10 @@
 <text x="181.1" y="16638.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Componentes Razor</text>
 <text x="78" y="16667.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Parámetros, eventos y binding · no es la página: sin @page no hay</text>
 <text x="78" y="16695.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ruta.</text>
+<text x="60" y="16737.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.1.3</text>
+<text x="181.1" y="16737.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Interactive Server frente a WebAssembly</text>
+<text x="78" y="16766.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Complementario: dónde corre y cómo llega a los datos · no es EF Core</text>
+<text x="78" y="16794.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">en el navegador.</text>
 <text x="936" y="16407.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.1 · 4.2 · 4.4 página y</text>
 <text x="936" y="16435.8" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">reconexión</text>
 <text x="936" y="16464" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes</text>
@@ -1387,520 +1391,520 @@
 <text x="1604" y="16515.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Interactive Server</text>
 <text x="1604" y="16547.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No es WebAssembly y no anda sin conexión</text>
 <text x="1604" y="16577.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Sin señal: el paso 41</text>
-<text x="40" y="16783.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.9 · capítulo 28</text>
-<text x="40" y="16820.6" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 28: El cascarón del panel con el sistema de</text>
-<text x="40" y="16857.7" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">diseño V2: barra superior, menú lateral y patrón</text>
-<text x="40" y="16894.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">de página</text>
-<text x="40" y="16933.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué queda a la vista en todas las pantallas y cómo se llega a cada</text>
-<text x="40" y="16964" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">sección?</text>
-<text x="40" y="16996.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="17043" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.1</text>
-<text x="181.1" y="17042.9" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Barra superior, menú horizontal, menú de</text>
-<text x="60" y="17073.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">usuario y tema</text>
-<text x="78" y="17102.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Franja fija; el menú abre por clic y por foco · no es</text>
-<text x="78" y="17130.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">prefers-color-scheme.</text>
-<text x="60" y="17172.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.2</text>
-<text x="181.1" y="17172.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Menú lateral: niveles, ítem activo y cajón</text>
-<text x="78" y="17201.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Anclado desde 992 px y cajón debajo; el activo sale de la ruta · no es</text>
-<text x="78" y="17229.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la miga.</text>
-<text x="60" y="17271.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.3</text>
-<text x="181.1" y="17271.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Patrón de página</text>
-<text x="78" y="17300.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Miga, cabecera, rótulo y contenido; «una pantalla nueva no escribe</text>
-<text x="78" y="17328.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">CSS» · no es el layout.</text>
-<text x="936" y="16805.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.19 cascarón</text>
-<text x="936" y="16834.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
-<text x="936" y="16878.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">barra superior:</text>
-<text x="936" y="16906.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  marca · menú · usuario</text>
-<text x="936" y="16934.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  · tema</text>
-<text x="936" y="16962.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">menú lateral, 2 niveles</text>
-<text x="936" y="16990.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">página en 4 zonas:</text>
-<text x="936" y="17019" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  miga · cabecera ·</text>
-<text x="936" y="17047.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  rótulo · contenido</text>
-<text x="1610" y="16791.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Entro al alta y el ítem Tramos queda marcado en el menú;</text>
-<text x="1610" y="16822.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la miga dice dónde estoy.»</text>
-<text x="1610" y="16853.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1604" y="16913.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">La miga y el menú</text>
-<text x="1604" y="16945.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La miga dice DÓNDE ESTÁS; el menú dice adónde ir</text>
-<text x="1604" y="16975.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El menú abre por clic y por foco, nunca sólo por hover</text>
-<text x="1602" y="17044" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 6, U-N12.9</text>
-<text x="40" y="17416.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.3 · capítulo 29</text>
-<text x="40" y="17453.5" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 29: Autenticación</text>
-<text x="40" y="17492" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo sabe el servidor quién llama, y cómo ingresa la persona al</text>
-<text x="40" y="17522.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">panel?</text>
-<text x="40" y="17555.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI y Panel</text>
-<text x="60" y="17601.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.1</text>
-<text x="181.1" y="17601.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autenticación frente a autorización</text>
-<text x="78" y="17630.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«¿Quién eres?» y «¿Qué puedes hacer?»: 401 y 403.</text>
-<text x="60" y="17672.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.2</text>
-<text x="181.1" y="17672.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Cookie y token Bearer</text>
-<text x="78" y="17701.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Cookie del panel; JWT con claims y vencimiento · un JWT no se revoca</text>
-<text x="78" y="17729.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">solo.</text>
-<text x="60" y="17771.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.3</text>
-<text x="181.1" y="17771.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Sistema de identidad de la plataforma</text>
-<text x="78" y="17800.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Lo pide el Plan; que sea ASP.NET Core Identity está SIN VERIFICAR.</text>
-<text x="936" y="17438.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.9 ingreso</text>
-<text x="936" y="17467" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.8 en Lab-E2E.WebBlazor ·</text>
-<text x="936" y="17495.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">EJ-N3.7 A CONSTRUIR</text>
-<text x="936" y="17539.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">401 ¿Quién eres?</text>
-<text x="936" y="17567.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">403 ¿Qué puedes hacer?</text>
-<text x="936" y="17595.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">panel: cookie</text>
-<text x="936" y="17623.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API: Bearer + JWT</text>
-<text x="1610" y="17424.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Una persona ingresa al panel con su usuario; otro</text>
-<text x="1610" y="17455.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">programa llama a la API con un token.»</text>
-<text x="1610" y="17486.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1590" y="17532.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Dos credenciales</text>
-<text x="1600" y="17602.6" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Cookie</text>
-<text x="1600" y="17630.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la del panel</text>
-<text x="1992" y="17602.6" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Token Bearer</text>
-<text x="1992" y="17630.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la de la API: JWT con claims y</text>
-<text x="1992" y="17658.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">vencimiento</text>
-<text x="1604" y="17733.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Un JWT</text>
-<text x="1604" y="17765.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Un JWT no se revoca solo</text>
-<text x="1604" y="17795.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El JWT de la API no tiene fuente en el Plan</text>
-<text x="40" y="17905.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.4 · capítulo 30</text>
-<text x="40" y="17942.2" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 30: Autorización por niveles</text>
-<text x="40" y="17980.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Puede esta identidad hacer esta operación, aunque nadie haya</text>
-<text x="40" y="18011.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">marcado el endpoint?</text>
-<text x="40" y="18044.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI</text>
-<text x="60" y="18090.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.1</text>
-<text x="181.1" y="18090.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">[Authorize], roles y políticas</text>
-<text x="78" y="18119.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Todos los requisitos deben pasar · no es validación de negocio (409 y</text>
-<text x="78" y="18147.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">422).</text>
-<text x="60" y="18189.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.2</text>
-<text x="181.1" y="18189.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Seguro por defecto</text>
-<text x="78" y="18218.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La política de respaldo protege lo que nadie marcó; por omisión es</text>
-<text x="78" y="18246.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">null.</text>
-<text x="60" y="18288.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.3</text>
-<text x="181.1" y="18288.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Niveles como políticas</text>
-<text x="78" y="18317.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Nivel 1, sólo lectura; nivel 2, alta y modificación · no es ocultar un</text>
-<text x="78" y="18345.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">botón.</text>
-<text x="60" y="18387.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.4</text>
-<text x="181.1" y="18387.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autorización por recurso</text>
-<text x="78" y="18416.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">AuthorizeAsync con el recurso; su ejemplo es ILUSTRATIVO.</text>
-<text x="60" y="18458.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.5</text>
-<text x="181.1" y="18458.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">La misma política en el panel</text>
-<text x="78" y="18487.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Si el panel llama al caso de uso sin la API, el nivel se comprueba igual.</text>
-<text x="936" y="17927.6" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.11 políticas</text>
-<text x="936" y="17955.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · y EJ-N3.12</text>
-<text x="936" y="17999.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">matriz nivel × operación</text>
-<text x="936" y="18028.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">         leer  alta  modif.</text>
-<text x="936" y="18056.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">nivel 1   sí    no    no</text>
-<text x="936" y="18084.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">nivel 2   sí    sí    sí</text>
-<text x="936" y="18112.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">política de respaldo</text>
-<text x="936" y="18140.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">prueba negativa: 403</text>
-<text x="1610" y="17913.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Nivel 1: “Solo lectura”. Nivel 2: “Alta y modificación”.»</text>
-<text x="1610" y="17944.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: los niveles del Plan, en T-N3.4.3</text>
-<text x="1590" y="17990.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="18020.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ocultar el botón de alta al nivel</text>
-<text x="1606" y="18048.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">1</text>
-<text x="1990" y="17990.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="18020.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la política del nivel en el</text>
-<text x="2006" y="18048.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">servidor; lo nuevo, protegido</text>
-<text x="1602" y="18100.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 3, la matriz (tarea 4)</text>
-<text x="1955.3" y="18100.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 2, U-N5.3</text>
-<text x="40" y="18575.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.5 · capítulo 31</text>
-<text x="40" y="18612" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 31: Secretos y configuración</text>
-<text x="40" y="18650.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Dónde viven la contraseña de la base y la clave de firma para que</text>
-<text x="40" y="18681.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">no queden en el repositorio?</text>
-<text x="40" y="18714.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI (arranque)</text>
-<text x="60" y="18760.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.1</text>
-<text x="181.1" y="18760.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Qué es un secreto</text>
-<text x="78" y="18788.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El dato que deja entrar a la base o fabricar tokens válidos.</text>
-<text x="60" y="18831.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.2</text>
-<text x="181.1" y="18831" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Variables de entorno y Secret Manager</text>
-<text x="78" y="18859.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Separador __; Secret Manager sólo en desarrollo · no es</text>
-<text x="78" y="18888" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">appsettings.json versionado.</text>
-<text x="60" y="18930.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.3</text>
-<text x="181.1" y="18930" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Opciones tipadas</text>
-<text x="78" y="18958.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">JwtOptions y ValidateOnStart: el código lee la clave sin saber de</text>
-<text x="78" y="18987" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">dónde viene.</text>
-<text x="936" y="18597.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.14 secretos fuera del repo</text>
-<text x="936" y="18625.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.13 A CONSTRUIR</text>
-<text x="936" y="18669.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">variables de entorno</text>
-<text x="936" y="18697.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ConnectionStrings__…</text>
-<text x="936" y="18726" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Secret Manager:</text>
-<text x="936" y="18754.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  sólo en desarrollo</text>
-<text x="936" y="18782.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">JwtOptions</text>
-<text x="936" y="18810.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ValidateOnStart()</text>
-<text x="1610" y="18583.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Clono el repositorio y no encuentro la contraseña de la</text>
-<text x="1610" y="18613.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">base: el arranque la lee de una variable de entorno.»</text>
-<text x="1610" y="18644.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1590" y="18690.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="18721.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la clave en el appsettings.json</text>
-<text x="1606" y="18749.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versionado</text>
-<text x="1990" y="18690.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="18721.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">variable de entorno; Secret</text>
-<text x="2006" y="18749.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Manager sólo en desarrollo</text>
-<text x="40" y="19075.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.6 · capítulo 32</text>
-<text x="40" y="19111.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 32: Identidad en la trazabilidad</text>
-<text x="40" y="19150.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Quién escribió este tramo, sin que nadie pueda firmar por otro?</text>
-<text x="40" y="19183.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI y Application</text>
-<text x="60" y="19229.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.6.1</text>
-<text x="181.1" y="19229.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autor desde ClaimsPrincipal</text>
-<text x="78" y="19258.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Sin suplantación, con prueba · no es un campo del cliente.</text>
-<text x="60" y="19300.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.6.2</text>
-<text x="181.1" y="19300.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Cuentas separadas</text>
-<text x="78" y="19328.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">App, técnico y consulta; cita la pregunta de T-N2.2.2, su dueña.</text>
-<text x="936" y="19097.2" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.15 autor sin suplantación</text>
-<text x="936" y="19125.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
-<text x="936" y="19169.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">autor ← ClaimsPrincipal</text>
-<text x="936" y="19197.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  nunca del cuerpo</text>
-<text x="936" y="19225.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">prueba de suplantación</text>
-<text x="936" y="19254" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">cuentas: app · técnico</text>
-<text x="936" y="19282.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  · consulta</text>
-<text x="1610" y="19083" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Aunque el formulario mande otro autor, el tramo queda</text>
-<text x="1610" y="19113.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">firmado por quien ingresó.»</text>
-<text x="1610" y="19144.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1590" y="19190.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="19220.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el autor como un campo que</text>
-<text x="1606" y="19249.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">manda el cliente</text>
-<text x="1990" y="19190.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="19220.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el autor sale de la identidad,</text>
-<text x="2006" y="19249.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">con prueba</text>
-<text x="40" y="19591.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.7 · capítulo 33</text>
-<text x="40" y="19628.1" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 33: Lo que no hace falta todavía</text>
-<text x="40" y="19666.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué mecanismos de seguridad existen que este proyecto no</text>
-<text x="40" y="19697.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">necesita todavía?</text>
-<text x="40" y="19730.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: ninguna: se reconocen</text>
-<text x="60" y="19774.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">(sin temas: la unidad es una tabla de reconocimiento)</text>
-<text x="936" y="19613.4" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tabla «qué resuelve /</text>
-<text x="936" y="19641.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">por qué aquí no» · EJ-N3.7</text>
-<text x="936" y="19685.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">OAuth 2.0</text>
-<text x="936" y="19713.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">OIDC</text>
-<text x="936" y="19742.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API Key</text>
-<text x="936" y="19770.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">mTLS</text>
-<text x="936" y="19798.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">BFF</text>
-<text x="936" y="19826.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">auth en MAUI</text>
-<text x="1610" y="19599.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«¿Hace falta un proveedor externo de identidad para un</text>
-<text x="1610" y="19630" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">panel con usuarios propios?»</text>
-<text x="1610" y="19660.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1604" y="19721" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Unidad sin temas</text>
-<text x="1604" y="19753.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Se reconocen; no están en las 60 h</text>
-<text x="1604" y="19783.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Unidad opcional; la auth en MAUI la enseña la guía 7</text>
-<text x="1602" y="19851.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.6.5</text>
-<text x="40" y="19943.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.2 · capítulo 34</text>
-<text x="40" y="19980.3" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 34: Flujo e inventario de estados</text>
-<text x="40" y="20018.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué pasos, decisiones, errores y estados atraviesa el usuario en</text>
-<text x="40" y="20049.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">el alta?</text>
-<text x="40" y="20082.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="52" y="20138.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Hilo de la guía · 8 · ¿Qué ve la persona y por dónde navega? →</text>
-<text x="52" y="20166.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">el flujo del alta y el panel (EJ-N4.10, EJ-N4.20)</text>
-<text x="60" y="20224.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.1</text>
-<text x="181.1" y="20224.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Flujo de usuario</text>
-<text x="78" y="20253.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Pasos, decisiones y ramas de error · no es el catálogo de pantallas.</text>
-<text x="60" y="20295.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.2</text>
-<text x="181.1" y="20295.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Inventario de estados</text>
-<text x="78" y="20324.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Qué ve la persona mientras espera, sin datos o con error · no es el</text>
-<text x="78" y="20352.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">mockup.</text>
-<text x="60" y="20394.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.3</text>
-<text x="181.1" y="20394.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Microcopy de error</text>
-<text x="78" y="20423.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Qué pasó y qué hacer · no es el código del error.</text>
-<text x="936" y="19965.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.10 flujo</text>
-<text x="936" y="19993.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N4.3 · 4.9</text>
-<text x="936" y="20038" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">flujo FLU- del alta</text>
-<text x="936" y="20066.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  datos → validar</text>
-<text x="936" y="20094.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → guardar</text>
-<text x="936" y="20122.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ├ error → mensaje</text>
-<text x="936" y="20150.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  └ ok → acuse</text>
-<text x="936" y="20178.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tabla de estados</text>
-<text x="1610" y="19951.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«No se pudo guardar el tramo: el código ya existe.</text>
-<text x="1610" y="19982.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">Cambialo y volvé a guardar.»</text>
-<text x="1610" y="20013.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1604" y="20073.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Los estados</text>
-<text x="1604" y="20105.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Seis estados mínimos</text>
-<text x="1604" y="20135.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">SurfaceState, del ejemplo existente, no tiene «sin permiso»</text>
-<text x="1604" y="20165.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No es el mockup</text>
-<text x="1602" y="20233.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 3, U-N7.3</text>
-<text x="40" y="20511.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.3 · capítulo 35</text>
-<text x="40" y="20548.3" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 35: Formularios, validación y ABM</text>
-<text x="40" y="20586.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo se carga, lista y corrige un tramo sin que la pantalla decida</text>
-<text x="40" y="20617.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la regla?</text>
-<text x="40" y="20650.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="20696.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.1</text>
-<text x="181.1" y="20696.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Formularios y validaciones</text>
-<text x="78" y="20725.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">EditForm · no es la regla de negocio.</text>
-<text x="60" y="20767.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.2</text>
-<text x="181.1" y="20767.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Grilla y filtro</text>
-<text x="78" y="20796.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Barra de herramientas, tabla y los dos vacíos · no es el formulario:</text>
-<text x="78" y="20824.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">muestra y filtra.</text>
-<text x="60" y="20866.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.3</text>
-<text x="181.1" y="20866.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Dónde vive la regla</text>
-<text x="78" y="20895.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">En el centro, compartida por panel y API · no es la validación del</text>
-<text x="78" y="20923.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">formulario.</text>
-<text x="60" y="20965.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.4</text>
-<text x="181.1" y="20965.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Orden y paginado con el estado en la URL</text>
-<text x="78" y="20994.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">page, size, q y orden viajan en la URL · no es estado escondido en el</text>
-<text x="78" y="21022.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">navegador.</text>
-<text x="60" y="21064.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.5</text>
-<text x="181.1" y="21064.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">El acuse: el resultado, no la intención</text>
-<text x="78" y="21093.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«Si el servidor no dijo que sí, no hay acuse verde» · no es un toast.</text>
-<text x="936" y="20533.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.11 · 4.12 · 4.20 alta, consulta</text>
-<text x="936" y="20561.8" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">y ABM</text>
-<text x="936" y="20590" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes · EJ-N4.5</text>
-<text x="936" y="20634.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">formulario del alta</text>
-<text x="936" y="20662.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">grilla, filtro, paginado</text>
-<text x="936" y="20690.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">estado en la URL:</text>
-<text x="936" y="20718.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  page, size, q, orden</text>
-<text x="936" y="20746.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">acuse: sólo si el</text>
-<text x="936" y="20774.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  servidor dijo sí</text>
-<text x="1610" y="20519.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«El listado de tramos, ordenado por nombre y en la página</text>
-<text x="1610" y="20550.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">3, sobrevive a F5 y se puede pasar por chat.»</text>
-<text x="1610" y="20581.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: pregunta de T-N4.3.4</text>
-<text x="1590" y="20627.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="20657.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un acuse verde antes de que</text>
-<text x="1606" y="20685.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el servidor conteste</text>
-<text x="1990" y="20627.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="20657.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«Tramo guardado.» con el sí</text>
-<text x="2006" y="20685.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">del servidor, y la lista releída</text>
-<text x="40" y="21181.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.4 · capítulo 36</text>
-<text x="40" y="21218.1" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 36: Asistentes, diálogos, estilos</text>
-<text x="40" y="21256.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo se reutilizan pasos, diálogos y estilos sin copiarlos?</text>
-<text x="40" y="21289.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel (biblioteca compartida)</text>
-<text x="60" y="21335.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.1</text>
-<text x="181.1" y="21335.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Asistente de pasos</text>
-<text x="78" y="21364.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Para actos divisibles que comparten lo cargado · no es una página por</text>
-<text x="78" y="21392.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">paso sin estado común.</text>
-<text x="60" y="21434.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.2</text>
-<text x="181.1" y="21434.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Diálogo de confirmación</text>
-<text x="78" y="21463.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ConfirmAsync, con fricción proporcional al daño · nunca confirm().</text>
-<text x="60" y="21505.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.3</text>
-<text x="181.1" y="21505.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Sistema de diseño</text>
-<text x="78" y="21534.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Las decisiones, aparte del código; el V2 como caso · no es un catálogo</text>
-<text x="78" y="21562.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">sin cuándo usar cada uno.</text>
-<text x="60" y="21604.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.4</text>
-<text x="181.1" y="21604.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">CSS aislado, variables, adaptable</text>
-<text x="78" y="21633.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Tokens.css como fuente única, tema oscuro, BEM y escala de capas ·</text>
-<text x="78" y="21661.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">no son valores sueltos.</text>
-<text x="60" y="21703.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.5</text>
-<text x="181.1" y="21703.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Biblioteca de clases Razor</text>
-<text x="78" y="21732.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El mismo Dialog y Wizard en dos aplicaciones · no es</text>
-<text x="78" y="21760.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Components/Shared/ de una web.</text>
-<text x="60" y="21802.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.6</text>
-<text x="181.1" y="21802.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Botones y acciones: jerarquía, orden y estado en</text>
-<text x="60" y="21833.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">curso</text>
-<text x="78" y="21862.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La primaria en la cabecera; en curso, sin spinner · no es un enlace.</text>
-<text x="936" y="21203.4" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.13 biblioteca</text>
-<text x="936" y="21231.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · Razor</text>
-<text x="936" y="21275.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Dialog: ConfirmAsync</text>
-<text x="936" y="21303.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Wizard</text>
-<text x="936" y="21332.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Tokens.css</text>
-<text x="936" y="21360.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  capas: barra 50,</text>
-<text x="936" y="21388.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  menús 200, modal 900</text>
-<text x="936" y="21416.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">botones por modificador</text>
-<text x="1610" y="21189.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Antes de borrar, el diálogo nombra el tramo que se borra y</text>
-<text x="1610" y="21220" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">avisa que no se puede deshacer.»</text>
-<text x="1610" y="21250.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1604" y="21311" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">La consola conversacional</text>
-<text x="1604" y="21343.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Tiene su capa reservada entre la barra superior y los menús</text>
-<text x="1604" y="21373.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Se enseña en la guía 6</text>
-<text x="1590" y="21435.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="21465.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un enlace que borra el tramo</text>
-<text x="1990" y="21435.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="21465.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un botón: lo que cambia</text>
-<text x="2006" y="21493.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">estado es botón; en curso,</text>
-<text x="2006" y="21522" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">disabled</text>
-<text x="1602" y="21574.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 6, U-N12.9</text>
-<text x="40" y="21950.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.5 · capítulo 37</text>
-<text x="40" y="21986.9" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 37: Ingreso y vista por nivel</text>
-<text x="40" y="22025.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué ve cada nivel, y por qué ocultar un botón no protege nada?</text>
-<text x="40" y="22058.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="22104.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.5.1</text>
-<text x="181.1" y="22104.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Ingreso y ruta protegida</text>
-<text x="78" y="22133.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">AuthorizeRouteView · no es la autenticación del servidor.</text>
-<text x="60" y="22175.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.5.2</text>
-<text x="181.1" y="22175.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Vista por nivel</text>
-<text x="78" y="22204" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El estado «sin permiso» · no es la autorización.</text>
-<text x="936" y="21972.2" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.8 ingreso</text>
-<text x="936" y="22000.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · y EJ-N4.12</text>
-<text x="936" y="22044.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">ruta protegida</text>
-<text x="936" y="22072.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">vista por nivel:</text>
-<text x="936" y="22100.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  nivel 2 ve «Alta»</text>
-<text x="936" y="22129" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">estado «sin permiso»</text>
-<text x="1610" y="21958.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«El nivel 1 entra a Tramos y ve la grilla, sin el botón de</text>
-<text x="1610" y="21988.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">alta.»</text>
-<text x="1610" y="22019.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1604" y="22079.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Ocultar un botón</text>
-<text x="1604" y="22112" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No protege nada: refleja lo que el servidor ya permite</text>
-<text x="1604" y="22142.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Lo que protege es la política del paso 30</text>
-<text x="40" y="22292.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.6 · capítulo 38</text>
-<text x="40" y="22328.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 38: Interop con JavaScript</text>
-<text x="40" y="22367.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo uso desde C# un JS que escribo yo?</text>
-<text x="40" y="22400.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="22446.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.6.1</text>
-<text x="181.1" y="22446.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Módulo JS aislado</text>
-<text x="78" y="22475" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">IJSObjectReference e IAsyncDisposable · no es DOM a mano, función</text>
-<text x="78" y="22503.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">global ni otro proyecto.</text>
-<text x="936" y="22314.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.18 módulo JS</text>
-<text x="936" y="22342.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
-<text x="936" y="22386.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">módulo JS aislado</text>
-<text x="936" y="22414.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">IJSObjectReference</text>
-<text x="936" y="22442.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">IAsyncDisposable:</text>
-<text x="936" y="22470.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  se libera</text>
-<text x="1610" y="22300" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Un módulo JS propio que el panel importa y libera al cerrar</text>
-<text x="1610" y="22330.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la página.»</text>
-<text x="1610" y="22361.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1602" y="22413.7" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ Mapas, N9</text>
-<text x="40" y="22591.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.10 · capítulo 39</text>
-<text x="40" y="22628" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 39: Integrar un proyecto no .NET por bundle</text>
-<text x="40" y="22665.1" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">JS: la costura con el mapa del tramo</text>
-<text x="40" y="22703.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo llega a la app un JS que se construye en otro proyecto, y</text>
-<text x="40" y="22734.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">cómo sé dónde se rompió la costura?</text>
-<text x="40" y="22767.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="22813.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.1</text>
-<text x="194.8" y="22813.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Bundle y capa de interop</text>
-<text x="78" y="22842.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Dos artefactos: el bundle y main.js · no es el módulo escrito a mano</text>
-<text x="78" y="22870.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">de T-N4.6.1.</text>
-<text x="60" y="22912.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.2</text>
-<text x="194.8" y="22912.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">El contrato entre los dos lenguajes</text>
-<text x="78" y="22941.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">contrato.ts y Contrato.cs, con versión comparada · no es un tipo</text>
-<text x="78" y="22969.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">generado.</text>
-<text x="60" y="23011.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.3</text>
-<text x="194.8" y="23011.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">La cadena de construcción</text>
-<text x="78" y="23040.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">dotnet build construye también el bundle · no es un paso previo ni</text>
-<text x="78" y="23068.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versionar dist/.</text>
-<text x="60" y="23110.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.4</text>
-<text x="194.8" y="23110.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Verificar la costura</text>
-<text x="78" y="23139.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Anfitriones, batería y matriz que ubica la falla · no es «compila,</text>
-<text x="78" y="23167.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">entonces anda».</text>
-<text x="936" y="22613.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.21 costura</text>
-<text x="936" y="22641.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · A MEDIR</text>
-<text x="936" y="22685.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">bundle: agnóstico del</text>
-<text x="936" y="22713.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  anfitrión</text>
-<text x="936" y="22742" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">main.js: el único con</text>
-<text x="936" y="22770.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  invokeMethodAsync</text>
-<text x="936" y="22798.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">contrato.ts ⇄ Contrato.cs</text>
-<text x="936" y="22826.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">dotnet build → bundle</text>
-<text x="1610" y="22599.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Hago clic sobre un tramo en el mapa y su código llega a la</text>
-<text x="1610" y="22629.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">página Blazor.»</text>
-<text x="1610" y="22660.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1590" y="22706.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="22737.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«compila, entonces anda»</text>
-<text x="1990" y="22706.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="22737.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">verificar la costura con</text>
-<text x="2006" y="22765.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">anfitriones y una batería</text>
-<text x="1602" y="22817.4" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ Mapas, U-N9.4</text>
-<text x="40" y="23255.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.7 · capítulo 40</text>
-<text x="40" y="23292.2" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 40: Usabilidad breve y accesibilidad</text>
-<text x="40" y="23330.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Completa el usuario el alta sin ayuda, y cómo se escribe un</text>
-<text x="40" y="23361.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">requisito de accesibilidad que pueda fallar?</text>
-<text x="40" y="23394.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
-<text x="60" y="23440.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.1</text>
-<text x="181.1" y="23440.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Heurísticas de Nielsen</text>
-<text x="78" y="23469.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Revisión sin reclutar usuarios · no es la prueba con usuario.</text>
-<text x="60" y="23511.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.2</text>
-<text x="181.1" y="23511.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Tasa de éxito de tarea</text>
-<text x="78" y="23540" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Completan sin ayuda · no es la opinión de quien revisa.</text>
-<text x="60" y="23582.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.3</text>
-<text x="181.1" y="23582" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Tiempo en tarea y SUS</text>
-<text x="78" y="23610.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Comparan versiones · no es la tasa de éxito: mide eficiencia, no</text>
-<text x="78" y="23639" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficacia.</text>
-<text x="60" y="23681.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.4</text>
-<text x="181.1" y="23681" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Accesibilidad verificable</text>
-<text x="78" y="23709.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">WCAG 2.2, criterios 2.1.1 y 3.3.1 · no es la accesibilidad declarativa.</text>
-<text x="936" y="23277.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.14 usabilidad</text>
-<text x="936" y="23305.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
-<text x="936" y="23349.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tarea: alta de un tramo</text>
-<text x="936" y="23378" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tasa de éxito sin ayuda</text>
-<text x="936" y="23406.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tiempo en tarea · SUS</text>
-<text x="936" y="23434.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">WCAG 2.2:</text>
-<text x="936" y="23462.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  2.1.1 y 3.3.1</text>
-<text x="1610" y="23263.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Un usuario de carga intenta dar de alta un tramo sin</text>
-<text x="1610" y="23294.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">ayuda, y se registra si lo completa.»</text>
-<text x="1610" y="23324.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1590" y="23371.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tres maneras de medir</text>
-<text x="1600" y="23441.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Heurísticas</text>
-<text x="1600" y="23469.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un especialista, sin</text>
-<text x="1600" y="23497.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">reclutar usuarios</text>
-<text x="1861.3" y="23441.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tasa de éxito</text>
-<text x="1861.3" y="23469.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficacia: ¿lo</text>
-<text x="1861.3" y="23497.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">completa sin</text>
-<text x="1861.3" y="23525.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ayuda?</text>
-<text x="2122.7" y="23441.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tiempo y SUS</text>
-<text x="2122.7" y="23469.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficiencia: compara</text>
-<text x="2122.7" y="23497.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versiones</text>
-<text x="1590" y="23585.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1606" y="23616.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la accesibilidad declarativa:</text>
-<text x="1606" y="23644.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«indistinguible de no haber</text>
-<text x="1606" y="23672.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">escrito nada»</text>
-<text x="1990" y="23585.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2006" y="23616.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un criterio WCAG que una</text>
-<text x="2006" y="23644.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">prueba puede hacer fallar</text>
-<text x="40" y="23798.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.8 · capítulo 41</text>
-<text x="40" y="23834.7" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 41: Captura sin conexión (C2)</text>
-<text x="40" y="23873.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Por qué el panel no sirve sin señal, y dónde se enseña la captura</text>
-<text x="40" y="23903.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">móvil?</text>
-<text x="40" y="23936.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: el cliente móvil (C2)</text>
-<text x="60" y="23982.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.1</text>
-<text x="181.1" y="23982.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Blazor Hybrid</text>
-<text x="78" y="24011.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Alias de T-N13.3.1, su dueña · no es el panel en el teléfono.</text>
-<text x="60" y="24053.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.2</text>
-<text x="181.1" y="24053.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">MVVM en MAUI</text>
-<text x="78" y="24082.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">BindingContext y ViewModel, como contraste · no es un componente</text>
-<text x="78" y="24110.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Razor.</text>
-<text x="60" y="24152.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.3</text>
-<text x="181.1" y="24152.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Captura de un toque</text>
-<text x="78" y="24181.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Alias de T-N13.8.1: «Un toque crea el hallazgo» · no es un formulario</text>
-<text x="78" y="24209.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">de alta.</text>
-<text x="936" y="23820.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.15 · 4.16 · 4.17 cliente móvil</text>
-<text x="936" y="23848.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes · EJ-N4.17 A CONSTRUIR</text>
-<text x="936" y="23892.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Blazor Hybrid</text>
-<text x="936" y="23920.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → T-N13.3.1</text>
-<text x="936" y="23948.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">MVVM en MAUI</text>
-<text x="936" y="23976.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">pantalla de un toque</text>
-<text x="936" y="24005" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → T-N13.8.1</text>
-<text x="1610" y="23805.9" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«En la ruta y sin señal, “Un toque crea el hallazgo”.»</text>
-<text x="1610" y="23836.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: T-N4.8.3, alias de T-N13.8.1</text>
-<text x="1604" y="23896.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Dos alias</text>
-<text x="1604" y="23929.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">T-N4.8.1 y T-N4.8.3 son alias: remiten a su dueña en la guía 7</text>
-<text x="1604" y="23959.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Unidad opcional</text>
-<text x="1602" y="24027.4" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.3.1</text>
-<text x="1860.2" y="24027.4" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.8.1</text>
-<text x="56" y="24313.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Cierre de la parte 3 · H-1 Guía de usuario por nivel</text>
-<text x="56" y="24346.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Ficha de hueco: el entregable está reservado y falta escribirlo</text>
-<text x="56" y="24376.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No cuenta como unidad</text>
-<text x="56" y="24406.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">A CONSTRUIR en el incremento I5, el cierre desde cero</text>
-<text x="56" y="24436.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Marca PPS: esencial</text>
+<text x="40" y="16882.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.9 · capítulo 28</text>
+<text x="40" y="16919.6" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 28: El cascarón del panel con el sistema de</text>
+<text x="40" y="16956.7" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">diseño V2: barra superior, menú lateral y patrón</text>
+<text x="40" y="16993.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">de página</text>
+<text x="40" y="17032.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué queda a la vista en todas las pantallas y cómo se llega a cada</text>
+<text x="40" y="17063" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">sección?</text>
+<text x="40" y="17095.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="17142.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.1</text>
+<text x="181.1" y="17141.9" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Barra superior, menú horizontal, menú de</text>
+<text x="60" y="17172.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">usuario y tema</text>
+<text x="78" y="17201.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Franja fija; el menú abre por clic y por foco · no es</text>
+<text x="78" y="17229.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">prefers-color-scheme.</text>
+<text x="60" y="17271.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.2</text>
+<text x="181.1" y="17271.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Menú lateral: niveles, ítem activo y cajón</text>
+<text x="78" y="17300.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Anclado desde 992 px y cajón debajo; el activo sale de la ruta · no es</text>
+<text x="78" y="17328.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la miga.</text>
+<text x="60" y="17370.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.9.3</text>
+<text x="181.1" y="17370.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Patrón de página</text>
+<text x="78" y="17399.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Miga, cabecera, rótulo y contenido; «una pantalla nueva no escribe</text>
+<text x="78" y="17427.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">CSS» · no es el layout.</text>
+<text x="936" y="16904.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.19 cascarón</text>
+<text x="936" y="16933.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
+<text x="936" y="16977.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">barra superior:</text>
+<text x="936" y="17005.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  marca · menú · usuario</text>
+<text x="936" y="17033.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  · tema</text>
+<text x="936" y="17061.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">menú lateral, 2 niveles</text>
+<text x="936" y="17089.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">página en 4 zonas:</text>
+<text x="936" y="17118.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  miga · cabecera ·</text>
+<text x="936" y="17146.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  rótulo · contenido</text>
+<text x="1610" y="16890.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Entro al alta y el ítem Tramos queda marcado en el menú;</text>
+<text x="1610" y="16921.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la miga dice dónde estoy.»</text>
+<text x="1610" y="16952.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1604" y="17012.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">La miga y el menú</text>
+<text x="1604" y="17044.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La miga dice DÓNDE ESTÁS; el menú dice adónde ir</text>
+<text x="1604" y="17074.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El menú abre por clic y por foco, nunca sólo por hover</text>
+<text x="1602" y="17143" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 6, U-N12.9</text>
+<text x="40" y="17515.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.3 · capítulo 29</text>
+<text x="40" y="17552.6" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 29: Autenticación</text>
+<text x="40" y="17591" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo sabe el servidor quién llama, y cómo ingresa la persona al</text>
+<text x="40" y="17621.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">panel?</text>
+<text x="40" y="17654.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI y Panel</text>
+<text x="60" y="17700.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.1</text>
+<text x="181.1" y="17700.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autenticación frente a autorización</text>
+<text x="78" y="17729.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«¿Quién eres?» y «¿Qué puedes hacer?»: 401 y 403.</text>
+<text x="60" y="17771.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.2</text>
+<text x="181.1" y="17771.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Cookie y token Bearer</text>
+<text x="78" y="17800.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Cookie del panel; JWT con claims y vencimiento · un JWT no se revoca</text>
+<text x="78" y="17828.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">solo.</text>
+<text x="60" y="17870.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.3.3</text>
+<text x="181.1" y="17870.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Sistema de identidad de la plataforma</text>
+<text x="78" y="17899.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Lo pide el Plan; que sea ASP.NET Core Identity está SIN VERIFICAR.</text>
+<text x="936" y="17537.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.9 ingreso</text>
+<text x="936" y="17566.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.8 en Lab-E2E.WebBlazor ·</text>
+<text x="936" y="17594.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">EJ-N3.7 A CONSTRUIR</text>
+<text x="936" y="17638.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">401 ¿Quién eres?</text>
+<text x="936" y="17666.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">403 ¿Qué puedes hacer?</text>
+<text x="936" y="17694.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">panel: cookie</text>
+<text x="936" y="17722.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API: Bearer + JWT</text>
+<text x="1610" y="17523.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Una persona ingresa al panel con su usuario; otro</text>
+<text x="1610" y="17554.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">programa llama a la API con un token.»</text>
+<text x="1610" y="17585.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1590" y="17631.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Dos credenciales</text>
+<text x="1600" y="17701.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Cookie</text>
+<text x="1600" y="17729.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la del panel</text>
+<text x="1992" y="17701.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Token Bearer</text>
+<text x="1992" y="17729.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la de la API: JWT con claims y</text>
+<text x="1992" y="17758" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">vencimiento</text>
+<text x="1604" y="17832.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Un JWT</text>
+<text x="1604" y="17864.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Un JWT no se revoca solo</text>
+<text x="1604" y="17894.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El JWT de la API no tiene fuente en el Plan</text>
+<text x="40" y="18004.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.4 · capítulo 30</text>
+<text x="40" y="18041.3" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 30: Autorización por niveles</text>
+<text x="40" y="18079.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Puede esta identidad hacer esta operación, aunque nadie haya</text>
+<text x="40" y="18110.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">marcado el endpoint?</text>
+<text x="40" y="18143.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI</text>
+<text x="60" y="18189.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.1</text>
+<text x="181.1" y="18189.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">[Authorize], roles y políticas</text>
+<text x="78" y="18218.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Todos los requisitos deben pasar · no es validación de negocio (409 y</text>
+<text x="78" y="18246.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">422).</text>
+<text x="60" y="18288.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.2</text>
+<text x="181.1" y="18288.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Seguro por defecto</text>
+<text x="78" y="18317.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La política de respaldo protege lo que nadie marcó; por omisión es</text>
+<text x="78" y="18345.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">null.</text>
+<text x="60" y="18387.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.3</text>
+<text x="181.1" y="18387.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Niveles como políticas</text>
+<text x="78" y="18416.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Nivel 1, sólo lectura; nivel 2, alta y modificación · no es ocultar un</text>
+<text x="78" y="18444.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">botón.</text>
+<text x="60" y="18486.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.4</text>
+<text x="181.1" y="18486.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autorización por recurso</text>
+<text x="78" y="18515.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">AuthorizeAsync con el recurso; su ejemplo es ILUSTRATIVO.</text>
+<text x="60" y="18557.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.4.5</text>
+<text x="181.1" y="18557.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">La misma política en el panel</text>
+<text x="78" y="18586.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Si el panel llama al caso de uso sin la API, el nivel se comprueba igual.</text>
+<text x="936" y="18026.6" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.11 políticas</text>
+<text x="936" y="18054.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · y EJ-N3.12</text>
+<text x="936" y="18098.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">matriz nivel × operación</text>
+<text x="936" y="18127.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">         leer  alta  modif.</text>
+<text x="936" y="18155.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">nivel 1   sí    no    no</text>
+<text x="936" y="18183.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">nivel 2   sí    sí    sí</text>
+<text x="936" y="18211.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">política de respaldo</text>
+<text x="936" y="18239.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">prueba negativa: 403</text>
+<text x="1610" y="18012.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Nivel 1: “Solo lectura”. Nivel 2: “Alta y modificación”.»</text>
+<text x="1610" y="18043.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: los niveles del Plan, en T-N3.4.3</text>
+<text x="1590" y="18089.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="18119.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ocultar el botón de alta al nivel</text>
+<text x="1606" y="18147.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">1</text>
+<text x="1990" y="18089.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="18119.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la política del nivel en el</text>
+<text x="2006" y="18147.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">servidor; lo nuevo, protegido</text>
+<text x="1602" y="18200" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 3, la matriz (tarea 4)</text>
+<text x="1955.3" y="18200" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 2, U-N5.3</text>
+<text x="40" y="18674.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.5 · capítulo 31</text>
+<text x="40" y="18711" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 31: Secretos y configuración</text>
+<text x="40" y="18749.5" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Dónde viven la contraseña de la base y la clave de firma para que</text>
+<text x="40" y="18780.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">no queden en el repositorio?</text>
+<text x="40" y="18813.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI (arranque)</text>
+<text x="60" y="18859.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.1</text>
+<text x="181.1" y="18859.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Qué es un secreto</text>
+<text x="78" y="18888" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El dato que deja entrar a la base o fabricar tokens válidos.</text>
+<text x="60" y="18930.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.2</text>
+<text x="181.1" y="18930" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Variables de entorno y Secret Manager</text>
+<text x="78" y="18958.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Separador __; Secret Manager sólo en desarrollo · no es</text>
+<text x="78" y="18987" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">appsettings.json versionado.</text>
+<text x="60" y="19029.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.5.3</text>
+<text x="181.1" y="19029" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Opciones tipadas</text>
+<text x="78" y="19057.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">JwtOptions y ValidateOnStart: el código lee la clave sin saber de</text>
+<text x="78" y="19086.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">dónde viene.</text>
+<text x="936" y="18696.4" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.14 secretos fuera del repo</text>
+<text x="936" y="18724.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N3.13 A CONSTRUIR</text>
+<text x="936" y="18768.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">variables de entorno</text>
+<text x="936" y="18796.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ConnectionStrings__…</text>
+<text x="936" y="18825" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Secret Manager:</text>
+<text x="936" y="18853.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  sólo en desarrollo</text>
+<text x="936" y="18881.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">JwtOptions</text>
+<text x="936" y="18909.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ValidateOnStart()</text>
+<text x="1610" y="18682.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Clono el repositorio y no encuentro la contraseña de la</text>
+<text x="1610" y="18713" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">base: el arranque la lee de una variable de entorno.»</text>
+<text x="1610" y="18743.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1590" y="18790" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="18820.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la clave en el appsettings.json</text>
+<text x="1606" y="18848.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versionado</text>
+<text x="1990" y="18790" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="18820.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">variable de entorno; Secret</text>
+<text x="2006" y="18848.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Manager sólo en desarrollo</text>
+<text x="40" y="19174.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.6 · capítulo 32</text>
+<text x="40" y="19210.9" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 32: Identidad en la trazabilidad</text>
+<text x="40" y="19249.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Quién escribió este tramo, sin que nadie pueda firmar por otro?</text>
+<text x="40" y="19282.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: WebAPI y Application</text>
+<text x="60" y="19328.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.6.1</text>
+<text x="181.1" y="19328.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Autor desde ClaimsPrincipal</text>
+<text x="78" y="19357.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Sin suplantación, con prueba · no es un campo del cliente.</text>
+<text x="60" y="19399.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N3.6.2</text>
+<text x="181.1" y="19399.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Cuentas separadas</text>
+<text x="78" y="19428" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">App, técnico y consulta; cita la pregunta de T-N2.2.2, su dueña.</text>
+<text x="936" y="19196.2" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N3.15 autor sin suplantación</text>
+<text x="936" y="19224.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
+<text x="936" y="19268.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">autor ← ClaimsPrincipal</text>
+<text x="936" y="19296.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  nunca del cuerpo</text>
+<text x="936" y="19324.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">prueba de suplantación</text>
+<text x="936" y="19353" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">cuentas: app · técnico</text>
+<text x="936" y="19381.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  · consulta</text>
+<text x="1610" y="19182.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Aunque el formulario mande otro autor, el tramo queda</text>
+<text x="1610" y="19212.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">firmado por quien ingresó.»</text>
+<text x="1610" y="19243.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1590" y="19289.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="19320" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el autor como un campo que</text>
+<text x="1606" y="19348.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">manda el cliente</text>
+<text x="1990" y="19289.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="19320" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el autor sale de la identidad,</text>
+<text x="2006" y="19348.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">con prueba</text>
+<text x="40" y="19690.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N3.7 · capítulo 33</text>
+<text x="40" y="19727.1" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 33: Lo que no hace falta todavía</text>
+<text x="40" y="19765.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué mecanismos de seguridad existen que este proyecto no</text>
+<text x="40" y="19796.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">necesita todavía?</text>
+<text x="40" y="19829.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: ninguna: se reconocen</text>
+<text x="60" y="19873.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">(sin temas: la unidad es una tabla de reconocimiento)</text>
+<text x="936" y="19712.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tabla «qué resuelve /</text>
+<text x="936" y="19740.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">por qué aquí no» · EJ-N3.7</text>
+<text x="936" y="19784.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">OAuth 2.0</text>
+<text x="936" y="19812.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">OIDC</text>
+<text x="936" y="19841.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">API Key</text>
+<text x="936" y="19869.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">mTLS</text>
+<text x="936" y="19897.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">BFF</text>
+<text x="936" y="19925.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">auth en MAUI</text>
+<text x="1610" y="19698.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«¿Hace falta un proveedor externo de identidad para un</text>
+<text x="1610" y="19729" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">panel con usuarios propios?»</text>
+<text x="1610" y="19759.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1604" y="19820.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Unidad sin temas</text>
+<text x="1604" y="19852.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Se reconocen; no están en las 60 h</text>
+<text x="1604" y="19882.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Unidad opcional; la auth en MAUI la enseña la guía 7</text>
+<text x="1602" y="19950.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.6.5</text>
+<text x="40" y="20042.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.2 · capítulo 34</text>
+<text x="40" y="20079.4" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 34: Flujo e inventario de estados</text>
+<text x="40" y="20117.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué pasos, decisiones, errores y estados atraviesa el usuario en</text>
+<text x="40" y="20148.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">el alta?</text>
+<text x="40" y="20181.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="52" y="20237.6" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Hilo de la guía · 8 · ¿Qué ve la persona y por dónde navega? →</text>
+<text x="52" y="20265.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">el flujo del alta y el panel (EJ-N4.10, EJ-N4.20)</text>
+<text x="60" y="20323.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.1</text>
+<text x="181.1" y="20323.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Flujo de usuario</text>
+<text x="78" y="20352.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Pasos, decisiones y ramas de error · no es el catálogo de pantallas.</text>
+<text x="60" y="20394.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.2</text>
+<text x="181.1" y="20394.6" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Inventario de estados</text>
+<text x="78" y="20423.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Qué ve la persona mientras espera, sin datos o con error · no es el</text>
+<text x="78" y="20451.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">mockup.</text>
+<text x="60" y="20493.8" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.2.3</text>
+<text x="181.1" y="20493.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Microcopy de error</text>
+<text x="78" y="20522.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Qué pasó y qué hacer · no es el código del error.</text>
+<text x="936" y="20064.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.10 flujo</text>
+<text x="936" y="20092.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · EJ-N4.3 · 4.9</text>
+<text x="936" y="20137" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">flujo FLU- del alta</text>
+<text x="936" y="20165.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  datos → validar</text>
+<text x="936" y="20193.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → guardar</text>
+<text x="936" y="20221.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  ├ error → mensaje</text>
+<text x="936" y="20249.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  └ ok → acuse</text>
+<text x="936" y="20277.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tabla de estados</text>
+<text x="1610" y="20050.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«No se pudo guardar el tramo: el código ya existe.</text>
+<text x="1610" y="20081.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">Cambialo y volvé a guardar.»</text>
+<text x="1610" y="20112.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1604" y="20172.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Los estados</text>
+<text x="1604" y="20204.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Seis estados mínimos</text>
+<text x="1604" y="20234.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">SurfaceState, del ejemplo existente, no tiene «sin permiso»</text>
+<text x="1604" y="20264.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No es el mockup</text>
+<text x="1602" y="20332.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 3, U-N7.3</text>
+<text x="40" y="20610.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.3 · capítulo 35</text>
+<text x="40" y="20647.4" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 35: Formularios, validación y ABM</text>
+<text x="40" y="20685.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo se carga, lista y corrige un tramo sin que la pantalla decida</text>
+<text x="40" y="20716.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la regla?</text>
+<text x="40" y="20749.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="20795.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.1</text>
+<text x="181.1" y="20795.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Formularios y validaciones</text>
+<text x="78" y="20824.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">EditForm · no es la regla de negocio.</text>
+<text x="60" y="20866.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.2</text>
+<text x="181.1" y="20866.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Grilla y filtro</text>
+<text x="78" y="20895.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Barra de herramientas, tabla y los dos vacíos · no es el formulario:</text>
+<text x="78" y="20923.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">muestra y filtra.</text>
+<text x="60" y="20965.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.3</text>
+<text x="181.1" y="20965.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Dónde vive la regla</text>
+<text x="78" y="20994.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">En el centro, compartida por panel y API · no es la validación del</text>
+<text x="78" y="21022.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">formulario.</text>
+<text x="60" y="21064.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.4</text>
+<text x="181.1" y="21064.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Orden y paginado con el estado en la URL</text>
+<text x="78" y="21093.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">page, size, q y orden viajan en la URL · no es estado escondido en el</text>
+<text x="78" y="21121.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">navegador.</text>
+<text x="60" y="21163.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.3.5</text>
+<text x="181.1" y="21163.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">El acuse: el resultado, no la intención</text>
+<text x="78" y="21192.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«Si el servidor no dijo que sí, no hay acuse verde» · no es un toast.</text>
+<text x="936" y="20632.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.11 · 4.12 · 4.20 alta, consulta</text>
+<text x="936" y="20660.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">y ABM</text>
+<text x="936" y="20689" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes · EJ-N4.5</text>
+<text x="936" y="20733.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">formulario del alta</text>
+<text x="936" y="20761.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">grilla, filtro, paginado</text>
+<text x="936" y="20789.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">estado en la URL:</text>
+<text x="936" y="20817.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  page, size, q, orden</text>
+<text x="936" y="20845.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">acuse: sólo si el</text>
+<text x="936" y="20874" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  servidor dijo sí</text>
+<text x="1610" y="20618.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«El listado de tramos, ordenado por nombre y en la página</text>
+<text x="1610" y="20649.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">3, sobrevive a F5 y se puede pasar por chat.»</text>
+<text x="1610" y="20680.1" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: pregunta de T-N4.3.4</text>
+<text x="1590" y="20726.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="20756.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un acuse verde antes de que</text>
+<text x="1606" y="20784.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">el servidor conteste</text>
+<text x="1990" y="20726.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="20756.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«Tramo guardado.» con el sí</text>
+<text x="2006" y="20784.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">del servidor, y la lista releída</text>
+<text x="40" y="21280.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.4 · capítulo 36</text>
+<text x="40" y="21317.1" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 36: Asistentes, diálogos, estilos</text>
+<text x="40" y="21355.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo se reutilizan pasos, diálogos y estilos sin copiarlos?</text>
+<text x="40" y="21388.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel (biblioteca compartida)</text>
+<text x="60" y="21434.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.1</text>
+<text x="181.1" y="21434.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Asistente de pasos</text>
+<text x="78" y="21463.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Para actos divisibles que comparten lo cargado · no es una página por</text>
+<text x="78" y="21491.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">paso sin estado común.</text>
+<text x="60" y="21533.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.2</text>
+<text x="181.1" y="21533.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Diálogo de confirmación</text>
+<text x="78" y="21562.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ConfirmAsync, con fricción proporcional al daño · nunca confirm().</text>
+<text x="60" y="21604.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.3</text>
+<text x="181.1" y="21604.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Sistema de diseño</text>
+<text x="78" y="21633.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Las decisiones, aparte del código; el V2 como caso · no es un catálogo</text>
+<text x="78" y="21661.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">sin cuándo usar cada uno.</text>
+<text x="60" y="21703.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.4</text>
+<text x="181.1" y="21703.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">CSS aislado, variables, adaptable</text>
+<text x="78" y="21732.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Tokens.css como fuente única, tema oscuro, BEM y escala de capas ·</text>
+<text x="78" y="21760.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">no son valores sueltos.</text>
+<text x="60" y="21802.6" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.5</text>
+<text x="181.1" y="21802.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Biblioteca de clases Razor</text>
+<text x="78" y="21831.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El mismo Dialog y Wizard en dos aplicaciones · no es</text>
+<text x="78" y="21859.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Components/Shared/ de una web.</text>
+<text x="60" y="21901.7" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.4.6</text>
+<text x="181.1" y="21901.5" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Botones y acciones: jerarquía, orden y estado en</text>
+<text x="60" y="21932.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">curso</text>
+<text x="78" y="21961.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">La primaria en la cabecera; en curso, sin spinner · no es un enlace.</text>
+<text x="936" y="21302.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.13 biblioteca</text>
+<text x="936" y="21330.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · Razor</text>
+<text x="936" y="21374.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Dialog: ConfirmAsync</text>
+<text x="936" y="21402.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Wizard</text>
+<text x="936" y="21431.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Tokens.css</text>
+<text x="936" y="21459.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  capas: barra 50,</text>
+<text x="936" y="21487.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  menús 200, modal 900</text>
+<text x="936" y="21515.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">botones por modificador</text>
+<text x="1610" y="21288.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Antes de borrar, el diálogo nombra el tramo que se borra y</text>
+<text x="1610" y="21319" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">avisa que no se puede deshacer.»</text>
+<text x="1610" y="21349.9" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1604" y="21410.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">La consola conversacional</text>
+<text x="1604" y="21442.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Tiene su capa reservada entre la barra superior y los menús</text>
+<text x="1604" y="21472.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Se enseña en la guía 6</text>
+<text x="1590" y="21534.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="21564.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un enlace que borra el tramo</text>
+<text x="1990" y="21534.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="21564.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un botón: lo que cambia</text>
+<text x="2006" y="21592.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">estado es botón; en curso,</text>
+<text x="2006" y="21621" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">disabled</text>
+<text x="1602" y="21673.2" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 6, U-N12.9</text>
+<text x="40" y="22049.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.5 · capítulo 37</text>
+<text x="40" y="22085.9" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 37: Ingreso y vista por nivel</text>
+<text x="40" y="22124.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Qué ve cada nivel, y por qué ocultar un botón no protege nada?</text>
+<text x="40" y="22157.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="22203.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.5.1</text>
+<text x="181.1" y="22203.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Ingreso y ruta protegida</text>
+<text x="78" y="22232.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">AuthorizeRouteView · no es la autenticación del servidor.</text>
+<text x="60" y="22274.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.5.2</text>
+<text x="181.1" y="22274.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Vista por nivel</text>
+<text x="78" y="22303" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">El estado «sin permiso» · no es la autorización.</text>
+<text x="936" y="22071.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.8 ingreso</text>
+<text x="936" y="22099.4" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · y EJ-N4.12</text>
+<text x="936" y="22143.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">ruta protegida</text>
+<text x="936" y="22171.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">vista por nivel:</text>
+<text x="936" y="22199.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  nivel 2 ve «Alta»</text>
+<text x="936" y="22228.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">estado «sin permiso»</text>
+<text x="1610" y="22057.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«El nivel 1 entra a Tramos y ve la grilla, sin el botón de</text>
+<text x="1610" y="22087.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">alta.»</text>
+<text x="1610" y="22118.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1604" y="22178.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Ocultar un botón</text>
+<text x="1604" y="22211" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No protege nada: refleja lo que el servidor ya permite</text>
+<text x="1604" y="22241.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Lo que protege es la política del paso 30</text>
+<text x="40" y="22391.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.6 · capítulo 38</text>
+<text x="40" y="22427.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 38: Interop con JavaScript</text>
+<text x="40" y="22466.3" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo uso desde C# un JS que escribo yo?</text>
+<text x="40" y="22499.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="22545.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.6.1</text>
+<text x="181.1" y="22545.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Módulo JS aislado</text>
+<text x="78" y="22574.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">IJSObjectReference e IAsyncDisposable · no es DOM a mano, función</text>
+<text x="78" y="22602.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">global ni otro proyecto.</text>
+<text x="936" y="22413.2" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.18 módulo JS</text>
+<text x="936" y="22441.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
+<text x="936" y="22485.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">módulo JS aislado</text>
+<text x="936" y="22513.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">IJSObjectReference</text>
+<text x="936" y="22541.8" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">IAsyncDisposable:</text>
+<text x="936" y="22570" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  se libera</text>
+<text x="1610" y="22399" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Un módulo JS propio que el panel importa y libera al cerrar</text>
+<text x="1610" y="22429.8" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">la página.»</text>
+<text x="1610" y="22460.6" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1602" y="22512.8" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ Mapas, N9</text>
+<text x="40" y="22690.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.10 · capítulo 39</text>
+<text x="40" y="22727" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 39: Integrar un proyecto no .NET por bundle</text>
+<text x="40" y="22764.2" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">JS: la costura con el mapa del tramo</text>
+<text x="40" y="22802.6" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Cómo llega a la app un JS que se construye en otro proyecto, y</text>
+<text x="40" y="22833.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">cómo sé dónde se rompió la costura?</text>
+<text x="40" y="22866.2" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="22912.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.1</text>
+<text x="194.8" y="22912.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Bundle y capa de interop</text>
+<text x="78" y="22941.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Dos artefactos: el bundle y main.js · no es el módulo escrito a mano</text>
+<text x="78" y="22969.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">de T-N4.6.1.</text>
+<text x="60" y="23011.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.2</text>
+<text x="194.8" y="23011.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">El contrato entre los dos lenguajes</text>
+<text x="78" y="23040.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">contrato.ts y Contrato.cs, con versión comparada · no es un tipo</text>
+<text x="78" y="23068.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">generado.</text>
+<text x="60" y="23110.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.3</text>
+<text x="194.8" y="23110.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">La cadena de construcción</text>
+<text x="78" y="23139.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">dotnet build construye también el bundle · no es un paso previo ni</text>
+<text x="78" y="23167.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versionar dist/.</text>
+<text x="60" y="23209.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.10.4</text>
+<text x="194.8" y="23209.4" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Verificar la costura</text>
+<text x="78" y="23238.2" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Anfitriones, batería y matriz que ubica la falla · no es «compila,</text>
+<text x="78" y="23266.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">entonces anda».</text>
+<text x="936" y="22712.4" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.21 costura</text>
+<text x="936" y="22740.5" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente · A MEDIR</text>
+<text x="936" y="22784.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">bundle: agnóstico del</text>
+<text x="936" y="22812.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  anfitrión</text>
+<text x="936" y="22841" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">main.js: el único con</text>
+<text x="936" y="22869.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  invokeMethodAsync</text>
+<text x="936" y="22897.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">contrato.ts ⇄ Contrato.cs</text>
+<text x="936" y="22925.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">dotnet build → bundle</text>
+<text x="1610" y="22698.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Hago clic sobre un tramo en el mapa y su código llega a la</text>
+<text x="1610" y="22729" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">página Blazor.»</text>
+<text x="1610" y="22759.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1590" y="22806" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="22836.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«compila, entonces anda»</text>
+<text x="1990" y="22806" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="22836.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">verificar la costura con</text>
+<text x="2006" y="22864.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">anfitriones y una batería</text>
+<text x="1602" y="22916.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ Mapas, U-N9.4</text>
+<text x="40" y="23354.5" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.7 · capítulo 40</text>
+<text x="40" y="23391.2" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 40: Usabilidad breve y accesibilidad</text>
+<text x="40" y="23429.7" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Completa el usuario el alta sin ayuda, y cómo se escribe un</text>
+<text x="40" y="23460.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">requisito de accesibilidad que pueda fallar?</text>
+<text x="40" y="23493.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: Panel</text>
+<text x="60" y="23539.4" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.1</text>
+<text x="181.1" y="23539.3" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Heurísticas de Nielsen</text>
+<text x="78" y="23568.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Revisión sin reclutar usuarios · no es la prueba con usuario.</text>
+<text x="60" y="23610.3" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.2</text>
+<text x="181.1" y="23610.2" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Tasa de éxito de tarea</text>
+<text x="78" y="23639" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Completan sin ayuda · no es la opinión de quien revisa.</text>
+<text x="60" y="23681.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.3</text>
+<text x="181.1" y="23681" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Tiempo en tarea y SUS</text>
+<text x="78" y="23709.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Comparan versiones · no es la tasa de éxito: mide eficiencia, no</text>
+<text x="78" y="23738.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficacia.</text>
+<text x="60" y="23780.2" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.7.4</text>
+<text x="181.1" y="23780.1" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Accesibilidad verificable</text>
+<text x="78" y="23808.9" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">WCAG 2.2, criterios 2.1.1 y 3.3.1 · no es la accesibilidad declarativa.</text>
+<text x="936" y="23376.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.14 usabilidad</text>
+<text x="936" y="23404.7" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existente</text>
+<text x="936" y="23448.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tarea: alta de un tramo</text>
+<text x="936" y="23477" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tasa de éxito sin ayuda</text>
+<text x="936" y="23505.2" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">tiempo en tarea · SUS</text>
+<text x="936" y="23533.3" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">WCAG 2.2:</text>
+<text x="936" y="23561.5" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  2.1.1 y 3.3.1</text>
+<text x="1610" y="23362.4" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«Un usuario de carga intenta dar de alta un tramo sin</text>
+<text x="1610" y="23393.1" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">ayuda, y se registra si lo completa.»</text>
+<text x="1610" y="23424" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1590" y="23470.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tres maneras de medir</text>
+<text x="1600" y="23540.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Heurísticas</text>
+<text x="1600" y="23568.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un especialista, sin</text>
+<text x="1600" y="23596.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">reclutar usuarios</text>
+<text x="1861.3" y="23540.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tasa de éxito</text>
+<text x="1861.3" y="23568.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficacia: ¿lo</text>
+<text x="1861.3" y="23596.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">completa sin</text>
+<text x="1861.3" y="23624.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">ayuda?</text>
+<text x="2122.7" y="23540.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Tiempo y SUS</text>
+<text x="2122.7" y="23568.5" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">eficiencia: compara</text>
+<text x="2122.7" y="23596.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">versiones</text>
+<text x="1590" y="23684.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1606" y="23715.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">la accesibilidad declarativa:</text>
+<text x="1606" y="23743.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">«indistinguible de no haber</text>
+<text x="1606" y="23771.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">escrito nada»</text>
+<text x="1990" y="23684.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2006" y="23715.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">un criterio WCAG que una</text>
+<text x="2006" y="23743.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">prueba puede hacer fallar</text>
+<text x="40" y="23897.1" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">U-N4.8 · capítulo 41</text>
+<text x="40" y="23933.8" font-family="DejaVu Sans" font-size="29" font-weight="bold" fill="#111111" xml:space="preserve">Paso 41: Captura sin conexión (C2)</text>
+<text x="40" y="23972.2" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">¿Por qué el panel no sirve sin señal, y dónde se enseña la captura</text>
+<text x="40" y="24003" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">móvil?</text>
+<text x="40" y="24035.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">Capa: el cliente móvil (C2)</text>
+<text x="60" y="24082" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.1</text>
+<text x="181.1" y="24081.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Blazor Hybrid</text>
+<text x="78" y="24110.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Alias de T-N13.3.1, su dueña · no es el panel en el teléfono.</text>
+<text x="60" y="24152.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.2</text>
+<text x="181.1" y="24152.7" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">MVVM en MAUI</text>
+<text x="78" y="24181.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">BindingContext y ViewModel, como contraste · no es un componente</text>
+<text x="78" y="24209.7" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Razor.</text>
+<text x="60" y="24251.9" font-family="DejaVu Sans Mono" font-size="22" fill="#555555" xml:space="preserve">T-N4.8.3</text>
+<text x="181.1" y="24251.8" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111" xml:space="preserve">Captura de un toque</text>
+<text x="78" y="24280.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Alias de T-N13.8.1: «Un toque crea el hallazgo» · no es un formulario</text>
+<text x="78" y="24308.8" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">de alta.</text>
+<text x="936" y="23919.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">EJ-N4.15 · 4.16 · 4.17 cliente móvil</text>
+<text x="936" y="23947.3" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">existentes · EJ-N4.17 A CONSTRUIR</text>
+<text x="936" y="23991.4" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">Blazor Hybrid</text>
+<text x="936" y="24019.6" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → T-N13.3.1</text>
+<text x="936" y="24047.7" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">MVVM en MAUI</text>
+<text x="936" y="24075.9" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">pantalla de un toque</text>
+<text x="936" y="24104.1" font-family="DejaVu Sans Mono" font-size="22" fill="#111111" xml:space="preserve">  → T-N13.8.1</text>
+<text x="1610" y="23905" font-family="DejaVu Sans" font-size="24" fill="#111111" xml:space="preserve">«En la ruta y sin señal, “Un toque crea el hallazgo”.»</text>
+<text x="1610" y="23935.8" font-family="DejaVu Sans" font-size="22" fill="#555555" xml:space="preserve">fuente: T-N4.8.3, alias de T-N13.8.1</text>
+<text x="1604" y="23996" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Dos alias</text>
+<text x="1604" y="24028.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">T-N4.8.1 y T-N4.8.3 son alias: remiten a su dueña en la guía 7</text>
+<text x="1604" y="24058.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Unidad opcional</text>
+<text x="1602" y="24126.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.3.1</text>
+<text x="1860.2" y="24126.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ guía 7, T-N13.8.1</text>
+<text x="56" y="24412.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Cierre de la parte 3 · H-1 Guía de usuario por nivel</text>
+<text x="56" y="24445.1" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Ficha de hueco: el entregable está reservado y falta escribirlo</text>
+<text x="56" y="24475.3" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">No cuenta como unidad</text>
+<text x="56" y="24505.4" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">A CONSTRUIR en el incremento I5, el cierre desde cero</text>
+<text x="56" y="24535.6" font-family="DejaVu Sans" font-size="22" fill="#222222" xml:space="preserve">Marca PPS: esencial</text>
 <text x="1216" y="11713.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">se realimenta</text>
 <text x="1216" y="11741.7" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ paso 14 · cada</text>
 <text x="1216" y="11769.8" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">cambio del modelo</text>
 <text x="1216" y="11798" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">vuelve a pedir una</text>
 <text x="1216" y="11826.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">migración</text>
-<text x="1216" y="19338.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">vuelve</text>
-<text x="1216" y="19366.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ paso 22 · corte del</text>
-<text x="1216" y="19394.6" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">ciclo U-N2.5 ↔ U-N3.6:</text>
-<text x="1216" y="19422.8" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">con la identidad de N3</text>
-<text x="1216" y="19450.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">se completa la prueba</text>
-<text x="1216" y="19479.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">de autor por vía de</text>
-<text x="1216" y="19507.3" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">U-N2.5</text>
+<text x="1216" y="19437.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">vuelve</text>
+<text x="1216" y="19465.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ paso 22 · corte del</text>
+<text x="1216" y="19493.7" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">ciclo U-N2.5 ↔ U-N3.6:</text>
+<text x="1216" y="19521.8" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">con la identidad de N3</text>
+<text x="1216" y="19550" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">se completa la prueba</text>
+<text x="1216" y="19578.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">de autor por vía de</text>
+<text x="1216" y="19606.3" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">U-N2.5</text>
 <text x="1216" y="15368.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">vuelve</text>
 <text x="1216" y="15396.5" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">→ paso 7 · EJ-N1.20: el</text>
 <text x="1216" y="15424.6" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">Program.cs del alta,</text>
 <text x="1216" y="15452.8" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">comentado, cierra</text>
 <text x="1216" y="15480.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">U-N1.10</text>
-<text x="40" y="24546.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Leyenda</text>
-<text x="40" y="24580.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Paso n</text>
-<text x="240" y="24580.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un capítulo de la guía, en su orden de lectura</text>
-<text x="1220" y="24580.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">caja gris</text>
-<text x="1420" y="24580.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">el artefacto que deja el paso (EJ = ejemplo; A CONSTRUIR, existente)</text>
-<text x="40" y="24614.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">« … »</text>
-<text x="240" y="24614.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un ejemplo del caso vial; ILUSTRATIVO si no sale de una fuente</text>
-<text x="1220" y="24614.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo / Bueno</text>
-<text x="1420" y="24614.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">el criterio que da el temario</text>
-<text x="40" y="24648.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">→ guía n</text>
-<text x="240" y="24648.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">remisión: se estudia en otra guía o complemento</text>
-<text x="1220" y="24648.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">se realimenta</text>
-<text x="1420" y="24648.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un ciclo de la guía, con su flecha de vuelta</text>
-<text x="40" y="24682.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">vuelve</text>
-<text x="240" y="24682.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">flecha de vuelta sin realimentación: un paso de abajo completa uno de arriba</text>
-<text x="1220" y="24682.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">recuadro</text>
-<text x="1420" y="24682.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una nota al costado: qué no es el concepto</text>
-<text x="40" y="24716.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">ramas</text>
-<text x="240" y="24716.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">donde un concepto se abre en variantes, cada una con su explicación corta</text>
-<text x="1220" y="24716.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Hilo n</text>
-<text x="1420" y="24716.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una de las nueve preguntas del recorrido de la guía</text>
-<text x="40" y="24764.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">Siglas: ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo</text>
-<text x="40" y="24793" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque,</text>
-<text x="40" y="24821.2" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por</text>
-<text x="40" y="24849.3" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">especificaciones</text>
-<text x="1909.8" y="24909.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">LG-01 2.2.2 · pizarra · 2026-12-16</text>
+<text x="40" y="24645.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Leyenda</text>
+<text x="40" y="24679.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Paso n</text>
+<text x="240" y="24679.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un capítulo de la guía, en su orden de lectura</text>
+<text x="1220" y="24679.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">caja gris</text>
+<text x="1420" y="24679.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">el artefacto que deja el paso (EJ = ejemplo; A CONSTRUIR, existente)</text>
+<text x="40" y="24713.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">« … »</text>
+<text x="240" y="24713.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un ejemplo del caso vial; ILUSTRATIVO si no sale de una fuente</text>
+<text x="1220" y="24713.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Malo / Bueno</text>
+<text x="1420" y="24713.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">el criterio que da el temario</text>
+<text x="40" y="24747.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">→ guía n</text>
+<text x="240" y="24747.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">remisión: se estudia en otra guía o complemento</text>
+<text x="1220" y="24747.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">se realimenta</text>
+<text x="1420" y="24747.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">un ciclo de la guía, con su flecha de vuelta</text>
+<text x="40" y="24781.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">vuelve</text>
+<text x="240" y="24781.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">flecha de vuelta sin realimentación: un paso de abajo completa uno de arriba</text>
+<text x="1220" y="24781.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">recuadro</text>
+<text x="1420" y="24781.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una nota al costado: qué no es el concepto</text>
+<text x="40" y="24815.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">ramas</text>
+<text x="240" y="24815.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">donde un concepto se abre en variantes, cada una con su explicación corta</text>
+<text x="1220" y="24815.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">Hilo n</text>
+<text x="1420" y="24815.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">una de las nueve preguntas del recorrido de la guía</text>
+<text x="40" y="24863.9" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">Siglas: ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo</text>
+<text x="40" y="24892.1" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque,</text>
+<text x="40" y="24920.2" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por</text>
+<text x="40" y="24948.4" font-family="DejaVu Sans" font-size="22" fill="#333333" xml:space="preserve">especificaciones</text>
+<text x="1909.8" y="25008.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#111111" xml:space="preserve">LG-01 2.2.3 · pizarra · 2026-12-21</text>
 </svg>
