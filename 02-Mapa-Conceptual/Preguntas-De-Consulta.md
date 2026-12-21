@@ -8,7 +8,7 @@ Este documento **resume y remite**: no enseña ningún tema. Es la entrada de la
 2. [El criterio: las preguntas que las guías tienen que responder](#2-el-criterio-las-preguntas-que-las-guías-tienen-que-responder)
 3. [CON-1 · ¿Cómo diseño la capa de aplicación?](#3-con-1--cómo-diseño-la-capa-de-aplicación)
 4. [CON-2 · ¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?](#4-con-2--cómo-traduzco-el-backlog-funcional-en-clases-c-en-qué-capa-van)
-5. [Las candidatas: CON-4 a CON-15](#5-las-candidatas-con-4-a-con-15)
+5. [Las candidatas: CON-4 a CON-17](#5-las-candidatas-con-4-a-con-17)
 6. [Si tu pregunta no está](#6-si-tu-pregunta-no-está)
 7. [Fuentes](#7-fuentes)
 
@@ -65,7 +65,7 @@ Cruza tres guías: de la historia a las tareas, en la 3; de las tareas a las cla
 
 **Para tener a mano:** [`Historia-Clase-Capa-Pregunta.md`](../03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md), la tabla historia → clase → capa → pregunta del alta de un tramo, en los dos esquemas.
 
-## 5. Las candidatas: CON-4 a CON-15
+## 5. Las candidatas: CON-4 a CON-17
 
 Se responden igual, con el mismo instrumento, pero no forman parte del criterio de aceptación. Las cuatro primeras llegan juntas, en una misma frase sobre el [mapa-simple](Mapa-Simple.md):
 
@@ -85,8 +85,10 @@ Se responden igual, con el mismo instrumento, pero no forman parte del criterio 
 | CON-13 | «¿Hay otra manera de especificar con agentes, además de Spec Kit?» | [T-N15.3.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-3-1) (complemento de CDD, consulta opcional) |
 | CON-14 | «¿Qué es un corpus de requisitos y qué es una parcela?» | [T-N15.2.1](../Guias/Complemento-CDD/Complemento-CDD.md#t-n15-2-1) (complemento de CDD, consulta opcional) |
 | CON-15 | «¿Cómo llega a la base una página que corre en el navegador?» | [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3) (guía 1, consulta complementaria); para trabajar sin conexión, [T-N13.6.1](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1) (guía 7) |
+| CON-16 | «¿Cómo empiezo con un sistema que hizo otro grupo?» | [T-N7.8.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-2) → [T-N1.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-4) → [T-N7.8.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3) (guías 3 y 1); para el recorrido entero, la RL-8 de [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho) |
+| CON-17 | «¿Qué le dejo al grupo que sigue?» | [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1) → `Plantilla-Traspaso.md` → EJ-N7.14 (guía 3) |
 
-CON-9 y CON-10 no llegan con esa frase: las suma la guía 6, con sus temas de embeddings y búsqueda. CON-11 y CON-12 tampoco: llegan juntas, en un mismo pedido sobre EF Core, y las suma la guía 1. Van recortadas de ese pedido, con su ortografía; el corchete de CON-12 completa la palabra. CON-13 y CON-14 no son textuales: las suma el complemento de CDD, con las preguntas que identifican sus temas, para quien quiera comparar maneras de especificar.
+CON-9 y CON-10 no llegan con esa frase: las suma la guía 6, con sus temas de embeddings y búsqueda. CON-11 y CON-12 tampoco: llegan juntas, en un mismo pedido sobre EF Core, y las suma la guía 1. Van recortadas de ese pedido, con su ortografía; el corchete de CON-12 completa la palabra. CON-13 y CON-14 no son textuales: las suma el complemento de CDD, con las preguntas que identifican sus temas, para quien quiera comparar maneras de especificar. CON-16 la suma la guía 3, con su capítulo del traspaso, para quien continúa un sistema que construyó otro grupo; CON-17, la arista opuesta, para quien lo entrega.
 
 ### CON-4 · «¿qué cambia con el uso de spec?»
 
@@ -156,6 +158,14 @@ Se recorre en dos pasos.
 ### CON-15 · «¿Cómo llega a la base una página que corre en el navegador?»
 
 [T-N4.1.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-3) **Interactive Server frente a WebAssembly: dónde corre el código y cómo llega a los datos** (guía 1), la sección dueña. Una página en modo Interactive WebAssembly corre en el navegador, que no la deja conectarse directo a una base: le pide los datos a una API del servidor, y es la API la que usa EF Core. En Interactive Server el C# corre en el servidor y puede usar EF Core directo, con una fábrica de contextos; en Auto, una interfaz con dos implementaciones tapa la diferencia. El panel del caso pasa por la API en cualquier modo. Antes pide [T-N4.1.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md#t-n4-1-1): el modo y el circuito. Si la pregunta es trabajar sin señal, no es una página web: es la app de la guía 7, con base local ([T-N13.6.1](../Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md#t-n13-6-1)).
+
+### CON-16 · «¿Cómo empiezo con un sistema que hizo otro grupo?»
+
+[T-N7.8.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-2) **Recibir: levantar desde la etiqueta y verificar antes de cambiar** (guía 3), la sección dueña. Primero se lee el `TRASPASO.md` que dejó el grupo anterior, dentro de la etiqueta que entregó; después se levanta el sistema desde esa etiqueta, como dice el traspaso, y cada afirmación se marca como verificada o no, antes de cambiar una línea. Las decisiones heredadas se leen con [T-N1.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-4) (guía 1): se siguen mientras sus señales de «Deja de valer si» no se cumplan, o se reemplazan con un ADR nuevo. Lo que quedó sin hacer se ordena como trabajo propio con [T-N7.8.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3). Qué lleva cada parte del traspaso, en [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1); el recorrido completo, en la RL-8.
+
+### CON-17 · «¿Qué le dejo al grupo que sigue?»
+
+[T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1) **Qué lleva el informe de traspaso y cómo se llena** (guía 3), la sección dueña. El grupo que se va llena un `TRASPASO.md` con siete partes: el estado de cada incremento con su etiqueta y sus pruebas, las decisiones con su ADR, lo que queda por construir, cómo se levanta desde cero, los issues con dueño saliente y entrante, quién toma cada perfil y dónde están las claves, sin escribirlas. Se copia de `Plantilla-Traspaso.md` (guía 3) y se compara con el ejemplo lleno, EJ-N7.14, sobre `id1-i5`, que declara sus defectos en vez de esconderlos.
 
 ## 6. Si tu pregunta no está
 

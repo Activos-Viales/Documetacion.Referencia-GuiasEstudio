@@ -1,103 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="6842" viewBox="0 0 2400 6842">
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="7727" viewBox="0 0 2400 7727">
 <title>Guía 3 · Desarrollo tradicional: del problema a las tareas del equipo</title>
 <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto" style="overflow:visible"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
-<rect x="0" y="0" width="2400" height="6842" fill="#FFFFFF"/>
-<rect id="COMO-LEER" x="1600" y="40" width="760" height="429.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="A-DISC" x="1050" y="535.6" width="500" height="245.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="R-P1-0" x="1600" y="766" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="R-P1-1" x="1990" y="766" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="N-P1" x="1600" y="927.6" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="A1" x="1050" y="1137.2" width="500" height="84.8" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A2" x="1050" y="1278" width="500" height="111.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A3" x="1050" y="1445.2" width="500" height="111.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="REM-T-N7.3.2" x="64" y="2001.2" width="514.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="REM-T-N7.3.4" x="64" y="2196.8" width="326.4" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="A4" x="1050" y="1723.2" width="500" height="170" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A5" x="1050" y="1949.2" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A6" x="1050" y="2148.8" width="500" height="170" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="N-P3" x="1600" y="2380.8" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="REM-T-N7.4.2" x="64" y="2896.8" width="329.3" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="REM-T-N7.4.3" x="64" y="3014.8" width="335.4" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="A7" x="1050" y="2590.4" width="500" height="275.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="R-P4-0" x="1600" y="2650.8" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="R-P4-1" x="1990" y="2650.8" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="RM-P4-0" x="1600" y="3243.6" width="421.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="REM-T-N7.5.3" x="64" y="3811.2" width="393.1" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="A8" x="1050" y="3344" width="500" height="249.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="N-P5" x="1600" y="3688" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="A-PLAN" x="1330" y="3929.6" width="250" height="271.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="N-P6" x="1600" y="3929.6" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="A9" x="1050" y="4434.8" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A10" x="1050" y="4628.4" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A11" x="1050" y="4822" width="500" height="222.8" rx="4" fill="#EEEEEE" stroke="#555555" stroke-width="1.6" stroke-dasharray="9 6"/>
-<rect id="A12" x="1050" y="5100.8" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A13" x="1050" y="5300.4" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A14" x="1050" y="5500" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A15" x="1050" y="5693.6" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="A-RETRO" x="1050" y="5893.2" width="500" height="107.2" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.4" stroke-dasharray="9 6"/>
-<rect id="N-P7a" x="1600" y="4434.8" width="760" height="115.2" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
-<rect id="REM-SDD" x="1616" y="4883.6" width="448.5" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="SDD" x="1600" y="4752" width="760" height="182" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.4"/>
-<rect id="REM-8.2" x="64" y="6372.8" width="223.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="REM-8.3" x="64" y="6490.8" width="204.9" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="REM-8.4" x="64" y="6640" width="223.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="A-PRUE" x="1050" y="6066.4" width="500" height="166" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
-<rect id="RM-P8-0" x="1600" y="6210" width="421.5" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
-<rect id="ROTULO" x="1963.7" y="6752.4" width="396.3" height="50.4" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
-<polyline id="BARRA-E-P1" points="1610,570 1610,645.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="HORQ-R-P1" points="1980,736 1980,750" fill="none" stroke="#333333" stroke-width="1.2"/>
-<polyline id="HORQ2-R-P1" points="1785,750 2175,750" fill="none" stroke="#333333" stroke-width="1.2"/>
-<polyline id="HORQ3-R-P1-0" points="1785,750 1785,766" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
-<polyline id="HORQ3-R-P1-1" points="2175,750 2175,766" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
-<polyline id="BARRA-E-P2a" points="1610,1171.6 1610,1194" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="DIV-MB-P2a" points="1980,1260.4 1980,1337.6" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="DIV-MB-P2" points="1980,1434.4 1980,1538" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="BARRA-E-P2b" points="1610,1632.8 1610,1655.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="BARRA-E-P3a" points="1610,1757.6 1610,1806.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="BARRA-E-P3b" points="1610,1901.2 1610,1950" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="BARRA-E-P3c" points="1610,2044.8 1610,2146.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="DIV-MB-P3" points="1980,2243.2 1980,2320.4" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="HORQ-R-P4" points="1980,2620.8 1980,2634.8" fill="none" stroke="#333333" stroke-width="1.2"/>
-<polyline id="HORQ2-R-P4" points="1785,2634.8 2175,2634.8" fill="none" stroke="#333333" stroke-width="1.2"/>
-<polyline id="HORQ3-R-P4-0" points="1785,2634.8 1785,2650.8" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
-<polyline id="HORQ3-R-P4-1" points="2175,2634.8 2175,2650.8" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
-<polyline id="BARRA-E-P4" points="1610,2907.6 1610,2982.8" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="DIV-MB-P4" points="1980,3079.6 1980,3183.2" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="BARRA-E-P5" points="1610,3378.4 1610,3427.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="DIV-MB-P5" points="1980,3524 1980,3627.6" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="BARRA-E-P6a" points="1610,4135.6 1610,4184.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="BARRA-E-P6b" points="1610,4279.2 1610,4328" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="DIV-MB-P7" points="1980,4614.4 1980,4691.6" fill="none" stroke="#BBBBBB" stroke-width="2"/>
-<polyline id="BARRA-E-P7" points="1610,4996.4 1610,5045.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="BARRA-E-P8" points="1610,6100.8 1610,6149.6" fill="none" stroke="#BBBBBB" stroke-width="4"/>
-<polyline id="EJE-A-DISC&gt;A1" points="1300,780.8 1300,1137.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A1&gt;A2" points="1300,1222 1300,1278" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A2&gt;A3" points="1300,1389.2 1300,1445.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A3&gt;A4" points="1300,1556.4 1300,1723.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A4&gt;A5" points="1300,1893.2 1300,1949.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A5&gt;A6" points="1300,2092.8 1300,2148.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A6&gt;A7" points="1300,2318.8 1300,2590.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A7&gt;A8" points="1300,2866 1300,3344" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A8&gt;A9" points="1300,3593.2 1300,4434.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A9&gt;A10" points="1300,4572.4 1300,4628.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A10&gt;A11" points="1300,4766 1300,4822" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
-<polyline id="EJE-A11&gt;A12" points="1300,5044.8 1300,5100.8" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
-<polyline id="EJE-A12&gt;A13" points="1300,5244.4 1300,5300.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A13&gt;A14" points="1300,5444 1300,5500" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A14&gt;A15" points="1300,5637.6 1300,5693.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
-<polyline id="EJE-A15&gt;A-RETRO" points="1300,5837.2 1300,5893.2" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
-<polyline id="COSTADO-A-PLAN" points="1300,4065.4 1330,4065.4" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
-<polyline id="LAZO" points="1050,5946.8 1022,5946.8 1022,3468.6 1050,3468.6" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
-<polyline id="SEP-0" points="40,499.6 2360,499.6" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-1" points="40,1101.2 2360,1101.2" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-2" points="40,1687.2 2360,1687.2" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-3" points="40,2554.4 2360,2554.4" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-4" points="40,3308 2360,3308" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-5" points="40,3893.6 2360,3893.6" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-6" points="40,4398.8 2360,4398.8" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-7" points="40,6030.4 2360,6030.4" fill="none" stroke="#9A9A9A" stroke-width="1"/>
-<polyline id="SEP-8" points="40,6722.4 2360,6722.4" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<rect x="0" y="0" width="2400" height="7727" fill="#FFFFFF"/>
+<rect id="COMO-LEER" x="1600" y="40" width="760" height="460" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="A-DISC" x="1050" y="566" width="500" height="245.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="R-P1-0" x="1600" y="796.4" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="R-P1-1" x="1990" y="796.4" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="N-P1" x="1600" y="958" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="A1" x="1050" y="1167.6" width="500" height="84.8" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A2" x="1050" y="1308.4" width="500" height="111.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A3" x="1050" y="1475.6" width="500" height="111.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="REM-T-N7.3.2" x="64" y="2031.6" width="514.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-T-N7.3.4" x="64" y="2227.2" width="326.4" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="A4" x="1050" y="1753.6" width="500" height="170" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A5" x="1050" y="1979.6" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A6" x="1050" y="2179.2" width="500" height="170" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="N-P3" x="1600" y="2411.2" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="REM-T-N7.4.2" x="64" y="2927.2" width="329.3" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-T-N7.4.3" x="64" y="3045.2" width="335.4" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="A7" x="1050" y="2620.8" width="500" height="275.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="R-P4-0" x="1600" y="2681.2" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="R-P4-1" x="1990" y="2681.2" width="370" height="133.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="RM-P4-0" x="1600" y="3274" width="421.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-T-N7.5.3" x="64" y="3841.6" width="393.1" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="A8" x="1050" y="3374.4" width="500" height="249.2" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="N-P5" x="1600" y="3718.4" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="A-PLAN" x="1330" y="3960" width="250" height="271.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="N-P6" x="1600" y="3960" width="760" height="143.6" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="A9" x="1050" y="4465.2" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A10" x="1050" y="4658.8" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A11" x="1050" y="4852.4" width="500" height="222.8" rx="4" fill="#EEEEEE" stroke="#555555" stroke-width="1.6" stroke-dasharray="9 6"/>
+<rect id="A12" x="1050" y="5131.2" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A13" x="1050" y="5330.8" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A14" x="1050" y="5530.4" width="500" height="137.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A15" x="1050" y="5724" width="500" height="143.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A-RETRO" x="1050" y="5923.6" width="500" height="107.2" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.4" stroke-dasharray="9 6"/>
+<rect id="N-P7a" x="1600" y="4465.2" width="760" height="115.2" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="REM-SDD" x="1616" y="4914" width="448.5" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="SDD" x="1600" y="4782.4" width="760" height="182" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1.4"/>
+<rect id="REM-8.2" x="64" y="6403.2" width="223.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-8.3" x="64" y="6521.2" width="204.9" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-8.4" x="64" y="6670.4" width="223.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="A-PRUE" x="1050" y="6096.8" width="500" height="166" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="RM-P8-0" x="1600" y="6240.4" width="421.5" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-T-N7.8.1" x="64" y="7224" width="555.8" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="REM-T-N7.8.2" x="64" y="7421.2" width="440.1" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="A-TRAS" x="1050" y="6788.8" width="500" height="354.8" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="A-RECIB" x="1050" y="7199.6" width="500" height="275.6" rx="4" fill="#EEEEEE" stroke="#B5B5B5" stroke-width="1.2"/>
+<rect id="N-P9" x="1600" y="7181.6" width="760" height="249.2" rx="4" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1.2"/>
+<rect id="RM-P9-0" x="1600" y="7458.8" width="506.5" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="RM-P9-1" x="1600" y="7499.2" width="466.4" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="RM-P9-2" x="1600" y="7539.6" width="425.3" height="34.4" rx="3" fill="#FFFFFF" stroke="#9A9A9A" stroke-width="1"/>
+<rect id="ROTULO" x="1963.7" y="7637.6" width="396.3" height="50.4" rx="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+<polyline id="BARRA-E-P1" points="1610,600.4 1610,675.6" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="HORQ-R-P1" points="1980,766.4 1980,780.4" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline id="HORQ2-R-P1" points="1785,780.4 2175,780.4" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline id="HORQ3-R-P1-0" points="1785,780.4 1785,796.4" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
+<polyline id="HORQ3-R-P1-1" points="2175,780.4 2175,796.4" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
+<polyline id="BARRA-E-P2a" points="1610,1202 1610,1224.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P2a" points="1980,1290.8 1980,1368" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="DIV-MB-P2" points="1980,1464.8 1980,1568.4" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="BARRA-E-P2b" points="1610,1663.2 1610,1685.6" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P3a" points="1610,1788 1610,1836.8" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P3b" points="1610,1931.6 1610,1980.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P3c" points="1610,2075.2 1610,2176.8" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P3" points="1980,2273.6 1980,2350.8" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="HORQ-R-P4" points="1980,2651.2 1980,2665.2" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline id="HORQ2-R-P4" points="1785,2665.2 2175,2665.2" fill="none" stroke="#333333" stroke-width="1.2"/>
+<polyline id="HORQ3-R-P4-0" points="1785,2665.2 1785,2681.2" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
+<polyline id="HORQ3-R-P4-1" points="2175,2665.2 2175,2681.2" fill="none" stroke="#333333" stroke-width="1.2" marker-end="url(#punta)"/>
+<polyline id="BARRA-E-P4" points="1610,2938 1610,3013.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P4" points="1980,3110 1980,3213.6" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="BARRA-E-P5" points="1610,3408.8 1610,3457.6" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P5" points="1980,3554.4 1980,3658" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="BARRA-E-P6a" points="1610,4166 1610,4214.8" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P6b" points="1610,4309.6 1610,4358.4" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P7" points="1980,4644.8 1980,4722" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="BARRA-E-P7" points="1610,5026.8 1610,5075.6" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P8" points="1610,6131.2 1610,6180" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="BARRA-E-P9" points="1610,6849.6 1610,6951.2" fill="none" stroke="#BBBBBB" stroke-width="4"/>
+<polyline id="DIV-MB-P9" points="1980,7017.6 1980,7121.2" fill="none" stroke="#BBBBBB" stroke-width="2"/>
+<polyline id="EJE-A-DISC&gt;A1" points="1300,811.2 1300,1167.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A1&gt;A2" points="1300,1252.4 1300,1308.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A2&gt;A3" points="1300,1419.6 1300,1475.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A3&gt;A4" points="1300,1586.8 1300,1753.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A4&gt;A5" points="1300,1923.6 1300,1979.6" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A5&gt;A6" points="1300,2123.2 1300,2179.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A6&gt;A7" points="1300,2349.2 1300,2620.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A7&gt;A8" points="1300,2896.4 1300,3374.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A8&gt;A9" points="1300,3623.6 1300,4465.2" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A9&gt;A10" points="1300,4602.8 1300,4658.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A10&gt;A11" points="1300,4796.4 1300,4852.4" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
+<polyline id="EJE-A11&gt;A12" points="1300,5075.2 1300,5131.2" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
+<polyline id="EJE-A12&gt;A13" points="1300,5274.8 1300,5330.8" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A13&gt;A14" points="1300,5474.4 1300,5530.4" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A14&gt;A15" points="1300,5668 1300,5724" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#punta)"/>
+<polyline id="EJE-A15&gt;A-RETRO" points="1300,5867.6 1300,5923.6" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
+<polyline id="COSTADO-A-PLAN" points="1300,4095.8 1330,4095.8" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
+<polyline id="LAZO" points="1050,5977.2 1022,5977.2 1022,3499 1050,3499" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="9 6" marker-end="url(#punta)"/>
+<polyline id="SEP-0" points="40,530 2360,530" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-1" points="40,1131.6 2360,1131.6" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-2" points="40,1717.6 2360,1717.6" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-3" points="40,2584.8 2360,2584.8" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-4" points="40,3338.4 2360,3338.4" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-5" points="40,3924 2360,3924" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-6" points="40,4429.2 2360,4429.2" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-7" points="40,6060.8 2360,6060.8" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-8" points="40,6752.8 2360,6752.8" fill="none" stroke="#9A9A9A" stroke-width="1"/>
+<polyline id="SEP-9" points="40,7607.6 2360,7607.6" fill="none" stroke="#9A9A9A" stroke-width="1"/>
 <text x="40" y="84.6" font-family="DejaVu Sans" font-size="48" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Guía 3 · Desarrollo tradicional: del problema a las</text>
 <text x="40" y="142.2" font-family="DejaVu Sans" font-size="48" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">tareas del equipo</text>
 <text x="40" y="185.4" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">Lo dibujado a trazos es opcional para la PPS</text>
@@ -109,389 +120,462 @@
 <text x="1616" y="161.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">· qué no es».</text>
 <text x="1616" y="192.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Centro, caja gris: el artefacto que deja el paso; la flecha lleva al</text>
 <text x="1616" y="218.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">siguiente.</text>
-<text x="1616" y="248.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Derecha: un ejemplo del caso vial; ILUSTRATIVO si no sale de</text>
-<text x="1616" y="275.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">una fuente.</text>
-<text x="1616" y="305.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">A trazos: opcional para la PPS. «→ guía n»: se explica en esa</text>
-<text x="1616" y="332.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">guía.</text>
-<text x="1616" y="362.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Período (Sprint): el Plan cuenta en horas; el período va hasta el</text>
-<text x="1616" y="388.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">próximo Encuentro.</text>
-<text x="1616" y="419.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentro: punto de control del Plan por horas.</text>
-<text x="1616" y="449.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Terminado: las condiciones para dar un ítem por hecho.</text>
-<text x="40" y="569.1" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 1: Disciplinas, marcos y «tradicional»</text>
-<text x="40" y="601.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.1 · capítulo 1</text>
-<text x="40" y="641.4" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Quién estudia cada parte del problema, y qué es un marco de</text>
-<text x="40" y="672.6" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">trabajo?</text>
-<text x="40" y="725.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Seis disciplinas</text>
-<text x="290.5" y="725.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.1</text>
-<text x="64" y="755.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dimensiones de un mismo problema · no son un orden de trabajo</text>
-<text x="40" y="803.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplina no es marco</text>
-<text x="398.7" y="803.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.2</text>
-<text x="64" y="832.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Scrum organiza, no dice cómo investigar</text>
-<text x="40" y="881" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tradicional frente a Scrum</text>
-<text x="460.7" y="881" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.3</text>
-<text x="64" y="910.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Definir todo al inicio frente a conocimiento progresivo; contraste, no juicio</text>
-<text x="40" y="958.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Seis etapas del recorrido</text>
-<text x="436.7" y="958.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.4</text>
-<text x="64" y="988.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Del problema a la mejora continua; pueden solaparse · no es una disciplina</text>
-<text x="1064" y="570.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplinas</text>
-<text x="1064" y="602.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Negocio      (esencial)</text>
-<text x="1064" y="628.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Producto     (esencial)</text>
-<text x="1064" y="655.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Proyectos    (esencial)</text>
-<text x="1064" y="681.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sistemas     (opcional)</text>
-<text x="1064" y="708.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Procesos     (opcional)</text>
-<text x="1064" y="734.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Software     → guía 1, guía 2</text>
-<text x="1064" y="760.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">             y entorno</text>
-<text x="1600" y="556.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Quién estudia qué, en el caso vial:</text>
-<text x="1626" y="588.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Negocio: por qué hoy se pierden los datos de los tramos.</text>
-<text x="1626" y="614.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Producto: qué módulo va primero. Proyectos: qué se entrega en</text>
-<text x="1626" y="641.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cada Encuentro.»</text>
-<text x="1626" y="671.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="726.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Dos formas de trabajar (contraste, no juicio)</text>
-<text x="1612" y="798.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tradicional</text>
-<text x="1612" y="828.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Intenta definir al inicio todos</text>
-<text x="1612" y="855.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los requisitos, las etapas y el</text>
-<text x="1612" y="881.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cronograma.</text>
-<text x="2002" y="798.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Scrum</text>
-<text x="2002" y="828.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El conocimiento aparece</text>
-<text x="2002" y="855.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">progresivamente: se refina</text>
-<text x="2002" y="881.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">mientras se aprende.</text>
-<text x="1616" y="964.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplina no es marco</text>
-<text x="1616" y="992.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Una disciplina estudia una parte del problema;</text>
-<text x="1616" y="1020.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">un marco (Scrum) organiza el trabajo.</text>
-<text x="1616" y="1049.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Las disciplinas no son un orden de trabajo.</text>
-<text x="40" y="1170.7" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 2: Del problema al Product Goal</text>
-<text x="40" y="1202.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.2 · capítulo 2</text>
-<text x="40" y="1243" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué problema resolvemos y qué objetivo tiene esta etapa?</text>
-<text x="40" y="1272.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Product Goal: el objetivo del producto en esta etapa)</text>
-<text x="40" y="1324.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Problema</text>
-<text x="202.4" y="1324.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.1</text>
-<text x="64" y="1354.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Reemplazar el sistema actual por un sistema web propio…» · no es la solución</text>
-<text x="40" y="1402.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Visión</text>
-<text x="151.1" y="1402.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.2</text>
-<text x="64" y="1431.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Si sirve para cualquier producto, es vaga</text>
-<text x="40" y="1479.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Goal</text>
-<text x="253.7" y="1479.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.3</text>
-<text x="64" y="1509.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Iniciar el módulo de red vial e inventario» · no es toda la visión</text>
-<text x="1064" y="1171.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Problema</text>
-<text x="1064" y="1202.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué problema queremos resolver?</text>
-<text x="1064" y="1312.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Visión</text>
-<text x="1064" y="1342.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué producto imaginamos para</text>
-<text x="1064" y="1369.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">resolverlo?</text>
-<text x="1064" y="1479.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Goal</text>
-<text x="1064" y="1510.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cuál es el gran objetivo del producto en</text>
-<text x="1064" y="1536.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">esta etapa?</text>
-<text x="1600" y="1157.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El problema, según el Plan de Trabajo:</text>
-<text x="1626" y="1190.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Reemplazar el sistema actual por un sistema web propio…»</text>
-<text x="1600" y="1244.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿Problema o solución?</text>
-<text x="1600" y="1278.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="1307.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Necesitamos un sistema</text>
-<text x="1600" y="1333.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">web.» (es una solución)</text>
-<text x="2000" y="1278.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="1307.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Hoy se pierden los datos de</text>
-<text x="2000" y="1333.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los tramos.» (es un dolor)</text>
-<text x="1600" y="1364.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="1418.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">La visión</text>
-<text x="1600" y="1452.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="1481.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Un sistema moderno y</text>
-<text x="1600" y="1507.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">eficiente.» (sirve para</text>
-<text x="1600" y="1534.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cualquier producto)</text>
-<text x="2000" y="1452.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="1481.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Un sistema web propio donde</text>
-<text x="2000" y="1507.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">se da de alta cada tramo y</text>
-<text x="2000" y="1534.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cada activo, y se consulta.»</text>
-<text x="1600" y="1564.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="1618.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El Product Goal de la etapa base:</text>
-<text x="1626" y="1651.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Iniciar el módulo de red vial e inventario.»</text>
-<text x="40" y="1756.7" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 3: Épicas, descubrimiento e historias</text>
-<text x="40" y="1788.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.3 · capítulo 3</text>
-<text x="40" y="1829" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué necesita cada rol, y cómo sabemos que está cumplido?</text>
-<text x="40" y="1882.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Épica</text>
-<text x="139.2" y="1882.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.1</text>
-<text x="64" y="1911.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Capacidad que no cabe en un período; no está en la Scrum Guide</text>
-<text x="40" y="1959.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Descubrir funcionalidades</text>
-<text x="453.2" y="1959.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.2</text>
-<text x="64" y="1989.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La entrevista de T1 · no es copiar los «Quiero…» de la idea</text>
-<text x="72" y="2025.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ complemento de mapas, U-N9.1 y U-N9.2</text>
-<text x="40" y="2077.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Historia de usuario</text>
-<text x="346.7" y="2077.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.3</text>
-<text x="64" y="2107.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Requisito desde quien usa · no es una tarea ni una tecnología</text>
-<text x="40" y="2155.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Criterio de aceptación</text>
-<text x="393.1" y="2155.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.4</text>
-<text x="64" y="2184.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«dado, cuando, entonces»; entrada de N5 · no es la definición de terminado</text>
-<text x="72" y="2221.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, U-N5.6 (T-N5.6.3)</text>
-<text x="1064" y="1757.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Épicas</text>
-<text x="1064" y="1788.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué grandes capacidades necesita el</text>
-<text x="1064" y="1814.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">producto?</text>
-<text x="1064" y="1846.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">capacidades que no caben</text>
-<text x="1064" y="1873.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">en un período</text>
-<text x="1064" y="1983.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Funcionalidades descubiertas</text>
-<text x="1064" y="2014.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo sabemos qué necesita cada rol</text>
-<text x="1064" y="2040.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">del sistema?</text>
-<text x="1064" y="2072.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">por rol, en la entrevista</text>
-<text x="1064" y="2183.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Historia con criterios</text>
-<text x="1064" y="2213.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué puede hacer un usuario concreto?</text>
-<text x="1064" y="2246.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Como…, quiero…, para…</text>
-<text x="1064" y="2272.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-1: dado, cuando, entonces</text>
-<text x="1064" y="2298.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-2: …</text>
-<text x="1600" y="1743.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Épicas del caso:</text>
-<text x="1626" y="1776.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Red vial (tramos) · Inventario de activos · Relevamiento en</text>
-<text x="1626" y="1802.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">campo»</text>
-<text x="1626" y="1832.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="1887.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En la entrevista de T1, un inspector dice:</text>
-<text x="1626" y="1919.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Quiero dar de alta un tramo con su superficie.» «Quiero ver</text>
-<text x="1626" y="1946.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los bacheos de un tramo.»</text>
-<text x="1626" y="1976.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="2030.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La historia, con su criterio (E1):</text>
-<text x="1626" y="2063.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como inspector, quiero dar de alta un tramo con su superficie,</text>
-<text x="1626" y="2089.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">para consultarlo después.» CA-1: «Dado un tramo sin</text>
-<text x="1626" y="2116.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">superficie, cuando lo guardo, entonces el sistema me pide la</text>
-<text x="1626" y="2142.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">superficie.»</text>
-<text x="1626" y="2172.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="2227.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿El actor es un rol o un componente?</text>
-<text x="1600" y="2261.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="2290.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como API, quiero una tabla de</text>
-<text x="1600" y="2316.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tramos.»</text>
-<text x="2000" y="2261.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="2290.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como inspector, quiero dar de</text>
-<text x="2000" y="2316.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">alta un tramo…»</text>
-<text x="1600" y="2346.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1616" y="2417.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Fuera de la Scrum Guide</text>
-<text x="1616" y="2445.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Épica, historia de usuario, DoR e hito</text>
-<text x="1616" y="2474.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">no están en la Scrum Guide:</text>
-<text x="1616" y="2502.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">son prácticas que se suman.</text>
-<text x="40" y="2623.9" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 4: De la historia a la tarea técnica</text>
-<text x="40" y="2656.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.4 · capítulo 4</text>
-<text x="40" y="2696.2" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué trabajo de implementación pide una historia, capa por capa?</text>
-<text x="40" y="2725.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(porción vertical: atraviesa todas las capas y entrega una funcionalidad)</text>
-<text x="40" y="2777.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis funcional y técnico</text>
-<text x="470.3" y="2777.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.1</text>
-<text x="64" y="2807.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Ocurren en paralelo · no es una fase posterior</text>
-<text x="40" y="2855.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tarea técnica</text>
-<text x="262.8" y="2855.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.2</text>
-<text x="64" y="2884.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sub-task de una historia · no es el trabajo técnico sin historia</text>
-<text x="72" y="2921.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, T-N1.9.4 y U-N1.5</text>
-<text x="40" y="2973.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Porción vertical</text>
-<text x="295.7" y="2973.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.3</text>
-<text x="64" y="3002.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Atraviesa todas las capas · no es repartir capas entre personas</text>
-<text x="72" y="3039.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, U-N1.2 (las capas)</text>
-<text x="1064" y="2624.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tareas por capa: una porción</text>
-<text x="1064" y="2651.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">vertical</text>
-<text x="1064" y="2681.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué trabajo de implementación hace</text>
-<text x="1064" y="2708.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">falta?</text>
-<text x="1064" y="2740.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dominio</text>
-<text x="1064" y="2766.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Aplicación</text>
-<text x="1064" y="2793.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Infraestructura</text>
-<text x="1064" y="2819.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">API</text>
-<text x="1064" y="2846.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Panel</text>
-<text x="1600" y="2610.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Mientras se escriben las historias, dos análisis en paralelo</text>
-<text x="1612" y="2683.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis funcional</text>
-<text x="1612" y="2713.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Afina qué pide cada rol: de él</text>
-<text x="1612" y="2740.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">salen las historias.</text>
-<text x="2002" y="2683.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis técnico</text>
-<text x="2002" y="2713.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">¿Hace falta una API? ¿Hay</text>
-<text x="2002" y="2740.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">requisitos de seguridad? De él</text>
-<text x="2002" y="2766.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">salen las tareas técnicas.</text>
-<text x="1600" y="2812.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Los dos generan trabajo que termina en el Product Backlog (paso</text>
-<text x="1600" y="2839.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">5).</text>
-<text x="1600" y="2893.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Alta de tramo (E1), capa por capa:</text>
-<text x="1626" y="2926.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Dominio: el tramo y su superficie. Aplicación: el caso de uso</text>
-<text x="1626" y="2952.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de alta. Infraestructura: la tabla de tramos. API: el alta de un</text>
-<text x="1626" y="2978.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tramo. Panel: el formulario de alta.»</text>
-<text x="1626" y="3009.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="3063.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">La porción vertical</text>
-<text x="1600" y="3098.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="3126.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Ana hace la base, Luis la API y</text>
-<text x="1600" y="3152.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Eva el panel.» (capas</text>
-<text x="1600" y="3179.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">repartidas)</text>
-<text x="2000" y="3098.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="3126.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Una porción: alta de tramo,</text>
-<text x="2000" y="3152.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de la base al panel.»</text>
-<text x="1600" y="3209.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1608" y="3268.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ complemento de entorno, U-N6.1</text>
-<text x="40" y="3377.5" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 5: Backlog, priorización e incrementos</text>
-<text x="40" y="3409.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.5 · capítulo 5</text>
-<text x="40" y="3449.8" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿En qué orden se hace, y qué versión demostrable sale?</text>
-<text x="40" y="3479.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Bloques: grupos de prioridad del Plan; terminado: las condiciones para dar un ítem</text>
-<text x="40" y="3505.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">por hecho)</text>
-<text x="40" y="3557.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Backlog</text>
-<text x="305" y="3557.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.1</text>
-<text x="64" y="3587.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Lista ordenada y emergente · no es un plan completo</text>
-<text x="40" y="3635.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Refinamiento</text>
-<text x="260.9" y="3635.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.2</text>
-<text x="64" y="3664.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Actividad continua · no es un evento al final</text>
-<text x="64" y="3693.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">La DoR, opcional, va dentro del refinamiento.</text>
-<text x="40" y="3741.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incremento y terminado</text>
-<text x="423.3" y="3741.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.3</text>
-<text x="64" y="3770.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Nace cuando un ítem cumple la definición de terminado</text>
-<text x="64" y="3799.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">Su caja aparece en el paso 7, donde nace.</text>
-<text x="72" y="3835.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.6.3 (el terminado)</text>
-<text x="1064" y="3378.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Backlog · refinamiento</text>
-<text x="1064" y="3404.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">continuo</text>
-<text x="1064" y="3435.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué trabajo conocido existe para hacer</text>
-<text x="1064" y="3461.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">evolucionar el producto?</text>
-<text x="1064" y="3494.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">1. Compromiso</text>
-<text x="1064" y="3520.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">2. Bloques 1 y 2</text>
-<text x="1064" y="3546.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">3. Bloque 3</text>
-<text x="1064" y="3573.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">4. Horizonte</text>
-<text x="1600" y="3364.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El backlog del caso, ordenado:</text>
-<text x="1626" y="3396.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Compromiso: alta de tramo (E1) y alta de bacheo (E2). Bloque</text>
-<text x="1626" y="3423.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">1: geometría y mapa. Horizonte: reportes.»</text>
-<text x="1626" y="3453.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="3508.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El Product Backlog</text>
-<text x="1600" y="3542.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="3570.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Estos son todos los requisitos</text>
-<text x="1600" y="3597.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">y el cronograma.» (plan</text>
-<text x="1600" y="3623.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">completo)</text>
-<text x="2000" y="3542.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="3570.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Sabemos hacia dónde vamos;</text>
-<text x="2000" y="3597.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">la lista se ordena y crece</text>
-<text x="2000" y="3623.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">mientras aprendemos.»</text>
-<text x="1600" y="3654.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1616" y="3724.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El backlog está vivo</text>
-<text x="1616" y="3752.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Después de cada período se incorpora lo aprendido:</text>
-<text x="1616" y="3781.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">aparecen necesidades, cambian prioridades</text>
-<text x="1616" y="3809.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">y se refinan los ítems (se realimenta).</text>
-<text x="40" y="3963.1" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 6: Hitos, dependencias y riesgos por</text>
-<text x="40" y="4006.3" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">horas</text>
-<text x="40" y="4038.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.7 · capítulo 6</text>
-<text x="40" y="4078.6" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Dónde cae mi porción en los Encuentros, y qué la puede frenar?</text>
-<text x="40" y="4108.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(va antes del Sprint porque el Sprint usa sus Encuentros)</text>
-<text x="40" y="4160.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Hito</text>
-<text x="121.4" y="4160.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.1</text>
-<text x="64" y="4189.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«No es trabajo.» «No tiene duración.»</text>
-<text x="40" y="4237.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan por horas</text>
-<text x="278.7" y="4237.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.2</text>
-<text x="64" y="4267.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentros a 16, 32, 51 y 60 h · no es un calendario</text>
-<text x="40" y="4315.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Dependencias y riesgos</text>
-<text x="417" y="4315.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.3</text>
-<text x="64" y="4344.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Se declaran y se vigilan · no son tareas</text>
-<text x="1344" y="3964.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan por horas</text>
-<text x="1344" y="3990.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">(gantt)</text>
-<text x="1344" y="4022.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">0 h  inicio</text>
-<text x="1344" y="4049.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">16 h ◆ Encuentro</text>
-<text x="1344" y="4075.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">32 h ◆ Encuentro</text>
-<text x="1344" y="4102.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">51 h ◆ Encuentro</text>
-<text x="1344" y="4128.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">60 h ◆ Encuentro</text>
-<text x="1344" y="4154.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Review:</text>
-<text x="1344" y="4181.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">el Encuentro 3</text>
-<text x="1616" y="3966.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El hito</text>
-<text x="1616" y="3994.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Un punto de control que indica que se</text>
-<text x="1616" y="4022.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">alcanzó un objetivo significativo.</text>
-<text x="1616" y="4051.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">No es trabajo · No tiene duración.</text>
-<text x="1600" y="4121.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Mi porción en los Encuentros:</text>
-<text x="1626" y="4154.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Las historias y las tareas del alta de tramo, listas antes del</text>
-<text x="1626" y="4180.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentro de las 32 h.»</text>
-<text x="1626" y="4210.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1600" y="4265.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dependencia y riesgo, declarados:</text>
-<text x="1626" y="4297.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«El alta por la API depende de la tabla de tramos. Riesgo: que</text>
-<text x="1626" y="4324.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">la superficie no tenga catálogo a tiempo.»</text>
-<text x="1626" y="4354.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="40" y="4468.3" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 7: El Sprint</text>
-<text x="40" y="4500.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.6 · capítulo 7</text>
-<text x="40" y="4540.6" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué se entrega en este período, y cómo se sigue y se revisa?</text>
-<text x="40" y="4570.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Sprint: el período; Planning: su planificación; Goal: su objetivo; Backlog: su plan;</text>
-<text x="40" y="4596.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">Daily: el seguimiento; Review: el resultado; Retrospective: la forma de trabajar)</text>
-<text x="40" y="4648.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Planning (opcional)</text>
-<text x="454.2" y="4648.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.1</text>
-<text x="64" y="4678.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Porqué, qué y cómo · no es sólo seleccionar</text>
-<text x="40" y="4726.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Goal</text>
-<text x="228.3" y="4726.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.2</text>
-<text x="64" y="4755.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Un solo objetivo · «No es una lista de tareas»</text>
-<text x="40" y="4803.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Backlog (opcional)</text>
-<text x="440.7" y="4803.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.3</text>
-<text x="64" y="4833.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Goal, ítems y plan · no está separado del Goal</text>
-<text x="40" y="4881.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Daily Scrum</text>
-<text x="239.4" y="4881.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.4</text>
-<text x="64" y="4910.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En el Plan: apertura y cierre de sesión y seguimiento de ≤ 30 min cada 8 h</text>
-<text x="40" y="4959" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Review</text>
-<text x="269" y="4959" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.5</text>
-<text x="64" y="4988.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En el Plan: el Encuentro 3 · no es el Daily Scrum</text>
-<text x="40" y="5036.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Retrospective (opcional)</text>
-<text x="429.7" y="5036.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.6</text>
-<text x="64" y="5066.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Mira la forma de trabajar; sin análogo en el Plan</text>
-<text x="1064" y="4469.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Período (Sprint): hasta el próximo</text>
-<text x="1064" y="4495.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Encuentro</text>
-<text x="1064" y="4526.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué subconjunto de ese trabajo vamos</text>
-<text x="1064" y="4552.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">a completar ahora?</text>
-<text x="1064" y="4662.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Goal: un resultado, no una</text>
-<text x="1064" y="4689.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">lista de tareas</text>
-<text x="1064" y="4719.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué valor concreto queremos entregar</text>
-<text x="1064" y="4746.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">al finalizar este período (Sprint)?</text>
-<text x="1064" y="4856.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Planning → Sprint Backlog (a</text>
-<text x="1064" y="4882.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">trazos: opcionales)</text>
-<text x="1064" y="4913.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué plan reúne el porqué, el qué y el</text>
-<text x="1064" y="4939.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">cómo de este período (Sprint)?</text>
-<text x="1064" y="4972.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">porqué → Sprint Goal</text>
-<text x="1064" y="4998.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">qué   → ítems elegidos</text>
-<text x="1064" y="5024.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cómo  → plan de trabajo</text>
-<text x="1064" y="5135.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incidencia al día</text>
-<text x="1064" y="5165.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo vamos hacia el objetivo del</text>
-<text x="1064" y="5192.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">período y qué hay que ajustar?</text>
-<text x="1064" y="5224.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Daily Scrum</text>
-<text x="1064" y="5334.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Casos y plan de pruebas (guía 2)</text>
-<text x="1064" y="5365.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo demuestro que la historia cumple</text>
-<text x="1064" y="5391.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">sus criterios?</text>
-<text x="1064" y="5424.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">→ paso 8</text>
-<text x="1064" y="5534.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incremento: sólo lo que cumple el</text>
-<text x="1064" y="5560.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">terminado</text>
-<text x="1064" y="5591.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué versión demostrable sale de este</text>
-<text x="1064" y="5617.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">período?</text>
-<text x="1064" y="5728.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Compromiso validado</text>
-<text x="1064" y="5758.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué resultado dio el período y qué se</text>
-<text x="1064" y="5784.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">adapta?</text>
-<text x="1064" y="5817.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sprint Review · Encuentro 3</text>
-<text x="1064" y="5927.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">se realimenta · Retrospective (opcional):</text>
-<text x="1064" y="5954.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Cómo trabajamos mejor el próximo</text>
-<text x="1064" y="5980.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">período?</text>
-<text x="1616" y="4471.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El Sprint no aplica en un plan por horas</text>
-<text x="1616" y="4499.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El Plan cuenta en horas: acá el período</text>
-<text x="1616" y="4528.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">va hasta el próximo Encuentro.</text>
-<text x="1600" y="4598.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿Mi Goal es un resultado o una lista?</text>
-<text x="1600" y="4632.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
-<text x="1600" y="4661.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Login, API, Base de datos.»</text>
-<text x="2000" y="4632.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
-<text x="2000" y="4661.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«El inspector podrá dar de alta</text>
-<text x="2000" y="4687.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">un tramo y consultarlo.»</text>
-<text x="1600" y="4718.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1616" y="4788.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Con C (guía 5): otra línea, como contraste</text>
-<text x="1616" y="4816.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">C es el desarrollo con SDD de la guía 5, con Spec Kit: parte de</text>
-<text x="1616" y="4843.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">una funcionalidad, con un desarrollador y su agente. No baja</text>
-<text x="1616" y="4869.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de la historia elegida ni sigue este recorrido.</text>
-<text x="1624" y="4908.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 5, T-N8.1.1 (tabla B frente a C)</text>
-<text x="1600" y="4982.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En la Review (Encuentro 3):</text>
-<text x="1626" y="5014.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Se muestra el alta de tramo funcionando; el alta de bacheo</text>
-<text x="1626" y="5041.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">vuelve al backlog con lo aprendido.»</text>
-<text x="1626" y="5071.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="40" y="6099.9" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 8: Las pruebas en la línea tradicional</text>
-<text x="40" y="6132.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">capítulo 8 · sin id propio</text>
-<text x="40" y="6172.2" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Cómo se demuestra que la porción cumple?</text>
-<text x="40" y="6201.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(aplica la guía 2; no tiene id propio)</text>
-<text x="40" y="6253.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">De la historia al caso</text>
-<text x="375" y="6253.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.1</text>
-<text x="64" y="6283.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El criterio pertenece a la historia; el caso, a la prueba</text>
-<text x="40" y="6331.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Qué prueba lleva cada tarea</text>
-<text x="486.3" y="6331.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.2</text>
-<text x="64" y="6360.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Cada capa con su prueba; lo enseña la guía 2</text>
-<text x="72" y="6397.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.1.4</text>
-<text x="40" y="6449.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El plan de pruebas de la línea</text>
-<text x="505.9" y="6449.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.3</text>
-<text x="64" y="6478.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La plantilla es de la guía 2; acá se aplica a la porción</text>
-<text x="72" y="6515.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, U-N5.7</text>
-<text x="40" y="6567.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Ver fallar la prueba antes de aceptarla, y cerrar con el</text>
-<text x="40" y="6598.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">terminado</text>
-<text x="214.6" y="6598.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.4</text>
-<text x="64" y="6628.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El cierre usa el terminado de la guía 2</text>
-<text x="72" y="6664.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.6.3</text>
-<text x="1064" y="6100.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan de pruebas de la línea</text>
-<text x="1064" y="6133.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-n  → caso</text>
-<text x="1064" y="6159.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tarea → su prueba</text>
-<text x="1064" y="6186.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">falla → implemento → pasa</text>
-<text x="1064" y="6212.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">terminado → ítem cerrado</text>
-<text x="1600" y="6086.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Del criterio al caso (E1):</text>
-<text x="1626" y="6119.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«CA-1 → Caso 1: guardo un tramo sin superficie y el sistema la</text>
-<text x="1626" y="6145.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">pide. Falla antes de implementar; pasa después.»</text>
-<text x="1626" y="6176.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
-<text x="1608" y="6234.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.1.4, U-N5.6 y U-N5.7</text>
-<text transform="rotate(-90 1008.7 4248.8)" x="1008.7" y="4248.8" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="italic" fill="#111111" xml:space="preserve">se realimenta ↑</text>
-<text x="1979.7" y="6784.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">LG-03 2.2 · pizarra · 2026-12-10</text>
+<text x="1616" y="248.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Los pasos 8 y 9 van fuera del eje: las pruebas y el traspaso.</text>
+<text x="1616" y="279.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Derecha: un ejemplo del caso vial; ILUSTRATIVO si no sale de</text>
+<text x="1616" y="305.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">una fuente.</text>
+<text x="1616" y="336.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">A trazos: opcional para la PPS. «→ guía n»: se explica en esa</text>
+<text x="1616" y="362.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">guía.</text>
+<text x="1616" y="392.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Período (Sprint): el Plan cuenta en horas; el período va hasta el</text>
+<text x="1616" y="419.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">próximo Encuentro.</text>
+<text x="1616" y="449.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentro: punto de control del Plan por horas.</text>
+<text x="1616" y="480.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Terminado: las condiciones para dar un ítem por hecho.</text>
+<text x="40" y="599.5" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 1: Disciplinas, marcos y «tradicional»</text>
+<text x="40" y="631.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.1 · capítulo 1</text>
+<text x="40" y="671.8" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Quién estudia cada parte del problema, y qué es un marco de</text>
+<text x="40" y="703" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">trabajo?</text>
+<text x="40" y="756.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Seis disciplinas</text>
+<text x="290.5" y="756.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.1</text>
+<text x="64" y="785.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dimensiones de un mismo problema · no son un orden de trabajo</text>
+<text x="40" y="833.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplina no es marco</text>
+<text x="398.7" y="833.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.2</text>
+<text x="64" y="863.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Scrum organiza, no dice cómo investigar</text>
+<text x="40" y="911.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tradicional frente a Scrum</text>
+<text x="460.7" y="911.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.3</text>
+<text x="64" y="940.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Definir todo al inicio frente a conocimiento progresivo; contraste, no juicio</text>
+<text x="40" y="989" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Seis etapas del recorrido</text>
+<text x="436.7" y="989" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.1.4</text>
+<text x="64" y="1018.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Del problema a la mejora continua; pueden solaparse · no es una disciplina</text>
+<text x="1064" y="600.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplinas</text>
+<text x="1064" y="632.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Negocio      (esencial)</text>
+<text x="1064" y="659.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Producto     (esencial)</text>
+<text x="1064" y="685.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Proyectos    (esencial)</text>
+<text x="1064" y="712.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sistemas     (opcional)</text>
+<text x="1064" y="738.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Procesos     (opcional)</text>
+<text x="1064" y="764.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Software     → guía 1, guía 2</text>
+<text x="1064" y="791.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">             y entorno</text>
+<text x="1600" y="586.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Quién estudia qué, en el caso vial:</text>
+<text x="1626" y="618.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Negocio: por qué hoy se pierden los datos de los tramos.</text>
+<text x="1626" y="645.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Producto: qué módulo va primero. Proyectos: qué se entrega en</text>
+<text x="1626" y="671.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cada Encuentro.»</text>
+<text x="1626" y="702.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="756.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Dos formas de trabajar (contraste, no juicio)</text>
+<text x="1612" y="828.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tradicional</text>
+<text x="1612" y="859.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Intenta definir al inicio todos</text>
+<text x="1612" y="885.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los requisitos, las etapas y el</text>
+<text x="1612" y="912.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cronograma.</text>
+<text x="2002" y="828.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Scrum</text>
+<text x="2002" y="859.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El conocimiento aparece</text>
+<text x="2002" y="885.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">progresivamente: se refina</text>
+<text x="2002" y="912.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">mientras se aprende.</text>
+<text x="1616" y="994.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Disciplina no es marco</text>
+<text x="1616" y="1022.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Una disciplina estudia una parte del problema;</text>
+<text x="1616" y="1051.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">un marco (Scrum) organiza el trabajo.</text>
+<text x="1616" y="1079.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Las disciplinas no son un orden de trabajo.</text>
+<text x="40" y="1201.1" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 2: Del problema al Product Goal</text>
+<text x="40" y="1233.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.2 · capítulo 2</text>
+<text x="40" y="1273.4" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué problema resolvemos y qué objetivo tiene esta etapa?</text>
+<text x="40" y="1302.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Product Goal: el objetivo del producto en esta etapa)</text>
+<text x="40" y="1355" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Problema</text>
+<text x="202.4" y="1355" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.1</text>
+<text x="64" y="1384.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Reemplazar el sistema actual por un sistema web propio…» · no es la solución</text>
+<text x="40" y="1432.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Visión</text>
+<text x="151.1" y="1432.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.2</text>
+<text x="64" y="1462.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Si sirve para cualquier producto, es vaga</text>
+<text x="40" y="1510.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Goal</text>
+<text x="253.7" y="1510.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.2.3</text>
+<text x="64" y="1539.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Iniciar el módulo de red vial e inventario» · no es toda la visión</text>
+<text x="1064" y="1202.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Problema</text>
+<text x="1064" y="1232.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué problema queremos resolver?</text>
+<text x="1064" y="1342.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Visión</text>
+<text x="1064" y="1373.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué producto imaginamos para</text>
+<text x="1064" y="1399.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">resolverlo?</text>
+<text x="1064" y="1510.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Goal</text>
+<text x="1064" y="1540.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cuál es el gran objetivo del producto en</text>
+<text x="1064" y="1566.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">esta etapa?</text>
+<text x="1600" y="1188.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El problema, según el Plan de Trabajo:</text>
+<text x="1626" y="1220.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Reemplazar el sistema actual por un sistema web propio…»</text>
+<text x="1600" y="1274.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿Problema o solución?</text>
+<text x="1600" y="1309.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="1337.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Necesitamos un sistema</text>
+<text x="1600" y="1364.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">web.» (es una solución)</text>
+<text x="2000" y="1309.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="1337.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Hoy se pierden los datos de</text>
+<text x="2000" y="1364.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los tramos.» (es un dolor)</text>
+<text x="1600" y="1394.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="1448.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">La visión</text>
+<text x="1600" y="1483.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="1511.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Un sistema moderno y</text>
+<text x="1600" y="1538.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">eficiente.» (sirve para</text>
+<text x="1600" y="1564.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cualquier producto)</text>
+<text x="2000" y="1483.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="1511.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Un sistema web propio donde</text>
+<text x="2000" y="1538.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">se da de alta cada tramo y</text>
+<text x="2000" y="1564.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cada activo, y se consulta.»</text>
+<text x="1600" y="1594.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="1649.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El Product Goal de la etapa base:</text>
+<text x="1626" y="1681.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Iniciar el módulo de red vial e inventario.»</text>
+<text x="40" y="1787.1" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 3: Épicas, descubrimiento e historias</text>
+<text x="40" y="1819.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.3 · capítulo 3</text>
+<text x="40" y="1859.4" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué necesita cada rol, y cómo sabemos que está cumplido?</text>
+<text x="40" y="1912.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Épica</text>
+<text x="139.2" y="1912.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.1</text>
+<text x="64" y="1942.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Capacidad que no cabe en un período; no está en la Scrum Guide</text>
+<text x="40" y="1990.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Descubrir funcionalidades</text>
+<text x="453.2" y="1990.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.2</text>
+<text x="64" y="2019.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La entrevista de T1 · no es copiar los «Quiero…» de la idea</text>
+<text x="72" y="2056.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ complemento de mapas, U-N9.1 y U-N9.2</text>
+<text x="40" y="2108.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Historia de usuario</text>
+<text x="346.7" y="2108.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.3</text>
+<text x="64" y="2137.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Requisito desde quien usa · no es una tarea ni una tecnología</text>
+<text x="40" y="2185.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Criterio de aceptación</text>
+<text x="393.1" y="2185.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.3.4</text>
+<text x="64" y="2215.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«dado, cuando, entonces»; entrada de N5 · no es la definición de terminado</text>
+<text x="72" y="2251.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, U-N5.6 (T-N5.6.3)</text>
+<text x="1064" y="1788.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Épicas</text>
+<text x="1064" y="1818.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué grandes capacidades necesita el</text>
+<text x="1064" y="1844.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">producto?</text>
+<text x="1064" y="1877.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">capacidades que no caben</text>
+<text x="1064" y="1903.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">en un período</text>
+<text x="1064" y="2014.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Funcionalidades descubiertas</text>
+<text x="1064" y="2044.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo sabemos qué necesita cada rol</text>
+<text x="1064" y="2070.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">del sistema?</text>
+<text x="1064" y="2103.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">por rol, en la entrevista</text>
+<text x="1064" y="2213.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Historia con criterios</text>
+<text x="1064" y="2244.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué puede hacer un usuario concreto?</text>
+<text x="1064" y="2276.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Como…, quiero…, para…</text>
+<text x="1064" y="2302.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-1: dado, cuando, entonces</text>
+<text x="1064" y="2329.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-2: …</text>
+<text x="1600" y="1774.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Épicas del caso:</text>
+<text x="1626" y="1806.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Red vial (tramos) · Inventario de activos · Relevamiento en</text>
+<text x="1626" y="1832.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">campo»</text>
+<text x="1626" y="1863.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="1917.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En la entrevista de T1, un inspector dice:</text>
+<text x="1626" y="1950.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Quiero dar de alta un tramo con su superficie.» «Quiero ver</text>
+<text x="1626" y="1976.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">los bacheos de un tramo.»</text>
+<text x="1626" y="2006.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="2061.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La historia, con su criterio (E1):</text>
+<text x="1626" y="2093.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como inspector, quiero dar de alta un tramo con su superficie,</text>
+<text x="1626" y="2120.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">para consultarlo después.» CA-1: «Dado un tramo sin</text>
+<text x="1626" y="2146.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">superficie, cuando lo guardo, entonces el sistema me pide la</text>
+<text x="1626" y="2172.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">superficie.»</text>
+<text x="1626" y="2203.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="2257.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿El actor es un rol o un componente?</text>
+<text x="1600" y="2292.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="2320.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como API, quiero una tabla de</text>
+<text x="1600" y="2346.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tramos.»</text>
+<text x="2000" y="2292.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="2320.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Como inspector, quiero dar de</text>
+<text x="2000" y="2346.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">alta un tramo…»</text>
+<text x="1600" y="2377.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1616" y="2447.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Fuera de la Scrum Guide</text>
+<text x="1616" y="2476.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Épica, historia de usuario, DoR e hito</text>
+<text x="1616" y="2504.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">no están en la Scrum Guide:</text>
+<text x="1616" y="2532.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">son prácticas que se suman.</text>
+<text x="40" y="2654.3" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 4: De la historia a la tarea técnica</text>
+<text x="40" y="2686.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.4 · capítulo 4</text>
+<text x="40" y="2726.6" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué trabajo de implementación pide una historia, capa por capa?</text>
+<text x="40" y="2756.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(porción vertical: atraviesa todas las capas y entrega una funcionalidad)</text>
+<text x="40" y="2808.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis funcional y técnico</text>
+<text x="470.3" y="2808.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.1</text>
+<text x="64" y="2837.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Ocurren en paralelo · no es una fase posterior</text>
+<text x="40" y="2885.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tarea técnica</text>
+<text x="262.8" y="2885.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.2</text>
+<text x="64" y="2915.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sub-task de una historia · no es el trabajo técnico sin historia</text>
+<text x="72" y="2951.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, T-N1.9.4 y U-N1.5</text>
+<text x="40" y="3003.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Porción vertical</text>
+<text x="295.7" y="3003.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.4.3</text>
+<text x="64" y="3033.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Atraviesa todas las capas · no es repartir capas entre personas</text>
+<text x="72" y="3069.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, U-N1.2 (las capas)</text>
+<text x="1064" y="2655.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Tareas por capa: una porción</text>
+<text x="1064" y="2681.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">vertical</text>
+<text x="1064" y="2712.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué trabajo de implementación hace</text>
+<text x="1064" y="2738.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">falta?</text>
+<text x="1064" y="2770.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dominio</text>
+<text x="1064" y="2797.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Aplicación</text>
+<text x="1064" y="2823.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Infraestructura</text>
+<text x="1064" y="2850.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">API</text>
+<text x="1064" y="2876.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Panel</text>
+<text x="1600" y="2641.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Mientras se escriben las historias, dos análisis en paralelo</text>
+<text x="1612" y="2713.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis funcional</text>
+<text x="1612" y="2744.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Afina qué pide cada rol: de él</text>
+<text x="1612" y="2770.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">salen las historias.</text>
+<text x="2002" y="2713.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Análisis técnico</text>
+<text x="2002" y="2744.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">¿Hace falta una API? ¿Hay</text>
+<text x="2002" y="2770.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">requisitos de seguridad? De él</text>
+<text x="2002" y="2796.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">salen las tareas técnicas.</text>
+<text x="1600" y="2843.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Los dos generan trabajo que termina en el Product Backlog (paso</text>
+<text x="1600" y="2869.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">5).</text>
+<text x="1600" y="2924.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Alta de tramo (E1), capa por capa:</text>
+<text x="1626" y="2956.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Dominio: el tramo y su superficie. Aplicación: el caso de uso</text>
+<text x="1626" y="2982.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de alta. Infraestructura: la tabla de tramos. API: el alta de un</text>
+<text x="1626" y="3009.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tramo. Panel: el formulario de alta.»</text>
+<text x="1626" y="3039.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="3094.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">La porción vertical</text>
+<text x="1600" y="3128.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="3156.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Ana hace la base, Luis la API y</text>
+<text x="1600" y="3183.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Eva el panel.» (capas</text>
+<text x="1600" y="3209.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">repartidas)</text>
+<text x="2000" y="3128.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="3156.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Una porción: alta de tramo,</text>
+<text x="2000" y="3183.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de la base al panel.»</text>
+<text x="1600" y="3240.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1608" y="3298.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ complemento de entorno, U-N6.1</text>
+<text x="40" y="3407.9" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 5: Backlog, priorización e incrementos</text>
+<text x="40" y="3440.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.5 · capítulo 5</text>
+<text x="40" y="3480.2" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿En qué orden se hace, y qué versión demostrable sale?</text>
+<text x="40" y="3509.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Bloques: grupos de prioridad del Plan; terminado: las condiciones para dar un ítem</text>
+<text x="40" y="3536.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">por hecho)</text>
+<text x="40" y="3588.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Backlog</text>
+<text x="305" y="3588.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.1</text>
+<text x="64" y="3617.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Lista ordenada y emergente · no es un plan completo</text>
+<text x="40" y="3665.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Refinamiento</text>
+<text x="260.9" y="3665.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.2</text>
+<text x="64" y="3695.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Actividad continua · no es un evento al final</text>
+<text x="64" y="3723.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">La DoR, opcional, va dentro del refinamiento.</text>
+<text x="40" y="3771.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incremento y terminado</text>
+<text x="423.3" y="3771.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.5.3</text>
+<text x="64" y="3801.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Nace cuando un ítem cumple la definición de terminado</text>
+<text x="64" y="3829.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">Su caja aparece en el paso 7, donde nace.</text>
+<text x="72" y="3866.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.6.3 (el terminado)</text>
+<text x="1064" y="3408.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Product Backlog · refinamiento</text>
+<text x="1064" y="3435.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">continuo</text>
+<text x="1064" y="3465.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué trabajo conocido existe para hacer</text>
+<text x="1064" y="3492.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">evolucionar el producto?</text>
+<text x="1064" y="3524.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">1. Compromiso</text>
+<text x="1064" y="3550.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">2. Bloques 1 y 2</text>
+<text x="1064" y="3577.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">3. Bloque 3</text>
+<text x="1064" y="3603.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">4. Horizonte</text>
+<text x="1600" y="3394.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El backlog del caso, ordenado:</text>
+<text x="1626" y="3427.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Compromiso: alta de tramo (E1) y alta de bacheo (E2). Bloque</text>
+<text x="1626" y="3453.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">1: geometría y mapa. Horizonte: reportes.»</text>
+<text x="1626" y="3484.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="3538.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El Product Backlog</text>
+<text x="1600" y="3572.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="3601.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Estos son todos los requisitos</text>
+<text x="1600" y="3627.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">y el cronograma.» (plan</text>
+<text x="1600" y="3654.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">completo)</text>
+<text x="2000" y="3572.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="3601.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Sabemos hacia dónde vamos;</text>
+<text x="2000" y="3627.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">la lista se ordena y crece</text>
+<text x="2000" y="3654.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">mientras aprendemos.»</text>
+<text x="1600" y="3684.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1616" y="3754.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El backlog está vivo</text>
+<text x="1616" y="3783.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Después de cada período se incorpora lo aprendido:</text>
+<text x="1616" y="3811.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">aparecen necesidades, cambian prioridades</text>
+<text x="1616" y="3840.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">y se refinan los ítems (se realimenta).</text>
+<text x="40" y="3993.5" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 6: Hitos, dependencias y riesgos por</text>
+<text x="40" y="4036.7" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">horas</text>
+<text x="40" y="4068.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.7 · capítulo 6</text>
+<text x="40" y="4109" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Dónde cae mi porción en los Encuentros, y qué la puede frenar?</text>
+<text x="40" y="4138.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(va antes del Sprint porque el Sprint usa sus Encuentros)</text>
+<text x="40" y="4190.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Hito</text>
+<text x="121.4" y="4190.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.1</text>
+<text x="64" y="4220.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«No es trabajo.» «No tiene duración.»</text>
+<text x="40" y="4268.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan por horas</text>
+<text x="278.7" y="4268.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.2</text>
+<text x="64" y="4297.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentros a 16, 32, 51 y 60 h · no es un calendario</text>
+<text x="40" y="4345.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Dependencias y riesgos</text>
+<text x="417" y="4345.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.7.3</text>
+<text x="64" y="4375.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Se declaran y se vigilan · no son tareas</text>
+<text x="1344" y="3994.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan por horas</text>
+<text x="1344" y="4020.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">(gantt)</text>
+<text x="1344" y="4053.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">0 h  inicio</text>
+<text x="1344" y="4079.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">16 h ◆ Encuentro</text>
+<text x="1344" y="4106.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">32 h ◆ Encuentro</text>
+<text x="1344" y="4132.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">51 h ◆ Encuentro</text>
+<text x="1344" y="4158.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">60 h ◆ Encuentro</text>
+<text x="1344" y="4185.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Review:</text>
+<text x="1344" y="4211.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">el Encuentro 3</text>
+<text x="1616" y="3996.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El hito</text>
+<text x="1616" y="4024.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Un punto de control que indica que se</text>
+<text x="1616" y="4053.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">alcanzó un objetivo significativo.</text>
+<text x="1616" y="4081.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">No es trabajo · No tiene duración.</text>
+<text x="1600" y="4152.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Mi porción en los Encuentros:</text>
+<text x="1626" y="4184.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Las historias y las tareas del alta de tramo, listas antes del</text>
+<text x="1626" y="4210.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Encuentro de las 32 h.»</text>
+<text x="1626" y="4241.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1600" y="4295.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Dependencia y riesgo, declarados:</text>
+<text x="1626" y="4328.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«El alta por la API depende de la tabla de tramos. Riesgo: que</text>
+<text x="1626" y="4354.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">la superficie no tenga catálogo a tiempo.»</text>
+<text x="1626" y="4384.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="40" y="4498.7" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 7: El Sprint</text>
+<text x="40" y="4530.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.6 · capítulo 7</text>
+<text x="40" y="4571" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué se entrega en este período, y cómo se sigue y se revisa?</text>
+<text x="40" y="4600.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(Sprint: el período; Planning: su planificación; Goal: su objetivo; Backlog: su plan;</text>
+<text x="40" y="4626.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">Daily: el seguimiento; Review: el resultado; Retrospective: la forma de trabajar)</text>
+<text x="40" y="4679" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Planning (opcional)</text>
+<text x="454.2" y="4679" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.1</text>
+<text x="64" y="4708.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Porqué, qué y cómo · no es sólo seleccionar</text>
+<text x="40" y="4756.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Goal</text>
+<text x="228.3" y="4756.6" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.2</text>
+<text x="64" y="4786.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Un solo objetivo · «No es una lista de tareas»</text>
+<text x="40" y="4834.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Backlog (opcional)</text>
+<text x="440.7" y="4834.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.3</text>
+<text x="64" y="4863.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Goal, ítems y plan · no está separado del Goal</text>
+<text x="40" y="4911.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Daily Scrum</text>
+<text x="239.4" y="4911.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.4</text>
+<text x="64" y="4941.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En el Plan: apertura y cierre de sesión y seguimiento de ≤ 30 min cada 8 h</text>
+<text x="40" y="4989.4" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Review</text>
+<text x="269" y="4989.4" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.5</text>
+<text x="64" y="5018.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En el Plan: el Encuentro 3 · no es el Daily Scrum</text>
+<text x="40" y="5067" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Retrospective (opcional)</text>
+<text x="429.7" y="5067" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.6.6</text>
+<text x="64" y="5096.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Mira la forma de trabajar; sin análogo en el Plan</text>
+<text x="1064" y="4499.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Período (Sprint): hasta el próximo</text>
+<text x="1064" y="4526.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Encuentro</text>
+<text x="1064" y="4556.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué subconjunto de ese trabajo vamos</text>
+<text x="1064" y="4582.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">a completar ahora?</text>
+<text x="1064" y="4693.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Sprint Goal: un resultado, no una</text>
+<text x="1064" y="4719.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">lista de tareas</text>
+<text x="1064" y="4750.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué valor concreto queremos entregar</text>
+<text x="1064" y="4776.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">al finalizar este período (Sprint)?</text>
+<text x="1064" y="4886.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Planning → Sprint Backlog (a</text>
+<text x="1064" y="4913.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">trazos: opcionales)</text>
+<text x="1064" y="4943.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué plan reúne el porqué, el qué y el</text>
+<text x="1064" y="4970.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">cómo de este período (Sprint)?</text>
+<text x="1064" y="5002.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">porqué → Sprint Goal</text>
+<text x="1064" y="5028.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">qué   → ítems elegidos</text>
+<text x="1064" y="5055.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">cómo  → plan de trabajo</text>
+<text x="1064" y="5165.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incidencia al día</text>
+<text x="1064" y="5196.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo vamos hacia el objetivo del</text>
+<text x="1064" y="5222.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">período y qué hay que ajustar?</text>
+<text x="1064" y="5254.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Daily Scrum</text>
+<text x="1064" y="5365.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Casos y plan de pruebas (guía 2)</text>
+<text x="1064" y="5395.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Cómo demuestro que la historia cumple</text>
+<text x="1064" y="5422.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">sus criterios?</text>
+<text x="1064" y="5454.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">→ paso 8</text>
+<text x="1064" y="5564.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Incremento: sólo lo que cumple el</text>
+<text x="1064" y="5591.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">terminado</text>
+<text x="1064" y="5621.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué versión demostrable sale de este</text>
+<text x="1064" y="5648.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">período?</text>
+<text x="1064" y="5758.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Compromiso validado</text>
+<text x="1064" y="5788.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué resultado dio el período y qué se</text>
+<text x="1064" y="5815.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">adapta?</text>
+<text x="1064" y="5847.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Sprint Review · Encuentro 3</text>
+<text x="1064" y="5958.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">se realimenta · Retrospective (opcional):</text>
+<text x="1064" y="5984.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Cómo trabajamos mejor el próximo</text>
+<text x="1064" y="6010.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">período?</text>
+<text x="1616" y="4501.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El Sprint no aplica en un plan por horas</text>
+<text x="1616" y="4530.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El Plan cuenta en horas: acá el período</text>
+<text x="1616" y="4558.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">va hasta el próximo Encuentro.</text>
+<text x="1600" y="4628.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">¿Mi Goal es un resultado o una lista?</text>
+<text x="1600" y="4663.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="4691.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Login, API, Base de datos.»</text>
+<text x="2000" y="4663.3" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="4691.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«El inspector podrá dar de alta</text>
+<text x="2000" y="4718.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">un tramo y consultarlo.»</text>
+<text x="1600" y="4748.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1616" y="4818.9" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Con C (guía 5): otra línea, como contraste</text>
+<text x="1616" y="4847.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">C es el desarrollo con SDD de la guía 5, con Spec Kit: parte de</text>
+<text x="1616" y="4873.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">una funcionalidad, con un desarrollador y su agente. No baja</text>
+<text x="1616" y="4900.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de la historia elegida ni sigue este recorrido.</text>
+<text x="1624" y="4938.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 5, T-N8.1.1 (tabla B frente a C)</text>
+<text x="1600" y="5012.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">En la Review (Encuentro 3):</text>
+<text x="1626" y="5045.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Se muestra el alta de tramo funcionando; el alta de bacheo</text>
+<text x="1626" y="5071.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">vuelve al backlog con lo aprendido.»</text>
+<text x="1626" y="5102.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="40" y="6130.3" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 8: Las pruebas en la línea tradicional</text>
+<text x="40" y="6162.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">capítulo 8 · sin id propio</text>
+<text x="40" y="6202.6" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Cómo se demuestra que la porción cumple?</text>
+<text x="40" y="6232.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(aplica la guía 2; no tiene id propio)</text>
+<text x="40" y="6284.2" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">De la historia al caso</text>
+<text x="375" y="6284.2" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.1</text>
+<text x="64" y="6313.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El criterio pertenece a la historia; el caso, a la prueba</text>
+<text x="40" y="6361.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Qué prueba lleva cada tarea</text>
+<text x="486.3" y="6361.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.2</text>
+<text x="64" y="6391.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Cada capa con su prueba; lo enseña la guía 2</text>
+<text x="72" y="6427.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.1.4</text>
+<text x="40" y="6479.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">El plan de pruebas de la línea</text>
+<text x="505.9" y="6479.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.3</text>
+<text x="64" y="6509.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">La plantilla es de la guía 2; acá se aplica a la porción</text>
+<text x="72" y="6545.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, U-N5.7</text>
+<text x="40" y="6597.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Ver fallar la prueba antes de aceptarla, y cerrar con el</text>
+<text x="40" y="6629" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">terminado</text>
+<text x="214.6" y="6629" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">8.4</text>
+<text x="64" y="6658.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El cierre usa el terminado de la guía 2</text>
+<text x="72" y="6694.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.6.3</text>
+<text x="1064" y="6131.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Plan de pruebas de la línea</text>
+<text x="1064" y="6163.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">CA-n  → caso</text>
+<text x="1064" y="6190.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">tarea → su prueba</text>
+<text x="1064" y="6216.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">falla → implemento → pasa</text>
+<text x="1064" y="6242.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">terminado → ítem cerrado</text>
+<text x="1600" y="6117.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Del criterio al caso (E1):</text>
+<text x="1626" y="6149.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«CA-1 → Caso 1: guardo un tramo sin superficie y el sistema la</text>
+<text x="1626" y="6176.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">pide. Falla antes de implementar; pasa después.»</text>
+<text x="1626" y="6206.5" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1608" y="6264.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 2, T-N5.1.4, U-N5.6 y U-N5.7</text>
+<text x="40" y="6822.3" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Paso 9: El traspaso: entregar y recibir un</text>
+<text x="40" y="6865.5" font-family="DejaVu Sans" font-size="36" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">sistema</text>
+<text x="40" y="6897.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">U-N7.8 · capítulo 9</text>
+<text x="40" y="6937.8" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">¿Qué le dejo al grupo que sigue, y cómo empiezo con un sistema que</text>
+<text x="40" y="6969" font-family="DejaVu Sans" font-size="26" font-weight="normal" font-style="italic" fill="#111111" xml:space="preserve">no hice?</text>
+<text x="40" y="6998.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">(fuera del eje: cierra el recorrido; lo escribe el grupo que se va y lo lleva a la</text>
+<text x="40" y="7024.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">práctica el que llega)</text>
+<text x="40" y="7077" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Qué lleva el informe de traspaso y cómo se llena</text>
+<text x="794.2" y="7077" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.8.1</text>
+<text x="64" y="7106.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Siete partes: estado de cada incremento con su etiqueta y sus pruebas,</text>
+<text x="64" y="7132.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">decisiones con su ADR, lo que queda por construir, cómo se levanta desde cero,</text>
+<text x="64" y="7159.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">issues con dueño saliente y entrante, perfiles y dueños del repositorio, y dónde</text>
+<text x="64" y="7185.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">están las claves, sin escribirlas; los defectos se declaran · no es el manual técnico</text>
+<text x="64" y="7212.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">ni la guía de instalación</text>
+<text x="72" y="7248.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 8, T-N14.6.4 (los dueños del repositorio)</text>
+<text x="40" y="7300.6" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Recibir: levantar desde la etiqueta y verificar antes de cambiar</text>
+<text x="40" y="7328.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.8.2</text>
+<text x="64" y="7356.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El sistema se levanta desde la etiqueta recibida y cada afirmación del traspaso se</text>
+<text x="64" y="7382.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">marca como verificada o no; las decisiones heredadas se siguen o se reemplazan</text>
+<text x="64" y="7409.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">con un ADR nuevo (T-N1.7.4) · no es empezar a cambiar el código</text>
+<text x="72" y="7445.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, T-N1.7.4 (el ADR heredado)</text>
+<text x="40" y="7497.8" font-family="DejaVu Sans" font-size="26" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Lo pendiente del caso como lista de trabajo heredada</text>
+<text x="871.5" y="7497.8" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">T-N7.8.3</text>
+<text x="64" y="7527.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Lo que dio distinto al verificar, lo abierto y lo que falta construir, ordenado por</text>
+<text x="64" y="7553.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">quien llega, con dueño · no es heredar el orden del grupo anterior sin pensarlo</text>
+<text x="1064" y="6823.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">TRASPASO.md · en la etiqueta que</text>
+<text x="1064" y="6849.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">se entrega</text>
+<text x="1064" y="6880.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué le deja un grupo al que sigue para</text>
+<text x="1064" y="6906.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">que continúe el sistema sin tener que</text>
+<text x="1064" y="6932.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">preguntarle?</text>
+<text x="1064" y="6965.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">1. Incrementos: etiqueta, pruebas</text>
+<text x="1064" y="6991.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">2. Decisiones con su ADR</text>
+<text x="1064" y="7018.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">3. Lo que queda por construir</text>
+<text x="1064" y="7044.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">4. Cómo se levanta desde cero</text>
+<text x="1064" y="7070.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">5. Issues: saliente y entrante</text>
+<text x="1064" y="7097.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">6. Perfiles A, B, C y dueños</text>
+<text x="1064" y="7123.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">7. Dónde están las claves</text>
+<text x="1064" y="7234.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Recibido: levantado y verificado</text>
+<text x="1064" y="7264.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">¿Qué hace primero quien recibe un</text>
+<text x="1064" y="7290.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">sistema que no construyó, antes de</text>
+<text x="1064" y="7317.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="italic" fill="#555555" xml:space="preserve">cambiar una sola línea?</text>
+<text x="1064" y="7349.7" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">levantar desde la etiqueta</text>
+<text x="1064" y="7376.1" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">afirmación → ¿verificada?</text>
+<text x="1064" y="7402.5" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">ADR: seguir o reemplazar</text>
+<text x="1064" y="7428.9" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">pendiente → lista con dueño</text>
+<text x="1064" y="7455.3" font-family="DejaVu Sans Mono" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">firma de recibido</text>
+<text x="1600" y="6809.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El traspaso del caso en id1-i5 (EJ-N7.14), con sus defectos</text>
+<text x="1600" y="6835.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">declarados:</text>
+<text x="1626" y="6868.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Estado de I5: la aceptación de HC-9 falló en la primera corrida;</text>
+<text x="1626" y="6894.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">se declara y se arregla después. En id1-i3 e id1-i4, el README</text>
+<text x="1626" y="6920.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">de la integración todavía describe I2; en id1-i5 quedan dos</text>
+<text x="1626" y="6947.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">frases viejas.»</text>
+<text x="1600" y="7001.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Lo que falló, en el traspaso</text>
+<text x="1600" y="7036.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Malo:</text>
+<text x="1600" y="7064.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«Todo funciona y las pruebas</text>
+<text x="1600" y="7090.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">pasan.» (esconde lo que falló)</text>
+<text x="2000" y="7036.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Bueno:</text>
+<text x="2000" y="7064.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">«HC-9 falló en I5: así se vio, así</text>
+<text x="2000" y="7090.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">se arregló y esto queda</text>
+<text x="2000" y="7117.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">abierto.»</text>
+<text x="1600" y="7147.7" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#555555" xml:space="preserve">ILUSTRATIVO</text>
+<text x="1616" y="7218.1" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="normal" fill="#111111" xml:space="preserve">Las dos puntas</text>
+<text x="1616" y="7246.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Escribe el traspaso el grupo que se va; lo revisa el tutor del</text>
+<text x="1616" y="7272.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">organismo. Las claves no se escriben: se dice dónde están.</text>
+<text x="1616" y="7301.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">El que llega levanta el sistema desde la etiqueta, marca cada</text>
+<text x="1616" y="7327.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">afirmación como verificada o no y recién entonces firma de</text>
+<text x="1616" y="7354.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">recibido.</text>
+<text x="1616" y="7382.5" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">Lee código ajeno sin tocarlo, sigue o reemplaza cada ADR y</text>
+<text x="1616" y="7408.9" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">convierte lo pendiente en su propia lista, con dueño.</text>
+<text x="1608" y="7483.3" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ Plantilla-Traspaso.md (guía 3) y EJ-N7.14</text>
+<text x="1608" y="7523.7" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ ruta RL-8 «Recibo un sistema hecho»</text>
+<text x="1608" y="7564.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#555555" xml:space="preserve">→ guía 1, U-N1.9 (leer código ajeno)</text>
+<text transform="rotate(-90 1008.7 4279.2)" x="1008.7" y="4279.2" font-family="DejaVu Sans" font-size="22" font-weight="bold" font-style="italic" fill="#111111" xml:space="preserve">se realimenta ↑</text>
+<text x="1979.7" y="7670.1" font-family="DejaVu Sans" font-size="22" font-weight="normal" font-style="normal" fill="#111111" xml:space="preserve">LG-03 2.3 · pizarra · 2026-12-21</text>
 </svg>

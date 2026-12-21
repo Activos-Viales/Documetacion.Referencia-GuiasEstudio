@@ -2,12 +2,12 @@
 doc_id: marco-de-referencia
 doc_type: reference-frame
 title: Marco de referencia de las guías de estudio del proyecto de activos viales
-version: 0.4.0
+version: 0.7.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo citado de ART; media en lo rotulado PROPUESTA DEL REDACTOR
 owner: <responsable del repo de guías>
-last_review: 2026-12-20
+last_review: 2026-12-21
 audience: [desarrollador que recién empieza]
 prerequisites: []
 sdk_validado: "no aplica: el marco no tiene ejemplos con código"
@@ -165,6 +165,8 @@ flowchart LR
 
 En I1 las unidades repetidas trabajan sobre una «entidad de ejemplo»; en I2, sobre el tramo. Siglas: ADR, registro de una decisión de arquitectura; 201, 400, 401 y 403, respuestas HTTP (creado, pedido inválido, sin identificar, sin permiso); KMZ, archivo comprimido de capas geográficas; CI, integración continua.
 
+Un grupo puede entrar por I5 y recibir lo anterior hecho: lo guía la [RL-8](../02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho) y el traspaso de [U-N7.8](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-8).
+
 <a id="mr-integraciones"></a>
 ## 6. Integraciones y pruebas de concepto
 
@@ -290,3 +292,4 @@ IRI, PCI y TMDA, índices del estado de un camino que aparecen en el dominio, no
 | 0.3.1 | 2026-12-10 | Aplicador del marco | La línea C, como en el temario 2.1.3: Spec Kit desde una funcionalidad, y B y C como contraste (§7); la porción vertical, de la guía 3 (§9); el cliente guionado, salvo EJ-N11.10 a 12 (§1); las anclas, como notas que el repo no muestra; el historial dice versión y rol |
 | 0.3.2 | 2026-12-12 | Revisión antes de publicar | La guía 8, SDD en equipo, como especialización de la 5: en la tabla de las guías, en las rutas de lectura (va después de la 5 y del complemento de entorno; RL-1 y RL-2) y en la marca PPS (§8). Los tres tipos de pieza: guía, complemento y especialización (§8). La guía 6 entre las que usan el complemento de entorno, como en las insignias del mapa (§8). Las guías 4, 5, 6 y 8, «sin fuente en el Plan», salvo cinco temas de la 8, «complementario» (§8). `ART` es el temario 2.1.3 (§10) |
 | 0.4.0 | 2026-12-20 | Parte 2 de la guía 7 | PdC-8 enlaza a su carpeta en `Integracion/Pruebas-De-Concepto/` (§6) |
+| 0.7.0 | 2026-12-21 | Temario 2.5 | Un grupo puede entrar por I5 y recibir lo anterior hecho, con la RL-8 y el traspaso de U-N7.8 (§5) |

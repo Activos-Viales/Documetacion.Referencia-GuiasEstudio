@@ -1,6 +1,6 @@
 # Temario de las guías de estudio
 
-Versión 2.4 del temario, 2026-12-21. Por guía, cada unidad con su objetivo, su marca PPS y su evaluación, y cada tema con lo que es y lo que no es y la pregunta que lo identifica. Cada id lleva a su sección en la guía.
+Versión 2.5 del temario, 2026-12-21. Por guía, cada unidad con su objetivo, su marca PPS y su evaluación, y cada tema con lo que es y lo que no es y la pregunta que lo identifica. Cada id lleva a su sección en la guía.
 
 ## Índice
 
@@ -81,6 +81,7 @@ Versión 2.4 del temario, 2026-12-21. Por guía, cada unidad con su objetivo, su
 | [T-N1.7.1](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-1) Escalera de opciones | Se sube un escalón cuando aparece la señal · no es sobreingeniería | ¿Cuánta estructura necesita este problema, y dónde queda la decisión? | esencial |
 | [T-N1.7.2](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-2) ADR | Decisión propia, contexto, alternativas, consecuencias (`P:05`). Caso para el ADR de la T3: ¿el panel usa `Application` en el mismo proceso o consume la API? Criterio:, con las dos variantes | sin pregunta propia: comparte la de T-N1.7.1 (n.º 10 de N1 §3) | esencial |
 | [T-N1.7.3](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-3) Evaluar un paquete NuGet | Licencia: MediatR «desde 13.0.0 RPL-1.5 o comercial» y AutoMapper «desde 15.0.0 RPL-1.5 o comercial»; la licencia comunitaria «No disponible para agencias de gobierno» [E1: `sed -n`], y ése es el motivo para el organismo. Si RPL-1.5 es una licencia abierta: SIN VERIFICAR. El Plan pide código abierto «Sin excepciones» para «lenguaje, marco de trabajo y librería de mapa», no para todo paquete · no es «el más descargado» | ¿Qué compruebo antes de que código ajeno entre a la solución? | esencial; Central Package Management opcional |
+| [T-N1.7.4](../Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md#t-n1-7-4) Leer un ADR heredado y aceptarlo o reemplazarlo | Se lee por estado, contexto, «Deja de valer si» y sus pruebas, corridas sobre la etiqueta recibida; se sigue, o se reemplaza con un ADR nuevo y el viejo sólo cambia su estado · no es editar el ADR aceptado (Fowler, *Architecture Decision Record*; GDS Way, *Architecture decisions*) | Recibí un ADR que no escribí: ¿lo sigo o lo cambio? | complementario |
 
 ### N2 — Persistencia y evolución versionada del esquema
 
@@ -280,6 +281,7 @@ Versión 2.4 del temario, 2026-12-21. Por guía, cada unidad con su objetivo, su
 | [U-N7.5](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-5) Backlog, priorización e incrementos | Ordenar en compromiso, Bloques 1 y 2, Bloque 3 y horizonte | U-N7.3, U-N7.4 | esencial (tarea 4); DoR opcional | lista de T4 y los seis puntos sobre un ítem | EJ-N7.2, 7.8 |
 | [U-N7.6](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-6) El Sprint | Separar porqué, qué y cómo; reconocer Daily Scrum y Review en la rutina y los Encuentros | U-N7.5 | Goal, Daily y Review esenciales; Planning, Sprint Backlog y Retrospective opcionales (P-5) | identificación; DoD 6 | EJ-N7.1, 7.11 |
 | [U-N7.7](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-7) Hitos, dependencias y riesgos por horas | Ubicar la porción en los Encuentros y distinguir hito de tarea | U-N7.5 | esencial | DoD 6 | EJ-N7.10 |
+| [U-N7.8](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-8) El traspaso: entregar y recibir un sistema | Escribir el traspaso de un incremento con sus siete partes, y recibir uno ajeno: levantar desde la etiqueta, verificar antes de cambiar y ordenar lo pendiente | U-N7.5, U-N7.7; T-N1.7.2 | esencial (T-N7.8.1); complementario (T-N7.8.2, T-N7.8.3) | el `TRASPASO.md` dentro de la etiqueta que se entrega, revisado por el tutor del organismo y firmado de recibido por quien llega, después de levantar el sistema | EJ-N7.14 |
 
 | Tema | Contenido: qué es · qué no es | Pregunta identificadora |
 | --- | --- | --- |
@@ -309,6 +311,9 @@ Versión 2.4 del temario, 2026-12-21. Por guía, cada unidad con su objetivo, su
 | [T-N7.7.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-7-1) Hito | «No es trabajo.» «No tiene duración.» | ¿Qué punto de control indica que se alcanzó un objetivo significativo? |
 | [T-N7.7.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-7-2) Plan por horas | Encuentros a 16, 32, 51 y 60 h · no es un calendario | ¿En qué unidad fija el proyecto sus puntos de control? |
 | [T-N7.7.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-7-3) Dependencias y riesgos | Se declaran y se vigilan · no son tareas | ¿Qué tiene que pasar antes para que mi porción avance, y qué podría impedirlo? |
+| [T-N7.8.1](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-1) Qué lleva el informe de traspaso y cómo se llena | Siete partes: estado de cada incremento con su etiqueta y sus pruebas, decisiones con su ADR, lo que queda por construir, cómo se levanta desde cero, issues con dueño saliente y entrante, perfiles y dueños del repositorio, y dónde están las claves, sin escribirlas; los defectos se declaran · no es el manual técnico ni la guía de instalación | ¿Qué le deja un grupo al que sigue para que continúe el sistema sin tener que preguntarle? |
+| [T-N7.8.2](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-2) Recibir: levantar desde la etiqueta y verificar antes de cambiar | El sistema se levanta desde la etiqueta recibida y cada afirmación del traspaso se marca como verificada o no; las decisiones heredadas se siguen o se reemplazan con un ADR nuevo (T-N1.7.4) · no es empezar a cambiar el código | ¿Qué hace primero quien recibe un sistema que no construyó, antes de cambiar una sola línea? |
+| [T-N7.8.3](../Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3) Lo pendiente del caso como lista de trabajo heredada | Lo que dio distinto al verificar, lo abierto y lo que falta construir, ordenado por quien llega, con dueño · no es heredar el orden del grupo anterior sin pensarlo | ¿Cómo se convierte lo que dejó otro grupo en el trabajo propio, sin heredar su orden sin pensarlo? |
 
 <a id="tm-guia-4"></a>
 ## Guía 4 · Agentes, orquestación, skills y memoria

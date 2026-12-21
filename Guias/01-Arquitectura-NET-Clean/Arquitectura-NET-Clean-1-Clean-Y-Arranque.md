@@ -2,16 +2,16 @@
 doc_id: guia-01-arquitectura-net-clean-parte-1
 doc_type: study-guide
 title: "Guía 1 · Arquitectura .NET Clean · Parte 1 · Clean y el arranque"
-version: 0.1.0
+version: 0.7.0
 status: borrador
 origin: ai-assisted
 confidence: alta en lo capturado; media en lo rotulado como criterio de esta guía
 owner: "<responsable del repo de guías>"
-last_review: 2026-12-10
+last_review: 2026-12-21
 audience: [desarrollador que recién empieza, practicante de la Tecnicatura en Programación]
 prerequisites: ["Git y la base en contenedor (complemento de Entorno, U-N6.1 a U-N6.3)", "los datos del caso (01-Marco-De-Referencia/Caso-De-Estudio.md)"]
 sdk_validado: "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155"
-traces: [U-N1.0, U-N1.9, U-N1.1, U-N1.10, U-N1.2, U-N1.3, U-N1.4, U-N1.5, U-N1.6, U-N1.7, U-N1.8, T-N1.0.1, T-N1.0.2, T-N1.9.1, T-N1.9.2, T-N1.1.1, T-N1.1.2, T-N1.1.3, T-N1.10.1, T-N1.10.2, T-N1.10.3, T-N1.10.5, T-N1.10.6, T-N1.10.8, T-N1.2.1, T-N1.2.2, T-N1.2.3, T-N1.2.4, T-N1.3.1, T-N1.3.2, T-N1.3.3, T-N1.10.4, T-N1.10.7, T-N1.4.1, T-N1.4.2, T-N1.4.3, T-N1.4.4, T-N1.5.1, T-N1.5.2, T-N1.5.3, T-N1.5.4, T-N1.9.3, T-N1.9.4, T-N1.6.1, T-N1.6.2, T-N1.6.3, T-N1.7.1, T-N1.7.2, T-N1.7.3, EJ-N1.12, EJ-N1.13, EJ-N1.17, EJ-N1.19, EJ-N1.1, EJ-N1.21, EJ-N1.3, EJ-N1.22, EJ-N1.2, EJ-N1.7, EJ-N1.11, EJ-N1.10, EJ-N1.14, EJ-N1.4, EJ-N2.7, EJ-N3.3, EJ-N1.5, EJ-N1.16, EJ-N1.18, EJ-N1.6, EJ-N1.8, EJ-N1.15, EJ-N1.9]
+traces: [U-N1.0, U-N1.9, U-N1.1, U-N1.10, U-N1.2, U-N1.3, U-N1.4, U-N1.5, U-N1.6, U-N1.7, U-N1.8, T-N1.0.1, T-N1.0.2, T-N1.9.1, T-N1.9.2, T-N1.1.1, T-N1.1.2, T-N1.1.3, T-N1.10.1, T-N1.10.2, T-N1.10.3, T-N1.10.5, T-N1.10.6, T-N1.10.8, T-N1.2.1, T-N1.2.2, T-N1.2.3, T-N1.2.4, T-N1.3.1, T-N1.3.2, T-N1.3.3, T-N1.10.4, T-N1.10.7, T-N1.4.1, T-N1.4.2, T-N1.4.3, T-N1.4.4, T-N1.5.1, T-N1.5.2, T-N1.5.3, T-N1.5.4, T-N1.9.3, T-N1.9.4, T-N1.6.1, T-N1.6.2, T-N1.6.3, T-N1.7.1, T-N1.7.2, T-N1.7.3, T-N1.7.4, EJ-N1.12, EJ-N1.13, EJ-N1.17, EJ-N1.19, EJ-N1.1, EJ-N1.21, EJ-N1.3, EJ-N1.22, EJ-N1.2, EJ-N1.7, EJ-N1.11, EJ-N1.10, EJ-N1.14, EJ-N1.4, EJ-N2.7, EJ-N3.3, EJ-N1.5, EJ-N1.16, EJ-N1.18, EJ-N1.6, EJ-N1.8, EJ-N1.15, EJ-N1.9, EJ-N7.14]
 related: [Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md, Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md, Ejemplos/01-Clean/]
 guia: 1
 nucleos: [N1]
@@ -73,6 +73,7 @@ escenarios: [E1, E2, E3, E4, E5, E6, E7]
   - [T-N1.7.1 Escalera de opciones](#t-n1-7-1)
   - [T-N1.7.2 ADR](#t-n1-7-2)
   - [T-N1.7.3 Evaluar un paquete NuGet](#t-n1-7-3)
+  - [T-N1.7.4 Leer un ADR heredado y aceptarlo o reemplazarlo](#t-n1-7-4)
 - [U-N1.8 Estilos que no hacen falta todavía](#u-n1-8)
 
 <a id="u-n1-0"></a>
@@ -7308,11 +7309,11 @@ Plantilla comentada de la fila de un cliente en la tabla de [T-N1.6.1](#t-n1-6-1
 <a id="u-n1-7"></a>
 ## U-N1.7 Escalera, ADR y dependencias
 
-Marca PPS: esencial (el ADR, en la tarea 3 del Plan de Trabajo de la PPS; las versiones fijadas, en la tarea 5); Central Package Management, opcional
+Marca PPS: esencial (el ADR, en la tarea 3 del Plan de Trabajo de la PPS; las versiones fijadas, en la tarea 5); T-N1.7.4, complementario; Central Package Management, opcional
 
 **Qué es.** El esqueleto del caso de estudio ya tiene cinco proyectos y un panel aparte ([U-N1.6](#u-n1-6)). Alguien va a preguntar por qué tantos, y el Plan de Trabajo de la PPS pide la respuesta por escrito: en la tarea 3, «justificar la plataforma con fuentes oficiales y ADR». Esta unidad enseña a decidir cuánta estructura necesita el problema, a dejar esa decisión en un documento que otro pueda revisar, y a decidir si un paquete de terceros puede entrar al proyecto.
 
-**Para quién.** El practicante de cualquier perfil, en dos momentos. En E7 (del problema a las tareas, antes de escribir código), cuando el equipo escribe el ADR de la tarea 3; en E1, cuando el esqueleto del alta del tramo necesita un paquete. En la ruta de la PPS, [T-N1.7.1](#t-n1-7-1) y [T-N1.7.2](#t-n1-7-2) se leen en I0, después de [U-N1.2](#u-n1-2), y [T-N1.7.3](#t-n1-7-3) en I1, después de [U-N1.6](#u-n1-6) (el temario de las guías).
+**Para quién.** El practicante de cualquier perfil, en dos momentos. En E7 (del problema a las tareas, antes de escribir código), cuando el equipo escribe el ADR de la tarea 3; en E1, cuando el esqueleto del alta del tramo necesita un paquete. En la ruta de la PPS, [T-N1.7.1](#t-n1-7-1) y [T-N1.7.2](#t-n1-7-2) se leen en I0, después de [U-N1.2](#u-n1-2), y [T-N1.7.3](#t-n1-7-3) en I1, después de [U-N1.6](#u-n1-6); [T-N1.7.4](#t-n1-7-4), cuando se recibe un sistema hecho ([U-N7.8](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-8)) (el temario de las guías).
 
 **Qué deja.** Un ADR de la estructura del caso, con su decisión, su contexto, sus alternativas y sus consecuencias, revisado por un compañero; y la ficha de un paquete con su versión, su licencia y sus vulnerabilidades conocidas. Se comprueba con el punto 4 de la definición de terminado, «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (Plan de Trabajo de la PPS), en su parte de revisión: un compañero lee el ADR y lo acepta o lo devuelve. Para practicar antes, se reproducen los pasos 3 a 5 de la salida de EJ-N1.15, con los tres archivos que transcribe [T-N1.7.2](#t-n1-7-2), y se explica qué demuestra cada uno.
 
@@ -7321,7 +7322,7 @@ Marca PPS: esencial (el ADR, en la tarea 3 del Plan de Trabajo de la PPS; las ve
 - [U-N1.6](#u-n1-6) (guía 1, «Estructura física»), sobre todo [T-N1.6.2](#t-n1-6-2): carpetas frente a proyectos. Lo usan EJ-N1.15 y la ficha de paquete.
 - [T-N1.1.2](#t-n1-1-2) (guía 1): la diferencia entre una referencia de proyecto y un paquete NuGet.
 
-**Temas.** [T-N1.7.1 Escalera de opciones](#t-n1-7-1) · [T-N1.7.2 ADR](#t-n1-7-2) · [T-N1.7.3 Evaluar un paquete NuGet](#t-n1-7-3)
+**Temas.** [T-N1.7.1 Escalera de opciones](#t-n1-7-1) · [T-N1.7.2 ADR](#t-n1-7-2) · [T-N1.7.3 Evaluar un paquete NuGet](#t-n1-7-3) · [T-N1.7.4 Leer un ADR heredado y aceptarlo o reemplazarlo](#t-n1-7-4)
 
 <a id="t-n1-7-1"></a>
 ### T-N1.7.1 Escalera de opciones
@@ -7771,7 +7772,7 @@ En la tarea 3 este ADR se escribe abierto. Mientras tanto, [T-N2.5.1](Arquitectu
 
 #### 7. Anexo
 
-Plantilla comentada del ADR. Se publica como `Plantilla-ADR.md`, la plantilla de la guía 1; mientras el archivo no exista, su texto es éste. Cada comentario es la pregunta que completa el campo.
+Plantilla comentada del ADR. Se publica como [`Plantilla-ADR.md`](Plantilla-ADR.md), la plantilla de la guía 1, para copiar y adaptar; su texto es éste. Para leer un ADR heredado, la misma plantilla y [T-N1.7.4](#t-n1-7-4). Cada comentario es la pregunta que completa el campo.
 
 ~~~markdown
 ---
@@ -7998,6 +7999,99 @@ La ficha de paquete no tiene archivo propio: se comenta aquí y se guarda junto 
 - Open Source Initiative. *Reciprocal Public License 1.5 (RPL-1.5)*. https://opensource.org/license/rpl-1-5, consultada el 2026-12-09.
 - Microsoft Learn. *Central Package Management*, actualizada el 2026-03-03. https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management, consultada el 2026-12-09.
 - `Directory.Packages.props`, en la raíz del repositorio de las guías.
+
+<a id="t-n1-7-4"></a>
+### T-N1.7.4 Leer un ADR heredado y aceptarlo o reemplazarlo
+
+Marca PPS: complementario · Escenarios: E7, E1 · Ejemplos: EJ-N1.15 (AC, el ADR 0001 transcripto en [T-N1.7.2](#t-n1-7-2)) · EJ-N7.14 (el traspaso desde `id1-i5`, en [U-N7.8](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-8))
+
+#### 1. Resumen ejecutivo
+
+**Qué se aprende.** A leer un ADR que escribió otro grupo, comprobar si su decisión todavía vale con lo que el mismo ADR dice («Deja de valer si» y «Pruebas que la sostienen»), y decidir entre seguirlo y reemplazarlo con un ADR nuevo, sin editar el viejo.
+
+**Qué se necesita.** [T-N1.7.2](#t-n1-7-2) (las partes de un ADR y sus estados) y el sistema levantado desde la etiqueta que se recibió ([T-N7.8.2](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-2)).
+
+Quien recibe un sistema hecho ([U-N7.8](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#u-n7-8)) recibe también sus decisiones. Algunas le van a parecer raras, y la tentación es cambiarlas en la primera semana. Esta sección enseña a leerlas antes: un ADR heredado no es una opinión del grupo anterior, es la respuesta a un problema que ese grupo tenía, con las señales que lo obligarían a cambiar.
+
+#### 2. Definición
+
+**Pregunta: recibí un ADR que no escribí: ¿lo sigo o lo cambio?**
+
+**Respuesta: lo sigo mientras ninguna de sus señales de «Deja de valer si» se haya cumplido y sus «Pruebas que la sostienen» pasen; si una señal se cumplió, o hay un hecho nuevo que el contexto no consideró, escribo un ADR nuevo que lo reemplaza, y el viejo queda marcado como reemplazado.**
+
+Resuelve dos errores opuestos: obedecer una decisión que ya no vale, y deshacer una que sí vale porque no se entendió su porqué. La guía del Servicio Digital del gobierno del Reino Unido nombra el caso: «This is especially true as new people join the projects when those involved in the early stages are no longer around.», es decir, el porqué se pierde sobre todo cuando llega gente nueva y los que decidieron ya no están ([GDS Way, *Architecture decisions*](https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html)). **Qué no es:** editar el ADR viejo para que diga otra cosa. Martin Fowler: «Once an ADR is accepted, it should never be reopened or changed - instead it should be superseded.» ([Architecture Decision Record](https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html)). La misma guía del Reino Unido pide que el viejo quede «clearly marked as “superseded”», marcado a la vista como reemplazado.
+
+**¿En qué orden se lee un ADR heredado?**
+
+**Respuesta: estado y fecha; contexto; «Deja de valer si»; «Pruebas que la sostienen», corridas sobre la etiqueta recibida; recién después, la decisión y las alternativas.**
+
+Resuelve leer sólo la decisión y juzgarla por gusto. El estado dice si hay algo que seguir: uno «abierto» es trabajo heredado, con su vencimiento, y va a la lista de lo pendiente ([T-N7.8.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3)); uno «reemplazado» remite al que rige. El contexto dice qué problema había. Las dos partes del final dicen si el problema sigue igual. **Qué no es:** una auditoría de todo el registro: se leen primero los ADR que tocan la pieza que se va a construir.
+
+**¿Qué queda escrito después de leerlo?**
+
+**Respuesta: una de tres cosas: «aceptado, sin cambios» (una línea en el traspaso recibido o en la descripción del primer cambio), un ADR nuevo con estado «aceptada» que dice en su contexto a cuál reemplaza, o una pregunta abierta, con su vencimiento, si falta un dato para decidir.**
+
+Resuelve que la decisión de seguir también se pierda. El ADR nuevo se escribe con la misma plantilla, [`Plantilla-ADR.md`](Plantilla-ADR.md), y el viejo cambia sólo su estado a «reemplazado por el ADR n» (criterio de esta guía, sobre las dos fuentes de arriba).
+
+#### 3. Aplicación por escenario
+
+| Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+| --- | --- | --- |
+| E7 | Antes de planificar el incremento que se hereda, se leen los ADR que lo tocan | C3: lo pendiente del caso define cuáles se leen primero |
+| E1 | La pieza nueva del alta del tramo respeta la estructura decidida en el ADR 0001, salvo que una de sus señales se haya cumplido | Ninguno |
+| E2 a E6 | No agregan nada propio: se aplica cuando el cambio toca una decisión registrada | — |
+
+En C1 no hay diferencia de fondo. Con C, si un asistente propone «simplificar» una estructura decidida, se le pide que lea el ADR y diga qué señal de «Deja de valer si» se cumplió (criterio de esta guía).
+
+#### 4. Ejemplos concretos
+
+**El ADR 0001, leído por quien llega.** Es el de EJ-N1.15 que transcribe [T-N1.7.2](#t-n1-7-2): cada capa del backend es un proyecto. Quien recibe el sistema en I5 lo lee en el orden de la parte 2. Estado: aceptada. «Deja de valer si»: se revisa la escalera de [T-N1.7.1](#t-n1-7-1) leída al revés; si ninguna señal se cumplió, la decisión sigue. «Pruebas que la sostienen»: se corren sobre la etiqueta recibida; si pasan, queda «aceptado, sin cambios», en una línea.
+
+**El ADR 0002, abierto.** Quién firma un cambio hecho desde QGIS. Llega abierto, con lo que falta para decidir: no se sigue ni se reemplaza; pasa a la lista de trabajo heredada, con su vencimiento ([T-N7.8.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3)).
+
+**Un reemplazo.** Si el grupo que llega suma un segundo cliente de la API además del panel, se cumple la condición que el ADR del panel puso para consumir la API en vez de usar `Application` en el mismo proceso (la variante 2 del Anexo de [T-N1.7.2](#t-n1-7-2)). Se escribe un ADR nuevo con esa señal en su contexto, y el viejo pasa a «reemplazado por el ADR n».
+
+#### 5. Preguntas guía
+
+- Te parece que el ADR 0001 tiene demasiados proyectos: ¿qué parte del ADR mirás antes de proponer cambiarlo?
+  - *Pista:* el segundo bloque de [T-N1.7.4, parte 2](#t-n1-7-4).
+- ¿Por qué no se corrige el ADR viejo para que diga lo nuevo?
+  - *Pista:* la cita de Fowler en [T-N1.7.4, parte 2](#t-n1-7-4).
+- Recibiste un ADR «abierto» con el vencimiento pasado: ¿qué hacés con él?
+  - *Pista:* [T-N7.8.3](../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#t-n7-8-3), lo pendiente como lista de trabajo.
+- ¿Cuándo no aplica? Cuando el sistema lo hizo el mismo grupo y la decisión es de este incremento: ahí se revisa el ADR propio con [T-N1.7.2](#t-n1-7-2).
+
+#### 6. Criterios de calidad
+
+| Malo | Bueno |
+| --- | --- |
+| «No entendemos por qué son cinco proyectos, los juntamos» | «El ADR 0001 sigue: ninguna señal de "Deja de valer si" se cumplió y sus pruebas pasan en la etiqueta recibida» |
+| Editar el ADR 0001 para que diga la decisión nueva | ADR nuevo que nombra al 0001 en su contexto; el 0001 queda «reemplazado por el ADR n» |
+| El ADR abierto, olvidado | El ADR abierto en la lista de lo pendiente, con dueño y vencimiento |
+
+**Antipatrones.** Cambiar una decisión heredada antes de levantar el sistema y correr sus pruebas; reemplazar por gusto, sin una señal; borrar el ADR viejo.
+
+**Puntos clave.**
+- Un ADR heredado se lee por estado, contexto, «Deja de valer si» y sus pruebas, antes que por su decisión.
+- Se sigue mientras ninguna señal se cumplió y sus pruebas pasan.
+- Se reemplaza con un ADR nuevo; el viejo no se edita, sólo cambia su estado.
+- La decisión de seguirlo también queda escrita.
+
+#### 7. Anexo
+
+La plantilla es la misma de [T-N1.7.2](#t-n1-7-2): [`Plantilla-ADR.md`](Plantilla-ADR.md). Para leer uno heredado, esta lista.
+
+**Lista de verificación.**
+- [ ] El sistema está levantado desde la etiqueta recibida.
+- [ ] Leí estado, contexto, «Deja de valer si» y «Pruebas que la sostienen» antes que la decisión.
+- [ ] Corrí sus pruebas sobre la etiqueta.
+- [ ] Quedó escrito «aceptado, sin cambios», un ADR nuevo que lo reemplaza o una pregunta abierta con vencimiento.
+- [ ] Si lo reemplacé, el viejo sólo cambió su estado y remite al nuevo.
+
+**Fuentes.**
+- Martin Fowler. *Architecture Decision Record*. https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html, consultada el 2026-12-21.
+- Government Digital Service. *The GDS Way: Architecture decisions*. https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html, consultada el 2026-12-21.
+- EJ-N1.15, `Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/` (`docs/adr/0001-capas-como-proyectos.md`).
 
 <a id="u-n1-8"></a>
 ## U-N1.8 Estilos que no hacen falta todavía

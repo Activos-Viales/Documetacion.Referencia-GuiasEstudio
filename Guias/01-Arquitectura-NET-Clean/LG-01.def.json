@@ -1,6 +1,6 @@
 {
  "id": "LG-01",
- "version": "2.2.3",
+ "version": "2.2.4",
  "forma": "pizarra",
  "lienzo": {
   "ancho": 2400,
@@ -202,7 +202,7 @@
   "titulo": "Guía 1 · Arquitectura .NET Clean",
   "arco": "cómo se pasa del alta de un tramo escrita en el esquema que ya conocés (pantalla, servicio y acceso a datos) a una aplicación .NET 10 en capas Clean, con su base, su API y su panel, sabiendo en qué capa va cada pieza y por qué.",
   "pregunta": "¿Dónde va cada pieza del alta de un tramo, y quién puede depender de quién?",
-  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 128 temas · 3 partes",
+  "cuentas": "41 pasos (un paso por capítulo) · 37 unidades · 129 temas · 3 partes",
   "como_leer": [
    "De arriba abajo, un paso por capítulo, en el orden de lectura de la guía.",
    "A la izquierda, el paso, su pregunta y todos sus temas (id en chico).",
@@ -275,7 +275,7 @@
   {
    "id": "B1",
    "titulo": "Parte 1 · Clean y el arranque",
-   "sub": "N1 · 13 pasos · 11 unidades · 38 temas",
+   "sub": "N1 · 13 pasos · 11 unidades · 39 temas",
    "pasos": [
     {
      "n": 1,
@@ -946,6 +946,11 @@
        "T-N1.7.3",
        "Evaluar un paquete NuGet",
        "Versión, licencia y vulnerabilidades · no es «el más descargado»."
+      ],
+      [
+       "T-N1.7.4",
+       "Leer un ADR heredado y aceptarlo o reemplazarlo",
+       "Complementario: se sigue, o se reemplaza con un ADR nuevo · no es editar el ADR aceptado."
       ]
      ],
      "hilo": "5 · ¿Cómo decido y dejo constancia? → el ADR (EJ-N1.15)"
@@ -2571,5 +2576,5 @@
   ]
  ],
  "siglas": "ADR: registro de decisión de arquitectura · API: interfaz de programación · DAL: capa de acceso a datos · DTO: objeto de transferencia · EJ: ejemplo · JWT: token web JSON · ORM: mapeo objeto-relacional · SRC: sistema de referencia de coordenadas · B: desarrollo tradicional · C: desarrollo con SDD · PPS: práctica profesional supervisada · ABM: alta, baja y modificación · BEM: bloque, elemento y modificador (nombres de clases CSS) · CLI: interfaz de línea de comandos · LTS: versión de soporte extendido · MVVM: modelo, vista y modelo de vista · SDD: desarrollo guiado por especificaciones",
- "rotulo": "LG-01 2.2.3 · pizarra · 2026-12-21"
+ "rotulo": "LG-01 2.2.4 · pizarra · 2026-12-21"
 }
