@@ -2,12 +2,12 @@
 doc_id: marco-de-referencia
 doc_type: reference-frame
 title: Marco de referencia de las guías de estudio del proyecto de activos viales
-version: 0.7.0
+version: 0.7.1
 status: borrador
 origin: ai-assisted
 confidence: alta en lo citado de ART; media en lo rotulado PROPUESTA DEL REDACTOR
 owner: <responsable del repo de guías>
-last_review: 2026-12-21
+last_review: 2026-12-22
 audience: [desarrollador que recién empieza]
 prerequisites: []
 sdk_validado: "no aplica: el marco no tiene ejemplos con código"
@@ -180,7 +180,7 @@ Los ejemplos son de tres clases: los puntuales, uno por concepto; las integracio
 
 **ID-3, el tramo en el mapa** (`Integracion/ID-3-Tramo-En-El-Mapa/`). Parte de ID-1 y recorre E1 → E3: el tramo que se dio de alta aparece en el mapa y su geometría se corrige desde QGIS.
 
-**Las pruebas de concepto** (`Integracion/Pruebas-De-Concepto/`). Son ocho: PdC-1, desde cero; PdC-2, el panel pasa por la API; PdC-3, autor sin suplantación; PdC-4, dirección de dependencias; PdC-5, tramo en el mapa; PdC-6, dos métodos; PdC-7, CI condicionada; [PdC-8, captura sin conexión](../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md). Cada una compone ejemplos ya listados y declara qué versión falsa la pasaría sin validar nada: PdC-1 no se cumple con una imagen o un volumen ya cargados, sino desde un clon limpio. Su condición es la compuerta G2: salida capturada y versionada, con el SDK fijo en un contenedor. PdC-7 y PdC-8 son de `X`. La unidad dueña de PdC-8 es U-N13.8, en la guía 7, con EJ-N13.12 a EJ-N13.14.
+**Las pruebas de concepto** (`Integracion/Pruebas-De-Concepto/`). Son nueve: PdC-1, desde cero; PdC-2, el panel pasa por la API; PdC-3, autor sin suplantación; PdC-4, dirección de dependencias; PdC-5, tramo en el mapa; PdC-6, dos métodos; PdC-7, CI condicionada; [PdC-8, captura sin conexión](../Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/README.md); [PdC-9, continuar sin los autores](../Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/README.md). Cada una compone ejemplos ya listados y declara qué versión falsa la pasaría sin validar nada: PdC-1 no se cumple con una imagen o un volumen ya cargados, sino desde un clon limpio. Su condición es la compuerta G2: salida capturada y versionada, con el SDK fijo en un contenedor. PdC-7 y PdC-8 son de `X`. La unidad dueña de PdC-8 es U-N13.8, en la guía 7, con EJ-N13.12 a EJ-N13.14. PdC-9 prueba el traspaso de U-N7.8 con el de EJ-N7.14: un grupo que no construyó el sistema lo recibe en `id1-i5`, lo levanta y suma una pieza de I6, y cada pregunta que el traspaso no responde cuenta como falla.
 
 <a id="mr-lineas"></a>
 ## 7. Las tres líneas: A, B y C
@@ -293,3 +293,4 @@ IRI, PCI y TMDA, índices del estado de un camino que aparecen en el dominio, no
 | 0.3.2 | 2026-12-12 | Revisión antes de publicar | La guía 8, SDD en equipo, como especialización de la 5: en la tabla de las guías, en las rutas de lectura (va después de la 5 y del complemento de entorno; RL-1 y RL-2) y en la marca PPS (§8). Los tres tipos de pieza: guía, complemento y especialización (§8). La guía 6 entre las que usan el complemento de entorno, como en las insignias del mapa (§8). Las guías 4, 5, 6 y 8, «sin fuente en el Plan», salvo cinco temas de la 8, «complementario» (§8). `ART` es el temario 2.1.3 (§10) |
 | 0.4.0 | 2026-12-20 | Parte 2 de la guía 7 | PdC-8 enlaza a su carpeta en `Integracion/Pruebas-De-Concepto/` (§6) |
 | 0.7.0 | 2026-12-21 | Temario 2.5 | Un grupo puede entrar por I5 y recibir lo anterior hecho, con la RL-8 y el traspaso de U-N7.8 (§5) |
+| 0.7.1 | 2026-12-22 | PdC-9 | Son nueve pruebas de concepto: PdC-9, continuar sin los autores, prueba el traspaso (§6) |

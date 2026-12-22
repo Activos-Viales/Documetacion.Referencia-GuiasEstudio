@@ -1,0 +1,177 @@
+From df4f97e7bf10b5c351629fd4cf0c39dea5a25d29 Mon Sep 17 00:00:00 2001
+From: Grupo entrante <grupo-entrante@example.invalid>
+Date: Tue, 22 Dec 2026 13:06:24 -0300
+Subject: [PATCH] =?UTF-8?q?ID-1=20=C2=B7=20I6,=20HC-10=20(primer=20criteri?=
+ =?UTF-8?q?o):=20GET=20/api/capa=20en=20GeoJSON=20sin=20el=20tramo=20sin?=
+ =?UTF-8?q?=20l=C3=ADnea,=20con=20el=20aviso=20X-Tramos-Sin-Dibujo?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Prueba CapaDelCompromisoTests (Base), vista en rojo (404) y después en verde.
+Sin columna de línea todavía: llega con el segundo criterio de HC-10.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Lectura/IConsultaDeLaCapa.cs              | 13 +++++++
+ .../DependencyInjection.cs                    |  1 +
+ .../Persistence/Consultas/ConsultaDeLaCapa.cs | 18 +++++++++
+ .../Controllers/CapaController.cs             | 28 ++++++++++++++
+ .../Cuentas/PoliticasDeLaMatriz.cs            |  3 +-
+ .../Api/CapaDelCompromisoTests.cs             | 38 +++++++++++++++++++
+ 6 files changed, 100 insertions(+), 1 deletion(-)
+ create mode 100644 Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/Lectura/IConsultaDeLaCapa.cs
+ create mode 100644 Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeLaCapa.cs
+ create mode 100644 Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Controllers/CapaController.cs
+ create mode 100644 Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs
+
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/Lectura/IConsultaDeLaCapa.cs b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/Lectura/IConsultaDeLaCapa.cs
+new file mode 100644
+index 0000000..58fe31a
+--- /dev/null
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Application/Lectura/IConsultaDeLaCapa.cs
+@@ -0,0 +1,13 @@
++namespace Tramos.Application.Lectura;
++
++/// <summary>
++/// Propio de ID-1 (I6, HC-10): la capa publicada de tramos. Lleva los tramos con línea y los códigos de los que no la
++/// tienen, para avisarlo. En esta pieza el tramo todavía no tiene columna de línea (llega con el segundo criterio de
++/// HC-10, EJ-N2.10): todos van como «sin dibujo» y la capa sale sin elementos.
++/// </summary>
++public sealed record CapaDeTramos(IReadOnlyList<string> SinDibujo);
++
++public interface IConsultaDeLaCapa
++{
++    Task<CapaDeTramos> LeerAsync(CancellationToken ct = default);
++}
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/DependencyInjection.cs b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/DependencyInjection.cs
+index 9ba5ee0..fc52d43 100644
+--- a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/DependencyInjection.cs
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/DependencyInjection.cs
+@@ -44,6 +44,7 @@ public static IServiceCollection AddInfrastructure(this IServiceCollection servi
+         services.AddScoped<IConsultaDeBacheos, ConsultaDeBacheos>();
+         services.AddScoped<IConsultaDeTrazabilidad, ConsultaDeTrazabilidad>();   // propio de ID-1 (HC-8)
+         services.AddScoped<IConsultaDeZonas, ConsultaDeZonas>();                 // propio de ID-1 (I5, HC-1)
++        services.AddScoped<IConsultaDeLaCapa, ConsultaDeLaCapa>();               // propio de ID-1 (I6, HC-10)
+         return services;
+     }
+ 
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeLaCapa.cs b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeLaCapa.cs
+new file mode 100644
+index 0000000..648eb41
+--- /dev/null
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/Persistence/Consultas/ConsultaDeLaCapa.cs
+@@ -0,0 +1,18 @@
++using Microsoft.EntityFrameworkCore;
++using Tramos.Application.Lectura;
++
++namespace Tramos.Infrastructure.Persistence.Consultas;
++
++/// <summary>Propio de ID-1 (I6, HC-10): sin columna de línea todavía, todo tramo es «sin dibujo».</summary>
++public class ConsultaDeLaCapa : IConsultaDeLaCapa
++{
++    private readonly TramosDbContext _context;
++
++    public ConsultaDeLaCapa(TramosDbContext context) => _context = context;
++
++    public async Task<CapaDeTramos> LeerAsync(CancellationToken ct = default)
++    {
++        var codigos = await _context.Tramos.AsNoTracking().Select(t => t.Codigo).ToListAsync(ct);
++        return new CapaDeTramos(codigos.Select(c => c.Valor).Order(StringComparer.Ordinal).ToList());
++    }
++}
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Controllers/CapaController.cs b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Controllers/CapaController.cs
+new file mode 100644
+index 0000000..3efc3b6
+--- /dev/null
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Controllers/CapaController.cs
+@@ -0,0 +1,28 @@
++using Microsoft.AspNetCore.Mvc;
++using Tramos.Application.Lectura;
++
++namespace Tramos.WebAPI.Controllers;
++
++/// <summary>
++/// Propio de ID-1 (I6, HC-10): GET /api/capa, la capa de tramos en GeoJSON (application/geo+json). Los tramos sin
++/// línea no van en la capa: se nombran en el encabezado X-Tramos-Sin-Dibujo (los nombres de ID-3). La política la
++/// pone la convención PoliticasDeLaMatriz, como a toda lectura: nivel 1 y nivel 2.
++/// </summary>
++[ApiController]
++[Route("api/capa")]
++public class CapaController : ControllerBase
++{
++    public const string TipoDeMedio = "application/geo+json";
++    private const string CapaSinElementos = """{"type":"FeatureCollection","features":[]}""";
++    private readonly IConsultaDeLaCapa _consulta;
++
++    public CapaController(IConsultaDeLaCapa consulta) => _consulta = consulta;
++
++    [HttpGet]
++    public async Task<IActionResult> Capa(CancellationToken ct)
++    {
++        var capa = await _consulta.LeerAsync(ct);
++        Response.Headers["X-Tramos-Sin-Dibujo"] = capa.SinDibujo.Count == 0 ? "ninguno" : string.Join(",", capa.SinDibujo);
++        return Content(CapaSinElementos, TipoDeMedio);
++    }
++}
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Cuentas/PoliticasDeLaMatriz.cs b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Cuentas/PoliticasDeLaMatriz.cs
+index 57b28f0..5fcac81 100644
+--- a/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Cuentas/PoliticasDeLaMatriz.cs
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/Cuentas/PoliticasDeLaMatriz.cs
+@@ -17,7 +17,8 @@ namespace Tramos.WebAPI.Cuentas;
+ public sealed class PoliticasDeLaMatriz : IActionModelConvention
+ {
+     // Desde I5, también «Zonas» (HC-1): zonas y rutas sólo se leen, así que todas sus acciones piden «Lectura».
+-    private static readonly string[] Controladores = ["Tramos", "Bacheos", "Trazabilidad", "Zonas"];
++    // Desde I6, «Capa» (HC-10): la capa publicada sólo se lee.
++    private static readonly string[] Controladores = ["Tramos", "Bacheos", "Trazabilidad", "Zonas", "Capa"];
+ 
+     public void Apply(ActionModel accion)
+     {
+diff --git a/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs b/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs
+new file mode 100644
+index 0000000..2638302
+--- /dev/null
++++ b/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs
+@@ -0,0 +1,38 @@
++using System.Net;
++using System.Text.Json;
++
++namespace Tramos.WebAPI.Tests.Api;
++
++/// <summary>
++/// Propio de ID-1 (I6, HC-10, primer criterio; Caso de estudio §3.3): «Dado RN99990040 recién dado de alta desde la
++/// aplicación, cuando se publica la capa de tramos, entonces el tramo existe sin línea, la capa no lo trae y avisa que
++/// le falta el dibujo». La capa es GeoJSON (application/geo+json) y el aviso va en el encabezado X-Tramos-Sin-Dibujo,
++/// los dos nombres que usa ID-3. La lee la persona de consulta (nivel 1), como el mapa de HC-12.
++/// </summary>
++[Category("Base")]
++public class CapaDelCompromisoTests : ApiConBase
++{
++    private const string Codigo = "RN99990040";   // el tramo de HC-2, que la aplicación da de alta sin línea (ILUSTRATIVO)
++
++    [Test]
++    public async Task El_tramo_recien_dado_de_alta_no_va_en_la_capa_y_la_capa_avisa_que_le_falta_el_dibujo()
++    {
++        var (alta, _, _) = await PedirAsync(HttpMethod.Post, "/api/tramos",
++            """{"codigo":"RN99990040","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":25}""");
++        Assert.That(alta, Is.EqualTo(HttpStatusCode.Created));
++
++        using var consulta = await ClienteDe(DeConsulta, ClaveDeConsulta);
++        var (estado, respuesta, cuerpo) = await PedirAsync(consulta, HttpMethod.Get, "/api/capa");
++
++        Assert.That(estado, Is.EqualTo(HttpStatusCode.OK));
++        Assert.That(respuesta.Content.Headers.ContentType?.MediaType, Is.EqualTo("application/geo+json"));
++        using var capa = JsonDocument.Parse(cuerpo);
++        Assert.That(capa.RootElement.GetProperty("type").GetString(), Is.EqualTo("FeatureCollection"));
++        var codigosEnLaCapa = capa.RootElement.GetProperty("features").EnumerateArray()
++            .Select(f => f.GetProperty("properties").GetProperty("codigo").GetString()).ToList();
++        Assert.That(codigosEnLaCapa, Does.Not.Contain(Codigo), "la capa no trae el tramo sin línea");
++        Assert.That(respuesta.Headers.TryGetValues("X-Tramos-Sin-Dibujo", out var aviso), Is.True, "falta el aviso");
++        Assert.That(aviso!.Single().Split(','), Does.Contain(Codigo), "el aviso nombra el tramo sin dibujo");
++        Assert.That(await TramosConCodigoAsync(Codigo), Is.EqualTo(1), "el tramo existe en la base");
++    }
++}
+-- 
+2.47.3
+
