@@ -12,6 +12,8 @@ Ejemplo de la guía 3, capítulo U-N7.8 «El traspaso: entregar y recibir un sis
 
 **Es un documento, no código.** No tiene `src/` ni `tests/` y no entra en `Ejemplos.sln`. En un proyecto real, `TRASPASO.md` va en la raíz del repositorio y dentro de la etiqueta que se entrega; acá vive en la carpeta del ejemplo para no mover la etiqueta `id1-i5`.
 
+**Probado en PdC-9.** Un grupo que no construyó el sistema lo recibió sólo con este traspaso, lo levantó desde un clon limpio y sumó una pieza de I6: veredicto **pasa con fallas**; los cinco datos que faltaban o estaban mal ya están corregidos acá ([PdC-9](../../../Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/README.md)).
+
 ## Archivos
 
 | Archivo | Qué tiene |

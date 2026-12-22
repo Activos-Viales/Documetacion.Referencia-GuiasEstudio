@@ -2,6 +2,15 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
+<a id="cl-0-7-1"></a>
+## 0.7.1 · 2026-12-22 · temario 2.5
+
+Lo que cambió después de la 0.7.0: una prueba de concepto nueva y el traspaso de ejemplo que ella probó; las guías no cambian.
+
+- **[PdC-9, continuar sin los autores](Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/README.md):** un grupo que no construyó el sistema recibe la etiqueta `id1-i5` sólo con el traspaso, lo levanta desde un clon limpio con PdC-1 (96 de 96; aceptación con 0 en rojo) y suma una pieza de I6, el primer criterio de HC-10 (`GET /api/capa`), con su prueba en rojo y después en verde, sin romper lo anterior. Cada pregunta que el traspaso no responde cuenta como falla: 13 preguntas, 5 de ellas por un dato que faltaba o estaba mal. Veredicto: pasa con fallas. Su [salida](Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md) y la pieza, como parche, en su carpeta.
+- **[El traspaso de EJ-N7.14](Ejemplos/03-Tradicional/EJ-N7.14-Traspaso-Desde-I5/TRASPASO.md), corregido con lo que encontró PdC-9:** el encabezado dice qué rutas son desde la raíz; el marco de referencia va con su ruta; I5 da 304 pruebas en verde y 5 ignoradas (309 en total), no 309 en verde, y D3 suma esa línea vieja de `SALIDA-I5.md`; la corrida de I5 que cita no fue sobre el commit de la etiqueta, sino sobre uno anterior con tres archivos cambiados, y se suma la corrida sobre la etiqueta tal cual; y las historias de I6 remiten a `01-Marco-De-Referencia/Caso-De-Estudio.md`, sección 3.3. Su `README.md` dice que se probó en PdC-9.
+- **[Marco](01-Marco-De-Referencia/Marco-De-Referencia.md#mr-integraciones):** las pruebas de concepto son nueve; PdC-9 prueba el traspaso de U-N7.8.
+
 <a id="cl-0-7-0"></a>
 ## 0.7.0 · 2026-12-21 · temario 2.5
 
