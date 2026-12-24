@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "id": "LP-portada",
+  "archivo": "01-Portada.png",
+  "que_es": "La portada de la Presentación 002"
+ },
+ "bloques": [
+  {
+   "nombre": "cuerpo",
+   "tipo": "columna",
+   "x": 140,
+   "y": 150,
+   "w": 1640,
+   "sep": 28,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Guías de estudio · Activos viales",
+     "cuerpo": 48,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "texto",
+     "texto": "El material de estudio y el sistema que reciben",
+     "cuerpo": 96,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Presentación 002 · para un grupo que continúa un sistema hecho",
+     "cuerpo": 48,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "regla"
+    },
+    {
+     "tipo": "texto",
+     "texto": "1 · El material",
+     "cuerpo": 48,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "2 · Lo que reciben y el tablero que heredan",
+     "cuerpo": 48,
+     "peso": "b"
+    }
+   ]
+  },
+  {
+   "nombre": "etiqueta",
+   "tipo": "caja",
+   "x": 140,
+   "y": 820,
+   "w": 900,
+   "relleno": "nota",
+   "pad": 18,
+   "hasta": 1044,
+   "contenido": [
+    {
+     "tipo": "texto",
+     "texto": "Lo que reciben, en la etiqueta",
+     "cuerpo": 40,
+     "peso": "n"
+    },
+    {
+     "tipo": "texto",
+     "texto": "id1-i5",
+     "cuerpo": 56,
+     "peso": "mb"
+    }
+   ]
+  }
+ ]
+}

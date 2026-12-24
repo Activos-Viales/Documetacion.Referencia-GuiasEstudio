@@ -284,4 +284,4 @@ Para cada pieza: la pregunta con la que abre, y en qué estado está hoy. Las pi
 
 - Una costumbre que pide el plan: al abrir y al cerrar cada sesión de trabajo, dejan anotado en la tarea qué hicieron y qué falta. Les lleva menos de diez minutos.
 - Con esto, la próxima vez nos sentamos con el plan que elijan cargado en Jira y el primer sprint armado.
-- Lo que construyan lo puede continuar otro grupo. Por eso importa el traspaso de la tarea 9 del Plan: que quien siga encuentre qué está hecho, qué falta y cómo retomarlo.
+- Lo que construyan lo puede continuar otro grupo. Por eso importa el traspaso de la tarea 9 del Plan: que quien siga encuentre qué está hecho, qué falta y cómo retomarlo. Para un grupo que recibe un sistema hecho está la [Presentación 002](../Presentacion-002/Guion.md).

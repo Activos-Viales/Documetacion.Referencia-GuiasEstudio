@@ -2,6 +2,15 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
+<a id="cl-0-7-2"></a>
+## 0.7.2 · 2026-12-24 · temario 2.5
+
+Lo que cambió después de la 0.7.1: la Presentación 002, para un grupo que recibe un sistema hecho; las guías no cambian.
+
+- **[Presentación 002](Presentaciones/Presentacion-002/Guion.md), el guion:** para un grupo que hereda el sistema del caso en la etiqueta `id1-i5`. Repite las cinco primeras partes de la 001, con sus láminas, adaptadas a quien recibe (la ruta RL-8, U-N7.8 y su plantilla, U-N1.9 y T-N1.7.4; noventa y nueve unidades, nueve pruebas de concepto y ocho rutas), y cambia las dos últimas: «Lo que reciben», con el sistema levantado en vivo con PdC-1 desde la etiqueta (96 de 96; aparte, la aceptación, con 304 en verde, 5 ignoradas y 0 en rojo), los defectos declarados D1 a D3, una pieza de I6 y la firma de recibido, con la salida de PdC-9 por si falla en vivo; y «El tablero que heredan», leído antes de cambiarlo, armado con el instructivo y el plan de la 001, y el traspaso propio. Con su `README.md`. En la 001, la frase del traspaso enlaza a la 002.
+- **[Presentación 002, las láminas](Presentaciones/Presentacion-002/Laminas/LEEME.md):** tres nuevas, en el estilo de las pizarras y con el mismo generador y verificador de la 001: la portada, «Lo que reciben» (los incrementos I0 a I5 con sus etiquetas, cómo se levanta y qué tiene que dar, y D1 a D3 con la pieza de I6) y «El tablero que heredan» (hecho, abierto con dueño saliente y entrante, y por tomar). Las de las partes 1 a 5 son las de la 001, por ruta relativa; el orden de proyección, en el `LEEME.md`. Las láminas de la 001 no cambian.
+- **[README](README.md):** la versión vigente pasa a 0.7.2, el árbol suma `Presentacion-002/` y la fila de la guía 3 cuenta U-N7.1 a U-N7.8 (8).
+
 <a id="cl-0-7-1"></a>
 ## 0.7.1 · 2026-12-22 · temario 2.5
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text id="r001" x="140.0" y="194.6" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Guías de estudio · Activos viales</text>
+<text id="r002" x="140.0" y="323.4" font-family="DejaVu Sans" font-size="96" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El material de estudio y el</text>
+<text id="r003" x="140.0" y="436.7" font-family="DejaVu Sans" font-size="96" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">sistema que reciben</text>
+<text id="r004" x="140.0" y="532.4" font-family="DejaVu Sans" font-size="48" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Presentación 002 · para un grupo que continúa un sistema hecho</text>
+<line x1="140.0" y1="573.9" x2="1780.0" y2="573.9" stroke="#9A9A9A" stroke-width="3"/>
+<text id="r005" x="140.0" y="648.6" font-family="DejaVu Sans" font-size="48" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">1 · El material</text>
+<text id="r006" x="140.0" y="732.7" font-family="DejaVu Sans" font-size="48" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">2 · Lo que reciben y el tablero que heredan</text>
+<rect x="140.0" y="820.0" width="900.0" height="164.3" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r007" x="158.0" y="875.2" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Lo que reciben, en la etiqueta</text>
+<text id="r008" x="158.0" y="952.9" font-family="DejaVu Sans Mono" font-size="56" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i5</text>
+</svg>

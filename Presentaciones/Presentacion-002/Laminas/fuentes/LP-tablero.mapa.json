@@ -1,0 +1,288 @@
+[
+{
+"id": "r001",
+"texto": "El tablero que heredan",
+"cuerpo": 56,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "Ya existe y tiene historia: primero se lee",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Hecho",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r004",
+"texto": "épicas cerradas",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r005",
+"texto": "E1 = I0",
+"cuerpo": 40,
+"contenedor": [
+48,
+318.28,
+440,
+74.8
+]
+},
+{
+"id": "r006",
+"texto": "E2 = I1",
+"cuerpo": 40,
+"contenedor": [
+48,
+405.08,
+440,
+74.8
+]
+},
+{
+"id": "r007",
+"texto": "E3 = I2",
+"cuerpo": 40,
+"contenedor": [
+48,
+491.88,
+440,
+74.8
+]
+},
+{
+"id": "r008",
+"texto": "E4 = I3",
+"cuerpo": 40,
+"contenedor": [
+48,
+578.6800000000001,
+440,
+74.8
+]
+},
+{
+"id": "r009",
+"texto": "E5 = I4",
+"cuerpo": 40,
+"contenedor": [
+48,
+665.48,
+440,
+74.8
+]
+},
+{
+"id": "r010",
+"texto": "E6 = I5",
+"cuerpo": 40,
+"contenedor": [
+48,
+752.28,
+440,
+74.8
+]
+},
+{
+"id": "r011",
+"texto": "Abierto, del traspaso",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r012",
+"texto": "perfil saliente → entrante",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r013",
+"texto": "HC-7.3: caso y navegador · C → C",
+"cuerpo": 40,
+"contenedor": [
+520,
+318.28,
+860,
+74.8
+]
+},
+{
+"id": "r014",
+"texto": "HC-8.3 y RNF-M.1 · C → C",
+"cuerpo": 40,
+"contenedor": [
+520,
+405.08,
+860,
+74.8
+]
+},
+{
+"id": "r015",
+"texto": "HC-9.1 con PdC-1 · A → A",
+"cuerpo": 40,
+"contenedor": [
+520,
+491.88,
+860,
+74.8
+]
+},
+{
+"id": "r016",
+"texto": "D2 y D3 · B → B",
+"cuerpo": 40,
+"contenedor": [
+520,
+578.6800000000001,
+860,
+74.8
+]
+},
+{
+"id": "r017",
+"texto": "ADR propio y CODEOWNERS · tutor → A",
+"cuerpo": 40,
+"contenedor": [
+520,
+665.48,
+860,
+74.8
+]
+},
+{
+"id": "r018",
+"texto": "Por tomar",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r019",
+"texto": "el bloque siguiente",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r020",
+"texto": "E8 · Bloque 1 (I6)",
+"cuerpo": 40,
+"contenedor": [
+1412,
+318.28,
+460,
+74.8
+]
+},
+{
+"id": "r021",
+"texto": "geometría, mapa y",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r022",
+"texto": "QGIS",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r023",
+"texto": "Se toma una pieza",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r024",
+"texto": "En el backlog: E7 (su",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r025",
+"texto": "cierre), E9 y E10",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r026",
+"texto": "Leer antes de cambiar · el orden: lo distinto → lo parcial → la pieza",
+"cuerpo": 44,
+"contenedor": [
+48,
+912,
+1824,
+83.47999999999999
+]
+}
+]
