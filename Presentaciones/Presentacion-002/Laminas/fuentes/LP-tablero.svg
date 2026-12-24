@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text id="r001" x="48.0" y="88.1" font-family="DejaVu Sans" font-size="56" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">El tablero que heredan</text>
+<text id="r002" x="48.0" y="146.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Ya existe y tiene historia: primero se lee</text>
+<line x1="48.0" y1="166.3" x2="1872.0" y2="166.3" stroke="#9A9A9A" stroke-width="3"/>
+<text id="r003" x="48.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Hecho</text>
+<text id="r004" x="48.0" y="296.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">épicas cerradas</text>
+<rect x="48.0" y="318.3" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r005" x="62.0" y="369.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E1 = I0</text>
+<rect x="48.0" y="405.1" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r006" x="62.0" y="456.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E2 = I1</text>
+<rect x="48.0" y="491.9" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r007" x="62.0" y="543.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E3 = I2</text>
+<rect x="48.0" y="578.7" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r008" x="62.0" y="629.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E4 = I3</text>
+<rect x="48.0" y="665.5" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r009" x="62.0" y="716.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E5 = I4</text>
+<rect x="48.0" y="752.3" width="440.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r010" x="62.0" y="803.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E6 = I5</text>
+<text id="r011" x="520.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Abierto, del traspaso</text>
+<text id="r012" x="520.0" y="296.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">perfil saliente → entrante</text>
+<rect x="520.0" y="318.3" width="860.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r013" x="534.0" y="369.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">HC-7.3: caso y navegador · C → C</text>
+<rect x="520.0" y="405.1" width="860.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r014" x="534.0" y="456.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">HC-8.3 y RNF-M.1 · C → C</text>
+<rect x="520.0" y="491.9" width="860.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r015" x="534.0" y="543.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">HC-9.1 con PdC-1 · A → A</text>
+<rect x="520.0" y="578.7" width="860.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r016" x="534.0" y="629.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">D2 y D3 · B → B</text>
+<rect x="520.0" y="665.5" width="860.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r017" x="534.0" y="716.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">ADR propio y CODEOWNERS · tutor → A</text>
+<text id="r018" x="1412.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Por tomar</text>
+<text id="r019" x="1412.0" y="296.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">el bloque siguiente</text>
+<rect x="1412.0" y="318.3" width="460.0" height="74.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r020" x="1426.0" y="369.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">E8 · Bloque 1 (I6)</text>
+<text id="r021" x="1412.0" y="442.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">geometría, mapa y</text>
+<text id="r022" x="1412.0" y="489.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">QGIS</text>
+<text id="r023" x="1412.0" y="548.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Se toma una pieza</text>
+<text id="r024" x="1412.0" y="607.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">En el backlog: E7 (su</text>
+<text id="r025" x="1412.0" y="654.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">cierre), E9 y E10</text>
+<rect x="48.0" y="912.0" width="1824.0" height="83.5" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r026" x="64.0" y="968.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Leer antes de cambiar · el orden: lo distinto → lo parcial → la pieza</text>
+</svg>

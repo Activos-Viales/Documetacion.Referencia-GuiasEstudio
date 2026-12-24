@@ -1,0 +1,300 @@
+{
+ "meta": {
+  "id": "LP-tablero",
+  "archivo": "32-El-tablero-que-heredan.png",
+  "que_es": "El tablero que heredan: hecho (épicas E1 a E6 del plan), abierto (los issues de la sección 5 del traspaso, con dueño saliente y entrante) y por tomar (E8; E7, E9 y E10 en el backlog)"
+ },
+ "bloques": [
+  {
+   "nombre": "cabecera",
+   "tipo": "columna",
+   "x": 48,
+   "y": 36,
+   "w": 1824,
+   "sep": 8,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "El tablero que heredan",
+     "cuerpo": 56,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ya existe y tiene historia: primero se lee",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "regla"
+    }
+   ]
+  },
+  {
+   "nombre": "hecho",
+   "tipo": "columna",
+   "x": 48,
+   "y": 196,
+   "w": 440,
+   "sep": 12,
+   "hasta": 880,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Hecho",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "épicas cerradas",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E1 = I0",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E2 = I1",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E3 = I2",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E4 = I3",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E5 = I4",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E6 = I5",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "abierto",
+   "tipo": "columna",
+   "x": 520,
+   "y": 196,
+   "w": 860,
+   "sep": 12,
+   "hasta": 880,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Abierto, del traspaso",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "perfil saliente → entrante",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "HC-7.3: caso y navegador · C → C",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "HC-8.3 y RNF-M.1 · C → C",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "HC-9.1 con PdC-1 · A → A",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "D2 y D3 · B → B",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "ADR propio y CODEOWNERS · tutor → A",
+       "cuerpo": 40,
+       "peso": "n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "por-tomar",
+   "tipo": "columna",
+   "x": 1412,
+   "y": 196,
+   "w": 460,
+   "sep": 12,
+   "hasta": 880,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Por tomar",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "el bloque siguiente",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "caja",
+     "relleno": "gris",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "E8 · Bloque 1 (I6)",
+       "cuerpo": 40,
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "geometría, mapa y QGIS",
+     "cuerpo": 40,
+     "peso": "n"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Se toma una pieza",
+     "cuerpo": 40,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "En el backlog: E7 (su cierre), E9 y E10",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    }
+   ]
+  },
+  {
+   "nombre": "orden",
+   "tipo": "caja",
+   "x": 48,
+   "y": 912,
+   "w": 1824,
+   "relleno": "nota",
+   "pad": 16,
+   "hasta": 1044,
+   "contenido": [
+    {
+     "tipo": "texto",
+     "texto": "Leer antes de cambiar · el orden: lo distinto → lo parcial → la pieza",
+     "cuerpo": 44,
+     "peso": "b"
+    }
+   ]
+  }
+ ]
+}

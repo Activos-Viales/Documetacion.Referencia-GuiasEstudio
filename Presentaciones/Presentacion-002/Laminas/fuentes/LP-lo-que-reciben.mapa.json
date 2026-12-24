@@ -1,0 +1,563 @@
+[
+{
+"id": "r001",
+"texto": "Lo que reciben: el sistema en la etiqueta id1-i5",
+"cuerpo": 56,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r002",
+"texto": "Todo sale del traspaso que dejó el grupo anterior: TRASPASO.md",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r003",
+"texto": "Hecho",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r004",
+"texto": "I0",
+"cuerpo": 40,
+"contenedor": [
+48,
+261.48,
+104,
+62.8
+]
+},
+{
+"id": "r005",
+"texto": "sin etiqueta",
+"cuerpo": 40,
+"contenedor": [
+158,
+261.48,
+364,
+62.8
+]
+},
+{
+"id": "r006",
+"texto": "I1",
+"cuerpo": 40,
+"contenedor": [
+48,
+330.28000000000003,
+104,
+62.8
+]
+},
+{
+"id": "r007",
+"texto": "id1-i1",
+"cuerpo": 40,
+"contenedor": [
+158,
+330.28000000000003,
+364,
+62.8
+]
+},
+{
+"id": "r008",
+"texto": "I2",
+"cuerpo": 40,
+"contenedor": [
+48,
+399.08000000000004,
+104,
+62.8
+]
+},
+{
+"id": "r009",
+"texto": "id1-i2",
+"cuerpo": 40,
+"contenedor": [
+158,
+399.08000000000004,
+364,
+62.8
+]
+},
+{
+"id": "r010",
+"texto": "I3",
+"cuerpo": 40,
+"contenedor": [
+48,
+467.88,
+104,
+62.8
+]
+},
+{
+"id": "r011",
+"texto": "id1-i3",
+"cuerpo": 40,
+"contenedor": [
+158,
+467.88,
+364,
+62.8
+]
+},
+{
+"id": "r012",
+"texto": "I4",
+"cuerpo": 40,
+"contenedor": [
+48,
+536.6800000000001,
+104,
+62.8
+]
+},
+{
+"id": "r013",
+"texto": "id1-i4",
+"cuerpo": 40,
+"contenedor": [
+158,
+536.6800000000001,
+364,
+62.8
+]
+},
+{
+"id": "r014",
+"texto": "I5",
+"cuerpo": 40,
+"contenedor": [
+48,
+605.48,
+104,
+62.8
+]
+},
+{
+"id": "r015",
+"texto": "id1-i5",
+"cuerpo": 40,
+"contenedor": [
+158,
+605.48,
+364,
+62.8
+]
+},
+{
+"id": "r016",
+"texto": "I5 es la que reciben",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r017",
+"texto": "Levantar y comprobar",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r018",
+"texto": "en la carpeta de PdC-1, sin",
+"cuerpo": 40,
+"contenedor": [
+560,
+261.48,
+700,
+232.0
+]
+},
+{
+"id": "r019",
+"texto": "cambiar de etiqueta:",
+"cuerpo": 40,
+"contenedor": [
+560,
+261.48,
+700,
+232.0
+]
+},
+{
+"id": "r020",
+"texto": "bash pruebas/desde-cero.sh",
+"cuerpo": 40,
+"contenedor": [
+560,
+261.48,
+700,
+232.0
+]
+},
+{
+"id": "r021",
+"texto": "… id1-i5 …",
+"cuerpo": 40,
+"contenedor": [
+560,
+261.48,
+700,
+232.0
+]
+},
+{
+"id": "r022",
+"texto": "Tiene que dar, con PdC-1:",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r023",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r024",
+"texto": "96 bien, 0 mal",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r025",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r026",
+"texto": "paso 7 en rojo, a propósito",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r027",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r028",
+"texto": "salida 0",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r029",
+"texto": "Aparte, la aceptación:",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r030",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r031",
+"texto": "aceptacion.sh, en otra base",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r032",
+"texto": "nueva",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r033",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r034",
+"texto": "304 en verde, 5 ignoradas, 0",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r035",
+"texto": "en rojo",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r036",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r037",
+"texto": "sale con 1, declarado",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r038",
+"texto": "Declarado y por hacer",
+"cuerpo": 44,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r039",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r040",
+"texto": "D1 · HC-9.1, cubierta en",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r041",
+"texto": "parte",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r042",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r043",
+"texto": "D2 · README viejo en",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r044",
+"texto": "id1-i3 e id1-i4",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r045",
+"texto": "·",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r046",
+"texto": "D3 · dos frases viejas en",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r047",
+"texto": "id1-i5",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r048",
+"texto": "Sigue I6: una pieza, de",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r049",
+"texto": "HC-10 a HC-14",
+"cuerpo": 40,
+"contenedor": [
+0,
+0,
+1920,
+1080
+]
+},
+{
+"id": "r050",
+"texto": "Se firma después de",
+"cuerpo": 40,
+"contenedor": [
+1292,
+677.48,
+580,
+122.0
+]
+},
+{
+"id": "r051",
+"texto": "comprobar",
+"cuerpo": 40,
+"contenedor": [
+1292,
+677.48,
+580,
+122.0
+]
+}
+]

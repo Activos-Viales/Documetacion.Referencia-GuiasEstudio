@@ -1,0 +1,238 @@
+{
+ "meta": {
+  "id": "LP-lo-que-reciben",
+  "archivo": "31-Lo-que-reciben.png",
+  "que_es": "Lo que recibe el grupo que continúa: los incrementos hechos, cómo se levanta y se comprueba, y lo declarado y por hacer (TRASPASO.md, secciones 1, 3, 4 y la firma)"
+ },
+ "bloques": [
+  {
+   "nombre": "cabecera",
+   "tipo": "columna",
+   "x": 48,
+   "y": 36,
+   "w": 1824,
+   "sep": 8,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Lo que reciben: el sistema en la etiqueta id1-i5",
+     "cuerpo": 56,
+     "peso": "b"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Todo sale del traspaso que dejó el grupo anterior: TRASPASO.md",
+     "cuerpo": 40,
+     "peso": "n",
+     "color": "gris-texto"
+    },
+    {
+     "tipo": "regla"
+    }
+   ]
+  },
+  {
+   "nombre": "hecho",
+   "tipo": "columna",
+   "x": 48,
+   "y": 196,
+   "w": 480,
+   "sep": 14,
+   "hasta": 1044,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Hecho",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "tabla",
+     "anchos": [
+      110,
+      370
+     ],
+     "pad": 8,
+     "sep": 6,
+     "cuerpo": 40,
+     "filas": [
+      {
+       "celdas": [
+        "I0",
+        {
+         "texto": "sin etiqueta",
+         "peso": "i"
+        }
+       ]
+      },
+      {
+       "celdas": [
+        "I1",
+        {
+         "texto": "id1-i1",
+         "peso": "m"
+        }
+       ]
+      },
+      {
+       "celdas": [
+        "I2",
+        {
+         "texto": "id1-i2",
+         "peso": "m"
+        }
+       ]
+      },
+      {
+       "celdas": [
+        "I3",
+        {
+         "texto": "id1-i3",
+         "peso": "m"
+        }
+       ]
+      },
+      {
+       "celdas": [
+        "I4",
+        {
+         "texto": "id1-i4",
+         "peso": "m"
+        }
+       ]
+      },
+      {
+       "celdas": [
+        "I5",
+        {
+         "texto": "id1-i5",
+         "peso": "mb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "I5 es la que reciben",
+     "cuerpo": 40,
+     "peso": "b"
+    }
+   ]
+  },
+  {
+   "nombre": "levantar",
+   "tipo": "columna",
+   "x": 560,
+   "y": 196,
+   "w": 700,
+   "sep": 14,
+   "hasta": 1044,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Levantar y comprobar",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "caja",
+     "relleno": "nota",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "en la carpeta de PdC-1, sin cambiar de etiqueta:",
+       "cuerpo": 40,
+       "peso": "n"
+      },
+      {
+       "tipo": "texto",
+       "texto": "bash pruebas/desde-cero.sh … id1-i5 …",
+       "cuerpo": 40,
+       "peso": "m"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tiene que dar, con PdC-1:",
+     "cuerpo": 40,
+     "peso": "b"
+    },
+    {
+     "tipo": "lista",
+     "cuerpo": 40,
+     "sep": 6,
+     "items": [
+      "96 bien, 0 mal",
+      "paso 7 en rojo, a propósito",
+      "salida 0"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Aparte, la aceptación:",
+     "cuerpo": 40,
+     "peso": "b"
+    },
+    {
+     "tipo": "lista",
+     "cuerpo": 40,
+     "sep": 6,
+     "items": [
+      "aceptacion.sh, en otra base nueva",
+      "304 en verde, 5 ignoradas, 0 en rojo",
+      "sale con 1, declarado"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "declarado",
+   "tipo": "columna",
+   "x": 1292,
+   "y": 196,
+   "w": 580,
+   "sep": 14,
+   "hasta": 1044,
+   "bloques": [
+    {
+     "tipo": "texto",
+     "texto": "Declarado y por hacer",
+     "cuerpo": 44,
+     "peso": "b"
+    },
+    {
+     "tipo": "lista",
+     "cuerpo": 40,
+     "sep": 6,
+     "items": [
+      "D1 · HC-9.1, cubierta en parte",
+      "D2 · README viejo en id1-i3 e id1-i4",
+      "D3 · dos frases viejas en id1-i5"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Sigue I6: una pieza, de HC-10 a HC-14",
+     "cuerpo": 40,
+     "peso": "b"
+    },
+    {
+     "tipo": "caja",
+     "relleno": "nota",
+     "pad": 14,
+     "contenido": [
+      {
+       "tipo": "texto",
+       "texto": "Se firma después de comprobar",
+       "cuerpo": 40,
+       "peso": "b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

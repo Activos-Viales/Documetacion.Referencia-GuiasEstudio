@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text id="r001" x="48.0" y="88.1" font-family="DejaVu Sans" font-size="56" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Lo que reciben: el sistema en la etiqueta id1-i5</text>
+<text id="r002" x="48.0" y="146.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#4A4A4A" text-anchor="start" xml:space="preserve">Todo sale del traspaso que dejó el grupo anterior: TRASPASO.md</text>
+<line x1="48.0" y1="166.3" x2="1872.0" y2="166.3" stroke="#9A9A9A" stroke-width="3"/>
+<text id="r003" x="48.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Hecho</text>
+<rect x="48.0" y="261.5" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r004" x="56.0" y="306.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I0</text>
+<rect x="158.0" y="261.5" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r005" x="166.0" y="306.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="italic" fill="#111111" text-anchor="start" xml:space="preserve">sin etiqueta</text>
+<rect x="48.0" y="330.3" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r006" x="56.0" y="375.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I1</text>
+<rect x="158.0" y="330.3" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r007" x="166.0" y="375.5" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i1</text>
+<rect x="48.0" y="399.1" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r008" x="56.0" y="444.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I2</text>
+<rect x="158.0" y="399.1" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r009" x="166.0" y="444.3" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i2</text>
+<rect x="48.0" y="467.9" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r010" x="56.0" y="513.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I3</text>
+<rect x="158.0" y="467.9" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r011" x="166.0" y="513.1" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i3</text>
+<rect x="48.0" y="536.7" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r012" x="56.0" y="581.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I4</text>
+<rect x="158.0" y="536.7" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r013" x="166.0" y="581.9" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i4</text>
+<rect x="48.0" y="605.5" width="104.0" height="62.8" rx="6" fill="#EBEBEB" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r014" x="56.0" y="650.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I5</text>
+<rect x="158.0" y="605.5" width="364.0" height="62.8" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r015" x="166.0" y="650.7" font-family="DejaVu Sans Mono" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i5</text>
+<text id="r016" x="48.0" y="719.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">I5 es la que reciben</text>
+<text id="r017" x="560.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Levantar y comprobar</text>
+<rect x="560.0" y="261.5" width="700.0" height="232.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r018" x="574.0" y="312.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">en la carpeta de PdC-1, sin</text>
+<text id="r019" x="574.0" y="359.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">cambiar de etiqueta:</text>
+<text id="r020" x="574.0" y="422.7" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">bash pruebas/desde-cero.sh</text>
+<text id="r021" x="574.0" y="469.9" font-family="DejaVu Sans Mono" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">… id1-i5 …</text>
+<text id="r022" x="560.0" y="544.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Tiene que dar, con PdC-1:</text>
+<text id="r023" x="560.0" y="605.5" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r024" x="600.0" y="605.5" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">96 bien, 0 mal</text>
+<text id="r025" x="560.0" y="658.3" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r026" x="600.0" y="658.3" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">paso 7 en rojo, a propósito</text>
+<text id="r027" x="560.0" y="711.1" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r028" x="600.0" y="711.1" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">salida 0</text>
+<text id="r029" x="560.0" y="771.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Aparte, la aceptación:</text>
+<text id="r030" x="560.0" y="832.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r031" x="600.0" y="832.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">aceptacion.sh, en otra base</text>
+<text id="r032" x="600.0" y="879.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">nueva</text>
+<text id="r033" x="560.0" y="932.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r034" x="600.0" y="932.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">304 en verde, 5 ignoradas, 0</text>
+<text id="r035" x="600.0" y="979.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">en rojo</text>
+<text id="r036" x="560.0" y="1032.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r037" x="600.0" y="1032.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">sale con 1, declarado</text>
+<text id="r038" x="1292.0" y="236.9" font-family="DejaVu Sans" font-size="44" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Declarado y por hacer</text>
+<text id="r039" x="1292.0" y="298.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r040" x="1332.0" y="298.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">D1 · HC-9.1, cubierta en</text>
+<text id="r041" x="1332.0" y="345.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">parte</text>
+<text id="r042" x="1292.0" y="398.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r043" x="1332.0" y="398.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">D2 · README viejo en</text>
+<text id="r044" x="1332.0" y="445.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i3 e id1-i4</text>
+<text id="r045" x="1292.0" y="498.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">·</text>
+<text id="r046" x="1332.0" y="498.7" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">D3 · dos frases viejas en</text>
+<text id="r047" x="1332.0" y="545.9" font-family="DejaVu Sans" font-size="40" font-weight="normal" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">id1-i5</text>
+<text id="r048" x="1292.0" y="606.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Sigue I6: una pieza, de</text>
+<text id="r049" x="1292.0" y="653.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">HC-10 a HC-14</text>
+<rect x="1292.0" y="677.5" width="580.0" height="122.0" rx="6" fill="#F2F2F2" stroke="#AFAFAF" stroke-width="2"/>
+<text id="r050" x="1306.0" y="728.7" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">Se firma después de</text>
+<text id="r051" x="1306.0" y="775.9" font-family="DejaVu Sans" font-size="40" font-weight="bold" font-style="normal" fill="#111111" text-anchor="start" xml:space="preserve">comprobar</text>
+</svg>

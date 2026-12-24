@@ -1,0 +1,143 @@
+{
+ "que_es": "El orden de proyección de la 002. bloque = el tramo de la agenda del guion; apoyo = se proyecta si hace falta. Las rutas que empiezan con ../../Presentacion-001/ son láminas de la 001 que se repiten.",
+ "laminas": [
+  {
+   "archivo": "01-Portada.png",
+   "bloque": "0:00 Qué es el material"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/02-LC-00-vista-entera.png",
+   "bloque": "0:00 Qué es el material"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/03-LC-00-caso-E1-a-E4.png",
+   "bloque": "0:00 Qué es el material"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/04-LC-00-caso-E5-a-E7.png",
+   "bloque": "0:00 Qué es el material"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/05-Rutas-de-lectura.png",
+   "bloque": "0:10 El mapa y la ruta de quien recibe"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/06-LC-00-guia-1-arriba.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/07-LC-00-guia-1-abajo.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/08-LG-03-como-leer-una-pizarra.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/09-LG-01-primer-paso.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/10-LC-00-guia-2.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/11-LG-02-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/12-LC-00-guia-3.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/13-LG-03-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/14-LC-00-guia-4.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/15-LG-04-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/16-LC-00-guia-5.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/17-LG-05E-especificar.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/17a-LG-08-pedido-como-issue.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/18-LC-00-guia-6.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/19-LG-06-donde-vive-la-ia.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/20-LC-00-guia-7.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/21-LG-07-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/22-LC-00-complementos.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/23-LG-ENT-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/24-LG-MAP-paso-1.png",
+   "bloque": "0:20 Las piezas, una por una"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/25-LC-00-panel-v2.png",
+   "bloque": "0:20 Las piezas, una por una",
+   "apoyo": true
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/26-LC-00-mapa-simple-1-a-4.png",
+   "bloque": "0:55 Las dos formas de desarrollar"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/27-LC-00-mapa-simple-5-a-8.png",
+   "bloque": "0:55 Las dos formas de desarrollar"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/28-LG-05E-arbol-del-proyecto.png",
+   "bloque": "0:55 Las dos formas de desarrollar"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/29-LG-05-mapa-en-dos-niveles.png",
+   "bloque": "0:55 Las dos formas de desarrollar",
+   "apoyo": true
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/30-LC-00-stack-en-corte.png",
+   "bloque": "1:10 El entorno, con la IA local"
+  },
+  {
+   "archivo": "../../Presentacion-001/Laminas/19-LG-06-donde-vive-la-ia.png",
+   "bloque": "1:10 El entorno, con la IA local"
+  },
+  {
+   "archivo": "31-Lo-que-reciben.png",
+   "bloque": "1:30 Lo que reciben, en vivo desde la etiqueta"
+  },
+  {
+   "archivo": "32-El-tablero-que-heredan.png",
+   "bloque": "1:45 El tablero que heredan"
+  }
+ ]
+}
