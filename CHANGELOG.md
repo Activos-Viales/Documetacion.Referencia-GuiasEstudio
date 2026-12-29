@@ -2,6 +2,14 @@
 
 Lo que entra en cada versión del material, por guía. La versión del material es la de sus guías (el campo `version` del frontmatter de cada documento); cada una dice sobre qué versión del [temario](00-Temario/README.md) se escribió. La más nueva va primero.
 
+<a id="cl-0-7-3"></a>
+## 0.7.3 · 2026-12-28 · temario 2.5
+
+Lo que cambió después de la 0.7.2: un resumen de consulta nuevo, la primera entrevista; las guías no cambian.
+
+- **[La primera entrevista](Resumenes/Primera-Entrevista.md), cómo prepararla y conducirla:** un resumen de consulta nuevo, en la carpeta `Resumenes/`. Explica el método (escuchar a los interesados, la hoja de entrevista en diez partes y los formularios F0 a F7 del análisis de arquitectura .NET, con el pedido de la reunión para copiar) y lo aplica a la PPS del caso con lo que dice su Plan de Trabajo: las decisiones ya tomadas, la reunión de arranque de la tarea 1, el guion y sus preguntas, los insumos del anexo H para confirmar y las hojas que quedan el mismo día. Lo que el Plan no dice va como propuesta.
+- **[README](README.md):** la versión vigente pasa a 0.7.3, el árbol suma `Resumenes/`, la presentación del material enlaza el resumen y nombra el temario en su versión 2.5, la vigente.
+
 <a id="cl-0-7-2"></a>
 ## 0.7.2 · 2026-12-24 · temario 2.5
 
