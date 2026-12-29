@@ -29,12 +29,12 @@ Lo que no se sabe no se supone: se anota como pregunta y se pregunta después. E
 
 | Palabra | Qué significa en este resumen |
 |---|---|
-| Relevamiento funcional | Conocer cómo trabaja hoy la organización: su proceso, sus papeles y sus datos. Es la tarea 1 del Plan de Trabajo. No es el relevamiento de campo, el de la cuadrilla que recorre tramos, que define el [marco](../01-Marco-De-Referencia/Marco-De-Referencia.md) |
+| Relevamiento funcional | Conocer cómo trabaja hoy la organización: su proceso, sus papeles y sus datos. Es la tarea 1 del Plan de Trabajo. No es el relevamiento de campo, el de la cuadrilla que recorre tramos, que define el [marco](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-glosario) |
 | Interesado (*stakeholder*) | Toda persona que tiene algo en juego en el sistema: lo paga, lo usa, recibe lo que produce o lo mantiene andando |
 | La carpeta del análisis | Las hojas que deja el análisis, cada una con número y fecha. En el repositorio es la carpeta `docs/analisis/`, y cada hoja es un archivo Markdown |
 | Hoja de entrevista (el anotador) | Una hoja por entrevista, con diez partes fijas. Lo que la persona dice va textual y entre comillas; lo que no dijo se anota como pregunta |
 | Pregunta abierta | Algo que no se sabe y hay que preguntar. Lleva número (P1, P2…) y vive hasta que alguien la responde |
-| Insumo | Algo que el organismo tiene que entregar o confirmar para que la práctica avance: un archivo, un acceso, una regla, un dato |
+| Insumo | Algo que el organismo o la facultad tiene que entregar o confirmar para que la práctica avance: un archivo, un acceso, una regla, un dato |
 | Minuta de arranque | El primer entregable de la tarea 1 del Plan: lo que se habló en la reunión de arranque y qué insumos quedaron confirmados |
 | Tutor de la entidad | Quien representa al organismo en la práctica. Aprueba lo que arman los practicantes |
 | Tutor de la facultad | El docente que supervisa la práctica. El Plan le pide que revise el guion de las entrevistas |
@@ -50,21 +50,24 @@ En un proyecto cualquiera, la primera reunión empieza casi de cero. En la PPS n
 - **Lo que hace la práctica:** sólo la primera etapa, el módulo de red vial e inventario. Con el mínimo de horas, lo comprometido es esto:
   - zonas y rutas cargadas;
   - el tramo con su tipo de superficie;
-  - el primer tipo de elemento, el bacheo;
-  - quién cargó cada dato y cuándo;
-  - el sistema en contenedores y su documentación.
+  - el primer tipo de elemento, el bacheo o daño de pavimento;
+  - quién cargó cada dato y cuándo, por la vía de la aplicación;
+  - el sistema en contenedores, su documentación y el informe de traspaso;
+  - el estudio de factibilidad del trabajo con la geometría, sin la prueba exploratoria.
 - **La geometría:** se dibuja en QGIS o llega en archivos KMZ. No se programa dibujo en el mapa web.
-- **Los seis tipos de elemento, en este orden:** bacheo, señal horizontal, señal vertical, banquina, alcantarilla y defensa.
+- **Los seis tipos de elemento, en este orden:** bacheo o daño de pavimento, señal horizontal, señal vertical, banquina, alcantarilla y defensa.
 - **Quién aprueba:** todo lo que armen los practicantes lo aprueba el tutor de la entidad.
 
 ## 4. Qué es la primera reunión
 
 El Plan la llama **reunión de arranque** (tarea 1). Sirve para conocer el problema, los niveles de usuario, el flujo de trabajo y los insumos disponibles. De ella salen dos cosas: la **minuta de arranque**, con los insumos confirmados, y el **registro de la entrevista**.
 
+El Plan nombra por separado la reunión de arranque y la primera entrevista. Hacer la primera entrevista en esa misma reunión es una propuesta de este resumen: conviene preguntarlo a los tutores al pedir la reunión.
+
 El Plan pide además dos reglas:
 
 - **Quién la conduce:** un practicante, con el tutor de la facultad o el de la entidad presente. Las entrevistas siguientes las hacen los practicantes solos.
-- **El guion:** lo revisa el tutor de la facultad. Conviene mandárselo por escrito un par de días antes y anotar la fecha. Si la revisión no llega a tiempo, la entrevista se hace igual y la minuta lo deja constar.
+- **El guion:** lo revisa el tutor de la facultad. El Plan pide esa revisión antes de la primera entrevista. Como propuesta: mandárselo por escrito un par de días antes y anotar la fecha.
 
 ## 5. Qué llevan preparado
 
@@ -77,7 +80,7 @@ Cada documento sale de un formulario. Los formularios en blanco, con ejemplos ll
 | Índice | Cada hoja de la carpeta, con su número y su fecha | F2 | `docs/analisis/00-indice.md` |
 | Lista para antes de salir | Si está todo listo: día, hora, con quién, la carpeta abierta y las preguntas escritas | F1 | `docs/analisis/01-escuchar/preparar.md` |
 | Pedido de la reunión | Para qué, cuánto tiempo, dónde, la ayuda que se pide y la respuesta | F3 | en `preparar.md` |
-| Guion de la entrevista | Las preguntas de la sección 6, sobre la hoja de entrevista en blanco | F4 | se llena después |
+| Guion de la entrevista | Las preguntas de la sección 6, sobre la hoja de entrevista en blanco | F4 | `docs/analisis/01-escuchar/guion-E01.md` |
 | Lista de insumos a confirmar | La tabla de la sección 7 | — | en `preparar.md` |
 
 En la PPS, la carátula lleva el pedido con las palabras del organismo: un «sistema web propio, accesible desde cualquier máquina, de código abierto y documentado, que releve la red, evalúe su estado, la priorice con un motor propio y arme un plan anual básico».
@@ -87,7 +90,7 @@ El pedido de la reunión, para adaptar:
 ```text
 Asunto: Reunión para entender lo que necesitan
 
-Buenos días. Somos los tres practicantes del equipo de desarrollo. Para entender bien lo que
+Buenos días. Somos los practicantes del equipo de desarrollo. Para entender bien lo que
 necesitan del sistema de gestión de la conservación vial, le proponemos una primera reunión
 de una hora con usted, esta semana. Le vamos a preguntar para qué quieren el sistema y
 quiénes más trabajan con lo que se va a construir. Si puede, le pedimos ayuda para coordinar
@@ -116,22 +119,25 @@ Para abrir sirve algo así: «No venimos con una solución: queremos entender c�
 
 ## 7. Los insumos para confirmar
 
-El Plan de Trabajo tiene un anexo, el H, con todo lo que el organismo y la facultad tienen que aportar, y cuándo. Estas son las filas que caen al empezar, en las primeras horas o en el primer encuentro: conviene llevarlas impresas y tildarlas en la reunión.
+El Plan de Trabajo tiene un anexo, el H, con todo lo que el organismo y la facultad tienen que aportar, y cuándo. Estas son las principales filas que caen al empezar, en las primeras horas o en el primer encuentro: conviene llevarlas impresas y tildarlas en la reunión.
 
 | Fila del anexo H | Qué confirmar |
 |---|---|
 | 4 | Las planillas y notas con la lista de elementos que releva el organismo, que prometió entregar al empezar |
 | 5 | La regla de codificación de los tramos, si existe |
-| 6 y 7 | El acceso de consulta al SAER, o una exportación y una sesión guiada, y el análisis comparativo con el SAER |
+| 6 y 7 | El acceso de consulta al SAER, o una exportación y una demostración guiada, y el análisis comparativo con el SAER |
 | 8 y 42 | Los dos archivos KMZ, que ya llegaron, y el sistema de referencia de coordenadas que se usa en QGIS |
 | 9 | Los catálogos vigentes: tipos de superficie, clasificación de ruta y condiciones |
 | 10 | Los usuarios clave para las entrevistas |
 | 34 | Si autoriza a versionar datos reales; si no, el repositorio lleva sólo datos de prueba |
+| 39 | Con qué capas cruza su red y de dónde las toma, y quiénes usan QGIS, para qué y con qué soltura (en las horas 1 a 16) |
 | 40 | Qué es información básica y de consulta rápida: la ficha del tramo ya está aprobada, falta la del elemento y la del listado |
+| 41 | Dónde guarda los resultados de sus análisis en QGIS: en archivos fuera del sistema o en la misma base |
+| 44 | La revisión de tres puntos de sus especificaciones técnicas, prevista antes del primer encuentro |
 
 ## 8. Cómo se reparten tres personas
 
-El Plan sólo dice que la primera entrevista la conduce un practicante. Este reparto es una propuesta.
+El Plan sólo dice que la primera entrevista la conduce un practicante. Este reparto es una propuesta, para cuando los tres empiezan juntos: el Plan deja abierto si lo hacen.
 
 - **A conduce.** Hace las preguntas y, al principio, es la única voz: tres personas preguntando a la vez se parecen a un interrogatorio.
 - **B anota textual.** Lo que dice va entre comillas; lo que no dijo no se completa y se anota como pregunta.
@@ -165,6 +171,7 @@ el-repositorio-del-proyecto/
         ├── preguntas-abiertas.md          P1, P2…
         └── 01-escuchar/
             ├── preparar.md                la lista, el pedido de la reunión y los insumos
+            ├── guion-E01.md               el guion revisado
             ├── minuta-de-arranque.md      lo que se habló y lo que se confirmó
             └── E01-tutor-de-la-entidad.md la entrevista 1
 ```
